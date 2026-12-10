@@ -9,11 +9,15 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "data:puzzles": "node scripts/fetch-puzzles.ts",
+    "data:openings": "node scripts/fetch-openings.ts"
   },
   "dependencies": {
+    "chess.js": "^1.4.0",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "stockfish": "^19.0.1"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",

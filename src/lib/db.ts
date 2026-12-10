@@ -3,7 +3,7 @@ import { DEFAULT_GLICKO, updateGlicko, type Glicko } from './glicko'
 import type { Color } from './chess'
 import { newSrsCard, Rating, reviewCard, type Grade, type SrsCard } from './srs'
 
-/** Progreso local (IndexedDB). La sincronización con Supabase llega en la Fase 3. */
+/** Progreso local (IndexedDB). Se sincroniza con Supabase mediante `sync.ts` cuando hay cuenta. */
 
 export interface Profile {
   id: 'me'
@@ -38,12 +38,57 @@ export interface LessonProgress {
   updatedAt: number
 }
 
+/** Cuenta externa enlazada (Lichess o Chess.com). Se sincroniza; las partidas no (se reimportan). */
+export interface LinkedAccount {
+  id: 'lichess' | 'chesscom'
+  username: string
+  /** Rating por ritmo: bullet, blitz, rapid, classical, daily… */
+  ratings: Record<string, { rating: number; games: number }>
+  updatedAt: number
+}
+
+/** Partida importada de Lichess o Chess.com (solo local). */
+export interface ImportedGame {
+  /** `lichess:<id>` o `chesscom:<id>` */
+  id: string
+  source: LinkedAccount['id']
+  playedAt: number
+  speed: string
+  white: string
+  black: string
+  whiteRating?: number
+  blackRating?: number
+  userColor: Color
+  result: '1-0' | '0-1' | '1/2-1/2' | '*'
+  eco?: string
+  opening?: string
+  /** Jugadas en SAN inglesa. */
+  moves: string[]
+}
+
+/** Ajustes y estado pequeño (racha, preferencias…) como clave-valor sincronizado. */
+export interface Setting {
+  key: string
+  value: unknown
+  updatedAt: number
+}
+
+/** Metadatos de sincronización: hash del último estado sincronizado de cada registro, cursor, dueño. */
+export interface SyncMeta {
+  id: string
+  value: string
+}
+
 export class JaqueDB extends Dexie {
   profile!: EntityTable<Profile, 'id'>
   puzzleAttempts!: EntityTable<PuzzleAttempt, 'id'>
   cards!: EntityTable<SrsCard, 'id'>
   repertoire!: EntityTable<RepertoireLine, 'id'>
   lessons!: EntityTable<LessonProgress, 'lessonId'>
+  links!: EntityTable<LinkedAccount, 'id'>
+  games!: EntityTable<ImportedGame, 'id'>
+  settings!: EntityTable<Setting, 'key'>
+  syncMeta!: EntityTable<SyncMeta, 'id'>
 
   constructor(name = 'jaque') {
     super(name)
@@ -53,6 +98,12 @@ export class JaqueDB extends Dexie {
       cards: 'id, kind, ref, due',
       repertoire: 'id, color',
       lessons: 'lessonId',
+    })
+    this.version(2).stores({
+      links: 'id',
+      games: 'id, source, playedAt',
+      settings: 'key',
+      syncMeta: 'id',
     })
   }
 }
@@ -117,4 +168,13 @@ export async function gradeCard(
   const next = reviewCard(card, grade, now)
   await d.cards.put(next)
   return next
+}
+
+export async function getSetting<T>(key: string, fallback: T, d: JaqueDB = db): Promise<T> {
+  const s = await d.settings.get(key)
+  return s ? (s.value as T) : fallback
+}
+
+export async function setSetting(key: string, value: unknown, d: JaqueDB = db, now = Date.now()) {
+  await d.settings.put({ key, value, updatedAt: now })
 }

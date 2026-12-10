@@ -1,9 +1,12 @@
 import { useEffect, useState } from 'react'
+import AccountPage, { isLichessCallback } from './features/account/AccountPage'
+import { startSync, SYNCED_EVENT, useSyncState } from './features/account/syncStore'
 import AnalysisPage from './features/engine/AnalysisPage'
 import LessonViewer, { LessonList } from './features/lessons/LessonViewer'
 import OpeningTrainer from './features/openings/OpeningTrainer'
 import PuzzleTrainer from './features/puzzles/PuzzleTrainer'
-import { dueCards, getProfile } from './lib/db'
+import { db, dueCards, getProfile } from './lib/db'
+import { suggestedLevel } from './lib/external'
 import { levelForRating } from './lib/levels'
 
 type View =
@@ -12,6 +15,7 @@ type View =
   | { name: 'openings' }
   | { name: 'lessons'; lessonId?: string }
   | { name: 'analysis' }
+  | { name: 'account' }
 
 const TABS: { name: View['name']; label: string }[] = [
   { name: 'home', label: 'Inicio' },
@@ -19,10 +23,14 @@ const TABS: { name: View['name']; label: string }[] = [
   { name: 'puzzles', label: 'Puzzles' },
   { name: 'openings', label: 'Aperturas' },
   { name: 'analysis', label: 'Análisis' },
+  { name: 'account', label: 'Cuenta' },
 ]
 
+startSync()
+
 export default function App() {
-  const [view, setView] = useState<View>({ name: 'home' })
+  const [view, setView] = useState<View>(() => (isLichessCallback() ? { name: 'account' } : { name: 'home' }))
+  const sync = useSyncState()
 
   return (
     <div className="min-h-dvh bg-gray-900 text-gray-100">
@@ -38,6 +46,11 @@ export default function App() {
               {t.label}
             </button>
           ))}
+          {sync.configured && (
+            <span className="ml-auto shrink-0 text-xs text-gray-400" title={sync.error}>
+              {!sync.user ? '' : sync.status === 'syncing' ? 'Sincronizando…' : sync.status === 'idle' ? '☁ Sincronizado' : sync.status === 'offline' ? 'Sin conexión' : '⚠ Sin sincronizar'}
+            </span>
+          )}
         </nav>
       </header>
       <main className="mx-auto max-w-6xl px-4 py-4">
@@ -45,6 +58,7 @@ export default function App() {
         {view.name === 'puzzles' && <PuzzleTrainer key={view.theme ?? ''} initialTheme={view.theme} />}
         {view.name === 'openings' && <OpeningTrainer />}
         {view.name === 'analysis' && <AnalysisPage />}
+        {view.name === 'account' && <AccountPage />}
         {view.name === 'lessons' &&
           (view.lessonId ? (
             <LessonViewer
@@ -61,11 +75,20 @@ export default function App() {
 }
 
 function Home({ go }: { go: (v: View) => void }) {
-  const [stats, setStats] = useState<{ rating: number; puzzles: number; openings: number } | null>(null)
+  const [stats, setStats] = useState<{ rating: number; puzzles: number; openings: number; level: string } | null>(null)
   useEffect(() => {
-    Promise.all([getProfile(), dueCards('puzzle'), dueCards('opening')]).then(([p, dp, dop]) =>
-      setStats({ rating: Math.round(p.puzzle.rating), puzzles: dp.length, openings: dop.length }),
-    )
+    const load = () =>
+      Promise.all([getProfile(), dueCards('puzzle'), dueCards('opening'), db.links.toArray()]).then(([p, dp, dop, links]) =>
+        setStats({
+          rating: Math.round(p.puzzle.rating),
+          puzzles: dp.length,
+          openings: dop.length,
+          level: (suggestedLevel(links)?.level ?? levelForRating(p.puzzle.rating)).name,
+        }),
+      )
+    load()
+    window.addEventListener(SYNCED_EVENT, load)
+    return () => window.removeEventListener(SYNCED_EVENT, load)
   }, [])
   const cards = [
     { v: { name: 'lessons' } as View, title: 'Lecciones', text: 'Aprende paso a paso con explicaciones y ejercicios.' },
@@ -85,7 +108,7 @@ function Home({ go }: { go: (v: View) => void }) {
     <div className="space-y-4">
       <div>
         <h1 className="text-3xl font-bold">Aprende ajedrez cada día</h1>
-        {stats && <p className="text-gray-400">Nivel sugerido: {levelForRating(stats.rating).name}</p>}
+        {stats && <p className="text-gray-400">Nivel sugerido: {stats.level}</p>}
       </div>
       <div className="grid gap-3 sm:grid-cols-2">
         {cards.map((c) => (

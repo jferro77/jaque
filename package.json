@@ -17,6 +17,7 @@
     "validate:content": "node scripts/validate-content.ts"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
     "chess.js": "^1.4.0",
     "chessground": "^9.2.1",
     "dexie": "^4.4.7",

@@ -1,0 +1,234 @@
+import { Chess } from 'chess.js'
+import type { ImportedGame, LinkedAccount } from './db'
+import { levelForRating } from './levels'
+
+/** Integración con Lichess (OAuth PKCE, sin registrar app) y Chess.com (API pública por usuario). */
+
+const LICHESS = 'https://lichess.org'
+export const LICHESS_CLIENT_ID = 'jaque-app'
+
+// ---------- PKCE ----------
+
+function base64url(bytes: Uint8Array): string {
+  let s = ''
+  for (const b of bytes) s += String.fromCharCode(b)
+  return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
+}
+
+export function randomToken(bytes = 32): string {
+  return base64url(crypto.getRandomValues(new Uint8Array(bytes)))
+}
+
+export async function pkceChallenge(verifier: string): Promise<string> {
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier))
+  return base64url(new Uint8Array(digest))
+}
+
+export function lichessAuthUrl(p: { redirectUri: string; challenge: string; state: string }): string {
+  const q = new URLSearchParams({
+    response_type: 'code',
+    client_id: LICHESS_CLIENT_ID,
+    redirect_uri: p.redirectUri,
+    code_challenge_method: 'S256',
+    code_challenge: p.challenge,
+    state: p.state,
+  })
+  return `${LICHESS}/oauth?${q}`
+}
+
+export async function lichessExchangeCode(code: string, verifier: string, redirectUri: string): Promise<string> {
+  const res = await fetch(`${LICHESS}/api/token`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({
+      grant_type: 'authorization_code',
+      code,
+      code_verifier: verifier,
+      redirect_uri: redirectUri,
+      client_id: LICHESS_CLIENT_ID,
+    }),
+  })
+  if (!res.ok) throw new Error(`Lichess rechazó la autorización (${res.status}).`)
+  return (await res.json()).access_token as string
+}
+
+/** Lee la cuenta con el token y lo revoca: solo necesitamos el usuario (las partidas son públicas). */
+export async function lichessAccount(token: string, now = Date.now()): Promise<LinkedAccount> {
+  const auth = { Authorization: `Bearer ${token}` }
+  const res = await fetch(`${LICHESS}/api/account`, { headers: auth })
+  if (!res.ok) throw new Error(`No se pudo leer la cuenta de Lichess (${res.status}).`)
+  const acc = await res.json()
+  fetch(`${LICHESS}/api/token`, { method: 'DELETE', headers: auth }).catch(() => {})
+  return { id: 'lichess', username: acc.username, ratings: lichessRatings(acc.perfs ?? {}), updatedAt: now }
+}
+
+export function lichessRatings(perfs: Record<string, { rating?: number; games?: number }>) {
+  const out: LinkedAccount['ratings'] = {}
+  for (const k of ['bullet', 'blitz', 'rapid', 'classical', 'correspondence', 'puzzle']) {
+    const p = perfs[k]
+    if (p?.rating) out[k] = { rating: p.rating, games: p.games ?? 0 }
+  }
+  return out
+}
+
+interface LichessGameJson {
+  id: string
+  variant?: string
+  speed?: string
+  createdAt: number
+  status?: string
+  winner?: 'white' | 'black'
+  moves?: string
+  opening?: { eco?: string; name?: string }
+  players: Record<'white' | 'black', { user?: { name?: string }; rating?: number }>
+}
+
+export function parseLichessGame(g: LichessGameJson, username: string): ImportedGame | null {
+  if ((g.variant && g.variant !== 'standard') || !g.moves) return null
+  if (g.status && ['created', 'started', 'aborted', 'noStart', 'unknownFinish'].includes(g.status)) return null
+  const white = g.players.white.user?.name ?? '?'
+  const black = g.players.black.user?.name ?? '?'
+  return {
+    id: `lichess:${g.id}`,
+    source: 'lichess',
+    playedAt: g.createdAt,
+    speed: g.speed ?? '',
+    white,
+    black,
+    whiteRating: g.players.white.rating,
+    blackRating: g.players.black.rating,
+    userColor: white.toLowerCase() === username.toLowerCase() ? 'white' : 'black',
+    result: g.winner === 'white' ? '1-0' : g.winner === 'black' ? '0-1' : '1/2-1/2',
+    eco: g.opening?.eco,
+    opening: g.opening?.name,
+    moves: g.moves.split(' ').filter(Boolean),
+  }
+}
+
+export async function lichessGames(username: string, max = 100): Promise<ImportedGame[]> {
+  const q = new URLSearchParams({ max: String(max), moves: 'true', opening: 'true', perfType: 'bullet,blitz,rapid,classical,correspondence' })
+  const res = await fetch(`${LICHESS}/api/games/user/${encodeURIComponent(username)}?${q}`, {
+    headers: { Accept: 'application/x-ndjson' },
+  })
+  if (!res.ok) throw new Error(`No se pudieron descargar las partidas de Lichess (${res.status}).`)
+  const text = await res.text()
+  return text
+    .split('\n')
+    .filter((l) => l.trim())
+    .map((l) => parseLichessGame(JSON.parse(l), username))
+    .filter((g): g is ImportedGame => g !== null)
+}
+
+// ---------- Chess.com ----------
+
+const CHESSCOM = 'https://api.chess.com/pub/player'
+
+export async function chesscomAccount(username: string, now = Date.now()): Promise<LinkedAccount> {
+  const u = encodeURIComponent(username.trim().toLowerCase())
+  const res = await fetch(`${CHESSCOM}/${u}/stats`)
+  if (res.status === 404) throw new Error('Ese usuario no existe en Chess.com.')
+  if (!res.ok) throw new Error(`No se pudo leer Chess.com (${res.status}).`)
+  return { id: 'chesscom', username: username.trim(), ratings: chesscomRatings(await res.json()), updatedAt: now }
+}
+
+type ChesscomStats = Record<string, { last?: { rating?: number }; record?: { win?: number; loss?: number; draw?: number }; highest?: { rating?: number } }>
+
+export function chesscomRatings(stats: ChesscomStats) {
+  const out: LinkedAccount['ratings'] = {}
+  const map: Record<string, string> = { chess_bullet: 'bullet', chess_blitz: 'blitz', chess_rapid: 'rapid', chess_daily: 'daily' }
+  for (const [k, name] of Object.entries(map)) {
+    const s = stats[k]
+    if (s?.last?.rating) {
+      const r = s.record ?? {}
+      out[name] = { rating: s.last.rating, games: (r.win ?? 0) + (r.loss ?? 0) + (r.draw ?? 0) }
+    }
+  }
+  if (stats.tactics?.highest?.rating) out.puzzle = { rating: stats.tactics.highest.rating, games: 0 }
+  return out
+}
+
+interface ChesscomGameJson {
+  uuid?: string
+  url: string
+  pgn?: string
+  rules?: string
+  time_class?: string
+  end_time: number
+  eco?: string
+  white: { username: string; rating?: number; result: string }
+  black: { username: string; rating?: number; result: string }
+}
+
+export function parseChesscomGame(g: ChesscomGameJson, username: string): ImportedGame | null {
+  if ((g.rules && g.rules !== 'chess') || !g.pgn) return null
+  const chess = new Chess()
+  try {
+    chess.loadPgn(g.pgn)
+  } catch {
+    return null
+  }
+  const moves = chess.history()
+  if (!moves.length) return null
+  const headers = chess.getHeaders()
+  const openingSlug = g.eco?.split('/').pop()
+  return {
+    id: `chesscom:${g.uuid ?? g.url.split('/').pop()}`,
+    source: 'chesscom',
+    playedAt: g.end_time * 1000,
+    speed: g.time_class ?? '',
+    white: g.white.username,
+    black: g.black.username,
+    whiteRating: g.white.rating,
+    blackRating: g.black.rating,
+    userColor: g.white.username.toLowerCase() === username.toLowerCase() ? 'white' : 'black',
+    result: g.white.result === 'win' ? '1-0' : g.black.result === 'win' ? '0-1' : '1/2-1/2',
+    eco: headers.ECO || undefined,
+    opening: openingSlug ? decodeURIComponent(openingSlug).replace(/-/g, ' ') : undefined,
+    moves,
+  }
+}
+
+/** Partidas de los últimos `months` archivos mensuales (los más recientes primero). */
+export async function chesscomGames(username: string, months = 2): Promise<ImportedGame[]> {
+  const u = encodeURIComponent(username.trim().toLowerCase())
+  const res = await fetch(`${CHESSCOM}/${u}/games/archives`)
+  if (!res.ok) throw new Error(`No se pudieron leer las partidas de Chess.com (${res.status}).`)
+  const archives: string[] = (await res.json()).archives ?? []
+  const out: ImportedGame[] = []
+  for (const url of archives.slice(-months).reverse()) {
+    const r = await fetch(url)
+    if (!r.ok) continue
+    for (const g of (await r.json()).games ?? []) {
+      const parsed = parseChesscomGame(g, username)
+      if (parsed) out.push(parsed)
+    }
+  }
+  return out
+}
+
+// ---------- Nivel sugerido ----------
+
+const PREFERRED = ['rapid', 'classical', 'blitz', 'daily', 'correspondence', 'bullet']
+const MIN_GAMES = 10
+
+/**
+ * Rating en la escala de los niveles de la app (aprox. FIDE/club).
+ * Aproximación: Chess.com ≈ escala de la app; Lichess (Glicko-2, empieza en 1500) ≈ 300 puntos más alto.
+ * Calibrar con datos reales.
+ */
+export function estimateRating(links: LinkedAccount[]): number | null {
+  const estimates: number[] = []
+  for (const l of links) {
+    const key = PREFERRED.find((k) => (l.ratings[k]?.games ?? 0) >= MIN_GAMES) ?? PREFERRED.find((k) => l.ratings[k])
+    if (!key) continue
+    const r = l.ratings[key].rating
+    estimates.push(l.id === 'lichess' ? Math.max(0, r - 300) : r)
+  }
+  if (!estimates.length) return null
+  return Math.round(estimates.reduce((a, b) => a + b, 0) / estimates.length)
+}
+
+export function suggestedLevel(links: LinkedAccount[]) {
+  const r = estimateRating(links)
+  return r === null ? null : { rating: r, level: levelForRating(r) }
+}

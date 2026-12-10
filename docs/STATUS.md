@@ -78,5 +78,49 @@ Pendiente / mejoras posibles:
 - Avisos de oxlint (set-state-in-effect, exhaustive-deps) sin errores; revisar si molestan.
 - `.claude/launch.json` para la vista previa no se pudo crear desde la sesión (se arranca con `npm run dev`).
 
-## Siguiente: Fase 3 — Cuentas, sincronización e integraciones
-Ver `PLAN.md` § Fase 3.
+## Fase 3 — Cuentas, sincronización e integraciones ✅ (2026-12-10, falta poner claves de Supabase)
+Hecho:
+- Paquete `@supabase/supabase-js`. Cliente en `src/lib/supabase.ts`; si faltan `VITE_SUPABASE_URL` y
+  `VITE_SUPABASE_PUBLISHABLE_KEY` (o `_ANON_KEY`) la app funciona en **modo local** (probado).
+- Migración `supabase/migrations/0001_init.sql`: `profiles` (trigger al registrarse), `sync_records`
+  (RLS por usuario, `updated_at` puesto por el servidor), función `delete_account()`. `.env.example`.
+- Instrucciones paso a paso en `docs/supabase.md` (crear proyecto, SQL, claves, URLs de redirección, Google, prueba).
+- Dexie v2 (`src/lib/db.ts`): tablas `links` (Lichess/Chess.com), `games` (partidas importadas), `settings`
+  (clave-valor: ajustes y racha para fases 4 y 6; `getSetting`/`setSetting`), `syncMeta`.
+- `src/lib/sync.ts`: sync offline-first con interfaz `Remote` (Supabase en `supabase.ts`, memoria para tests).
+  Test "dos dispositivos con la misma cuenta acaban con el mismo progreso" en `sync.test.ts`.
+- `src/lib/backup.ts`: exportar/importar JSON y borrar datos locales. Borrar cuenta vía RPC.
+- `src/lib/external.ts`: Lichess OAuth PKCE (sin registrar app), cuenta + ratings + partidas (ndjson);
+  Chess.com por usuario (stats + archivos mensuales, PGN → SAN con chess.js); nivel sugerido.
+- UI: pestaña **Cuenta** (`src/features/account/`): enlace mágico por correo y Google, estado de sync,
+  conflicto de cuenta, conectar/desconectar Lichess y Chess.com, exportar/importar/borrar. Estado de sync en la
+  cabecera; Inicio usa el nivel sugerido por las cuentas enlazadas (si no, el rating de puzzles).
+- Probado en `npm run dev` (modo local): conectar Chess.com importa ratings y partidas y sugiere nivel.
+  47 tests; lint sin errores; build OK.
+
+Decisiones:
+- Una sola tabla remota genérica `sync_records(user_id, tbl, key, data jsonb, client_ts, deleted, updated_at)`
+  en vez de una tabla por tipo: perfil, progreso, tarjetas FSRS, repertorio, intentos, cuentas enlazadas y
+  ajustes/racha son valores de `tbl`. Añadir datos nuevos = añadir un `Spec` en `SYNC_SPECS`, sin migración.
+- Cambios detectados por hash del último estado sincronizado (en `syncMeta`), no por hooks de Dexie.
+  Conflictos: gana la marca de tiempo más reciente; un borrado local gana a una edición remota.
+  Limitación conocida: el rating de puzzles es un registro único (sin fusión si se juega offline en dos sitios).
+- Un dispositivo pertenece a una cuenta (`syncMeta.owner`); los datos anónimos se fusionan con la primera cuenta
+  que entra; si entra otra cuenta, se pide borrar los datos locales.
+- Sincroniza al abrir, al iniciar sesión, cada 60 s con la app visible, al volver a la pestaña o a la red, y a mano.
+- Auth con `flowType: 'implicit'` (vuelve en el hash) para no chocar con el `?code=` de Lichess
+  (redirect `…/?lichess=callback`). Revisar al empaquetar con Capacitor (Fase 8: deep links).
+- Lichess: el token solo se usa para leer el usuario y se revoca; partidas y ratings son públicos.
+- Partidas importadas solo en local (se reimportan por dispositivo); las cuentas enlazadas sí se sincronizan.
+- Escala de nivel: Chess.com ≈ escala de la app; Lichess − 300. Ritmo preferido rápidas > clásicas > blitz…
+  con ≥ 10 partidas. Aproximado: calibrar con datos reales.
+
+Pendiente (usuario):
+- Crear el proyecto de Supabase y poner las claves en `.env.local` siguiendo `docs/supabase.md`; después
+  comprobar con dos navegadores que el progreso coincide (el criterio solo está probado con el remoto en memoria).
+- Opcional: Google OAuth y SMTP propio.
+- No se probó el flujo OAuth real de Lichess (requiere iniciar sesión en lichess.org); el PKCE tiene test.
+- `.claude/launch.json` sigue sin poder crearse desde la sesión (permiso denegado).
+
+## Siguiente: Fase 4 — Personalización
+Ver `PLAN.md` § Fase 4.

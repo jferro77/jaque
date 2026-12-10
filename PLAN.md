@@ -98,6 +98,14 @@ Cada fase = **una sesión nueva** (contexto limpio). Al terminar, la sesión act
 
 ### Fase 4 — Personalización
 - Test de colocación, análisis de partidas importadas, perfil de debilidades, generador del plan diario, elección de repertorio dentro de las opciones del nivel.
+- **Informe detallado de tus partidas** (Lichess y Chess.com; la API pública de Chess.com no da su clasificación de jugadas, así que se calcula con Stockfish en local):
+  - **Revisión de partida al estilo Chess.com Game Review** (mismas categorías y experiencia; algoritmo propio basado en probabilidad de victoria, el de Chess.com es privado; iconos y textos propios, sin su marca): Brillante, Gran jugada, Mejor, Excelente, Buena, Teoría, Imprecisión, Error, Oportunidad perdida, Error grave; precisión % por jugador, rendimiento estimado de la partida, gráfico de evaluación, momentos clave, explicación en lenguaje natural de cada error y la mejor alternativa, y botón "Reintentar errores".
+  - Ideas de otras apps: Aimchess (radar de habilidades: apertura, táctica, finales, aprovechar ventaja, recursos defensivos, gestión del tiempo, con entrenamiento diario sacado de tus partidas), Lichess ("Aprende de tus errores", insights), Chess.com Insights (estadísticas por apertura/fase/hora), OpeningTree/Chessbook (árbol de tu repertorio real con resultados y desviaciones), DecodeChess (explicaciones de por qué una jugada es buena o mala), Maia/Noctie (bot que juega como un humano de tu nivel para practicar posiciones de tus partidas).
+  - **Puzzles personalizados de tus propios errores**: cada error grave u oportunidad perdida se convierte en un ejercicio con repaso FSRS.
+  - Galería de tus brillantes (con tablero para revivirlas), tu mejor partida (precisión más alta / más brillantes), récords.
+  - En qué fallas: errores por fase, por tema táctico (horquillas no vistas, piezas colgadas…), por apertura, por control de tiempo y apuros de reloj, conversión de ventajas, finales.
+  - Evolución en el tiempo (precisión, rating, temas mejorados) y enlace directo de cada debilidad a lecciones y puzzles.
+  - Análisis por lotes en un Web Worker, con progreso, resultados guardados (no se reanaliza) y límite configurable de partidas.
 - **Hecho cuando:** con un usuario real de Lichess sale un plan coherente.
 
 ### Fase 5 — Contenido de los cursos (la más grande, partir en sub-sesiones)

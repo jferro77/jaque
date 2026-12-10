@@ -1,0 +1,377 @@
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { clearLocalData, exportData, importData } from '../../lib/backup'
+import { db, type LinkedAccount } from '../../lib/db'
+import {
+  chesscomAccount,
+  chesscomGames,
+  lichessAccount,
+  lichessAuthUrl,
+  lichessExchangeCode,
+  lichessGames,
+  pkceChallenge,
+  randomToken,
+  suggestedLevel,
+} from '../../lib/external'
+import { supabase } from '../../lib/supabase'
+import { deleteAccount, replaceLocalWithAccount, signOut, SYNCED_EVENT, syncNow, useSyncState } from './syncStore'
+
+const box = 'space-y-3 rounded bg-gray-800 p-4'
+const btn = 'rounded bg-gray-700 px-3 py-1.5 text-sm hover:bg-gray-600 disabled:opacity-50'
+const primary = 'rounded bg-emerald-600 px-3 py-1.5 text-sm font-semibold hover:bg-emerald-500 disabled:opacity-50'
+const input = 'rounded bg-gray-900 px-3 py-1.5 text-sm outline-none ring-1 ring-gray-700 focus:ring-emerald-500'
+
+const OAUTH_KEY = 'jaque-lichess-oauth'
+const redirectUri = () => `${location.origin}${location.pathname}?lichess=callback`
+
+/** ¿La URL actual es la vuelta del OAuth de Lichess? */
+export const isLichessCallback = () => new URLSearchParams(location.search).get('lichess') === 'callback'
+
+export default function AccountPage() {
+  return (
+    <div className="mx-auto max-w-2xl space-y-4">
+      <h1 className="text-2xl font-bold">Cuenta</h1>
+      <AccountBox />
+      <LinksBox />
+      <DataBox />
+    </div>
+  )
+}
+
+function AccountBox() {
+  const s = useSyncState()
+  const [email, setEmail] = useState('')
+  const [msg, setMsg] = useState<string | null>(null)
+
+  if (!s.configured) {
+    return (
+      <section className={box}>
+        <h2 className="text-lg font-semibold">Modo local</h2>
+        <p className="text-sm text-gray-300">
+          Tu progreso se guarda solo en este dispositivo. La cuenta y la sincronización entre dispositivos se activan
+          cuando la app se configura con Supabase (ver <code>docs/supabase.md</code>).
+        </p>
+      </section>
+    )
+  }
+
+  if (!s.user) {
+    const sendLink = async () => {
+      setMsg(null)
+      const { error } = await supabase!.auth.signInWithOtp({
+        email,
+        options: { emailRedirectTo: location.origin + location.pathname },
+      })
+      setMsg(error ? `Error: ${error.message}` : 'Te hemos enviado un enlace. Ábrelo en este dispositivo para entrar.')
+    }
+    return (
+      <section className={box}>
+        <h2 className="text-lg font-semibold">Entra para guardar tu progreso en la nube</h2>
+        <p className="text-sm text-gray-300">
+          Con una cuenta, tu progreso se sincroniza entre el móvil y el ordenador. Lo que ya has hecho en este
+          dispositivo se añade a tu cuenta.
+        </p>
+        <form
+          className="flex flex-wrap gap-2"
+          onSubmit={(e) => {
+            e.preventDefault()
+            sendLink()
+          }}
+        >
+          <input className={`${input} flex-1`} type="email" required placeholder="tu@correo.com" value={email} onChange={(e) => setEmail(e.target.value)} />
+          <button className={primary}>Enviar enlace de acceso</button>
+        </form>
+        <button
+          className={btn}
+          onClick={() =>
+            supabase!.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } })
+          }
+        >
+          Entrar con Google
+        </button>
+        {msg && <p className="text-sm text-gray-300">{msg}</p>}
+      </section>
+    )
+  }
+
+  const statusText = {
+    idle: s.lastSync ? `Sincronizado a las ${new Date(s.lastSync).toLocaleTimeString('es')}` : 'Listo',
+    syncing: 'Sincronizando…',
+    error: `Error al sincronizar: ${s.error}`,
+    offline: 'Sin conexión: los cambios se subirán al volver a conectarte.',
+    'other-account': '',
+  }[s.status]
+
+  return (
+    <section className={box}>
+      <h2 className="text-lg font-semibold">Tu cuenta</h2>
+      <p className="text-sm text-gray-300">{s.user.email}</p>
+      {s.status === 'other-account' ? (
+        <div className="space-y-2 rounded bg-amber-900/40 p-3 text-sm">
+          <p>Los datos de este dispositivo pertenecen a otra cuenta. Para usar esta, hay que borrarlos de aquí (siguen en la otra cuenta).</p>
+          <div className="flex gap-2">
+            <button className={primary} onClick={() => replaceLocalWithAccount()}>
+              Borrar de este dispositivo y descargar mi progreso
+            </button>
+            <button className={btn} onClick={() => signOut()}>
+              Cerrar sesión
+            </button>
+          </div>
+        </div>
+      ) : (
+        <p className={`text-sm ${s.status === 'error' ? 'text-red-400' : 'text-gray-400'}`}>{statusText}</p>
+      )}
+      <div className="flex flex-wrap gap-2">
+        <button className={btn} disabled={s.status === 'syncing'} onClick={() => syncNow()}>
+          Sincronizar ahora
+        </button>
+        <button className={btn} onClick={() => signOut()}>
+          Cerrar sesión
+        </button>
+      </div>
+    </section>
+  )
+}
+
+function LinksBox() {
+  const [links, setLinks] = useState<LinkedAccount[]>([])
+  const [games, setGames] = useState(0)
+  const [busy, setBusy] = useState<string | null>(null)
+  const [error, setError] = useState<string | null>(null)
+  const [ccUser, setCcUser] = useState('')
+  const handled = useRef(false)
+
+  const load = useCallback(async () => {
+    setLinks(await db.links.toArray())
+    setGames(await db.games.count())
+  }, [])
+
+  useEffect(() => {
+    load()
+    window.addEventListener(SYNCED_EVENT, load)
+    return () => window.removeEventListener(SYNCED_EVENT, load)
+  }, [load])
+
+  const run = async (label: string, fn: () => Promise<void>) => {
+    setBusy(label)
+    setError(null)
+    try {
+      await fn()
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e))
+    } finally {
+      setBusy(null)
+      load()
+    }
+  }
+
+  const importGames = (l: LinkedAccount) =>
+    run(`games-${l.id}`, async () => {
+      const gs = l.id === 'lichess' ? await lichessGames(l.username) : await chesscomGames(l.username)
+      await db.games.bulkPut(gs)
+    })
+
+  // Vuelta del OAuth de Lichess.
+  useEffect(() => {
+    if (handled.current || !isLichessCallback()) return
+    handled.current = true
+    const params = new URLSearchParams(location.search)
+    history.replaceState(null, '', location.pathname)
+    const saved = JSON.parse(sessionStorage.getItem(OAUTH_KEY) ?? 'null') as { state: string; verifier: string } | null
+    sessionStorage.removeItem(OAUTH_KEY)
+    const code = params.get('code')
+    if (!saved || !code || params.get('state') !== saved.state) {
+      setError(params.get('error') === 'access_denied' ? 'Has cancelado la conexión con Lichess.' : 'La conexión con Lichess no se pudo completar.')
+      return
+    }
+    run('lichess', async () => {
+      const token = await lichessExchangeCode(code, saved.verifier, redirectUri())
+      const acc = await lichessAccount(token)
+      await db.links.put(acc)
+      await db.games.bulkPut(await lichessGames(acc.username))
+      syncNow()
+    })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  const connectLichess = async () => {
+    const verifier = randomToken(48)
+    const state = randomToken(16)
+    sessionStorage.setItem(OAUTH_KEY, JSON.stringify({ verifier, state }))
+    location.href = lichessAuthUrl({ redirectUri: redirectUri(), challenge: await pkceChallenge(verifier), state })
+  }
+
+  const connectChesscom = () =>
+    run('chesscom', async () => {
+      const acc = await chesscomAccount(ccUser)
+      await db.links.put(acc)
+      await db.games.bulkPut(await chesscomGames(acc.username))
+      setCcUser('')
+      syncNow()
+    })
+
+  const unlink = (l: LinkedAccount) =>
+    run('unlink', async () => {
+      await db.links.delete(l.id)
+      await db.games.where('source').equals(l.id).delete()
+      syncNow()
+    })
+
+  const lichess = links.find((l) => l.id === 'lichess')
+  const chesscom = links.find((l) => l.id === 'chesscom')
+  const suggestion = suggestedLevel(links)
+
+  return (
+    <section className={box}>
+      <h2 className="text-lg font-semibold">Lichess y Chess.com</h2>
+      <p className="text-sm text-gray-300">
+        Conecta tus cuentas para importar tu rating y tus partidas. Así te sugerimos un nivel y, más adelante,
+        personalizamos los ejercicios según tus partidas.
+      </p>
+      {suggestion && (
+        <p className="rounded bg-gray-900 p-3">
+          Nivel sugerido: <strong>{suggestion.level.name}</strong>{' '}
+          <span className="text-sm text-gray-400">(≈ {suggestion.rating} en la escala de la app)</span>
+        </p>
+      )}
+
+      {[lichess, chesscom].map(
+        (l) =>
+          l && (
+            <div key={l.id} className="space-y-1 rounded bg-gray-900 p-3 text-sm">
+              <p>
+                <strong>{l.id === 'lichess' ? 'Lichess' : 'Chess.com'}</strong>: {l.username}
+              </p>
+              <p className="text-gray-400">
+                {Object.entries(l.ratings)
+                  .map(([k, v]) => `${RATING_NAMES[k] ?? k} ${v.rating}`)
+                  .join(' · ') || 'Sin rating todavía'}
+              </p>
+              <div className="flex gap-2 pt-1">
+                <button className={btn} disabled={!!busy} onClick={() => importGames(l)}>
+                  {busy === `games-${l.id}` ? 'Importando…' : 'Actualizar partidas'}
+                </button>
+                <button className={btn} disabled={!!busy} onClick={() => unlink(l)}>
+                  Desconectar
+                </button>
+              </div>
+            </div>
+          ),
+      )}
+
+      {!lichess && (
+        <button className={btn} disabled={!!busy} onClick={connectLichess}>
+          {busy === 'lichess' ? 'Conectando con Lichess…' : 'Conectar Lichess'}
+        </button>
+      )}
+      {!chesscom && (
+        <form
+          className="flex flex-wrap gap-2"
+          onSubmit={(e) => {
+            e.preventDefault()
+            connectChesscom()
+          }}
+        >
+          <input className={`${input} flex-1`} required placeholder="Usuario de Chess.com" value={ccUser} onChange={(e) => setCcUser(e.target.value)} />
+          <button className={btn} disabled={!!busy}>
+            {busy === 'chesscom' ? 'Conectando…' : 'Conectar Chess.com'}
+          </button>
+        </form>
+      )}
+      {games > 0 && <p className="text-sm text-gray-400">{games} partidas importadas en este dispositivo.</p>}
+      {error && <p className="text-sm text-red-400">{error}</p>}
+    </section>
+  )
+}
+
+const RATING_NAMES: Record<string, string> = {
+  bullet: 'Bullet',
+  blitz: 'Blitz',
+  rapid: 'Rápidas',
+  classical: 'Clásicas',
+  correspondence: 'Correspondencia',
+  daily: 'Diarias',
+  puzzle: 'Puzzles',
+}
+
+function DataBox() {
+  const s = useSyncState()
+  const fileRef = useRef<HTMLInputElement>(null)
+  const [msg, setMsg] = useState<string | null>(null)
+
+  const doExport = async () => {
+    const data = await exportData()
+    const blob = new Blob([JSON.stringify(data)], { type: 'application/json' })
+    const a = document.createElement('a')
+    a.href = URL.createObjectURL(blob)
+    a.download = `jaque-progreso-${data.exportedAt.slice(0, 10)}.json`
+    a.click()
+    URL.revokeObjectURL(a.href)
+  }
+
+  const doImport = async (file: File) => {
+    try {
+      if (!confirm('Importar sustituye el progreso actual por el del fichero. ¿Continuar?')) return
+      await importData(JSON.parse(await file.text()))
+      setMsg('Progreso importado.')
+      window.dispatchEvent(new Event(SYNCED_EVENT))
+      syncNow()
+    } catch (e) {
+      setMsg(e instanceof Error ? e.message : String(e))
+    }
+  }
+
+  return (
+    <section className={box}>
+      <h2 className="text-lg font-semibold">Tus datos</h2>
+      <div className="flex flex-wrap gap-2">
+        <button className={btn} onClick={doExport}>
+          Exportar progreso (JSON)
+        </button>
+        <button className={btn} onClick={() => fileRef.current?.click()}>
+          Importar progreso
+        </button>
+        <input
+          ref={fileRef}
+          type="file"
+          accept="application/json,.json"
+          hidden
+          onChange={(e) => {
+            const f = e.target.files?.[0]
+            e.target.value = ''
+            if (f) doImport(f)
+          }}
+        />
+        {!s.user && (
+          <button
+            className={btn}
+            onClick={async () => {
+              if (!confirm('Se borrará todo tu progreso de este dispositivo. No se puede deshacer. ¿Continuar?')) return
+              await clearLocalData()
+              setMsg('Datos de este dispositivo borrados.')
+              window.dispatchEvent(new Event(SYNCED_EVENT))
+            }}
+          >
+            Borrar datos de este dispositivo
+          </button>
+        )}
+        {s.user && (
+          <button
+            className="rounded bg-red-800 px-3 py-1.5 text-sm hover:bg-red-700"
+            onClick={async () => {
+              if (!confirm('Se borrará tu cuenta y todo tu progreso, en la nube y en este dispositivo. No se puede deshacer. ¿Continuar?')) return
+              try {
+                await deleteAccount()
+                setMsg('Cuenta borrada.')
+              } catch (e) {
+                setMsg(e instanceof Error ? e.message : String(e))
+              }
+            }}
+          >
+            Borrar cuenta
+          </button>
+        )}
+      </div>
+      {msg && <p className="text-sm text-gray-300">{msg}</p>}
+    </section>
+  )
+}

@@ -1,0 +1,52 @@
+{
+  "id": "N3-ANA-04",
+  "title": "Compararme con mi repertorio",
+  "level": 3,
+  "pillar": "ANA",
+  "summary": "Después de cada partida, mira dónde salisteis de tu repertorio (tú o el rival) y qué hiciste a partir de ahí. Las desviaciones repetidas te dicen qué líneas repasar y qué respuestas tienes que preparar.",
+  "objectives": [
+    "Localizar la jugada en la que la partida salió de tu repertorio.",
+    "Distinguir si el que se desvió fuiste tú (olvido) o el rival (novedad para ti).",
+    "Añadir al repertorio la respuesta a las desviaciones frecuentes."
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+      "text": "Ejemplo: tu repertorio con blancas es la Italiana. Si en una partida el rival respondió 3…Cf6 en lugar de 3…Ac5, ¿sabías qué hacer? La app compara tus partidas importadas con tu repertorio: si te sales de tu línea, esa jugada vuelve al repaso."
+    },
+    {
+      "type": "quiz",
+      "text": "En tres partidas seguidas te olvidaste de tu jugada 7 en la misma línea. ¿Qué haces?",
+      "options": [
+        "Repasar esa línea en el entrenador de aperturas hasta que salga sola, y entender la idea de la jugada.",
+        "Cambiar de apertura.",
+        "Nada: es mala suerte."
+      ],
+      "answer": 0,
+      "explanation": "Un olvido repetido es un hueco de memoria o de comprensión. Entender el porqué de la jugada la fija mucho mejor que repetirla."
+    },
+    {
+      "type": "quiz",
+      "text": "Un rival juega una jugada rara en la jugada 4 que no está en tu repertorio. Ganas igualmente. ¿Merece la pena prepararla?",
+      "options": [
+        "Si aparece a menudo en tu nivel, sí: añade una respuesta sencilla con un plan claro.",
+        "No, porque ganaste.",
+        "Sí: aprende 20 jugadas de teoría contra ella."
+      ],
+      "answer": 0,
+      "explanation": "Prepara lo que te encuentras de verdad. Para jugadas raras basta una respuesta sana y una idea de plan."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Qué te dice el árbol de tu repertorio real con resultados (en «Mis partidas»)?",
+      "options": [
+        "En qué líneas sacas buenos o malos resultados y dónde sueles jugar algo distinto de tu repertorio.",
+        "Qué aperturas juegan los grandes maestros.",
+        "Cuánto tiempo tardas por jugada."
+      ],
+      "answer": 0,
+      "explanation": "Una línea con malos resultados repetidos merece estudio: puede que no entiendas el plan del medio juego que sale de ella."
+    }
+  ]
+}

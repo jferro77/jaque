@@ -1,0 +1,53 @@
+{
+  "id": "N3-EST-06",
+  "title": "Bloquear un peón pasado",
+  "level": 3,
+  "pillar": "EST",
+  "summary": "Un peón pasado rival es peligroso porque quiere avanzar. La receta clásica es BLOQUEARLO: poner una pieza justo delante de él. El caballo es el mejor bloqueador: no pierde actividad y el peón le sirve de escudo.",
+  "objectives": [
+    "Colocar una pieza en la casilla de delante de un peón pasado rival.",
+    "Preferir el caballo como bloqueador.",
+    "Entender que un pasado bloqueado puede convertirse en debilidad."
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "6k1/5ppp/3n4/3P4/8/8/5PPP/6K1 w - - 0 1",
+      "text": "El peón pasado blanco de d5 no puede avanzar: el caballo de d6 lo bloquea. Desde d6 el caballo sigue controlando casillas importantes (b5, c4, e4, f5) y el peón incluso lo protege de ataques frontales. Nimzowitsch decía que el pasado tiene «ganas de expandirse»: el bloqueo le quita esa fuerza.",
+      "highlights": ["d6", "d5"]
+    },
+    {
+      "type": "quiz",
+      "text": "¿Por qué el caballo bloquea mejor que el alfil o la torre?",
+      "options": [
+        "Porque su actividad no depende de las líneas: delante del peón sigue atacando casillas, mientras que la torre o el alfil se quedan atados y con menos alcance.",
+        "Porque vale más.",
+        "Porque puede capturar al peón hacia delante."
+      ],
+      "answer": 0,
+      "explanation": "Un alfil delante de un peón puede seguir siendo útil por su diagonal, pero la torre bloqueando es una pieza desperdiciada. El caballo, en cambio, no pierde nada."
+    },
+    {
+      "type": "quiz",
+      "text": "El rival tiene un peón pasado en d4 que tú no puedes ganar. ¿Cuál es la casilla de bloqueo?",
+      "options": [
+        "d3 si el peón es negro (avanza hacia d1); d5 si es blanco (avanza hacia d8).",
+        "Siempre la casilla de coronación.",
+        "Una casilla al lado del peón."
+      ],
+      "answer": 0,
+      "explanation": "Se bloquea justo delante, en el sentido en que avanza. Cuanto antes, mejor: un peón bloqueado en su casilla de partida es menos peligroso."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Qué ocurre con un peón pasado bien bloqueado?",
+      "options": [
+        "Puede convertirse en un peón débil: está fijo y el bloqueador lo vigila mientras otras piezas lo atacan.",
+        "Se vuelve más fuerte.",
+        "Desaparece del tablero."
+      ],
+      "answer": 0,
+      "explanation": "Un pasado sin movilidad pierde su fuerza y queda como objetivo. Por eso el bando del pasado intenta echar al bloqueador."
+    }
+  ]
+}

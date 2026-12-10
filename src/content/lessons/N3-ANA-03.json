@@ -1,0 +1,52 @@
+{
+  "id": "N3-ANA-03",
+  "title": "¿Por qué me equivoqué?",
+  "level": 3,
+  "pillar": "ANA",
+  "summary": "Saber que una jugada fue mala no basta: hay que saber POR QUÉ. Clasifica cada error por su causa: visión táctica (no lo vi), cálculo (lo vi pero calculé mal), evaluación (calculé bien pero valoré mal la posición final), tiempo (prisa o apuros) o conocimiento de apertura.",
+  "objectives": [
+    "Clasificar cada error en una de cinco causas.",
+    "Detectar qué causa se repite más en tus partidas.",
+    "Elegir el entrenamiento que corrige esa causa."
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "text": "Las cinco causas y su remedio: VISIÓN TÁCTICA → puzzles por tema y revisión de seguridad antes de cada jugada. CÁLCULO → ejercicios de mate en 3 y cálculo a ciegas. EVALUACIÓN → estudiar estrategia y finales. TIEMPO → gestión del reloj y partidas con incremento. APERTURA → repertorio y repaso de líneas."
+    },
+    {
+      "type": "quiz",
+      "text": "Dejaste una pieza colgando en una posición tranquila, sin presión de tiempo. ¿Qué tipo de error es?",
+      "options": [
+        "Visión táctica: no hiciste la revisión de seguridad.",
+        "Error de cálculo.",
+        "Error de apertura."
+      ],
+      "answer": 0,
+      "explanation": "No había nada que calcular: simplemente no miraste qué atacaba el rival. Remedio: la rutina de «jaques, capturas y amenazas» en cada jugada."
+    },
+    {
+      "type": "quiz",
+      "text": "Calculaste bien una variante de 6 medias jugadas, llegaste a la posición que esperabas, pero resultó que era mala para ti. ¿Qué tipo de error es?",
+      "options": [
+        "De evaluación: el cálculo era correcto, pero valoraste mal la posición final.",
+        "De visión táctica.",
+        "De tiempo."
+      ],
+      "answer": 0,
+      "explanation": "Mejorar la evaluación pasa por estudiar estructuras, desequilibrios y finales: saber qué posiciones son buenas."
+    },
+    {
+      "type": "quiz",
+      "text": "En tus últimas diez partidas, la mitad de los errores graves fueron con menos de un minuto en el reloj. ¿Qué entrenas primero?",
+      "options": [
+        "La gestión del tiempo: jugar más rápido las jugadas fáciles y reservar tiempo para los momentos críticos.",
+        "Más táctica.",
+        "Otra apertura."
+      ],
+      "answer": 0,
+      "explanation": "Si la causa es el reloj, más puzzles no lo arreglarán. El informe «en qué fallas» de la app te muestra cuántos errores cometes en apuros de tiempo."
+    }
+  ]
+}

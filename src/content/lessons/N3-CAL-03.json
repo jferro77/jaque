@@ -1,0 +1,54 @@
+{
+  "id": "N3-CAL-03",
+  "title": "Prioridades al calcular",
+  "level": 3,
+  "pillar": "CAL",
+  "summary": "No todas las jugadas merecen el mismo tiempo. Empieza por las forzantes (jaques, capturas, amenazas) porque limitan las respuestas del rival, y no olvides preguntarte qué quiere hacer él.",
+  "objectives": [
+    "Ordenar las candidatas: jaques, capturas, amenazas y después el resto.",
+    "Mirar siempre las jugadas forzantes del rival.",
+    "Reconocer que una jugada forzante reduce el árbol a calcular."
+  ],
+  "puzzleThemes": ["mateIn3", "backRankMate"],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "4kr2/R5pp/8/3PN3/2Pn4/8/5rPP/R4BK1 b - - 0 1",
+      "text": "Juegas con negras. El blanco amenaza Ta8+ y tiene un caballo fuerte en e5. ¿Defenderse? Antes, revisa tus jugadas forzantes: con dos piezas sobre f1 y la primera fila blanca débil, quizás no haga falta defender.",
+      "highlights": ["f1", "f2", "f8"],
+      "orientation": "black"
+    },
+    {
+      "type": "guess",
+      "fen": "4kr2/R5pp/8/3PN3/2Pn4/8/5rPP/R4BK1 b - - 0 1",
+      "text": "Juegas con negras. Empieza por la captura con jaque: mate en 3.",
+      "solution": ["Rxf1+", "Rxf1", "Ne2+", "Kh1", "Rxf1#"],
+      "hint": "Txf1+, y después un jaque de caballo que despeja la columna.",
+      "success": "¡Forzante tras forzante! Txf1+ Txf1 Ce2+ Rh1 Txf1#. Cada jugada fue jaque: el blanco nunca tuvo tiempo para su ataque.",
+      "failure": "Txf1+ Txf1 Ce2+ Rh1 Txf1#: jaques y capturas, en ese orden.",
+      "orientation": "black"
+    },
+    {
+      "type": "quiz",
+      "text": "¿Por qué conviene calcular primero las jugadas forzantes?",
+      "options": [
+        "Porque el rival tiene pocas respuestas y el árbol es pequeño y fácil de calcular.",
+        "Porque siempre son las mejores.",
+        "Porque las jugadas tranquilas nunca ganan."
+      ],
+      "answer": 0,
+      "explanation": "No siempre son las mejores, pero se calculan rápido. Si una gana, has terminado; si no, has gastado poco tiempo."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Qué jugadas forzantes del RIVAL debes revisar antes de mover?",
+      "options": [
+        "Sus jaques, capturas y amenazas, sobre todo los que aparecen tras tu jugada.",
+        "Ninguna: si yo ataco, él no tiene tiempo.",
+        "Solo los jaques a mi rey."
+      ],
+      "answer": 0,
+      "explanation": "Muchas combinaciones fallan por un jaque intermedio del rival. Haz la revisión de seguridad en las dos direcciones."
+    }
+  ]
+}

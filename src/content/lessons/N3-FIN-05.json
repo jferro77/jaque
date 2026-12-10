@@ -1,0 +1,54 @@
+{
+  "id": "N3-FIN-05",
+  "title": "Caballo o alfil contra peón",
+  "level": 3,
+  "pillar": "FIN",
+  "summary": "Una pieza menor suele bastar para frenar un peón solitario. El alfil lo para controlando una casilla de su camino; el caballo necesita llegar a tiempo a una casilla delante del peón. Lo peligroso son los peones muy avanzados y, para el caballo, los peones de torre.",
+  "objectives": [
+    "Frenar un peón con el alfil controlando su diagonal de avance.",
+    "Llevar el caballo a una casilla que vigile la de coronación.",
+    "Reconocer cuándo el caballo llega tarde."
+  ],
+  "puzzleThemes": ["knightEndgame", "bishopEndgame"],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "8/8/8/4N3/8/1p6/8/k1K5 w - - 0 1",
+      "text": "El peón de b3 amenaza b2 y b1. El rey blanco lo vigila de cerca, pero no basta: el caballo debe ayudar. Un caballo frena un peón si controla alguna casilla de su camino o puede sacrificarse en ella.",
+      "highlights": ["b2", "b1"]
+    },
+    {
+      "type": "guess",
+      "fen": "8/8/8/4N3/8/1p6/8/k1K5 w - - 0 1",
+      "text": "Juegas con blancas. Lleva el caballo a frenar el peón.",
+      "solution": ["Nd3"],
+      "alsoAccept": ["Nc4"],
+      "hint": "Busca una casilla desde la que el caballo controle b2.",
+      "success": "¡Bien! Desde d3 (o c4) el caballo vigila b2. Si el peón avanza, el caballo lo captura o se coloca delante, y el rey hace el resto: tablas.",
+      "failure": "Cd3 o Cc4: el caballo controla b2. Si te entretienes con el rey, el peón avanza y corona."
+    },
+    {
+      "type": "quiz",
+      "fen": "8/8/8/8/8/2k5/2p5/4K2B w - - 0 1",
+      "text": "Alfil blanco de casillas claras en h1, peón negro en c2 que corona en c1 (casilla oscura). ¿Puede el alfil pararlo solo?",
+      "options": [
+        "No: el alfil de casillas claras nunca podrá controlar c1. Tiene que hacerlo el rey.",
+        "Sí, desde la diagonal larga.",
+        "Sí, poniéndose en b2."
+      ],
+      "answer": 0,
+      "explanation": "Un alfil solo controla casillas de su color. Si la casilla de coronación es del otro color, tendrá que bloquear antes (en una casilla de su color en el camino) o dejar el trabajo al rey."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Por qué el peón de torre (columna a o h) es especialmente incómodo para el caballo?",
+      "options": [
+        "Porque en el borde el caballo tiene muy pocas casillas para acercarse y controlar las del camino del peón.",
+        "Porque el caballo no puede capturar en el borde.",
+        "No lo es: es el más fácil."
+      ],
+      "answer": 0,
+      "explanation": "En el borde el caballo pierde movilidad. Un peón de torre en séptima apoyado por su rey es muchas veces imparable para el caballo solo."
+    }
+  ]
+}

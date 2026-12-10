@@ -1,0 +1,82 @@
+{
+  "id": "N3-TAC-01",
+  "title": "Jaque a la descubierta",
+  "level": 3,
+  "pillar": "TAC",
+  "summary": "En el jaque a la descubierta una pieza se aparta y destapa el jaque de otra que estaba detrás. Como el rival tiene que atender al jaque, la pieza que se ha movido queda libre para hacer lo que quiera.",
+  "objectives": [
+    "Reconocer una pieza propia que tapa la línea entre otra pieza tuya y el rey rival.",
+    "Mover la pieza de delante con amenaza propia: captura, ataque a la dama o segundo jaque.",
+    "Entender por qué el rival no tiene tiempo de salvar las dos cosas."
+  ],
+  "puzzleThemes": [
+    "discoveredCheck",
+    "discoveredAttack"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "4k3/8/8/1q6/8/8/4B3/4R1K1 w - - 0 1",
+      "text": "La torre de e1 apunta al rey de e8, pero el alfil de e2 está en medio. Si el alfil se mueve, el rey queda en jaque aunque el alfil no lo ataque: es un jaque DESCUBIERTO. Lo bonito es que el alfil puede ir a donde quiera, incluso a una casilla atacada, porque el rival está obligado a responder al jaque antes que a nada.",
+      "highlights": [
+        "e1",
+        "e2",
+        "e8"
+      ],
+      "arrows": [
+        "e1e8"
+      ]
+    },
+    {
+      "type": "guess",
+      "fen": "4k3/8/8/1q6/8/8/4B3/4R1K1 w - - 0 1",
+      "text": "Juegas con blancas. ¿Cómo ganas la dama negra?",
+      "solution": [
+        "Bxb5+"
+      ],
+      "hint": "El alfil puede capturar y a la vez destapar la torre.",
+      "success": "¡Exacto! Axb5+ come la dama y, al mismo tiempo, la torre da jaque. (Ad3+ o Ac4+ también ganan la dama: primero el jaque descubierto, después la captura.)",
+      "failure": "Axb5+: el alfil se come la dama y deja pasar el jaque de la torre de e1.",
+      "alsoAccept": [
+        "Bd3+",
+        "Bc4+"
+      ]
+    },
+    {
+      "type": "guess",
+      "fen": "4k3/8/8/1q6/8/8/4N3/4R1K1 w - - 0 1",
+      "text": "Ahora delante de la torre hay un caballo. Busca un salto que destape el jaque y ataque a la dama.",
+      "solution": [
+        "Nd4+"
+      ],
+      "alsoAccept": [
+        "Nc3+"
+      ],
+      "hint": "¿Desde qué casillas ataca un caballo a b5?",
+      "success": "¡Bien! El caballo salta a una casilla desde la que ataca b5 y la torre da jaque. Las negras atienden al jaque y en la jugada siguiente el caballo se come la dama.",
+      "failure": "Cd4+ (o Cc3+): el caballo ataca la dama de b5 mientras la torre da jaque por la columna e."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Por qué el jaque a la descubierta suele ganar material?",
+      "options": [
+        "Porque el rival tiene que responder al jaque y no puede atender a la vez a la amenaza de la pieza que se movió.",
+        "Porque la pieza que da jaque no puede ser capturada nunca.",
+        "Porque obliga al rival a enrocar."
+      ],
+      "answer": 0,
+      "explanation": "Son dos amenazas a la vez: el jaque de la pieza de detrás y lo que haga la pieza que se mueve. Una sola respuesta no arregla las dos."
+    },
+    {
+      "type": "quiz",
+      "text": "Antes de jugar una descubierta, ¿qué conviene comprobar?",
+      "options": [
+        "Que la respuesta al jaque (tapar, capturar o mover el rey) no salve también la pieza atacada.",
+        "Que la pieza que se mueve vaya a una casilla defendida.",
+        "Nada: la descubierta siempre gana."
+      ],
+      "answer": 0,
+      "explanation": "A veces el rival tapa el jaque con la pieza amenazada, o el rey captura algo al salir. Mira las tres formas de responder al jaque antes de jugar."
+    }
+  ]
+}

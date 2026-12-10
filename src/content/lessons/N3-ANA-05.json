@@ -1,0 +1,52 @@
+{
+  "id": "N3-ANA-05",
+  "title": "Mazo personal etiquetado",
+  "level": 3,
+  "pillar": "ANA",
+  "summary": "Tus propios errores son los mejores ejercicios. Convierte cada error grave en una tarjeta, etiquétala con el motivo (horquilla, clavada, mate del pasillo…) y repásala con repetición espaciada. Así trabajas exactamente lo que te cuesta.",
+  "objectives": [
+    "Convertir los errores de tus partidas en ejercicios.",
+    "Etiquetar cada error con un tema de táctica o de estrategia.",
+    "Repasarlos con repetición espaciada (FSRS) y entrenar los temas más frecuentes."
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "text": "La app ya crea una tarjeta por cada error grave u oportunidad perdida de tus partidas analizadas («Reintentar errores»). Tu parte: cuando revises un error, ponle nombre al motivo. Si en un mes tienes ocho errores etiquetados «clavada», ya sabes qué tema de puzzles entrenar."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Por qué los errores propios son mejores ejercicios que los puzzles al azar?",
+      "options": [
+        "Porque salen de tus aperturas y tus hábitos: son justo los patrones que no ves en tus partidas.",
+        "Porque son más fáciles.",
+        "Porque son más bonitos."
+      ],
+      "answer": 0,
+      "explanation": "Un puzzle al azar entrena un patrón cualquiera; tu error entrena el patrón que te está costando puntos."
+    },
+    {
+      "type": "quiz",
+      "text": "Al repasar una tarjeta de error la resuelves bien a la primera y muy rápido. ¿Qué pasará con ella?",
+      "options": [
+        "El sistema de repetición espaciada la volverá a mostrar dentro de más tiempo.",
+        "Desaparece para siempre.",
+        "Se repetirá mañana igual."
+      ],
+      "answer": 0,
+      "explanation": "Con FSRS, cada acierto aleja la siguiente revisión y cada fallo la acerca. Repasas más lo que más te cuesta."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Qué etiqueta pondrías a un error en el que no viste que el rival podía dar mate en la primera fila porque tu rey no tenía casillas de escape?",
+      "options": [
+        "Mate del pasillo (backRankMate).",
+        "Horquilla.",
+        "Final de torres."
+      ],
+      "answer": 0,
+      "explanation": "Usar los mismos nombres que los temas de puzzles de Lichess permite entrenar después ese tema concreto en la app."
+    }
+  ]
+}

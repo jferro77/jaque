@@ -1,0 +1,50 @@
+{
+  "id": "N3-MED-01",
+  "title": "El sacrificio griego (Axh7+)",
+  "level": 3,
+  "pillar": "MED",
+  "summary": "El alfil se sacrifica en h7 con jaque, el caballo salta a g5 con otro jaque y la dama llega a h5 o h7. Funciona cuando se cumplen unas condiciones concretas; si falta una, suele ser una pieza regalada.",
+  "objectives": [
+    "Comprobar las condiciones: alfil en d3 o c2, caballo que llega a g5, dama que llega a la columna h, h7 sin más defensa.",
+    "Verificar que el negro no tiene un caballo en f6 ni puede reagruparse (…Af5, …Cf6).",
+    "Calcular las tres respuestas del rey: Rg8, Rg6 y Rh6."
+  ],
+  "puzzleThemes": ["sacrifice", "kingsideAttack"],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "5rk1/1p1bnppp/1q2p3/n2pP3/3P4/N1PB1N2/5PPP/3Q1RK1 w - - 3 15",
+      "text": "Repasa la lista: alfil de d3 apuntando a h7 ✔; caballo de f3 que puede ir a g5 ✔; dama de d1 que llega a h5 ✔; el peón de e5 quita la casilla f6 al negro (no hay caballo defensor en f6) ✔; h7 solo lo defiende el rey ✔. Con todo eso, el sacrificio clásico está en el aire.",
+      "highlights": ["d3", "f3", "d1", "h7", "e5"]
+    },
+    {
+      "type": "guess",
+      "fen": "5rk1/1p1bnppp/1q2p3/n2pP3/3P4/N1PB1N2/5PPP/3Q1RK1 w - - 3 15",
+      "text": "Juegas con blancas. Lanza el sacrificio griego y sigue con el ataque.",
+      "solution": ["Bxh7+", "Kxh7", "Ng5+", "Kg8", "Qh5"],
+      "hint": "Alfil a h7, caballo a g5, dama a h5.",
+      "success": "¡El griego! Axh7+ Rxh7 Cg5+ Rg8 Dh5: amenaza Dh7# y el negro no puede defender h7 a tiempo (…Te8 Dxf7+ y el ataque sigue).",
+      "failure": "Axh7+ Rxh7 Cg5+ Rg8 Dh5: la dama y el caballo amenazan mate en h7."
+    },
+    {
+      "type": "guess",
+      "fen": "rn1q1rk1/1b3ppp/p3p3/1pbnP3/8/P4N2/1PB2PPP/RNBQ1RK1 w - - 2 12",
+      "text": "Otra posición, ahora con el alfil en c2. ¿Se cumplen las condiciones? Juégalo.",
+      "solution": ["Bxh7+", "Kxh7", "Ng5+", "Kg8", "Qh5"],
+      "hint": "El mismo trío: alfil, caballo, dama.",
+      "success": "¡Bien! Axh7+ Rxh7 Cg5+ Rg8 Dh5 y el mate en h7 solo se para con pérdidas.",
+      "failure": "Axh7+ Rxh7 Cg5+ Rg8 Dh5."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Qué detalle suele hacer FALLAR el sacrificio griego?",
+      "options": [
+        "Que el negro tenga un caballo que llegue a f6 o un alfil que pueda tapar en f5, o que el rey pueda escapar por g6–f5 sin peligro.",
+        "Que el blanco tenga la dama en d1.",
+        "Que el negro haya enrocado corto."
+      ],
+      "answer": 0,
+      "explanation": "El sacrificio necesita que h7 caiga. Si el negro puede defender h7 con una pieza o su rey escapa hacia el centro, el blanco se queda con una pieza menos."
+    }
+  ]
+}

@@ -238,7 +238,32 @@ Decisiones:
 Pendiente / para 5c–5e:
 - Revisar las lecciones del nivel 2 en `npm run dev` (no se recorrieron en el navegador).
 - Pasar los ayudantes de autoría a `scripts/` si las siguientes subfases los necesitan (conviene).
-- Lagunas de niveles altos sin validar: FEN de Saavedra, Lucena, Philidor, Vančura; trampas de aperturas.
+- Lagunas de niveles altos sin validar: FEN de Saavedra, Lucena, Philidor, Vančura; trampas de aperturas (Lucena y Philidor, validados en 5c).
 
-## Siguiente: Fase 5c — Nivel 3 (Club)
-Ver `PLAN.md` § Fase 5 y `docs/curriculum.md` § Nivel 3.
+## Fase 5c — Lecciones del nivel 3 (Club) ✅ (2026-12-11)
+Hecho:
+- **47 lecciones** del nivel 3 en `src/content/lessons/` (todas las de `docs/curriculum.md`: TAC 01–09, CAL 01–07,
+  FIN 01–10, EST 01–09, MED 01–07, ANA 01–05), en español y con texto propio. Cada una tiene explicación y ejercicios.
+- **Ayudante de autoría en el repo**: `scripts/author.ts` (`node scripts/author.ts analyse|fen|puzzles|batch …`):
+  análisis MultiPV en SAN, FEN tras jugadas, búsqueda de puzzles por tema y franja, y órdenes por lotes desde un fichero.
+- Validadas con el motor las referencias del nivel 3: Réti – Tartakower 1910 (Dd8+ y Ag5++ mate en 3), Ed. Lasker –
+  Thomas 1912 (Dxh7+ mate en 7), Lasker – Bauer 1889 (Axh7+ y Axg7 las mejores), Sämisch – Nimzowitsch 1923 (legal;
+  posición final −6 para el blanco), Lucena (Td1+ y el puente Td4/Tb4) y Philidor (Tb6 y Tb1 hacen tablas).
+- Validador: 124/124 sin errores ni avisos; `npm test` (77), `npm run lint` (solo avisos previos) y `npm run build` pasan.
+
+Decisiones:
+- Colle – O'Hanlon 1930 no se usa: en la posición de 12.Axh7+ Stockfish prefiere otras jugadas (no confirma el
+  sacrificio). El sacrificio griego (N3-MED-01) usa dos puzzles CC0 de Lichess donde Axh7+ sí es la mejor.
+- Pitschak – Flohr 1934 (N3-MED-07) no se usa por no tener las jugadas verificadas; la lección repasa el método de
+  pensamiento sobre Lasker – Thomas. Capablanca – Tartakower 1924 solo se cita en un quiz, sin jugadas.
+- Triangulación (N3-FIN-02): no se encontró una posición limpia en la que la triangulación sea la única jugada
+  ganadora; la lección usa una jugada de espera (zugzwang) verificada y explica el triángulo en texto.
+- Pasos estratégicos con `guess` solo donde la jugada temática es la primera o casi del motor (…c5 Francesa,
+  …f5 India de Rey, b4 ataque de minorías, Cf1 Pianissimo, …c5 Caro-Kann), con `exact`; el resto, `quiz`.
+
+Pendiente / para 5d–5e:
+- Revisar las lecciones del nivel 3 en `npm run dev` (no se recorrieron en el navegador).
+- Lagunas de niveles altos sin validar: FEN de Saavedra y Vančura; trampas de aperturas.
+
+## Siguiente: Fase 5d — Nivel 4 (Avanzado)
+Ver `PLAN.md` § Fase 5 y `docs/curriculum.md` § Nivel 4.

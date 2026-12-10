@@ -1,0 +1,56 @@
+{
+  "id": "N3-TAC-02",
+  "title": "Jaque doble",
+  "level": 3,
+  "pillar": "TAC",
+  "summary": "El jaque doble es una descubierta en la que las dos piezas dan jaque a la vez. No se puede tapar dos líneas ni capturar dos piezas con una jugada: la única defensa es mover el rey.",
+  "objectives": [
+    "Distinguir el jaque doble de la descubierta simple.",
+    "Entender por qué solo se responde moviendo el rey.",
+    "Usar el jaque doble para dar mate aunque haya que sacrificar mucho material."
+  ],
+  "puzzleThemes": ["doubleCheck"],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "rnb1kb1r/pp3ppp/2p5/4q3/4n3/3Q4/PPPB1PPP/2KR1BNR w kq - 0 9",
+      "text": "Réti – Tartakower, Viena 1910. Las negras acaban de comerse el caballo de e4 y parecen ir bien: su dama domina el centro. Pero su rey sigue en e8 y la columna d es de las blancas. Fíjate en el alfil de d2: si se mueve, destapa la torre de d1 hacia d8.",
+      "highlights": ["d1", "d2", "e8"]
+    },
+    {
+      "type": "guess",
+      "fen": "rnb1kb1r/pp3ppp/2p5/4q3/4n3/3Q4/PPPB1PPP/2KR1BNR w kq - 0 9",
+      "text": "Juegas con blancas: hay mate en 3. Empieza por un sacrificio de dama que atrae al rey a la columna d.",
+      "solution": ["Qd8+", "Kxd8", "Bg5+", "Kc7", "Bd8#"],
+      "hint": "Después de Dd8+ Rxd8, el alfil de d2 da jaque y destapa la torre a la vez.",
+      "success": "¡La combinación de Réti! Dd8+ Rxd8 Ag5++ es jaque doble (alfil y torre). Si Re8, Td8#; tras Rc7, Ad8# es mate.",
+      "failure": "Dd8+! Rxd8 y Ag5+ da jaque doble: el rey debe moverse y Ad8# remata."
+    },
+    {
+      "type": "explain",
+      "fen": "rnbk1b1r/pp3ppp/2p5/4q3/4n3/8/PPPB1PPP/2KR1BNR w - - 0 10",
+      "text": "En esta posición, Ag5+ ataca al rey con el alfil y, a la vez, con la torre de d1. Las negras podrían tapar la columna d (Cd6 no, el caballo está en e4) o capturar el alfil con la dama, pero cualquiera de esas respuestas deja en pie el otro jaque. Por eso el jaque doble solo se contesta moviendo el rey.",
+      "arrows": ["d2g5", "d1d8"]
+    },
+    {
+      "type": "guess",
+      "fen": "r3r2k/3R4/2p1p1q1/p3Npp1/2P5/1P2b1P1/PB4K1/8 w - - 0 1",
+      "text": "Juegas con blancas. El caballo de e5 tapa la diagonal del alfil de b2 hacia h8. Mate en 2.",
+      "solution": ["Nxg6+", "Kg8", "Rg7#"],
+      "hint": "Al capturar la dama, el caballo da jaque y destapa el alfil.",
+      "success": "¡Mate! Cxg6+ es jaque doble (caballo y alfil): el rey solo puede ir a g8 y Tg7# lo remata.",
+      "failure": "Cxg6+ es jaque doble y gana la dama; después Tg7 es mate."
+    },
+    {
+      "type": "quiz",
+      "text": "Te dan jaque doble. ¿Qué respuestas son posibles?",
+      "options": [
+        "Solo mover el rey.",
+        "Capturar una de las dos piezas que dan jaque.",
+        "Tapar uno de los jaques."
+      ],
+      "answer": 0,
+      "explanation": "Capturar o tapar elimina un jaque, pero el otro sigue. La única jugada legal es mover el rey a una casilla segura; si no la hay, es mate."
+    }
+  ]
+}

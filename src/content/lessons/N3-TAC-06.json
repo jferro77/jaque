@@ -1,0 +1,51 @@
+{
+  "id": "N3-TAC-06",
+  "title": "Séptima fila y peones avanzados",
+  "level": 3,
+  "pillar": "TAC",
+  "summary": "Un peón a una o dos casillas de coronar vale casi tanto como una pieza: obliga al rival a vigilarlo y abre la puerta a sacrificios de desviación. La torre en séptima lo empuja y ataca peones a la vez.",
+  "objectives": [
+    "Calcular sacrificios que eliminan al defensor de la casilla de coronación.",
+    "Ver la coronación como amenaza táctica (incluida la promoción a caballo).",
+    "Usar la torre en séptima fila junto a un peón avanzado."
+  ],
+  "puzzleThemes": ["advancedPawn", "promotion"],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "3rQ3/b4P1k/r4q1p/p4b2/1p3N1p/1B2P2P/PP3P2/2K4R w - - 0 1",
+      "text": "El peón de f7 está a un paso de coronar. Lo frenan la torre de d8 (que vigila g8 y f8 a través de la fila) y el rey. Cuando un peón está tan cerca, pregúntate: ¿qué pieza rival impide la coronación y cómo la quito de en medio?",
+      "highlights": ["f7", "f8", "g8"]
+    },
+    {
+      "type": "guess",
+      "fen": "3rQ3/b4P1k/r4q1p/p4b2/1p3N1p/1B2P2P/PP3P2/2K4R w - - 0 1",
+      "text": "Juegas con blancas. Mate en 2.",
+      "solution": ["Qg8+", "Rxg8", "fxg8=Q#"],
+      "hint": "Ofrece la dama en la casilla de coronación.",
+      "success": "¡Perfecto! Dg8+ obliga a Txg8 y fxg8=D es mate: el peón corona capturando.",
+      "failure": "Dg8+! Txg8 fxg8=D#: la dama se sacrifica para que el peón corone con mate."
+    },
+    {
+      "type": "guess",
+      "fen": "8/5k2/6p1/1p5P/1P3P1P/4R2K/4pr2/8 b - - 0 1",
+      "text": "Juegas con negras. Tu peón de e2 está a un paso. La torre de e3 lo frena. ¿Cómo la desvías?",
+      "solution": ["Rf3+", "Rxf3", "e1=Q"],
+      "hint": "Un jaque que la torre blanca tiene que capturar.",
+      "success": "¡Bien! Tf3+ obliga a Txf3 (si el rey se mueve, Txe3) y el peón corona.",
+      "failure": "Tf3+: la torre blanca deja la columna e para capturar y el peón corona."
+    },
+    {
+      "type": "quiz",
+      "fen": "6k1/1R3ppp/8/8/8/8/5PPP/1r4K1 w - - 0 1",
+      "text": "¿Por qué se dice que una torre en la séptima fila es tan fuerte?",
+      "options": [
+        "Ataca los peones que aún no se han movido y encierra al rey rival en la última fila.",
+        "Porque desde ahí puede coronar.",
+        "Porque protege a su propio rey."
+      ],
+      "answer": 0,
+      "explanation": "Desde la séptima la torre ataca peones que solo pueden defenderse con piezas y corta al rey. Con un peón pasado avanzado, además, apoya su coronación."
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "id": "N3-ANA-02",
+  "title": "Encontrar el momento crítico",
+  "level": 3,
+  "pillar": "ANA",
+  "summary": "Casi todas las partidas se deciden en dos o tres momentos. Aprender a localizarlos (durante la partida y después) es una de las habilidades más rentables: ahí es donde merece la pena gastar tiempo de reloj.",
+  "objectives": [
+    "Reconocer las señales de un momento crítico: cambios de estructura, capturas, sacrificios, decisiones de plan.",
+    "Localizar en el gráfico de evaluación los saltos grandes.",
+    "Gastar más tiempo de reloj en esos momentos."
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "8/1pb1np2/p1p1pk2/8/2N3P1/5P2/PPPK1B2/8 w - - 0 1",
+      "text": "Señales de que estás ante un momento crítico: hay capturas o jaques disponibles, una pieza rival está mal defendida, la estructura de peones va a cambiar para siempre, o hay que elegir un plan. En esta posición, el caballo negro de e7 solo lo defiende el rey… y tu alfil puede dar jaque."
+    },
+    {
+      "type": "guess",
+      "fen": "8/1pb1np2/p1p1pk2/8/2N3P1/5P2/PPPK1B2/8 w - - 0 1",
+      "text": "Juegas con blancas. Es un momento crítico: aprovéchalo.",
+      "solution": ["Bh4+", "Kg6", "Bxe7"],
+      "hint": "Un jaque de alfil que echa al rey de la defensa del caballo.",
+      "success": "¡Bien! Ah4+ y Axe7: el rey tuvo que abandonar al caballo. Una jugada así decide un final; si la dejas pasar, el momento desaparece.",
+      "failure": "Ah4+! El rey se aparta y Axe7 gana una pieza."
+    },
+    {
+      "type": "quiz",
+      "text": "En el gráfico de evaluación de tu partida, ¿dónde están normalmente los momentos críticos?",
+      "options": [
+        "Donde la línea da un salto grande: alguien cometió un error o dejó pasar una oportunidad.",
+        "En las primeras diez jugadas siempre.",
+        "Donde la línea está plana."
+      ],
+      "answer": 0,
+      "explanation": "Un salto indica que la evaluación cambió de golpe. Mira la posición justo ANTES del salto: ahí había que pensar más."
+    },
+    {
+      "type": "quiz",
+      "text": "Durante la partida, ¿cuándo merece la pena gastar mucho tiempo?",
+      "options": [
+        "Cuando la decisión es irreversible (cambio de estructura, sacrificio, cambio de piezas que lleva a un final) o hay táctica en el aire.",
+        "En cada jugada por igual.",
+        "Solo en la apertura."
+      ],
+      "answer": 0,
+      "explanation": "Las jugadas rutinarias se juegan rápido para guardar tiempo para los momentos críticos."
+    }
+  ]
+}

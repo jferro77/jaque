@@ -1,0 +1,55 @@
+{
+  "id": "N3-FIN-09",
+  "title": "La posición de Philidor: defensa en tercera fila",
+  "level": 3,
+  "pillar": "FIN",
+  "summary": "Con torre contra torre y peón, si tu rey está delante del peón, la defensa de Philidor hace tablas: torre en tu tercera fila (la sexta del rival) para impedir que su rey avance; cuando el peón llega a esa fila, la torre se va al fondo y da jaques desde atrás.",
+  "objectives": [
+    "Colocar la torre en la tercera fila para frenar al rey rival.",
+    "Esperar con la torre en esa fila mientras el peón no avance.",
+    "Cuando el peón avance, pasar a dar jaques desde atrás."
+  ],
+  "puzzleThemes": ["rookEndgame"],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "4k3/7R/1r6/5K2/4P3/8/8/8 b - - 0 1",
+      "text": "Posición de Philidor (con negras). Tu rey está delante del peón y tu torre en la sexta fila (la tercera desde tu lado). El rey blanco no puede pasar a la sexta sin recibir jaques. Mientras el peón siga en la cuarta o la quinta, tu torre espera en esa fila.",
+      "highlights": ["b6", "e8"],
+      "orientation": "black"
+    },
+    {
+      "type": "guess",
+      "fen": "4k3/7R/8/4K3/4P3/8/1r6/8 b - - 0 1",
+      "text": "Juegas con negras. Tu torre está mal colocada en la segunda fila. Llévala a la posición de Philidor.",
+      "solution": ["Rb6"],
+      "exact": true,
+      "hint": "La fila que el rey blanco quiere pisar.",
+      "success": "¡Bien! Tb6: el rey blanco ya no puede ir a la sexta fila. Si avanza e5, tu torre seguirá ahí hasta que el peón llegue a e6.",
+      "failure": "Tb6: la torre en la tercera fila corta al rey blanco.",
+      "orientation": "black"
+    },
+    {
+      "type": "guess",
+      "fen": "4k3/7R/1r2P3/4K3/8/8/8/8 b - - 0 1",
+      "text": "El peón ya ha llegado a e6. Ahora el rey blanco no tiene dónde esconderse de los jaques por detrás. ¿Qué haces?",
+      "solution": ["Rb1"],
+      "exact": true,
+      "hint": "Lleva la torre lo más lejos posible del rey blanco.",
+      "success": "¡Exacto! Tb1 y jaques desde atrás: el peón ya no tapa al rey y este no puede acercarse a la torre sin abandonar el peón. Tablas.",
+      "failure": "Tb1: torre al fondo y jaques desde atrás. El peón en e6 ya no protege al rey de los jaques verticales.",
+      "orientation": "black"
+    },
+    {
+      "type": "quiz",
+      "text": "¿Por qué la torre espera en la tercera fila y no se va a dar jaques desde el principio?",
+      "options": [
+        "Porque con el peón en la cuarta o la quinta, el rey blanco se escondería delante de él; cuando el peón llega a la sexta, ese escondite desaparece.",
+        "Porque las torres no pueden dar jaques desde lejos.",
+        "Es indiferente."
+      ],
+      "answer": 0,
+      "explanation": "El orden importa: primero impedir que el rey avance; solo cuando el peón pisa la sexta (y le quita el refugio a su propio rey) empiezan los jaques desde atrás."
+    }
+  ]
+}

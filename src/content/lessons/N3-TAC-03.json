@@ -1,0 +1,63 @@
+{
+  "id": "N3-TAC-03",
+  "title": "Desviación",
+  "level": 3,
+  "pillar": "TAC",
+  "summary": "Cuando una pieza rival tiene una tarea importante (defender otra pieza, una casilla o una fila), la desviación la obliga a abandonarla: le ofreces algo que tiene que capturar o le das un jaque que la aleja.",
+  "objectives": [
+    "Identificar al defensor sobrecargado o clave de la posición.",
+    "Encontrar la jugada forzante que lo aparta de su tarea.",
+    "Aprovechar lo que queda sin defensa."
+  ],
+  "puzzleThemes": [
+    "deflection"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "4kr2/1p6/3P2p1/7p/2P5/5R2/6K1/8 w - - 0 1",
+      "text": "Pregunta clave en la desviación: ¿quién defiende qué? Aquí la torre negra de f8 está atacada por la torre de f3 y solo la defiende el rey de e8. Si el rey tiene que irse, la torre cae. Y el peón de d6 está a un paso de dar jaque.",
+      "highlights": [
+        "e8",
+        "f8"
+      ]
+    },
+    {
+      "type": "guess",
+      "fen": "4kr2/1p6/3P2p1/7p/2P5/5R2/6K1/8 w - - 0 1",
+      "text": "Juegas con blancas. Desvía al rey de la defensa de la torre.",
+      "solution": [
+        "d7+",
+        "Kxd7",
+        "Rxf8"
+      ],
+      "hint": "Un jaque de peón que el rey tiene que capturar (o esquivar).",
+      "success": "¡Desviación! d7+ obliga al rey a ir a d7 o d8, lejos de f8, y Txf8 gana una torre entera a cambio de un peón.",
+      "failure": "d7+: el rey se aparta para comer el peón y la torre de f8 se queda sin defensor."
+    },
+    {
+      "type": "guess",
+      "fen": "5B2/2R5/4pk1p/3bnpp1/8/5PP1/4K3/8 w - - 0 1",
+      "text": "Juegas con blancas. El caballo de e5 solo está defendido por el rey. ¿Cómo lo ganas?",
+      "solution": [
+        "Bg7+",
+        "Kg6",
+        "Bxe5"
+      ],
+      "hint": "Un jaque de alfil que, además, mira hacia e5.",
+      "success": "¡Bien! Ag7+ echa al rey de f6; como el alfil sigue en la gran diagonal, Axe5 se come el caballo sin defensa.",
+      "failure": "Ag7+: el rey tiene que apartarse de f6 y el caballo de e5 se queda colgando."
+    },
+    {
+      "type": "quiz",
+      "text": "¿En qué se diferencian la desviación y la atracción?",
+      "options": [
+        "En la desviación apartas a una pieza de su tarea; en la atracción la obligas a ir a una casilla concreta y mala para ella.",
+        "Son lo mismo con distinto nombre.",
+        "La desviación solo se hace con la dama."
+      ],
+      "answer": 0,
+      "explanation": "Muchas combinaciones mezclan las dos ideas, pero el foco es distinto: en la desviación importa de dónde sale la pieza; en la atracción, a dónde llega."
+    }
+  ]
+}

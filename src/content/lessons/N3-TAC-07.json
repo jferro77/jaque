@@ -1,0 +1,59 @@
+{
+  "id": "N3-TAC-07",
+  "title": "Patrones de mate III: Boden, gancho, cola de milano y charreteras",
+  "level": 3,
+  "pillar": "TAC",
+  "summary": "Cuatro dibujos de mate que conviene reconocer de un vistazo: dos alfiles cruzados (Boden), torre más caballo protegido por peón (gancho), dama pegada al rey con sus propias piezas tapando la salida (cola de milano) y rey flanqueado por dos piezas propias (charreteras).",
+  "objectives": [
+    "Reconocer las cuatro redes de mate y qué piezas hacen falta.",
+    "Ver qué piezas propias del rey le quitan casillas.",
+    "Encontrar el sacrificio que abre el patrón."
+  ],
+  "puzzleThemes": ["bodenMate", "hookMate", "dovetailMate", "epauletteMate", "mateIn3"],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "2kr3r/pp1nqppb/2p1pn2/4B1p1/2BP3P/2N2Q2/PPP2P2/2KR2R1 w - - 0 1",
+      "text": "MATE DE BODEN: dos alfiles en diagonales que se cruzan delante de un rey enrocado largo, con sus propias piezas (torre de d8, caballo de d7) tapándole la salida. Aquí el alfil de e5 ya controla b8 y el de c4 podría llegar a a6 si el peón de b7 se aparta.",
+      "highlights": ["c8", "d8", "d7", "b8"]
+    },
+    {
+      "type": "guess",
+      "fen": "2kr3r/pp1nqppb/2p1pn2/4B1p1/2BP3P/2N2Q2/PPP2P2/2KR2R1 w - - 0 1",
+      "text": "Juegas con blancas. Mate en 2 con el dibujo de Boden.",
+      "solution": ["Qxc6+", "bxc6", "Ba6#"],
+      "hint": "Sacrifica la dama en c6 para mover el peón de b7.",
+      "success": "¡Boden! Dxc6+ bxc6 Aa6#: los dos alfiles se cruzan (a6–c8 y e5–b8) y el rey no tiene escapatoria.",
+      "failure": "Dxc6+! bxc6 Aa6#."
+    },
+    {
+      "type": "guess",
+      "fen": "5k2/1p1R1p2/5Npp/p3P3/5P2/br4PP/6K1/8 w - - 0 1",
+      "text": "MATE DE GANCHO: torre protegida por caballo, caballo protegido por peón. Juegas con blancas: mate en 2.",
+      "solution": ["Rd8+", "Ke7", "Re8#"],
+      "hint": "Primero un jaque de torre en la última fila.",
+      "success": "¡Gancho! Td8+ Re7 Te8#: la torre en e8 la protege el caballo de f6, el caballo lo protege el peón de e5 y el propio peón de f7 tapa la salida.",
+      "failure": "Td8+ Re7 Te8#."
+    },
+    {
+      "type": "guess",
+      "fen": "r2r4/pp5R/5k2/4p1p1/8/P1P1KP2/8/7R w - - 0 1",
+      "text": "Juegas con blancas. Mate en 2 con las dos torres.",
+      "solution": ["R1h6+", "Kf5", "Rf7#"],
+      "hint": "Empieza con el jaque de la torre de h1 en la sexta fila.",
+      "success": "¡Mate! T1h6+ empuja al rey a f5 y Tf7# lo cierra: las torres se reparten la sexta y la séptima filas, y los peones de e5 y g5 le quitan casillas.",
+      "failure": "T1h6+ Rf5 Tf7#."
+    },
+    {
+      "type": "quiz",
+      "text": "En el MATE DE LAS CHARRETERAS el rey está en el borde con una pieza propia a cada lado (como las hombreras de un uniforme). En la COLA DE MILANO la dama da mate pegada al rey en diagonal. ¿Qué tienen en común todos estos patrones?",
+      "options": [
+        "Las propias piezas del rey le quitan las casillas de escape.",
+        "Siempre se necesitan dos torres.",
+        "Solo ocurren con el rey enrocado corto."
+      ],
+      "answer": 0,
+      "explanation": "En casi todos los mates con nombre el rey está bloqueado por sus propios peones o piezas: al atacante le basta con cubrir pocas casillas."
+    }
+  ]
+}

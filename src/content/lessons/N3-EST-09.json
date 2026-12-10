@@ -1,0 +1,55 @@
+{
+  "id": "N3-EST-09",
+  "title": "El peón aislado de dama (introducción)",
+  "level": 3,
+  "pillar": "EST",
+  "summary": "Un peón aislado en d4 (o d5) no tiene peones vecinos que lo protejan. En el medio juego da actividad: casillas avanzadas (e5, c5), columnas semiabiertas y la ruptura d4–d5. En el final suele ser una debilidad. El plan depende de cuántas piezas quedan.",
+  "objectives": [
+    "Reconocer la estructura del peón aislado de dama.",
+    "Con el aislado: buscar actividad y ataque mientras haya piezas.",
+    "Contra el aislado: bloquearlo, cambiar piezas y atacarlo en el final."
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "r1bq1rk1/pp2bppp/2n1p3/3n4/3P4/2NB1N2/PP3PPP/R1BQR1K1 b - - 5 10",
+      "text": "El blanco tiene un peón aislado en d4: no hay peones blancos en las columnas c ni e. Ventajas: controla e5 y c5 (casillas para los caballos), las columnas c y e están semiabiertas y las piezas blancas apuntan al enroque negro. Desventajas: d4 no lo protege ningún peón y la casilla d5, delante de él, es un puesto ideal para una pieza negra.",
+      "highlights": ["d4", "d5", "e5"]
+    },
+    {
+      "type": "quiz",
+      "fen": "r1bq1rk1/pp2bppp/2n1p3/3n4/3P4/2NB1N2/PP3PPP/R1BQR1K1 b - - 5 10",
+      "text": "Juegas con negras contra el aislado. ¿Qué estrategia encaja?",
+      "options": [
+        "Bloquear en d5, cambiar piezas (sobre todo las de ataque blancas) y presionar d4 en el final.",
+        "Atacar al rey blanco con todos los peones.",
+        "Dejar que el blanco juegue d4–d5 cuanto antes."
+      ],
+      "answer": 0,
+      "explanation": "Cada cambio reduce la actividad que compensa el aislado. En el final, d4 será un objetivo fijo.",
+      "orientation": "black"
+    },
+    {
+      "type": "quiz",
+      "text": "Juegas con el aislado. ¿Qué ruptura libera tu posición y suele ser la idea táctica clave?",
+      "options": [
+        "d4–d5, que abre líneas para tus piezas activas.",
+        "a2–a4.",
+        "f2–f4 en todos los casos."
+      ],
+      "answer": 0,
+      "explanation": "Cuando las piezas están bien colocadas, d5 cambia el peón débil y abre diagonales y columnas en el momento justo."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Cuándo es más débil el peón aislado?",
+      "options": [
+        "En el final, con pocas piezas: ya no da actividad y es fácil de atacar.",
+        "En la apertura.",
+        "Nunca es débil."
+      ],
+      "answer": 0,
+      "explanation": "Regla práctica: con muchas piezas, el aislado da dinamismo; con pocas, es una debilidad."
+    }
+  ]
+}

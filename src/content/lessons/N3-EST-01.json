@@ -1,0 +1,54 @@
+{
+  "id": "N3-EST-01",
+  "title": "Desequilibrios: leer la posición",
+  "level": 3,
+  "pillar": "EST",
+  "summary": "Para elegir un plan primero hay que saber qué diferencia tu posición de la del rival. Estas diferencias (desequilibrios) son los puntos de partida de cualquier plan: piezas menores, estructura de peones, espacio, material, columnas abiertas, casillas débiles, desarrollo, iniciativa y seguridad del rey.",
+  "objectives": [
+    "Repasar la lista de desequilibrios en una posición concreta.",
+    "Decidir qué desequilibrios te favorecen y cuáles al rival.",
+    "Elegir un plan que aproveche los tuyos."
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "r2qkbnr/pp1b1ppp/2n1p3/2ppP3/3P4/2P2N2/PP2BPPP/RNBQK2R b KQkq - 4 6",
+      "text": "Francesa del avance. Repasemos la lista: ESPACIO, el blanco tiene más en el flanco de rey gracias al peón de e5. ESTRUCTURA, cadenas de peones enfrentadas (d4–e5 contra d5–e6). PIEZAS MENORES, el alfil negro de casillas claras está encerrado por sus peones. DESARROLLO, igualado. Cada desequilibrio sugiere un plan: el negro presiona d4 (…Db6, …Cge7–f5) y el blanco juega en el flanco de rey."
+    },
+    {
+      "type": "quiz",
+      "fen": "r2qkbnr/pp1b1ppp/2n1p3/2ppP3/3P4/2P2N2/PP2BPPP/RNBQK2R b KQkq - 4 6",
+      "text": "¿Qué desequilibrio favorece claramente a las negras en esta posición?",
+      "options": [
+        "La presión sobre d4, la base de la cadena blanca: el negro puede atacarla con varias piezas.",
+        "Su ventaja de espacio en el flanco de rey.",
+        "Tienen más material."
+      ],
+      "answer": 0,
+      "explanation": "El negro tiene menos espacio pero un objetivo concreto: d4. Su plan sale de ese desequilibrio (…Db6, …Cge7–f5, …cxd4).",
+      "orientation": "black"
+    },
+    {
+      "type": "quiz",
+      "text": "¿Cuál de estos NO es un desequilibrio de la lista?",
+      "options": [
+        "El color de las piezas con que juega cada uno.",
+        "Alfil contra caballo.",
+        "Una columna abierta controlada por un bando."
+      ],
+      "answer": 0,
+      "explanation": "Los desequilibrios son diferencias en el tablero: piezas, peones, casillas, espacio, desarrollo, rey. Jugar con blancas o negras no es un rasgo de la posición."
+    },
+    {
+      "type": "quiz",
+      "text": "Tienes más desarrollo pero el rival tiene la pareja de alfiles. ¿Qué tipo de plan te conviene?",
+      "options": [
+        "Actuar rápido (abrir líneas, atacar) antes de que su ventaja duradera, los alfiles, pese más.",
+        "Cerrar la posición y esperar.",
+        "Cambiar piezas para llegar al final cuanto antes."
+      ],
+      "answer": 0,
+      "explanation": "El desarrollo es una ventaja temporal: se pierde si no se usa. La pareja de alfiles es duradera y crece en el final. Quien tiene la ventaja temporal debe darse prisa."
+    }
+  ]
+}

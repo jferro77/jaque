@@ -1,0 +1,64 @@
+{
+  "id": "N3-FIN-01",
+  "title": "Oposición a distancia",
+  "level": 3,
+  "pillar": "FIN",
+  "summary": "La oposición no solo existe con los reyes frente a frente. Si entre ellos hay un número impar de casillas (3 o 5) en la misma columna y le toca mover al rival, ya tienes la oposición a distancia: cuando se acerquen, será tuya la directa.",
+  "objectives": [
+    "Contar las casillas entre los reyes para saber quién tiene la oposición.",
+    "Tomar la oposición a distancia para llegar primero a las casillas clave.",
+    "Convertir la oposición a distancia en oposición directa al acercarse."
+  ],
+  "puzzleThemes": [
+    "pawnEndgame",
+    "zugzwang"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "3k4/8/2p5/2P2p1p/5P1P/2K5/8/8 w - - 0 1",
+      "text": "Los peones están bloqueados. Las blancas ganan si su rey llega a e5 (y después a f5 o a d6). Las negras quieren impedirlo con su rey. Todo depende de quién tenga la oposición. Regla: reyes en la misma columna con un número IMPAR de casillas entre ellos, y le toca mover al rival = tienes la oposición.",
+      "highlights": [
+        "e5",
+        "d4",
+        "d8"
+      ]
+    },
+    {
+      "type": "guess",
+      "fen": "3k4/8/2p5/2P2p1p/5P1P/2K5/8/8 w - - 0 1",
+      "text": "Juegas con blancas. Toma la oposición a distancia.",
+      "solution": [
+        "Kd4"
+      ],
+      "exact": true,
+      "hint": "Pon tu rey en la columna d con tres casillas entre los dos reyes.",
+      "success": "¡Exacto! Rd4: entre d4 y d8 hay tres casillas (impar) y les toca a las negras. Tras Rd7, Re5 y el rey blanco entra hacia f5. Cualquier otra jugada blanca solo empata.",
+      "failure": "Rd4: con tres casillas entre los reyes y turno negro, la oposición es tuya y el rey entra por e5."
+    },
+    {
+      "type": "guess",
+      "fen": "8/2p5/1p1pk3/1P4p1/2P1P1Pp/4K2P/8/8 w - - 0 1",
+      "text": "Juegas con blancas. Ahora los reyes están más cerca. Gana la oposición y entra.",
+      "solution": [
+        "Kd4",
+        "Kd7",
+        "Kd5"
+      ],
+      "hint": "Primero acerca el rey al centro; luego ponte frente al rey negro.",
+      "success": "¡Bien! Rd4 y, tras Rd7, Rd5 toma la oposición directa: el rey negro tiene que ceder paso y el blanco entra en c6 o e6.",
+      "failure": "Rd4 Rd7 Rd5: oposición directa, y el rey negro debe apartarse."
+    },
+    {
+      "type": "quiz",
+      "text": "Rey blanco en e1, rey negro en e7, le toca mover a las blancas. ¿Quién tiene la oposición?",
+      "options": [
+        "Las negras: hay cinco casillas entre ellos (impar) y les toca a las blancas.",
+        "Las blancas, porque mueven.",
+        "Nadie: están demasiado lejos."
+      ],
+      "answer": 0,
+      "explanation": "Entre e1 y e7 están e2, e3, e4, e5 y e6: cinco casillas. Con número impar, tiene la oposición el bando que NO mueve."
+    }
+  ]
+}

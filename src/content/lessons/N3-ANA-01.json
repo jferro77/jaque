@@ -1,0 +1,52 @@
+{
+  "id": "N3-ANA-01",
+  "title": "Primero tú, luego el motor",
+  "level": 3,
+  "pillar": "ANA",
+  "summary": "Si abres el motor nada más terminar la partida, verás muchos números y aprenderás poco. Primero analiza tú: apunta los momentos críticos, qué planes tenías, qué candidatas viste y cuánto tiempo gastaste. Después compara con el motor.",
+  "objectives": [
+    "Anotar a mano, antes del motor, los momentos críticos de la partida.",
+    "Registrar planes, candidatas y tiempo de reloj en cada momento.",
+    "Comparar tu análisis con el del motor y apuntar las diferencias."
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "text": "Rutina recomendada tras cada partida lenta: 1) Sin motor, repasa la partida y marca 3–5 momentos en los que dudaste o cambió la evaluación. 2) En cada uno, escribe qué pensabas: plan, candidatas, qué temías. 3) Apunta el reloj: ¿pensaste mucho o poco? 4) Solo entonces abre el análisis de la app («Mis partidas») y compara."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Por qué conviene analizar sin motor primero?",
+      "options": [
+        "Porque así descubres cómo piensas y dónde falla tu razonamiento; el motor solo te dice qué jugada era mejor, no por qué no la viste.",
+        "Porque el motor se equivoca a menudo.",
+        "Porque está prohibido usar el motor."
+      ],
+      "answer": 0,
+      "explanation": "El objetivo del análisis es mejorar tu forma de pensar. Si no sabes qué pensabas, el motor no puede corregirlo."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Qué dato es MÁS útil apuntar junto a cada momento crítico?",
+      "options": [
+        "Las candidatas que consideraste y por qué elegiste la jugada.",
+        "La hora del día.",
+        "El nombre de la apertura."
+      ],
+      "answer": 0,
+      "explanation": "Si la buena jugada no estaba entre tus candidatas, el fallo es de visión; si estaba y la descartaste, el fallo es de cálculo o evaluación. Esa diferencia orienta el entrenamiento."
+    },
+    {
+      "type": "quiz",
+      "text": "El motor dice que tu jugada 18 fue un error grave, pero tú pensabas que era buena. ¿Qué haces?",
+      "options": [
+        "Buscar la refutación (la jugada que el motor propone para el rival) y entender qué no viste.",
+        "Ignorarlo: el motor no entiende la posición.",
+        "Apuntar solo «error» y seguir."
+      ],
+      "answer": 0,
+      "explanation": "Juega la línea del motor en el tablero hasta entenderla. Una lección aprendida vale más que diez marcadas en rojo."
+    }
+  ]
+}

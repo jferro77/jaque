@@ -1,0 +1,53 @@
+{
+  "id": "N3-EST-07",
+  "title": "Ventaja de espacio",
+  "level": 3,
+  "pillar": "EST",
+  "summary": "Tener más espacio (peones más avanzados) significa que tus piezas tienen más casillas para maniobrar y las del rival menos. El bando con más espacio evita los cambios; el bando apretado busca cambiar piezas para respirar.",
+  "objectives": [
+    "Medir el espacio por las casillas controladas detrás de tus peones.",
+    "Usar el espacio para maniobrar de un flanco a otro.",
+    "Evitar cambios que alivien al rival cuando tienes más espacio."
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "r1bq1rk1/ppp1npbp/3p1np1/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQ1RK1 w - - 1 9",
+      "text": "Los peones blancos de c4, d5 y e4 controlan casillas del campo negro (c6, e6, d6…). Detrás de ellos las piezas blancas tienen sitio de sobra; las negras están más apretadas. Con más espacio puedes llevar las piezas de un flanco a otro más rápido que el rival.",
+      "highlights": ["c4", "d5", "e4"]
+    },
+    {
+      "type": "quiz",
+      "text": "Tienes ventaja de espacio. El rival ofrece cambiar un par de caballos. En general…",
+      "options": [
+        "…conviene evitar el cambio: con menos piezas, al rival le sobra sitio y su problema desaparece.",
+        "…conviene cambiar: menos piezas, más fácil.",
+        "…da igual."
+      ],
+      "answer": 0,
+      "explanation": "El espacio es valioso mientras haya muchas piezas que necesitan casillas. Cada cambio alivia al bando apretado."
+    },
+    {
+      "type": "quiz",
+      "text": "Estás con poco espacio y las piezas se estorban. ¿Qué dos recursos son típicos?",
+      "options": [
+        "Cambiar piezas y buscar rupturas de peón que ataquen los peones avanzados rivales.",
+        "Esperar sin hacer nada.",
+        "Avanzar todos los peones del enroque."
+      ],
+      "answer": 0,
+      "explanation": "Cambiar quita presión y las rupturas (…f5, …c6, …b5 en la India de Rey, por ejemplo) discuten el espacio del rival."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Qué riesgo tiene una ventaja de espacio muy grande?",
+      "options": [
+        "Los peones avanzados pueden convertirse en objetivos si no se sostienen con piezas.",
+        "Ninguno.",
+        "Que el rey queda ahogado."
+      ],
+      "answer": 0,
+      "explanation": "Cuanto más lejos está un peón, más difícil es defenderlo. Una ventaja de espacio mal sostenida se transforma en debilidades."
+    }
+  ]
+}

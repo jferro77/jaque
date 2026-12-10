@@ -1,0 +1,54 @@
+{
+  "id": "N3-FIN-07",
+  "title": "Torre contra peón",
+  "level": 3,
+  "pillar": "FIN",
+  "summary": "La torre gana contra un peón si el rey del bando fuerte llega a tiempo o si la torre corta al rey rival lejos del peón. Si el peón está avanzado y apoyado por su rey, puede ser tablas. La clave es contar tiempos.",
+  "objectives": [
+    "Cortar al rey rival con la torre por una fila o columna.",
+    "Acercar el propio rey antes de que sea tarde.",
+    "Contar las jugadas que necesitan el peón y tu rey."
+  ],
+  "puzzleThemes": ["rookEndgame"],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "8/8/8/8/1pk5/8/8/R5K1 w - - 0 1",
+      "text": "El peón de b4 está apoyado por su rey. La torre sola no puede ganar contra peón y rey unidos: necesita la ayuda de su rey. El rey blanco está en g1, lejos. Cada tiempo cuenta: ¿quién llega antes, el peón a b1 o el rey blanco a la zona?",
+      "highlights": ["b1", "g1"]
+    },
+    {
+      "type": "guess",
+      "fen": "8/8/8/8/1pk5/8/8/R5K1 w - - 0 1",
+      "text": "Juegas con blancas. ¿Qué haces?",
+      "solution": ["Kf2"],
+      "alsoAccept": ["Kf1"],
+      "hint": "La torre ya hace bien su trabajo desde la primera fila.",
+      "success": "¡Bien! Acerca el rey: Rf2–e1–d1 llega a tiempo de ayudar a la torre y el peón cae. Las jugadas de torre (Ta6, Ta8…) solo empatan.",
+      "failure": "Rf2 (o Rf1): el rey tiene que venir ya. Con la torre sola, el peón y su rey consiguen las tablas."
+    },
+    {
+      "type": "quiz",
+      "fen": "R7/8/8/8/4pk2/8/8/2K5 w - - 0 1",
+      "text": "Peón negro en e4 con su rey en f4; rey blanco en c1. ¿Qué idea ayuda más a la torre?",
+      "options": [
+        "Ponerse detrás o delante del peón (Td8/Te8) y acercar el rey por el lado contrario al rey rival.",
+        "Dar jaques sin parar desde lejos.",
+        "Llevar la torre a la columna a."
+      ],
+      "answer": 0,
+      "explanation": "La torre frena el peón desde atrás o delante; el rey blanco se acerca por d1–e2 y, como el rey negro está al otro lado, el peón cae."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Qué significa «cortar al rey» con la torre?",
+      "options": [
+        "Colocar la torre en una fila o columna que el rey rival no puede cruzar, para separarlo de su peón o de la zona importante.",
+        "Dar jaque al rey.",
+        "Capturar el peón que protege al rey."
+      ],
+      "answer": 0,
+      "explanation": "Una torre en la columna d, por ejemplo, impide que un rey en la columna f llegue a ayudar a un peón en la b. Cortar es la mitad del trabajo en casi todos los finales de torre."
+    }
+  ]
+}

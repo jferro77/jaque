@@ -1,0 +1,52 @@
+{
+  "id": "N3-MED-03",
+  "title": "Bloqueo y zugzwang en el medio juego",
+  "level": 3,
+  "pillar": "MED",
+  "summary": "El zugzwang no es solo cosa de finales. Si inmovilizas al rival (bloqueando sus peones y ocupando sus casillas), puede llegar un momento en que cualquier jugada suya empeore la posición. La partida modelo es Sämisch – Nimzowitsch, Copenhague 1923.",
+  "objectives": [
+    "Restringir las piezas rivales hasta que no tengan jugadas útiles.",
+    "Ocupar las casillas clave y la columna abierta con varias piezas.",
+    "Reconocer el zugzwang con muchas piezas en el tablero."
+  ],
+  "puzzleThemes": ["zugzwang"],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "r4rk1/3q2pp/p2bp3/1b1p1p1n/1p1P4/6PP/PP1BPPBK/1NRQ2R1 w - - 4 20",
+      "text": "Sämisch (blancas) – Nimzowitsch (negras), Copenhague 1923. Las piezas negras están activas y las blancas apretadas: el caballo de b1 no tiene casillas, el alfil de g2 está tapado y la torre de g1 defiende. Nimzowitsch va a cerrar todavía más el cerco.",
+      "orientation": "black"
+    },
+    {
+      "type": "demo",
+      "fen": "r4rk1/3q2pp/p2bp3/1b1p1p1n/1p1P4/6PP/PP1BPPBK/1NRQ2R1 w - - 4 20",
+      "text": "El final de la partida. Observa cómo las negras sacrifican un caballo para invadir por la columna f.",
+      "moves": ["e4", "fxe4", "Qxh5", "Rxf2", "Qg5", "Raf8", "Kh1", "R8f5", "Qe3", "Bd3", "Rce1", "h6"],
+      "notes": ["", "", "El blanco gana una pieza…", "…pero la torre entra en la segunda fila.", "", "Las dos torres sobre f2.", "", "", "", "", "", "¡La jugada de espera! El blanco ya no tiene jugadas que no pierdan material."],
+      "orientation": "black"
+    },
+    {
+      "type": "quiz",
+      "fen": "6k1/3q2p1/p2bp2p/3p1r2/1p1Pp3/3bQ1PP/PP1B1rB1/1N2R1RK w - - 0 26",
+      "text": "Posición final: el blanco tiene una pieza más y le toca mover. ¿Por qué abandonó?",
+      "options": [
+        "Está en zugzwang: casi cualquier jugada de pieza deja caer material o permite …Txh2+/…Tf1; y las de peón también debilitan.",
+        "Porque le dan mate en una.",
+        "Porque perdió por tiempo."
+      ],
+      "answer": 0,
+      "explanation": "Todas las piezas blancas están atadas: la dama defiende g1 y e1, el alfil de d2 y el caballo no tienen casillas, el rey no puede moverse. Con casi todo el material en el tablero, el blanco no tiene jugadas útiles."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Qué método lleva a un zugzwang en el medio juego?",
+      "options": [
+        "Restringir primero (bloquear peones, quitar casillas a las piezas) y después esperar con jugadas útiles hasta que el rival se quede sin ellas.",
+        "Cambiar todas las piezas.",
+        "Atacar al rey con los peones."
+      ],
+      "answer": 0,
+      "explanation": "Nimzowitsch lo llamaba juego de restricción: antes de atacar, quítale al rival sus jugadas buenas."
+    }
+  ]
+}

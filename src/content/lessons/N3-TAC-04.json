@@ -1,0 +1,103 @@
+{
+  "id": "N3-TAC-04",
+  "title": "Atracción: el imán",
+  "level": 3,
+  "pillar": "TAC",
+  "summary": "La atracción obliga a una pieza rival, muchas veces al rey, a ir a una casilla donde sufrirá un jaque, una horquilla o un mate. Casi siempre empieza con un sacrificio que el rival no puede rechazar.",
+  "objectives": [
+    "Buscar la casilla mala a la que quieres llevar al rey o a una pieza.",
+    "Encontrar el sacrificio que la atrae allí.",
+    "Calcular la continuación hasta el final antes de sacrificar."
+  ],
+  "puzzleThemes": [
+    "attraction",
+    "exposedKing"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "rn3rk1/pbppq1pp/1p2pb2/4N2Q/3PN3/3B4/PPP2PPP/R3K2R w KQ - 6 11",
+      "text": "Edward Lasker – Thomas, Londres 1912. Las blancas tienen todas sus piezas apuntando al rey negro: dama en h5, caballos en e4 y e5, alfil en d3. Solo el peón de h7 protege al rey. ¿Y si el rey tuviera que salir de su refugio?",
+      "highlights": [
+        "h7",
+        "g8"
+      ]
+    },
+    {
+      "type": "guess",
+      "fen": "rn3rk1/pbppq1pp/1p2pb2/4N2Q/3PN3/3B4/PPP2PPP/R3K2R w KQ - 6 11",
+      "text": "Juegas con blancas. Atrae al rey fuera de su casa con el sacrificio más grande posible.",
+      "solution": [
+        "Qxh7+"
+      ],
+      "hint": "La dama se entrega en h7.",
+      "success": "¡El famoso sacrificio! Dxh7+ Rxh7 y empieza una caza del rey por todo el tablero.",
+      "failure": "Dxh7+!! Rxh7: el rey sale a h7 y los caballos y peones lo persiguen hasta el mate."
+    },
+    {
+      "type": "demo",
+      "fen": "rn3rk1/pbppq1pp/1p2pb2/4N2Q/3PN3/3B4/PPP2PPP/R3K2R w KQ - 6 11",
+      "moves": [
+        "Qxh7+",
+        "Kxh7",
+        "Nxf6+",
+        "Kh6",
+        "Neg4+",
+        "Kg5",
+        "h4+",
+        "Kf4",
+        "g3+",
+        "Kf3",
+        "Be2+",
+        "Kg2",
+        "Rh2+",
+        "Kg1",
+        "Kd2#"
+      ],
+      "notes": [
+        "El sacrificio de atracción.",
+        "Forzado.",
+        "Jaque doble (caballo y alfil de d3).",
+        "",
+        "Cada jaque empuja al rey hacia delante.",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "El rey negro ha llegado a g1, en casa de las blancas.",
+        "Mate con el enroque largo... o con Rd2, como en la partida. El rey blanco da el último golpe."
+      ],
+      "text": "La caza completa. Avanza jugada a jugada: cada jaque saca al rey un poco más de su refugio."
+    },
+    {
+      "type": "guess",
+      "fen": "5rk1/pp2n1p1/4p2p/4P1NQ/8/Pb1q2P1/6PP/5R1K w - - 0 1",
+      "text": "Juegas con blancas. Mate en 2: atrae al rey a la casilla donde lo espera la dama.",
+      "solution": [
+        "Rxf8+",
+        "Kxf8",
+        "Qf7#"
+      ],
+      "hint": "Cambia en f8 para que el rey tenga que capturar.",
+      "success": "¡Bien! Txf8+ Rxf8 y Df7# (protegida por el caballo de g5).",
+      "failure": "Txf8+ Rxf8 Df7#: el rey, atraído a f8, no tiene salida."
+    },
+    {
+      "type": "guess",
+      "fen": "1r3rk1/1p4bR/p1np1qQ1/3bp3/8/5N2/PP3PP1/1B2R1K1 w - - 0 1",
+      "text": "Juegas con blancas. Mate en 2.",
+      "solution": [
+        "Rh8+",
+        "Kxh8",
+        "Qh7#"
+      ],
+      "hint": "La torre se ofrece en h8.",
+      "success": "¡Imán! Th8+ Rxh8 y Dh7# con el apoyo del alfil de b1.",
+      "failure": "Th8+! Rxh8 Dh7#: el rey, atraído a h8, recibe mate en h7."
+    }
+  ]
+}

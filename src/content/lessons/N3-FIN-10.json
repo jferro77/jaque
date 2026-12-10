@@ -1,0 +1,63 @@
+{
+  "id": "N3-FIN-10",
+  "title": "Torre activa y torre detrás del pasado",
+  "level": 3,
+  "pillar": "FIN",
+  "summary": "Dos principios prácticos de los finales de torres: la torre activa (que ataca peones o corta al rey) vale más que la pasiva que solo defiende, y la torre se coloca DETRÁS de los peones pasados, tanto propios como rivales.",
+  "objectives": [
+    "Preferir la actividad de la torre aunque cueste un peón.",
+    "Colocar la torre detrás del peón pasado propio para empujarlo.",
+    "Colocar la torre detrás del pasado rival para frenarlo sin quedar pasiva."
+  ],
+  "puzzleThemes": [
+    "rookEndgame"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "r5k1/5ppp/8/8/P7/8/5PPP/3R2K1 w - - 0 1",
+      "text": "Las blancas tienen un peón pasado en a4. La torre negra está DELANTE de él: lo frena, pero queda pasiva. La blanca debe ir DETRÁS del peón: desde a1, cada paso del peón alarga el radio de la torre, mientras la torre negra tiene cada vez menos espacio.",
+      "highlights": [
+        "a4",
+        "a8",
+        "a1"
+      ]
+    },
+    {
+      "type": "guess",
+      "fen": "r5k1/5ppp/8/8/P7/8/5PPP/3R2K1 w - - 0 1",
+      "text": "Juegas con blancas. Avanza el pasado y coloca tu torre detrás de él.",
+      "solution": [
+        "a5",
+        "Kf8",
+        "Ra1"
+      ],
+      "exact": true,
+      "hint": "Primero el peón, luego la torre a la columna a.",
+      "success": "¡Bien! a5 y Ta1: la torre empuja desde atrás y la negra queda atada a a8. Mientras tanto, tu rey podrá ir a por los peones del flanco de rey.",
+      "failure": "a5 y Ta1: torre detrás del pasado."
+    },
+    {
+      "type": "quiz",
+      "text": "Capablanca, en su famosa partida contra Tartakower (Nueva York, 1924), entregó peones para meter la torre en la séptima y activar el rey. ¿Qué principio ilustra?",
+      "options": [
+        "En los finales de torres, la actividad de las piezas vale a menudo más que un peón.",
+        "Que conviene cambiar torres cuanto antes.",
+        "Que el rey debe quedarse en la primera fila."
+      ],
+      "answer": 0,
+      "explanation": "Una torre activa ata a las piezas rivales y amenaza peones; una pasiva solo defiende. Muchos finales de torres se ganan o se salvan por la actividad, no por el material."
+    },
+    {
+      "type": "quiz",
+      "text": "El rival tiene un pasado en la columna d. ¿Dónde pones tu torre?",
+      "options": [
+        "Detrás del peón: si el peón negro baja hacia d1, tu torre va a d8. Cuanto más avance, más espacio tendrá tu torre.",
+        "Justo delante del peón, siempre.",
+        "En la séptima fila, ignorando el peón."
+      ],
+      "answer": 0,
+      "explanation": "Detrás del pasado rival, tu torre lo frena y a la vez gana actividad a medida que avanza. Delante, la torre se vuelve pasiva y el rey rival puede apoyarse en ella."
+    }
+  ]
+}

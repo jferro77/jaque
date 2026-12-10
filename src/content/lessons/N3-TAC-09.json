@@ -1,0 +1,91 @@
+{
+  "id": "N3-TAC-09",
+  "title": "Bloque mixto: encuentra el motivo",
+  "level": 3,
+  "pillar": "TAC",
+  "summary": "En las partidas nadie te avisa de que hay una horquilla o una descubierta. En este bloque los ejercicios vienen sin etiqueta: antes de mover, nombra el motivo y después calcula.",
+  "objectives": [
+    "Reconocer el motivo táctico sin pista previa.",
+    "Repasar jaques, capturas y amenazas en cada posición.",
+    "Empezar tu primer ciclo de repetición tipo Woodpecker con este nivel."
+  ],
+  "puzzleThemes": [
+    "fork",
+    "discoveredAttack",
+    "deflection",
+    "attraction",
+    "long"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "rnbqk1nr/p2p1pp1/2p4p/1pb1p3/2B1P3/2NP1N2/PPP2PPP/R1BQK2R w KQkq - 0 1",
+      "text": "Método para cada ejercicio: 1) mira todos los jaques, capturas y amenazas de los dos bandos; 2) pregúntate qué piezas rivales están mal defendidas o mal colocadas (rey expuesto, pieza sin defensa, piezas alineadas); 3) ponle nombre al motivo; 4) calcula hasta el final antes de mover."
+    },
+    {
+      "type": "guess",
+      "fen": "rnbqk1nr/p2p1pp1/2p4p/1pb1p3/2B1P3/2NP1N2/PPP2PPP/R1BQK2R w KQkq - 0 1",
+      "text": "Juegas con blancas. El rey negro sigue en el centro: castígalo.",
+      "solution": [
+        "Bxf7+",
+        "Kxf7",
+        "Nxe5+"
+      ],
+      "hint": "f7 solo lo defiende el rey.",
+      "success": "Atracción: Axf7+ Rxf7 Cxe5+. El rey, atraído a f7, recibe un jaque de caballo; tienes dos peones por la pieza y el rey negro queda al descubierto ante Dh5+ y compañía.",
+      "failure": "Axf7+! Rxf7 Cxe5+: el rey sale de su casa y queda expuesto."
+    },
+    {
+      "type": "guess",
+      "fen": "2r4r/2q1kpb1/p2pp3/6P1/bp1NP2p/3n4/PPP2Q1P/1K1R1R2 w - - 0 1",
+      "text": "Juegas con blancas. Mate en 2.",
+      "solution": [
+        "Qxf7+",
+        "Kd8",
+        "Nxe6#"
+      ],
+      "hint": "El peón de f7 es la llave.",
+      "success": "Dxf7+ Rd8 Cxe6#: el caballo da jaque desde e6 y la dama de f7 cierra e8 y e7.",
+      "failure": "Dxf7+ Rd8 Cxe6#."
+    },
+    {
+      "type": "guess",
+      "fen": "2r5/1p1bkppp/p2bp3/4q3/2R5/2Q1B3/P3BPPP/2K1R3 b - - 0 1",
+      "text": "Juegas con negras. Gana material.",
+      "solution": [
+        "Qxc3+",
+        "Rxc3",
+        "Rxc3+"
+      ],
+      "hint": "Tus dos piezas en la columna c trabajan juntas.",
+      "success": "Rayos X: Dxc3+ Txc3 Txc3+ y ganas una torre con jaque.",
+      "failure": "Dxc3+ Txc3 Txc3+: la torre de c8 ve a través de la columna."
+    },
+    {
+      "type": "guess",
+      "fen": "r4rk1/pp3ppp/3p4/n2Np3/3bP3/5B2/PPP5/2K2R1R w - - 0 1",
+      "text": "Juegas con blancas. Mate en 3.",
+      "solution": [
+        "Ne7+",
+        "Kh8",
+        "Rxh7+",
+        "Kxh7",
+        "Rh1#"
+      ],
+      "hint": "Primero un jaque de caballo que encierra al rey.",
+      "success": "Mate de Anastasia: Ce7+ Rh8 Txh7+! Rxh7 Th1#. El caballo de e7 quita g6 y g8.",
+      "failure": "Ce7+ Rh8 Txh7+ Rxh7 Th1#."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Qué es un ciclo Woodpecker?",
+      "options": [
+        "Resolver el mismo conjunto fijo de ejercicios varias veces, cada vez más rápido, para automatizar los patrones.",
+        "Resolver ejercicios siempre nuevos.",
+        "Jugar partidas rápidas sin pensar."
+      ],
+      "answer": 0,
+      "explanation": "Repetir los mismos ejercicios convierte el cálculo en reconocimiento: en la partida el patrón salta a la vista. Las tarjetas de repaso de la app hacen algo parecido."
+    }
+  ]
+}

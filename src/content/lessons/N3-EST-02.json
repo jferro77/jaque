@@ -1,0 +1,54 @@
+{
+  "id": "N3-EST-02",
+  "title": "Puestos avanzados",
+  "level": 3,
+  "pillar": "EST",
+  "summary": "Un puesto avanzado es una casilla en el campo rival que ningún peón contrario puede atacar ya, idealmente protegida por un peón propio. Un caballo instalado allí es una pieza magnífica: no se le puede echar y controla casillas clave.",
+  "objectives": [
+    "Detectar casillas que los peones rivales ya no pueden atacar.",
+    "Llevar una pieza (sobre todo un caballo) a ocuparla.",
+    "Cambiar las piezas rivales que podrían disputar esa casilla."
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "rnbq1rk1/1p2bppp/p2p1n2/4p3/4P3/1NN5/PPP1BPPP/R1BQ1RK1 w - - 4 9",
+      "text": "Estructura típica de la Siciliana Najdorf con …e5. Las negras ya no tienen peón en la columna c ni en la e de cara a d5: la casilla d5 no puede ser atacada por ningún peón negro. Es un PUESTO AVANZADO para las blancas. El negro solo puede defenderla con piezas (el caballo de f6, el alfil de casillas claras).",
+      "highlights": ["d5"]
+    },
+    {
+      "type": "quiz",
+      "fen": "rnbq1rk1/1p2bppp/p2p1n2/4p3/4P3/1NN5/PPP1BPPP/R1BQ1RK1 w - - 4 9",
+      "text": "¿Qué plan encaja con el puesto avanzado de d5?",
+      "options": [
+        "Cambiar el caballo de f6 (por ejemplo con Ag5xf6) y llevar un caballo a d5.",
+        "Jugar c4–c5 para abrir la columna c.",
+        "Avanzar e4–e5 cuanto antes."
+      ],
+      "answer": 0,
+      "explanation": "Primero se eliminan los defensores de la casilla, luego se ocupa con un caballo. Avanzar e5 regalaría la casilla d5 y abriría el juego del negro."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Por qué el caballo es la pieza ideal para un puesto avanzado?",
+      "options": [
+        "Porque necesita casillas cercanas al enemigo para ser útil y desde un puesto fijo controla muchas casillas importantes sin poder ser expulsado.",
+        "Porque es la pieza que más vale.",
+        "Porque las torres no pueden ocupar casillas centrales."
+      ],
+      "answer": 0,
+      "explanation": "Un alfil o una torre trabajan bien desde lejos; el caballo, en cambio, rinde al máximo cuando está anclado cerca del campo rival."
+    },
+    {
+      "type": "quiz",
+      "text": "Una casilla del campo rival está protegida por tu peón, pero el rival aún puede atacarla con un peón dentro de dos jugadas. ¿Es ya un puesto avanzado?",
+      "options": [
+        "No del todo: si un peón rival puede echar a tu pieza, el puesto es provisional.",
+        "Sí, siempre que tu peón la proteja.",
+        "Solo si hay un caballo encima."
+      ],
+      "answer": 0,
+      "explanation": "La condición clave es que ningún peón rival pueda atacarla. Si puede, la pieza será expulsada (aunque a veces ese avance crea otras debilidades)."
+    }
+  ]
+}

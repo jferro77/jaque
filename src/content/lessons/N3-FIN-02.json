@@ -1,0 +1,73 @@
+{
+  "id": "N3-FIN-02",
+  "title": "Triangulación y jugadas de espera",
+  "level": 3,
+  "pillar": "FIN",
+  "summary": "En muchos finales de peones gana quien NO tiene que mover (zugzwang). Si llegas a la posición buena pero te toca a ti, necesitas perder un tiempo: con una jugada de peón de reserva o dando un rodeo en triángulo con el rey mientras el rival no puede imitarte.",
+  "objectives": [
+    "Reconocer posiciones de zugzwang mutuo: la gana quien no mueve.",
+    "Usar una jugada de peón de reserva para pasar el turno.",
+    "Conocer la triangulación: el rey vuelve a la misma casilla en tres jugadas y el rival, con menos espacio, no puede hacer lo mismo."
+  ],
+  "puzzleThemes": [
+    "zugzwang",
+    "pawnEndgame"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "8/p7/1p3k2/1Pp2p1p/P1P2K2/5P1P/8/8 w - - 0 1",
+      "text": "Si el rey negro tuviera que apartarse, el blanco entraría en g5 y se comería los peones del flanco de rey. Pero le toca a las blancas. La solución es una jugada de ESPERA: un movimiento que no estropea nada y pasa el turno al rival.",
+      "highlights": [
+        "g5",
+        "f4",
+        "f6"
+      ]
+    },
+    {
+      "type": "guess",
+      "fen": "8/p7/1p3k2/1Pp2p1p/P1P2K2/5P1P/8/8 w - - 0 1",
+      "text": "Juegas con blancas. Pasa el turno y prepara la entrada del rey.",
+      "solution": [
+        "h4",
+        "Ke6",
+        "Kg5"
+      ],
+      "hint": "Un peón que, además, fija el de h5.",
+      "success": "¡Bien! h4 es la jugada de espera: el rey negro tiene que moverse y Rg5 entra para comer h5 y f5.",
+      "failure": "h4: el rey negro debe moverse (zugzwang) y Rg5 gana los peones."
+    },
+    {
+      "type": "explain",
+      "fen": "8/8/3k4/8/3K4/8/8/8 w - - 0 1",
+      "text": "Cuando no te quedan jugadas de peón, usa el rey. TRIANGULACIÓN: si tu rey tiene espacio para moverse en un triángulo de tres casillas (por ejemplo d4–c4–c3–d4 o d5–c5–c4–d5) y el rey rival solo puede ir y volver entre dos, al cabo de tres jugadas estás en la misma posición pero le toca a él. Has «perdido» un tiempo a propósito.",
+      "highlights": [
+        "d4",
+        "c4",
+        "c3"
+      ]
+    },
+    {
+      "type": "quiz",
+      "text": "¿Qué significa zugzwang?",
+      "options": [
+        "Que cualquier jugada empeora la posición del bando que mueve, aunque no mover sería bueno.",
+        "Que el rey está en jaque.",
+        "Que la posición es tablas."
+      ],
+      "answer": 0,
+      "explanation": "Es palabra alemana: «obligación de mover». En los finales de peones es el arma principal, porque no hay jugadas de espera con piezas."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Por qué es importante NO gastar los peones de reserva demasiado pronto en un final de peones?",
+      "options": [
+        "Porque pueden hacer falta como jugadas de espera para ganar la oposición o forzar el zugzwang.",
+        "Porque los peones adelantados se pierden siempre.",
+        "No importa: siempre se pueden mover después."
+      ],
+      "answer": 0,
+      "explanation": "Un peón que todavía puede avanzar una o dos casillas es un tiempo guardado en el bolsillo. Muchas veces decide la partida."
+    }
+  ]
+}

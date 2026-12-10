@@ -1,0 +1,55 @@
+{
+  "id": "N3-MED-05",
+  "title": "Planes de la Caro-Kann Clásica",
+  "level": 3,
+  "pillar": "MED",
+  "summary": "En la Caro-Kann Clásica (3.Cc3 dxe4 4.Cxe4 Af5) el negro saca su alfil fuera de la cadena antes de jugar …e6. El blanco gana espacio con h4–h5 y a menudo enroca largo. El negro contesta con las rupturas …c5 o …e5 y busca actividad sin debilitarse.",
+  "objectives": [
+    "Entender por qué el alfil sale a f5 antes de …e6.",
+    "Conocer el plan blanco: h4–h5, Ad3 para cambiar alfiles, enroque largo.",
+    "Usar las rupturas …c5 y …e5 para liberar el juego negro."
+  ],
+  "steps": [
+    {
+      "type": "demo",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "text": "La línea principal, jugada a jugada.",
+      "moves": ["e4", "c6", "d4", "d5", "Nc3", "dxe4", "Nxe4", "Bf5", "Ng3", "Bg6", "h4", "h6", "Nf3", "Nd7", "h5", "Bh7", "Bd3", "Bxd3", "Qxd3", "e6", "Bd2", "Ngf6", "O-O-O", "Be7"],
+      "notes": ["", "", "", "", "", "", "", "El alfil sale antes de …e6: así no queda encerrado como en la Francesa.", "El caballo ataca al alfil y gana tiempo.", "", "h4–h5 gana espacio y amenaza encerrar al alfil.", "", "", "", "", "", "El blanco cambia el alfil activo del negro.", "", "", "", "", "", "Enroque largo: el blanco apunta al flanco de rey con el peón de h5.", "La posición típica."],
+      "orientation": "black"
+    },
+    {
+      "type": "guess",
+      "fen": "r2qk2r/pp1nbpp1/2p1pn1p/7P/3P4/3Q1NN1/PPPB1PP1/2KR3R b kq - 4 13",
+      "text": "Juegas con negras. Golpea el centro blanco con la ruptura del flanco de dama.",
+      "solution": ["c5"],
+      "exact": true,
+      "hint": "El peón que ya está en c6 avanza una casilla.",
+      "success": "¡Bien! …c5 ataca d4 y abre la columna c, justo donde está el rey blanco enrocado largo.",
+      "failure": "…c5: ruptura contra d4 y juego contra el rey blanco en el flanco de dama.",
+      "orientation": "black"
+    },
+    {
+      "type": "quiz",
+      "text": "¿Por qué el peón blanco de h5 es a la vez una ventaja y un objetivo?",
+      "options": [
+        "Gana espacio y fija g6, pero está lejos de casa y en el final puede convertirse en un peón débil.",
+        "Solo es una ventaja.",
+        "Solo es una debilidad."
+      ],
+      "answer": 0,
+      "explanation": "Típico de la Caro-Kann: el blanco tiene espacio; el negro, una estructura sólida. Si el negro llega a un final sano, h5 puede caer."
+    },
+    {
+      "type": "quiz",
+      "text": "Si el blanco enroca largo, ¿dónde busca juego el negro?",
+      "options": [
+        "En el flanco de dama, con …c5, …Da5 o …b5, contra el rey blanco.",
+        "En el flanco de rey, avanzando …g5.",
+        "En ningún sitio: defiende y espera."
+      ],
+      "answer": 0,
+      "explanation": "Con enroques opuestos o un rey en c1, las rupturas negras del flanco de dama ganan fuerza."
+    }
+  ]
+}

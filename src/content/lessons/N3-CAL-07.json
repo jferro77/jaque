@@ -1,0 +1,58 @@
+{
+  "id": "N3-CAL-07",
+  "title": "Ciclo Woodpecker I",
+  "level": 3,
+  "pillar": "CAL",
+  "summary": "El método Woodpecker consiste en resolver un conjunto fijo de ejercicios varias veces seguidas, cada ciclo en menos tiempo. La primera vuelta es cálculo; las siguientes se convierten en reconocimiento de patrones. Aquí tienes un minibloque para tu primer ciclo.",
+  "objectives": [
+    "Resolver un conjunto fijo de ejercicios en dos ciclos, el segundo más rápido.",
+    "Notar cómo los patrones se reconocen antes que la solución concreta.",
+    "Planificar ciclos propios con los puzzles de la app."
+  ],
+  "puzzleThemes": ["mateIn2", "attraction", "sacrifice"],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "2r1kr2/pp1b1pQ1/4pB1R/8/8/5N2/1P3qPP/4n2K w - - 0 1",
+      "text": "Ciclo 1: resuelve los tres ejercicios siguientes con calma, calculando cada variante. Ciclo 2: vuelve a hacer la lección mañana e intenta resolverlos de un vistazo. Si en el segundo ciclo «ves» la solución antes de calcularla, el patrón ya es tuyo."
+    },
+    {
+      "type": "guess",
+      "fen": "2r1kr2/pp1b1pQ1/4pB1R/8/8/5N2/1P3qPP/4n2K w - - 0 1",
+      "text": "Ejercicio 1. Juegas con blancas: mate en 2.",
+      "solution": ["Qxf8+", "Kxf8", "Rh8#"],
+      "hint": "La dama se entrega para atraer al rey.",
+      "success": "Atracción: Dxf8+ Rxf8 Th8#, con el alfil de f6 cubriendo g7 (mate de Pillsbury).",
+      "failure": "Dxf8+ Rxf8 Th8#."
+    },
+    {
+      "type": "guess",
+      "fen": "r4r1k/1p2Nppp/p1b5/5p2/PP5Q/4PR2/2q3PP/R5K1 w - - 0 1",
+      "text": "Ejercicio 2. Juegas con blancas: mate en 2.",
+      "solution": ["Qxh7+", "Kxh7", "Rh3#"],
+      "hint": "El caballo de e7 ya quita g8 y g6.",
+      "success": "Mate de Anastasia: Dxh7+ Rxh7 Th3#.",
+      "failure": "Dxh7+ Rxh7 Th3#."
+    },
+    {
+      "type": "guess",
+      "fen": "6rk/5Qp1/6p1/1R6/p1P1p2P/4P1K1/5PP1/6qr w - - 0 1",
+      "text": "Ejercicio 3. Juegas con blancas: mate en 2.",
+      "solution": ["Rh5+", "gxh5", "Qxh5#"],
+      "hint": "La torre se ofrece en la columna h.",
+      "success": "Desviación: Th5+ gxh5 Dxh5#, la dama llega por la columna abierta.",
+      "failure": "Th5+ gxh5 Dxh5#."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Cuál es la clave del método Woodpecker?",
+      "options": [
+        "Repetir el MISMO conjunto de ejercicios en ciclos cada vez más cortos.",
+        "Hacer muchos ejercicios distintos cada día.",
+        "Resolver solo ejercicios muy difíciles."
+      ],
+      "answer": 0,
+      "explanation": "La repetición fija los patrones en la memoria. Haz un primer ciclo con calma (por ejemplo, 50 puzzles de tu franja) y repítelo en la mitad de tiempo."
+    }
+  ]
+}

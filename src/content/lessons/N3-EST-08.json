@@ -1,0 +1,53 @@
+{
+  "id": "N3-EST-08",
+  "title": "La pareja de alfiles",
+  "level": 3,
+  "pillar": "EST",
+  "summary": "Dos alfiles juntos controlan casillas de los dos colores y, en posiciones abiertas, son más fuertes que alfil y caballo o dos caballos. Si tienes la pareja, abre la posición; si la tiene el rival, mantenla cerrada.",
+  "objectives": [
+    "Valorar la pareja de alfiles como ventaja duradera.",
+    "Abrir la posición (cambios de peones) cuando tienes los dos alfiles.",
+    "Mantener la posición cerrada y buscar casillas fijas para los caballos cuando la tiene el rival."
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "4k3/pp3ppp/2n1pn2/8/8/2B1PB2/PP3PPP/4K3 w - - 0 1",
+      "text": "Las blancas tienen los dos alfiles contra dos caballos en una posición abierta. Los alfiles barren las diagonales de lado a lado; los caballos tardan varias jugadas en cruzar el tablero. Con peones en ambos flancos y pocas casillas fijas para los caballos, los alfiles mandan.",
+      "highlights": ["c3", "f3"]
+    },
+    {
+      "type": "quiz",
+      "text": "Tienes la pareja de alfiles en una posición todavía cerrada. ¿Qué plan general sigues?",
+      "options": [
+        "Preparar rupturas de peón que abran diagonales y cambien peones.",
+        "Cerrar aún más la posición avanzando peones.",
+        "Cambiar uno de los alfiles cuanto antes."
+      ],
+      "answer": 0,
+      "explanation": "Los alfiles necesitan líneas abiertas. Cada cambio de peones les da más alcance."
+    },
+    {
+      "type": "quiz",
+      "text": "El rival tiene los dos alfiles y tú dos caballos. ¿Qué te conviene?",
+      "options": [
+        "Mantener la posición cerrada y fijar casillas para tus caballos, o cambiar uno de sus alfiles.",
+        "Abrir la posición para que todos jueguen.",
+        "Cambiar tus caballos por sus peones."
+      ],
+      "answer": 0,
+      "explanation": "En posiciones cerradas los caballos saltan por encima de los peones y los alfiles chocan contra ellos. Si consigues cambiar un alfil, la ventaja desaparece."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Por qué la pareja de alfiles se considera una ventaja «duradera»?",
+      "options": [
+        "Porque no desaparece con el tiempo: suele crecer al simplificarse la posición y llegar al final.",
+        "Porque los alfiles no pueden ser capturados.",
+        "Porque siempre da ataque al rey."
+      ],
+      "answer": 0,
+      "explanation": "A diferencia de una ventaja de desarrollo, la pareja de alfiles sigue ahí jugada tras jugada. En los finales abiertos es especialmente fuerte."
+    }
+  ]
+}

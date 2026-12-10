@@ -1,0 +1,99 @@
+{
+  "id": "N3-MED-02",
+  "title": "El doble sacrificio de alfiles",
+  "level": 3,
+  "pillar": "MED",
+  "summary": "Si tienes dos alfiles apuntando al enroque rival, a veces puedes sacrificar los dos para destrozar los peones h7 y g7 y dejar al rey desnudo. La partida modelo es Lasker – Bauer, Ámsterdam 1889.",
+  "objectives": [
+    "Reconocer la configuración: alfiles en d3 y b2 apuntando a h7 y g7, dama cerca y una torre que pueda llegar por la tercera fila.",
+    "Calcular el primer sacrificio (Axh7+) y el segundo (Axg7).",
+    "Seguir el ataque con dama y torre hasta ganar material o dar mate."
+  ],
+  "puzzleThemes": [
+    "sacrifice",
+    "kingsideAttack"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "r4rk1/1b2bppp/ppq1p3/2ppB2n/5P2/1P1BP3/P1PPQ1PP/R4RK1 w - - 0 15",
+      "text": "Emanuel Lasker – Bauer, Ámsterdam 1889. Las negras acaban de comer un caballo en h5. Las blancas tienen sus dos alfiles apuntando al enroque: el de d3 a h7 y el de e5 a g7. La dama de e2 puede llegar a h5 y la torre de f1 tiene el camino f3–h3 o f3–g3.",
+      "highlights": [
+        "d3",
+        "e5",
+        "h7",
+        "g7"
+      ]
+    },
+    {
+      "type": "guess",
+      "fen": "r4rk1/1b2bppp/ppq1p3/2ppB2n/5P2/1P1BP3/P1PPQ1PP/R4RK1 w - - 0 15",
+      "text": "Juegas con blancas. Primer sacrificio.",
+      "solution": [
+        "Bxh7+",
+        "Kxh7",
+        "Qxh5+"
+      ],
+      "hint": "El alfil de d3 se entrega en h7.",
+      "success": "Axh7+ Rxh7 Dxh5+: el blanco recupera la pieza de h5 y la dama ya está pegada al rey. Tras …Rg8 llega el segundo sacrificio.",
+      "failure": "Axh7+! Rxh7 Dxh5+."
+    },
+    {
+      "type": "guess",
+      "fen": "r4rk1/1b2bpp1/ppq1p3/2ppB2Q/5P2/1P2P3/P1PP2PP/R4RK1 w - - 1 17",
+      "text": "Ahora el segundo sacrificio.",
+      "solution": [
+        "Bxg7"
+      ],
+      "hint": "El otro alfil se entrega en g7.",
+      "success": "¡El doble sacrificio! Axg7 Rxg7 Dg4+ Rh7 Tf3 y la torre llega a h3: el negro tiene que entregar la dama para evitar el mate.",
+      "failure": "Axg7!: tras Rxg7, Dg4+ y Tf3–h3 deciden."
+    },
+    {
+      "type": "demo",
+      "fen": "r4rk1/1b2bpp1/ppq1p3/2ppB2Q/5P2/1P2P3/P1PP2PP/R4RK1 w - - 1 17",
+      "text": "La continuación de la partida.",
+      "moves": [
+        "Bxg7",
+        "Kxg7",
+        "Qg4+",
+        "Kh7",
+        "Rf3",
+        "e5",
+        "Rh3+",
+        "Qh6",
+        "Rxh6+",
+        "Kxh6",
+        "Qd7",
+        "Bf6",
+        "Qxb7"
+      ],
+      "notes": [
+        "",
+        "",
+        "",
+        "",
+        "La torre se une por la tercera fila.",
+        "Abre la diagonal para la dama, pero es tarde.",
+        "",
+        "La única forma de parar el mate.",
+        "",
+        "",
+        "Horquilla: ataca los dos alfiles.",
+        "",
+        "El blanco ha ganado material y gana la partida."
+      ]
+    },
+    {
+      "type": "quiz",
+      "text": "¿Por qué la torre que llega por la tercera fila es parte esencial del ataque?",
+      "options": [
+        "Porque tras los sacrificios hace falta otra pieza pesada para dar mate por la columna h o g; sin ella, el rey escapa.",
+        "Porque defiende al rey blanco.",
+        "No es esencial: los alfiles bastan."
+      ],
+      "answer": 0,
+      "explanation": "Después de entregar dos alfiles, el atacante necesita refuerzos. Comprueba siempre que la torre llega a tiempo antes de sacrificar."
+    }
+  ]
+}

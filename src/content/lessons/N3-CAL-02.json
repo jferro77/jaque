@@ -1,0 +1,57 @@
+{
+  "id": "N3-CAL-02",
+  "title": "El árbol de variantes",
+  "level": 3,
+  "pillar": "CAL",
+  "summary": "Una variante es una rama; el conjunto de ramas es el árbol. Calcula una rama hasta una posición que puedas evaluar, vuelve al tronco y pasa a la siguiente. Saltar de rama en rama sin acabar ninguna es el error más común.",
+  "objectives": [
+    "Organizar el cálculo en ramas cortas y terminadas.",
+    "Detectar cuándo una rama es forzada (una sola respuesta) y cuándo se abre.",
+    "Evaluar al final de cada rama antes de pasar a otra."
+  ],
+  "puzzleThemes": ["mateIn3", "kingsideAttack"],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "r1b2rk1/pp4pp/1bq5/4Q2n/5p2/P1NB1P2/1PPB2PP/R4R1K b - - 0 1",
+      "text": "Juegas con negras. Tu caballo de h5 puede saltar a g3 con jaque. Antes de calcular nada, mira el árbol: ¿cuántas respuestas tiene el blanco a Cg3+? Si solo hay una, la rama es FORZADA y puedes seguir calculando con confianza.",
+      "highlights": ["g3", "h1"],
+      "arrows": ["h5g3"],
+      "orientation": "black"
+    },
+    {
+      "type": "quiz",
+      "fen": "r1b2rk1/pp4pp/1bq5/4Q2n/5p2/P1NB1P2/1PPB2PP/R4R1K b - - 0 1",
+      "text": "Tras ...Cg3+, ¿qué puede hacer el rey blanco?",
+      "options": [
+        "Solo capturar: hxg3. La casilla g1 la controla tu alfil de b6.",
+        "Ir a g1.",
+        "Tapar el jaque."
+      ],
+      "answer": 0,
+      "explanation": "Un jaque de caballo no se puede tapar, y g1 está atacada por el alfil de b6. La rama tiene una sola respuesta: hxg3.",
+      "orientation": "black"
+    },
+    {
+      "type": "guess",
+      "fen": "r1b2rk1/pp4pp/1bq5/4Q2n/5p2/P1NB1P2/1PPB2PP/R4R1K b - - 0 1",
+      "text": "Calcula la rama completa. Juegas con negras: mate en 3.",
+      "solution": ["Ng3+", "hxg3", "Qh6+", "Qh5", "Qxh5#"],
+      "hint": "Tras hxg3 se abre la columna h para tu dama.",
+      "success": "¡Bien! Cg3+ hxg3 Dh6+ (la dama llega por la columna abierta) Dh5 Dxh5#. Una rama forzada de principio a fin.",
+      "failure": "Cg3+ hxg3 Dh6+ Dh5 Dxh5#.",
+      "orientation": "black"
+    },
+    {
+      "type": "quiz",
+      "text": "Estás calculando la rama A y a mitad se te ocurre la idea B. ¿Qué haces?",
+      "options": [
+        "Termino la rama A con una evaluación y luego empiezo B desde el principio.",
+        "Salto a B inmediatamente para no olvidarla.",
+        "Mezclo las dos ideas en la misma variante."
+      ],
+      "answer": 0,
+      "explanation": "Saltar de una rama a otra hace que repitas cálculos y confundas posiciones. Apunta mentalmente la idea B y vuelve a ella cuando acabes A."
+    }
+  ]
+}

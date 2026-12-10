@@ -1,0 +1,77 @@
+{
+  "id": "N3-TAC-08",
+  "title": "Defensa táctica",
+  "level": 3,
+  "pillar": "TAC",
+  "summary": "La táctica también sirve para defenderse. Cuando el rival amenaza algo grave, busca la única jugada que lo para: una interposición con ganancia de tiempo, un cambio que elimina al atacante o una contraamenaza más fuerte.",
+  "objectives": [
+    "Detectar la amenaza del rival antes de pensar en tu plan.",
+    "Buscar defensas activas: contraataques, cambios forzados, jaques.",
+    "No rendirse ante una posición difícil sin buscar recursos."
+  ],
+  "puzzleThemes": [
+    "defensiveMove",
+    "long"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "5rk1/2r2p1p/1p4p1/p1p5/4B1q1/3PP3/4KP1Q/7R w - - 0 1",
+      "text": "Las negras amenazan Dxe4 y también Dg2 o Dg4 con jaques. Antes de buscar un ataque propio, la primera pregunta siempre es: ¿qué quiere hacer mi rival y cómo lo freno con el menor coste?",
+      "highlights": [
+        "g4",
+        "e4"
+      ]
+    },
+    {
+      "type": "guess",
+      "fen": "5rk1/2r2p1p/1p4p1/p1p5/4B1q1/3PP3/4KP1Q/7R w - - 0 1",
+      "text": "Juegas con blancas. Encuentra la defensa que ofrece el cambio de damas.",
+      "solution": [
+        "Bf3",
+        "Qxf3+",
+        "Kxf3"
+      ],
+      "hint": "El alfil puede volver a casa atacando a la dama.",
+      "success": "¡Bien! Af3 ataca a la dama con tiempo: si cambia en f3 (Dxf3+ Rxf3) te quedas con dama y torre contra dos torres; si se retira, tu alfil está a salvo.",
+      "failure": "Af3: salva el alfil atacando a la dama, que no tiene buenas casillas."
+    },
+    {
+      "type": "guess",
+      "fen": "2r3k1/pQ3ppp/5n2/1N2r3/qP3Bb1/8/6PP/1R2K2R w K - 0 1",
+      "text": "Juegas con blancas. Tu rey sigue en el centro y la torre negra de e5 lo mira. Gana material y pon el rey a salvo.",
+      "solution": [
+        "Bxe5",
+        "Re8",
+        "O-O"
+      ],
+      "hint": "Primero come la torre que está en tu diagonal.",
+      "success": "¡Bien! Axe5 gana una torre; tras Te8, que clava el alfil contra tu rey, O-O lo pone a salvo y deshace la clavada.",
+      "failure": "Axe5 Te8 O-O: primero el material, después el rey a salvo."
+    },
+    {
+      "type": "guess",
+      "fen": "4k2r/p2r1ppp/2Q2q1n/3Rp3/6P1/BPP1P2P/1KP2P2/6NR b k - 0 1",
+      "text": "Juegas con negras. Tu torre de d7 está clavada y la dama blanca amenaza Dxd7+ o Dc8+. Encuentra la defensa.",
+      "solution": [
+        "Qxc6",
+        "Rxe5+",
+        "Kd8"
+      ],
+      "hint": "¿La dama blanca está realmente protegida?",
+      "success": "¡Bien visto! Dxc6 elimina a la atacante. Tras Txe5+ el rey va a d8 y tienes dama por torre.",
+      "failure": "Dxc6: la dama blanca no estaba bien defendida; tras Txe5+ Rd8 quedas con ventaja."
+    },
+    {
+      "type": "quiz",
+      "text": "Tu rival amenaza mate en una. Tienes una jugada que gana su dama. ¿Qué haces?",
+      "options": [
+        "Primero compruebo si ganar la dama también para el mate (con jaque, por ejemplo). Si no, defiendo.",
+        "Gano la dama: siempre es lo más importante.",
+        "Ofrezco tablas."
+      ],
+      "answer": 0,
+      "explanation": "El mate decide la partida; la dama no. Una captura que no para la amenaza solo vale si es con jaque o si deja al rival sin tiempo."
+    }
+  ]
+}

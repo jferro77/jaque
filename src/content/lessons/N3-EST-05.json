@@ -1,0 +1,60 @@
+{
+  "id": "N3-EST-05",
+  "title": "Cadenas de peones: atacar la base",
+  "level": 3,
+  "pillar": "EST",
+  "summary": "Una cadena de peones es una diagonal de peones que se protegen unos a otros. Su punto débil es la BASE, el peón de atrás, que no tiene otro peón que lo proteja. Nimzowitsch lo resumió: ataca la cadena por su base.",
+  "objectives": [
+    "Identificar la cabeza y la base de una cadena de peones.",
+    "Elegir la ruptura de peón que ataca la base.",
+    "Relacionar la cadena con el flanco donde atacar."
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "rnbqkbnr/ppp2ppp/4p3/3pP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3",
+      "text": "La cadena blanca d4–e5: la cabeza es e5 y la BASE es d4. El peón de d4 no tiene ningún peón que lo proteja (el de c2 aún está lejos). El negro tiene una ruptura natural para atacarlo: …c5.",
+      "highlights": ["d4", "e5"],
+      "orientation": "black"
+    },
+    {
+      "type": "guess",
+      "fen": "rnbqkbnr/ppp2ppp/4p3/3pP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3",
+      "text": "Juegas con negras. Ataca la base de la cadena con un peón.",
+      "solution": ["c5"],
+      "exact": true,
+      "hint": "El peón de la columna c.",
+      "success": "¡Bien! …c5 golpea d4, la base. El negro seguirá con …Cc6 y …Db6 para sumar presión.",
+      "failure": "…c5: ataca d4, el peón de la base, que no tiene protección de peones.",
+      "orientation": "black"
+    },
+    {
+      "type": "explain",
+      "fen": "r1bq1rk1/ppp1npbp/3p1np1/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQ1RK1 w - - 1 9",
+      "text": "India de Rey: la cadena blanca c4–d5 contra la negra d6–e5. La cadena negra apunta al flanco de rey blanco; la blanca, al flanco de dama negro. Cada bando ataca la base rival: el blanco con c4–c5 (contra d6), el negro con …f5 (contra e4).",
+      "highlights": ["e4", "d6"]
+    },
+    {
+      "type": "guess",
+      "fen": "r1bq1rk1/pppnnpbp/3p2p1/3Pp3/2P1P3/2N1B3/PP2BPPP/R2QNRK1 b - - 4 10",
+      "text": "Juegas con negras. El caballo ya se ha apartado de f6. Ataca la base de la cadena blanca.",
+      "solution": ["f5"],
+      "exact": true,
+      "hint": "El peón de f.",
+      "success": "¡Bien! …f5 ataca e4, base de la cadena d5–e4. Es el plan típico de la India de Rey: ataque en el flanco de rey.",
+      "failure": "…f5: golpea e4, la base de la cadena blanca.",
+      "orientation": "black"
+    },
+    {
+      "type": "quiz",
+      "text": "¿En qué flanco suele atacar cada bando cuando hay cadenas enfrentadas?",
+      "options": [
+        "En el flanco hacia el que apunta su propia cadena (donde tiene más espacio).",
+        "Siempre en el flanco de rey.",
+        "En el centro."
+      ],
+      "answer": 0,
+      "explanation": "La cadena gana espacio hacia un lado. Ese es el flanco natural para atacar; la ruptura contra la base rival suele ir en ese mismo sentido."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "id": "N3-CAL-05",
+  "title": "Los recursos del defensor",
+  "level": 3,
+  "pillar": "CAL",
+  "summary": "Una combinación solo es buena si funciona contra la MEJOR defensa. Antes de sacrificar, ponte en el lugar del rival y busca sus jugadas intermedias, sus jaques y sus contraataques.",
+  "objectives": [
+    "Buscar la mejor respuesta del rival en cada rama, no la que te conviene.",
+    "Detectar jugadas intermedias (jaques, capturas) del defensor.",
+    "Usar esos mismos recursos cuando te toque defender."
+  ],
+  "puzzleThemes": ["defensiveMove", "intermezzo"],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "8/8/8/2N1k3/2P1P3/6PK/3p1r2/8 w - - 0 1",
+      "text": "Juegas con blancas y estás en apuros: el peón de d2 va a coronar y tu peón de e4 está atacado. Un jugador que se rinde aquí no ha buscado recursos. ¿Qué jugadas forzantes tienes?",
+      "highlights": ["d2", "d1"]
+    },
+    {
+      "type": "guess",
+      "fen": "8/8/8/2N1k3/2P1P3/6PK/3p1r2/8 w - - 0 1",
+      "text": "Juegas con blancas. Encuentra la defensa que para el peón.",
+      "solution": ["Nd3+", "Kxe4", "Nxf2+", "Kf3", "Nd1"],
+      "hint": "Un jaque de caballo que, además, vigila la casilla de coronación.",
+      "success": "¡Salvado! Cd3+ ataca al rey y controla c1... Tras Rxe4, Cxf2+ se come la torre con jaque y Cd1 frena el peón. Recursos forzantes del defensor.",
+      "failure": "Cd3+! Rxe4 Cxf2+ Rf3 Cd1: el caballo gana la torre con jaque y vuelve a tiempo."
+    },
+    {
+      "type": "quiz",
+      "text": "Has encontrado un sacrificio que da mate si el rival captura. ¿Qué te falta comprobar?",
+      "options": [
+        "Qué pasa si NO captura: si puede rechazar el sacrificio, dar un jaque intermedio o contraatacar.",
+        "Nada más: si captura, gano.",
+        "Si el sacrificio es bonito."
+      ],
+      "answer": 0,
+      "explanation": "El defensor elige su respuesta. Revisa capturas, rechazos y jugadas intermedias antes de entregar material."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Qué es una jugada intermedia?",
+      "options": [
+        "Una jugada forzante (jaque, captura o amenaza) que se intercala antes de la respuesta esperada y cambia el resultado.",
+        "Una jugada de desarrollo en la apertura.",
+        "Una jugada que no hace nada."
+      ],
+      "answer": 0,
+      "explanation": "Es el recurso favorito del defensor: en lugar de recapturar, da un jaque o ataca algo más valioso, y luego recaptura en mejores condiciones."
+    }
+  ]
+}

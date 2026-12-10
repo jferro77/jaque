@@ -1,0 +1,58 @@
+{
+  "id": "N3-FIN-08",
+  "title": "La posición de Lucena: construir el puente",
+  "level": 3,
+  "pillar": "FIN",
+  "summary": "Torre y peón en séptima contra torre: si el rey del bando fuerte está delante de su peón y el rey rival está cortado, se gana con la técnica del puente. Primero cortas al rey con un jaque, luego subes la torre a la cuarta fila para tapar los jaques.",
+  "objectives": [
+    "Cortar al rey rival con un jaque lateral.",
+    "Llevar la torre a la cuarta fila (el puente).",
+    "Salir con el rey y tapar los jaques con la torre."
+  ],
+  "puzzleThemes": ["rookEndgame"],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1",
+      "text": "Posición de Lucena. El peón de b7 quiere coronar, pero el rey blanco está encerrado en b8 y la torre negra lo frena dando jaques desde el lateral. El rey negro en d8 está cerca. Plan: 1) echar al rey negro más lejos con un jaque; 2) construir un puente con la torre en la cuarta fila.",
+      "highlights": ["b8", "b7", "d8"]
+    },
+    {
+      "type": "guess",
+      "fen": "1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1",
+      "text": "Juegas con blancas. Primero corta al rey, después lleva la torre a la cuarta fila.",
+      "solution": ["Rd1+", "Ke7", "Rd4"],
+      "exact": true,
+      "hint": "Jaque por la columna d; luego la torre sube a d4.",
+      "success": "¡Bien! Td1+ aleja al rey a la columna e y Td4 prepara el puente: cuando el rey blanco salga y reciba jaques, la torre se interpondrá en b4.",
+      "failure": "Td1+ Re7 Td4: cortar y preparar el puente."
+    },
+    {
+      "type": "demo",
+      "fen": "1K6/1P2k3/8/8/3R4/8/r7/8 b - - 0 1",
+      "text": "Ahora el rey blanco sale y la torre negra empieza a dar jaques.",
+      "moves": ["Ke6", "Kc7", "Rc2+", "Kb6", "Rb2+", "Ka6", "Ra2+", "Kb5", "Rb2+"],
+      "notes": ["", "El rey sale de b8.", "", "", "", "", "", "", "Ya no hay más escondite que el puente."]
+    },
+    {
+      "type": "guess",
+      "fen": "8/1P6/4k3/1K6/3R4/8/1r6/8 w - - 0 1",
+      "text": "Juegas con blancas. Termina el puente.",
+      "solution": ["Rb4"],
+      "hint": "La torre tapa el jaque en la columna b.",
+      "success": "¡El puente! Tb4 tapa el jaque; si Txb4, Rxb4 y el peón corona. Se acabaron los jaques.",
+      "failure": "Tb4: la torre de la cuarta fila se interpone y el peón corona."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Por qué la torre sube precisamente a la CUARTA fila?",
+      "options": [
+        "Para poder interponerse en la columna del rey cuando este salga y reciba jaques desde abajo.",
+        "Para atacar a la torre rival.",
+        "Para defender el peón desde atrás."
+      ],
+      "answer": 0,
+      "explanation": "El rey blanco sale hacia la quinta fila; desde la cuarta, la torre puede tapar el jaque vertical justo debajo de él. Es el «puente» por el que el rey cruza a salvo."
+    }
+  ]
+}

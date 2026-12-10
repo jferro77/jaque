@@ -1,0 +1,69 @@
+{
+  "id": "N3-CAL-04",
+  "title": "Ver la posición final",
+  "level": 3,
+  "pillar": "CAL",
+  "summary": "Calcular no es solo encadenar jugadas: al final de la variante tienes que «fotografiar» el tablero, saber dónde está cada pieza y contar el material. Muchos errores vienen de una pieza que creíamos capturada o de una casilla que ya no está libre.",
+  "objectives": [
+    "Visualizar dónde queda cada pieza al final de la variante.",
+    "Contar el material en la posición final.",
+    "Comprobar si en la posición final hay algún recurso del rival."
+  ],
+  "puzzleThemes": [
+    "mateIn3",
+    "long"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "4q2k/pp4p1/2bp3p/5Q2/5P1P/2B3P1/PPP5/2K5 b - - 0 1",
+      "text": "Juegas con negras. Tienes dama y alfil contra dama y alfil, pero el rey blanco en c1 está cubierto solo por peones y la primera fila está vacía. Calcula ...De3+ y pregúntate al final de cada jugada: ¿dónde está ahora cada pieza?",
+      "orientation": "black"
+    },
+    {
+      "type": "guess",
+      "fen": "4q2k/pp4p1/2bp3p/5Q2/5P1P/2B3P1/PPP5/2K5 b - - 0 1",
+      "text": "Juegas con negras. Mate en 3.",
+      "solution": [
+        "Qe3+",
+        "Kb1",
+        "Qg1+",
+        "Be1",
+        "Qxe1#"
+      ],
+      "hint": "La dama busca la primera fila.",
+      "success": "¡Bien! De3+ Rb1 Dg1+ Ae1 Dxe1#. Fotografía la posición final: el rey en b1 está encerrado por sus propios peones de a2, b2 y c2, y tu dama domina toda la primera fila.",
+      "failure": "De3+ Rb1 Dg1+ Ae1 Dxe1#.",
+      "orientation": "black"
+    },
+    {
+      "type": "quiz",
+      "fen": "4q2k/pp4p1/2bp3p/5Q2/5P1P/2B3P1/PPP5/2K5 b - - 0 1",
+      "text": "En la posición final de esa variante (dama negra en e1, rey blanco en b1), ¿por qué es mate?",
+      "options": [
+        "Los peones blancos de a2, b2 y c2 le quitan las casillas de escape y la dama controla toda la primera fila.",
+        "Porque el alfil de c6 controla a2.",
+        "Porque el rey no puede capturar la dama."
+      ],
+      "answer": 0,
+      "explanation": "Es un mate del pasillo en la primera fila. Si en tu foto mental hubieras dejado un peón fuera de sitio (por ejemplo, en b3), creerías que es mate y el rey escaparía.",
+      "orientation": "black"
+    },
+    {
+      "type": "guess",
+      "fen": "6k1/6p1/p1b1r1qp/1pP5/1P3Q2/P1B1R1P1/5P1P/6K1 b - - 0 1",
+      "text": "Otra vez con negras. Mate en 3.",
+      "solution": [
+        "Qb1+",
+        "Be1",
+        "Qxe1+",
+        "Rxe1",
+        "Rxe1#"
+      ],
+      "hint": "Primero un jaque en la primera fila.",
+      "success": "¡Bien! Db1+ Ae1 Dxe1+ Txe1 Txe1#. Al final quedan tu torre en e1 y tu alfil en c6: ¿quién cubre g2? Exacto, el alfil por la diagonal larga.",
+      "failure": "Db1+ Ae1 Dxe1+ Txe1 Txe1#.",
+      "orientation": "black"
+    }
+  ]
+}

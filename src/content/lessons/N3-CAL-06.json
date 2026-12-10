@@ -1,0 +1,47 @@
+{
+  "id": "N3-CAL-06",
+  "title": "Mate en 3 sin mover piezas",
+  "level": 3,
+  "pillar": "CAL",
+  "summary": "Un mate en 3 son cinco medias jugadas: tres tuyas y dos del rival. Es el entrenamiento ideal para calcular a ciegas porque todo es forzado. La regla: resuelve el ejercicio entero en la cabeza antes de tocar una pieza.",
+  "objectives": [
+    "Calcular cinco medias jugadas sin mover las piezas.",
+    "Comprobar todas las respuestas del rival a cada jaque.",
+    "Mantener la posición en la cabeza hasta el mate."
+  ],
+  "puzzleThemes": ["mateIn3"],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "4r1k1/5ppp/p1p5/2Np4/3P2nq/1P3Q2/P1P1r1PP/R4RK1 w - - 0 1",
+      "text": "Las negras amenazan mate en h2. Tú tienes la dama y una torre en la columna f, y f7 solo lo defiende el rey. Calcula la variante completa antes de mover: jaque, respuesta, jaque, respuesta, mate."
+    },
+    {
+      "type": "guess",
+      "fen": "4r1k1/5ppp/p1p5/2Np4/3P2nq/1P3Q2/P1P1r1PP/R4RK1 w - - 0 1",
+      "text": "Juegas con blancas. Mate en 3.",
+      "solution": ["Qxf7+", "Kh8", "Qf8+", "Rxf8", "Rxf8#"],
+      "hint": "Empieza por la captura con jaque en f7.",
+      "success": "¡Bien! Dxf7+ Rh8 Df8+! Txf8 Txf8#: mate del pasillo.",
+      "failure": "Dxf7+ Rh8 Df8+ Txf8 Txf8#."
+    },
+    {
+      "type": "guess",
+      "fen": "r4rk1/p4ppp/1pN5/2pQ4/4p3/2P1P1P1/PP3qP1/2K4R w - - 0 1",
+      "text": "Juegas con blancas. Mate en 3.",
+      "solution": ["Ne7+", "Kh8", "Rxh7+", "Kxh7", "Qh5#"],
+      "hint": "Un jaque de caballo deja al rey sin g8 ni g6.",
+      "success": "¡Mate de Anastasia! Ce7+ Rh8 Txh7+ Rxh7 Dh5#.",
+      "failure": "Ce7+ Rh8 Txh7+! Rxh7 Dh5#."
+    },
+    {
+      "type": "guess",
+      "fen": "1R6/7p/3p4/4p3/B3P3/k2Pq2P/1rP4K/6R1 w - - 0 1",
+      "text": "Juegas con blancas. El rey negro está en a3. Mate en 3.",
+      "solution": ["Ra1+", "Ra2", "Rb3+", "Kxa4", "Rxa2#"],
+      "hint": "Empieza con un jaque de la torre de g1 por la primera fila.",
+      "success": "¡Bien! Ta1+ Ta2 (forzado) Tb3+ Rxa4 Txa2#.",
+      "failure": "Ta1+ Ta2 Tb3+ Rxa4 Txa2#."
+    }
+  ]
+}

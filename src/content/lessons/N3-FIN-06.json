@@ -1,0 +1,54 @@
+{
+  "id": "N3-FIN-06",
+  "title": "Peón de torre y alfil del color equivocado",
+  "level": 3,
+  "pillar": "FIN",
+  "summary": "Rey, alfil y peón de torre contra rey suele ser tablas si el alfil no controla la casilla de coronación: al defensor le basta con meter el rey en la esquina. Es una tabla teórica que salva muchas partidas.",
+  "objectives": [
+    "Saber cuándo el alfil es «del color equivocado».",
+    "Defender llevando el rey a la esquina de coronación.",
+    "Valorar estos finales antes de cambiar piezas."
+  ],
+  "puzzleThemes": ["bishopEndgame"],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "7k/8/8/7P/8/3B4/8/6K1 w - - 0 1",
+      "text": "El peón de h corona en h8, que es una casilla OSCURA. El alfil blanco va por casillas CLARAS: nunca podrá echar al rey negro de h8. Con el rey negro en la esquina, el blanco no puede ganar: o el rey negro va y viene entre h8 y g8, o el blanco lo ahoga.",
+      "highlights": ["h8"]
+    },
+    {
+      "type": "guess",
+      "fen": "8/8/5k2/8/3K3P/3B4/8/8 b - - 0 1",
+      "text": "Juegas con negras. Estás perdiendo una pieza y un peón, pero conoces la regla. Pon rumbo a la esquina de coronación.",
+      "solution": ["Kg7"],
+      "exact": true,
+      "hint": "La casilla h8 es tu refugio.",
+      "success": "¡Exacto! Rg7 y después Rh8. Desde la esquina nadie te echa: el alfil es del color equivocado. Tablas.",
+      "failure": "Rg7, camino de h8: con el rey en la esquina el final es tablas.",
+      "orientation": "black"
+    },
+    {
+      "type": "quiz",
+      "text": "Mismo final pero con el alfil blanco de casillas OSCURAS. ¿Qué cambia?",
+      "options": [
+        "El alfil controla h8 y puede echar al rey de la esquina: normalmente gana el blanco.",
+        "Nada: sigue siendo tablas.",
+        "Gana el negro."
+      ],
+      "answer": 0,
+      "explanation": "Con el alfil del color de la casilla de coronación, el rey defensor no puede quedarse en la esquina y el peón corona."
+    },
+    {
+      "type": "quiz",
+      "text": "Tienes torre y alfil de casillas claras contra torre; te queda un peón de h. ¿Te conviene cambiar torres?",
+      "options": [
+        "Cuidado: si el rey rival llega a h8, el final de alfil y peón de h es tablas.",
+        "Siempre: menos piezas, más fácil ganar.",
+        "Nunca se cambian torres en un final."
+      ],
+      "answer": 0,
+      "explanation": "Antes de simplificar, piensa en el final que queda. Con alfil del color equivocado y peón de torre, el cambio puede regalar medio punto."
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "id": "N3-MED-07",
+  "title": "Cómo piensa un maestro",
+  "level": 3,
+  "pillar": "MED",
+  "summary": "Los maestros no buscan la jugada en el vacío: leen la posición, eligen un plan y escogen jugadas que lo sirvan. Libros como Logical Chess de Irving Chernev comentan cada jugada de partidas clásicas para mostrar ese hilo. Aquí practicas el método en una partida ya conocida.",
+  "objectives": [
+    "Seguir el razonamiento: evaluación, plan y jugada.",
+    "Preguntarse en cada jugada «¿qué quiere mi rival?».",
+    "Explicar con palabras propias por qué una jugada es buena."
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "rn3rk1/pbppq1pp/1p2pb2/4N2Q/3PN3/3B4/PPP2PPP/R3K2R w KQ - 6 11",
+      "text": "El método en cuatro preguntas: 1) ¿Qué ha cambiado con la última jugada del rival? 2) ¿Qué desequilibrios hay? 3) ¿Cuál es mi plan? 4) ¿Qué jugadas candidatas lo sirven y cuál calculo primero? Vuelve a la posición de Lasker – Thomas que ya conoces y piensa como el blanco."
+    },
+    {
+      "type": "quiz",
+      "fen": "rn3rk1/pbppq1pp/1p2pb2/4N2Q/3PN3/3B4/PPP2PPP/R3K2R w KQ - 6 11",
+      "text": "Pregunta 2: ¿cuál es el desequilibrio que más pesa aquí?",
+      "options": [
+        "La seguridad del rey negro: cinco piezas blancas apuntan al enroque y casi ninguna negra lo defiende.",
+        "La estructura de peones del flanco de dama.",
+        "El material."
+      ],
+      "answer": 0,
+      "explanation": "Las piezas negras de b7 y b8 están lejos. Cuando hay tanta diferencia de fuerzas cerca del rey, el plan es el ataque directo."
+    },
+    {
+      "type": "quiz",
+      "fen": "rn3rk1/pbppq1pp/1p2pb2/4N2Q/3PN3/3B4/PPP2PPP/R3K2R w KQ - 6 11",
+      "text": "Pregunta 4: ¿por qué candidata empieza un maestro su cálculo?",
+      "options": [
+        "Por la más forzante: Dxh7+, porque si funciona termina la partida y si no, se descarta rápido.",
+        "Por el enroque, porque es lo más seguro.",
+        "Por una jugada de peón en el flanco de dama."
+      ],
+      "answer": 0,
+      "explanation": "El orden importa: primero las forzantes. Aquí Dxh7+ lleva a mate. Enrocar sería razonable, pero dejaría escapar la oportunidad."
+    },
+    {
+      "type": "guess",
+      "fen": "rn3rk1/pbppq1pp/1p2pb2/4N2Q/3PN3/3B4/PPP2PPP/R3K2R w KQ - 6 11",
+      "text": "Ahora juega como el maestro.",
+      "solution": ["Qxh7+"],
+      "hint": "La candidata más forzante.",
+      "success": "Dxh7+! El razonamiento llevó a la jugada: el rey estaba indefenso y la candidata forzante funcionaba.",
+      "failure": "Dxh7+: la candidata más forzante, coherente con el plan de ataque."
+    },
+    {
+      "type": "quiz",
+      "text": "Al repasar una partida comentada, ¿cuál es la mejor forma de aprender?",
+      "options": [
+        "Tapar la jugada siguiente, intentar adivinarla y explicar por qué, y solo después leer el comentario.",
+        "Leer las jugadas deprisa hasta el final.",
+        "Mirar solo la posición final."
+      ],
+      "answer": 0,
+      "explanation": "Adivinar la jugada te obliga a pensar como el maestro. Compara tu razonamiento con el suyo: ahí está el aprendizaje."
+    }
+  ]
+}

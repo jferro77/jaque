@@ -1,0 +1,54 @@
+{
+  "id": "N3-MED-04",
+  "title": "Planes del Pianissimo",
+  "level": 3,
+  "pillar": "MED",
+  "summary": "En la Italiana lenta (Giuoco Pianissimo, con c3 y d3) las blancas no abren el centro enseguida. Tienen dos planes: preparar d3–d4 en el momento adecuado o maniobrar el caballo Cbd2–f1–g3 y atacar en el flanco de rey con Ag5, h3 y a veces Ch4–f5.",
+  "objectives": [
+    "Conocer la maniobra Cbd2–f1–g3 (o e3).",
+    "Saber cuándo conviene la ruptura d3–d4.",
+    "Usar a4 para frenar el …b5 del negro y conservar el alfil de b3."
+  ],
+  "puzzleThemes": ["kingsideAttack"],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "r2q1rk1/bpp2ppp/p1npbn2/4p3/4P3/1BPP1N2/PP1N1PPP/R1BQR1K1 w - - 4 10",
+      "text": "Posición típica del Pianissimo. El caballo de d2 tapa al alfil de c1 y no hace mucho. La maniobra clásica es Cf1 (aprovechando que la torre ya está en e1) y después Cg3 o Ce3: el caballo apunta a f5 y h5, cerca del rey negro.",
+      "highlights": ["d2", "f1", "g3"],
+      "arrows": ["d2f1", "f1g3"]
+    },
+    {
+      "type": "guess",
+      "fen": "r2q1rk1/bpp2ppp/p1npbn2/4p3/4P3/1BPP1N2/PP1N1PPP/R1BQR1K1 w - - 4 10",
+      "text": "Juegas con blancas. Empieza la maniobra del caballo.",
+      "solution": ["Nf1"],
+      "exact": true,
+      "hint": "El caballo de d2 busca el camino hacia g3.",
+      "success": "¡Bien! Cf1 libera el alfil de c1 y prepara Cg3 o Ce3. Si el negro cambia en b3, la dama recaptura y la columna a se abre a tu favor.",
+      "failure": "Cf1: el caballo va camino de g3 o e3, y el alfil de c1 respira."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Cuándo conviene la ruptura d3–d4 en el Pianissimo?",
+      "options": [
+        "Cuando las piezas blancas están colocadas (Te1, caballos activos) y el negro no puede castigar el centro abierto.",
+        "En la jugada 4, siempre.",
+        "Nunca: es contraria al espíritu de la apertura."
+      ],
+      "answer": 0,
+      "explanation": "El Pianissimo retrasa d4 para jugarlo en buenas condiciones. Con c3 ya jugado, d4 crea un centro fuerte si el negro no tiene contragolpe."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Para qué sirve la jugada a4 en esta estructura?",
+      "options": [
+        "Frena …b5 y da al alfil una retirada en a2, para que no lo encierren ni lo cambien con …Ca5.",
+        "Prepara el enroque largo.",
+        "Ataca al rey negro."
+      ],
+      "answer": 0,
+      "explanation": "El alfil italiano es una pieza clave. a4 y Aa2 lo mantienen apuntando a f7."
+    }
+  ]
+}

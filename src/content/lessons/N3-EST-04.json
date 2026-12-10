@@ -1,0 +1,53 @@
+{
+  "id": "N3-EST-04",
+  "title": "Casillas débiles y complejos de color",
+  "level": 3,
+  "pillar": "EST",
+  "summary": "Una casilla es débil cuando ya ningún peón propio puede protegerla. Si varias casillas débiles son del mismo color y además falta el alfil de ese color, hablamos de un complejo de color débil: las piezas rivales se instalan allí con comodidad.",
+  "objectives": [
+    "Detectar casillas que ningún peón puede proteger.",
+    "Relacionar las casillas débiles con el alfil que falta.",
+    "Ocupar o atacar las casillas débiles del rival."
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "r1bq1rk1/pp2ppbp/2np1np1/8/2PNP3/2N1B3/PP2BPPP/R2QK2R w KQ - 0 1",
+      "text": "El negro ha jugado …g6 con el alfil en g7. Mientras ese alfil exista, las casillas f6 y h6 están bien defendidas. Pero si el blanco consigue cambiarlo (por ejemplo con Dd2 y Ah6), f6 y h6 se quedan sin protección de peones ni de alfil: un complejo de casillas oscuras débil alrededor del rey.",
+      "highlights": ["f6", "h6", "g7"]
+    },
+    {
+      "type": "quiz",
+      "text": "¿Por qué una casilla débil en tu campo es un problema duradero?",
+      "options": [
+        "Porque los peones no retroceden: una vez que ningún peón puede protegerla, será débil hasta el final de la partida.",
+        "Porque las piezas no pueden defender casillas.",
+        "No lo es: se arregla moviendo una pieza."
+      ],
+      "answer": 0,
+      "explanation": "Las piezas pueden defenderla un tiempo, pero tienen otras tareas. Los peones, que son la defensa natural, ya no pueden volver atrás."
+    },
+    {
+      "type": "quiz",
+      "text": "El rival tiene casillas claras débiles en su campo y le falta el alfil de casillas claras. ¿Qué pieza tuya querrás conservar?",
+      "options": [
+        "Tu alfil de casillas claras: dominará esas casillas sin que nadie lo dispute.",
+        "Tu alfil de casillas oscuras.",
+        "Ninguna en especial: cambia todo."
+      ],
+      "answer": 0,
+      "explanation": "El alfil del color de las casillas débiles es la pieza ideal para explotarlas. Cambiarlo regalaría parte de tu ventaja."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Qué jugada de peón crea casillas débiles con más facilidad en el enroque?",
+      "options": [
+        "Avanzar los peones del enroque (g6, h6, f6) sin necesidad.",
+        "Desarrollar los caballos.",
+        "Enrocar."
+      ],
+      "answer": 0,
+      "explanation": "Cada avance de peón deja atrás casillas que ya no podrá proteger. Delante del rey, esas casillas son puertas para el ataque rival."
+    }
+  ]
+}

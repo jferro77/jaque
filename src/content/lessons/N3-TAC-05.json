@@ -1,0 +1,50 @@
+{
+  "id": "N3-TAC-05",
+  "title": "Rayos X",
+  "level": 3,
+  "pillar": "TAC",
+  "summary": "Una pieza de largo alcance sigue actuando a través de otra pieza que está en la misma línea. Si esa pieza intermedia desaparece (por un cambio o una captura), la de detrás entra en juego de golpe.",
+  "objectives": [
+    "Ver las piezas propias alineadas (torres dobladas, dama y torre, dama y alfil).",
+    "Contar defensores y atacantes teniendo en cuenta los rayos X.",
+    "Usar un cambio para abrir la línea de la pieza de detrás."
+  ],
+  "puzzleThemes": ["xRayAttack"],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "2r3k1/p1r1qppp/Qp2p3/3p4/1P1P4/P3P2P/5PP1/2RR2K1 w - - 0 1",
+      "text": "Mira la columna c: torre blanca en c1, torres negras en c7 y c8. La c8 está defendida por la c7, pero la c7 solo la defiende la torre de c8... y la dama blanca de a6 también ataca c8. Cuando las piezas están en fila, cuenta quién llega al final de la línea.",
+      "highlights": ["c1", "c7", "c8", "a6"]
+    },
+    {
+      "type": "guess",
+      "fen": "2r3k1/p1r1qppp/Qp2p3/3p4/1P1P4/P3P2P/5PP1/2RR2K1 w - - 0 1",
+      "text": "Juegas con blancas. Gana material en la columna c.",
+      "solution": ["Qxc8+", "Rxc8", "Rxc8+"],
+      "hint": "Empieza cambiando la dama por la torre de c8.",
+      "success": "¡Rayos X! Dxc8+ Txc8 Txc8+: la torre de c1 actuaba «a través» de la c7. Has ganado dos torres por la dama y además das jaque.",
+      "failure": "Dxc8+ Txc8 Txc8+: tras el cambio, tu torre de c1 llega hasta c8."
+    },
+    {
+      "type": "guess",
+      "fen": "5r1k/pp3rpp/3Q4/2p4q/8/3n3P/PB4P1/5RK1 w - - 0 1",
+      "text": "Juegas con blancas. Las torres negras están dobladas en la columna f, pero tu torre de f1 ve a través de ellas. Mate en 2.",
+      "solution": ["Qxf8+", "Rxf8", "Rxf8#"],
+      "hint": "La dama se entrega en f8.",
+      "success": "¡Mate! Dxf8+ Txf8 Txf8#: la torre de f1 atraviesa la columna y remata en la última fila.",
+      "failure": "Dxf8+! Txf8 Txf8#."
+    },
+    {
+      "type": "quiz",
+      "text": "Tus torres están dobladas en la columna d (d1 y d2) y una torre rival en d8 está defendida por otra en d7. ¿Cuántos atacantes tienes sobre d7?",
+      "options": [
+        "Dos: la de d2 directamente y la de d1 por rayos X, detrás de ella.",
+        "Uno: la de d1 está tapada.",
+        "Ninguno."
+      ],
+      "answer": 0,
+      "explanation": "Al contar atacantes, las piezas alineadas detrás también cuentan: en cuanto la primera captura, la segunda entra en acción."
+    }
+  ]
+}

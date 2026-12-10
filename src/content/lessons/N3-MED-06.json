@@ -1,0 +1,53 @@
+{
+  "id": "N3-MED-06",
+  "title": "El ataque de minorías (introducción)",
+  "level": 3,
+  "pillar": "MED",
+  "summary": "En la estructura Carlsbad (Gambito de Dama, variante del Cambio) el blanco tiene dos peones en el flanco de dama (a y b) contra tres negros (a, b y c). Avanzando b4–b5 con la minoría fuerza un cambio que deja al negro con un peón débil en c6 o un aislado en d5.",
+  "objectives": [
+    "Reconocer la estructura Carlsbad.",
+    "Llevar a cabo b4–b5 con apoyo (a4, torres en b1 y c1).",
+    "Atacar el peón débil resultante de c6."
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "r1bqr1k1/pp2bppp/2p2nn1/3p2B1/3P4/2NBPN2/PPQ2PPP/1R3RK1 w - - 10 12",
+      "text": "Estructura Carlsbad: peones blancos en a2, b2, d4 y e3; negros en a7, b7, c6 y d5. La torre blanca ya está en b1 preparando el avance de los peones de b (y quizá a). Objetivo: b4–b5, y tras …cxb5 o bxc6, al negro le queda un peón débil.",
+      "highlights": ["b2", "c6", "d5"],
+      "arrows": ["b2b4", "b4b5"]
+    },
+    {
+      "type": "guess",
+      "fen": "r1bqr1k1/pp2bppp/2p2nn1/3p2B1/3P4/2NBPN2/PPQ2PPP/1R3RK1 w - - 10 12",
+      "text": "Juegas con blancas. Empieza el ataque de minorías.",
+      "solution": ["b4"],
+      "exact": true,
+      "hint": "El peón que tiene detrás la torre de b1.",
+      "success": "¡Bien! b4, y pronto b5. Si el negro juega …a6, a4 apoya el avance.",
+      "failure": "b4: el primer paso del ataque de minorías."
+    },
+    {
+      "type": "quiz",
+      "text": "Tras b5 y bxc6 bxc6, ¿qué ha conseguido el blanco?",
+      "options": [
+        "El negro tiene un peón retrasado en c6 en una columna semiabierta, fácil de atacar con torres y dama.",
+        "Ha ganado un peón.",
+        "Nada: la estructura es simétrica."
+      ],
+      "answer": 0,
+      "explanation": "El peón de c6 no puede avanzar con facilidad (d5 lo bloquea) y está en la columna c abierta para las torres blancas. Es el objetivo del ataque."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Qué plan suele buscar el negro contra el ataque de minorías?",
+      "options": [
+        "Contraatacar en el flanco de rey (…Ce4, …f5, piezas hacia el rey) o colocar un caballo en c4/e4.",
+        "Avanzar también sus peones del flanco de dama.",
+        "Cambiar todas las piezas."
+      ],
+      "answer": 0,
+      "explanation": "Mientras el blanco gasta tiempo en el flanco de dama, el negro busca juego donde tiene más espacio: el flanco de rey y la casilla e4."
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "id": "N1-TAC-05",
+  "title": "Ataque doble de dama y caballo",
+  "level": 1,
+  "pillar": "TAC",
+  "summary": "Una sola jugada puede atacar dos cosas a la vez. El rival solo puede salvar una.",
+  "objectives": [
+    "Reconocer un ataque doble (horquilla).",
+    "Encontrar jaques que además atacan una pieza suelta.",
+    "Usar el caballo y la dama para atacar dos objetivos."
+  ],
+  "puzzleThemes": ["fork", "short"],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "r3k2r/pp3ppp/8/1N6/8/8/PPP2PPP/4K2R w - - 0 1",
+      "text": "Un ATAQUE DOBLE es una jugada que ataca dos objetivos a la vez: dos piezas, o el rey y una pieza. Al de caballo se le suele llamar horquilla. El rival solo tiene una jugada para responder, así que normalmente pierde uno de los dos. El objetivo más potente es el rey: el jaque obliga a responder y la otra pieza cae.",
+      "highlights": ["a8", "e8"]
+    },
+    {
+      "type": "guess",
+      "fen": "r3k2r/pp3ppp/8/1N6/8/8/PPP2PPP/4K2R w - - 0 1",
+      "text": "Juegas con blancas. ¿Qué salto del caballo ataca a la vez al rey y a una torre?",
+      "solution": ["Nc7+"],
+      "hint": "Busca una casilla que esté a salto de caballo de e8 y de a8.",
+      "success": "¡Horquilla! El caballo da jaque desde c7 y ataca la torre de a8. Tras mover el rey, capturas la torre.",
+      "failure": "Desde c7 el caballo ataca e8 y a8 a la vez: Cc7+."
+    },
+    {
+      "type": "demo",
+      "fen": "r3k2r/pp3ppp/8/1N6/8/8/PPP2PPP/4K2R w - - 0 1",
+      "text": "Mira cómo termina la horquilla.",
+      "moves": ["Nc7+", "Kd7", "Nxa8"],
+      "notes": [
+        "Jaque y ataque a la torre.",
+        "El rey tiene que salir del jaque; la torre queda abandonada.",
+        "El caballo (3) gana una torre (5)."
+      ]
+    },
+    {
+      "type": "guess",
+      "fen": "r5k1/p5pp/5p2/8/6n1/8/PPP2PPP/3QK3 w - - 0 1",
+      "text": "Ahora con la dama. Hay un caballo negro suelto en g4, pero existe algo mejor: un jaque que además ataca una pieza más valiosa.",
+      "solution": ["Qd5+"],
+      "hint": "Desde una casilla central, la dama puede vigilar g8 y a8 por dos diagonales.",
+      "success": "¡Ataque doble! La dama da jaque por la diagonal de g8 y ataca la torre de a8 por la otra. Ganas la torre (5) en vez del caballo (3).",
+      "failure": "Dd5+ da jaque al rey de g8 y ataca la torre de a8 a la vez."
+    },
+    {
+      "type": "guess",
+      "fen": "4k3/pppp1ppp/8/8/3n4/8/PP3PPP/R3K3 b - - 0 1",
+      "orientation": "black",
+      "text": "Juegas con negras. Tu caballo puede hacer una horquilla al rey blanco y a su torre.",
+      "solution": ["Nc2+"],
+      "success": "¡Horquilla! Desde c2 el caballo da jaque al rey de e1 y ataca la torre de a1.",
+      "failure": "Salta a c2: desde ahí atacas e1 y a1."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Por qué el ataque doble con jaque es tan fuerte?",
+      "options": [
+        "Porque el jaque obliga a responder y no da tiempo a salvar la otra pieza.",
+        "Porque el rey no puede moverse después de un jaque.",
+        "Porque el caballo no puede ser capturado."
+      ],
+      "answer": 0,
+      "explanation": "El rival está obligado a resolver el jaque, así que no tiene tiempo de proteger la segunda pieza atacada."
+    }
+  ]
+}

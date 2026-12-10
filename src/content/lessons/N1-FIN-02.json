@@ -1,0 +1,65 @@
+{
+  "id": "N1-FIN-02",
+  "title": "Mate de la escalera con dos piezas pesadas",
+  "level": 1,
+  "pillar": "FIN",
+  "summary": "Con dos torres, o con dama y torre, se da mate sin ayuda del rey: las piezas se turnan para empujar al rey rival fila a fila hasta el borde.",
+  "objectives": [
+    "Dar mate con dos torres o con dama y torre.",
+    "Usar una pieza para cortar una fila mientras la otra da jaque.",
+    "Mantener las piezas lejos del rey rival para que no las ataque."
+  ],
+  "puzzleThemes": ["mate", "endgame"],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "8/8/8/5k2/1R6/R7/8/7K w - - 0 1",
+      "text": "La torre de b4 corta al rey negro: no puede bajar a la cuarta fila. La otra torre está lista para dar jaque en la fila de arriba. Idea de la escalera: una torre da jaque, el rey sube una fila, la otra torre da jaque en la fila siguiente… como subiendo peldaños, hasta el borde.",
+      "highlights": ["b4", "a3"],
+      "arrows": ["a3a5"]
+    },
+    {
+      "type": "demo",
+      "fen": "8/8/8/5k2/1R6/R7/8/7K w - - 0 1",
+      "text": "Mira la escalera completa.",
+      "moves": ["Ra5+", "Kg6", "Rb6+", "Kg7", "Ra7+", "Kg8", "Rb8#"],
+      "notes": [
+        "Jaque en la quinta fila; la torre de b4 impide bajar.",
+        "El rey sube a la sexta.",
+        "La otra torre da jaque en la sexta, mientras la primera vigila la quinta.",
+        "Sube otra vez.",
+        "Jaque en la séptima.",
+        "Ya está en el borde.",
+        "¡Mate! Una torre da jaque en la octava y la otra cubre la séptima."
+      ]
+    },
+    {
+      "type": "guess",
+      "fen": "6k1/R7/8/8/8/8/1R6/7K w - - 0 1",
+      "text": "Último peldaño. Da mate.",
+      "solution": ["Rb8#"],
+      "success": "¡Mate de la escalera!",
+      "failure": "La torre de a7 ya corta la séptima fila; la otra da mate en la octava: Tb8."
+    },
+    {
+      "type": "guess",
+      "fen": "3k4/R7/8/8/8/8/8/K6Q w - - 0 1",
+      "text": "Con dama y torre funciona igual. La torre corta la séptima fila. Da mate.",
+      "solution": ["Qh8#"],
+      "success": "¡Mate! La dama da jaque por la octava fila y la torre vigila la séptima.",
+      "failure": "La dama llega a la octava fila: Dh8 (o Da8) es mate."
+    },
+    {
+      "type": "quiz",
+      "fen": "8/8/8/8/2k5/8/1R6/R6K w - - 0 1",
+      "text": "Quieres empezar la escalera hacia arriba, pero el rey negro está cerca de tus torres. ¿Qué haces primero?",
+      "options": [
+        "Alejar las torres hacia el otro lado del tablero (por ejemplo a la columna h) y después hacer la escalera.",
+        "Dar jaque con la torre aunque el rey pueda capturarla.",
+        "Acercar mi rey: sin él no hay mate."
+      ],
+      "answer": 0,
+      "explanation": "Si el rey rival está cerca, puede atacar tus torres. Llévalas lejos, a la otra punta de la fila, y desde allí haz la escalera. No hace falta el rey."
+    }
+  ]
+}

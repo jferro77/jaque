@@ -1,0 +1,71 @@
+{
+  "id": "N1-TAC-04",
+  "title": "El mate del pasillo",
+  "level": 1,
+  "pillar": "TAC",
+  "summary": "El rey enrocado detrás de sus peones puede recibir mate en la primera fila. Aprende a darlo y a evitarlo.",
+  "objectives": [
+    "Reconocer un rey encerrado por sus propios peones.",
+    "Dar mate con una torre o una dama en la última fila.",
+    "Prevenirlo abriendo una salida al rey (luft)."
+  ],
+  "puzzleThemes": ["backRankMate", "mateIn1"],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1",
+      "text": "El rey negro se enrocó y sus tres peones siguen sin moverse. Esos peones lo protegen de ataques por delante, pero también le cierran la salida. Si una torre o la dama llega a la octava fila, el rey no tiene adonde ir. Es el mate del pasillo.",
+      "highlights": ["f7", "g7", "h7"],
+      "arrows": ["a1a8"]
+    },
+    {
+      "type": "guess",
+      "fen": "6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1",
+      "text": "Juegas con blancas. Aprovecha el pasillo.",
+      "solution": ["Ra8#"],
+      "success": "¡Mate del pasillo! Ninguna pieza negra puede tapar ni capturar la torre.",
+      "failure": "Sube la torre hasta la octava fila: Ta8."
+    },
+    {
+      "type": "guess",
+      "fen": "2r3k1/5ppp/8/8/8/8/q4PPP/2R3K1 w - - 0 1",
+      "text": "Las negras tienen una dama, pero su torre de c8 es la única que protege la octava fila. ¿Puedes eliminarla y dar mate a la vez?",
+      "solution": ["Rxc8#"],
+      "hint": "La torre negra está en tu columna.",
+      "success": "¡Mate! Al capturar la torre, la tuya queda en la octava fila y la dama negra no puede tapar.",
+      "failure": "Captura la torre de c8: además de ganarla, das mate."
+    },
+    {
+      "type": "demo",
+      "fen": "6k1/5ppp/8/8/8/8/5PPP/R5K1 b - - 0 1",
+      "text": "¿Cómo se evita? Abriendo una 'ventana' al rey moviendo un peón: los alemanes lo llaman luft (aire). Mira qué pasa si las negras juegan a tiempo h6.",
+      "moves": ["h6", "Ra8+", "Kh7"],
+      "notes": [
+        "El peón de h6 deja libre la casilla h7.",
+        "La torre da jaque en la octava fila…",
+        "…pero ahora el rey escapa por h7. No hay mate."
+      ]
+    },
+    {
+      "type": "quiz",
+      "text": "Tu rey está enrocado en g1 con los peones en f2, g2 y h2. El rival tiene una torre activa. ¿Qué jugada sencilla evita el mate del pasillo?",
+      "options": ["h3 (o g3): abrir una salida al rey.", "Mover el rey a h1.", "Avanzar el peón de a2."],
+      "answer": 0,
+      "explanation": "Un peón de h3 da al rey la casilla h2 para escapar. Ir a h1 no cambia nada, y el peón de a2 no afecta al rey."
+    },
+    {
+      "type": "guess",
+      "fen": "1r4k1/6pp/8/8/8/8/5PPP/6K1 b - - 0 1",
+      "orientation": "black",
+      "text": "Juegas con negras. Tu rey ya tiene salida en f7, pero el rey blanco no. ¡Castígalo!",
+      "solution": ["Rb1#"],
+      "success": "¡Mate en la primera fila! El rey blanco no tenía luft.",
+      "failure": "Baja la torre a la primera fila: Tb1."
+    },
+    {
+      "type": "explain",
+      "fen": "6k1/5pp1/7p/8/8/8/5PPP/R5K1 w - - 0 1",
+      "text": "Regla práctica: cuando las piezas pesadas empiecen a moverse por el tablero, dale aire a tu rey con un peón (h3 o g3) en un momento tranquilo. Y cuando el rival no lo haya hecho, mira si alguna torre o la dama puede llegar a su última fila."
+    }
+  ]
+}

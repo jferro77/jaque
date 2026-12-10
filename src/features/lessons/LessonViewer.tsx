@@ -228,7 +228,28 @@ function Guess({ step, onDone, footer }: { step: GuessStep; onDone: () => void; 
   function onMove(uci: string) {
     if (solved) return
     const c = new Chess(fen)
-    const expected = moveToUci(new Chess(fen).move(step.solution[ply]))
+    const exp = new Chess(fen)
+    const expected = moveToUci(exp.move(step.solution[ply]))
+    // También valen otro mate (si la solución acaba en mate) y las alternativas de `alsoAccept`.
+    let alt: string | null = null
+    if (uci !== expected && ply === step.solution.length - 1) {
+      try {
+        const t = new Chess(fen)
+        const m = t.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] })
+        const listed = (step.alsoAccept ?? []).some((a) => moveToUci(new Chess(fen).move(a)) === uci)
+        if ((exp.isCheckmate() && t.isCheckmate()) || (listed && m)) alt = t.fen()
+      } catch {
+        alt = null
+      }
+    }
+    if (alt) {
+      setFen(alt)
+      setLastMove(uci)
+      setPly(step.solution.length)
+      setMsg({ ok: true, text: step.success })
+      onDone()
+      return
+    }
     if (uci !== expected) {
       setMsg({ ok: false, text: step.failure ?? 'No es la jugada. Vuelve a intentarlo.' })
       setTick((t) => t + 1)

@@ -1,0 +1,74 @@
+{
+  "id": "N1-ANA-01",
+  "title": "Guardar y repasar la partida",
+  "level": 1,
+  "pillar": "ANA",
+  "summary": "Cada partida que juegas es material de estudio. Aprende a guardarla, a leer la notación y a repasarla jugada a jugada.",
+  "objectives": [
+    "Leer y escribir jugadas en notación algebraica.",
+    "Importar tus partidas online en la app.",
+    "Repasar la partida justo después de jugarla."
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "text": "Para repasar una partida primero hay que guardarla. Cada casilla tiene un nombre: una letra para la columna (de la a a la h) y un número para la fila (del 1 al 8). Cada jugada se escribe con la inicial de la pieza y la casilla de llegada: R rey, D dama, T torre, A alfil, C caballo; los peones no llevan letra. 'x' indica captura, '+' jaque, '#' mate y O-O el enroque corto.",
+      "highlights": ["a1", "h8", "e4"]
+    },
+    {
+      "type": "quiz",
+      "text": "¿Qué significa la jugada Axf7+?",
+      "options": [
+        "Un alfil captura en f7 y da jaque.",
+        "El alfil va a f7 sin capturar.",
+        "Un peón captura en f7."
+      ],
+      "answer": 0,
+      "explanation": "A es el alfil, x indica captura, f7 es la casilla de llegada y + significa jaque."
+    },
+    {
+      "type": "guess",
+      "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+      "text": "En tu planilla pone que la tercera jugada blanca fue Ac4. Reprodúcela en el tablero.",
+      "solution": ["Bc4"],
+      "exact": true,
+      "success": "¡Correcto! El alfil de f1 va a c4.",
+      "failure": "Ac4: el alfil de casillas blancas (f1) va a la casilla c4."
+    },
+    {
+      "type": "explain",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "text": "Si juegas online, no hace falta anotar: en la pestaña Cuenta puedes conectar tu usuario de Lichess o de Chess.com y tus partidas aparecerán en 'Mis partidas'. Allí puedes recorrerlas con las flechas ← y →, ver la evaluación del motor y los momentos clave. Si juegas en un club, anota en la planilla y luego copia las jugadas."
+    },
+    {
+      "type": "demo",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "text": "Practica el repaso con una partida corta entre principiantes. Avanza jugada a jugada y piensa en cada una antes de leer el comentario.",
+      "moves": ["e4", "e5", "Bc4", "Bc5", "Qh5", "Nf6", "Qxe5+", "Qe7", "Qxc5", "Qxc5"],
+      "notes": [
+        "",
+        "",
+        "",
+        "",
+        "La dama ataca f7 y e5.",
+        "¿Qué amenazaba la dama blanca? Las negras no lo han mirado.",
+        "Las blancas ganan un peón con jaque… pero ¿había algo mejor?",
+        "Las negras tapan el jaque.",
+        "Las blancas se comen el alfil…",
+        "…y pierden la dama: estaba defendido por la dama de e7. En la próxima lección veremos qué preguntas te ayudan a encontrar estos errores."
+      ]
+    },
+    {
+      "type": "quiz",
+      "text": "¿Cuándo es mejor repasar una partida?",
+      "options": [
+        "Justo después de jugarla, cuando aún recuerdas lo que pensabas, antes de mirar el motor.",
+        "Nunca: lo importante es jugar muchas partidas.",
+        "Solo las partidas que ganas."
+      ],
+      "answer": 0,
+      "explanation": "Primero repásala tú, recordando qué pensabas en cada momento; después compara con el motor. Las derrotas son las que más enseñan."
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "id": "N1-EST-02",
+  "title": "Desarrollar todas las piezas",
+  "level": 1,
+  "pillar": "EST",
+  "summary": "En la apertura, saca tus caballos y alfiles antes de mover dos veces la misma pieza. Cada jugada perdida es una pieza menos en la pelea.",
+  "objectives": [
+    "Sacar caballos y alfiles hacia el centro en las primeras jugadas.",
+    "Evitar mover dos veces la misma pieza sin motivo.",
+    "Desarrollar con amenazas cuando sea posible."
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "text": "DESARROLLAR es sacar las piezas de su casilla inicial para que participen. Orden habitual: primero los caballos y los alfiles (las piezas menores), luego el enroque, y después la dama y las torres. Cada jugada en la apertura es un TIEMPO: si gastas tiempos moviendo la misma pieza o peones de la banda, el rival tendrá más piezas en juego que tú."
+    },
+    {
+      "type": "guess",
+      "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+      "text": "Juegas con blancas. Desarrolla una pieza menor; mejor si además ataca algo.",
+      "solution": ["Nf3"],
+      "alsoAccept": ["Nc3", "Bc4"],
+      "hint": "El caballo del rey puede atacar el peón de e5.",
+      "success": "¡Muy bien! Cf3 desarrolla un caballo hacia el centro y ataca el peón de e5: las negras tendrán que ocuparse de él. (Cc3 y Ac4 también desarrollan.)",
+      "failure": "Saca un caballo o un alfil, por ejemplo Cf3, que además ataca e5."
+    },
+    {
+      "type": "guess",
+      "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+      "orientation": "black",
+      "text": "Juegas con negras. Tu peón de e5 está atacado. Defiéndelo desarrollando una pieza.",
+      "solution": ["Nc6"],
+      "alsoAccept": ["Nf6"],
+      "success": "¡Bien! Cc6 defiende e5 y desarrolla un caballo. (Cf6, que contraataca e4, también es buena.)",
+      "failure": "Cc6 defiende el peón y saca una pieza a la vez."
+    },
+    {
+      "type": "demo",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "text": "Una apertura modelo: las blancas desarrollan una pieza en cada jugada.",
+      "moves": ["e4", "e5", "Nf3", "Nc6", "Bc4", "Bc5", "c3", "Nf6", "d3", "d6", "O-O", "O-O"],
+      "notes": [
+        "Centro.",
+        "Centro.",
+        "Caballo al juego, atacando e5.",
+        "Caballo al juego, defendiendo.",
+        "Alfil activo apuntando a f7.",
+        "Alfil activo apuntando a f2.",
+        "Prepara d4 para ganar más centro.",
+        "Otro caballo.",
+        "Refuerza e4 y abre el otro alfil.",
+        "Lo mismo para las negras.",
+        "El rey a salvo.",
+        "Los dos bandos han desarrollado bien."
+      ]
+    },
+    {
+      "type": "quiz",
+      "text": "Llevas cuatro jugadas: has movido la dama tres veces y un peón de la banda. Tu rival ha sacado dos caballos, un alfil y ha avanzado un peón central. ¿Quién está mejor desarrollado?",
+      "options": ["Tú: tu dama es muy activa.", "Tu rival: tiene más piezas en juego.", "Están igual: los dos han hecho cuatro jugadas."],
+      "answer": 1,
+      "explanation": "Lo que cuenta es cuántas piezas participan. Mover varias veces la misma pieza no desarrolla nada nuevo; el rival tiene tres piezas activas y tú una."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "id": "N1-MED-05",
+  "title": "Empujar el peón pasado",
+  "level": 1,
+  "pillar": "MED",
+  "summary": "Un peón pasado no tiene peones rivales que lo frenen: cada paso hacia delante obliga al rival a vigilarlo.",
+  "objectives": [
+    "Reconocer un peón pasado.",
+    "Empujarlo cuando el rey rival no puede alcanzarlo.",
+    "Apoyarlo con tus piezas, sobre todo con la torre por detrás."
+  ],
+  "puzzleThemes": ["advancedPawn", "promotion"],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "8/5ppp/5k2/1P6/8/8/5PPP/6K1 w - - 0 1",
+      "text": "Un PEÓN PASADO es el que no tiene delante, ni en las columnas vecinas, ningún peón rival que pueda frenarlo o capturarlo. El peón blanco de b5 es pasado: entre él y b8 solo puede pararlo una pieza. Cuanto más avanza, más peligroso es.",
+      "highlights": ["b5", "b8"]
+    },
+    {
+      "type": "quiz",
+      "fen": "8/5ppp/5k2/1P6/8/8/5PPP/6K1 w - - 0 1",
+      "text": "¿Qué peones blancos son pasados en esta posición?",
+      "options": ["Solo el de b5.", "Los de f2, g2 y h2.", "Todos."],
+      "answer": 0,
+      "explanation": "Los peones del flanco de rey tienen enfrente los peones negros de f7, g7 y h7. El de b5 no tiene ningún peón negro ni en la columna b ni en las vecinas (a y c)."
+    },
+    {
+      "type": "guess",
+      "fen": "8/5ppp/5k2/1P6/8/8/5PPP/6K1 w - - 0 1",
+      "text": "Juegas con blancas. El rey negro está lejos. ¡Empuja el peón pasado antes de que llegue!",
+      "solution": ["b6"],
+      "hint": "Recuerda la regla del cuadrado.",
+      "success": "¡Bien! Con el peón en b6, el rey negro ya no puede alcanzarlo: coronará.",
+      "failure": "b6: el peón sale del cuadrado del rey negro y nada puede pararlo."
+    },
+    {
+      "type": "explain",
+      "fen": "1r4k1/5ppp/8/1P6/8/8/5PPP/1R4K1 w - - 0 1",
+      "text": "Si el rival tiene piezas para frenarlo, apoya tu peón. La mejor ayuda suele ser una torre DETRÁS del peón: cuanto más avanza, más casillas controla la torre. La torre del rival, en cambio, delante del peón cada vez tiene menos espacio.",
+      "arrows": ["b1b5"],
+      "highlights": ["b5"]
+    },
+    {
+      "type": "quiz",
+      "text": "¿Dónde conviene colocar tu torre para apoyar a tu peón pasado?",
+      "options": ["Detrás del peón, en su misma columna.", "Delante del peón.", "En cualquier otra columna."],
+      "answer": 0,
+      "explanation": "Desde atrás la torre empuja y protege al peón en todo su camino, y no estorba su avance."
+    }
+  ]
+}

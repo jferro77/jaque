@@ -77,6 +77,15 @@ export function validateStep(s: LessonStep): string[] {
       if (c) playSans(c, s.solution, errs)
       if (s.solution?.length % 2 === 0) errs.push('la solución debe acabar en jugada del alumno')
       if (!isStr(s.success)) errs.push('falta success')
+      if (s.exact !== undefined && typeof s.exact !== 'boolean') errs.push('exact debe ser true/false')
+      if (s.alsoAccept !== undefined) {
+        if (s.solution?.length !== 1) errs.push('alsoAccept solo vale con soluciones de una jugada')
+        else
+          for (const alt of s.alsoAccept) {
+            const t = loadFen(s.fen, errs)
+            if (t) playSans(t, [alt], errs)
+          }
+      }
       break
     }
     case 'quiz':
@@ -101,4 +110,51 @@ export function guessUserPositions(fen: string, solution: string[]) {
     const m = chess.move(san)
     return i % 2 === 0 ? [{ fen: before, uci: m.from + m.to + (m.promotion ?? ''), san: m.san }] : []
   })
+}
+
+/** Puntuación única (cp desde el bando que mueve); mate en N = ±(MATE_SCORE − N). */
+export const MATE_SCORE = 100000
+export function engineScore(i: { cp?: number; mate?: number }): number {
+  if (i.mate !== undefined) return i.mate > 0 ? MATE_SCORE - i.mate : -MATE_SCORE - i.mate
+  return i.cp ?? 0
+}
+
+/** A partir de esta ventaja (cp) la posición se considera ganada a efectos de tolerancia. */
+export const WIN_SCORE = 500
+
+export interface GuessMoveCheck {
+  san: string
+  uci: string
+  /** Puntuación de la jugada del alumno (desde su bando). */
+  played: number
+  /** Las dos mejores del motor (MultiPV 2), desde el bando que mueve. */
+  lines: { uci: string; score: number }[]
+}
+
+/**
+ * Juzga una jugada del alumno en un paso "guess": error si pierde más de `tolerance` cp frente a la mejor;
+ * aviso si otra jugada es casi igual de buena (el visor solo acepta la de la solución, salvo mates en 1).
+ */
+export function assessGuessMove(c: GuessMoveCheck, tolerance = 60, ambiguity = 30, accepted: string[] = []) {
+  const best = c.lines[0]
+  const out: { error?: string; warning?: string } = {}
+  if (!best) return out
+  // Con ventaja decisiva (≥ WIN_SCORE, o mate) cualquier jugada que la conserve vale: ganar más rápido no es un error.
+  const cap = (x: number) => Math.max(-WIN_SCORE, Math.min(WIN_SCORE, x))
+  const loss = best.uci === c.uci ? 0 : cap(best.score) - cap(c.played)
+  if (loss > tolerance) out.error = `${c.san} pierde ${loss} cp frente a ${best.uci}`
+  const alt = c.lines.find((l) => l.uci !== c.uci && !accepted.includes(l.uci))
+  const mateIn1 = MATE_SCORE - 1
+  const bothMate = alt && alt.score > MATE_SCORE / 2 && c.played > MATE_SCORE / 2
+  // Entre dos mates solo hay duda si la alternativa es igual de rápida (dos mates en 1 los acepta el visor).
+  const close = alt && (bothMate ? alt.score >= c.played && c.played !== mateIn1 : alt.score >= c.played - ambiguity)
+  if (alt && close)
+    out.warning = `${c.san}: ${alt.uci} es casi igual de buena (${alt.score} frente a ${c.played})`
+  return out
+}
+
+/** Etiquetas de puzzles de la lección que no existen en el dataset. */
+export function unknownThemes(lesson: Pick<Lesson, 'puzzleThemes'>, known: Iterable<string>): string[] {
+  const set = new Set(known)
+  return (lesson.puzzleThemes ?? []).filter((t) => !set.has(t))
 }

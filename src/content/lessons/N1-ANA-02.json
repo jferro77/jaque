@@ -1,0 +1,57 @@
+{
+  "id": "N1-ANA-02",
+  "title": "Dos preguntas: ¿regalé algo? ¿perdí un mate?",
+  "level": 1,
+  "pillar": "ANA",
+  "summary": "Al empezar, la mayoría de partidas se decide por piezas regaladas y mates no vistos. Repasa tus partidas buscando solo eso.",
+  "objectives": [
+    "Repasar una partida buscando piezas regaladas (tuyas y del rival).",
+    "Encontrar los mates en 1 que se pasaron por alto.",
+    "Anotar el momento exacto de cada error."
+  ],
+  "puzzleThemes": ["hangingPiece", "mateIn1"],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "text": "No hace falta entender toda la partida para aprender de ella. En este nivel basta con hacerse dos preguntas en cada jugada: 1) ¿Alguien dejó una pieza sin defensa o la regaló? 2) ¿Alguien tenía un mate en 1 y no lo vio? Vamos a repasar con esas preguntas la partida de la lección anterior."
+    },
+    {
+      "type": "guess",
+      "fen": "rnbqk2r/pppp1ppp/5n2/2b1p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4",
+      "text": "Momento 1. En la partida las blancas jugaron Dxe5+. Pregunta 2: ¿había un mate en 1?",
+      "solution": ["Qxf7#"],
+      "success": "¡Mate! El caballo de f6 no defendía f7. Las blancas tenían la partida ganada en una jugada y no lo vieron.",
+      "failure": "Dxf7 era mate: dama y alfil contra f7, que solo defendía el rey."
+    },
+    {
+      "type": "guess",
+      "fen": "rnb1k2r/ppppqppp/5n2/2b1Q3/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 1 5",
+      "text": "Momento 2. En la partida las blancas tomaron el alfil con Dxc5 y perdieron la dama. Pregunta 1: ¿estaba defendido el alfil? Busca una jugada mejor.",
+      "solution": ["Qxe7+"],
+      "hint": "Tu dama está atacada por la dama negra. ¿Puedes cambiarlas con jaque?",
+      "success": "¡Bien! Cambiar damas con jaque mantiene tu peón de ventaja. Dxc5 regalaba la dama, porque la dama de e7 defendía c5.",
+      "failure": "Dxe7+ cambia damas con jaque y conservas el peón de más. Dxc5 perdía la dama."
+    },
+    {
+      "type": "guess",
+      "fen": "rnb1k2r/ppppqppp/5n2/2Q5/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 0 5",
+      "orientation": "black",
+      "text": "Momento 3, desde el lado negro. Las blancas acaban de capturar en c5. Pregunta 1: ¿han regalado algo?",
+      "solution": ["Qxc5"],
+      "success": "¡Sí! La dama blanca quedó sin defensa en c5. Las negras la capturaron y ganaron la partida.",
+      "failure": "La dama blanca de c5 no está defendida: Dxc5."
+    },
+    {
+      "type": "quiz",
+      "text": "Repasas una partida que perdiste. ¿Qué anotas?",
+      "options": [
+        "La jugada exacta en la que regalé material o no vi un mate, y qué debía haber visto.",
+        "Solo el resultado.",
+        "Nada: si perdí, mejor olvidarla."
+      ],
+      "answer": 0,
+      "explanation": "El número de jugada y la idea que se te escapó. Con unas pocas partidas verás que tus errores se repiten, y sabrás qué entrenar."
+    }
+  ]
+}

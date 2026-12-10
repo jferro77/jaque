@@ -1,0 +1,74 @@
+{
+  "id": "N1-MED-04",
+  "title": "Torre en columna abierta",
+  "level": 1,
+  "pillar": "MED",
+  "summary": "Las torres necesitan columnas sin peones. Ocúpalas antes que tu rival y, si puedes, entra hasta la séptima fila.",
+  "objectives": [
+    "Reconocer una columna abierta.",
+    "Llevar una torre a la columna abierta antes que el rival.",
+    "Usar la columna para invadir la séptima fila."
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "r4rk1/ppp2ppp/2n5/8/8/2N5/PPP2PPP/R4RK1 w - - 0 1",
+      "text": "Una COLUMNA ABIERTA es una columna sin peones de ningún bando. Aquí lo están la d y la e. Una torre en una columna abierta controla todas sus casillas hasta el campo rival. Las torres en a1, f1, a8 y f8 todavía no aprovechan nada.",
+      "highlights": [
+        "d1",
+        "d8",
+        "e1",
+        "e8"
+      ]
+    },
+    {
+      "type": "guess",
+      "fen": "r4rk1/ppp2ppp/2n5/8/8/2N5/PPP2PPP/R4RK1 w - - 0 1",
+      "text": "Juegas con blancas. Ocupa una columna abierta antes que las negras.",
+      "solution": [
+        "Rfd1"
+      ],
+      "alsoAccept": [
+        "Rad1",
+        "Rfe1",
+        "Rae1"
+      ],
+      "success": "¡Bien! Tu torre ya domina una columna abierta. Si las negras ponen una torre enfrente, podrás cambiarla o doblar tus torres.",
+      "failure": "Lleva una torre a la columna d o e, por ejemplo Tfd1."
+    },
+    {
+      "type": "explain",
+      "fen": "r4rk1/pp3pp1/2n4p/8/8/2N4P/PP3PP1/3R1RK1 w - - 0 1",
+      "text": "Para qué sirve la columna: la torre puede avanzar por ella hasta la SÉPTIMA fila (la segunda del rival), donde suelen quedar peones sin defensa y donde molesta al rey. Ambos reyes tienen ya una casilla de escape, así que no hay peligro de mate en la última fila.",
+      "arrows": [
+        "d1d7"
+      ],
+      "highlights": [
+        "b7",
+        "f7"
+      ]
+    },
+    {
+      "type": "guess",
+      "fen": "r4rk1/pp3pp1/2n4p/8/8/2N4P/PP3PP1/3R1RK1 w - - 0 1",
+      "text": "Usa la columna abierta para entrar en la séptima fila.",
+      "solution": [
+        "Rd7"
+      ],
+      "exact": true,
+      "success": "¡Torre en séptima! Ataca el peón de b7 y vigila f7: las negras tendrán que defenderse.",
+      "failure": "Td7: la torre llega a la séptima fila por la columna abierta y ataca b7."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Qué es una columna semiabierta?",
+      "options": [
+        "Una columna en la que solo queda un peón, del rival: tu torre puede presionarlo.",
+        "Una columna con peones de los dos bandos.",
+        "Una columna de la banda (a o h)."
+      ],
+      "answer": 0,
+      "explanation": "Si en una columna no tienes peón propio pero sí hay uno del rival, la columna está semiabierta para ti: tu torre puede atacar ese peón."
+    }
+  ]
+}

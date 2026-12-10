@@ -1,0 +1,72 @@
+{
+  "id": "N1-MED-02",
+  "title": "Buscar objetivos: piezas sueltas y rey en el centro",
+  "level": 1,
+  "pillar": "MED",
+  "summary": "¿Qué atacar? Los mejores blancos son las piezas y peones sin defensa y el rey que se ha quedado en el centro.",
+  "objectives": [
+    "Localizar piezas y peones sin defensa en el campo rival.",
+    "Reconocer un rey sin enrocar en una columna abierta como objetivo.",
+    "Buscar jugadas que ataquen dos objetivos a la vez."
+  ],
+  "puzzleThemes": [
+    "hangingPiece",
+    "exposedKing"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "rn1qkb1r/ppp2ppp/5n2/4p3/2B1P3/5Q2/PPP2PPP/RNB1K2R w KQkq - 2 7",
+      "text": "Cuando no veas una táctica directa, busca OBJETIVOS en el campo rival: piezas o peones que nadie defiende y un rey que todavía no ha enrocado. Aquí las negras tienen dos puntos flojos: el peón de b7, que no está defendido por ninguna pieza, y f7, que solo defiende el rey.",
+      "highlights": [
+        "b7",
+        "f7"
+      ]
+    },
+    {
+      "type": "guess",
+      "fen": "rn1qkb1r/ppp2ppp/5n2/4p3/2B1P3/5Q2/PPP2PPP/RNB1K2R w KQkq - 2 7",
+      "text": "Juegas con blancas. Encuentra la jugada de dama que ataca a la vez los dos puntos flojos.",
+      "solution": [
+        "Qb3"
+      ],
+      "hint": "Desde b3 la dama mira b7 por la columna y f7 por la diagonal, junto a tu alfil.",
+      "success": "¡Muy bien! Db3 ataca b7 y, junto con el alfil, amenaza Dxf7 mate. Las negras no pueden defender todo cómodamente. (Así jugó Paul Morphy en una partida célebre de 1858.)",
+      "failure": "Db3 ataca el peón de b7 y amenaza mate en f7 a la vez."
+    },
+    {
+      "type": "explain",
+      "fen": "rnbqkb1r/pppp1ppp/5n2/4N3/8/8/PPPPQPPP/RNB1KB1R w KQkq - 2 5",
+      "text": "Un rey que sigue en el centro con la columna e abierta es un objetivo muy peligroso. Aquí la dama blanca de e2 y el rey negro de e8 están en la misma columna, separados solo por tu caballo de e5. Si el caballo se aparta, la dama da JAQUE DESCUBIERTO, y el caballo puede aprovechar su salto para atacar otra pieza: el rival solo tiene tiempo de resolver el jaque.",
+      "arrows": [
+        "e2e8"
+      ],
+      "highlights": [
+        "e8",
+        "d8"
+      ]
+    },
+    {
+      "type": "guess",
+      "fen": "rnbqkb1r/pppp1ppp/5n2/4N3/8/8/PPPPQPPP/RNB1KB1R w KQkq - 2 5",
+      "text": "Juegas con blancas. Aparta el caballo dando jaque descubierto y atacando a la vez la dama negra.",
+      "solution": [
+        "Nc6+"
+      ],
+      "hint": "El caballo descubre el jaque de tu dama. ¿Desde qué casilla ataca además d8?",
+      "success": "¡Golpe! La dama da jaque por la columna e, y el caballo de c6 ataca la dama de d8. Las negras tienen que tapar el jaque y pierden la dama.",
+      "failure": "Cc6+: jaque descubierto de la dama y el caballo ataca la dama negra."
+    },
+    {
+      "type": "quiz",
+      "text": "En una posición tranquila, ¿qué suele ser un buen objetivo para atacar?",
+      "options": [
+        "Un peón rival defendido por tres piezas.",
+        "Una pieza rival sin defensa o un rey que no ha enrocado.",
+        "La pieza rival más lejana a tu rey."
+      ],
+      "answer": 1,
+      "explanation": "Las piezas sueltas caen con ataques dobles, y el rey sin enrocar sufre cuando se abren columnas. Busca primero esos objetivos."
+    }
+  ]
+}

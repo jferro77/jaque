@@ -1,0 +1,57 @@
+{
+  "id": "N1-TAC-06",
+  "title": "Horquillas de peón y de rey",
+  "level": 1,
+  "pillar": "TAC",
+  "summary": "Las piezas pequeñas también atacan dos cosas a la vez, y son las que más duelen.",
+  "objectives": [
+    "Recordar que el peón captura en diagonal hacia delante.",
+    "Usar un avance de peón para atacar dos piezas.",
+    "Usar el rey como pieza de ataque en el final."
+  ],
+  "puzzleThemes": ["fork"],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "r1bqkb1r/ppp2ppp/2n1n3/8/3P4/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 1",
+      "text": "El peón avanza recto pero captura en diagonal. Por eso, un peón que llega entre dos piezas rivales las ataca a las dos. Y como el peón solo vale 1, cualquier pieza que cambie por él pierde material. Fíjate en los caballos negros de c6 y e6: hay una casilla entre ellos.",
+      "highlights": ["c6", "e6", "d5"]
+    },
+    {
+      "type": "guess",
+      "fen": "r1bqkb1r/ppp2ppp/2n1n3/8/3P4/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 1",
+      "text": "Juegas con blancas. ¿Qué avance de peón ataca a la vez los dos caballos?",
+      "solution": ["d5"],
+      "hint": "Busca la casilla desde la que el peón amenaza c6 y e6.",
+      "success": "¡Horquilla de peón! El peón de d5 ataca c6 y e6. Si la dama negra lo captura, tu caballo de c3 la gana. Las negras solo pueden salvar un caballo.",
+      "failure": "El peón en d5 atacaría c6 y e6 a la vez. Además, tu caballo de c3 y tu dama lo defienden."
+    },
+    {
+      "type": "explain",
+      "fen": "7k/6pp/2P5/2n1n3/8/4K3/2P3PP/8 w - - 0 1",
+      "text": "En el final, cuando quedan pocas piezas, el rey se convierte en un luchador. Ataca todas las casillas que lo rodean, así que también puede hacer horquillas. Solo hay una condición: no puede ir a una casilla atacada por el rival.",
+      "highlights": ["c5", "e5"]
+    },
+    {
+      "type": "guess",
+      "fen": "7k/6pp/2P5/2n1n3/8/4K3/2P3PP/8 w - - 0 1",
+      "text": "Juegas con blancas. Los dos caballos negros están sueltos y tus peones de c2 y c6 vigilan d3 y d7. ¿Adónde va tu rey para atacarlos a la vez?",
+      "solution": ["Kd4"],
+      "hint": "Busca una casilla vecina de c5 y de e5 que ninguno de los dos caballos ataque.",
+      "success": "¡Horquilla de rey! Desde d4 atacas los dos caballos. Para protegerse uno al otro tendrían que saltar a d3 o a d7, pero tus peones de c2 y c6 vigilan esas casillas. Ganarás uno.",
+      "failure": "Desde d4 el rey toca c5 y e5, y ningún caballo ataca esa casilla: Rd4."
+    },
+    {
+      "type": "quiz",
+      "text": "Un peón blanco está en e4 y quiere atacar dos piezas negras avanzando a e5. ¿En qué casillas deberían estar esas piezas?",
+      "options": ["d6 y f6", "d5 y f5", "e6 y e7", "d4 y f4"],
+      "answer": 0,
+      "explanation": "Un peón blanco en e5 captura en diagonal hacia delante: ataca d6 y f6."
+    },
+    {
+      "type": "explain",
+      "fen": "7k/6pp/2P5/2n1n3/8/4K3/2P3PP/8 w - - 0 1",
+      "text": "Truco para encontrarlas: cuando veas dos piezas rivales en la misma fila separadas por una casilla, pregúntate si un peón tuyo puede llegar justo delante de ese hueco. Y en los finales, busca piezas rivales sueltas cerca de tu rey."
+    }
+  ]
+}

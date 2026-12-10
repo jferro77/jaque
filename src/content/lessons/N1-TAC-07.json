@@ -1,0 +1,80 @@
+{
+  "id": "N1-TAC-07",
+  "title": "Coronar el peón",
+  "level": 1,
+  "pillar": "TAC",
+  "summary": "Un peón que llega a la última fila se convierte en otra pieza. Aprende a coronar con seguridad y a elegir bien.",
+  "objectives": [
+    "Saber qué ocurre cuando un peón llega a la última fila.",
+    "Coronar ganando tiempo: capturando o dando jaque.",
+    "Elegir otra pieza cuando la dama provocaría ahogado."
+  ],
+  "puzzleThemes": [
+    "promotion",
+    "advancedPawn"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "r3k3/1P6/8/8/8/8/8/4K3 w - - 0 1",
+      "text": "Cuando un peón llega a la última fila, CORONA: se cambia por una dama, torre, alfil o caballo de su color (nunca por un rey). Casi siempre se elige la dama, la pieza más fuerte. Un peón en la séptima fila es tan peligroso que el rival a menudo tiene que entregar material para pararlo.",
+      "highlights": [
+        "b7",
+        "a8",
+        "b8"
+      ]
+    },
+    {
+      "type": "guess",
+      "fen": "r3k3/1P6/8/8/8/8/8/4K3 w - - 0 1",
+      "text": "Juegas con blancas. Si avanzas a b8, la torre captura tu nueva pieza. ¿Cómo coronas sin perderla?",
+      "solution": [
+        "bxa8=Q+"
+      ],
+      "hint": "El peón también corona capturando en diagonal.",
+      "success": "¡Perfecto! Capturas la torre y coronas a la vez. Además, la nueva dama da jaque.",
+      "failure": "Corona capturando: el peón de b7 toma la torre de a8 y se convierte en dama."
+    },
+    {
+      "type": "guess",
+      "fen": "4k3/8/8/8/8/8/3p4/K7 b - - 0 1",
+      "orientation": "black",
+      "text": "Juegas con negras. Tu peón está a un paso de coronar. Hazlo.",
+      "solution": [
+        "d1=Q+"
+      ],
+      "exact": true,
+      "success": "¡Nueva dama, y con jaque! El rey blanco está solo contra una dama: el mate llegará pronto.",
+      "failure": "Avanza el peón a d1 y elige la dama."
+    },
+    {
+      "type": "quiz",
+      "fen": "8/5P1k/8/6K1/8/8/8/8 w - - 0 1",
+      "text": "Juegas con blancas y vas a coronar en f8. ¿Qué pieza eliges?",
+      "options": [
+        "Dama",
+        "Torre"
+      ],
+      "answer": 1,
+      "explanation": "Con dama en f8, el rey negro no estaría en jaque y no tendría ninguna casilla libre (g8, h8 y g7 las cubre la dama; g6 y h6, tu rey): ¡ahogado y tablas! Con torre, el rey negro puede ir a g7 y después le das mate con rey y torre."
+    },
+    {
+      "type": "demo",
+      "fen": "8/5P1k/8/6K1/8/8/8/8 w - - 0 1",
+      "text": "Así se juega con la torre: el rival conserva una jugada y no hay ahogado.",
+      "moves": [
+        "f8=R",
+        "Kg7"
+      ],
+      "notes": [
+        "Coronas en torre. La torre no ataca g7, así que el rey negro conserva esa casilla.",
+        "El rey negro se mueve: no hay ahogado. Con rey y torre contra rey darás mate en pocas jugadas (lo verás en los finales)."
+      ]
+    },
+    {
+      "type": "explain",
+      "fen": "8/5P1k/8/6K1/8/8/8/8 w - - 0 1",
+      "text": "Resumen: un peón en la séptima es una amenaza enorme. Comprueba si la casilla de coronación está atacada, busca coronar capturando o con jaque, y antes de elegir la dama mira si el rey rival se quedaría sin jugadas."
+    }
+  ]
+}

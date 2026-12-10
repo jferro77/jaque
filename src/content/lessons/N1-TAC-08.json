@@ -1,0 +1,69 @@
+{
+  "id": "N1-TAC-08",
+  "title": "El punto débil f2/f7",
+  "level": 1,
+  "pillar": "TAC",
+  "summary": "Al empezar la partida, la casilla f7 (f2 para las blancas) solo la defiende el rey. Por eso es el blanco favorito de los ataques rápidos.",
+  "objectives": [
+    "Entender por qué f7 y f2 son débiles al principio.",
+    "Reconocer y evitar el mate del pastor.",
+    "Aprovechar el error si el rival no defiende f7."
+  ],
+  "puzzleThemes": ["attackingF2F7", "mateIn1"],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "text": "Mira el peón de f7: en la posición inicial solo lo defiende el rey. Los demás peones tienen más ayuda (el de e7, por ejemplo, lo protegen el rey, la dama, el alfil y el caballo). Si el rival junta dos piezas contra f7 —por ejemplo la dama y el alfil— y el rey es el único defensor, puede capturar con mate.",
+      "highlights": ["f7", "f2"]
+    },
+    {
+      "type": "demo",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "text": "El mate del pastor: la trampa más famosa contra principiantes.",
+      "moves": ["e4", "e5", "Bc4", "Nc6", "Qh5", "Nf6", "Qxf7#"],
+      "notes": [
+        "Las blancas abren camino al alfil y a la dama.",
+        "Las negras responden en el centro.",
+        "El alfil apunta a f7.",
+        "Desarrollo normal.",
+        "La dama también apunta a f7 (y al peón de e5). Ya son dos atacantes contra un solo defensor.",
+        "¡Error! El caballo ataca la dama, pero no defiende f7.",
+        "Jaque mate. El alfil protege a la dama y el rey no puede capturarla."
+      ]
+    },
+    {
+      "type": "guess",
+      "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4",
+      "text": "Las negras acaban de jugar Cf6. Juegas con blancas: ¡aprovéchalo!",
+      "solution": ["Qxf7#"],
+      "success": "¡Mate del pastor! Ahora ya sabes cómo funciona… para no caer tú.",
+      "failure": "La dama captura en f7 apoyada por el alfil de c4: Dxf7 es mate."
+    },
+    {
+      "type": "quiz",
+      "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3",
+      "orientation": "black",
+      "text": "Juegas con negras y las blancas amenazan Dxf7 mate. ¿Qué jugada para la amenaza y además ataca a la dama?",
+      "arrows": ["h5f7", "c4f7"],
+      "options": ["Cf6", "g6", "Cd4"],
+      "answer": 1,
+      "explanation": "g6 corta la diagonal de la dama hacia f7 y la ataca, así que tendrá que retirarse. Con Cf6 o Cd4 recibes mate en f7. De7 también defiende f7, aunque no ataca a la dama."
+    },
+    {
+      "type": "guess",
+      "fen": "rnb1k1nr/pppp1ppp/5q2/2b1p3/4P3/P1NP4/1PP2PPP/R1BQKBNR b KQkq - 0 4",
+      "orientation": "black",
+      "text": "Ahora te toca a ti con negras. Tu dama y tu alfil apuntan a f2, que solo defiende el rey blanco. ¡Mate en una!",
+      "arrows": ["f6f2", "c5f2"],
+      "solution": ["Qxf2#"],
+      "success": "¡Mate! La misma idea por el otro lado: dama y alfil contra el punto débil f2.",
+      "failure": "La dama captura en f2 con el apoyo del alfil de c5: Dxf2 mate."
+    },
+    {
+      "type": "explain",
+      "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3",
+      "text": "Para defenderte: cuando veas la dama y un alfil apuntando a f7 (o f2), cuenta atacantes y defensores. Si atacan dos y defiende uno, tapa la línea, añade un defensor o ataca a la pieza atacante. Y recuerda: sacar la dama tan pronto no suele ser buena idea si el rival se defiende bien."
+    }
+  ]
+}

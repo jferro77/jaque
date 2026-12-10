@@ -1,0 +1,71 @@
+{
+  "id": "N1-EST-03",
+  "title": "El enroque y la seguridad del rey",
+  "level": 1,
+  "pillar": "EST",
+  "summary": "El enroque pone a tu rey a salvo y activa una torre en una sola jugada. Aprende cuándo se puede hacer y cómo no estropearlo después.",
+  "objectives": [
+    "Conocer las reglas del enroque.",
+    "Enrocar pronto, cuando las piezas menores ya han salido.",
+    "Mantener intactos los peones delante del rey enrocado."
+  ],
+  "puzzleThemes": [
+    "castling"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "r1bqk2r/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 b kq - 1 6",
+      "text": "En el ENROQUE el rey se mueve dos casillas hacia una torre y la torre salta al otro lado del rey. Es la única jugada en la que mueves dos piezas. Se puede enrocar si: el rey y esa torre no se han movido nunca, no hay piezas entre ellos, el rey no está en jaque y no pasa ni cae en una casilla atacada.",
+      "highlights": [
+        "e8",
+        "h8",
+        "f8",
+        "g8"
+      ]
+    },
+    {
+      "type": "guess",
+      "fen": "r1bqk2r/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 b kq - 1 6",
+      "orientation": "black",
+      "text": "Juegas con negras. Las blancas ya han enrocado. Pon tu rey a salvo.",
+      "solution": [
+        "O-O"
+      ],
+      "exact": true,
+      "hint": "El caballo y el alfil del rey ya han salido: el camino está libre.",
+      "success": "¡Enroque corto! Tu rey está protegido por tres peones y la torre de f8 ya participa.",
+      "failure": "Enroca corto: el rey va a g8 y la torre a f8."
+    },
+    {
+      "type": "quiz",
+      "fen": "4k3/8/b7/8/8/8/8/4K2R w K - 0 1",
+      "text": "El rey y la torre blancos no se han movido y no hay piezas entre ellos. ¿Pueden enrocar corto las blancas?",
+      "arrows": [
+        "a6f1"
+      ],
+      "options": [
+        "Sí: no están en jaque.",
+        "No: el alfil de a6 ataca f1, una casilla por la que pasa el rey."
+      ],
+      "answer": 1,
+      "explanation": "El rey no puede atravesar ni llegar a una casilla atacada. El alfil negro vigila f1, así que el enroque corto no es legal ahora."
+    },
+    {
+      "type": "quiz",
+      "text": "Has enrocado corto: tu rey está en g1 y tus peones en f2, g2 y h2. ¿Qué conviene en general?",
+      "options": [
+        "Avanzar los tres peones para atacar.",
+        "Dejarlos donde están mientras no haga falta moverlos: forman el escudo del rey.",
+        "Mover el rey otra vez al centro."
+      ],
+      "answer": 1,
+      "explanation": "Cada avance de esos peones abre huecos por los que el rival puede atacar. Como mucho, un peón de h3 o g3 para dar aire al rey, en un momento tranquilo."
+    },
+    {
+      "type": "explain",
+      "fen": "r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 w - - 2 7",
+      "text": "Regla práctica: intenta enrocar antes de la jugada diez. Un rey en el centro, con el centro abierto, es un blanco fácil (lo verás en el medio juego). Y una vez enrocado, no toques los peones de delante del rey sin un buen motivo."
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "id": "N1-FIN-01",
+  "title": "El ahogado: cómo no regalar tablas",
+  "level": 1,
+  "pillar": "FIN",
+  "summary": "Ir ganando no basta: si dejas al rival sin jugadas legales y sin jaque, la partida es tablas. Aprende a reconocer el ahogado y a evitarlo.",
+  "objectives": [
+    "Saber qué es el ahogado y por qué es tablas.",
+    "Reconocer las posiciones típicas de ahogado con la dama.",
+    "Comprobar, antes de cada jugada, que el rival conserva alguna jugada."
+  ],
+  "puzzleThemes": ["endgame"],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "k7/2Q5/1K6/8/8/8/8/8 b - - 0 1",
+      "text": "Le toca mover a las negras. Su rey no está en jaque, pero no tiene ninguna casilla: a7 y b7 las vigilan el rey y la dama blancos, y b8 la vigila la dama. Como no hay otras piezas negras, no existe ninguna jugada legal. Eso es AHOGADO, y la partida termina en tablas aunque las blancas tengan una dama de más.",
+      "highlights": ["a8", "a7", "b7", "b8"]
+    },
+    {
+      "type": "quiz",
+      "text": "¿Cuál es la diferencia entre mate y ahogado?",
+      "options": [
+        "En el mate el rey está en jaque y no puede escapar; en el ahogado no está en jaque, pero el bando que mueve no tiene ninguna jugada legal.",
+        "No hay diferencia: los dos ganan la partida.",
+        "El ahogado solo ocurre con peones."
+      ],
+      "answer": 0,
+      "explanation": "El mate gana la partida; el ahogado es tablas. La única diferencia es si el rey está en jaque, así que fíjate bien."
+    },
+    {
+      "type": "quiz",
+      "fen": "8/8/8/8/8/6Q1/2K5/k7 w - - 0 1",
+      "text": "Juegas con blancas. ¿Qué jugada provoca ahogado?",
+      "options": ["Da3", "Db3", "Dg1+"],
+      "answer": 1,
+      "explanation": "Tras Db3 el rey negro no está en jaque y no tiene casillas (a2 y b2 las cubre la dama, b1 tu rey): ahogado. Da3, en cambio, es mate. Dg1+ es jaque, pero el rey escapa a a2."
+    },
+    {
+      "type": "guess",
+      "fen": "8/8/8/8/8/6Q1/2K5/k7 w - - 0 1",
+      "text": "Misma posición. Ahora da mate.",
+      "solution": ["Qa3#"],
+      "success": "¡Mate! La dama da jaque por la columna a y cubre a2; tu rey vigila b1 y b2.",
+      "failure": "La dama da mate desde a3: jaque por la columna y control de a2."
+    },
+    {
+      "type": "guess",
+      "fen": "7k/5Q2/5K2/8/8/8/8/8 w - - 0 1",
+      "text": "Da mate en una. Ojo: si acercas el rey a g6, ¿qué pasa?",
+      "solution": ["Qg7#"],
+      "hint": "La dama puede ponerse al lado del rey negro si tu rey la protege.",
+      "success": "¡Mate! La dama en g7 está defendida por tu rey. Rg6, en cambio, habría sido ahogado.",
+      "failure": "Dg7 es mate (tu rey la protege). Cuidado con Rg6: el rey negro se quedaría sin jugadas y sin jaque."
+    },
+    {
+      "type": "explain",
+      "fen": "7k/5Q2/5K2/8/8/8/8/8 w - - 0 1",
+      "text": "Hábito anti-ahogado: cuando el rival tenga solo el rey (o piezas bloqueadas), antes de cada jugada pregúntate: después de mi jugada, ¿le queda alguna jugada legal? Si la respuesta es no y no le das jaque, busca otra jugada. Y si eres tú quien va perdiendo, ¡el ahogado puede salvarte medio punto!"
+    }
+  ]
+}

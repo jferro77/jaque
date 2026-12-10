@@ -1,0 +1,64 @@
+{
+  "id": "N1-CAL-05",
+  "title": "Resolver sin mover las piezas",
+  "level": 1,
+  "pillar": "CAL",
+  "summary": "Entrena la visualización: encuentra la solución mirando el tablero o incluso sin él, antes de tocar ninguna pieza.",
+  "objectives": [
+    "Encontrar mates en 1 sin probar jugadas en el tablero.",
+    "Imaginar una posición a partir de una descripción.",
+    "Comprobar mentalmente las casillas de escape del rey."
+  ],
+  "puzzleThemes": ["mateIn1"],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "6k1/8/6K1/8/8/8/8/R7 w - - 0 1",
+      "text": "En una partida no puedes mover las piezas para probar: tienes que verlo en tu cabeza. En los ejercicios de esta lección, decide la jugada ANTES de tocar nada. Método: mira el rey rival, señala mentalmente sus casillas de escape y busca la pieza que pueda dar jaque cubriéndolas."
+    },
+    {
+      "type": "guess",
+      "fen": "6k1/8/6K1/8/8/8/8/R7 w - - 0 1",
+      "text": "Sin mover nada: ¿qué casillas tiene el rey negro? ¿Cuáles cubre tu rey? Encuentra el mate.",
+      "solution": ["Ra8#"],
+      "success": "¡Mate! Tu rey cubre f7, g7 y h7, y la torre se encarga de toda la octava fila.",
+      "failure": "Tu rey vigila la séptima fila; la torre da mate en la octava: Ta8."
+    },
+    {
+      "type": "guess",
+      "fen": "7k/8/6K1/8/8/8/8/1Q6 w - - 0 1",
+      "text": "Ahora con la dama. Piensa antes de mover.",
+      "solution": ["Qb8#"],
+      "success": "¡Mate! La dama da jaque por la octava fila y tu rey cubre g7 y h7.",
+      "failure": "La dama llega a la octava fila con Db8: jaque, y el rey no tiene casillas."
+    },
+    {
+      "type": "guess",
+      "fen": "6rk/6pp/7N/8/8/8/8/6K1 w - - 0 1",
+      "text": "El rey negro está rodeado por sus propias piezas. ¿Qué pieza puede darle jaque saltando por encima?",
+      "solution": ["Nf7#"],
+      "hint": "Solo el caballo salta.",
+      "success": "¡Mate ahogado! El rey está tan rodeado por sus piezas que el caballo le da mate solo.",
+      "failure": "El caballo salta a f7 y da jaque; el rey no tiene casilla libre: Cf7 mate."
+    },
+    {
+      "type": "quiz",
+      "text": "Sin tablero. Blancas: rey en g6 y torre en a1. Negras: rey en g8. Juegan las blancas. ¿Qué jugada da mate?",
+      "options": ["Th1", "Ta8", "Ta7", "Rf6"],
+      "answer": 1,
+      "explanation": "Es la misma posición del primer ejercicio. Ta8 da jaque en la octava fila, y el rey blanco cubre f7, g7 y h7. Th1 no es jaque y Ta7 tampoco."
+    },
+    {
+      "type": "quiz",
+      "text": "Sin tablero. Blancas: rey en b6 y dama en h2. Negras: rey en a8. Juegan las blancas. ¿Qué jugada da mate?",
+      "options": ["Dc7", "Db8+", "Dh8+", "Da2+"],
+      "answer": 2,
+      "explanation": "Dh8 da jaque por la octava fila y cubre b8; tu rey de b6 cubre a7 y b7. Dc7 no da jaque y deja al rey sin jugadas: ahogado. Tras Db8+ el rey la captura, y tras Da2+ escapa a b8."
+    },
+    {
+      "type": "explain",
+      "fen": "6rk/6pp/7N/8/8/8/8/6K1 w - - 0 1",
+      "text": "Para mejorar la visión: haz puzzles de mate en 1 mirando primero el rey rival y sus casillas, y no muevas hasta estar seguro. Si fallas, no pruebes al azar: vuelve a contar las casillas de escape."
+    }
+  ]
+}

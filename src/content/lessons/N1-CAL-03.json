@@ -1,0 +1,69 @@
+{
+  "id": "N1-CAL-03",
+  "title": "Jaques, capturas y amenazas",
+  "level": 1,
+  "pillar": "CAL",
+  "summary": "Una lista de comprobación sencilla para no pasar por alto lo más importante: primero los jaques, luego las capturas, luego las amenazas.",
+  "objectives": [
+    "Revisar las jugadas forzantes en orden: jaques, capturas y amenazas.",
+    "Aplicar la lista a tus jugadas y a las del rival.",
+    "No conformarse con la primera captura que se ve."
+  ],
+  "puzzleThemes": ["oneMove", "mateIn1"],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "6k1/pp3ppp/8/q7/8/2Q5/PP3PPP/4R1K1 w - - 0 1",
+      "text": "Las jugadas FORZANTES obligan al rival a responder: los jaques (tiene que salir del jaque), las capturas (normalmente tiene que recapturar) y las amenazas (tiene que defenderse). Por eso se revisan primero, y en este orden: Jaques, Capturas y Amenazas. Hazlo con tus jugadas… y con las del rival.",
+      "highlights": ["a5", "c3", "e1"]
+    },
+    {
+      "type": "guess",
+      "fen": "6k1/pp3ppp/8/q7/8/2Q5/PP3PPP/4R1K1 w - - 0 1",
+      "text": "Juegas con blancas. Las damas se atacan entre sí y podrías capturar la negra. Pero sigue la lista: ¿has mirado los jaques?",
+      "solution": ["Re8#"],
+      "hint": "Empieza por los jaques. ¿Qué pieza puede dar jaque al rey de g8?",
+      "success": "¡Mate! Capturar la dama era bueno, pero mirando primero los jaques encontraste algo mucho mejor.",
+      "failure": "Dxa5 gana la dama, pero hay algo mejor: Te8 es mate. Revisa siempre los jaques primero."
+    },
+    {
+      "type": "guess",
+      "fen": "3r2k1/1Q3ppp/8/4q3/8/8/5PPP/6K1 b - - 0 1",
+      "orientation": "black",
+      "text": "Juegas con negras. La dama blanca acaba de entrar en b7 y ataca tu peón de f7. Antes de defenderte, aplica la lista: ¿tienes algún jaque?",
+      "solution": ["Rd1#"],
+      "hint": "El rey blanco no tiene salida por la primera fila.",
+      "success": "¡Mate! Si te hubieras limitado a defender f7, habrías dejado escapar la partida.",
+      "failure": "Mira tus jaques: Td1 (y también De1) es mate porque el rey blanco está encerrado."
+    },
+    {
+      "type": "quiz",
+      "text": "¿En qué orden revisas las jugadas forzantes?",
+      "options": [
+        "Amenazas, capturas y jaques.",
+        "Jaques, capturas y amenazas.",
+        "Solo las capturas: son las que ganan material."
+      ],
+      "answer": 1,
+      "explanation": "Primero los jaques, porque el rival está obligado a responder y pueden llevar al mate; después las capturas; por último las amenazas."
+    },
+    {
+      "type": "quiz",
+      "fen": "6k1/pp3ppp/8/q7/8/2Q5/PP3PPP/4R1K1 b - - 0 1",
+      "orientation": "black",
+      "text": "Misma posición, pero ahora mueven las negras. Aplica la lista a las jugadas del RIVAL: ¿qué te amenazan las blancas?",
+      "options": [
+        "Te8 mate en la octava fila.",
+        "Nada: las damas están igualadas.",
+        "Solo Dxa5."
+      ],
+      "answer": 0,
+      "explanation": "Las blancas amenazan Dxa5 y, sobre todo, Te8 mate. Ojo con la idea de cambiar damas con Dxc3: las blancas no recapturan, juegan Te8 mate. Lo necesario es vigilar la octava fila, por ejemplo con Dd8."
+    },
+    {
+      "type": "explain",
+      "fen": "3r2k1/1Q3ppp/8/4q3/8/8/5PPP/6K1 b - - 0 1",
+      "text": "La lista de jaques, capturas y amenazas no tarda mucho: con práctica se revisa en segundos. Úsala en cada posición en la que pueda pasar algo: piezas que se atacan, reyes poco protegidos o piezas sin defensa."
+    }
+  ]
+}

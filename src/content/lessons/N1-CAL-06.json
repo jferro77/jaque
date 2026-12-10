@@ -1,0 +1,73 @@
+{
+  "id": "N1-CAL-06",
+  "title": "Parar un mate en 1",
+  "level": 1,
+  "pillar": "CAL",
+  "summary": "Cuando el rival amenaza mate, nada más importa. Aprende las formas de defenderte y a elegir la mejor.",
+  "objectives": [
+    "Reconocer una amenaza de mate en una jugada.",
+    "Conocer las formas de pararla: tapar, defender la casilla, atacar o capturar la pieza atacante y abrir una salida al rey.",
+    "Elegir la defensa que además mejora tu posición."
+  ],
+  "puzzleThemes": ["defensiveMove", "mateIn1"],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR b KQkq - 3 3",
+      "text": "La dama de f3 y el alfil de c4 apuntan a f7, que solo defiende el rey: las blancas amenazan Dxf7 mate. Para parar un mate puedes: 1) tapar la línea por la que llega el ataque, 2) defender la casilla del mate con otra pieza, 3) capturar o atacar la pieza que amenaza, o 4) dar una salida al rey. Elige la que además te ayude a desarrollarte.",
+      "arrows": ["f3f7", "c4f7"],
+      "highlights": ["f7"]
+    },
+    {
+      "type": "guess",
+      "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR b KQkq - 3 3",
+      "orientation": "black",
+      "text": "Juegas con negras. Para el mate en f7 con una jugada que además desarrolle una pieza.",
+      "solution": ["Nf6"],
+      "alsoAccept": ["Qf6"],
+      "hint": "Un caballo puede ponerse en medio de la dama y f7.",
+      "success": "¡Muy bien! El caballo tapa la columna f, desarrolla una pieza y prepara el enroque. Df6 también para el mate.",
+      "failure": "Cf6 se interpone entre la dama y f7: tapa la amenaza y desarrolla."
+    },
+    {
+      "type": "guess",
+      "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3",
+      "orientation": "black",
+      "text": "Otra vez Dxf7 mate en el aire, ahora con la dama en h5. ¿Cómo te defiendes?",
+      "arrows": ["h5f7", "c4f7"],
+      "solution": ["g6"],
+      "alsoAccept": ["Qe7"],
+      "hint": "Busca una jugada que corte la diagonal de la dama y además la ataque.",
+      "success": "¡Bien! g6 tapa la diagonal y ataca a la dama, que tendrá que moverse. De7 también defiende f7.",
+      "failure": "Ojo: Cf6 no sirve aquí (Dxf7 sigue siendo mate). Con g6 tapas la diagonal y atacas a la dama."
+    },
+    {
+      "type": "guess",
+      "fen": "r4rk1/ppp2ppp/3b4/4q3/8/8/PPPN1PPP/R1BQ1RK1 w - - 0 1",
+      "text": "Juegas con blancas. La dama negra y el alfil de d6 apuntan a h2: amenazan Dxh2 mate. Para la amenaza con una jugada que también ataque.",
+      "arrows": ["e5h2", "d6h2"],
+      "solution": ["Nf3"],
+      "alsoAccept": ["g3"],
+      "hint": "Un caballo en f3 defiende h2.",
+      "success": "¡Perfecto! El caballo defiende h2 y además ataca a la dama negra. También valía g3, que tapa la diagonal.",
+      "failure": "Cf3 defiende h2 y ataca a la dama a la vez."
+    },
+    {
+      "type": "quiz",
+      "fen": "6k1/5ppp/8/8/8/8/5PPP/2r3K1 w - - 0 1",
+      "text": "Las negras ya están dando jaque en tu primera fila. ¿Por qué es mate?",
+      "options": [
+        "Porque el rey blanco no tiene casillas: sus peones le tapan la salida y nada puede tapar ni capturar la torre.",
+        "No es mate: el rey puede ir a h1.",
+        "No es mate: el peón de f2 puede capturar la torre."
+      ],
+      "answer": 0,
+      "explanation": "Es el mate del pasillo. Una jugada antes, h3 o g3 habría dado aire al rey. Abrir una salida es otra forma de parar mates que conviene preparar con tiempo."
+    },
+    {
+      "type": "explain",
+      "fen": "r4rk1/ppp2ppp/3b4/4q3/8/8/PPPN1PPP/R1BQ1RK1 w - - 0 1",
+      "text": "Cuando detectes una amenaza de mate, haz una lista de todas las defensas posibles y elige la mejor: la que no deja otra pieza sin defensa y, si puede ser, desarrolla o ataca. Practica con puzzles de jugadas defensivas."
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "id": "N1-EST-05",
+  "title": "Piezas activas y piezas pasivas",
+  "level": 1,
+  "pillar": "EST",
+  "summary": "Una pieza activa controla muchas casillas y participa en el juego; una pasiva apenas hace nada. Cuenta casillas para compararlas.",
+  "objectives": [
+    "Comparar la actividad de las piezas contando las casillas que controlan.",
+    "Reconocer piezas mal colocadas: en el borde o encerradas por sus peones.",
+    "Castigar las jugadas que alejan una pieza del juego."
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "6k1/8/8/8/3N4/8/8/N5K1 w - - 0 1",
+      "text": "Una forma sencilla de medir la ACTIVIDAD de una pieza es contar cuántas casillas controla. El caballo de d4 controla 8; el de a1, solo 2. Con los alfiles pasa algo parecido: un alfil en una diagonal larga y abierta controla muchas casillas, pero si tus propios peones le tapan el camino, apenas se mueve.",
+      "highlights": ["d4", "a1"]
+    },
+    {
+      "type": "quiz",
+      "text": "Un caballo en el centro del tablero controla 8 casillas. ¿Cuántas controla un caballo en una esquina, como a1?",
+      "options": ["8", "4", "2", "3"],
+      "answer": 2,
+      "explanation": "Desde a1 el caballo solo llega a b3 y c2. Por eso un caballo en la esquina o en el borde es una pieza pasiva."
+    },
+    {
+      "type": "explain",
+      "fen": "rnbqkb1r/pppp1ppp/5n2/4p3/N3P3/8/PPPP1PPP/R1BQKBNR b KQkq - 3 3",
+      "text": "Las blancas acaban de llevar su caballo de c3 a a4, en el borde. Desde ahí no ataca nada importante, y al irse de c3 ha dejado de defender el peón de e4.",
+      "highlights": ["a4", "e4"]
+    },
+    {
+      "type": "guess",
+      "fen": "rnbqkb1r/pppp1ppp/5n2/4p3/N3P3/8/PPPP1PPP/R1BQKBNR b KQkq - 3 3",
+      "orientation": "black",
+      "text": "Juegas con negras. Castiga la jugada pasiva del caballo.",
+      "solution": ["Nxe4"],
+      "hint": "¿Quién defiende ahora el peón de e4?",
+      "success": "¡Bien! El peón de e4 se quedó sin defensa cuando el caballo se fue al borde. Una pieza pasiva no solo no ayuda: a veces deja cosas sin proteger.",
+      "failure": "El peón de e4 ya no lo defiende nadie: Cxe4."
+    },
+    {
+      "type": "quiz",
+      "text": "Tu alfil de casillas blancas está en f1 y tus peones están en d3 y e2. ¿Cómo describirías ese alfil?",
+      "options": [
+        "Activo: está en su casilla inicial.",
+        "Pasivo: sus propios peones le tapan las diagonales.",
+        "Da igual: los alfiles valen siempre 3."
+      ],
+      "answer": 1,
+      "explanation": "Desde f1 el alfil sale por e2 o por g2; con un peón en e2 y otro en d3, no tiene casi ninguna casilla. Mover el peón de e2 o hacer g3 le daría vida."
+    },
+    {
+      "type": "explain",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "text": "Pregunta útil cuando no sepas qué jugar: ¿cuál es mi pieza peor colocada? Busca una casilla mejor para ella, más central o con más líneas abiertas. Mejorar la peor pieza suele ser un buen plan."
+    }
+  ]
+}

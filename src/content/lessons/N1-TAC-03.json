@@ -1,0 +1,82 @@
+{
+  "id": "N1-TAC-03",
+  "title": "Jaque, mate y mate en 1",
+  "level": 1,
+  "pillar": "TAC",
+  "summary": "Distingue jaque, jaque mate y ahogado, y aprende a encontrar mates en una jugada.",
+  "objectives": [
+    "Conocer las tres formas de salir de un jaque.",
+    "Distinguir mate y ahogado.",
+    "Encontrar mates en una jugada."
+  ],
+  "puzzleThemes": ["mateIn1", "mate"],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "4k3/8/8/8/8/8/8/4R1K1 b - - 0 1",
+      "text": "Un rey está en JAQUE cuando una pieza rival lo ataca. La torre de e1 da jaque al rey negro por la columna e. Hay tres maneras de salir del jaque: mover el rey a una casilla segura, tapar la línea del ataque con otra pieza o capturar la pieza que da jaque. Aquí las negras solo pueden mover el rey, a la columna d o a la f.",
+      "arrows": ["e1e8"],
+      "highlights": ["e8"]
+    },
+    {
+      "type": "quiz",
+      "text": "¿Cuál de estas NO es una forma de salir del jaque?",
+      "options": [
+        "Mover el rey a una casilla no atacada.",
+        "Poner una pieza entre el rey y la pieza que da jaque.",
+        "Capturar la pieza que da jaque.",
+        "Dar tú también jaque al rey rival."
+      ],
+      "answer": 3,
+      "explanation": "Dar jaque al rival no te salva: tu rey seguiría atacado, y eso no está permitido. Solo valen mover el rey, tapar o capturar."
+    },
+    {
+      "type": "explain",
+      "fen": "R5k1/5ppp/8/8/8/8/5PPP/6K1 b - - 0 1",
+      "text": "JAQUE MATE: el rey está en jaque y no hay forma de salir. La torre da jaque por la octava fila; el rey no puede ir a f8 ni a h8 porque la torre también las ataca, y sus propios peones le tapan las casillas de la séptima fila. Nadie puede tapar ni capturar. La partida ha terminado.",
+      "arrows": ["a8g8"],
+      "highlights": ["g8"]
+    },
+    {
+      "type": "quiz",
+      "fen": "7k/5Q2/6K1/8/8/8/8/8 b - - 0 1",
+      "orientation": "black",
+      "text": "Les toca a las negras. Su rey no está en jaque, pero todas las casillas a su alrededor están atacadas y no tienen otras piezas. ¿Qué ha pasado?",
+      "options": ["Es jaque mate: ganan las blancas.", "Es ahogado: la partida es tablas.", "Las negras pueden pasar el turno."],
+      "answer": 1,
+      "explanation": "Si el bando que mueve no está en jaque y no tiene ninguna jugada legal, es AHOGADO y la partida termina en tablas. Las blancas tenían una dama de más y han regalado medio punto."
+    },
+    {
+      "type": "guess",
+      "fen": "6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1",
+      "text": "Juegas con blancas. Encuentra el mate en una jugada.",
+      "solution": ["Rd8#"],
+      "hint": "El rey negro está encerrado por sus propios peones. ¿Qué fila no puede vigilar?",
+      "success": "¡Mate! La torre ataca toda la octava fila y el rey no tiene adonde ir.",
+      "failure": "Lleva la torre a la octava fila: Td8."
+    },
+    {
+      "type": "guess",
+      "fen": "k7/8/1K6/8/8/8/7Q/8 w - - 0 1",
+      "text": "Tu rey ya vigila a7 y b7. Da mate en una jugada, ¡pero cuidado con el ahogado!",
+      "solution": ["Qh8#"],
+      "hint": "Busca una casilla desde la que la dama dé jaque y vigile b8 a la vez.",
+      "success": "¡Mate! La dama da jaque por la octava fila y cubre b8; tu rey se encarga de a7 y b7.",
+      "failure": "Ojo: Dc7 parece buena, pero deja al rey negro sin jugadas y sin jaque: ¡ahogado! La jugada es Dh8."
+    },
+    {
+      "type": "guess",
+      "fen": "3r2k1/8/8/8/8/8/5PPP/6K1 b - - 0 1",
+      "orientation": "black",
+      "text": "Ahora juegas con negras. El rey blanco tiene el mismo problema. ¡Mate en una!",
+      "solution": ["Rd1#"],
+      "success": "¡Mate en la primera fila! El rey blanco está encerrado detrás de sus peones.",
+      "failure": "Baja la torre a la primera fila: Td1."
+    },
+    {
+      "type": "explain",
+      "fen": "k7/8/1K6/8/8/8/7Q/8 w - - 0 1",
+      "text": "Para buscar un mate en 1, mira primero todas las jugadas que dan jaque. Para cada una pregúntate: ¿puede el rey escapar?, ¿se puede tapar?, ¿se puede capturar la pieza? Si las tres respuestas son no, es mate. Y si vas ganando, comprueba siempre que al rival le queda alguna jugada legal."
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "id": "N1-CAL-02",
+  "title": "Contar atacantes y defensores",
+  "level": 1,
+  "pillar": "CAL",
+  "summary": "Para saber si una captura gana material, cuenta cuántas piezas atacan la casilla y cuántas la defienden.",
+  "objectives": [
+    "Contar atacantes y defensores de una casilla.",
+    "Decidir si una serie de capturas gana o pierde material.",
+    "Capturar primero con la pieza de menos valor."
+  ],
+  "puzzleThemes": [
+    "hangingPiece"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "6k1/pp2bppp/5n2/3n4/8/2N2B2/PP3PPP/6K1 w - - 0 1",
+      "text": "El caballo negro de d5 está atacado por dos piezas blancas (el caballo de c3 y el alfil de f3) y defendido por una sola (el caballo de f6). Regla básica: si tienes más atacantes que defensores tiene el rival, al final de los cambios te quedarás con la última captura y ganarás material.",
+      "arrows": [
+        "c3d5",
+        "f3d5",
+        "f6d5"
+      ],
+      "highlights": [
+        "d5"
+      ]
+    },
+    {
+      "type": "demo",
+      "fen": "6k1/pp2bppp/5n2/3n4/8/2N2B2/PP3PPP/6K1 w - - 0 1",
+      "text": "Sigue los cambios en d5 y lleva la cuenta.",
+      "moves": [
+        "Nxd5",
+        "Nxd5",
+        "Bxd5"
+      ],
+      "notes": [
+        "Primer atacante: el caballo blanco captura el caballo de d5 (las blancas ganan 3).",
+        "El único defensor recaptura (las negras ganan 3: de momento, empate).",
+        "Segundo atacante: el alfil captura y ya no queda ningún defensor. Balance: las blancas ganan un caballo."
+      ]
+    },
+    {
+      "type": "guess",
+      "fen": "6k1/pp2bppp/5n2/3n4/8/2N2B2/PP3PPP/6K1 w - - 0 1",
+      "text": "Ahora tú. Gana el caballo de d5.",
+      "solution": [
+        "Nxd5"
+      ],
+      "alsoAccept": [
+        "Bxd5"
+      ],
+      "success": "¡Correcto! Dos atacantes contra un defensor: el caballo cae.",
+      "failure": "Captura en d5 con el caballo o con el alfil: tienes dos atacantes y las negras solo un defensor."
+    },
+    {
+      "type": "quiz",
+      "text": "Tu dama ataca un caballo rival que está defendido por un peón. Nadie más ataca ni defiende. ¿Te conviene capturar con la dama?",
+      "options": [
+        "Sí: ganas un caballo.",
+        "No: el peón recaptura y entregas la dama (9) por un caballo (3)."
+      ],
+      "answer": 1,
+      "explanation": "Contar atacantes no basta: también importa el valor de la pieza que captura. Si la casilla está defendida, captura solo con piezas que valgan menos o lo mismo que lo que ganas."
+    },
+    {
+      "type": "quiz",
+      "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/3PP3/2P2N2/PP3PPP/RNBQKB1R b KQkq - 0 4",
+      "orientation": "black",
+      "text": "Juegas con negras. El peón blanco de d4 está atacado por tu peón de e5 y tu caballo de c6, y lo defienden el peón de c3 y el caballo de f3. Si quieres capturarlo, ¿con qué lo haces?",
+      "arrows": [
+        "e5d4",
+        "c6d4"
+      ],
+      "options": [
+        "Con el peón: exd4.",
+        "Con el caballo: Cxd4."
+      ],
+      "answer": 0,
+      "explanation": "Captura primero con la pieza de menos valor. Tras Cxd4 cxd4, has dado un caballo (3) por un peón (1); aunque recaptures con exd4, el balance sigue en tu contra. Con exd4 cambias peón por peón sin riesgo. (En esta posición también es buena Cxe4, que gana el peón de e4.)"
+    },
+    {
+      "type": "explain",
+      "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3",
+      "text": "Método: 1) Cuenta atacantes y defensores de la casilla. 2) Ordena tus atacantes del de menos valor al de más. 3) Imagina los cambios uno a uno y suma lo que gana cada bando. Si en algún momento al rival le conviene dejar de capturar, tenlo en cuenta."
+    }
+  ]
+}

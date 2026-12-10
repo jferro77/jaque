@@ -1,0 +1,57 @@
+{
+  "id": "N1-ANA-03",
+  "title": "Tu error se convierte en puzzle",
+  "level": 1,
+  "pillar": "ANA",
+  "summary": "Los errores de tus partidas vuelven como ejercicios en tu repaso diario, hasta que los resuelvas sin dudar.",
+  "objectives": [
+    "Convertir cada error importante en un ejercicio para repasar.",
+    "Entender cómo funciona el repaso espaciado.",
+    "Resolver de nuevo una posición en la que te equivocaste."
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "rnbqk1nr/pppp1ppp/8/2b1p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3",
+      "text": "Cuando la app analiza tus partidas (pestaña 'Mis partidas'), cada error grave y cada oportunidad perdida se guarda como un PUZZLE de tu mazo personal: la posición justo antes de tu jugada, con la mejor respuesta como solución. Aparecen en tu plan diario y con el botón 'Reintentar errores'."
+    },
+    {
+      "type": "quiz",
+      "text": "Fallas un puzzle de tu mazo personal. ¿Qué pasa?",
+      "options": [
+        "Vuelve pronto a tu repaso; cuando lo aciertes, tardará cada vez más en reaparecer.",
+        "Se borra para no molestarte.",
+        "Ya no vuelve a salir nunca."
+      ],
+      "answer": 0,
+      "explanation": "Es el repaso espaciado: lo que fallas lo ves enseguida, y lo que dominas, cada vez más de tarde en tarde. Así fijas los patrones con poco tiempo al día."
+    },
+    {
+      "type": "guess",
+      "fen": "rnbqk1nr/pppp1ppp/8/2b1p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3",
+      "orientation": "black",
+      "text": "Así se ve un puzzle de tus errores. En la partida de las lecciones anteriores, las negras jugaron aquí Cf6 y pudieron recibir mate. ¿Qué debían jugar?",
+      "solution": ["Qe7"],
+      "alsoAccept": ["Qf6"],
+      "hint": "La dama blanca ataca f7 y e5. Busca una jugada que defienda los dos.",
+      "success": "¡Bien! De7 defiende f7 y e5 a la vez. (Df6 también defiende f7.) Ojo: g6 no sirve aquí, porque Dxe5+ gana un peón con jaque y luego la torre de h8.",
+      "failure": "De7 defiende a la vez f7 y e5."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Por qué es tan útil practicar con tus propios errores?",
+      "options": [
+        "Porque son justo las ideas que todavía no ves en tus partidas.",
+        "Porque son más fáciles que los puzzles normales.",
+        "No es útil: es mejor hacer solo puzzles al azar."
+      ],
+      "answer": 0,
+      "explanation": "Tus errores muestran tus puntos ciegos. Repasarlos hasta dominarlos hace que no los repitas en la siguiente partida."
+    },
+    {
+      "type": "explain",
+      "fen": "rnbqk1nr/pppp1ppp/8/2b1p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3",
+      "text": "Rutina recomendada: después de cada sesión de partidas, analízalas en 'Mis partidas', repasa con las dos preguntas de la lección anterior y deja que tus errores entren en el repaso diario. Unos minutos al día bastan."
+    }
+  ]
+}

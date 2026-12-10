@@ -1,0 +1,67 @@
+{
+  "id": "N1-MED-06",
+  "title": "Ganar con ventaja de material",
+  "level": 1,
+  "pillar": "MED",
+  "summary": "Ir ganando no es haber ganado. Un plan en tres pasos convierte la ventaja en victoria: no regalar nada, cambiar piezas y coronar.",
+  "objectives": [
+    "Seguir el plan: seguridad, simplificación y coronación.",
+    "Pasar a un final de peones ganado cambiando la última pieza.",
+    "No relajarse: revisar las amenazas del rival en cada jugada."
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "3r2k1/5pp1/7p/8/8/8/1P3PPP/3R2K1 w - - 0 1",
+      "text": "Cuando ganas material, sigue tres pasos. 1) NO REGALAR NADA: antes de cada jugada, mira qué amenaza el rival y si tus piezas están defendidas. 2) CAMBIAR PIEZAS: cuantas menos piezas, menos opciones tiene el rival y más pesa tu ventaja. 3) CORONAR: lleva tu peón de más hasta la última fila.",
+      "highlights": ["b2"]
+    },
+    {
+      "type": "guess",
+      "fen": "3r2k1/5pp1/7p/8/8/8/1P3PPP/3R2K1 w - - 0 1",
+      "text": "Tienes un peón de más: el de b2, que además es pasado. Cambia la última pieza y entra en un final de peones ganado.",
+      "solution": ["Rxd8+"],
+      "success": "¡Bien! En el final de peones el rey negro tendrá que ir a por tu peón de b y tu rey se comerá sus peones del otro flanco.",
+      "failure": "Txd8+: sin torres, tu peón pasado de b es imparable o le cuesta al rival todos sus peones."
+    },
+    {
+      "type": "demo",
+      "fen": "3r2k1/5pp1/7p/8/8/8/1P3PPP/3R2K1 w - - 0 1",
+      "text": "Así sigue la idea: el peón pasado distrae al rey negro.",
+      "moves": ["Rxd8+", "Kh7", "b4", "Kg6", "b5", "Kf6", "b6", "Ke7", "b7"],
+      "notes": [
+        "Cambio de torres con jaque.",
+        "",
+        "El peón pasado echa a correr.",
+        "",
+        "",
+        "",
+        "",
+        "El rey negro no llega a tiempo.",
+        "El peón coronará en la jugada siguiente."
+      ]
+    },
+    {
+      "type": "quiz",
+      "text": "Vas ganando con una pieza de más y tu rival te amenaza con un jaque que gana tu torre. ¿Qué haces primero?",
+      "options": [
+        "Parar la amenaza: no regalar nada es el primer paso.",
+        "Seguir con mi plan de coronar: voy ganando.",
+        "Ofrecer tablas."
+      ],
+      "answer": 0,
+      "explanation": "La ventaja solo sirve si la conservas. Muchas partidas ganadas se pierden por no mirar las amenazas del rival."
+    },
+    {
+      "type": "quiz",
+      "text": "Tienes una torre de más y quedan muchas piezas. ¿Qué cambios te interesan?",
+      "options": [
+        "Cambios de piezas (damas, torres, piezas menores).",
+        "Cambios de peones.",
+        "Ninguno."
+      ],
+      "answer": 0,
+      "explanation": "Cambia piezas y conserva peones: al final necesitarás un peón para coronar o tu torre para dar mate."
+    }
+  ]
+}

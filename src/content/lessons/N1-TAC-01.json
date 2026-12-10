@@ -1,0 +1,69 @@
+{
+  "id": "N1-TAC-01",
+  "title": "¿Cuánto vale cada pieza?",
+  "level": 1,
+  "pillar": "TAC",
+  "summary": "Los valores de las piezas te dicen si un cambio te conviene o te hace perder material.",
+  "objectives": [
+    "Recordar el valor aproximado de cada pieza.",
+    "Sumar y restar material para saber si un cambio conviene.",
+    "Elegir, entre varias capturas, la que más gana."
+  ],
+  "puzzleThemes": ["hangingPiece", "oneMove"],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "text": "Para comparar piezas usamos puntos: peón = 1, caballo = 3, alfil = 3, torre = 5 y dama = 9. El rey no tiene precio: si lo pierdes, pierdes la partida. Cada bando empieza con 39 puntos de material. Los puntos son una guía, no una ley: una pieza bien colocada puede valer más de lo que dice su número.",
+      "highlights": ["d1", "a1", "c1", "b1", "e2"]
+    },
+    {
+      "type": "quiz",
+      "text": "Entregas una torre y a cambio capturas un alfil y un peón. ¿Cómo queda el balance?",
+      "options": [
+        "Ganas material: 3 + 1 es más que 5.",
+        "Queda igualado.",
+        "Pierdes un punto: das 5 y recibes 4."
+      ],
+      "answer": 2,
+      "explanation": "Alfil (3) + peón (1) = 4, y la torre vale 5. Has perdido un punto. A veces merece la pena por otras razones, pero en principio es un mal negocio."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Cuál de estos cambios te hace ganar material?",
+      "options": [
+        "Tu caballo por un alfil del rival.",
+        "Tu alfil por una torre del rival.",
+        "Tu dama por una torre y un caballo.",
+        "Tu torre por dos peones."
+      ],
+      "answer": 1,
+      "explanation": "Alfil (3) por torre (5) gana dos puntos; a esto se le llama ganar la calidad. Caballo por alfil es un cambio igualado, la dama (9) vale más que torre y caballo (8) y la torre (5) vale más que dos peones (2)."
+    },
+    {
+      "type": "guess",
+      "fen": "r5k1/2r2ppp/5n2/3N4/8/8/P4PPP/3R2K1 w - - 0 1",
+      "text": "Juegas con blancas. Tu caballo de d5 puede capturar dos piezas. ¿Cuál te conviene más?",
+      "arrows": ["d5c7", "d5f6"],
+      "solution": ["Nxc7"],
+      "hint": "Mira si cada pieza está defendida y cuánto vale.",
+      "success": "¡Correcto! La torre de c7 (5) no tenía defensa. Si hubieras tomado el caballo de f6, el peón de g7 recapturaba y solo habrías cambiado un caballo por otro.",
+      "failure": "Compara: el caballo de f6 está defendido por el peón de g7, pero la torre de c7 no la defiende nadie."
+    },
+    {
+      "type": "guess",
+      "fen": "r3r1k1/ppp2ppp/5n2/1B6/8/2N5/PPP2PPP/3R2K1 w - - 0 1",
+      "text": "Tu alfil de b5 ataca la torre de e8. La torre está defendida, pero ¿te conviene capturarla?",
+      "arrows": ["b5e8"],
+      "solution": ["Bxe8"],
+      "hint": "Aunque te recapturen, cuenta: ¿cuánto das y cuánto recibes?",
+      "success": "¡Bien contado! Aunque las negras recapturen, das un alfil (3) por una torre (5): ganas dos puntos.",
+      "failure": "Captura en e8: entregas un alfil (3) a cambio de una torre (5)."
+    },
+    {
+      "type": "explain",
+      "fen": "r3r1k1/ppp2ppp/5n2/1B6/8/2N5/PPP2PPP/3R2K1 w - - 0 1",
+      "text": "Resumen: antes de capturar, suma lo que ganas y resta lo que puedes perder si te recapturan. Captura primero las piezas que nadie defiende, y si está defendida, captúrala solo con una pieza de menor valor. Practica ahora con puzzles de material colgado."
+    }
+  ]
+}

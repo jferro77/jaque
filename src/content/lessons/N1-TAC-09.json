@@ -1,0 +1,72 @@
+{
+  "id": "N1-TAC-09",
+  "title": "La captura al paso",
+  "level": 1,
+  "pillar": "TAC",
+  "summary": "Una regla especial de los peones: si un peón rival avanza dos casillas y queda a tu lado, puedes capturarlo como si solo hubiera avanzado una.",
+  "objectives": [
+    "Saber cuándo es legal la captura al paso.",
+    "Recordar que solo se puede hacer en la jugada inmediata.",
+    "Reconocer cuándo conviene capturar al paso."
+  ],
+  "puzzleThemes": ["enPassant"],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "rnbqkb1r/ppp1pppp/5n2/3pP3/8/8/PPPP1PPP/RNBQKBNR w KQkq d6 0 3",
+      "text": "El peón negro acaba de avanzar de d7 a d5, dos casillas de golpe, y ha quedado justo al lado de tu peón de e5. Si hubiera avanzado solo una, a d6, tu peón podría capturarlo. La regla de la captura AL PASO te permite capturarlo igual: tu peón va a d6 y el peón de d5 desaparece del tablero.",
+      "highlights": ["d5", "e5", "d6"],
+      "arrows": ["e5d6"]
+    },
+    {
+      "type": "demo",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "text": "Míralo en una partida.",
+      "moves": ["e4", "Nf6", "e5", "d5", "exd6"],
+      "notes": [
+        "",
+        "",
+        "El peón avanza y ataca al caballo.",
+        "El peón negro salta dos casillas y se coloca al lado del peón de e5.",
+        "Captura al paso: el peón blanco va a d6 y el de d5 se retira del tablero."
+      ]
+    },
+    {
+      "type": "quiz",
+      "text": "¿Cuándo se puede capturar al paso?",
+      "options": [
+        "En cualquier momento, si hay un peón rival al lado del tuyo.",
+        "Solo en la jugada inmediatamente siguiente a que el peón rival avance dos casillas y quede al lado del tuyo.",
+        "Solo con el peón del rey."
+      ],
+      "answer": 1,
+      "explanation": "Es ahora o nunca: si haces otra jugada, pierdes el derecho. Y solo vale contra un peón que acaba de avanzar dos casillas desde su posición inicial."
+    },
+    {
+      "type": "guess",
+      "fen": "8/8/8/3pP3/8/8/k7/6K1 w - d6 0 1",
+      "text": "Juegas con blancas. El peón negro acaba de avanzar dos casillas para escapar. ¿Lo dejas ir?",
+      "solution": ["exd6"],
+      "hint": "Tu peón de e5 puede capturarlo al paso.",
+      "success": "¡Bien! Al capturar al paso eliminas el único peón negro y el tuyo queda a tres pasos de coronar. El rey negro está demasiado lejos.",
+      "failure": "Captura al paso con exd6: así eliminas el peón y el tuyo se acerca a la coronación."
+    },
+    {
+      "type": "guess",
+      "fen": "4k3/8/8/8/3Pp3/8/8/7K b - d3 0 1",
+      "orientation": "black",
+      "text": "Juegas con negras. El peón blanco acaba de pasar de d2 a d4. Aprovecha la regla.",
+      "solution": ["exd3"],
+      "success": "¡Captura al paso! Tu peón está en d3 y el rey blanco no llega a tiempo de pararlo.",
+      "failure": "Tu peón de e4 puede capturar al paso: exd3."
+    },
+    {
+      "type": "quiz",
+      "fen": "8/8/8/3pP3/8/8/k7/6K1 w - - 0 2",
+      "text": "En esta posición el peón negro llegó a d5 hace varias jugadas. ¿Puedes capturar al paso?",
+      "options": ["Sí, con exd6.", "No: el derecho solo dura una jugada."],
+      "answer": 1,
+      "explanation": "La captura al paso solo se puede hacer justo en la jugada siguiente. Si la dejas pasar, ya no se puede."
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "id": "N1-FIN-06",
+  "title": "Rey y peón contra rey: el rey delante",
+  "level": 1,
+  "pillar": "FIN",
+  "summary": "Para coronar un peón contra el rey rival, tu rey debe ir por delante del peón, abriéndole camino y apartando al rey contrario.",
+  "objectives": [
+    "Saber que el rey debe ir delante de su peón, no detrás.",
+    "Usar la oposición para apartar al rey rival.",
+    "Usar el peón como jugada de espera cuando sea útil."
+  ],
+  "puzzleThemes": ["pawnEndgame"],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "8/8/4k3/8/4K3/8/4P3/8 w - - 0 1",
+      "text": "Si empujas el peón solo, el rey negro se pondrá delante y lo bloqueará. La idea correcta es la contraria: tu REY va delante del peón y le abre el camino. Las dos claves son la OPOSICIÓN (los reyes frente a frente con una casilla en medio: el que tiene que mover debe ceder el paso) y que el peón lejos de su rey es una reserva de jugadas de espera.",
+      "highlights": ["e4", "e6", "e2"]
+    },
+    {
+      "type": "guess",
+      "fen": "8/8/4k3/8/4K3/8/4P3/8 w - - 0 1",
+      "text": "Los reyes están frente a frente y te toca mover: si mueves el rey, cedes la oposición. Usa el peón para pasar el turno.",
+      "solution": ["e3"],
+      "alsoAccept": ["Kd4", "Kf4"],
+      "hint": "El peón todavía puede avanzar una casilla sin estorbar a su rey.",
+      "success": "¡Muy bien! Con e3 pasas el turno: ahora es el rey negro quien tiene que apartarse, y el tuyo avanzará delante del peón. (Rd4 y Rf4 también ganan, rodeando al rey negro.)",
+      "failure": "Juega e3: es una jugada de espera que obliga al rey negro a ceder el paso."
+    },
+    {
+      "type": "demo",
+      "fen": "8/8/4k3/8/4K3/8/4P3/8 w - - 0 1",
+      "text": "Así continúa: el rey blanco va siempre delante del peón.",
+      "moves": ["e3", "Kd6", "Kf5", "Kd7", "Ke5", "Ke7", "e4", "Kf7", "Kd6", "Kf6", "e5+", "Kg7", "Kd7"],
+      "notes": [
+        "Jugada de espera.",
+        "El rey negro tiene que apartarse.",
+        "El rey blanco avanza en diagonal, por delante del peón.",
+        "",
+        "El rey se coloca delante del peón.",
+        "El rey negro se pone enfrente.",
+        "Otra vez el peón sirve de jugada de espera.",
+        "",
+        "El rey blanco gana terreno por delante.",
+        "",
+        "El peón avanza protegido.",
+        "",
+        "El rey controla la casilla de coronación: el peón coronará."
+      ]
+    },
+    {
+      "type": "quiz",
+      "fen": "4k3/8/4K3/4P3/8/8/8/8 w - - 0 1",
+      "text": "Tu rey está en la sexta fila, delante del peón. ¿Qué jugada mantiene la victoria?",
+      "options": ["Rd6 o Rf6, a un lado del peón", "Rd5", "Rf5"],
+      "answer": 0,
+      "explanation": "Desde d6 o f6 tu rey sigue controlando las casillas por delante del peón y el rey negro no puede bloquearlo. Si retrocedes a la quinta fila, el rey negro se pone delante del peón y la partida será tablas."
+    },
+    {
+      "type": "guess",
+      "fen": "4k3/8/4K3/4P3/8/8/8/8 w - - 0 1",
+      "text": "Compruébalo: haz la jugada que gana.",
+      "solution": ["Kf6"],
+      "alsoAccept": ["Kd6"],
+      "success": "¡Bien! El rey sigue delante y el peón avanzará con su ayuda.",
+      "failure": "Rf6 (o Rd6) mantiene el rey por delante del peón. Retroceder a la quinta fila da tablas."
+    },
+    {
+      "type": "explain",
+      "fen": "4k3/8/4K3/4P3/8/8/8/8 w - - 0 1",
+      "text": "Resumen: rey delante del peón, gana la oposición y usa el peón como jugada de espera cuando te convenga. Una regla útil: si tu rey llega a la sexta fila delante de su peón (sin ser peón de torre), la victoria está asegurada."
+    }
+  ]
+}

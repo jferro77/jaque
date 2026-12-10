@@ -1,0 +1,79 @@
+{
+  "id": "N1-EST-04",
+  "title": "No saques la dama demasiado pronto",
+  "level": 1,
+  "pillar": "EST",
+  "summary": "La dama es tu pieza más valiosa: si sale pronto, el rival la ataca con piezas menores y gana tiempos de desarrollo.",
+  "objectives": [
+    "Entender por qué una dama expuesta pierde tiempos.",
+    "Desarrollar tus piezas atacando a la dama rival.",
+    "Esperar a tener las piezas menores fuera antes de activar la dama."
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "rnb1kbnr/ppp1pppp/8/3q4/8/8/PPPP1PPP/RNBQKBNR w KQkq - 0 3",
+      "text": "La dama vale 9 puntos, así que no puede quedarse donde una pieza menor la ataque: tiene que huir. Si el rival saca sus piezas atacándola, cada huida es un tiempo perdido, y él gana un tiempo de desarrollo. Aquí la dama negra ya está en el centro en la segunda jugada.",
+      "highlights": [
+        "d5"
+      ]
+    },
+    {
+      "type": "guess",
+      "fen": "rnb1kbnr/ppp1pppp/8/3q4/8/8/PPPP1PPP/RNBQKBNR w KQkq - 0 3",
+      "text": "Juegas con blancas. Desarrolla una pieza atacando a la dama.",
+      "solution": [
+        "Nc3"
+      ],
+      "exact": true,
+      "success": "¡Bien! Cc3 saca el caballo y ataca la dama: las negras tienen que moverla otra vez.",
+      "failure": "Cc3 desarrolla y ataca a la dama de d5 a la vez."
+    },
+    {
+      "type": "demo",
+      "fen": "rnb1kbnr/ppp1pppp/8/3q4/8/8/PPPP1PPP/RNBQKBNR w KQkq - 0 3",
+      "text": "Mira cómo las blancas desarrollan con ganancia de tiempo.",
+      "moves": [
+        "Nc3",
+        "Qa5",
+        "d4",
+        "Nf6",
+        "Nf3",
+        "c6",
+        "Bc4"
+      ],
+      "notes": [
+        "Desarrollo con ataque a la dama.",
+        "La dama tiene que moverse.",
+        "Las blancas ocupan el centro y abren su alfil.",
+        "",
+        "Otro caballo al juego.",
+        "Las negras preparan una retirada para la dama.",
+        "Las blancas ya tienen tres piezas desarrolladas; las negras solo un caballo y una dama que ha movido dos veces."
+      ]
+    },
+    {
+      "type": "guess",
+      "fen": "rnbqkbnr/pp2pppp/3p4/8/3QP3/5N2/PPP2PPP/RNB1KB1R b KQkq - 0 4",
+      "orientation": "black",
+      "text": "Ahora juegas con negras. La dama blanca acaba de capturar en d4 y está en el centro. Desarrolla un caballo atacándola.",
+      "solution": [
+        "Nc6"
+      ],
+      "exact": true,
+      "success": "¡Exacto! Cc6 desarrolla y ataca a la dama, que tendrá que moverse.",
+      "failure": "Cc6 saca el caballo y ataca la dama de d4."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Cuándo suele ser buen momento para mover la dama en la apertura?",
+      "options": [
+        "En la primera o segunda jugada, para atacar cuanto antes.",
+        "Cuando las piezas menores ya han salido (o para una recaptura o una amenaza concreta).",
+        "Nunca: la dama debe quedarse en su casilla toda la partida."
+      ],
+      "answer": 1,
+      "explanation": "Primero caballos y alfiles; la dama entra después. Las excepciones son las recapturas y las jugadas que ganan algo concreto."
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "id": "N1-CAL-04",
+  "title": "Ver la respuesta del rival",
+  "level": 1,
+  "pillar": "CAL",
+  "summary": "Una jugada no termina cuando la haces: piensa siempre en la mejor respuesta del rival. ¿Y luego qué?",
+  "objectives": [
+    "Imaginar tu jugada y la mejor respuesta del rival (dos medias jugadas).",
+    "Desconfiar de las capturas que parecen gratis.",
+    "Comprobar si tu jugada deja algo sin defensa."
+  ],
+  "puzzleThemes": ["short"],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "r1bqkbnr/pppp1ppp/8/4p3/2BnP3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+      "text": "Las negras acaban de llevar su caballo a d4 y el peón de e5 se ha quedado sin defensa. Parece que las blancas pueden comerlo gratis con Cxe5. Pero antes de capturar, pregúntate: ¿y luego qué? ¿Cuál es la mejor respuesta del rival?",
+      "arrows": ["f3e5"],
+      "highlights": ["e5"]
+    },
+    {
+      "type": "guess",
+      "fen": "r1bqkbnr/pppp1ppp/8/4N3/2BnP3/8/PPPP1PPP/RNBQK2R b KQkq - 0 4",
+      "orientation": "black",
+      "text": "Las blancas se comieron el peón. Juegas con negras: busca una jugada de la dama que ataque dos cosas a la vez.",
+      "solution": ["Qg5"],
+      "hint": "La dama puede atacar el caballo de e5 y el peón de g2, que protege la columna del rey.",
+      "success": "¡Eso es! Dg5 ataca el caballo de e5 y el peón de g2. Las blancas no pueden atender a todo.",
+      "failure": "Dg5 ataca a la vez el caballo de e5 y el peón de g2."
+    },
+    {
+      "type": "demo",
+      "fen": "r1b1kbnr/pppp1ppp/8/4N1q1/2BnP3/8/PPPP1PPP/RNBQK2R w KQkq - 1 5",
+      "text": "Ahora mira qué pasa si las blancas, sin pensar en la respuesta, siguen comiendo con Cxf7, que ataca dama y torre.",
+      "moves": ["Nxf7", "Qxg2", "Rf1", "Qxe4+", "Be2", "Nf3#"],
+      "notes": [
+        "Parece una horquilla estupenda…",
+        "…pero la dama negra come en g2 y amenaza la torre.",
+        "La torre se salva, pero el rey se queda sin espacio.",
+        "Jaque, ganando otro peón.",
+        "El alfil tapa el jaque.",
+        "¡Mate! El caballo da jaque y el rey no tiene casillas: las blancas solo miraron sus propias capturas."
+      ]
+    },
+    {
+      "type": "quiz",
+      "fen": "r1b1kbnr/pppp1ppp/8/4N1q1/2BnP3/8/PPPP1PPP/RNBQK2R w KQkq - 1 5",
+      "text": "En esta posición, ¿qué jugada blanca tiene en cuenta la amenaza contra g2?",
+      "options": ["Cxf7, atacando dama y torre.", "Enroque corto (O-O): el rey se pone a salvo y la torre protege la fila.", "d3, abriendo el alfil."],
+      "answer": 1,
+      "explanation": "Con el enroque, g2 queda defendido por el rey y ya no hay mate. Cxf7 pierde, como acabas de ver, y d3 no defiende ni el caballo de e5 ni el peón de g2."
+    },
+    {
+      "type": "quiz",
+      "text": "Antes de hacer una captura que parece gratis, ¿qué debes preguntarte?",
+      "options": [
+        "¿Cuál es la mejor respuesta de mi rival después de capturar?",
+        "¿Cuántas capturas llevo en la partida?",
+        "Nada: si es gratis, se captura."
+      ],
+      "answer": 0,
+      "explanation": "Imagina tu jugada y busca la mejor respuesta del rival: jaques, capturas y amenazas que tendrá después. Muchas 'piezas gratis' son anzuelos."
+    }
+  ]
+}

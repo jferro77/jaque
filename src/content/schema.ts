@@ -50,6 +50,13 @@ export interface GuessStep extends StepBase {
   type: 'guess'
   fen: string
   solution: string[]
+  /** Solo si la solución es de una jugada: otras jugadas igual de buenas que también se aceptan. */
+  alsoAccept?: string[]
+  /**
+   * El enunciado pide una jugada concreta ("enroca", "cambia damas"…): el validador no avisa de otras
+   * jugadas igual de buenas, porque no responden a lo que se pregunta.
+   */
+  exact?: boolean
   hint?: string
   success: string
   /** Explicación si falla. */

@@ -1,0 +1,61 @@
+{
+  "id": "N1-CAL-01",
+  "title": "¿Qué quiere mi rival?",
+  "level": 1,
+  "pillar": "CAL",
+  "summary": "Antes de pensar en tu plan, mira qué amenaza la última jugada de tu rival. Es el hábito que más partidas salva.",
+  "objectives": [
+    "Preguntarte antes de cada jugada qué amenaza la última jugada contraria.",
+    "Detectar amenazas de captura y de mate.",
+    "Elegir una jugada que pare la amenaza."
+  ],
+  "puzzleThemes": ["hangingPiece", "defensiveMove"],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "rnbqkbnr/pppp1ppp/8/4p2Q/4P3/8/PPPP1PPP/RNB1KBNR b KQkq - 1 2",
+      "text": "Muchos principiantes juegan la jugada que se les ocurre y 'esperan' que el rival no vea nada. Eso es jugar a la esperanza, y se pierden muchas partidas así. El remedio es una pregunta que debes hacerte SIEMPRE antes de mover: ¿qué quiere hacer mi rival con la jugada que acaba de jugar? ¿Qué ataca ahora que antes no atacaba?",
+      "arrows": ["h5e5", "h5f7"]
+    },
+    {
+      "type": "quiz",
+      "fen": "rnbqkbnr/pppp1ppp/8/4p2Q/4P3/8/PPPP1PPP/RNB1KBNR b KQkq - 1 2",
+      "orientation": "black",
+      "text": "Las blancas acaban de sacar la dama a h5. ¿Qué amenazan?",
+      "options": [
+        "Dxe5+: capturar el peón de e5 dando jaque.",
+        "Dxh7: capturar el peón de h7.",
+        "Nada: la dama solo se ha desarrollado."
+      ],
+      "answer": 0,
+      "explanation": "La dama ataca el peón de e5, que nadie defiende, y además lo capturaría con jaque. Cc6 o d6 lo protegen. Capturar en h7 no es posible: la torre de h8 lo defiende."
+    },
+    {
+      "type": "guess",
+      "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R b KQkq - 5 4",
+      "orientation": "black",
+      "text": "Juegas con negras. El caballo blanco acaba de saltar a g5. ¿Qué amenaza? Encuentra la mejor defensa.",
+      "arrows": ["g5f7", "c4f7"],
+      "solution": ["d5"],
+      "hint": "Caballo y alfil atacan f7. Si el caballo entra en f7, atacará tu dama y tu torre. ¿Puedes cortar la línea del alfil?",
+      "success": "¡Muy bien! La amenaza era Cxf7, con horquilla a la dama y la torre. Con d5 tapas la diagonal del alfil y además atacas el centro.",
+      "failure": "Las blancas amenazan Cxf7 atacando dama y torre. La jugada d5 interrumpe la diagonal del alfil de c4."
+    },
+    {
+      "type": "guess",
+      "fen": "rnb1k1nr/pppp1ppp/8/2b1p3/2B1P2q/3P4/PPP2PPP/RNBQK1NR w KQkq - 1 4",
+      "text": "Juegas con blancas. La dama negra acaba de llegar a h4. ¿Qué amenaza? Defiéndete.",
+      "arrows": ["h4f2", "c5f2"],
+      "solution": ["Qe2"],
+      "alsoAccept": ["Qf3", "Qd2", "g3"],
+      "hint": "Cuenta los atacantes de f2: dama y alfil. ¿Quién lo defiende?",
+      "success": "¡Bien visto! Las negras amenazaban Dxf2 mate. Ahora tu dama defiende f2. También valían Df3, Dd2 o g3, que ataca a la dama.",
+      "failure": "Las negras amenazan Dxf2 mate (dama y alfil contra f2, que solo defiende el rey). Defiende f2 con la dama, por ejemplo De2."
+    },
+    {
+      "type": "explain",
+      "fen": "rnb1k1nr/pppp1ppp/8/2b1p3/2B1P2q/3P4/PPP2PPP/RNBQK1NR w KQkq - 1 4",
+      "text": "Tu rutina en cada jugada: 1) ¿Qué ha movido mi rival y qué ataca ahora esa pieza? 2) ¿Ha abierto alguna línea para otra pieza? 3) ¿Amenaza capturar algo o dar mate? Solo después piensa en tu propio plan. Al principio te parecerá lento; con práctica se vuelve automático."
+    }
+  ]
+}

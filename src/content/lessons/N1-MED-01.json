@@ -1,0 +1,61 @@
+{
+  "id": "N1-MED-01",
+  "title": "Después de la apertura: conectar las torres",
+  "level": 1,
+  "pillar": "MED",
+  "summary": "La apertura termina cuando tus piezas menores han salido, el rey está enrocado y las torres se ven entre sí. Entonces empieza el medio juego.",
+  "objectives": [
+    "Saber cuándo ha terminado tu desarrollo.",
+    "Conectar las torres despejando la primera fila.",
+    "Llevar las torres a las columnas centrales."
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 w - - 2 7",
+      "text": "Ambos bandos han enrocado y tienen varias piezas fuera, pero sus torres todavía no se ven: entre la torre de a1 y la de f1 están el caballo de b1, el alfil de c1 y la dama. Las torres están CONECTADAS cuando no hay nada entre ellas en la primera fila: así se protegen mutuamente y pueden ir a cualquier columna.",
+      "highlights": ["a1", "f1", "b1", "c1", "d1"]
+    },
+    {
+      "type": "quiz",
+      "fen": "r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 w - - 2 7",
+      "text": "¿Qué piezas blancas tienen que moverse para conectar las torres?",
+      "options": [
+        "El caballo de b1, el alfil de c1 y la dama.",
+        "Solo el rey.",
+        "Los peones de a2 y b2."
+      ],
+      "answer": 0,
+      "explanation": "Las tres piezas que quedan en la primera fila entre las torres. Primero salen el caballo y el alfil; luego la dama sube una fila (por ejemplo a e2 o c2)."
+    },
+    {
+      "type": "demo",
+      "fen": "r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 w - - 2 7",
+      "text": "Una manera de terminar el desarrollo blanco.",
+      "moves": ["Nbd2", "a6", "Bb3", "Ba7", "Re1"],
+      "notes": [
+        "El último caballo sale hacia el centro.",
+        "",
+        "El alfil se retira a una casilla segura desde la que sigue mirando f7.",
+        "",
+        "La torre se coloca en la columna e, detrás del peón central: el plan es apoyar d4 más adelante."
+      ]
+    },
+    {
+      "type": "quiz",
+      "text": "¿A qué columnas suelen ir las torres después de conectarlas?",
+      "options": [
+        "A las columnas centrales (d y e) o a columnas abiertas, sin peones.",
+        "A las columnas a y h, para quedarse en la esquina.",
+        "Las torres no deben moverse hasta el final."
+      ],
+      "answer": 0,
+      "explanation": "Las torres necesitan líneas abiertas. En el centro suelen abrirse antes las columnas, y una torre en una columna abierta presiona hasta la última fila del rival."
+    },
+    {
+      "type": "explain",
+      "fen": "r1bq1rk1/bpp2ppp/p1np1n2/4p3/4P3/1BPP1N2/PP1N1PPP/R1BQR1K1 b - - 3 9",
+      "text": "Lista de 'fin de apertura': ¿he sacado caballos y alfiles? ¿Ha enrocado mi rey? ¿Se ven mis torres? Si la respuesta es sí a todo, busca un plan: atacar una pieza débil, abrir una columna para tus torres o mejorar tu peor pieza."
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "id": "N1-FIN-05",
+  "title": "La regla del cuadrado",
+  "level": 1,
+  "pillar": "FIN",
+  "summary": "Un truco visual para saber, sin calcular, si un rey puede alcanzar a un peón que corre a coronar.",
+  "objectives": [
+    "Dibujar mentalmente el cuadrado de un peón.",
+    "Saber si el rey alcanza al peón según a quién le toque mover.",
+    "Tener en cuenta el avance doble desde la segunda fila."
+  ],
+  "puzzleThemes": ["pawnEndgame", "advancedPawn"],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "8/8/8/8/P4k2/8/8/7K b - - 0 1",
+      "text": "Dibuja un cuadrado imaginario: un lado va desde el peón hasta su casilla de coronación (de a4 a a8, cinco casillas) y el cuadrado se completa hacia el centro (a4, e4, e8 y a8). Si el rey rival puede ENTRAR en el cuadrado con su jugada, alcanza al peón. Si no, el peón corona.",
+      "highlights": ["a4", "e4", "e8", "a8"]
+    },
+    {
+      "type": "guess",
+      "fen": "8/8/8/8/P4k2/8/8/7K b - - 0 1",
+      "orientation": "black",
+      "text": "Juegas con negras y te toca mover. Entra en el cuadrado del peón para alcanzarlo.",
+      "solution": ["Ke4"],
+      "alsoAccept": ["Ke5"],
+      "hint": "El cuadrado va de a4 a e8. ¿Qué casillas de la columna e puede pisar tu rey?",
+      "success": "¡Dentro del cuadrado! Ahora tu rey alcanza al peón a tiempo: tablas.",
+      "failure": "El cuadrado es a4-e4-e8-a8. Re4 o Re5 entran en él; cualquier otra jugada deja escapar el peón."
+    },
+    {
+      "type": "quiz",
+      "fen": "8/8/8/8/P4k2/8/8/7K w - - 0 1",
+      "text": "Misma posición, pero ahora mueven las blancas. ¿Qué pasa?",
+      "options": [
+        "El peón corona: tras a5, el cuadrado se encoge (a5-d5-d8-a8) y el rey negro ya no puede entrar.",
+        "Tablas: el rey negro llega igual.",
+        "Ganan las negras."
+      ],
+      "answer": 0,
+      "explanation": "Si le toca al bando del peón, imagina el cuadrado después de su avance. Con el peón en a5, el cuadrado llega solo hasta la columna d, y el rey de f4 no puede entrar en una jugada."
+    },
+    {
+      "type": "guess",
+      "fen": "8/8/8/8/P4k2/8/8/7K w - - 0 1",
+      "text": "Compruébalo: juegas con blancas. Gana la carrera.",
+      "solution": ["a5"],
+      "success": "¡Bien! El peón ha salido del alcance del rey negro y coronará.",
+      "failure": "Avanza el peón: a5. El rey negro ya no podrá entrar en el cuadrado."
+    },
+    {
+      "type": "quiz",
+      "text": "Un peón blanco está en su casilla inicial, b2. ¿Desde dónde cuentas el cuadrado?",
+      "options": [
+        "Desde b3, porque en su primera jugada puede avanzar dos casillas.",
+        "Desde b2, como cualquier otro peón.",
+        "Desde b1."
+      ],
+      "answer": 0,
+      "explanation": "Como el peón puede saltar dos casillas en su primera jugada, el cuadrado se dibuja como si ya estuviera en b3 (o en g6 para un peón negro en g7)."
+    }
+  ]
+}

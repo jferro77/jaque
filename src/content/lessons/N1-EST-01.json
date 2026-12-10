@@ -1,0 +1,56 @@
+{
+  "id": "N1-EST-01",
+  "title": "El centro manda",
+  "level": 1,
+  "pillar": "EST",
+  "summary": "Las cuatro casillas centrales son las más valiosas del tablero: desde ellas las piezas llegan a todas partes.",
+  "objectives": [
+    "Saber cuáles son las casillas centrales.",
+    "Ocupar o controlar el centro desde la primera jugada.",
+    "Entender por qué una pieza central vale más que una en el borde."
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "text": "El CENTRO son las casillas e4, d4, e5 y d5. Quien las controla tiene más espacio para mover sus piezas y puede llevarlas rápido a cualquier lado del tablero. Por eso las mejores primeras jugadas ocupan el centro con un peón (e4 o d4) o lo vigilan con una pieza (Cf3).",
+      "highlights": ["e4", "d4", "e5", "d5"]
+    },
+    {
+      "type": "guess",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "text": "Primera jugada de la partida. Ocupa el centro con un peón.",
+      "solution": ["e4"],
+      "alsoAccept": ["d4"],
+      "success": "¡Muy bien! El peón ocupa una casilla central, controla otra del rival y abre camino a tu dama y a un alfil.",
+      "failure": "Avanza dos casillas el peón del rey (e4) o el de la dama (d4)."
+    },
+    {
+      "type": "explain",
+      "fen": "6k1/8/8/8/3N4/8/8/N5K1 w - - 0 1",
+      "text": "Compara los dos caballos blancos. El de d4, en el centro, ataca ocho casillas. El de a1, en la esquina, solo dos. Un refrán lo resume: 'caballo en el borde, caballo que no muerde'. Las piezas trabajan mejor cerca del centro.",
+      "highlights": ["d4", "a1"]
+    },
+    {
+      "type": "guess",
+      "fen": "r1bqkbnr/pppppppp/2n5/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 1 2",
+      "text": "Las negras han respondido con Cc6, sin poner ningún peón en el centro. Aprovéchalo: ocupa el centro con otro peón.",
+      "solution": ["d4"],
+      "alsoAccept": ["Nf3"],
+      "success": "¡Bien! Con peones en e4 y d4 tienes un centro ideal. (Cf3, que vigila el centro y desarrolla, también es buena.)",
+      "failure": "Con d4 colocas un segundo peón en el centro, al lado del de e4."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Cuál de estas primeras jugadas NO ayuda a controlar el centro?",
+      "options": ["e4", "d4", "Cf3", "h4"],
+      "answer": 3,
+      "explanation": "h4 mueve un peón de la banda que no vigila ninguna casilla central y además debilita tu enroque. e4 y d4 ocupan el centro, y Cf3 controla d4 y e5."
+    },
+    {
+      "type": "explain",
+      "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3",
+      "text": "Idea para tus partidas: en las primeras jugadas, cada movimiento debería ocupar el centro, vigilarlo o sacar una pieza hacia él. Si el rival deja el centro libre, ocúpalo; si lo ocupa, ataca sus peones centrales."
+    }
+  ]
+}

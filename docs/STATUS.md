@@ -181,5 +181,39 @@ Pendiente / mejoras posibles:
 - `.claude/launch.json` sigue sin poder crearse desde una sesión secundaria (se usa `npm run dev`, puerto 5173).
 - El navegador interno de la app quedó con 15 partidas de `thibault` importadas para pruebas (borrables en Cuenta).
 
-## Siguiente: Fase 5 — Contenido de los cursos
-Ver `PLAN.md` § Fase 5 (partir en sub-sesiones 5a–5f).
+## Fase 5a — Lecciones del nivel 1 (Iniciación) ✅ (2026-12-10)
+Hecho:
+- **36 lecciones** del nivel 1 en `src/content/lessons/` (todas las de `docs/curriculum.md`: TAC 01–09, CAL 01–06,
+  FIN 01–06, EST 01–06, MED 01–06, ANA 01–03), en español y con texto propio. Cada una tiene explicación y ejercicios
+  (`guess` y/o `quiz`); 72 pasos `guess` comprobados con Stockfish.
+- **Validador ampliado** (`npm run validate:content`, `scripts/validate-content.ts`): MultiPV 2 a profundidad 14;
+  error si la jugada del alumno pierde > 60 cp frente a la mejor (con ventaja decisiva ≥ 500 cp o mate, ganar más
+  despacio no es error); aviso si otra jugada es casi igual de buena (≤ 30 cp, o un mate igual de rápido), porque el
+  visor solo acepta la solución; comprueba etiquetas de puzzles contra `public/data/puzzles/index.json` y que cada
+  lección tenga ejercicios. Opciones `--only=N1-TAC`, `--strict` (avisos = errores), `--depth`, `--tolerance`.
+  Lógica pura en `src/lib/lesson.ts` (`engineScore`, `assessGuessMove`, `unknownThemes`) con tests (77 tests en total).
+- **Esquema** (`src/content/schema.ts`), campos nuevos opcionales en `guess`:
+  `alsoAccept` (otras jugadas válidas, solo en soluciones de una jugada; el validador también las evalúa) y
+  `exact` (el enunciado pide una idea concreta —"enroca", "cambia damas"—: no avisar de alternativas).
+- **Visor** (`LessonViewer`): acepta las jugadas de `alsoAccept` y cualquier mate si la solución acaba en mate.
+- Validadas las referencias "(validar)" del nivel 1: mate del pastor, mate de Légal y la partida de la Ópera
+  (Morphy, París 1858) son legales y sus jugadas clave son las mejores según Stockfish.
+- Validador: 36/36 sin errores ni avisos; `npm test`, `npm run lint` (solo avisos previos) y `npm run build` pasan.
+
+Decisiones:
+- Notación: SAN inglesa en el JSON; en los textos se escribe en español (C, A, T, D, R).
+- Los pasos con varias respuestas razonables usan `alsoAccept`; los que piden una jugada concreta, `exact`.
+  No se aceptan avisos sin revisar: cada aviso se resolvió cambiando la posición o marcando una de las dos opciones.
+- Posiciones construidas a mano y comprobadas con el motor; partidas históricas solo anteriores a 1950.
+- Un `quiz` sin `fen` sirve para los ejercicios de visualización (N1-CAL-05).
+- Ayudantes de autoría (FEN tras jugadas, MultiPV 5, partida motor contra motor) quedaron fuera del repo, en la
+  carpeta temporal de la sesión; si hacen falta en 5b, conviene pasarlos a `scripts/`.
+
+Pendiente / para 5b–5e:
+- Revisar las lecciones en `npm run dev` (no se recorrieron todas en el navegador; solo se validó el contenido).
+- La lección N1-TAC-02 (de la Fase 2) se dejó como estaba.
+- Las mismas reglas valen para los niveles 2–5; las lagunas de la sección "Lagunas" que afectan a niveles altos
+  (FEN de Réti, Saavedra, Lucena, Philidor, Vančura; trampas de aperturas) siguen pendientes de validar.
+
+## Siguiente: Fase 5b — Nivel 2 (Club bajo)
+Ver `PLAN.md` § Fase 5 y `docs/curriculum.md` § Nivel 2.

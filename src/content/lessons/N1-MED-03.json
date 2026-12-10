@@ -1,0 +1,85 @@
+{
+  "id": "N1-MED-03",
+  "title": "Castigar al rey sin enrocar",
+  "level": 1,
+  "pillar": "MED",
+  "summary": "Si el rival deja su rey en el centro, abre líneas hacia él con tus piezas desarrolladas. Dos partidas clásicas lo muestran.",
+  "objectives": [
+    "Reconocer cuándo el rey rival está expuesto en el centro.",
+    "Abrir líneas hacia él aunque cueste material.",
+    "Rematar con las piezas que ya están desarrolladas."
+  ],
+  "puzzleThemes": ["exposedKing", "attackingF2F7"],
+  "steps": [
+    {
+      "type": "demo",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "text": "El mate de Légal, una trampa conocida desde el siglo XVIII (la partida se atribuye por tradición a Légal contra Saint Brie, en París). Las negras clavan un caballo, pero no pueden aprovecharlo porque su rey sigue en el centro.",
+      "moves": ["e4", "e5", "Nf3", "d6", "Bc4", "Bg4", "Nc3", "g6", "Nxe5", "Bxd1", "Bxf7+", "Ke7", "Nd5#"],
+      "notes": [
+        "",
+        "",
+        "",
+        "",
+        "El alfil apunta a f7.",
+        "El alfil clava el caballo contra la dama.",
+        "",
+        "Una jugada lenta: el desarrollo negro se retrasa.",
+        "¡El caballo 'clavado' se mueve y deja la dama colgando!",
+        "Las negras se comen la dama…",
+        "…pero el rey en el centro recibe jaque.",
+        "Única jugada.",
+        "¡Mate! Tres piezas menores bastan contra un rey sin protección."
+      ]
+    },
+    {
+      "type": "guess",
+      "fen": "rn1qkbnr/ppp2p1p/3p2p1/4p3/2B1P1b1/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 0 5",
+      "text": "Prueba tú. El caballo de f3 parece clavado, pero el rey negro está en el centro. ¡Golpea en e5!",
+      "solution": ["Nxe5"],
+      "hint": "Si las negras se comen tu dama, ¿qué piezas pueden dar jaque al rey de e8?",
+      "success": "¡Eso es! Si las negras toman la dama, Axf7+ y Cd5 es mate. Y si no la toman, has ganado un peón con un caballo muy activo.",
+      "failure": "Cxe5: la 'clavada' no es real, porque si las negras capturan tu dama les das mate."
+    },
+    {
+      "type": "guess",
+      "fen": "rn1qkbnr/ppp2p1p/3p2p1/4N3/2B1P3/2N5/PPPP1PPP/R1BbK2R w KQkq - 0 6",
+      "text": "Las negras se comieron la dama. Da mate en dos jugadas.",
+      "solution": ["Bxf7+", "Ke7", "Nd5#"],
+      "success": "¡Mate de Légal! Alfil y dos caballos contra el rey que no enrocó.",
+      "failure": "Empieza con Axf7+: el rey solo puede ir a e7, y entonces Cd5 es mate."
+    },
+    {
+      "type": "explain",
+      "fen": "rn2kb1r/p3qppp/2p2n2/1p2p1B1/2B1P3/1QN5/PPP2PPP/R3K2R w KQkq - 0 10",
+      "text": "Segunda partida: Morphy contra el duque de Brunswick y el conde Isouard, París 1858 (la 'partida de la Ópera'). Las blancas tienen todas las piezas fuera; las negras, con el rey en e8, apenas han desarrollado. Cuando tú tienes más piezas en juego y el rey rival está en el centro, merece la pena entregar material para abrir líneas.",
+      "highlights": ["e8", "b5"]
+    },
+    {
+      "type": "guess",
+      "fen": "rn2kb1r/p3qppp/2p2n2/1p2p1B1/2B1P3/1QN5/PPP2PPP/R3K2R w KQkq - 0 10",
+      "text": "Las negras acaban de jugar b5 atacando tu alfil. Abre las líneas hacia el rey entregando un caballo.",
+      "solution": ["Nxb5"],
+      "success": "¡Como Morphy! Tras cxb5, Axb5+ da jaque y todas tus piezas entran en el ataque.",
+      "failure": "Cxb5: entregas el caballo por dos peones, pero abres diagonales y columnas hacia el rey negro."
+    },
+    {
+      "type": "guess",
+      "fen": "r3kb1r/p2nqppp/5n2/1B2p1B1/4P3/1Q6/PPP2PPP/R3K2R w KQkq - 1 12",
+      "text": "Sigue el ataque: pon tu rey a salvo y lleva una torre a la columna abierta, todo en una jugada.",
+      "solution": ["O-O-O"],
+      "hint": "Un enroque que deja una torre en la columna d.",
+      "success": "¡Perfecto! El enroque largo pone la torre en d1, apuntando al caballo clavado de d7.",
+      "failure": "Enroca largo (O-O-O): el rey se esconde y la torre llega a la columna d."
+    },
+    {
+      "type": "guess",
+      "fen": "4kb1r/p2n1ppp/4q3/4p1B1/4P3/1Q6/PPP2PPP/2KR4 w k - 0 16",
+      "text": "Final de la partida de la Ópera. Da mate en dos jugadas con un sacrificio de dama.",
+      "solution": ["Qb8+", "Nxb8", "Rd8#"],
+      "hint": "Si el caballo de d7 deja de vigilar d8, la torre da mate.",
+      "success": "¡Uno de los finales más bonitos de la historia! La dama desvía el caballo y la torre da mate, protegida por el alfil.",
+      "failure": "Db8+! obliga a Cxb8, y entonces Td8 es mate."
+    }
+  ]
+}

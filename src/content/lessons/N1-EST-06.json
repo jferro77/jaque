@@ -1,0 +1,66 @@
+{
+  "id": "N1-EST-06",
+  "title": "Si vas ganando, cambia piezas",
+  "level": 1,
+  "pillar": "EST",
+  "summary": "Con material de más, cada cambio de piezas hace tu ventaja más grande en proporción y le quita al rival opciones de contraataque.",
+  "objectives": [
+    "Entender por qué conviene simplificar con ventaja de material.",
+    "Aceptar u ofrecer cambios de piezas cuando vas ganando.",
+    "Evitar los cambios cuando vas perdiendo."
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "6k1/pp3ppp/4p3/3q4/3Q4/5N2/PP3PPP/6K1 w - - 0 1",
+      "text": "Las blancas tienen un caballo de más. Con damas en el tablero, las negras aún pueden crear amenazas contra tu rey. Si las damas desaparecen, el caballo de más se nota todavía más y el rival casi no tiene con qué atacar. Idea clave: cambia PIEZAS, no peones (los peones son los que luego coronan).",
+      "highlights": [
+        "d4",
+        "d5"
+      ]
+    },
+    {
+      "type": "guess",
+      "fen": "6k1/pp3ppp/4p3/3q4/3Q4/5N2/PP3PPP/6K1 w - - 0 1",
+      "text": "Juegas con blancas y tienes un caballo de más. Las damas están frente a frente. ¿Qué haces?",
+      "solution": [
+        "Qxd5"
+      ],
+      "exact": true,
+      "success": "¡Bien! Tras Dxd5 exd5 queda un final con un caballo de más: tu rival ya no tiene dama para contraatacar.",
+      "failure": "Cambia damas con Dxd5: con un caballo de más, el final sin damas es fácil de ganar."
+    },
+    {
+      "type": "guess",
+      "fen": "3r2k1/pp3pp1/7p/8/8/5N2/PP3PPP/3R2K1 w - - 0 1",
+      "text": "Otra vez un caballo de más. Ahora son las torres las que se miran en la columna d.",
+      "solution": [
+        "Rxd8+"
+      ],
+      "success": "¡Correcto! Sin torres, las negras no tienen ninguna pieza para defenderse del caballo y de tu rey.",
+      "failure": "Cambia torres: Txd8+. Con menos piezas, tu caballo de más decide."
+    },
+    {
+      "type": "quiz",
+      "text": "Vas perdiendo por una torre. Tu rival te ofrece cambiar damas. ¿Qué te conviene en general?",
+      "options": [
+        "Aceptar: cuantas menos piezas, mejor.",
+        "Evitar el cambio: con más piezas en el tablero tienes más opciones de crear complicaciones.",
+        "Da igual."
+      ],
+      "answer": 1,
+      "explanation": "El que va perdiendo quiere complicar la partida; el que va ganando quiere simplificarla. Por eso, si vas perdiendo, evita los cambios de piezas."
+    },
+    {
+      "type": "quiz",
+      "text": "Tienes un alfil de más. ¿Qué cambio te interesa más?",
+      "options": [
+        "Cambiar tus peones por los suyos hasta que no quede ninguno.",
+        "Cambiar una torre por una torre del rival.",
+        "Ninguno: nunca hay que cambiar."
+      ],
+      "answer": 1,
+      "explanation": "Cambiar piezas acerca el final. Pero si cambias todos los peones, un alfil solo no puede dar mate: conserva peones para coronar."
+    }
+  ]
+}

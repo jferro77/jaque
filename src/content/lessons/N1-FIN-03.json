@@ -1,0 +1,108 @@
+{
+  "id": "N1-FIN-03",
+  "title": "Rey y dama contra rey",
+  "level": 1,
+  "pillar": "FIN",
+  "summary": "El mate más importante que debes saber: encajona al rey con la dama, acerca tu rey y da mate en el borde, sin caer en el ahogado.",
+  "objectives": [
+    "Reducir el espacio del rey rival con la dama.",
+    "Acercar tu rey para ayudar.",
+    "Dar mate en el borde evitando el ahogado."
+  ],
+  "puzzleThemes": [
+    "queenEndgame",
+    "mate"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "8/8/8/4k3/8/8/8/KQ6 w - - 0 1",
+      "text": "La dama sola no puede dar mate: necesita a su rey. Plan en tres pasos: 1) ENCAJONAR: coloca la dama de forma que el rey rival quede encerrado en una zona cada vez más pequeña (un truco: a un salto de caballo del rey rival). 2) ACERCAR TU REY mientras la caja se mantiene. 3) MATE en el borde, con la dama pegada al rey rival y protegida por tu rey, o dando jaque en la fila del borde."
+    },
+    {
+      "type": "demo",
+      "fen": "8/8/8/4k3/8/8/8/KQ6 w - - 0 1",
+      "text": "Una forma de dar mate desde aquí. Fíjate en cómo la dama nunca suelta al rey y cómo se acerca el rey blanco.",
+      "moves": [
+        "Qb8+",
+        "Ke4",
+        "Qb5",
+        "Kf4",
+        "Kb2",
+        "Ke4",
+        "Qg5",
+        "Kf3",
+        "Kc3",
+        "Ke4",
+        "Kc4",
+        "Kf3",
+        "Kd3",
+        "Kf2",
+        "Qg4",
+        "Kf1",
+        "Ke3",
+        "Ke1",
+        "Qg1#"
+      ],
+      "notes": [
+        "Jaque para empezar a cerrar.",
+        "",
+        "La dama corta la quinta fila: el rey negro queda abajo.",
+        "",
+        "Ahora el rey blanco se pone en marcha.",
+        "",
+        "La dama corta la columna g.",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Los reyes se acercan.",
+        "",
+        "La caja es ya muy pequeña. Ojo: el rey negro siempre tiene una jugada.",
+        "",
+        "Tu rey cubre las casillas de la segunda fila.",
+        "",
+        "¡Mate en el borde!"
+      ]
+    },
+    {
+      "type": "guess",
+      "fen": "k7/8/2K5/8/8/8/8/1Q6 w - - 0 1",
+      "text": "Paso final. Da mate en una.",
+      "solution": [
+        "Qb7#"
+      ],
+      "hint": "La dama puede colocarse pegada al rey negro si tu rey la protege.",
+      "success": "¡Mate! La dama en b7, protegida por tu rey, cubre todas las casillas.",
+      "failure": "Db7 es mate: la dama está protegida por el rey de c6."
+    },
+    {
+      "type": "guess",
+      "fen": "1k6/8/1K6/8/8/8/8/4Q3 w - - 0 1",
+      "text": "Otra vez el rey negro en el borde. ¿Dónde da mate la dama?",
+      "solution": [
+        "Qe8#"
+      ],
+      "success": "¡Mate! La dama da jaque por la octava fila y cubre a8 y c8; tu rey vigila a7, b7 y c7.",
+      "failure": "Lleva la dama a la octava fila: De8 es mate."
+    },
+    {
+      "type": "quiz",
+      "fen": "k7/8/1K6/8/8/8/8/2Q5 w - - 0 1",
+      "text": "¿Qué jugada sería un error que regala tablas?",
+      "options": [
+        "Dc8+",
+        "Dc7",
+        "Dh1+"
+      ],
+      "answer": 1,
+      "explanation": "Dc7 deja al rey negro sin casillas (a7 y b7 por tu rey; b8 por la dama) y sin jaque: ahogado. Dc8 es mate, y Dh1+ es un jaque normal."
+    },
+    {
+      "type": "explain",
+      "fen": "k7/8/1K6/8/8/8/8/2Q5 w - - 0 1",
+      "text": "Practica este final contra el motor hasta que lo des en menos de diez jugadas. Regla de oro: cuando el rey rival tenga solo dos o tres casillas, comprueba siempre que después de tu jugada le quede alguna."
+    }
+  ]
+}

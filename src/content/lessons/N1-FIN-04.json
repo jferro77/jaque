@@ -1,0 +1,71 @@
+{
+  "id": "N1-FIN-04",
+  "title": "Rey y torre contra rey",
+  "level": 1,
+  "pillar": "FIN",
+  "summary": "Con rey y torre también se gana siempre. La torre corta al rey rival y los reyes se colocan frente a frente para el mate.",
+  "objectives": [
+    "Cortar al rey rival con la torre.",
+    "Usar la oposición: los reyes frente a frente.",
+    "Hacer una jugada de espera con la torre cuando haga falta."
+  ],
+  "puzzleThemes": ["rookEndgame", "mate"],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "3k4/8/3K4/8/8/8/8/7R w - - 0 1",
+      "text": "El mate con torre se da en el borde y casi siempre así: los dos reyes FRENTE A FRENTE (con una casilla en medio, lo que se llama oposición) y la torre dando jaque por la fila del borde. Tu rey cubre las tres casillas de delante del rey rival y la torre cubre toda la fila.",
+      "highlights": ["d8", "d6"],
+      "arrows": ["h1h8"]
+    },
+    {
+      "type": "guess",
+      "fen": "3k4/8/3K4/8/8/8/8/7R w - - 0 1",
+      "text": "Los reyes están en oposición. Da mate.",
+      "solution": ["Rh8#"],
+      "success": "¡Mate! Tu rey cubre c7, d7 y e7, y la torre la octava fila.",
+      "failure": "La torre da mate en la octava fila: Th8."
+    },
+    {
+      "type": "guess",
+      "fen": "2k5/8/2K5/8/8/8/8/7R w - - 0 1",
+      "text": "Otra vez frente a frente. ¡Mate!",
+      "solution": ["Rh8#"],
+      "success": "¡Mate en el borde!",
+      "failure": "Th8 es mate: los reyes están en oposición."
+    },
+    {
+      "type": "guess",
+      "fen": "1k6/8/2K5/8/8/8/8/7R w - - 0 1",
+      "text": "Ahora los reyes NO están frente a frente: si das jaque, el rey negro escapa por a7. Encierra al rey con la torre y da mate en dos jugadas.",
+      "solution": ["Ra1", "Kc8", "Ra8#"],
+      "hint": "Corta la columna a para que el rey negro solo pueda ir a c8.",
+      "success": "¡Perfecto! La torre cortó la columna a, el rey negro tuvo que ponerse frente a tu rey y llegó el mate.",
+      "failure": "Lleva la torre a la columna a (Ta1): el rey negro solo podrá ir a c8, y entonces Ta8 es mate."
+    },
+    {
+      "type": "demo",
+      "fen": "4k3/8/8/4K3/8/8/8/7R w - - 0 1",
+      "text": "Mira cómo se combinan rey, oposición y jugada de espera.",
+      "moves": ["Ke6", "Kf8", "Rg1", "Ke8", "Rg8#"],
+      "notes": [
+        "El rey blanco se pone frente al negro.",
+        "El rey negro se aparta para evitar la oposición.",
+        "La torre corta la columna g: el rey negro solo puede volver a e8.",
+        "Ahora sí, frente a frente.",
+        "¡Mate!"
+      ]
+    },
+    {
+      "type": "quiz",
+      "text": "En el mate de rey y torre, ¿para qué sirve una jugada de espera con la torre?",
+      "options": [
+        "Para pasar el turno y obligar al rey rival a ponerse frente a tu rey.",
+        "Para dar jaque más veces.",
+        "Para proteger a tu rey."
+      ],
+      "answer": 0,
+      "explanation": "A veces el rey rival está a un paso de la oposición. Una jugada de torre que mantiene el corte obliga al rival a mover, y su rey acaba frente al tuyo, listo para el mate."
+    }
+  ]
+}

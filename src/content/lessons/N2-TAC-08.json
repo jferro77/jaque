@@ -1,0 +1,71 @@
+{
+  "id": "N2-TAC-08",
+  "title": "Patrones de mate II: mate de la Ópera y mate de Morphy",
+  "level": 2,
+  "pillar": "TAC",
+  "summary": "Dos mates en los que torre y alfil cooperan: uno en la fila del rey y otro en la gran diagonal.",
+  "objectives": [
+    "Reconocer el mate de la Ópera: torre protegida por un alfil en la última fila.",
+    "Reconocer el mate de Morphy: alfil en la gran diagonal y torre en la columna g.",
+    "Resolver mates en 2 con estos patrones."
+  ],
+  "puzzleThemes": ["operaMate", "morphysMate", "mateIn2"],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "4k3/5ppp/8/6B1/8/8/5PPP/3R2K1 w - - 0 1",
+      "text": "MATE DE LA ÓPERA: una torre da mate en la última fila y un alfil la protege desde lejos, a la vez que cubre la casilla de huida. Debe su nombre a la célebre partida que Morphy jugó en un palco de la ópera de París en 1858. Aquí el alfil de g5 cubre e7 y protegería a la torre en d8.",
+      "arrows": ["g5d8"]
+    },
+    {
+      "type": "guess",
+      "fen": "4k3/5ppp/8/6B1/8/8/5PPP/3R2K1 w - - 0 1",
+      "text": "Da mate en una.",
+      "solution": ["Rd8#"],
+      "success": "¡Mate de la Ópera! La torre da jaque por la octava fila, el alfil la protege y cubre e7; f7 está ocupada por un peón negro.",
+      "failure": "Td8#: el alfil de g5 protege la torre y vigila e7."
+    },
+    {
+      "type": "guess",
+      "fen": "4kb1r/p2n1ppp/4q3/4p1B1/4P3/1Q6/PPP2PPP/2KR4 w k - 0 16",
+      "text": "La posición real de la partida de la Ópera. Morphy dio mate en dos con un sacrificio espectacular. Pista: el caballo de d7 es lo único que defiende d8.",
+      "solution": ["Qb8+", "Nxb8", "Rd8#"],
+      "hint": "Desvía el caballo de d7 con un jaque de dama.",
+      "success": "¡Como Morphy! Db8+ obliga al caballo a capturar y abandona d8. Td8 es mate, con la torre protegida por el alfil de g5.",
+      "failure": "Db8+ Cxb8 Td8#: el sacrificio desvía al único defensor de d8."
+    },
+    {
+      "type": "explain",
+      "fen": "r6k/7p/8/8/8/8/3B3P/6RK w - - 0 1",
+      "text": "MATE DE MORPHY: el rey está en la esquina (h8), una torre domina la columna g y un alfil da jaque por la gran diagonal a1–h8. El peón de h7 le quita la última casilla."
+    },
+    {
+      "type": "guess",
+      "fen": "r6k/7p/8/8/8/8/3B3P/6RK w - - 0 1",
+      "text": "Da mate en una.",
+      "solution": ["Bc3#"],
+      "success": "¡Mate de Morphy! El alfil da jaque por la diagonal, la torre cubre g7 y g8, y h7 está ocupada.",
+      "failure": "Ac3#: jaque por la gran diagonal; la torre de g1 cierra la columna g."
+    },
+    {
+      "type": "guess",
+      "fen": "2r3k1/4Bp1p/2p5/2R4p/p7/6K1/r5P1/8 w - - 0 1",
+      "text": "Mate en dos. Primero empuja al rey a la esquina.",
+      "solution": ["Rg5+", "Kh8", "Bf6#"],
+      "hint": "La torre puede dar jaque por la columna g.",
+      "success": "¡Mate de Morphy! Tras Tg5+ Rh8, el alfil da jaque desde f6 por la diagonal y la torre cierra la columna g.",
+      "failure": "Tg5+ Rh8 Af6#."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Qué tienen en común el mate de la Ópera y el de Morphy?",
+      "options": [
+        "En los dos cooperan una torre y un alfil.",
+        "En los dos el rey está en el centro.",
+        "En los dos hace falta la dama."
+      ],
+      "answer": 0,
+      "explanation": "Torre y alfil se complementan: uno ataca en línea recta y el otro en diagonal, así cubren casillas que una sola pieza no puede."
+    }
+  ]
+}

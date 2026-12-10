@@ -1,0 +1,57 @@
+{
+  "id": "N2-TAC-03",
+  "title": "La enfilada",
+  "level": 2,
+  "pillar": "TAC",
+  "summary": "La enfilada es una clavada al revés: atacas primero la pieza más valiosa y, cuando se aparta, capturas la que estaba detrás.",
+  "objectives": [
+    "Reconocer dos piezas rivales en la misma línea con la más valiosa delante.",
+    "Dar el jaque o el ataque que obliga a la de delante a apartarse.",
+    "Distinguir la enfilada de la clavada."
+  ],
+  "puzzleThemes": ["skewer"],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "5q2/8/8/2k5/8/8/6PP/2B3K1 w - - 0 1",
+      "text": "En la clavada, la pieza de delante vale menos y no se atreve a moverse. En la ENFILADA es al revés: delante está la pieza valiosa (a menudo el rey) y detrás otra. Atacas la de delante, que está obligada a apartarse, y la línea queda libre para capturar la de atrás. Aquí el rey negro de c5 y la dama de f8 están en la misma diagonal.",
+      "highlights": ["c5", "f8"]
+    },
+    {
+      "type": "guess",
+      "fen": "5q2/8/8/2k5/8/8/6PP/2B3K1 w - - 0 1",
+      "text": "Juegas con blancas. ¿Qué jaque de alfil gana la dama?",
+      "solution": ["Ba3+"],
+      "hint": "Busca la diagonal que pasa por c5 y f8.",
+      "success": "¡Enfilada! Aa3+ obliga al rey a salir de la diagonal y después Axf8 gana la dama.",
+      "failure": "Aa3+ da jaque por la diagonal a3–f8: cuando el rey se aparte, la dama de f8 queda a tiro."
+    },
+    {
+      "type": "guess",
+      "fen": "1q6/8/8/8/1k6/8/6K1/7R w - - 0 1",
+      "text": "Ahora con la torre. El rey negro y su dama están en la columna b.",
+      "solution": ["Rb1+"],
+      "hint": "Da jaque desde abajo, por la misma columna.",
+      "success": "¡Bien! Tb1+ obliga al rey a salir de la columna b y luego Txb8. Fíjate en que la dama no puede capturar la torre: el rey se interpone.",
+      "failure": "Tb1+: jaque por la columna b. Tras mover el rey, la torre se come la dama de b8."
+    },
+    {
+      "type": "quiz",
+      "text": "Una torre blanca ataca a una torre negra; detrás, en la misma línea, está la dama negra. ¿Es una clavada o una enfilada?",
+      "options": [
+        "Una clavada (relativa): la pieza de delante vale menos que la de atrás.",
+        "Una enfilada: la pieza de delante vale más.",
+        "Ninguna de las dos."
+      ],
+      "answer": 0,
+      "explanation": "Delante está la torre (5) y detrás la dama (9): si la torre se aparta, pierde la dama. Eso es una clavada. En la enfilada la pieza de delante es la más valiosa."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Qué pieza NO puede hacer una enfilada?",
+      "options": ["El alfil", "La torre", "El caballo"],
+      "answer": 2,
+      "explanation": "La enfilada necesita una línea (fila, columna o diagonal). El caballo salta y no ataca en línea, así que no puede enfilar."
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "id": "N2-MED-04",
+  "title": "Dama y caballo contra el rey",
+  "level": 2,
+  "pillar": "MED",
+  "summary": "Dama y caballo son la pareja de ataque más peligrosa: el caballo cubre las casillas que la dama no ve y protege a la dama cuando se pega al rey.",
+  "objectives": [
+    "Reconocer los mates de dama protegida por caballo en g7 y h7.",
+    "Llevar el caballo a f5, g5 o h5 para apoyar a la dama.",
+    "Prever esta pareja cuando defiendes."
+  ],
+  "puzzleThemes": ["kingsideAttack", "mateIn2"],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "6k1/5p1p/6pQ/5N2/8/8/5PPP/6K1 w - - 0 1",
+      "text": "La dama llega a una casilla pegada al rey y el caballo la protege: el rey no puede capturarla. Las casillas típicas son g7 (caballo en f5 o h5) y h7 (caballo en g5 o f6). El caballo además cubre casillas de huida en otro color. Cuando el rival debilita su enroque, esta pareja suele decidir la partida.",
+      "arrows": ["f5g7"]
+    },
+    {
+      "type": "guess",
+      "fen": "6k1/5p1p/6pQ/5N2/8/8/5PPP/6K1 w - - 0 1",
+      "text": "Mate en una.",
+      "solution": ["Qg7#"],
+      "success": "¡Mate! La dama en g7, protegida por el caballo de f5. El rey no tiene casillas: f8 y h8 las cubre la dama.",
+      "failure": "Dg7#: el caballo de f5 protege la dama."
+    },
+    {
+      "type": "guess",
+      "fen": "5rk1/5pp1/8/6N1/7Q/8/5PPP/6K1 w - - 0 1",
+      "text": "Ahora el caballo está en g5. Mate en una.",
+      "solution": ["Qh7#"],
+      "success": "¡Mate! Dh7, protegida por el caballo de g5. La torre de f8 le quita al rey su última casilla.",
+      "failure": "Dh7#: dama y caballo trabajan juntos sobre h7."
+    },
+    {
+      "type": "quiz",
+      "text": "Defiendes con negras, enrocado corto. El rival tiene dama en h5 y caballo en g5. ¿Qué amenaza?",
+      "options": [
+        "Dxh7 mate (si h7 solo está defendido por el rey).",
+        "Cambiar damas.",
+        "Nada, el caballo está lejos."
+      ],
+      "answer": 0,
+      "explanation": "Es el patrón clásico: dama y caballo sobre h7. Hay que defender h7 con otra pieza (por ejemplo un caballo en f6) o eliminar el caballo de g5."
+    }
+  ]
+}

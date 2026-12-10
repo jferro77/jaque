@@ -1,0 +1,68 @@
+{
+  "id": "N2-CAL-01",
+  "title": "La rutina antes de mover",
+  "level": 2,
+  "pillar": "CAL",
+  "summary": "Cuatro preguntas fijas antes de cada jugada evitan la mayoría de los errores graves: ¿qué amenaza el rival?, ¿qué jugadas candidatas tengo?, ¿hay jaques, capturas o ataques?, ¿es segura la jugada elegida?",
+  "objectives": [
+    "Aplicar en cada jugada los cuatro pasos de la rutina.",
+    "Jugar \"ajedrez real\" (comprobar la respuesta del rival) en vez de \"ajedrez esperanza\" (mover y confiar en que no vea nada).",
+    "Detectar una amenaza de mate antes de buscar tus propias ideas."
+  ],
+  "puzzleThemes": [
+    "defensiveMove"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "r4rk1/ppp2ppp/3b4/8/7q/2N5/PBP2PPP/R2Q1RK1 w - - 0 1",
+      "text": "LA RUTINA, en cuatro pasos:\n1) AMENAZA: ¿qué quiere hacer el rival con su última jugada? ¿Qué capturaría o qué jaque daría si fuera su turno?\n2) CANDIDATAS: apunta dos o tres jugadas razonables para ti, no solo la primera que se te ocurra.\n3) JCA: entre tus candidatas y las del rival, revisa primero Jaques, Capturas y Ataques.\n4) SEGURIDAD: antes de soltar la pieza, mira la jugada elegida desde el lado del rival: ¿deja algo colgando? ¿permite un jaque peligroso?\nJugar sin el paso 4 y confiar en que el rival no vea nada es \"ajedrez esperanza\". Comprobarlo es \"ajedrez real\"."
+    },
+    {
+      "type": "quiz",
+      "fen": "r4rk1/ppp2ppp/3b4/8/7q/2N5/PBP2PPP/R2Q1RK1 w - - 0 1",
+      "text": "Paso 1: ¿qué amenazan las negras?",
+      "options": [
+        "Dxh2 mate: la dama y el alfil de d6 apuntan a h2.",
+        "Ganar el alfil de b2.",
+        "Nada concreto."
+      ],
+      "answer": 0,
+      "explanation": "La dama de h4 y el alfil de d6 atacan h2, que solo defiende tu rey. Dxh2 sería mate. Cualquier plan tuyo debe empezar por parar eso."
+    },
+    {
+      "type": "guess",
+      "fen": "r4rk1/ppp2ppp/3b4/8/7q/2N5/PBP2PPP/R2Q1RK1 w - - 0 1",
+      "text": "Ahora para el mate atacando la dama con un peón, sin crear problemas nuevos.",
+      "solution": [
+        "g3"
+      ],
+      "hint": "Ataca la dama con un peón que, además, cierre la diagonal del alfil hacia h2. Ojo con f4: el alfil lo captura.",
+      "success": "¡Bien! g3 ataca la dama y tapa la diagonal d6–h2: la amenaza desaparece y ganas un tiempo. h3 también evita el mate inmediato, pero es más pasiva. En cambio f4?? no sirve: Axf4 y la amenaza sigue.",
+      "failure": "g3: ataca la dama y cierra la diagonal del alfil. Si no miras la amenaza primero, cualquier jugada que no la pare pierde.",
+      "exact": true
+    },
+    {
+      "type": "quiz",
+      "text": "Has encontrado una jugada que gana un peón. ¿Qué haces antes de jugarla?",
+      "options": [
+        "La juego enseguida, antes de que se me olvide.",
+        "Miro la posición después de mi jugada y busco los jaques, capturas y ataques del rival.",
+        "Compruebo solo que la pieza que muevo no queda atacada."
+      ],
+      "answer": 1,
+      "explanation": "Es el paso 4, la comprobación de seguridad. Muchas jugadas que ganan un peón pierden una pieza o permiten un mate porque se olvida la respuesta del rival."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Qué es el \"ajedrez esperanza\"?",
+      "options": [
+        "Jugar una amenaza sin comprobar qué puede responder el rival, esperando que no vea la defensa o el contraataque.",
+        "Jugar con la esperanza de ganar.",
+        "Jugar siempre a la defensiva."
+      ],
+      "answer": 0,
+      "explanation": "Mover y esperar que salga bien es jugar con esperanza. El ajedrez real comprueba las respuestas del rival antes de mover."
+    }
+  ]
+}

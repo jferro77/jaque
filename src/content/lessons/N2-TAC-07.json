@@ -1,0 +1,71 @@
+{
+  "id": "N2-TAC-07",
+  "title": "Patrones de mate I: ahogado, Anastasia y árabe",
+  "level": 2,
+  "pillar": "TAC",
+  "summary": "Tres redes de mate en las que el rey enrocado queda encerrado por sus propias piezas o por la pareja caballo-torre.",
+  "objectives": [
+    "Reconocer el mate ahogado de caballo.",
+    "Reconocer el mate de Anastasia (caballo y torre en la columna h).",
+    "Reconocer el mate árabe (caballo y torre en la esquina)."
+  ],
+  "puzzleThemes": ["smotheredMate", "anastasiaMate", "arabianMate"],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "6rk/6pp/7N/8/8/8/6PP/6K1 w - - 0 1",
+      "text": "MATE AHOGADO: el rey está rodeado por sus propias piezas y un caballo le da jaque. Como el caballo salta, no se puede tapar. Aquí el rey negro de h8 está encerrado por la torre de g8 y los peones de g7 y h7. Busca la casilla desde la que el caballo ataca h8.",
+      "highlights": ["g8", "g7", "h7"]
+    },
+    {
+      "type": "guess",
+      "fen": "6rk/6pp/7N/8/8/8/6PP/6K1 w - - 0 1",
+      "text": "Da mate en una.",
+      "solution": ["Nf7#"],
+      "success": "¡Mate ahogado! Cf7 da jaque, el rey no tiene casillas y nadie puede capturar el caballo.",
+      "failure": "Cf7#: el caballo ataca h8 y el rey está bloqueado por sus piezas."
+    },
+    {
+      "type": "guess",
+      "fen": "3r3k/5Qbp/1p1r2pN/8/7P/8/5PPK/8 w - - 0 1",
+      "text": "Ahora el famoso truco en dos jugadas: sacrifica la dama para que una pieza negra tape la última casilla libre del rey.",
+      "solution": ["Qg8+", "Rxg8", "Nf7#"],
+      "hint": "La dama puede dar jaque en g8, protegida por el caballo.",
+      "success": "¡Perfecto! Tras Dg8+ la torre está obligada a capturar (el rey no puede, porque el caballo protege g8), y entonces Cf7 es mate ahogado.",
+      "failure": "Dg8+ Txg8 Cf7#: el sacrificio obliga a la torre a encerrar a su rey."
+    },
+    {
+      "type": "explain",
+      "fen": "5r1k/4N1p1/8/8/8/4R3/6PP/6K1 w - - 0 1",
+      "text": "MATE DE ANASTASIA: un caballo en e7 vigila g8 y g6; una torre (o dama) da mate por la columna h, con el peón de g7 tapando la otra salida. MATE ÁRABE: caballo y torre en la esquina; la torre, pegada al rey y protegida por el caballo, da mate en h7 o en la fila del borde."
+    },
+    {
+      "type": "guess",
+      "fen": "5r1k/4N1p1/8/8/8/4R3/6PP/6K1 w - - 0 1",
+      "text": "Mate de Anastasia en una.",
+      "solution": ["Rh3#"],
+      "success": "¡Mate! La torre da jaque por la columna h; g8 la cubre el caballo y g7 está ocupada por un peón negro.",
+      "failure": "Th3#: la torre ataca por la columna h y el caballo de e7 cierra g8."
+    },
+    {
+      "type": "guess",
+      "fen": "5bk1/R7/8/8/4N3/8/6PP/6K1 w - - 0 1",
+      "text": "Mate árabe en dos jugadas.",
+      "solution": ["Nf6+", "Kh8", "Rh7#"],
+      "hint": "Primero un jaque de caballo que empuje al rey a la esquina.",
+      "success": "¡Mate árabe! El caballo de f6 cubre g8 y protege a la torre de h7.",
+      "failure": "Cf6+ Rh8 Th7#: la torre, protegida por el caballo, da mate en la esquina."
+    },
+    {
+      "type": "quiz",
+      "text": "En el mate ahogado, ¿por qué no puede defenderse el rey tapando el jaque?",
+      "options": [
+        "Porque el caballo salta y su jaque no se puede tapar.",
+        "Porque el caballo está protegido.",
+        "Porque es jaque doble."
+      ],
+      "answer": 0,
+      "explanation": "Los jaques de caballo no se pueden interponer. Si además el rey no tiene casillas y nadie captura el caballo, es mate."
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "id": "N2-TAC-06",
+  "title": "Pieza atrapada",
+  "level": 2,
+  "pillar": "TAC",
+  "summary": "Una pieza sin casillas de huida está perdida aunque nadie la ataque todavía. Aprende a cerrarle la salida y a cobrarla después.",
+  "objectives": [
+    "Contar las casillas de huida de una pieza rival.",
+    "Cerrar la última salida de un alfil que se ha comido un peón en a2 o h2.",
+    "Atrapar un caballo en el borde del tablero."
+  ],
+  "puzzleThemes": ["trappedPiece"],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "4k3/ppp2ppp/8/8/8/8/bPP2PPP/2KR4 w - - 0 1",
+      "text": "El alfil negro acaba de comerse un peón en a2. Parece un regalo, pero cuenta sus salidas: b1 está vigilada por tu rey y solo le queda la diagonal a2–g8 a través de b3. Si cierras esa puerta, el alfil no tendrá adónde ir. Esa es la idea de la pieza atrapada: primero le quitas las casillas, después la atacas con calma.",
+      "arrows": ["a2b3"],
+      "highlights": ["b1", "b3"]
+    },
+    {
+      "type": "guess",
+      "fen": "4k3/ppp2ppp/8/8/8/8/bPP2PPP/2KR4 w - - 0 1",
+      "text": "Juegas con blancas. Encierra el alfil de a2.",
+      "solution": ["b3"],
+      "hint": "Un peón protegido puede tapar la diagonal.",
+      "success": "¡Atrapado! El peón de b3, defendido por c2, cierra la diagonal, y b1 la vigila tu rey. Después Rb2 ganará el alfil; lo más que pueden hacer las negras es darlo por un peón.",
+      "failure": "b3 cierra la única salida del alfil. Si atacas el alfil sin cerrarla, se escapa por b3."
+    },
+    {
+      "type": "guess",
+      "fen": "6k1/5ppp/1p4b1/n7/8/1P1P1B2/P1P2PPP/6K1 w - - 0 1",
+      "text": "Mira el caballo de a5, en el borde. Cuenta sus casillas: b3 y c4 las cubren tus peones; c6 y b7, tu alfil de f3. Atácalo.",
+      "solution": ["b4"],
+      "exact": true,
+      "hint": "Un peón puede atacar al caballo.",
+      "success": "¡Bien! b4 ataca un caballo que no tiene ninguna casilla segura. Las negras perderán una pieza por, como mucho, un peón.",
+      "failure": "b4: el peón ataca el caballo y todas sus casillas de huida están controladas."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Por qué se dice \"caballo en el borde, caballo de lerdo\"?",
+      "options": [
+        "Porque en el borde el caballo controla menos casillas y es más fácil de atrapar.",
+        "Porque en el borde no puede capturar.",
+        "Porque el caballo no puede volver al centro desde el borde."
+      ],
+      "answer": 0,
+      "explanation": "Un caballo en el centro controla hasta 8 casillas; en el borde, 4 o menos. Con tan pocas salidas, basta con cubrirlas y atacarlo."
+    },
+    {
+      "type": "quiz",
+      "text": "Tu rival te ofrece un peón en a2 que solo puedes comer con el alfil. ¿Qué debes comprobar antes?",
+      "options": [
+        "Si después el rival puede jugar b3 y encerrar tu alfil.",
+        "Si el peón es central.",
+        "Nada: un peón gratis siempre se come."
+      ],
+      "answer": 0,
+      "explanation": "Es la trampa típica: el alfil come en a2 y un peón en b3 le cierra la salida. Comprueba siempre por dónde saldrá tu pieza."
+    }
+  ]
+}

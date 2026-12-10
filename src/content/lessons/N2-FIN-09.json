@@ -1,0 +1,45 @@
+{
+  "id": "N2-FIN-09",
+  "title": "Mate con dos alfiles (optativa)",
+  "level": 2,
+  "pillar": "FIN",
+  "summary": "Rey y dos alfiles dan mate al rey solo. Los alfiles, uno al lado del otro, forman una barrera diagonal; el rey los acompaña y el mate llega en una esquina.",
+  "objectives": [
+    "Colocar los alfiles juntos para cortar el paso al rey rival.",
+    "Empujar al rey rival hacia una esquina con ayuda del rey propio.",
+    "Dar el mate final evitando el ahogado."
+  ],
+  "puzzleThemes": [
+    "endgame"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "8/8/3k4/8/3BB3/8/3K4/8 w - - 0 1",
+      "text": "Los dos alfiles juntos (aquí en d4 y e4) forman una pared diagonal que el rey rival no puede cruzar. El plan: 1) centraliza tu rey y tus alfiles; 2) estrecha la caja moviendo los alfiles de uno en uno, siempre protegidos por el rey o por el otro alfil; 3) cuando el rey rival esté en una esquina, da jaque con un alfil mientras el otro cubre la casilla de huida. Cuidado: si dejas al rey rival sin jugadas y sin jaque, es ahogado."
+    },
+    {
+      "type": "guess",
+      "fen": "7k/8/6K1/3B4/8/8/8/2B5 w - - 0 1",
+      "text": "El rey negro está en la esquina. El alfil de d5 cubre g8 y tu rey vigila g7 y h7. Da mate en una.",
+      "solution": [
+        "Bb2#"
+      ],
+      "hint": "El otro alfil puede dar jaque por la gran diagonal.",
+      "success": "¡Mate! El alfil de b2 da jaque por la diagonal a1–h8; g8 la cubre el otro alfil y g7 y h7 tu rey.",
+      "failure": "Ab2#: jaque por la gran diagonal con todas las casillas cubiertas."
+    },
+    {
+      "type": "quiz",
+      "fen": "7k/8/5K2/3B4/8/8/8/2B5 w - - 0 1",
+      "text": "Rey blanco en f6, alfiles en d5 y c1, rey negro en h8. ¿Qué jugada sería un error que regala tablas?",
+      "options": [
+        "Rg6?? (no hay jaque y el rey negro, en h8, se queda sin jugadas: ahogado)",
+        "Rf7",
+        "Ae4"
+      ],
+      "answer": 0,
+      "explanation": "Con Rg6 el rey negro no tiene ninguna casilla (g8 la cubre el alfil de d5; g7 y h7, tu rey) y no está en jaque: ahogado. Antes de cada jugada en la esquina, comprueba que el rival tiene alguna jugada o que le das mate."
+    }
+  ]
+}

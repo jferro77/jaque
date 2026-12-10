@@ -1,0 +1,57 @@
+{
+  "id": "N2-FIN-06",
+  "title": "Carreras de peones y coronar con jaque",
+  "level": 2,
+  "pillar": "FIN",
+  "summary": "En una carrera de peones no basta con coronar primero: hay que mirar qué hace la dama nueva y si la del rival corona con jaque o te captura algo.",
+  "objectives": [
+    "Contar los tiempos que necesita cada peón para coronar.",
+    "Usar la regla del cuadrado.",
+    "Prever que la dama nueva dé jaque, capture o controle la casilla de coronación rival."
+  ],
+  "puzzleThemes": [
+    "pawnEndgame",
+    "promotion"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "8/6p1/8/8/1P6/8/8/K6k w - - 0 1",
+      "text": "Cuenta los tiempos: tu peón de b4 necesita 4 jugadas para coronar (b5, b6, b7, b8). El de g7 necesita 5 (g5, g4, g3, g2, g1), porque desde su casilla inicial puede avanzar dos de golpe. Mueves tú, así que coronas antes. Pero no basta: tras coronar, ¿puede tu dama parar el peón rival o dar jaque? Y recuerda la REGLA DEL CUADRADO: si el rey rival puede entrar en el cuadrado de tu peón, lo alcanza."
+    },
+    {
+      "type": "guess",
+      "fen": "8/6p1/8/8/1P6/8/8/K6k w - - 0 1",
+      "text": "Juegas con blancas. ¿Cómo ganas la carrera?",
+      "solution": [
+        "b5"
+      ],
+      "hint": "No pierdas ni un tiempo.",
+      "success": "¡Bien contado! b5 y tu peón corona con tiempo para que la dama controle la casilla g1 o atrape al peón negro. Cualquier jugada de rey pierde un tiempo y la carrera queda en tablas.",
+      "failure": "b5: cada tiempo cuenta. Si mueves el rey, los dos coronan y son tablas."
+    },
+    {
+      "type": "guess",
+      "fen": "8/6P1/8/8/8/1k6/p7/4K3 w - - 0 1",
+      "text": "Los dos peones están a punto de coronar. Mira dónde está el rey negro.",
+      "solution": [
+        "g8=Q+"
+      ],
+      "hint": "¿Qué casilla de coronación ataca al rey de b3?",
+      "success": "¡Coronas con jaque! La dama de g8 da jaque por la diagonal y las negras no tienen tiempo de coronar con calma; tu dama vigilará a1.",
+      "failure": "g8=D+: la dama nueva da jaque al rey de b3 por la diagonal g8–b3."
+    },
+    {
+      "type": "quiz",
+      "fen": "8/8/8/8/6P1/2k5/8/6K1 w - - 0 1",
+      "text": "REGLA DEL CUADRADO: dibuja un cuadrado con un lado desde el peón hasta su casilla de coronación (aquí g4–g8, y hacia la izquierda hasta c8–c4). Si el rey rival está dentro, o entra en su turno, alcanza al peón. Mueven las blancas: peón en g4 y rey negro en c3. ¿Corona el peón?",
+      "options": [
+        "Sí: tras g5 el cuadrado se encoge (g5–g8–d8–d5) y el rey de c3 no puede entrar.",
+        "No: el rey negro está cerca del centro y lo alcanza.",
+        "Solo si el rey blanco ayuda."
+      ],
+      "answer": 0,
+      "explanation": "Juegan las blancas, así que el cuadrado se cuenta después de g5. El rey negro necesitaría entrar en d5–d8–g8–g5 y desde c3 no llega: el peón corona solo."
+    }
+  ]
+}

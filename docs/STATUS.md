@@ -215,5 +215,30 @@ Pendiente / para 5b–5e:
 - Las mismas reglas valen para los niveles 2–5; las lagunas de la sección "Lagunas" que afectan a niveles altos
   (FEN de Réti, Saavedra, Lucena, Philidor, Vančura; trampas de aperturas) siguen pendientes de validar.
 
-## Siguiente: Fase 5b — Nivel 2 (Club bajo)
-Ver `PLAN.md` § Fase 5 y `docs/curriculum.md` § Nivel 2.
+## Fase 5b — Lecciones del nivel 2 (Club bajo) ✅ (2026-12-11)
+Hecho:
+- **41 lecciones** del nivel 2 en `src/content/lessons/` (todas las de `docs/curriculum.md`: TAC 01–09, CAL 01–06,
+  FIN 01–09 —la 09, optativa, incluida—, EST 01–07, MED 01–06, ANA 01–04), en español y con texto propio. Cada una
+  tiene explicación y ejercicios (`guess` y/o `quiz`).
+- Validadas las referencias del nivel 2: estudio de Réti (FEN del temario; 1.Rg7 es la única que hace tablas) y la
+  partida de la Ópera (10.Cxb5, 13.Txd7 y 16.Db8+ son las mejores según Stockfish; 15.Axd7+ se muestra en `demo`
+  porque a profundidad 14 el motor prefiere Axf6).
+- Validador: 77/77 sin errores ni avisos (dos ejecuciones seguidas); `npm test`, `npm run lint` (solo avisos previos)
+  y `npm run build` pasan.
+
+Decisiones:
+- Algunas posiciones de táctica y cálculo son puzzles CC0 de Lichess (`public/data/puzzles`, franjas 800–1200) con
+  explicación propia; el resto, construidas a mano y comprobadas con el motor.
+- Stockfish no es determinista entre ejecuciones (estado de la tabla hash): posiciones con varias jugadas a < ~60 cp
+  pueden dar error o aviso unas veces sí y otras no. Se evitaron: en pasos estratégicos se usa `exact` con una jugada
+  claramente mejor, o se convirtió el paso en `quiz` (N2-EST-04) o `demo` (N2-MED-01).
+- Ayudantes de autoría (análisis MultiPV en SAN, FEN tras jugadas, búsqueda de puzzles por tema) siguen fuera del repo,
+  en la carpeta temporal de la sesión.
+
+Pendiente / para 5c–5e:
+- Revisar las lecciones del nivel 2 en `npm run dev` (no se recorrieron en el navegador).
+- Pasar los ayudantes de autoría a `scripts/` si las siguientes subfases los necesitan (conviene).
+- Lagunas de niveles altos sin validar: FEN de Saavedra, Lucena, Philidor, Vančura; trampas de aperturas.
+
+## Siguiente: Fase 5c — Nivel 3 (Club)
+Ver `PLAN.md` § Fase 5 y `docs/curriculum.md` § Nivel 3.

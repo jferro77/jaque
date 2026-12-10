@@ -1,0 +1,61 @@
+{
+  "id": "N2-FIN-01",
+  "title": "La oposición directa",
+  "level": 2,
+  "pillar": "FIN",
+  "summary": "Cuando dos reyes se miran con una casilla en medio, el que NO tiene que mover gana la pelea: el otro debe ceder paso. Es la clave de los finales de rey y peón.",
+  "objectives": [
+    "Reconocer la oposición directa (reyes en la misma columna o fila con una casilla entre ellos).",
+    "Tomar la oposición para avanzar con el rey en rey y peón contra rey.",
+    "Tomar la oposición para defender y hacer tablas."
+  ],
+  "puzzleThemes": ["pawnEndgame"],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "8/8/8/3k4/8/3K4/3P4/8 b - - 0 1",
+      "text": "Los reyes de d3 y d5 están frente a frente con una casilla en medio: es la OPOSICIÓN DIRECTA. Ninguno puede pisar las casillas del otro. Quien tiene que mover está obligado a apartarse y deja pasar al rey contrario. Se dice que \"tiene la oposición\" el bando que acaba de mover y deja al otro en ese aprieto. Aquí mueven las negras: las blancas tienen la oposición y su rey podrá avanzar.",
+      "highlights": ["d3", "d5"]
+    },
+    {
+      "type": "guess",
+      "fen": "8/8/8/3k4/8/8/3PK3/8 w - - 0 1",
+      "text": "Juegas con blancas. Tu rey quiere avanzar delante del peón. ¿Qué jugada toma la oposición?",
+      "solution": ["Kd3"],
+      "hint": "Pon tu rey frente al rey negro, con una casilla en medio, y que muevan ellas.",
+      "success": "¡Oposición! Tras Rd3 las negras deben ceder: si van a un lado, tu rey avanza por el otro. Además, el peón de d2 aún puede gastar un tiempo (d3 o d4) si hiciera falta.",
+      "failure": "Rd3: frente a frente con el rey de d5 y con las negras obligadas a mover. Las demás jugadas dejan que el rey negro te bloquee y son tablas."
+    },
+    {
+      "type": "guess",
+      "fen": "8/8/8/4k3/8/8/2KP4/8 w - - 0 1",
+      "text": "Otra vez blancas. El rey negro está en e5. ¿Cómo ganas la carrera por las casillas de delante del peón?",
+      "solution": ["Kc3"],
+      "hint": "El rey debe ir delante del peón, pero sin dejar que el rival le cierre el paso.",
+      "success": "¡Exacto! Rc3 prepara Rd4 o Rc4. El rey negro no puede impedir que el tuyo se coloque delante del peón con ventaja.",
+      "failure": "Rc3: el rey se adelanta al peón. Con d3 o Rd3 el rey negro llega a tiempo y son tablas."
+    },
+    {
+      "type": "guess",
+      "fen": "8/8/8/8/5k2/8/3PK3/8 b - - 0 1",
+      "orientation": "black",
+      "text": "Ahora defiendes con negras. Solo una jugada hace tablas.",
+      "solution": ["Ke4"],
+      "hint": "Ponte frente al rey blanco, con una casilla en medio.",
+      "success": "¡Tablas! Re4 toma la oposición frente a Re2. Si el peón avanza con jaque, sigues pegado delante de él.",
+      "failure": "Re4: oposición directa. Cualquier otra jugada deja pasar al rey blanco."
+    },
+    {
+      "type": "quiz",
+      "fen": "4k3/8/4K3/4P3/8/8/8/8 w - - 0 1",
+      "text": "Rey blanco en e6, peón en e5, rey negro en e8. Mueven las blancas. ¿Qué ocurre?",
+      "options": [
+        "Ganan las blancas siempre.",
+        "Son tablas: el negro tiene la oposición y el rey blanco no puede pasar.",
+        "Ganan las negras."
+      ],
+      "answer": 1,
+      "explanation": "Si mueven las blancas, el negro tiene la oposición: tras Rd6 Rd8 o Rf6 Rf8 el peón no puede coronar sin ahogar. Si movieran las negras, ganarían las blancas."
+    }
+  ]
+}

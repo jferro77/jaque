@@ -1,0 +1,81 @@
+{
+  "id": "N2-FIN-02",
+  "title": "Casillas clave",
+  "level": 2,
+  "pillar": "FIN",
+  "summary": "Para cada peón hay casillas que, si tu rey llega a pisarlas, ganan seguro, se mueva quien se mueva. Saber cuáles son te ahorra calcular.",
+  "objectives": [
+    "Localizar las casillas clave de un peón (no de torre).",
+    "Llevar el rey a una casilla clave antes de empujar el peón.",
+    "Entender que el rey debe ir delante del peón."
+  ],
+  "puzzleThemes": [
+    "pawnEndgame"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "7k/8/8/8/8/8/3P4/K7 w - - 0 1",
+      "text": "CASILLAS CLAVE: para un peón en su segunda, tercera o cuarta fila, son las tres casillas situadas DOS filas por delante de él (aquí, con el peón en d2: c4, d4 y e4). Si tu rey llega a una de ellas, ganas. Cuando el peón está en la quinta o sexta fila, las casillas clave son las tres de delante y las tres de dos filas por delante. Regla de oro: el rey va primero, el peón después.",
+      "highlights": [
+        "c4",
+        "d4",
+        "e4"
+      ]
+    },
+    {
+      "type": "guess",
+      "fen": "8/8/4k3/8/8/2K5/3P4/8 w - - 0 1",
+      "text": "Juegas con blancas. Lleva tu rey a una casilla clave del peón de d2.",
+      "solution": [
+        "Kd4"
+      ],
+      "alsoAccept": [
+        "Kc4"
+      ],
+      "hint": "Las casillas clave son c4, d4 y e4.",
+      "success": "¡Casilla clave! Desde ahí el rey blanco escolta al peón hasta coronar, juegue lo que juegue el negro.",
+      "failure": "Rd4 o Rc4: tu rey alcanza una casilla clave. Con Rc2 o empujando el peón el rey negro llega a tiempo."
+    },
+    {
+      "type": "guess",
+      "fen": "8/8/4k3/8/8/8/2P5/1K6 w - - 0 1",
+      "text": "Ahora el peón está en c2. ¿Empujas el peón o mueves el rey?",
+      "solution": [
+        "Kb2"
+      ],
+      "alsoAccept": [
+        "Ka2"
+      ],
+      "hint": "Primero el rey: debe dirigirse hacia b3, c3 y después hacia las casillas clave.",
+      "success": "¡Bien! El rey va delante del peón. Con c4? el peón se adelanta solo y el rey negro lo frena: tablas.",
+      "failure": "Rb2 (o Ra2): el rey avanza primero. Si empujas el peón ahora, el rey negro lo detiene."
+    },
+    {
+      "type": "guess",
+      "fen": "5k2/8/5K2/5P2/8/8/8/8 w - - 0 1",
+      "text": "Con el peón en la quinta fila, tu rey ya pisa una casilla clave. Sigue sin soltarlas: ¿cómo avanzas?",
+      "solution": [
+        "Ke6"
+      ],
+      "alsoAccept": [
+        "Kg6"
+      ],
+      "hint": "Quédate en las casillas de la sexta fila delante del peón.",
+      "success": "¡Ganado! El rey se mantiene en las casillas clave y el peón avanzará con su escolta. Con Re5? el rey negro recupera la oposición y son tablas.",
+      "failure": "Re6 (o Rg6): no sueltes las casillas clave de la sexta fila."
+    },
+    {
+      "type": "quiz",
+      "fen": "7k/8/8/8/4P3/8/8/K7 w - - 0 1",
+      "text": "¿Cuáles son las casillas clave del peón de e4?",
+      "options": [
+        "d6, e6 y f6",
+        "d5, e5 y f5",
+        "e5 y e6"
+      ],
+      "answer": 0,
+      "explanation": "Para un peón en la cuarta fila, las casillas clave están dos filas por delante: d6, e6 y f6."
+    }
+  ]
+}

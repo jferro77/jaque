@@ -1,0 +1,77 @@
+{
+  "id": "N2-TAC-09",
+  "title": "Defenderse de dobles ataques y clavadas",
+  "level": 2,
+  "pillar": "TAC",
+  "summary": "La mejor defensa contra un ataque doble es verlo venir: localiza las casillas desde las que el rival atacaría dos cosas tuyas y cúbrelas antes.",
+  "objectives": [
+    "Detectar las horquillas que prepara el rival.",
+    "Elegir una jugada que resuelva el problema actual y además cubra la casilla peligrosa.",
+    "Sacar el rey o la dama de las líneas donde puedan quedar clavados."
+  ],
+  "puzzleThemes": [
+    "defensiveMove",
+    "fork",
+    "pin"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "r1bqkb1r/pppp1ppp/5n2/8/3nP3/2N5/PPP1QPPP/R1B1KBNR w KQkq - 0 1",
+      "text": "El caballo negro de d4 ataca tu dama de e2, así que tienes que moverla. Pero hay algo más: desde d4, el caballo amenaza saltar a c2 dando jaque al rey y atacando la torre de a1. Dos problemas a la vez. La pregunta correcta no es \"¿dónde pongo la dama?\", sino \"¿qué casilla salva la dama y además cubre c2?\".",
+      "arrows": [
+        "d4c2",
+        "d4e2"
+      ],
+      "highlights": [
+        "c2"
+      ]
+    },
+    {
+      "type": "guess",
+      "fen": "r1bqkb1r/pppp1ppp/5n2/8/3nP3/2N5/PPP1QPPP/R1B1KBNR w KQkq - 0 1",
+      "text": "Juegas con blancas. Busca la casilla más activa para la dama que, además, vigile c2.",
+      "solution": [
+        "Qd3"
+      ],
+      "hint": "Busca una casilla para la dama desde la que también vigile c2.",
+      "success": "¡Bien defendido! Desde d3 la dama cubre c2 y además queda activa en el centro. Dd1 o Dd2 también cubrirían c2, aunque son más pasivas. Con De3?? seguiría Cxc2+ ganando la torre.",
+      "failure": "Busca una casilla que salve la dama y vigile c2: la más activa es d3. Si no cubres c2, Cxc2+ gana la torre.",
+      "exact": true
+    },
+    {
+      "type": "quiz",
+      "fen": "4k3/8/8/8/3n4/8/8/R3K3 w - - 0 1",
+      "text": "Juegan las blancas. ¿Qué amenaza el caballo de d4?",
+      "options": [
+        "Cc2+, atacando a la vez el rey y la torre.",
+        "Cf3+, ganando la torre.",
+        "Nada, el caballo no ataca nada."
+      ],
+      "answer": 0,
+      "explanation": "Desde c2 el caballo ataca e1 y a1 a la vez. Ve esa casilla antes de que ocurra: mueve el rey o la torre, o cubre c2."
+    },
+    {
+      "type": "quiz",
+      "text": "Tu dama está en la misma diagonal que tu rey, con un caballo tuyo en medio, y el rival tiene un alfil que apunta a esa diagonal. ¿Qué riesgo corres?",
+      "options": [
+        "Ninguno, el caballo te protege.",
+        "Una clavada: si el alfil ataca el caballo, este no podrá moverse.",
+        "Una enfilada de peón."
+      ],
+      "answer": 1,
+      "explanation": "Una pieza delante del rey o de la dama en una línea abierta es candidata a ser clavada. Muchas veces basta con apartar el rey o la dama de esa línea antes de que llegue el alfil."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Cuál es la mejor costumbre para no sufrir dobles ataques?",
+      "options": [
+        "Mover siempre la dama.",
+        "Antes de cada jugada, mirar qué piezas tuyas están sueltas y desde qué casillas el rival podría atacar dos a la vez.",
+        "Cambiar todas las piezas lo antes posible."
+      ],
+      "answer": 1,
+      "explanation": "Las piezas sueltas y el rey son los blancos de las horquillas. Si las proteges o las alejas de las casillas peligrosas, el doble ataque no funciona."
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "id": "N2-FIN-07",
+  "title": "Dama contra peón en séptima",
+  "level": 2,
+  "pillar": "FIN",
+  "summary": "Una dama gana contra un peón central o de caballo en séptima: con jaques y clavadas obliga al rey rival a ponerse delante del peón, y aprovecha ese tiempo para acercar su rey. Con peones de torre o de alfil hay trucos de ahogado.",
+  "objectives": [
+    "Aplicar la técnica: forzar al rey rival a tapar su propio peón.",
+    "Acercar tu rey en cada ciclo.",
+    "Conocer las excepciones de los peones de torre y de alfil."
+  ],
+  "puzzleThemes": ["queenEndgame"],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "K6Q/8/8/8/8/8/3pk3/8 w - - 0 1",
+      "text": "El peón negro de d2 está a punto de coronar, apoyado por su rey. Tu rey está lejos. La técnica: con jaques (o clavando el peón) acerca la dama hasta obligar al rey negro a meterse en d1, DELANTE de su peón. En ese momento el peón no puede avanzar y tú ganas una jugada libre para acercar tu rey. Se repite el ciclo hasta que tu rey llega y el peón cae."
+    },
+    {
+      "type": "demo",
+      "fen": "K6Q/8/8/8/8/8/3pk3/8 w - - 0 1",
+      "text": "Un ciclo completo de la técnica.",
+      "moves": ["Qe5+", "Kf2", "Qd4+", "Ke2", "Qe4+", "Kf2", "Qd3", "Ke1", "Qe3+", "Kd1", "Kb7"],
+      "notes": [
+        "Jaque para empezar a acercar la dama.",
+        "",
+        "La dama vigila d1 y sigue dando jaques.",
+        "",
+        "",
+        "",
+        "Ataca el peón y le quita al rey la casilla e2.",
+        "",
+        "Jaque: el rey solo puede ir a d1.",
+        "¡El rey tapa a su propio peón!",
+        "Tiempo libre: tu rey se acerca. Luego se repite el ciclo."
+      ]
+    },
+    {
+      "type": "guess",
+      "fen": "8/8/8/8/8/4Q3/3p4/K2k4 w - - 0 1",
+      "text": "Tu rey ya está cerca. El rey negro tapa su peón en d1. Da mate en 2.",
+      "solution": ["Qe4", "Kc1", "Qb1#"],
+      "hint": "Quita casillas al rey negro: deja libre solo c1.",
+      "success": "¡Mate! Tras De4 el rey solo puede ir a c1 y Db1 es mate, protegida por tu rey de a1.",
+      "failure": "De4 Rc1 Db1#: la dama cubre c2 y la columna e; después, mate en b1."
+    },
+    {
+      "type": "quiz",
+      "fen": "8/8/8/8/8/1Q6/2p5/k1K5 b - - 0 1",
+      "text": "EXCEPCIÓN (peón de alfil): las blancas acaban de jugar Rc1 y mueven las negras. ¿Qué ocurre?",
+      "options": [
+        "Ahogado: el rey negro no tiene jugadas y el peón está bloqueado. Tablas.",
+        "Las negras coronan.",
+        "Las blancas dan mate en la jugada siguiente."
+      ],
+      "answer": 0,
+      "explanation": "Con el peón de alfil, el defensor se refugia en la esquina (a1) y si la dama captura el peón o el rey se acerca sin cuidado, aparece el ahogado. Con el peón de torre pasa algo parecido: el rey defensor se mete en la esquina delante del peón."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Contra qué peones en séptima suele ganar la dama sin problemas?",
+      "options": [
+        "Peones centrales (d, e) y de caballo (b, g).",
+        "Solo peones de torre.",
+        "Contra ninguno: siempre son tablas."
+      ],
+      "answer": 0,
+      "explanation": "Con peones centrales y de caballo la técnica del ciclo funciona. Con peones de alfil y de torre, el rey defensor encuentra ahogados en la esquina, salvo que tu rey esté ya muy cerca."
+    }
+  ]
+}

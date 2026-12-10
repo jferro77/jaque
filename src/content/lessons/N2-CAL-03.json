@@ -1,0 +1,72 @@
+{
+  "id": "N2-CAL-03",
+  "title": "Las jugadas forzantes primero",
+  "level": 2,
+  "pillar": "CAL",
+  "summary": "Jaques, capturas y amenazas reducen las respuestas del rival y hacen el cálculo manejable. Revísalas siempre antes que las jugadas tranquilas.",
+  "objectives": [
+    "Ordenar las candidatas: jaques, luego capturas, luego amenazas.",
+    "Ver que un jaque puede ganar un tiempo decisivo.",
+    "Calcular líneas cortas y forzadas hasta el final."
+  ],
+  "puzzleThemes": [
+    "short",
+    "mateIn2"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "5r2/5Rpk/p3p2p/7K/3PP1NP/4nP2/8/6q1 w - - 0 1",
+      "text": "Una jugada FORZANTE limita las respuestas del rival: tras un jaque solo puede salir, tapar o capturar; tras una captura, normalmente debe recapturar. Por eso son fáciles de calcular y a menudo deciden la partida. Orden de búsqueda: 1) jaques, 2) capturas, 3) amenazas. Ojo en esta posición: tu rey está muy expuesto ante la dama y el caballo negros, así que no hay tiempo para jugadas lentas."
+    },
+    {
+      "type": "guess",
+      "fen": "5r2/5Rpk/p3p2p/7K/3PP1NP/4nP2/8/6q1 w - - 0 1",
+      "text": "Mate en 2. Empieza con un jaque.",
+      "solution": [
+        "Nf6+",
+        "Kh8",
+        "Rxf8#"
+      ],
+      "hint": "¿Qué pieza puede dar jaque al rey de h7? El peón de g7 está clavado.",
+      "success": "¡Bien visto! Cf6+ no se puede capturar (el peón de g7 está clavado por tu torre) y tras Rh8, Txf8 es mate.",
+      "failure": "Cf6+ Rh8 Txf8#. El peón de g7 no puede capturar porque dejaría su rey en jaque."
+    },
+    {
+      "type": "guess",
+      "fen": "2k5/7R/2K5/8/8/8/8/5r2 w - - 0 1",
+      "text": "Mate en 2. Un jaque, una respuesta forzada y otra captura.",
+      "solution": [
+        "Rh8+",
+        "Rf8",
+        "Rxf8#"
+      ],
+      "success": "¡Exacto! Th8+ obliga a la torre negra a taparse en f8, y la capturas con mate.",
+      "failure": "Th8+ Tf8 Txf8#: la única defensa al jaque es tapar con la torre."
+    },
+    {
+      "type": "guess",
+      "fen": "r7/1R6/P7/1P3k1K/7P/8/8/8 b - - 0 1",
+      "orientation": "black",
+      "text": "Juegas con negras. Mate en 2.",
+      "solution": [
+        "Rh8+",
+        "Rh7",
+        "Rxh7#"
+      ],
+      "success": "¡Mate! El jaque obliga a tapar en h7 y la capturas: el rey blanco no tiene casillas.",
+      "failure": "Th8+ Th7 Txh7#."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Por qué conviene mirar primero los jaques?",
+      "options": [
+        "Porque siempre ganan material.",
+        "Porque dejan al rival muy pocas respuestas y se calculan rápido.",
+        "Porque las reglas obligan a dar jaque cuando se puede."
+      ],
+      "answer": 1,
+      "explanation": "Un jaque se responde de tres formas como mucho (mover el rey, tapar o capturar). Así puedes calcular la línea completa en poco tiempo."
+    }
+  ]
+}

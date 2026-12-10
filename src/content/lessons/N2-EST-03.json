@@ -1,0 +1,53 @@
+{
+  "id": "N2-EST-03",
+  "title": "Pieza buena y pieza mala",
+  "level": 2,
+  "pillar": "EST",
+  "summary": "Una pieza es buena si tiene casillas y objetivos; es mala si sus propios peones la encierran. Mejora tu peor pieza y busca puestos avanzados para los caballos.",
+  "objectives": [
+    "Reconocer un alfil malo (encerrado por sus peones en casillas de su color).",
+    "Encontrar un puesto avanzado para el caballo (casilla que ningún peón rival puede atacar).",
+    "Preguntarse en las posiciones tranquilas: ¿cuál es mi peor pieza?"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "r4rk1/pp2bppp/3p4/4p3/2P1P3/4N3/PP3PPP/R4RK1 w - - 0 1",
+      "text": "Mira el alfil negro de e7. Los peones negros de d6 y e5 están en casillas oscuras, como él: le tapan las diagonales. Es un ALFIL MALO. En cambio, el caballo blanco tiene a su alcance d5, una casilla que ningún peón negro puede atacar (ya no hay peones negros en c o en e que puedan llegar a c6 o e6). Es un PUESTO AVANZADO: un caballo allí es fortísimo.",
+      "highlights": ["e7", "d6", "e5", "d5"]
+    },
+    {
+      "type": "guess",
+      "fen": "r4rk1/pp2bppp/3p4/4p3/2P1P3/4N3/PP3PPP/R4RK1 w - - 0 1",
+      "text": "Juegas con blancas. Lleva el caballo a su puesto avanzado.",
+      "solution": ["Nd5"],
+      "exact": true,
+      "hint": "Busca la casilla central que ningún peón negro puede atacar.",
+      "success": "¡Caballo en d5! Desde ahí ataca el alfil de e7, presiona b6, c7, e7 y f6, y las negras no pueden echarlo con un peón. Si lo cambian por su alfil, se quedan con el alfil malo… o sin él.",
+      "failure": "Cd5: un caballo en un puesto avanzado del centro vale a menudo más que una torre pasiva."
+    },
+    {
+      "type": "quiz",
+      "fen": "r4rk1/pp2bppp/3p4/4p3/2P1P3/4N3/PP3PPP/R4RK1 w - - 0 1",
+      "text": "¿Por qué el alfil de e7 es un alfil malo?",
+      "options": [
+        "Porque sus propios peones (d6, e5) están en casillas del mismo color y le cierran el paso.",
+        "Porque está en la segunda fila.",
+        "Porque los alfiles siempre son peores que los caballos."
+      ],
+      "answer": 0,
+      "explanation": "Un alfil es malo cuando sus peones fijos están en casillas de su color: le tapan las diagonales y no defiende las casillas del otro color."
+    },
+    {
+      "type": "quiz",
+      "text": "En una posición tranquila, sin tácticas, ¿qué pregunta te ayuda a encontrar un buen plan?",
+      "options": [
+        "¿Cuál es mi peor pieza y adónde puede ir?",
+        "¿Qué peón puedo empujar más lejos?",
+        "¿Cómo cambio todas las piezas?"
+      ],
+      "answer": 0,
+      "explanation": "Mejorar la peor pieza es un plan sencillo y casi siempre útil: una pieza mala es como jugar con una pieza de menos."
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "id": "N2-EST-04",
+  "title": "Peones aislados, doblados y retrasados",
+  "level": 2,
+  "pillar": "EST",
+  "summary": "Tres debilidades de peones que conviene reconocer a simple vista: el peón aislado, los peones doblados y el peón retrasado. Ninguno puede ser defendido por otro peón con facilidad.",
+  "objectives": [
+    "Reconocer un peón aislado, peones doblados y un peón retrasado.",
+    "Entender por qué son débiles: los defienden piezas, no peones.",
+    "Presionar un peón retrasado en una columna semiabierta."
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "6k1/p4p1p/1p4p1/3p4/8/2P2P2/P1P3PP/6K1 w - - 0 1",
+      "text": "PEÓN AISLADO: no tiene peones propios en las columnas vecinas (el de d5: no hay peones negros en c ni en e). PEONES DOBLADOS: dos peones del mismo color en la misma columna (c2 y c3 blancos). PEÓN RETRASADO: se ha quedado atrás respecto a sus vecinos y no puede avanzar con seguridad porque la casilla de delante la controla un peón rival. Todos tienen algo en común: ningún peón puede protegerlos, así que necesitan piezas para su defensa, y las piezas que defienden no atacan.",
+      "highlights": [
+        "d5",
+        "c2",
+        "c3"
+      ]
+    },
+    {
+      "type": "quiz",
+      "fen": "6k1/p4p1p/1p4p1/3p4/8/2P2P2/P1P3PP/6K1 w - - 0 1",
+      "text": "¿Qué peón negro está aislado?",
+      "options": [
+        "El de d5",
+        "El de b6",
+        "El de h7"
+      ],
+      "answer": 0,
+      "explanation": "No hay peones negros en las columnas c ni e, así que ningún peón puede defender el de d5."
+    },
+    {
+      "type": "explain",
+      "fen": "r4rk1/pp3ppp/3p4/4p3/4P3/8/PPP2PPP/R4RK1 w - - 0 1",
+      "text": "Aquí el peón negro de d6 está RETRASADO: el peón de c no existe y el de e ya avanzó a e5, así que ningún peón puede protegerlo, y si avanza a d5 lo capturan. Además está en una columna semiabierta para las blancas (no hay peón blanco en d). Es el blanco perfecto para las torres."
+    },
+    {
+      "type": "quiz",
+      "fen": "r4rk1/pp3ppp/3p4/4p3/4P3/8/PPP2PPP/R4RK1 w - - 0 1",
+      "text": "Juegas con blancas. ¿Cuál es un buen plan contra el peón retrasado de d6?",
+      "options": [
+        "Llevar las torres a la columna d (Td1, doblar) y vigilar d5 para que el peón no pueda avanzar.",
+        "Empujar los peones del enroque.",
+        "Cambiar las torres cuanto antes."
+      ],
+      "answer": 0,
+      "explanation": "El peón de d6 no puede ser defendido por peones y está en una columna semiabierta para ti. Presionarlo con las torres y controlar d5 (con c4 o una pieza) lo deja fijo y obliga a las negras a defenderlo con piezas."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Por qué los peones doblados suelen ser una debilidad?",
+      "options": [
+        "Porque no pueden protegerse el uno al otro y el de atrás está bloqueado por el de delante.",
+        "Porque no pueden capturar.",
+        "Porque siempre se pierden."
+      ],
+      "answer": 0,
+      "explanation": "Dos peones en la misma columna no se defienden entre sí y tienen menos movilidad. No siempre son malos (a veces abren una columna para tus torres), pero en el final suelen pesar."
+    }
+  ]
+}

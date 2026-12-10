@@ -1,0 +1,44 @@
+{
+  "id": "N2-ANA-01",
+  "title": "Error, error grave y oportunidad perdida",
+  "level": 2,
+  "pillar": "ANA",
+  "summary": "Cuando el motor revisa tu partida, clasifica cada jugada según cuánto empeora tu situación. Entender esas etiquetas te ayuda a saber qué revisar primero.",
+  "objectives": [
+    "Conocer las categorías: imprecisión, error, error grave y oportunidad perdida.",
+    "Saber que se miden por cuánto baja tu probabilidad de ganar, no solo por el material.",
+    "Priorizar en la revisión los errores graves y las oportunidades perdidas."
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "text": "En la revisión de partidas de la app, cada jugada se compara con la mejor que encuentra el motor. Si tu jugada baja poco tu probabilidad de ganar, es una IMPRECISIÓN; si baja bastante, un ERROR; si cambia el resultado (de ganar a empatar o perder), un ERROR GRAVE. Una OPORTUNIDAD PERDIDA es cuando el rival te regaló algo (una pieza, un mate) y no lo aprovechaste. Revisa primero los errores graves y las oportunidades perdidas: ahí está casi todo lo que se puede aprender."
+    },
+    {
+      "type": "quiz",
+      "text": "Tu rival deja su dama atacada y sin defensa. No la ves y juegas otra cosa normal. ¿Cómo se clasifica tu jugada?",
+      "options": ["Oportunidad perdida", "Imprecisión", "Jugada teórica"],
+      "answer": 0,
+      "explanation": "El rival te dio una ocasión clara y no la aprovechaste. Aunque tu jugada no empeore tu posición anterior, has dejado escapar una ventaja decisiva."
+    },
+    {
+      "type": "quiz",
+      "text": "Ibas ganando claramente y, con una jugada, dejas una torre colgando y la partida pasa a estar igualada. ¿Qué es?",
+      "options": ["Error grave", "Imprecisión", "Buena jugada"],
+      "answer": 0,
+      "explanation": "Cambia el resultado esperado de la partida: de ganada a igualada. Eso es un error grave."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Por qué la app mide los errores con la probabilidad de ganar y no solo con los centipeones?",
+      "options": [
+        "Porque perder un peón en una posición igualada importa mucho más que perderlo cuando ya vas una dama por delante.",
+        "Porque los centipeones no existen.",
+        "Porque así hay menos errores."
+      ],
+      "answer": 0,
+      "explanation": "Un mismo desliz pesa distinto según la situación. Con +10 (dama de ventaja), perder un peón casi no cambia nada; con la partida igualada, puede decidirla."
+    }
+  ]
+}

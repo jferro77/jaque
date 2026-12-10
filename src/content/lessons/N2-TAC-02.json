@@ -1,0 +1,82 @@
+{
+  "id": "N2-TAC-02",
+  "title": "La clavada",
+  "level": 2,
+  "pillar": "TAC",
+  "summary": "Una pieza clavada no puede (o no debe) moverse porque dejaría al descubierto otra más valiosa detrás. Aprende a crear clavadas y a castigar a la pieza clavada.",
+  "objectives": [
+    "Distinguir la clavada absoluta (detrás está el rey) de la relativa (detrás hay otra pieza).",
+    "Crear una clavada que gane material.",
+    "Atacar una pieza clavada con algo de menos valor, por ejemplo un peón."
+  ],
+  "puzzleThemes": ["pin"],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "4k3/pp3ppp/8/4q3/8/8/PP3PPP/R4K2 w - - 0 1",
+      "text": "Una CLAVADA aparece cuando una pieza de largo alcance (alfil, torre o dama) ataca a una pieza rival y detrás, en la misma línea, hay otra más valiosa. Si detrás está el rey, la clavada es ABSOLUTA: la pieza clavada no puede moverse, sería ilegal. Si detrás hay otra pieza (por ejemplo la dama), es RELATIVA: puede moverse, pero perdería lo de atrás. Aquí la dama negra y su rey están en la misma columna e. Fíjate en esa línea.",
+      "highlights": ["e5", "e8"]
+    },
+    {
+      "type": "guess",
+      "fen": "4k3/pp3ppp/8/4q3/8/8/PP3PPP/R4K2 w - - 0 1",
+      "text": "Juegas con blancas. ¿Cómo clavas la dama negra contra su rey?",
+      "solution": ["Re1"],
+      "hint": "Tu torre puede ocupar la columna del rey negro. ¿Está protegida allí?",
+      "success": "¡Clavada absoluta! La dama no puede salir de la columna e porque dejaría al rey en jaque. Lo mejor que tienen las negras es dar la dama por la torre (protegida por tu rey).",
+      "failure": "Te1 pone la torre en la columna e, protegida por el rey: la dama queda clavada y se pierde."
+    },
+    {
+      "type": "guess",
+      "fen": "2b1k3/pp4pp/3p4/4n3/8/8/PP3PPP/4R1K1 w - - 0 1",
+      "text": "El caballo de e5 está clavado: detrás está el rey. Está defendido por el peón de d6, así que la torre no lo gana sola. ¿Qué pieza barata puede atacarlo?",
+      "solution": ["f4"],
+      "hint": "Una pieza clavada no puede huir. Atácala con algo que valga menos que ella.",
+      "success": "¡Exacto! f4 ataca al caballo clavado con un peón. El caballo no puede apartarse y se pierde.",
+      "failure": "f4: el peón ataca al caballo, que no puede moverse porque está clavado."
+    },
+    {
+      "type": "demo",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "text": "Cuidado con las clavadas RELATIVAS: la pieza sí puede moverse si así gana algo mayor. Mira esta trampa clásica del Gambito de Dama.",
+      "moves": ["d4", "d5", "c4", "e6", "Nc3", "Nf6", "Bg5", "Nbd7", "cxd5", "exd5", "Nxd5", "Nxd5", "Bxd8", "Bb4+", "Qd2", "Bxd2+", "Kxd2", "Kxd8"],
+      "notes": [
+        "", "", "", "", "", "",
+        "El alfil clava el caballo de f6 contra la dama: es una clavada relativa.",
+        "",
+        "",
+        "",
+        "Las blancas creen que el caballo de f6 no puede moverse y toman un peón.",
+        "¡Pero se mueve! Abandona la dama porque tiene algo mejor preparado.",
+        "Las blancas ganan la dama…",
+        "…pero este jaque lo cambia todo.",
+        "Única defensa.",
+        "",
+        "",
+        "Balance: las negras han ganado una pieza. La clavada era relativa."
+      ]
+    },
+    {
+      "type": "quiz",
+      "text": "Un alfil blanco en b5 ataca un caballo negro en c6, y detrás, en e8, está el rey negro. ¿Qué tipo de clavada es?",
+      "options": [
+        "Absoluta: el caballo no puede moverse legalmente.",
+        "Relativa: el caballo puede moverse, aunque pierda el rey.",
+        "No es una clavada."
+      ],
+      "answer": 0,
+      "explanation": "Con el rey detrás, mover la pieza clavada dejaría al propio rey en jaque, y eso es ilegal. Por eso se llama absoluta."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Cuál es la mejor forma de aprovechar una pieza clavada?",
+      "options": [
+        "Cambiarla enseguida por una de tus piezas.",
+        "Atacarla otra vez, mejor con una pieza de menos valor (por ejemplo un peón).",
+        "Dejarla tranquila: ya no hace nada."
+      ],
+      "answer": 1,
+      "explanation": "La pieza clavada no puede escapar. Si sumas atacantes, sobre todo baratos, el rival no podrá defenderla y la perderá."
+    }
+  ]
+}

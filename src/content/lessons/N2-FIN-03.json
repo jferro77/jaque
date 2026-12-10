@@ -1,0 +1,69 @@
+{
+  "id": "N2-FIN-03",
+  "title": "Oposición diagonal y apartar al rey",
+  "level": 2,
+  "pillar": "FIN",
+  "summary": "La oposición no siempre es frente a frente: también hay oposición diagonal y a distancia. Y el rey puede usarse como un escudo que aparta al rey rival de su camino.",
+  "objectives": [
+    "Reconocer la oposición diagonal y la oposición a distancia.",
+    "Elegir entre dos formas de tomar la oposición.",
+    "Usar el rey para cerrar el paso al rey rival (\"apartar con el hombro\")."
+  ],
+  "puzzleThemes": [
+    "pawnEndgame"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "8/8/8/5k2/8/3K4/8/8 w - - 0 1",
+      "text": "OPOSICIÓN DIAGONAL: reyes en la misma diagonal con una casilla en medio (aquí d3 y f5). Funciona igual que la directa: quien tiene que mover cede terreno. OPOSICIÓN A DISTANCIA: reyes en la misma columna o fila con un número impar de casillas en medio (3 o 5). Si la tienes, puedes convertirla en oposición directa cuando los reyes se acerquen.",
+      "highlights": [
+        "d3",
+        "f5"
+      ]
+    },
+    {
+      "type": "guess",
+      "fen": "8/8/8/5k2/8/8/3PK3/8 b - - 0 1",
+      "orientation": "black",
+      "text": "Defiendes con negras. Busca una jugada que mantenga la oposición y haga tablas.",
+      "solution": [
+        "Ke4"
+      ],
+      "alsoAccept": [
+        "Ke6"
+      ],
+      "hint": "Ponte en la columna del rey blanco: pegado (una casilla en medio) o lejos (tres casillas en medio).",
+      "success": "¡Bien! Re4 toma la oposición directa; Re6 la toma a distancia (tres casillas entre e2 y e6). Las dos hacen tablas. En cambio Re5?? pierde: deja la oposición a las blancas.",
+      "failure": "Re4 (oposición directa) o Re6 (a distancia). Con Re5, las blancas toman la oposición con Re3 y ganan."
+    },
+    {
+      "type": "explain",
+      "fen": "8/8/8/8/8/8/k7/7K w - - 0 1",
+      "text": "APARTAR CON EL HOMBRO: cuando los dos reyes corren hacia la misma zona, colocar tu rey en la ruta del rival lo obliga a dar un rodeo. Ese rodeo cuesta tiempos, y en los finales de peones un tiempo decide. La idea es pensar \"¿por dónde quiere pasar su rey?\" y poner el tuyo ahí."
+    },
+    {
+      "type": "quiz",
+      "fen": "8/8/8/5k2/8/3K4/8/8 w - - 0 1",
+      "text": "Rey blanco en d3 y negro en f5. Mueven las blancas. ¿Quién tiene la oposición diagonal?",
+      "options": [
+        "Las negras: las blancas deben mover y ceder terreno.",
+        "Las blancas, porque mueven.",
+        "Nadie: la oposición solo existe en columnas."
+      ],
+      "answer": 0,
+      "explanation": "La oposición la tiene el bando que NO debe mover. Si mueven las blancas, son ellas las que tienen que apartarse."
+    },
+    {
+      "type": "quiz",
+      "text": "Rey blanco en e1 y negro en e5. ¿Hay oposición?",
+      "options": [
+        "Sí, oposición a distancia: hay tres casillas en medio (e2, e3, e4).",
+        "No, están demasiado lejos.",
+        "Sí, oposición diagonal."
+      ],
+      "answer": 0,
+      "explanation": "Misma columna y número impar de casillas en medio: oposición a distancia. La tiene quien no mueve."
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "id": "N2-ANA-04",
+  "title": "Aprender de los errores paso a paso",
+  "level": 2,
+  "pillar": "ANA",
+  "summary": "Rehaz tu partida desde cada error e intenta encontrar tú la jugada buena antes de mirar la del motor. La app guarda esas posiciones y te las repite más adelante para que no se olviden.",
+  "objectives": [
+    "Buscar la mejor jugada en cada posición donde fallaste, antes de ver la solución.",
+    "Usar \"Reintentar errores\" en Mis partidas.",
+    "Entender por qué la repetición espaciada fija lo aprendido."
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "8/p7/2N1k2p/8/3rpP2/1P6/P3b1K1/8 w - - 0 1",
+      "text": "Ver la jugada del motor y asentir enseguida enseña poco. Mejor: vuelve a la posición del error, tápate la solución y busca tú la jugada durante uno o dos minutos. Después compara. En la pestaña Mis partidas, \"Reintentar errores\" hace justo eso, y cada error se convierte en una tarjeta de repaso que volverá en unos días, y más espaciada cada vez que aciertes."
+    },
+    {
+      "type": "guess",
+      "fen": "8/p7/2N1k2p/8/3rpP2/1P6/P3b1K1/8 w - - 0 1",
+      "text": "En una partida, con blancas, jugaste aquí Rf2? y perdiste. Busca la jugada que se te escapó.",
+      "solution": ["Nxd4+"],
+      "hint": "Busca capturas con jaque.",
+      "success": "¡Eso era! Cxd4+ captura la torre con jaque y, tras mover el rey, Cxe2 gana también el alfil. Una oportunidad perdida de las grandes.",
+      "failure": "Cxd4+: captura con jaque y después Cxe2. La rutina de jaques y capturas la habría encontrado."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Por qué la app te repite los mismos errores días después?",
+      "options": [
+        "Porque recordar algo justo cuando empieza a olvidarse lo fija en la memoria mucho mejor que repetirlo seguido.",
+        "Por error del sistema.",
+        "Para que pierdas rating."
+      ],
+      "answer": 0,
+      "explanation": "Es la repetición espaciada: cada acierto aleja el siguiente repaso; cada fallo lo acerca."
+    },
+    {
+      "type": "quiz",
+      "text": "Al revisar un error, ¿qué es lo más útil?",
+      "options": [
+        "Intentar encontrar la jugada buena por mi cuenta antes de mirarla, y luego entender por qué la mía fallaba.",
+        "Mirar la evaluación numérica y pasar a la siguiente.",
+        "Revisar solo las partidas perdidas."
+      ],
+      "answer": 0,
+      "explanation": "El esfuerzo de buscar la jugada es lo que entrena. Entender por qué fallaste (qué no viste) te dice qué hábito corregir."
+    }
+  ]
+}

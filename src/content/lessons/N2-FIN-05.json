@@ -1,0 +1,57 @@
+{
+  "id": "N2-FIN-05",
+  "title": "Rey y dos peones contra rey",
+  "level": 2,
+  "pillar": "FIN",
+  "summary": "Dos peones unidos casi siempre ganan solos: se protegen el uno al otro y el rey rival no puede capturarlos. La técnica es avanzarlos juntos.",
+  "objectives": [
+    "Ver que un peón protegido por otro no puede ser capturado por el rey.",
+    "Avanzar dos peones unidos sin que el rey rival los bloquee.",
+    "Usar el jaque de peón para empujar al rey rival."
+  ],
+  "puzzleThemes": [
+    "pawnEndgame"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "8/4k3/8/4PP2/4K3/8/8/8 w - - 0 1",
+      "text": "Dos peones UNIDOS (en columnas vecinas) son un equipo: cuando uno avanza, el otro lo protege. El rey rival puede ponerse delante, pero no capturarlos. La técnica: avanza el peón que da jaque o que gana una casilla, y que el otro lo apoye en la jugada siguiente. Tu rey ayuda desde detrás o desde el lado."
+    },
+    {
+      "type": "guess",
+      "fen": "8/4k3/8/4PP2/4K3/8/8/8 w - - 0 1",
+      "text": "Juegas con blancas. Avanza un peón dando jaque.",
+      "solution": [
+        "f6+"
+      ],
+      "hint": "Un peón puede dar jaque y obligar al rey a retroceder.",
+      "success": "¡Bien! f6+ empuja al rey negro hacia atrás y el peón queda protegido por el de e5. Después e6 y los dos peones siguen avanzando juntos.",
+      "failure": "f6+: el jaque de peón echa al rey y el peón de e5 lo protege.",
+      "exact": true
+    },
+    {
+      "type": "quiz",
+      "fen": "8/8/4k3/4P3/5P2/8/8/K7 b - - 0 1",
+      "text": "El rey negro está en e6. ¿Puede capturar el peón de e5?",
+      "options": [
+        "No: el peón de f4 lo protege.",
+        "Sí, porque está delante del rey.",
+        "Sí, pero solo si mueven las blancas."
+      ],
+      "answer": 0,
+      "explanation": "El rey no puede capturar una pieza protegida. Por eso dos peones que se protegen aguantan solos mientras llega su rey."
+    },
+    {
+      "type": "quiz",
+      "text": "Rey blanco lejos; peones blancos en e5 y g5 (separados por una columna); rey negro en f5. ¿Qué pasa si el rey negro captura uno?",
+      "options": [
+        "Si toma el de g5, el de e5 avanza; el rey tiene que volver y las blancas ganan tiempo para traer su rey.",
+        "Nada: gana el peón y después el otro.",
+        "Es ahogado."
+      ],
+      "answer": 0,
+      "explanation": "Los peones separados por una columna también se defienden \"a distancia\": capturar uno deja al rey lejos del otro, que avanza. El resultado depende de los tiempos, así que hay que contar, pero el rey defensor está muy incómodo."
+    }
+  ]
+}

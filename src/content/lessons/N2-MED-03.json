@@ -1,0 +1,59 @@
+{
+  "id": "N2-MED-03",
+  "title": "Doblar torres y entrar",
+  "level": 2,
+  "pillar": "MED",
+  "summary": "Dos torres en la misma columna se protegen y multiplican su fuerza. Con la columna dominada, la siguiente meta es entrar en la séptima fila.",
+  "objectives": [
+    "Doblar las torres en la columna abierta.",
+    "Usar la torre de atrás para apoyar la entrada de la de delante.",
+    "Elegir el momento de invadir la séptima."
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "r3r1k1/pp3ppp/8/8/8/8/PP1R1PPP/3R2K1 w - - 0 1",
+      "text": "Las torres blancas están DOBLADAS en la columna d: la de d2 está protegida por la de d1, y juntas controlan toda la columna. Las negras no pueden disputarla: si ponen una torre en d8, la cambiarías y la otra torre blanca recuperaría la columna. Ahora toca ENTRAR: la casilla d7 está libre.",
+      "arrows": [
+        "d2d7"
+      ]
+    },
+    {
+      "type": "demo",
+      "fen": "6k1/pp3ppp/8/8/8/8/PP3PPP/R2R2K1 w - - 0 1",
+      "text": "Cómo se doblan las torres: la primera sube un paso y la otra se coloca detrás.",
+      "moves": [
+        "Rd2",
+        "Kf8",
+        "Rad1"
+      ],
+      "notes": [
+        "La primera torre sube para dejar sitio.",
+        "",
+        "Torres dobladas en la columna d."
+      ]
+    },
+    {
+      "type": "guess",
+      "fen": "r3r1k1/pp3ppp/8/8/8/8/PP1R1PPP/3R2K1 w - - 0 1",
+      "text": "Juegas con blancas. Invade con la torre de delante.",
+      "solution": [
+        "Rd7"
+      ],
+      "exact": true,
+      "success": "¡Bien! La torre llega a séptima atacando b7 y f7, apoyada por la de d1, que puede seguirla a d7 o controlar la columna.",
+      "failure": "Td7: la torre de delante entra en la séptima; la de atrás sigue dominando la columna."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Qué torre va delante cuando doblas en una columna?",
+      "options": [
+        "La que puede entrar antes en el campo rival; la otra queda detrás apoyando.",
+        "Siempre la de a1.",
+        "Da igual, nunca entran."
+      ],
+      "answer": 0,
+      "explanation": "La de delante es la que invadirá; la de atrás la protege y mantiene la columna si la primera se cambia."
+    }
+  ]
+}

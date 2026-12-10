@@ -1,0 +1,52 @@
+{
+  "id": "N2-EST-07",
+  "title": "Casillas débiles cerca del rey",
+  "level": 2,
+  "pillar": "EST",
+  "summary": "Cada avance de peón delante del rey enrocado deja casillas que ya no podrá defender ningún peón. Las piezas rivales las aprovechan para entrar.",
+  "objectives": [
+    "Ver qué casillas debilita cada avance de peón (g6, h6, f6…).",
+    "Ocupar las casillas débiles con tus piezas.",
+    "Evitar avanzar tus peones del enroque sin motivo."
+  ],
+  "puzzleThemes": ["kingsideAttack"],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "r4rk1/pp3p1p/5Bp1/8/8/8/3Q1PPP/6K1 w - - 0 1",
+      "text": "Las negras jugaron ...g6 y su alfil de casillas oscuras ya no está. Las casillas f6 y h6 no pueden ser defendidas por ningún peón: son CASILLAS DÉBILES. Tu alfil ya se ha instalado en f6. Si la dama llega a h6, la casilla g7 caerá. Cada peón que avanza delante del rey deja huecos detrás.",
+      "highlights": ["f6", "h6", "g7"]
+    },
+    {
+      "type": "guess",
+      "fen": "r4rk1/pp3p1p/5Bp1/8/8/8/3Q1PPP/6K1 w - - 0 1",
+      "text": "Juegas con blancas. Aprovecha las casillas débiles: mate en 2.",
+      "solution": ["Qh6", "a6", "Qg7#"],
+      "hint": "La dama entra por la casilla débil de h6.",
+      "success": "¡Mate! La dama llega a h6 y no hay forma de evitar Dg7, protegida por el alfil de f6.",
+      "failure": "Dh6 seguido de Dg7#: las casillas oscuras alrededor del rey negro son tuyas."
+    },
+    {
+      "type": "quiz",
+      "text": "Con el rey enrocado en g8, ¿qué casillas debilita el avance ...h6?",
+      "options": [
+        "g6 (ya no la defiende el peón de h7).",
+        "e6 y d6.",
+        "Ninguna."
+      ],
+      "answer": 0,
+      "explanation": "El peón de h7 defendía g6. En h6 ya no puede hacerlo, y g6 queda como posible entrada para las piezas rivales (por ejemplo un alfil o un caballo)."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Cuál es una buena costumbre con los peones de tu enroque?",
+      "options": [
+        "No avanzarlos sin un motivo concreto, porque cada avance crea casillas débiles.",
+        "Avanzarlos pronto para ganar espacio.",
+        "Cambiarlos cuanto antes."
+      ],
+      "answer": 0,
+      "explanation": "Los peones del enroque son el escudo del rey. Un avance puede ser necesario (para dar aire o echar una pieza), pero siempre tiene un coste."
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "id": "N2-FIN-04",
+  "title": "El peón de torre: tablas casi siempre",
+  "level": 2,
+  "pillar": "FIN",
+  "summary": "Con un peón de torre (columna a o h), si el rey defensor llega a la esquina de coronación, el final es tablas: no hay forma de echarlo sin ahogarlo.",
+  "objectives": [
+    "Saber que rey y peón de torre contra rey en la esquina es tablas.",
+    "Entender por qué: falta espacio para rodear al rey defensor y aparece el ahogado.",
+    "Como defensor, dirigir el rey a la esquina de coronación."
+  ],
+  "puzzleThemes": ["pawnEndgame"],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "7k/8/7K/7P/8/8/8/8 w - - 0 1",
+      "text": "Con un peón central el rey atacante puede rodear al defensor por los dos lados. Con un peón de torre, solo por uno: el otro lado es el borde del tablero. Si el rey negro llega a h8 (o a g8 y h7), las blancas no pueden echarlo: cuando el peón llega a h7, el rey negro se queda en h8 y cualquier intento termina en ahogado o en que el negro vuelve a la esquina.",
+      "highlights": ["h8"]
+    },
+    {
+      "type": "demo",
+      "fen": "7k/8/7K/7P/8/8/8/8 w - - 0 1",
+      "text": "Mira lo que pasa si las blancas intentan avanzar.",
+      "moves": ["Kg6", "Kg8", "h6", "Kh8", "h7"],
+      "notes": [
+        "",
+        "El rey negro se queda en la esquina.",
+        "",
+        "",
+        "¡Ahogado! El rey negro no tiene jugadas legales: tablas."
+      ]
+    },
+    {
+      "type": "quiz",
+      "fen": "8/8/5k2/7P/6K1/8/8/8 b - - 0 1",
+      "text": "Defiendes con negras. ¿Cuál es el plan?",
+      "options": [
+        "Llevar el rey a la esquina h8 (por g7): entonces son tablas.",
+        "Atacar el peón desde h6.",
+        "Alejar el rey para no quedar ahogado."
+      ],
+      "answer": 0,
+      "explanation": "El rey negro llega a la zona de g7 y h8 sin problemas. Una vez en la esquina, el peón de torre no puede coronar."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Por qué un peón de torre gana menos que un peón central?",
+      "options": [
+        "Porque el rey atacante solo puede rodear al defensor por un lado, y el borde provoca ahogados.",
+        "Porque los peones de torre no pueden coronar.",
+        "Porque al coronar se convierten siempre en torre."
+      ],
+      "answer": 0,
+      "explanation": "Sin espacio al otro lado, el rey defensor no puede ser empujado fuera de la esquina, y las maniobras para hacerlo acaban en ahogado."
+    },
+    {
+      "type": "quiz",
+      "text": "Tienes rey y peón de torre; el rey rival está lejos, fuera del cuadrado del peón. ¿Qué haces?",
+      "options": [
+        "Empujar el peón: si el rey rival no alcanza la esquina, el peón corona.",
+        "Ofrecer tablas, porque es peón de torre.",
+        "Llevar primero mi rey a la esquina contraria."
+      ],
+      "answer": 0,
+      "explanation": "Las tablas solo llegan si el defensor alcanza la esquina a tiempo. Si no puede, el peón de torre corona como cualquier otro."
+    }
+  ]
+}

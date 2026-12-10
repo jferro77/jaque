@@ -1,0 +1,51 @@
+{
+  "id": "N2-CAL-05",
+  "title": "¿Qué responde el rival a mi táctica?",
+  "level": 2,
+  "pillar": "CAL",
+  "summary": "Una táctica no termina en tu jugada: el rival puede responder con un jaque o una captura intermedia. Busca siempre su mejor respuesta, no la que te conviene.",
+  "objectives": [
+    "Buscar la defensa más incómoda del rival, incluidas las jugadas intermedias.",
+    "Ordenar tus jugadas para que el rival no tenga respuestas con jaque.",
+    "Usar tú también la jugada intermedia."
+  ],
+  "puzzleThemes": ["defensiveMove", "intermezzo"],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "7k/2p5/p2pnr1p/4q3/8/6QP/P5PK/5R2 w - - 0 1",
+      "text": "Una JUGADA INTERMEDIA es una jugada inesperada (normalmente jaque o captura) que se intercala en una secuencia que parecía forzada. Aquí la torre de f6 está atacada por tu torre y defendida solo por la dama de e5. Parece que Txf6 gana una torre… pero ¿qué responde el rival? Antes de recapturar, puede jugar Dxg3+ y es él quien gana material. Hay que encontrar el orden correcto.",
+      "arrows": ["f1f6", "e5g3"]
+    },
+    {
+      "type": "guess",
+      "fen": "7k/2p5/p2pnr1p/4q3/8/6QP/P5PK/5R2 w - - 0 1",
+      "text": "Gana la torre de f6 sin permitir la respuesta Dxg3+.",
+      "solution": ["Qxe5", "dxe5", "Rxf6"],
+      "hint": "Quita primero la dama del tablero.",
+      "success": "¡Correcto! Primero Dxe5: tras dxe5 la torre de f6 se queda sin defensa y Txf6 gana una pieza entera.",
+      "failure": "Dxe5 dxe5 Txf6. Si juegas Txf6 primero, Dxg3+ cambia la historia."
+    },
+    {
+      "type": "guess",
+      "fen": "8/p2N3p/b5pk/p3Q3/1R2P3/8/5PPK/q7 b - - 0 1",
+      "orientation": "black",
+      "text": "Juegas con negras. Tu peón de a5 puede capturar la torre de b4, pero si lo haces enseguida, ¿qué responde la dama blanca? Encuentra el orden correcto.",
+      "solution": ["Qxe5+", "Nxe5", "axb4"],
+      "hint": "Cambia damas con jaque antes de capturar la torre.",
+      "success": "¡Muy bien! Dxe5+ cambia damas con jaque y luego axb4 gana la torre. Si capturas primero la torre, la dama blanca te gana la tuya o se te escapa la ventaja.",
+      "failure": "Dxe5+ Cxe5 axb4: la jugada intermedia con jaque elimina el contraataque de la dama blanca."
+    },
+    {
+      "type": "quiz",
+      "text": "Has calculado una captura que gana una pieza. ¿Qué te falta comprobar?",
+      "options": [
+        "Nada: si gano una pieza, es buena.",
+        "Si el rival tiene jaques o capturas antes de recapturar (jugadas intermedias).",
+        "Si la pieza capturada estaba en el centro."
+      ],
+      "answer": 1,
+      "explanation": "El rival no está obligado a recapturar enseguida. Un jaque o una captura intermedia pueden cambiar el resultado de tu cálculo."
+    }
+  ]
+}

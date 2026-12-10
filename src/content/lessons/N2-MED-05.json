@@ -1,0 +1,52 @@
+{
+  "id": "N2-MED-05",
+  "title": "Atacar un peón débil",
+  "level": 2,
+  "pillar": "MED",
+  "summary": "Un peón débil (aislado o retrasado) se gana sumando atacantes: más atacantes que defensores. El rival tiene que dedicar piezas a defenderlo y se queda pasivo.",
+  "objectives": [
+    "Fijar un peón débil para que no pueda avanzar.",
+    "Sumar atacantes hasta superar a los defensores.",
+    "Aprovechar la pasividad de las piezas que defienden."
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "3r2k1/pp3ppp/1b3n2/3p4/8/5B2/PP2NPPP/3R2K1 w - - 0 1",
+      "text": "El peón negro de d5 está aislado. Ahora lo atacan dos piezas (torre de d1 y alfil de f3) y lo defienden dos (torre de d8 y caballo de f6). Empate. Si sumas un tercer atacante, el peón caerá o las negras tendrán que traer otra pieza a defender, cada vez más pasivas. Es una forma muy segura de jugar: sin riesgos, presionando un blanco fijo.",
+      "arrows": ["d1d5", "f3d5", "d8d5", "f6d5"]
+    },
+    {
+      "type": "guess",
+      "fen": "3r2k1/pp3ppp/1b3n2/3p4/8/5B2/PP2NPPP/3R2K1 w - - 0 1",
+      "text": "Juegas con blancas. Suma un tercer atacante sobre d5.",
+      "solution": ["Nc3"],
+      "exact": true,
+      "hint": "Tu caballo de e2 puede atacar d5 desde dos casillas.",
+      "success": "¡Bien! Tres atacantes contra dos defensores: el peón de d5 está en peligro y las negras deben defenderlo (o avanzarlo, lo que crea otras debilidades).",
+      "failure": "Cc3: el caballo se suma al ataque sobre d5."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Qué ventaja tiene atacar un peón débil aunque no lo ganes enseguida?",
+      "options": [
+        "Las piezas rivales quedan atadas a su defensa y tú decides dónde abrir otro frente.",
+        "Ninguna: si no lo ganas, pierdes el tiempo.",
+        "Obliga al rival a cambiar damas."
+      ],
+      "answer": 0,
+      "explanation": "Un defensor que vigila un peón no ataca. Con las piezas rivales atadas, puedes atacar un segundo punto débil: el rival no podrá defender los dos."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Dónde conviene colocar una pieza para FIJAR un peón aislado de d5?",
+      "options": [
+        "Justo delante de él, en d4: el peón no puede avanzar y la pieza no puede ser atacada por peones.",
+        "Detrás del peón, en d6.",
+        "Lejos, en el flanco de dama."
+      ],
+      "answer": 0,
+      "explanation": "La casilla de delante de un peón aislado es un puesto ideal: ningún peón rival puede atacarla, y bloquea el peón para que siga siendo un blanco."
+    }
+  ]
+}

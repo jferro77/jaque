@@ -1,0 +1,51 @@
+{
+  "id": "N2-EST-02",
+  "title": "La séptima fila",
+  "level": 2,
+  "pillar": "EST",
+  "summary": "Una torre en la séptima fila (la segunda del rival) ataca los peones que aún no se han movido y encierra al rey en la última fila. Es una de las ventajas más claras en el final.",
+  "objectives": [
+    "Llevar la torre a la séptima por una columna abierta.",
+    "Atacar peones desde la séptima y encerrar al rey.",
+    "Valorar dos torres en séptima como una amenaza de mate."
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "2r3k1/pp3ppp/2p5/8/8/8/PP3PPP/3R2K1 w - - 0 1",
+      "text": "En la séptima fila (para las negras, su segunda) están casi siempre varios peones sin mover: blancos fáciles para una torre, porque solo los defienden otras piezas. Además, la torre en séptima corta al rey rival en la octava. El maestro Nimzowitsch la consideraba uno de los pilares del juego posicional. Aquí la columna d está abierta y lleva directamente a d7.",
+      "arrows": ["d1d7"]
+    },
+    {
+      "type": "guess",
+      "fen": "2r3k1/pp3ppp/2p5/8/8/8/PP3PPP/3R2K1 w - - 0 1",
+      "text": "Juegas con blancas. Invade la séptima.",
+      "solution": ["Rd7"],
+      "exact": true,
+      "success": "¡Torre en séptima! Atacas el peón de b7 y el de f7 queda a tiro. Las negras tendrán que defenderse con su torre en vez de atacar.",
+      "failure": "Td7: la torre llega a la séptima por la columna abierta."
+    },
+    {
+      "type": "quiz",
+      "text": "Tienes dos torres en la séptima y el rey rival está en g8 con peones en f7, g7 y h7. ¿Qué peligro corren las negras?",
+      "options": [
+        "Que las torres capturen peones dando jaque o creen redes de mate en la octava.",
+        "Ninguno: las torres están lejos del rey.",
+        "Que las torres queden atrapadas."
+      ],
+      "answer": 0,
+      "explanation": "Dos torres en séptima (\"los cerdos en séptima\") devoran peones y a menudo dan mate o jaque perpetuo con el rey encerrado."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Por qué la séptima fila es tan buena para la torre?",
+      "options": [
+        "Porque allí están los peones rivales que aún no se han movido y porque encierra al rey en la última fila.",
+        "Porque la torre no puede ser atacada allí.",
+        "Porque así se defiende tu propio rey."
+      ],
+      "answer": 0,
+      "explanation": "Objetivos fáciles y un rey encerrado: la torre en séptima ataca y limita a la vez."
+    }
+  ]
+}

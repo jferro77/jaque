@@ -1,0 +1,56 @@
+{
+  "id": "N2-EST-05",
+  "title": "El peón pasado como ventaja",
+  "level": 2,
+  "pillar": "EST",
+  "summary": "Un peón pasado no tiene peones rivales delante ni en las columnas vecinas: nada le impide avanzar salvo las piezas. Créalo, empújalo con apoyo y bloquea el del rival.",
+  "objectives": [
+    "Reconocer un peón pasado.",
+    "Crear un peón pasado con una ruptura de peones.",
+    "Bloquear el peón pasado rival con una pieza, preferiblemente un caballo."
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "8/ppp5/8/PPP5/8/8/8/k5K1 w - - 0 1",
+      "text": "Un PEÓN PASADO es el que ya no puede ser detenido por ningún peón rival: no hay peones contrarios delante de él ni en las columnas de al lado. Cuantas menos piezas quedan, más vale, porque obliga al rival a vigilarlo. Aquí no hay ningún pasado todavía: tres peones contra tres. Pero las blancas pueden CREARLO con una ruptura: sacrificando peones para que uno quede libre."
+    },
+    {
+      "type": "guess",
+      "fen": "8/ppp5/8/PPP5/8/8/8/k5K1 w - - 0 1",
+      "text": "Juegas con blancas. Los reyes están lejos. Crea un peón pasado que corone.",
+      "solution": ["b6"],
+      "hint": "Sacrifica el peón central del grupo.",
+      "success": "¡La ruptura clásica! Si cxb6, a6 y bxa6 c6: un peón corona. Si axb6, c6 y bxc6 a6. Ningún rey llega a tiempo.",
+      "failure": "b6: el sacrificio abre camino. Tras cxb6 sigue a6 y, tras bxa6, c6 corona; tras axb6, c6."
+    },
+    {
+      "type": "explain",
+      "fen": "6k1/5ppp/8/3p4/3N4/8/5PPP/6K1 w - - 0 1",
+      "text": "Si el pasado es del rival, BLOQUÉALO: pon una pieza justo delante. El caballo es el bloqueador ideal: no pierde fuerza delante del peón y desde ahí sigue atacando casillas. Aquí el caballo de d4 detiene en seco el peón pasado de d5.",
+      "highlights": ["d4", "d5"]
+    },
+    {
+      "type": "quiz",
+      "text": "¿Qué pieza es el mejor bloqueador de un peón pasado?",
+      "options": [
+        "El caballo: delante del peón sigue siendo activo.",
+        "La dama: es la más fuerte.",
+        "La torre, pegada al peón."
+      ],
+      "answer": 0,
+      "explanation": "Una dama o una torre bloqueando desperdician su fuerza. El caballo, en cambio, salta por encima y sigue atacando casillas útiles."
+    },
+    {
+      "type": "quiz",
+      "text": "Un peón pasado en la sexta fila, apoyado por su rey, ¿qué obliga a hacer al rival?",
+      "options": [
+        "A dedicar una pieza (o su rey) a vigilarlo, lo que le deja con menos fuerzas en el resto del tablero.",
+        "Nada: los peones valen poco.",
+        "A cambiar damas."
+      ],
+      "answer": 0,
+      "explanation": "Un pasado avanzado ata a las piezas rivales. Esa ventaja suele decidir los finales."
+    }
+  ]
+}

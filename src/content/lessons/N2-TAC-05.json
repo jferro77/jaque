@@ -1,0 +1,60 @@
+{
+  "id": "N2-TAC-05",
+  "title": "Eliminar al defensor",
+  "level": 2,
+  "pillar": "TAC",
+  "summary": "Si una pieza rival solo está defendida por otra, captura o cambia esa defensora: la primera quedará sin protección.",
+  "objectives": [
+    "Averiguar qué pieza sostiene a otra.",
+    "Capturar o cambiar al defensor para ganar lo que defendía.",
+    "Usar cambios forzados (incluso de damas) para quitar defensores."
+  ],
+  "puzzleThemes": ["capturingDefender"],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "6k1/pp1b1ppp/5n2/6B1/8/8/PP3PPP/3R2K1 w - - 0 1",
+      "text": "Tu torre ataca el alfil de d7, pero el caballo de f6 lo defiende. Una pregunta útil en cada posición: ¿quién defiende a quién? Si una pieza tiene un solo defensor, ese defensor está sobrecargado. Quítalo de en medio (capturándolo, cambiándolo o expulsándolo) y lo que defendía cae.",
+      "arrows": ["d1d7", "f6d7"]
+    },
+    {
+      "type": "guess",
+      "fen": "6k1/pp1b1ppp/5n2/6B1/8/8/PP3PPP/3R2K1 w - - 0 1",
+      "text": "Juegas con blancas. Elimina al defensor del alfil de d7.",
+      "solution": ["Bxf6"],
+      "hint": "¿Qué pieza tuya ataca al caballo?",
+      "success": "¡Eso es! Axf6 elimina al defensor. Si las negras recapturan con el peón, Txd7 gana el alfil; si no, ya has ganado el caballo.",
+      "failure": "Axf6: sin el caballo de f6, nadie defiende el alfil de d7."
+    },
+    {
+      "type": "guess",
+      "fen": "R3r1k1/6pp/5p2/4q3/8/6QP/6PK/8 w - - 0 1",
+      "text": "La torre de e8 solo está defendida por la dama de e5. ¿Cómo eliminas a esa defensora?",
+      "solution": ["Qxe5", "fxe5", "Rxe8+"],
+      "hint": "Un cambio de damas también elimina a un defensor.",
+      "success": "¡Muy bien! Tras el cambio de damas, la torre de e8 se queda sin defensa y la capturas con jaque.",
+      "failure": "Dxe5: tras fxe5 la torre de e8 ya no tiene defensor y Txe8+ la gana."
+    },
+    {
+      "type": "guess",
+      "fen": "6k1/8/4PRK1/6P1/6P1/8/1b2r3/8 b - - 0 1",
+      "orientation": "black",
+      "text": "Juegas con negras. El peón de e6 solo está defendido por la torre de f6. ¿Qué haces?",
+      "solution": ["Bxf6", "gxf6", "Rxe6"],
+      "hint": "Tu alfil ve la torre por la gran diagonal.",
+      "success": "¡Correcto! Axf6 elimina al defensor (y además gana calidad). Tras gxf6, tu torre captura el peón de e6.",
+      "failure": "Axf6: sin la torre, el peón de e6 queda sin defensa y Txe6 lo gana."
+    },
+    {
+      "type": "quiz",
+      "text": "Una pieza rival está atacada dos veces y defendida una vez. ¿Qué te dice eso?",
+      "options": [
+        "Que no puedes ganar nada.",
+        "Que probablemente puedes ganarla, o eliminar a su único defensor.",
+        "Que debes cambiar damas."
+      ],
+      "answer": 1,
+      "explanation": "Más atacantes que defensores suele significar material ganado. Y si el defensor es único, quitarlo es a menudo el camino más directo."
+    }
+  ]
+}

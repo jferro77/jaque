@@ -1,0 +1,85 @@
+{
+  "id": "N2-MED-02",
+  "title": "El plan de la Italiana lenta",
+  "level": 2,
+  "pillar": "MED",
+  "summary": "En la Italiana tranquila (con c3 y d3) las blancas no buscan un golpe rápido: preparan d4 con calma y llevan un caballo por d2–f1–g3 hacia el flanco de rey.",
+  "objectives": [
+    "Conocer la estructura c3–d3 y su objetivo: preparar d4.",
+    "Conocer la maniobra Cbd2–f1–g3.",
+    "Jugar las primeras jugadas con un plan, no de memoria."
+  ],
+  "steps": [
+    {
+      "type": "demo",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "text": "Una Italiana lenta típica. Observa qué hace cada jugada blanca.",
+      "moves": ["e4", "e5", "Nf3", "Nc6", "Bc4", "Bc5", "c3", "Nf6", "d3", "d6", "O-O", "O-O", "Re1", "a6", "Bb3", "Ba7", "Nbd2", "Be6", "Nf1", "h6", "Ng3"],
+      "notes": [
+        "", "", "", "", "El alfil apunta a f7.", "",
+        "Prepara d4 y deja a3 o b3 para el alfil.",
+        "",
+        "Protege e4 sin prisa: el centro se abrirá cuando convenga.",
+        "", "", "",
+        "La torre apoya e4 y prepara d4.",
+        "",
+        "El alfil se retira antes de que lo ataquen con ...Ca5 o ...b5.",
+        "",
+        "El caballo no puede ir a c3 (está el peón): sale por d2.",
+        "",
+        "Desde f1 seguirá hacia g3.",
+        "",
+        "Desde g3 vigila f5 y h5: el caballo se suma al flanco de rey."
+      ]
+    },
+    {
+      "type": "guess",
+      "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+      "text": "Juegas con blancas. Empieza el plan lento: prepara d4.",
+      "solution": ["c3"],
+      "exact": true,
+      "hint": "Un peón que apoye la casilla d4.",
+      "success": "¡Bien! c3 prepara d4 y deja al alfil de c4 una retirada en b3 y c2.",
+      "failure": "c3: apoya d4 y da casillas de retirada al alfil."
+    },
+    {
+      "type": "guess",
+      "fen": "r1bq1rk1/bpp2ppp/p1np1n2/4p3/4P3/1BPP1N2/PP3PPP/RNBQR1K1 w - - 2 9",
+      "text": "Las dos partes han terminado lo más urgente. ¿Cómo desarrollas el caballo de b1, que no puede ir a c3?",
+      "solution": ["Nbd2"],
+      "exact": true,
+      "success": "¡Correcto! Cbd2 y, después, el caballo viaja a f1 y g3 (o e3).",
+      "failure": "Cbd2: la única casilla natural, camino de f1."
+    },
+    {
+      "type": "guess",
+      "fen": "r2q1rk1/bpp2ppp/p1npbn2/4p3/4P3/1BPP1N2/PP1N1PPP/R1BQR1K1 w - - 4 10",
+      "text": "Sigue la maniobra del caballo.",
+      "solution": ["Nf1"],
+      "exact": true,
+      "hint": "La torre ya no está en f1: esa casilla quedó libre.",
+      "success": "¡Eso es! Cf1 libera d2 para el alfil y el caballo seguirá a g3.",
+      "failure": "Cf1, camino de g3."
+    },
+    {
+      "type": "guess",
+      "fen": "r2q1rk1/bpp2pp1/p1npbn1p/4p3/4P3/1BPP1N2/PP3PPP/R1BQRNK1 w - - 0 11",
+      "text": "Termina la maniobra.",
+      "solution": ["Ng3"],
+      "exact": true,
+      "success": "¡Perfecto! El caballo de g3 apunta a f5 y h5, cerca del rey negro. Las blancas pueden pensar en d4 o en un ataque en el flanco de rey.",
+      "failure": "Cg3: el caballo llega al flanco de rey."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Por qué las blancas juegan c3 y d3 en vez de d4 enseguida?",
+      "options": [
+        "Para preparar d4 con apoyo, sin perder el peón central, y mantener tensión.",
+        "Porque d4 es ilegal en esa posición.",
+        "Para encerrar su propio alfil."
+      ],
+      "answer": 0,
+      "explanation": "En la Italiana lenta las blancas desarrollan primero y abren el centro cuando sus piezas están listas: c3 apoya d4 y d3 sostiene e4."
+    }
+  ]
+}

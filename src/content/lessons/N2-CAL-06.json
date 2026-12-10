@@ -1,0 +1,66 @@
+{
+  "id": "N2-CAL-06",
+  "title": "Ejercicios de 2–4 medias jugadas a ciegas",
+  "level": 2,
+  "pillar": "CAL",
+  "summary": "Calcular es ver en la cabeza posiciones que aún no están en el tablero. Practica con posiciones descritas en texto, sin diagrama.",
+  "objectives": [
+    "Construir la posición en la cabeza a partir de una lista de piezas.",
+    "Seguir 2–4 medias jugadas sin mover las piezas.",
+    "Resolver con un tiempo razonable (intenta menos de un minuto por ejercicio)."
+  ],
+  "puzzleThemes": [
+    "short"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "4k3/8/8/8/8/8/8/4K3 w - - 0 1",
+      "text": "En estos ejercicios no verás el diagrama a propósito. Lee la posición, colócala en tu cabeza casilla a casilla y resuelve sin mover nada. Consejos: nombra en voz baja las casillas de las piezas importantes; sigue las líneas (columnas, diagonales) de una en una; y al final repasa la posición resultante entera antes de responder."
+    },
+    {
+      "type": "quiz",
+      "text": "Blancas: Rey g1, Torre a1, peones f2, g2, h2. Negras: Rey g8, peones f7, g7, h7. Juegan blancas. ¿Cuál es el mate en una?",
+      "options": [
+        "Ta8#",
+        "Te1",
+        "Ta7"
+      ],
+      "answer": 0,
+      "explanation": "Ta8 da jaque por la octava fila y el rey negro está encerrado por sus propios peones: es el mate del pasillo."
+    },
+    {
+      "type": "quiz",
+      "text": "Desde la posición inicial se juega 1.e4 e5 2.Ac4 Cc6 3.Dh5 Cf6. ¿Qué juegan ahora las blancas?",
+      "options": [
+        "Dxf7#",
+        "Dxe5+",
+        "Axf7+"
+      ],
+      "answer": 0,
+      "explanation": "La dama de h5 y el alfil de c4 apuntan a f7, defendido solo por el rey. 3...Cf6 no lo protege y 4.Dxf7 es mate (el mate del pastor)."
+    },
+    {
+      "type": "quiz",
+      "text": "Blancas: Rey g1, Dama h5, Caballo g5. Negras: Rey g8, Torre f8, peones f7, g7, h7. Juegan blancas. ¿Qué pasa con 1.Dxh7+?",
+      "options": [
+        "Es mate: la dama está protegida por el caballo y el rey no tiene casillas.",
+        "El rey captura la dama.",
+        "El rey escapa a f8."
+      ],
+      "answer": 0,
+      "explanation": "El caballo de g5 protege h7, f8 está ocupada por la torre negra y f7 y g7 por peones: Dxh7 es mate."
+    },
+    {
+      "type": "quiz",
+      "text": "Blancas: Rey e1, Torre a1, peones f2, g2, h2. Negras: Rey e8, Caballo d4. Juegan negras. ¿Qué jugada de caballo gana la torre?",
+      "options": [
+        "Cc2+",
+        "Cf3+",
+        "Ce2"
+      ],
+      "answer": 0,
+      "explanation": "Desde c2 el caballo da jaque al rey de e1 y ataca la torre de a1 a la vez. Cf3+ también es jaque, pero desde f3 el caballo no ataca a1, y además el peón de g2 lo captura."
+    }
+  ]
+}

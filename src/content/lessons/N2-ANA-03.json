@@ -1,0 +1,52 @@
+{
+  "id": "N2-ANA-03",
+  "title": "¿En qué fase fallo?",
+  "level": 2,
+  "pillar": "ANA",
+  "summary": "Marca cada error como de apertura, medio juego o final. Si la mayoría caen en la misma fase, ya sabes qué estudiar.",
+  "objectives": [
+    "Distinguir apertura, medio juego y final en tus partidas.",
+    "Contar tus errores por fase.",
+    "Elegir el estudio según la fase donde más fallas."
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+      "text": "APERTURA: hasta que los dos bandos han desarrollado y enrocado (más o menos las 10–15 primeras jugadas). MEDIO JUEGO: con la mayoría de piezas en el tablero, planes y táctica. FINAL: quedan pocas piezas (sin damas o con muy poco material) y los reyes salen a jugar. El informe \"En qué fallas\" de la app hace este recuento por ti; aquí aprenderás a interpretarlo."
+    },
+    {
+      "type": "quiz",
+      "text": "En tus últimas 10 partidas, la mayoría de errores graves ocurren en las jugadas 5–12, cuando dejas piezas sin defensa o tu rey en el centro. ¿Qué te conviene estudiar?",
+      "options": [
+        "Principios de apertura y las primeras jugadas de tu repertorio, con atención a la seguridad de las piezas.",
+        "Finales de torres.",
+        "Partidas de campeones del mundo."
+      ],
+      "answer": 0,
+      "explanation": "Los errores en la apertura se corrigen con principios claros (desarrollo, enroque, no mover la misma pieza dos veces) y conociendo tu repertorio."
+    },
+    {
+      "type": "quiz",
+      "text": "Llegas a menudo a finales con ventaja y acabas en tablas. ¿Qué conviene estudiar?",
+      "options": [
+        "Finales básicos: oposición, casillas clave, peón pasado y técnica de conversión.",
+        "Aperturas más agresivas.",
+        "Nada, es mala suerte."
+      ],
+      "answer": 0,
+      "explanation": "Dejar escapar finales ganados es muy común y se corrige con poca teoría bien sabida, como la de este nivel."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Por qué no basta con mirar solo el resultado de la partida?",
+      "options": [
+        "Porque una partida ganada puede tener errores graves que el rival no castigó, y una perdida puede deberse a un único fallo.",
+        "Porque el resultado no se guarda.",
+        "Porque las tablas no cuentan."
+      ],
+      "answer": 0,
+      "explanation": "Revisa también las partidas ganadas: los errores que el rival no vio volverán a aparecer contra rivales mejores."
+    }
+  ]
+}

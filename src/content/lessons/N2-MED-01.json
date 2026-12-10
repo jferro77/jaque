@@ -1,0 +1,143 @@
+{
+  "id": "N2-MED-01",
+  "title": "Desarrollo, clavada y sacrificio: la partida de la Ópera",
+  "level": 2,
+  "pillar": "MED",
+  "summary": "En 1858, en un palco de la ópera de París, Paul Morphy convirtió una gran ventaja de desarrollo en un ataque que terminó en mate en 17 jugadas. Es la lección perfecta sobre tiempos, clavadas y sacrificios.",
+  "objectives": [
+    "Ver cómo una ventaja de desarrollo se convierte en ataque.",
+    "Usar las clavadas para paralizar las piezas rivales.",
+    "Entender cuándo un sacrificio está justificado: cuando el rival no puede defenderse a tiempo."
+  ],
+  "puzzleThemes": [
+    "operaMate",
+    "pin"
+  ],
+  "steps": [
+    {
+      "type": "demo",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "text": "Morphy (blancas) contra el duque de Brunswick y el conde Isouard (negras), París 1858. Fíjate en cuántas piezas desarrolla cada bando.",
+      "moves": [
+        "e4",
+        "e5",
+        "Nf3",
+        "d6",
+        "d4",
+        "Bg4",
+        "dxe5",
+        "Bxf3",
+        "Qxf3",
+        "dxe5",
+        "Bc4",
+        "Nf6",
+        "Qb3",
+        "Qe7",
+        "Nc3",
+        "c6",
+        "Bg5",
+        "b5"
+      ],
+      "notes": [
+        "",
+        "",
+        "",
+        "Una defensa pasiva que encierra el alfil de f8.",
+        "",
+        "Clava el caballo de f3 contra la dama.",
+        "",
+        "Las negras entregan la pareja de alfiles para no perder un peón.",
+        "La dama blanca se desarrolla con ganancia de tiempo.",
+        "",
+        "Doble amenaza sobre f7.",
+        "",
+        "Ataca f7 y b7 a la vez.",
+        "Defiende f7, pero tapa el alfil de f8.",
+        "",
+        "",
+        "Clava el caballo de f6 contra la dama.",
+        "Las negras pierden más tiempo. Ahora cuenta: blancas, 4 piezas activas; negras, casi nada."
+      ]
+    },
+    {
+      "type": "guess",
+      "fen": "rn2kb1r/p3qppp/2p2n2/1p2p1B1/2B1P3/1QN5/PPP2PPP/R3K2R w KQkq - 0 10",
+      "text": "Morphy no retiró el alfil: sacrificó una pieza para abrir líneas hacia el rey negro, que sigue en el centro. ¿Qué jugó?",
+      "solution": [
+        "Nxb5"
+      ],
+      "hint": "Captura el peón de b5 con una pieza.",
+      "success": "¡Como Morphy! Cxb5 entrega el caballo por dos peones pero abre la diagonal del alfil hacia el rey. Con las negras sin desarrollar, el ataque vale más que la pieza.",
+      "failure": "Cxb5: un sacrificio para abrir líneas cuando el rival va atrasado en desarrollo."
+    },
+    {
+      "type": "demo",
+      "fen": "rn2kb1r/p3qppp/2p2n2/1p2p1B1/2B1P3/1QN5/PPP2PPP/R3K2R w KQkq - 0 10",
+      "text": "La continuación.",
+      "moves": [
+        "Nxb5",
+        "cxb5",
+        "Bxb5+",
+        "Nbd7",
+        "O-O-O",
+        "Rd8"
+      ],
+      "notes": [
+        "",
+        "",
+        "Jaque, y el caballo de d7 quedará clavado.",
+        "",
+        "Enroca y lleva la torre a la columna d, contra el caballo clavado.",
+        "Las negras defienden d7 por tercera vez."
+      ]
+    },
+    {
+      "type": "guess",
+      "fen": "3rkb1r/p2nqppp/5n2/1B2p1B1/4P3/1Q6/PPP2PPP/2KR3R w k - 3 13",
+      "text": "Todas las piezas blancas atacan. Elimina un defensor con un nuevo sacrificio.",
+      "solution": [
+        "Rxd7"
+      ],
+      "hint": "La torre captura el caballo clavado.",
+      "success": "¡Exacto! Txd7 Txd7 y luego Td1 suma otra pieza sobre la torre clavada en d7.",
+      "failure": "Txd7: se sacrifica calidad para eliminar defensores y mantener la clavada."
+    },
+    {
+      "type": "demo",
+      "fen": "4kb1r/p2r1ppp/4qn2/1B2p1B1/4P3/1Q6/PPP2PPP/2KR4 w k - 2 15",
+      "text": "Tras 13.Txd7 Txd7 14.Td1 De6, Morphy elimina otro defensor.",
+      "moves": [
+        "Bxd7+",
+        "Nxd7"
+      ],
+      "notes": [
+        "El alfil captura la torre con jaque.",
+        "El caballo recaptura… y vuelve a quedar clavado delante de d8."
+      ]
+    },
+    {
+      "type": "guess",
+      "fen": "4kb1r/p2n1ppp/4q3/4p1B1/4P3/1Q6/PPP2PPP/2KR4 w k - 0 16",
+      "text": "El remate: mate en 2.",
+      "solution": [
+        "Qb8+",
+        "Nxb8",
+        "Rd8#"
+      ],
+      "hint": "Ofrece la dama para desviar al caballo de d7.",
+      "success": "¡Mate de la Ópera! Db8+ Cxb8 Td8#. Morphy terminó con solo dos piezas, torre y alfil, pero todas las suyas habían trabajado.",
+      "failure": "Db8+ Cxb8 Td8#."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Cuál es la lección principal de esta partida?",
+      "options": [
+        "Con ventaja de desarrollo y el rey rival en el centro, hay que abrir líneas rápido, incluso sacrificando material.",
+        "Hay que cambiar damas cuanto antes.",
+        "Los peones son más importantes que las piezas."
+      ],
+      "answer": 0,
+      "explanation": "Las negras perdieron tiempos (...Ag4xf3, ...b5) y nunca enrocaron. Morphy usó cada tiempo para desarrollar y, cuando todo estuvo listo, abrió el centro con sacrificios."
+    }
+  ]
+}

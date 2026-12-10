@@ -1,0 +1,50 @@
+{
+  "id": "N2-EST-06",
+  "title": "Cambiar con criterio",
+  "level": 2,
+  "pillar": "EST",
+  "summary": "Cambiar piezas no es neutral: favorece a quien tiene más material, simplifica la defensa de un rey expuesto y libera de una pieza mala. Decide qué cambiar según tu ventaja.",
+  "objectives": [
+    "Cambiar piezas cuando tienes ventaja de material.",
+    "Evitar cambios cuando tu rival tiene el rey expuesto y tú atacas.",
+    "Cambiar tu pieza mala por una buena del rival."
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "3r2k1/5pp1/7p/8/8/5B2/5PPP/3R2K1 w - - 0 1",
+      "text": "Tres preguntas antes de cambiar: 1) ¿Quién tiene más material? Si eres tú, cada cambio te acerca a un final ganado. 2) ¿Quién ataca? Si atacas al rey, cambiar piezas suele salvar al rival. 3) ¿Qué pieza sale del tablero? Cambiar tu pieza mala por una buena del rival es un buen negocio. Aquí las blancas tienen un alfil de más: les conviene cambiar las torres."
+    },
+    {
+      "type": "guess",
+      "fen": "3r2k1/5pp1/7p/8/8/5B2/5PPP/3R2K1 w - - 0 1",
+      "text": "Juegas con blancas. Tienes una pieza de ventaja. Simplifica.",
+      "solution": ["Rxd8+"],
+      "hint": "Cambia las torres.",
+      "success": "¡Bien! Tras cambiar torres te queda alfil y peones contra peones: un final fácil de ganar. Sin la torre negra, el rival no tiene contrajuego.",
+      "failure": "Txd8+: con una pieza de más, cambiar las torres deja un final sencillo."
+    },
+    {
+      "type": "quiz",
+      "text": "Estás atacando al rey rival, que tiene pocos defensores. El rival te ofrece cambiar damas. ¿Qué haces normalmente?",
+      "options": [
+        "Evito el cambio: sin damas, el ataque pierde casi toda su fuerza.",
+        "Lo acepto siempre: cambiar es bueno.",
+        "Cambio también las torres."
+      ],
+      "answer": 0,
+      "explanation": "El defensor busca cambios para quitar atacantes. Quien ataca debe conservarlos, salvo que el cambio gane material."
+    },
+    {
+      "type": "quiz",
+      "text": "Vas un peón por detrás en un final. ¿Qué cambios te convienen más?",
+      "options": [
+        "Cambiar peones: con menos peones en el tablero, es más difícil ganar.",
+        "Cambiar todas las piezas.",
+        "Ninguno: no cambies nada."
+      ],
+      "answer": 0,
+      "explanation": "El bando con menos material busca cambiar peones (cada peón que desaparece reduce las posibilidades del rival) y conservar piezas para el contrajuego."
+    }
+  ]
+}

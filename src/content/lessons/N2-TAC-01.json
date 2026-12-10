@@ -1,0 +1,72 @@
+{
+  "id": "N2-TAC-01",
+  "title": "Ataque doble con todas las piezas",
+  "level": 2,
+  "pillar": "TAC",
+  "summary": "No solo la dama y el caballo hacen dobles ataques: la torre, el alfil, el peón y hasta el rey también pueden atacar dos cosas a la vez.",
+  "objectives": [
+    "Encontrar dobles ataques de torre y de alfil.",
+    "Usar un peón para atacar dos piezas a la vez.",
+    "Saber que el rey también ataca, sobre todo en el final."
+  ],
+  "puzzleThemes": ["fork"],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "6k1/5pp1/7p/1n3b2/8/8/5PPP/3R2K1 w - - 0 1",
+      "text": "En el nivel 1 viste horquillas de caballo y de dama. Ahora piensa en cada pieza como un foco que ilumina sus líneas: la torre, filas y columnas; el alfil, diagonales. Si una casilla está iluminada desde dos objetivos sueltos a la vez, poner ahí tu pieza es un ataque doble. Antes de mover, busca piezas rivales SIN DEFENSA: son las víctimas favoritas. Aquí el caballo de b5 y el alfil de f5 están solos en la quinta fila.",
+      "highlights": ["b5", "f5"]
+    },
+    {
+      "type": "guess",
+      "fen": "6k1/5pp1/7p/1n3b2/8/8/5PPP/3R2K1 w - - 0 1",
+      "text": "Juegas con blancas. ¿Qué jugada de torre ataca a la vez el caballo y el alfil?",
+      "solution": ["Rd5"],
+      "exact": true,
+      "hint": "Ambas piezas están en la misma fila. ¿Puede tu torre llegar a esa fila sin que nadie la capture?",
+      "success": "¡Ataque doble! Desde d5 la torre ataca b5 y f5, y ninguna de las dos piezas puede defender a la otra. Las negras solo pueden salvar una: ganas la otra.",
+      "failure": "Td5 coloca la torre entre las dos piezas sueltas y ataca ambas a la vez."
+    },
+    {
+      "type": "guess",
+      "fen": "7k/pp5p/6p1/8/8/6B1/1r3PPP/6K1 w - - 0 1",
+      "text": "Ahora el alfil. La torre negra de b2 está suelta y el rey de h8 está en la gran diagonal. ¿Qué jugada da jaque y ataca la torre?",
+      "solution": ["Be5+"],
+      "hint": "Busca una casilla de la diagonal a1–h8 que puedas alcanzar con el alfil.",
+      "success": "¡Muy bien! Ae5+ da jaque por la diagonal hasta h8 y, por la misma diagonal en sentido contrario, ataca la torre de b2. Tras mover el rey, Axb2.",
+      "failure": "Ae5+ ataca h8 y b2 a la vez: las dos víctimas están en la misma diagonal, una a cada lado."
+    },
+    {
+      "type": "guess",
+      "fen": "r1bqkb1r/pppp1ppp/2n5/4p3/2B1N3/5N2/PPPP1PPP/R1BQK2R b KQkq - 0 5",
+      "orientation": "black",
+      "text": "Juegas con negras. Las blancas acaban de capturar en e4 con el caballo. Un simple peón puede atacar dos piezas a la vez. ¿Cuál?",
+      "solution": ["d5"],
+      "hint": "Mira el alfil de c4 y el caballo de e4. ¿Qué peón ataca las dos casillas a la vez?",
+      "success": "¡Horquilla de peón! d5 ataca el alfil de c4 y el caballo de e4. Las blancas salvan una pieza y tú recuperas la otra: el material vuelve a estar igualado.",
+      "failure": "El peón en d5 ataca en diagonal c4 y e4 a la vez."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Qué pieza puede hacer un ataque doble?",
+      "options": [
+        "Solo la dama y el caballo.",
+        "Cualquier pieza, incluidos el peón y el rey.",
+        "Todas menos el rey, porque no puede acercarse a las piezas rivales."
+      ],
+      "answer": 1,
+      "explanation": "Cualquier pieza que ataque dos objetivos a la vez hace un ataque doble. En los finales, el rey suele atacar dos peones sueltos al mismo tiempo."
+    },
+    {
+      "type": "quiz",
+      "text": "Antes de buscar un ataque doble, ¿qué conviene localizar primero?",
+      "options": [
+        "Las piezas rivales sin defensa y el rey rival.",
+        "Las casillas del centro.",
+        "Tus propias piezas más valiosas."
+      ],
+      "answer": 0,
+      "explanation": "Un ataque doble funciona cuando los objetivos están sueltos o uno es el rey (el jaque obliga a responder). Localízalos y busca una casilla que los ataque a la vez."
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "id": "N2-FIN-08",
+  "title": "La idea de Réti: dos objetivos a la vez",
+  "level": 2,
+  "pillar": "FIN",
+  "summary": "Un rey que va en diagonal puede perseguir un peón rival y, a la vez, acercarse a apoyar el suyo. Así salva posiciones que parecen perdidas.",
+  "objectives": [
+    "Ver que en diagonal el rey cubre la misma distancia que en línea recta.",
+    "Elegir la ruta del rey que amenaza dos cosas a la vez.",
+    "Conocer el estudio de Réti (1921)."
+  ],
+  "puzzleThemes": ["pawnEndgame"],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "7K/8/k1P5/7p/8/8/8/8 w - - 0 1",
+      "text": "El famoso estudio de Richard Réti (1921). Parece imposible: el peón negro de h5 está muy lejos del rey blanco y el rey negro está pegado al peón de c6. Pero el rey blanco tiene un truco: si camina por la diagonal h8–d4, se acerca al peón negro y, al mismo tiempo, a su propio peón. El rey negro no puede atender las dos cosas."
+    },
+    {
+      "type": "guess",
+      "fen": "7K/8/k1P5/7p/8/8/8/8 w - - 0 1",
+      "text": "Juegas con blancas. Encuentra la única jugada que hace tablas.",
+      "solution": ["Kg7"],
+      "hint": "Camina en diagonal hacia el centro.",
+      "success": "¡Como Réti! Rg7 empieza la marcha en diagonal: persigue el peón de h5 y se acerca a c6 a la vez.",
+      "failure": "Rg7: el rey va por la diagonal y gana tiempos para las dos tareas. Con c7? el peón cae y las negras ganan."
+    },
+    {
+      "type": "demo",
+      "fen": "7K/8/k1P5/7p/8/8/8/8 w - - 0 1",
+      "text": "La solución completa.",
+      "moves": ["Kg7", "h4", "Kf6", "Kb6", "Ke5", "Kxc6", "Kf4"],
+      "notes": [
+        "En diagonal hacia el centro.",
+        "",
+        "Si 2...h3, 3.Re7 y el peón blanco corona a la vez que el negro.",
+        "El rey negro va a por el peón de c6.",
+        "Una casilla que vigila las dos zonas.",
+        "",
+        "Y ahora alcanza el peón de h4: tablas."
+      ]
+    },
+    {
+      "type": "quiz",
+      "text": "¿Por qué funciona la idea de Réti?",
+      "options": [
+        "Porque un rey que va en diagonal avanza en dos direcciones a la vez sin perder tiempos.",
+        "Porque el peón negro no puede avanzar.",
+        "Porque el rey blanco es más rápido que el negro."
+      ],
+      "answer": 0,
+      "explanation": "Ir de h8 a e5 cuesta 3 jugadas, igual en diagonal que en línea recta, pero por la diagonal cada paso acerca el rey a los dos objetivos."
+    }
+  ]
+}

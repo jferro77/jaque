@@ -1,0 +1,67 @@
+{
+  "id": "N2-EST-01",
+  "title": "Columnas abiertas y semiabiertas",
+  "level": 2,
+  "pillar": "EST",
+  "summary": "Las torres necesitan columnas sin peones para trabajar. Ocupa la columna abierta antes que tu rival y usa las semiabiertas para presionar peones.",
+  "objectives": [
+    "Distinguir columna abierta (sin peones) y semiabierta (sin peones propios).",
+    "Llevar las torres a las columnas abiertas.",
+    "Usar una columna semiabierta para atacar un peón rival."
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "2r2rk1/pp1n1ppp/2pb1n2/4p3/4P3/2NB1N2/PPP2PPP/R4RK1 w - - 0 1",
+      "text": "Una COLUMNA ABIERTA no tiene peones de ningún color: aquí, la columna d. Una torre en ella ve todo el tablero, puede llegar a la séptima fila y molestar al rival. Una columna SEMIABIERTA solo tiene peones del rival: la torre propia presiona ese peón. Regla práctica: cuando el desarrollo está terminado, la primera torre va a la columna abierta.",
+      "highlights": [
+        "d1",
+        "d2",
+        "d3",
+        "d4",
+        "d5",
+        "d6",
+        "d7",
+        "d8"
+      ]
+    },
+    {
+      "type": "guess",
+      "fen": "2r2rk1/pp1n1ppp/2pb1n2/4p3/4P3/2NB1N2/PPP2PPP/R4RK1 w - - 0 1",
+      "text": "Juegas con blancas. Coloca una torre en la columna abierta.",
+      "solution": [
+        "Rfd1"
+      ],
+      "alsoAccept": [
+        "Rad1"
+      ],
+      "exact": true,
+      "hint": "Cualquiera de tus torres puede llegar a d1.",
+      "success": "¡Bien! La torre ocupa la columna d antes que las negras, presiona el alfil de d6 y amenaza con llegar a d7 más adelante.",
+      "failure": "Tfd1 (o Tad1): la torre en la única columna abierta."
+    },
+    {
+      "type": "quiz",
+      "fen": "2r2rk1/pp1n1ppp/2pb1n2/4p3/4P3/2NB1N2/PPP2PPP/R4RK1 w - - 0 1",
+      "text": "¿Qué tipo de columna es la columna c?",
+      "options": [
+        "Semiabierta para las negras.",
+        "Abierta.",
+        "Cerrada: hay un peón negro en c6 y uno blanco en c2."
+      ],
+      "answer": 2,
+      "explanation": "Con peones de los dos colores, la columna c está cerrada para ambos. Si un día desaparece el peón de c2, sería semiabierta para las blancas (presionando c6). Ahora solo la columna d está abierta."
+    },
+    {
+      "type": "quiz",
+      "text": "Tienes una columna abierta y otra semiabierta. ¿Dónde pones la primera torre?",
+      "options": [
+        "Normalmente en la abierta, para controlarla antes que el rival.",
+        "Siempre en la semiabierta.",
+        "Las torres se quedan en sus casillas iniciales."
+      ],
+      "answer": 0,
+      "explanation": "La columna abierta es un camino hacia el campo rival. Si la ocupa tu rival primero, tendrás que disputarla o renunciar a ella."
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "id": "N2-TAC-04",
+  "title": "Ataque a la descubierta",
+  "level": 2,
+  "pillar": "TAC",
+  "summary": "Cuando una pieza se aparta de una línea, destapa el ataque de la pieza que tenía detrás. Si además la que se mueve amenaza algo, el rival se enfrenta a dos golpes a la vez.",
+  "objectives": [
+    "Ver las piezas propias alineadas detrás de otra pieza propia.",
+    "Mover la pieza de delante con una amenaza propia (jaque o captura).",
+    "Distinguir jaque a la descubierta y jaque doble."
+  ],
+  "puzzleThemes": ["discoveredAttack"],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "q5k1/6pp/5p2/3N4/8/1B6/5PPP/6K1 w - - 0 1",
+      "text": "Mira la diagonal b3–g8: tu alfil apunta al rey negro, pero tu propio caballo de d5 tapa la línea. Si el caballo se mueve, el alfil dará jaque: es un JAQUE A LA DESCUBIERTA. Las negras tendrán que atender al jaque, así que el caballo puede ir a donde quiera, incluso a atacar la pieza más valiosa del rival.",
+      "arrows": ["b3g8"],
+      "highlights": ["d5"]
+    },
+    {
+      "type": "guess",
+      "fen": "q5k1/6pp/5p2/3N4/8/1B6/5PPP/6K1 w - - 0 1",
+      "text": "Juegas con blancas. Mueve el caballo para descubrir el jaque y, a la vez, atacar la dama de a8.",
+      "solution": ["Nc7+"],
+      "alsoAccept": ["Nb6+"],
+      "hint": "¿Desde qué casillas ataca un caballo la casilla a8?",
+      "success": "¡Descubierta! El alfil da jaque y el caballo ataca la dama. Tras mover el rey, capturas la dama.",
+      "failure": "Cc7+ (o Cb6+): el caballo destapa el jaque del alfil y ataca la dama de a8."
+    },
+    {
+      "type": "guess",
+      "fen": "6k1/pp2qppp/8/8/4B3/8/PP3PPP/4R1K1 w - - 0 1",
+      "text": "Ahora la línea es la columna e: tu torre apunta a la dama negra, pero tu alfil está en medio. Mueve el alfil con una amenaza tan fuerte que las negras no tengan tiempo de salvar la dama.",
+      "solution": ["Bxh7+"],
+      "hint": "La amenaza más fuerte es un jaque.",
+      "success": "¡Ataque a la descubierta! Axh7+ da jaque y destapa la torre sobre la dama. Las negras deben atender al rey y pierdes el alfil, pero ganas la dama.",
+      "failure": "Axh7+: el alfil da jaque y, al apartarse, la torre ataca la dama de e7."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Qué es un jaque doble?",
+      "options": [
+        "Un jaque que se da dos veces seguidas.",
+        "Una jugada en la que la pieza que se mueve y la que se destapa dan jaque a la vez.",
+        "Un jaque dado por dos peones."
+      ],
+      "answer": 1,
+      "explanation": "En el jaque doble dan jaque dos piezas a la vez. No se puede capturar ni tapar los dos: el rey está obligado a moverse."
+    },
+    {
+      "type": "quiz",
+      "text": "Antes de mover, ¿qué deberías mirar para no sufrir una descubierta?",
+      "options": [
+        "Si tu rey o tu dama están en la misma línea que una pieza rival de largo alcance, aunque haya otra pieza en medio.",
+        "Solo las piezas que te atacan directamente ahora.",
+        "Los peones del flanco de dama."
+      ],
+      "answer": 0,
+      "explanation": "Una línea tapada puede abrirse en una jugada. Si tu rey o tu dama están detrás de una pieza rival en línea con un alfil, torre o dama enemigos, ojo: el rival puede descubrir."
+    }
+  ]
+}

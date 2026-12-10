@@ -14,7 +14,9 @@
     "data:openings": "node scripts/fetch-openings.ts",
     "predev": "node scripts/copy-engine.ts",
     "prebuild": "node scripts/copy-engine.ts",
-    "validate:content": "node scripts/validate-content.ts"
+    "validate:content": "node scripts/validate-content.ts",
+    "data:curriculum": "node scripts/build-curriculum.ts",
+    "analyze:user": "node scripts/analyze-user.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",

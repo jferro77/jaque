@@ -1,0 +1,91 @@
+import { useEffect, useRef, useState } from 'react'
+import { Chess } from 'chess.js'
+import Board from '../board/Board'
+import { playUci, type Color } from '../../lib/chess'
+import { getEngine } from '../engine/engine'
+
+/** Nivel de habilidad de Stockfish (0–20) que imita a un rival de cada nivel de la app. */
+const SKILL_BY_LEVEL: Record<number, number> = { 1: 0, 2: 3, 3: 6, 4: 10, 5: 15 }
+
+/**
+ * Practica una posición de tus partidas contra el motor con fuerza limitada a tu nivel
+ * (idea de Maia/Noctie: un rival humano de tu nivel; aquí, Stockfish con habilidad reducida).
+ */
+export default function PlayVsEngine({ fen, color, level, onBack }: { fen: string; color: Color; level: number; onBack: () => void }) {
+  const [pos, setPos] = useState(fen)
+  const [last, setLast] = useState<string>()
+  const [thinking, setThinking] = useState(false)
+  const [, setTick] = useState(0)
+  const alive = useRef(true)
+  const skill = SKILL_BY_LEVEL[level] ?? 6
+
+  useEffect(() => {
+    alive.current = true
+    return () => {
+      alive.current = false
+      getEngine().stop()
+    }
+  }, [])
+
+  async function engineMove(f: string) {
+    const c = new Chess(f)
+    if (c.isGameOver()) return
+    setThinking(true)
+    const uci = await getEngine().play(f, skill)
+    if (!alive.current) return
+    setThinking(false)
+    if (uci && playUci(c, uci)) {
+      setPos(c.fen())
+      setLast(uci)
+    }
+  }
+
+  function reset() {
+    setPos(fen)
+    setLast(undefined)
+    const turn = new Chess(fen).turn() === 'w' ? 'white' : 'black'
+    if (turn !== color) engineMove(fen)
+  }
+
+  useEffect(() => {
+    reset()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  function onMove(uci: string) {
+    const c = new Chess(pos)
+    if (!playUci(c, uci)) return setTick((t) => t + 1)
+    setPos(c.fen())
+    setLast(uci)
+    engineMove(c.fen())
+  }
+
+  const c = new Chess(pos)
+  const status = c.isCheckmate()
+    ? (c.turn() === 'w') === (color === 'white')
+      ? 'Te han dado mate.'
+      : '¡Jaque mate! Has ganado.'
+    : c.isDraw()
+      ? 'Tablas.'
+      : thinking
+        ? 'El rival piensa…'
+        : 'Tu turno.'
+  return (
+    <div className="grid gap-4 md:grid-cols-[minmax(0,520px)_1fr]">
+      <Board fen={pos} orientation={color} movable={thinking ? 'none' : color} lastMove={last} onMove={onMove} />
+      <div className="space-y-3">
+        <div className="rounded bg-gray-800 p-3">
+          <p className="font-semibold">Practica contra un rival de tu nivel</p>
+          <p className="text-sm text-gray-300">Stockfish con habilidad {skill}/20. Juega la posición de tu partida hasta el final.</p>
+          <p className="mt-2">{status}</p>
+        </div>
+        <div className="flex gap-2">
+          <button className="btn" disabled={thinking} onClick={reset}>
+            Reiniciar
+          </button>
+          <button className="btn" onClick={onBack}>Volver</button>
+        </div>
+      </div>
+    </div>
+  )
+}

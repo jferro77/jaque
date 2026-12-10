@@ -1,0 +1,604 @@
+import { Chess, type Move, type PieceSymbol, type Square } from 'chess.js'
+import { playUci, uciLineToSan } from './chess.ts'
+import { sanToSpanish } from './openings.ts'
+
+/**
+ * Revisión de partidas: clasificación de jugadas, precisión y explicaciones.
+ *
+ * Algoritmo propio basado en la probabilidad de victoria (expectativa de puntos, 0..1) del bando
+ * que mueve. La pérdida de una jugada es la diferencia entre la probabilidad con la mejor jugada
+ * (según Stockfish) y la probabilidad tras la jugada hecha. Todo es puro: recibe las evaluaciones
+ * ya calculadas, así se puede probar sin motor y reutilizar en Node (scripts/analyze-user.ts).
+ */
+
+/** Cambia al subir umbrales o fórmulas: las revisiones guardadas con otra versión se rehacen. */
+export const REVIEW_VERSION = 1
+
+export type MoveClass =
+  | 'brilliant'
+  | 'great'
+  | 'best'
+  | 'excellent'
+  | 'good'
+  | 'book'
+  | 'inaccuracy'
+  | 'mistake'
+  | 'miss'
+  | 'blunder'
+
+export const CLASS_ORDER: MoveClass[] = [
+  'brilliant',
+  'great',
+  'best',
+  'excellent',
+  'good',
+  'book',
+  'inaccuracy',
+  'mistake',
+  'miss',
+  'blunder',
+]
+
+export const CLASS_INFO: Record<MoveClass, { name: string; symbol: string; color: string }> = {
+  brilliant: { name: 'Brillante', symbol: '!!', color: '#22c3c9' },
+  great: { name: 'Gran jugada', symbol: '!', color: '#5b8def' },
+  best: { name: 'Mejor', symbol: '★', color: '#4caf50' },
+  excellent: { name: 'Excelente', symbol: '✓', color: '#8bc34a' },
+  good: { name: 'Buena', symbol: '·', color: '#9aa88a' },
+  book: { name: 'Teoría', symbol: '≡', color: '#b08d57' },
+  inaccuracy: { name: 'Imprecisión', symbol: '?!', color: '#e6c229' },
+  mistake: { name: 'Error', symbol: '?', color: '#f08a24' },
+  miss: { name: 'Oportunidad perdida', symbol: '⊘', color: '#e2557b' },
+  blunder: { name: 'Error grave', symbol: '??', color: '#e53935' },
+}
+
+/** Clases que cuentan como fallo del jugador. */
+export const ERROR_CLASSES: MoveClass[] = ['inaccuracy', 'mistake', 'miss', 'blunder']
+
+// ---------- Probabilidad de victoria ----------
+
+export interface Score {
+  /** Centipeones desde el bando que mueve. */
+  cp?: number
+  /** Mate en N desde el bando que mueve (negativo: recibe mate; 0: ya está mateado). */
+  mate?: number
+}
+
+export interface EngineLine extends Score {
+  /** Variante principal en UCI. */
+  pv: string[]
+}
+
+/** Evaluación de una posición: líneas ordenadas (multipv 1, 2…), desde el bando que mueve. */
+export interface PositionEval {
+  lines: EngineLine[]
+  depth: number
+}
+
+/** Expectativa de puntos (0..1) del bando que mueve. Curva logística sobre centipeones. */
+export function winProb(s: Score): number {
+  if (s.mate !== undefined) return s.mate > 0 ? 1 : 0
+  const cp = Math.max(-2000, Math.min(2000, s.cp ?? 0))
+  return 1 / (1 + Math.exp(-0.00368208 * cp))
+}
+
+/** Precisión de una jugada (0..100) a partir de la pérdida de probabilidad (0..1). */
+export function moveAccuracy(loss: number): number {
+  const l = Math.max(0, loss) * 100
+  return Math.max(0, Math.min(100, 103.1668 * Math.exp(-0.04354 * l) - 3.1669))
+}
+
+/** Clasificación por pérdida (sin teoría, brillantes ni oportunidades perdidas). */
+export function classByLoss(loss: number): MoveClass {
+  if (loss < 0.02) return 'excellent'
+  if (loss < 0.05) return 'good'
+  if (loss < 0.1) return 'inaccuracy'
+  if (loss < 0.2) return 'mistake'
+  return 'blunder'
+}
+
+// ---------- Material y motivos ----------
+
+const VALUE: Record<PieceSymbol, number> = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 }
+const PIECE_NAME: Record<PieceSymbol, string> = { p: 'peón', n: 'caballo', b: 'alfil', r: 'torre', q: 'dama', k: 'rey' }
+
+/** Material de un bando (peón 1, pieza menor 3, torre 5, dama 9). */
+export function material(chess: Chess, color: 'w' | 'b'): number {
+  let m = 0
+  for (const row of chess.board()) for (const p of row) if (p && p.color === color) m += VALUE[p.type]
+  return m
+}
+
+/** Material sin peones ni reyes de los dos bandos (para la fase). */
+function pieceMaterial(chess: Chess): number {
+  let m = 0
+  for (const row of chess.board()) for (const p of row) if (p && p.type !== 'p') m += VALUE[p.type]
+  return m
+}
+
+export type Phase = 'opening' | 'middlegame' | 'endgame'
+export const PHASE_NAMES: Record<Phase, string> = { opening: 'Apertura', middlegame: 'Medio juego', endgame: 'Final' }
+
+/** Fase de la posición: final si queda poco material de piezas; apertura las 12 primeras jugadas. */
+export function phaseOf(fen: string, ply: number): Phase {
+  const chess = new Chess(fen)
+  if (pieceMaterial(chess) <= 26) return 'endgame'
+  return ply < 24 ? 'opening' : 'middlegame'
+}
+
+/**
+ * Mayor pérdida que puede sufrir `color` en una captura inmediata: valor de la pieza si no está
+ * defendida, o valor menos el del atacante más barato si lo está.
+ */
+export function hangingValue(chess: Chess, color: 'w' | 'b'): { value: number; square?: Square } {
+  const enemy = color === 'w' ? 'b' : 'w'
+  let best: { value: number; square?: Square } = { value: 0 }
+  for (const row of chess.board()) {
+    for (const p of row) {
+      if (!p || p.color !== color || p.type === 'k') continue
+      const attackers = chess.attackers(p.square, enemy)
+      if (!attackers.length) continue
+      const cheapest = Math.min(...attackers.map((s) => VALUE[chess.get(s)!.type] || 100))
+      const defended = chess.attackers(p.square, color).length > 0
+      const v = defended ? VALUE[p.type] - cheapest : VALUE[p.type]
+      if (v > best.value) best = { value: v, square: p.square }
+    }
+  }
+  return best
+}
+
+/** Piezas valiosas (≥ 3 o el rey) de `victim` atacadas por la pieza en `sq`. */
+function forkTargets(chess: Chess, sq: Square): number {
+  const piece = chess.get(sq)
+  if (!piece) return 0
+  const victim = piece.color === 'w' ? 'b' : 'w'
+  let n = 0
+  for (const row of chess.board()) {
+    for (const p of row) {
+      if (!p || p.color !== victim) continue
+      if (p.type !== 'k' && VALUE[p.type] < 3) continue
+      if (p.type !== 'k' && VALUE[p.type] <= VALUE[piece.type] && chess.attackers(p.square, victim).length) continue
+      if (chess.attackers(p.square, piece.color).includes(sq)) n++
+    }
+  }
+  return n
+}
+
+export interface Motifs {
+  /** Etiquetas compatibles con los temas de puzzles de Lichess (+ 'material', 'positional'). */
+  themes: string[]
+  /** Mate en N para quien juega la línea, si lo hay. */
+  mateIn?: number
+  /** Material neto ganado por quien juega la línea en las primeras jugadas. */
+  gain: number
+  /** Primera jugada de la línea (SAN) y la pieza capturada, si aplica. */
+  first?: Move
+}
+
+/**
+ * Motivos tácticos de una línea de motor jugada desde `fen` por el bando que mueve:
+ * mate, ataque doble, pieza colgada, coronación o ganancia de material.
+ */
+export function lineMotifs(fen: string, pv: string[], score?: Score): Motifs {
+  const chess = new Chess(fen)
+  const me = chess.turn()
+  const them = me === 'w' ? 'b' : 'w'
+  const balance = () => material(chess, me) - material(chess, them)
+  const start = balance()
+  const themes = new Set<string>()
+  let first: Move | undefined
+  let gain = 0
+  const hangingBefore = hangingValue(chess, them)
+  const plies = score?.mate !== undefined && score.mate > 0 ? Math.min(pv.length, score.mate * 2 - 1) : Math.min(pv.length, 4)
+  for (let i = 0; i < plies; i++) {
+    const m = playUci(chess, pv[i])
+    if (!m) break
+    if (i === 0) {
+      first = m
+      if (m.captured && hangingBefore.square === m.to && hangingBefore.value >= 2) themes.add('hangingPiece')
+    }
+    if (m.promotion && i % 2 === 0) themes.add('promotion')
+    if (i % 2 === 0 && (i === 0 || i === 2) && forkTargets(chess, m.to) >= 2) themes.add('fork')
+    if (i % 2 === 1) gain = Math.max(gain, balance() - start)
+  }
+  gain = Math.max(gain, balance() - start)
+  let mateIn: number | undefined
+  if (score?.mate !== undefined && score.mate > 0) {
+    mateIn = score.mate
+    themes.add('mate')
+    if (mateIn <= 3) themes.add(`mateIn${mateIn}`)
+    if (chess.isCheckmate()) {
+      const k = chess.board().flat().find((p) => p && p.type === 'k' && p.color === chess.turn())
+      const rank = k?.square[1]
+      if (rank === '1' || rank === '8') {
+        const checkers = chess.attackers(k!.square, me)
+        if (checkers.some((s) => s[1] === rank && 'rq'.includes(chess.get(s)!.type))) themes.add('backRankMate')
+      }
+    }
+  }
+  if (!themes.size) themes.add(gain >= 2 ? 'material' : 'positional')
+  else if (gain >= 2 && !themes.has('mate')) themes.add('material')
+  return { themes: [...themes], mateIn, gain, first }
+}
+
+// ---------- Revisión ----------
+
+export interface ReviewInput {
+  gameId: string
+  /** Jugadas en SAN. */
+  moves: string[]
+  startFen?: string
+  /** Evaluaciones de cada posición: evals[i] es la posición antes de la jugada i (moves.length + 1). */
+  evals: PositionEval[]
+  /** Número de medias jugadas iniciales que son teoría. */
+  bookPlies: number
+  /** Segundos restantes tras cada media jugada, si se conocen. */
+  clocks?: number[]
+  /** Tiempo inicial (s) para detectar apuros de reloj. */
+  initialTime?: number
+  openingName?: string
+  whiteRating?: number
+  blackRating?: number
+  result?: string
+}
+
+export interface MoveReview {
+  ply: number
+  san: string
+  uci: string
+  color: 'w' | 'b'
+  fenBefore: string
+  cls: MoveClass
+  /** Probabilidad del que mueve con la mejor jugada y tras la jugada hecha. */
+  wpBefore: number
+  wpAfter: number
+  /** Probabilidad de las blancas tras la jugada (para el gráfico). */
+  wpWhite: number
+  /** Evaluación tras la jugada, desde las blancas. */
+  evalAfter: Score
+  accuracy: number
+  bestUci: string | null
+  bestPv: string[]
+  /** Mejor respuesta del rival tras la jugada hecha. */
+  replyPv: string[]
+  /** Diferencia de probabilidad entre la mejor y la segunda mejor jugada (jugada única si es grande). */
+  gap?: number
+  phase: Phase
+  /** Segundos que le quedaban al jugador al hacer la jugada. */
+  clock?: number
+  timeTrouble?: boolean
+  /** Motivos de lo que se permitió (error) y de lo que se dejó escapar. */
+  allowed: string[]
+  missed: string[]
+  explanation: string
+}
+
+export interface PlayerSummary {
+  accuracy: number
+  performance: number
+  counts: Record<MoveClass, number>
+}
+
+export interface GameReview {
+  gameId: string
+  version: number
+  depth: number
+  moves: MoveReview[]
+  white: PlayerSummary
+  black: PlayerSummary
+  /** Índices de las jugadas con mayores cambios de evaluación. */
+  keyMoments: number[]
+  analyzedAt: number
+}
+
+const START = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1'
+
+function sideScore(e: PositionEval | undefined, chess: Chess): Score {
+  if (chess.isCheckmate()) return { mate: 0 }
+  if (chess.isDraw() || chess.isStalemate()) return { cp: 0 }
+  return e?.lines[0] ?? { cp: 0 }
+}
+
+const neg = (s: Score): Score => ({
+  cp: s.cp !== undefined ? -s.cp : undefined,
+  mate: s.mate !== undefined ? -s.mate : undefined,
+})
+
+function sanLine(fen: string, pv: string[], n = 4): string {
+  try {
+    return uciLineToSan(fen, pv.slice(0, n)).map(sanToSpanish).join(' ')
+  } catch {
+    return ''
+  }
+}
+
+function evalText(s: Score): string {
+  if (s.mate !== undefined) return s.mate > 0 ? `mate en ${s.mate}` : s.mate < 0 ? `mate en ${-s.mate} en contra` : 'mate'
+  const v = (s.cp ?? 0) / 100
+  return (v > 0 ? '+' : '') + v.toFixed(1)
+}
+
+/** Explicación en lenguaje natural de una jugada ya clasificada. */
+export function explain(m: MoveReview, opening?: string): string {
+  const best = m.bestUci ? sanLine(m.fenBefore, [m.bestUci], 1) : ''
+  const bestLine = sanLine(m.fenBefore, m.bestPv)
+  const after = new Chess(m.fenBefore)
+  playUci(after, m.uci)
+  const afterFen = after.fen()
+  const reply = sanLine(afterFen, m.replyPv, 3)
+  const replyMove = sanLine(afterFen, m.replyPv, 1)
+  const parts: string[] = []
+  switch (m.cls) {
+    case 'book':
+      return opening ? `Jugada de teoría (${opening}).` : 'Jugada de teoría.'
+    case 'brilliant':
+      return 'Sacrificio correcto: entregas material, pero la posición sigue siendo buena para ti.'
+    case 'great':
+      return 'La única jugada buena: cualquier otra empeoraba mucho tu posición.'
+    case 'best':
+      return 'La mejor jugada según el motor.'
+    case 'excellent':
+      return best ? `Casi tan buena como la mejor (${best}).` : 'Muy buena jugada.'
+    case 'good':
+      return best ? `Jugada razonable, aunque ${best} era algo mejor.` : 'Jugada razonable.'
+  }
+  const lead =
+    m.cls === 'miss'
+      ? 'Oportunidad perdida: el rival acababa de fallar y no lo aprovechas.'
+      : `${CLASS_INFO[m.cls].name}.`
+  parts.push(lead)
+  // Lo que se permite.
+  const allowed = new Set(m.allowed)
+  const mateMatch = m.allowed.find((t) => t === 'mate')
+  if (mateMatch) {
+    const n = m.evalAfter.mate !== undefined ? Math.abs(m.evalAfter.mate) : undefined
+    parts.push(`Permites mate${n ? ` en ${n}` : ''}${reply ? `: ${reply}` : ''}.`)
+  } else if (allowed.has('fork')) {
+    parts.push(`Permites un ataque doble con ${replyMove}.`)
+  } else if (allowed.has('hangingPiece')) {
+    const sq = m.replyPv[0]?.slice(2, 4) as Square | undefined
+    const piece = sq ? after.get(sq) : undefined
+    parts.push(`Dejas ${piece ? `tu ${PIECE_NAME[piece.type]}` : 'una pieza'} sin defensa: ${replyMove} la captura.`)
+  } else if (allowed.has('material')) {
+    parts.push(`El rival gana material con ${reply}.`)
+  } else if (m.cls !== 'miss') {
+    parts.push(`Tu posición empeora: la evaluación pasa a ${evalText(m.evalAfter)}${reply ? ` (${reply})` : ''}.`)
+  }
+  // Lo que se dejó escapar.
+  if (best) {
+    const missed = new Set(m.missed)
+    if (missed.has('mate')) parts.push(`Tenías mate con ${bestLine}.`)
+    else if (missed.has('fork')) parts.push(`${best} daba un ataque doble (${bestLine}).`)
+    else if (missed.has('hangingPiece')) parts.push(`${best} capturaba una pieza sin defensa.`)
+    else if (missed.has('material')) parts.push(`${best} ganaba material (${bestLine}).`)
+    else parts.push(`Era mejor ${best} (${bestLine}).`)
+  }
+  return parts.join(' ')
+}
+
+const epd = (fen: string) => fen.split(' ').slice(0, 4).join(' ')
+
+/** Todas las posiciones (EPD) de las líneas del libro de aperturas, incluidas las intermedias. */
+export function bookPositions(lines: string[][]): Set<string> {
+  const set = new Set<string>()
+  for (const uci of lines) {
+    const chess = new Chess()
+    for (const u of uci) {
+      if (!playUci(chess, u)) break
+      set.add(epd(chess.fen()))
+    }
+  }
+  return set
+}
+
+/** Cuántas medias jugadas iniciales están en el libro de aperturas (por posición EPD). */
+export function countBookPlies(moves: string[], bookEpds: Set<string>, startFen = START): number {
+  const chess = new Chess(startFen)
+  let n = 0
+  for (const san of moves) {
+    try {
+      chess.move(san)
+    } catch {
+      break
+    }
+    if (!bookEpds.has(epd(chess.fen()))) break
+    n++
+  }
+  return n
+}
+
+/** Rendimiento estimado (escala tipo Elo) a partir de la precisión y, si se sabe, del rival. */
+export function estimatePerformance(accuracy: number, opponentRating?: number, score?: number): number {
+  const pts: [number, number][] = [
+    [0, 100],
+    [40, 300],
+    [55, 700],
+    [65, 1000],
+    [75, 1400],
+    [82, 1700],
+    [88, 2000],
+    [93, 2300],
+    [97, 2700],
+    [100, 3000],
+  ]
+  let byAcc = pts[pts.length - 1][1]
+  for (let i = 1; i < pts.length; i++) {
+    if (accuracy <= pts[i][0]) {
+      const [a0, r0] = pts[i - 1]
+      const [a1, r1] = pts[i]
+      byAcc = r0 + ((accuracy - a0) / (a1 - a0)) * (r1 - r0)
+      break
+    }
+  }
+  if (opponentRating === undefined || score === undefined) return Math.round(byAcc / 10) * 10
+  const byResult = opponentRating + 400 * (score - 0.5)
+  return Math.round((0.65 * byAcc + 0.35 * byResult) / 10) * 10
+}
+
+function emptyCounts(): Record<MoveClass, number> {
+  return Object.fromEntries(CLASS_ORDER.map((c) => [c, 0])) as Record<MoveClass, number>
+}
+
+/** Precisión de partida: media ponderada por volatilidad y media armónica, promediadas. */
+export function gameAccuracy(accs: number[], weights: number[]): number {
+  if (!accs.length) return 0
+  const wsum = weights.reduce((a, b) => a + b, 0)
+  const weighted = accs.reduce((a, x, i) => a + x * weights[i], 0) / wsum
+  const harmonic = accs.length / accs.reduce((a, x) => a + 1 / Math.max(1, x), 0)
+  return Math.round(((weighted + harmonic) / 2) * 10) / 10
+}
+
+function stdev(xs: number[]): number {
+  const m = xs.reduce((a, b) => a + b, 0) / xs.length
+  return Math.sqrt(xs.reduce((a, x) => a + (x - m) ** 2, 0) / xs.length)
+}
+
+function isSacrifice(before: Chess, move: Move, after: Chess): boolean {
+  if (after.isCheckmate()) return false
+  const me = move.color
+  const captured = move.captured ? VALUE[move.captured] : 0
+  const h = hangingValue(after, me)
+  const hBefore = hangingValue(before, me)
+  return h.value - captured >= 2 && h.value > hBefore.value
+}
+
+/** Construye la revisión completa de una partida a partir de las evaluaciones. */
+export function buildReview(input: ReviewInput, depth = 0, now = Date.now()): GameReview {
+  const chess = new Chess(input.startFen ?? START)
+  const out: MoveReview[] = []
+  const wpWhiteSeries: number[] = []
+  {
+    const s = sideScore(input.evals[0], chess)
+    const p = winProb(s)
+    wpWhiteSeries.push(chess.turn() === 'w' ? p : 1 - p)
+  }
+  for (let i = 0; i < input.moves.length; i++) {
+    const fenBefore = chess.fen()
+    const before = new Chess(fenBefore)
+    const color = chess.turn()
+    const evBefore = input.evals[i]
+    const legalCount = before.moves().length
+    let move: Move
+    try {
+      move = chess.move(input.moves[i])
+    } catch {
+      break
+    }
+    const uci = move.from + move.to + (move.promotion ?? '')
+    const evAfter = input.evals[i + 1]
+    const sBefore = sideScore(evBefore, before)
+    const sAfterOpp = sideScore(evAfter, chess)
+    const wpBefore = winProb(sBefore)
+    const lines = evBefore?.lines ?? []
+    const idx = lines.findIndex((l) => l.pv[0] === uci)
+    // Si la jugada está entre las líneas del motor, se usa esa evaluación (misma búsqueda, menos ruido).
+    let wpAfter = idx >= 0 ? winProb(lines[idx]) : 1 - winProb(sAfterOpp)
+    if (idx === 0) wpAfter = wpBefore
+    if (chess.isCheckmate()) wpAfter = 1
+    const loss = Math.max(0, wpBefore - wpAfter)
+    const bestUci = lines[0]?.pv[0] ?? null
+    const gap = lines.length > 1 ? winProb(lines[0]) - winProb(lines[1]) : undefined
+    const evalAfterWhite = color === 'w' ? neg(sAfterOpp) : sAfterOpp
+    const wpWhite = color === 'w' ? wpAfter : 1 - wpAfter
+    wpWhiteSeries.push(wpWhite)
+
+    let cls: MoveClass
+    if (i < input.bookPlies) cls = 'book'
+    else if (idx === 0 || bestUci === null || chess.isCheckmate()) cls = 'best'
+    else cls = classByLoss(loss)
+
+    const allowed: string[] = []
+    const missed: string[] = []
+    if (ERROR_CLASSES.includes(cls) && cls !== 'inaccuracy') {
+      allowed.push(...lineMotifs(chess.fen(), evAfter?.lines[0]?.pv ?? [], evAfter?.lines[0]).themes)
+      if (lines[0]) missed.push(...lineMotifs(fenBefore, lines[0].pv, lines[0]).themes)
+      // Oportunidad perdida: el rival acaba de fallar (o había mate) y no se castiga.
+      const prev = out[i - 1]
+      const prevGift = prev && (prev.cls === 'mistake' || prev.cls === 'blunder' || prev.cls === 'miss')
+      const myWpBeforeGift = prev ? 1 - prev.wpBefore : 0.5
+      const hadMate = sBefore.mate !== undefined && sBefore.mate > 0
+      if ((prevGift && wpAfter >= myWpBeforeGift - 0.05) || (hadMate && wpAfter >= 0.5)) cls = 'miss'
+    }
+    if ((cls === 'best' || cls === 'excellent') && i >= input.bookPlies && !chess.isCheckmate()) {
+      if (wpBefore < 0.97 && wpAfter >= 0.5 && isSacrifice(before, move, chess)) cls = 'brilliant'
+      else if (cls === 'best' && gap !== undefined && gap >= 0.15 && legalCount > 2 && wpBefore < 0.97 && wpBefore > 0.2) {
+        const prev = out[i - 1]
+        const recapture = prev && prev.san.includes('x') && prev.uci.slice(2, 4) === move.to
+        if (!recapture) cls = 'great'
+      }
+    }
+
+    // Reloj del jugador antes de mover: lo que le quedaba tras su jugada anterior.
+    const clock = input.clocks?.length ? (i >= 2 ? input.clocks[i - 2] : input.initialTime) : undefined
+    const limit = input.initialTime ? Math.max(10, Math.min(60, input.initialTime * 0.1)) : 30
+    const mr: MoveReview = {
+      ply: i,
+      san: move.san,
+      uci,
+      color,
+      fenBefore,
+      cls,
+      wpBefore,
+      wpAfter,
+      wpWhite,
+      evalAfter: evalAfterWhite,
+      accuracy: cls === 'book' ? 100 : moveAccuracy(loss),
+      bestUci,
+      bestPv: lines[0]?.pv.slice(0, 8) ?? [],
+      replyPv: evAfter?.lines[0]?.pv.slice(0, 6) ?? [],
+      gap,
+      phase: phaseOf(fenBefore, i),
+      clock,
+      timeTrouble: clock !== undefined ? clock < limit : undefined,
+      allowed,
+      missed,
+      explanation: '',
+    }
+    mr.explanation = explain(mr, input.openingName)
+    out.push(mr)
+  }
+
+  // Precisión por jugador con pesos por volatilidad de la evaluación.
+  const n = out.length
+  const win = Math.max(2, Math.min(8, Math.floor(n / 10)))
+  const weights = out.map((_, i) => {
+    const lo = Math.max(0, i + 1 - win)
+    const slice = wpWhiteSeries.slice(lo, lo + win + 1).map((x) => x * 100)
+    return Math.max(0.5, Math.min(12, stdev(slice)))
+  })
+  const summary = (c: 'w' | 'b'): PlayerSummary => {
+    const own = out.map((m, i) => ({ m, w: weights[i] })).filter((x) => x.m.color === c)
+    const counts = emptyCounts()
+    for (const x of own) counts[x.m.cls]++
+    const accuracy = gameAccuracy(
+      own.map((x) => x.m.accuracy),
+      own.map((x) => x.w),
+    )
+    const opp = c === 'w' ? input.blackRating : input.whiteRating
+    const score =
+      input.result === '1-0' ? (c === 'w' ? 1 : 0) : input.result === '0-1' ? (c === 'w' ? 0 : 1) : input.result === '1/2-1/2' ? 0.5 : undefined
+    return { accuracy, performance: estimatePerformance(accuracy, opp, score), counts }
+  }
+  const swings = out
+    .map((m, i) => ({ i, d: Math.abs(m.wpWhite - wpWhiteSeries[i]) }))
+    .filter((x) => x.d >= 0.15 && out[x.i].cls !== 'book')
+    .sort((a, b) => b.d - a.d)
+    .slice(0, 5)
+    .map((x) => x.i)
+    .sort((a, b) => a - b)
+  return {
+    gameId: input.gameId,
+    version: REVIEW_VERSION,
+    depth,
+    moves: out,
+    white: summary('w'),
+    black: summary('b'),
+    keyMoments: swings,
+    analyzedAt: now,
+  }
+}
+
+/** Una alternativa del alumno en un puzzle propio vale si pierde poco frente a la mejor. */
+export function acceptableAlternative(best: Score, alt: Score): boolean {
+  return winProb(best) - winProb(alt) <= 0.03
+}

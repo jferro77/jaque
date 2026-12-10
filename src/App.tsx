@@ -1,27 +1,40 @@
 import { useEffect, useState } from 'react'
 import AccountPage, { isLichessCallback } from './features/account/AccountPage'
-import { startSync, SYNCED_EVENT, useSyncState } from './features/account/syncStore'
+import { startSync, useSyncState } from './features/account/syncStore'
 import AnalysisPage from './features/engine/AnalysisPage'
 import LessonViewer, { LessonList } from './features/lessons/LessonViewer'
 import OpeningTrainer from './features/openings/OpeningTrainer'
 import PuzzleTrainer from './features/puzzles/PuzzleTrainer'
-import { db, dueCards, getProfile } from './lib/db'
-import { suggestedLevel } from './lib/external'
-import { levelForRating } from './lib/levels'
+import DailyPlan from './features/plan/DailyPlan'
+import { currentLevel } from './features/plan/level'
+import PlacementTest from './features/plan/PlacementTest'
+import RepertoireChooser from './features/plan/RepertoireChooser'
+import GameReviewView from './features/review/GameReviewView'
+import MistakeTrainer from './features/review/MistakeTrainer'
+import PlayVsEngine from './features/review/PlayVsEngine'
+import ReviewPage, { type ReviewTab } from './features/review/ReviewPage'
+import type { Color } from './lib/chess'
+import type { PlanTask } from './lib/plan'
 
 type View =
   | { name: 'home' }
-  | { name: 'puzzles'; theme?: string }
+  | { name: 'puzzles'; theme?: string; review?: boolean }
   | { name: 'openings' }
   | { name: 'lessons'; lessonId?: string }
   | { name: 'analysis' }
   | { name: 'account' }
+  | { name: 'review'; tab?: ReviewTab; gameId?: string; ply?: number }
+  | { name: 'mistakes'; gameId?: string }
+  | { name: 'play'; fen: string; color: Color; back: View }
+  | { name: 'placement' }
+  | { name: 'repertoire' }
 
 const TABS: { name: View['name']; label: string }[] = [
   { name: 'home', label: 'Inicio' },
   { name: 'lessons', label: 'Lecciones' },
   { name: 'puzzles', label: 'Puzzles' },
   { name: 'openings', label: 'Aperturas' },
+  { name: 'review', label: 'Mis partidas' },
   { name: 'analysis', label: 'Análisis' },
   { name: 'account', label: 'Cuenta' },
 ]
@@ -31,6 +44,37 @@ startSync()
 export default function App() {
   const [view, setView] = useState<View>(() => (isLichessCallback() ? { name: 'account' } : { name: 'home' }))
   const sync = useSyncState()
+  const [level, setLevel] = useState(1)
+  const [levelVersion, setLevelVersion] = useState(0)
+  useEffect(() => {
+    currentLevel().then((l) => setLevel(l.level.id))
+  }, [view.name, levelVersion])
+
+  const go = (v: View) => {
+    setView(v)
+    window.scrollTo(0, 0)
+  }
+  const openGame = (gameId: string, ply?: number) => go({ name: 'review', gameId, ply })
+  const practice = (theme: string) => go({ name: 'puzzles', theme })
+  const openLesson = (lessonId: string) => go({ name: 'lessons', lessonId })
+  const onTask = (t: PlanTask) => {
+    switch (t.kind) {
+      case 'mistakes':
+        return go({ name: 'mistakes' })
+      case 'openings':
+        return go({ name: 'openings' })
+      case 'review':
+        return go({ name: 'puzzles', review: true })
+      case 'lesson':
+        return t.lessonId ? openLesson(t.lessonId) : go({ name: 'lessons' })
+      case 'puzzles':
+        return practice(t.theme ?? '')
+      case 'analyze':
+        return go({ name: 'review' })
+      case 'repertoire':
+        return go({ name: 'repertoire' })
+    }
+  }
 
   return (
     <div className="min-h-dvh bg-gray-900 text-gray-100">
@@ -41,7 +85,7 @@ export default function App() {
             <button
               key={t.name}
               className={`rounded px-3 py-1.5 text-sm ${view.name === t.name ? 'bg-gray-700' : 'hover:bg-gray-800'}`}
-              onClick={() => setView({ name: t.name } as View)}
+              onClick={() => go({ name: t.name } as View)}
             >
               {t.label}
             </button>
@@ -54,8 +98,62 @@ export default function App() {
         </nav>
       </header>
       <main className="mx-auto max-w-6xl px-4 py-4">
-        {view.name === 'home' && <Home go={setView} />}
-        {view.name === 'puzzles' && <PuzzleTrainer key={view.theme ?? ''} initialTheme={view.theme} />}
+        {view.name === 'home' && (
+          <DailyPlan
+            onLevelChange={() => setLevelVersion((v) => v + 1)}
+            nav={{
+              onTask,
+              onLesson: openLesson,
+              onPractice: practice,
+              onPlacement: () => go({ name: 'placement' }),
+              onRepertoire: () => go({ name: 'repertoire' }),
+            }}
+          />
+        )}
+        {view.name === 'puzzles' && (
+          <PuzzleTrainer key={`${view.theme ?? ''}:${view.review ? 'r' : ''}`} initialTheme={view.theme} initialMode={view.review ? 'review' : 'rated'} />
+        )}
+        {view.name === 'review' &&
+          (view.gameId ? (
+            <GameReviewView
+              key={view.gameId}
+              gameId={view.gameId}
+              initialPly={view.ply}
+              onBack={() => go({ name: 'review' })}
+              onRetry={(gameId) => go({ name: 'mistakes', gameId })}
+              onPlay={(fen, color) => go({ name: 'play', fen, color, back: view })}
+              onPractice={practice}
+            />
+          ) : (
+            <ReviewPage
+              tab={view.tab ?? 'games'}
+              setTab={(tab) => setView({ name: 'review', tab })}
+              level={level}
+              nav={{
+                onOpenGame: openGame,
+                onPractice: practice,
+                onLesson: openLesson,
+                onRetry: () => go({ name: 'mistakes' }),
+                onAccount: () => go({ name: 'account' }),
+              }}
+            />
+          ))}
+        {view.name === 'mistakes' && (
+          <div className="space-y-3">
+            <h2 className="text-xl font-semibold">{view.gameId ? 'Reintentar errores de la partida' : 'Tus errores para repasar'}</h2>
+            <MistakeTrainer key={view.gameId ?? 'due'} gameId={view.gameId} onOpenGame={openGame} />
+          </div>
+        )}
+        {view.name === 'play' && <PlayVsEngine fen={view.fen} color={view.color} level={level} onBack={() => go(view.back)} />}
+        {view.name === 'placement' && (
+          <PlacementTest
+            onFinish={() => {
+              setLevelVersion((v) => v + 1)
+              go({ name: 'home' })
+            }}
+          />
+        )}
+        {view.name === 'repertoire' && <RepertoireChooser level={level} onDone={() => go({ name: 'home' })} />}
         {view.name === 'openings' && <OpeningTrainer />}
         {view.name === 'analysis' && <AnalysisPage />}
         {view.name === 'account' && <AccountPage />}
@@ -70,54 +168,6 @@ export default function App() {
             <LessonList onOpen={(lessonId) => setView({ name: 'lessons', lessonId })} />
           ))}
       </main>
-    </div>
-  )
-}
-
-function Home({ go }: { go: (v: View) => void }) {
-  const [stats, setStats] = useState<{ rating: number; puzzles: number; openings: number; level: string } | null>(null)
-  useEffect(() => {
-    const load = () =>
-      Promise.all([getProfile(), dueCards('puzzle'), dueCards('opening'), db.links.toArray()]).then(([p, dp, dop, links]) =>
-        setStats({
-          rating: Math.round(p.puzzle.rating),
-          puzzles: dp.length,
-          openings: dop.length,
-          level: (suggestedLevel(links)?.level ?? levelForRating(p.puzzle.rating)).name,
-        }),
-      )
-    load()
-    window.addEventListener(SYNCED_EVENT, load)
-    return () => window.removeEventListener(SYNCED_EVENT, load)
-  }, [])
-  const cards = [
-    { v: { name: 'lessons' } as View, title: 'Lecciones', text: 'Aprende paso a paso con explicaciones y ejercicios.' },
-    {
-      v: { name: 'puzzles' } as View,
-      title: 'Puzzles',
-      text: stats ? `Rating ${stats.rating} · ${stats.puzzles} para repasar` : 'Táctica a tu nivel.',
-    },
-    {
-      v: { name: 'openings' } as View,
-      title: 'Aperturas',
-      text: stats ? `${stats.openings} jugadas para repasar` : 'Entrena tu repertorio.',
-    },
-    { v: { name: 'analysis' } as View, title: 'Análisis', text: 'Tablero libre con Stockfish.' },
-  ]
-  return (
-    <div className="space-y-4">
-      <div>
-        <h1 className="text-3xl font-bold">Aprende ajedrez cada día</h1>
-        {stats && <p className="text-gray-400">Nivel sugerido: {stats.level}</p>}
-      </div>
-      <div className="grid gap-3 sm:grid-cols-2">
-        {cards.map((c) => (
-          <button key={c.title} className="rounded bg-gray-800 p-5 text-left hover:bg-gray-700" onClick={() => go(c.v)}>
-            <p className="text-xl font-semibold">{c.title}</p>
-            <p className="text-gray-300">{c.text}</p>
-          </button>
-        ))}
-      </div>
     </div>
   )
 }

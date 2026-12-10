@@ -122,5 +122,64 @@ Pendiente (usuario):
 - No se probó el flujo OAuth real de Lichess (requiere iniciar sesión en lichess.org); el PKCE tiene test.
 - `.claude/launch.json` sigue sin poder crearse desde la sesión (permiso denegado).
 
-## Siguiente: Fase 4 — Personalización
-Ver `PLAN.md` § Fase 4.
+## Fase 4 — Personalización ✅ (2026-12-10)
+Hecho:
+- **Revisión de partidas** (`src/lib/review.ts`, puro y probado): algoritmo propio sobre la probabilidad de victoria
+  (logística sobre centipeones; mate = 0/1). Pérdida = prob. con la mejor jugada − prob. tras la jugada.
+  Clases: Brillante, Gran jugada, Mejor, Excelente (<2 %), Buena (<5 %), Teoría, Imprecisión (<10 %), Error (<20 %),
+  Oportunidad perdida, Error grave. Teoría = posición en `openings.json` (incluidas las intermedias de cada línea).
+  Brillante = mejor/excelente que deja ≥2 puntos de material colgando y sigue ≥50 %. Gran jugada = única buena (≥15 %
+  sobre la segunda de MultiPV 2), no una recaptura. Oportunidad perdida = error tras un fallo del rival (o con mate a
+  favor) sin empeorar respecto a antes del regalo. Precisión por jugada (curva exponencial) y de partida (media
+  ponderada por volatilidad + armónica), rendimiento estimado, momentos clave, fase, reloj y apuros de tiempo.
+  Motivos tácticos (mate y mate del pasillo, ataque doble, pieza colgada, coronación, material) → explicación en
+  español de lo que permites y de lo que se te escapa. Iconos y textos propios (`MoveBadge`), sin marca de terceros.
+- `src/lib/analyzeGame.ts`: una búsqueda MultiPV 2 por posición con una interfaz `Analyser` (navegador o Node).
+- **Análisis por lotes** (`features/review/analysisQueue.ts`): instancia propia de Stockfish en Web Worker, progreso,
+  cancelar, límite (últimas 10–200) y profundidad configurables (ajuste `analysis`), revisiones guardadas en Dexie v3
+  (`reviews`, no se reanaliza salvo cambio de `REVIEW_VERSION`). ~5 s por partida a prof. 12 en el navegador.
+- **Puzzles de tus errores**: cada error grave u oportunidad perdida → tabla `mistakes` (se sincroniza) + tarjeta FSRS
+  `mistake:<gameId>#<ply>`. "Reintentar errores" por partida o repaso diario; vale la mejor jugada o una alternativa
+  que el motor dé por casi igual (≤3 % de pérdida).
+- **Desviaciones del repertorio** (`lib/deviations.ts`): si te sales de tu línea en una partida real, esa jugada vuelve
+  a repaso (tarjeta de apertura en Again).
+- **Informe "en qué fallas"** (`lib/insights.ts` + `InsightsView`): radar de 6 habilidades (apertura, táctica, finales,
+  aprovechar ventaja, recursos defensivos, gestión del tiempo), debilidades con gravedad, temas de puzzles y lección,
+  errores por fase/tema/apertura/ritmo/hora, apuros de reloj y derrotas por tiempo, evolución (precisión y rating,
+  temas mejorados), récords, mejor partida y galería de brillantes. Árbol de tu repertorio real con resultados (★ =
+  jugada de tu repertorio y aviso si sueles jugar otra cosa).
+- Pestaña **Mis partidas**: lista con precisión, revisión de partida (tablero, gráfico de evaluación clicable,
+  resumen por clase, explicación, "Ver la mejor", momentos clave, flechas ←/→) y **Practicar desde aquí** contra
+  Stockfish con habilidad limitada a tu nivel (idea Maia/Noctie).
+- **Plan diario y curso adaptado** (`lib/plan.ts`, Inicio): según nivel, minutos (5/10/20), peso de pilares (0,5–2×),
+  debilidades y repasos pendientes: errores propios → repertorio → lección (o puzzles de su tema si aún no existe) →
+  repaso → puzzles del foco. El curso ordena las próximas lecciones del nivel (prerrequisitos por pilar) subiendo los
+  pilares/temas débiles y añade refuerzo del nivel anterior para debilidades graves.
+- `src/content/curriculum.json` (212 lecciones) generado de `docs/curriculum.md` con `npm run data:curriculum`.
+- **Test de colocación** (`lib/placement.ts`, `PlacementTest`): 12 puzzles adaptativos con Glicko-2; nivel =
+  rating − 200 (ajuste `placement`). **Nivel** (`features/plan/level.ts`): elegido > test > cuentas > puzzles.
+- **Repertorio** (`content/repertoires.ts`, `RepertoireChooser`): opciones por nivel y casilla (blancas / vs 1.e4 /
+  vs 1.d4) de `docs/curriculum.md`; al guardar se añaden al entrenador de aperturas (ajuste `repertoireChoice`).
+- Importación: Lichess y Chess.com ahora guardan relojes, tiempo inicial/incremento y forma de terminar.
+- **Criterio cumplido**: `npm run analyze:user -- thibault 8 10` descarga partidas públicas reales de Lichess,
+  las analiza con Stockfish y da un plan coherente (salida en las notas de la sesión). Probado también en
+  `npm run dev`: 15 partidas reales analizadas por lotes, revisión, informe, reintentar errores, repertorio y test.
+  71 tests; lint sin errores; build OK.
+
+Decisiones:
+- Los módulos puros nuevos importan con extensión `.ts` (y `lib/types.ts` sin Dexie) para usarlos desde scripts Node.
+- El módulo `stockfish` de Node sustituye `fetch` global al cargarse: guardar el original antes (ver analyze-user).
+- Lichess devuelve a veces un reloj más que jugadas: se toman los N primeros.
+- Revisiones y partidas solo en local; puzzles de errores y sus tarjetas sí se sincronizan.
+- Umbrales y fórmulas son propios y ajustables (`classByLoss`, `estimatePerformance`, `PUZZLE_OFFSET`); calibrar con
+  más partidas reales.
+
+Pendiente / mejoras posibles:
+- Calibrar umbrales (salen bastantes "oportunidad perdida" e imprecisiones en blitz) y el desfase del test de colocación.
+- Detección de más motivos (clavada, enfilada, descubierta) en las explicaciones; ahora caen en "material".
+- Las lecciones del curso adaptado aún no existen (Fase 5): el plan ofrece puzzles de su tema mientras tanto.
+- `.claude/launch.json` sigue sin poder crearse desde una sesión secundaria (se usa `npm run dev`, puerto 5173).
+- El navegador interno de la app quedó con 15 partidas de `thibault` importadas para pruebas (borrables en Cuenta).
+
+## Siguiente: Fase 5 — Contenido de los cursos
+Ver `PLAN.md` § Fase 5 (partir en sub-sesiones 5a–5f).

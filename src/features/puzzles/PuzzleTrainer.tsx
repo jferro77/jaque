@@ -19,10 +19,10 @@ interface Run {
   userColor: 'white' | 'black'
 }
 
-export default function PuzzleTrainer({ initialTheme = '' }: { initialTheme?: string }) {
+export default function PuzzleTrainer({ initialTheme = '', initialMode = 'rated' }: { initialTheme?: string; initialMode?: Mode }) {
   const [themes, setThemes] = useState<[string, number][]>([])
   const [theme, setTheme] = useState(initialTheme)
-  const [mode, setMode] = useState<Mode>('rated')
+  const [mode, setMode] = useState<Mode>(initialMode)
   const [rating, setRating] = useState<{ rating: number; rd: number } | null>(null)
   const [delta, setDelta] = useState<number | null>(null)
   const [dueCount, setDueCount] = useState(0)

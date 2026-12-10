@@ -1,3 +1,4 @@
+import type { EngineLine, PositionEval } from '../../lib/review'
 import { parseBestMove, parseInfo, type EngineInfo } from '../../lib/uci'
 
 /**
@@ -5,7 +6,7 @@ import { parseBestMove, parseInfo, type EngineInfo } from '../../lib/uci'
  * Los ficheros los copia scripts/copy-engine.ts a public/engine/.
  * Un único análisis a la vez: pedir otro detiene el anterior.
  */
-class Engine {
+export class Engine {
   private worker: Worker
   private ready: Promise<void>
   private onLine: (line: string) => void = () => {}
@@ -33,6 +34,30 @@ class Engine {
     if (this.searching) this.send('stop')
   }
 
+  terminate() {
+    this.worker.terminate()
+  }
+
+  /** Mejores líneas de la posición (desde el bando que mueve) a la profundidad pedida. */
+  async lines(fen: string, depth: number, multipv = 2): Promise<PositionEval> {
+    const lines: EngineLine[] = []
+    let reached = 0
+    await this.analyse(fen, { depth, multipv }, (i) => {
+      lines[i.multipv - 1] = { cp: i.cp, mate: i.mate, pv: i.pv }
+      reached = i.depth
+    })
+    return { lines: lines.filter(Boolean), depth: reached }
+  }
+
+  /** Jugada del motor con fuerza limitada (0–20) para practicar posiciones. */
+  async play(fen: string, skill: number, movetime = 400): Promise<string | null> {
+    await this.ready
+    this.send(`setoption name Skill Level value ${Math.max(0, Math.min(20, Math.round(skill)))}`)
+    const m = await this.analyse(fen, { movetime })
+    this.send('setoption name Skill Level value 20')
+    return m
+  }
+
   /** Analiza `fen`; llama a onInfo con cada línea "info" y resuelve con la mejor jugada. */
   async analyse(
     fen: string,
@@ -58,6 +83,11 @@ class Engine {
     })
     return this.current
   }
+}
+
+/** Motor aparte (p. ej. para el análisis por lotes, sin interrumpir el tablero de análisis). */
+export function createEngine(): Engine {
+  return new Engine()
 }
 
 let instance: Engine | null = null

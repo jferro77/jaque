@@ -1,0 +1,313 @@
+import Board from '../board/Board'
+import curriculum from '../../content/curriculum.json'
+import { LESSONS } from '../../content/lessons'
+import { PILLAR_NAMES, SKILL_NAMES, THEME_LABELS, type Bucket, type Report, type SkillId } from '../../lib/insights'
+import { sanToSpanish } from '../../lib/openings'
+import { themeName } from '../../lib/puzzles'
+import { PHASE_NAMES } from '../../lib/review'
+import MoveBadge from './MoveBadge'
+
+export interface InsightsNav {
+  onOpenGame: (gameId: string, ply?: number) => void
+  onPractice: (theme: string) => void
+  onLesson: (lessonId: string) => void
+  onRetry: () => void
+}
+
+const pct = (x: number) => `${Math.round(x * 100)} %`
+const available = new Set(LESSONS.map((l) => l.id))
+
+/** Informe "en qué fallas": radar de habilidades, debilidades, fases, temas, aperturas, tiempo, evolución y récords. */
+export default function InsightsView({ report: r, level, nav }: { report: Report; level: number; nav: InsightsNav }) {
+  if (!r.games) return <p className="rounded bg-gray-800 p-4 text-gray-300">Analiza algunas partidas para ver tu informe.</p>
+  return (
+    <div className="space-y-4">
+      <div className="grid gap-4 md:grid-cols-[320px_1fr]">
+        <Card title="Tus habilidades">
+          <Radar skills={r.skills} />
+          <p className="mt-1 text-center text-xs text-gray-400">
+            {r.games} partidas · precisión media {r.accuracy.toFixed(1)} % · {pct(r.score)} de los puntos
+          </p>
+        </Card>
+        <Card title="En qué fallas">
+          {r.weaknesses.length === 0 && <p className="text-gray-300">No vemos debilidades claras todavía. Analiza más partidas.</p>}
+          <ul className="space-y-3">
+            {r.weaknesses.map((w) => {
+              const lesson =
+                curriculum.find((c) => c.level === level && c.themes.some((t) => w.themes.includes(t))) ??
+                curriculum.find((c) => c.level === level && c.pillar === w.pillar)
+              return (
+                <li key={w.id} className="rounded bg-gray-700/50 p-2">
+                  <div className="flex items-center gap-2">
+                    <span className="font-semibold">{w.label}</span>
+                    <span className="text-xs text-gray-400">{PILLAR_NAMES[w.pillar]}</span>
+                    <span className="ml-auto h-2 w-20 overflow-hidden rounded bg-gray-600">
+                      <span className="block h-full bg-red-400" style={{ width: `${Math.round(w.severity * 100)}%` }} />
+                    </span>
+                  </div>
+                  <p className="text-sm text-gray-300">{w.detail}</p>
+                  <div className="mt-1 flex flex-wrap gap-2">
+                    {w.themes.slice(0, 2).map((t) => (
+                      <button key={t} className="btn text-sm" onClick={() => nav.onPractice(t)}>
+                        Puzzles: {themeName(t).toLowerCase()}
+                      </button>
+                    ))}
+                    {lesson &&
+                      (available.has(lesson.id) ? (
+                        <button className="btn text-sm" onClick={() => nav.onLesson(lesson.id)}>
+                          Lección: {lesson.title}
+                        </button>
+                      ) : (
+                        <span className="self-center text-xs text-gray-400">Lección {lesson.id} «{lesson.title}» (próximamente)</span>
+                      ))}
+                  </div>
+                </li>
+              )
+            })}
+          </ul>
+          <button className="btn btn-primary mt-3" onClick={nav.onRetry}>
+            Entrenar con mis errores
+          </button>
+        </Card>
+      </div>
+
+      <div className="grid gap-4 md:grid-cols-2">
+        <Card title="Por fase">
+          <table className="w-full text-sm">
+            <thead className="text-gray-400">
+              <tr>
+                <th className="text-left">Fase</th>
+                <th>Jugadas</th>
+                <th>Precisión</th>
+                <th>Errores / 10 jugadas</th>
+              </tr>
+            </thead>
+            <tbody>
+              {r.phases.map((p) => (
+                <tr key={p.phase} className="text-center">
+                  <td className="text-left">{PHASE_NAMES[p.phase]}</td>
+                  <td>{p.moves}</td>
+                  <td>{p.moves ? `${Math.round(p.accuracy)} %` : '—'}</td>
+                  <td>{p.moves ? p.errorRate.toFixed(1) : '—'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </Card>
+        <Card title="Por tema táctico">
+          {r.themes.length === 0 ? (
+            <p className="text-gray-300">Sin errores tácticos detectados.</p>
+          ) : (
+            <table className="w-full text-sm">
+              <thead className="text-gray-400">
+                <tr>
+                  <th className="text-left">Tema</th>
+                  <th>Permitidos</th>
+                  <th>No vistos</th>
+                </tr>
+              </thead>
+              <tbody>
+                {r.themes.map((t) => (
+                  <tr key={t.theme} className="text-center">
+                    <td className="text-left" title={`${THEME_LABELS[t.theme]?.allowed} / ${THEME_LABELS[t.theme]?.missed}`}>
+                      {t.label}
+                    </td>
+                    <td>{t.allowed}</td>
+                    <td>{t.missed}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+        </Card>
+        <Card title="Por apertura">
+          <Buckets rows={r.openings.slice(0, 8)} />
+        </Card>
+        <Card title="Por ritmo y reloj">
+          <Buckets rows={r.speeds} />
+          <p className="mt-2 text-sm text-gray-300">
+            {r.timeTrouble.withClock
+              ? `Apuros de tiempo en ${r.timeTrouble.games} de ${r.timeTrouble.withClock} partidas con reloj; ${r.timeTrouble.errorsInTrouble} de ${r.timeTrouble.errors} errores llegaron con poco tiempo${r.timeTrouble.lostOnTime ? `; ${r.timeTrouble.lostOnTime} derrotas por tiempo` : ''}.`
+              : 'Sin datos de reloj (reimporta las partidas para obtenerlos).'}
+          </p>
+        </Card>
+        <Card title="Ventajas y defensa">
+          <p className="text-sm text-gray-200">
+            Aprovechar ventaja:{' '}
+            {r.conversion.chances ? `${Math.round(r.conversion.won)} de ${r.conversion.chances} partidas ganadas yendo claramente mejor.` : 'sin datos.'}
+          </p>
+          <p className="text-sm text-gray-200">
+            Recursos defensivos:{' '}
+            {r.defense.chances ? `salvaste ${r.defense.saved} de ${r.defense.chances} partidas que ibas perdiendo.` : 'sin datos.'}
+          </p>
+        </Card>
+        <Card title="Por hora del día">
+          <Buckets rows={r.hours} />
+        </Card>
+      </div>
+
+      <Card title="Evolución">
+        <Trend points={r.trend} />
+        {r.improved.length > 0 && (
+          <p className="mt-2 text-sm text-green-300">
+            Has mejorado en: {r.improved.map((i) => i.label.toLowerCase()).join(', ')}.
+          </p>
+        )}
+      </Card>
+
+      <div className="grid gap-4 md:grid-cols-2">
+        <Card title="Récords">
+          <ul className="space-y-1 text-sm">
+            {r.records.bestAccuracy && (
+              <Rec label="Tu mejor partida (precisión)" value={`${r.records.bestAccuracy.accuracy.toFixed(1)} %`} onClick={() => nav.onOpenGame(r.records.bestAccuracy!.gameId)} />
+            )}
+            {r.records.mostBrilliants && (
+              <Rec label="Más brillantes en una partida" value={String(r.records.mostBrilliants.count)} onClick={() => nav.onOpenGame(r.records.mostBrilliants!.gameId)} />
+            )}
+            {r.records.bestWinVs && (
+              <Rec label="Victoria contra el rival más fuerte" value={String(r.records.bestWinVs.rating)} onClick={() => nav.onOpenGame(r.records.bestWinVs!.gameId)} />
+            )}
+            {r.records.longestWin && (
+              <Rec label="Victoria más larga" value={`${r.records.longestWin.moves} jugadas`} onClick={() => nav.onOpenGame(r.records.longestWin!.gameId)} />
+            )}
+            {r.records.cleanest && (
+              <Rec label="Partida más limpia (30+ jugadas)" value={`${r.records.cleanest.errors} fallos`} onClick={() => nav.onOpenGame(r.records.cleanest!.gameId)} />
+            )}
+          </ul>
+        </Card>
+        <Card title={`Tus brillantes (${r.brilliants.length})`}>
+          {r.brilliants.length === 0 ? (
+            <p className="text-sm text-gray-300">Aún no tienes jugadas brillantes. Un sacrificio correcto aparecerá aquí.</p>
+          ) : (
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+              {r.brilliants
+                .slice(-9)
+                .reverse()
+                .map((b) => (
+                  <button key={`${b.gameId}#${b.ply}`} className="text-left" onClick={() => nav.onOpenGame(b.gameId, b.ply)}>
+                    <div className="pointer-events-none">
+                      <Board fen={b.fenBefore} orientation={b.color === 'w' ? 'white' : 'black'} arrows={[b.uci]} />
+                    </div>
+                    <p className="mt-1 flex items-center gap-1 text-xs">
+                      <MoveBadge cls="brilliant" size={14} /> {sanToSpanish(b.san)} vs {b.opponent}
+                    </p>
+                  </button>
+                ))}
+            </div>
+          )}
+        </Card>
+      </div>
+    </div>
+  )
+}
+
+function Card({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <section className="rounded bg-gray-800 p-3">
+      <h3 className="mb-2 font-semibold">{title}</h3>
+      {children}
+    </section>
+  )
+}
+
+function Rec({ label, value, onClick }: { label: string; value: string; onClick: () => void }) {
+  return (
+    <li>
+      <button className="flex w-full justify-between rounded px-1 hover:bg-gray-700" onClick={onClick}>
+        <span className="text-gray-300">{label}</span>
+        <span className="font-semibold">{value}</span>
+      </button>
+    </li>
+  )
+}
+
+function Buckets({ rows }: { rows: Bucket[] }) {
+  if (!rows.length) return <p className="text-sm text-gray-300">Sin datos.</p>
+  return (
+    <table className="w-full text-sm">
+      <thead className="text-gray-400">
+        <tr>
+          <th className="text-left" />
+          <th>Partidas</th>
+          <th>Puntos</th>
+          <th>Precisión</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((b) => (
+          <tr key={b.key} className="text-center">
+            <td className="max-w-48 truncate text-left" title={b.label}>
+              {b.label}
+            </td>
+            <td>{b.games}</td>
+            <td className={b.score >= 0.5 ? 'text-green-300' : 'text-red-300'}>{pct(b.score)}</td>
+            <td>{Math.round(b.accuracy)} %</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  )
+}
+
+const AXES: SkillId[] = ['opening', 'tactics', 'endgame', 'conversion', 'defense', 'time']
+
+function Radar({ skills }: { skills: Record<SkillId, number | null> }) {
+  const c = 150
+  const R = 95
+  const pt = (i: number, v: number) => {
+    const a = -Math.PI / 2 + (i * 2 * Math.PI) / AXES.length
+    return [c + Math.cos(a) * R * v, c + Math.sin(a) * R * v]
+  }
+  const poly = AXES.map((k, i) => pt(i, (skills[k] ?? 0) / 100).join(',')).join(' ')
+  return (
+    <svg viewBox="0 0 300 300" className="mx-auto w-full max-w-72" role="img" aria-label="Radar de habilidades">
+      {[0.25, 0.5, 0.75, 1].map((f) => (
+        <polygon key={f} points={AXES.map((_, i) => pt(i, f).join(',')).join(' ')} fill="none" stroke="#4b5563" />
+      ))}
+      {AXES.map((_, i) => {
+        const [x, y] = pt(i, 1)
+        return <line key={i} x1={c} y1={c} x2={x} y2={y} stroke="#4b5563" />
+      })}
+      <polygon points={poly} fill="rgba(96,165,250,0.35)" stroke="#60a5fa" strokeWidth="2" />
+      {AXES.map((k, i) => {
+        const [x, y] = pt(i, 1.22)
+        const v = skills[k]
+        return (
+          <text key={k} x={x} y={y} textAnchor="middle" dominantBaseline="middle" fontSize="11" fill={v === null ? '#6b7280' : '#e5e7eb'}>
+            <tspan x={x} dy="-0.4em">{SKILL_NAMES[k]}</tspan>
+            <tspan x={x} dy="1.2em" fontWeight="bold">{v === null ? '—' : v}</tspan>
+          </text>
+        )
+      })}
+    </svg>
+  )
+}
+
+function Trend({ points }: { points: Report['trend'] }) {
+  if (points.length < 2) return <p className="text-sm text-gray-300">Hacen falta al menos dos partidas.</p>
+  const W = 600
+  const H = 120
+  const x = (i: number) => (i / (points.length - 1)) * W
+  const acc = points.map((p, i) => `${x(i)},${H - (p.accuracy / 100) * H}`).join(' ')
+  const rs = points.map((p) => p.rating).filter((v): v is number => !!v)
+  const lo = Math.min(...rs) - 50
+  const hi = Math.max(...rs) + 50
+  const rating = rs.length
+    ? points
+        .map((p, i) => (p.rating ? `${x(i)},${H - ((p.rating - lo) / (hi - lo)) * H}` : null))
+        .filter(Boolean)
+        .join(' ')
+    : ''
+  return (
+    <div>
+      <svg viewBox={`0 0 ${W} ${H}`} className="h-32 w-full rounded bg-gray-700" preserveAspectRatio="none" role="img" aria-label="Evolución de la precisión y el rating">
+        <polyline points={acc} fill="none" stroke="#60a5fa" strokeWidth="2" vectorEffect="non-scaling-stroke" />
+        {rating && <polyline points={rating} fill="none" stroke="#fbbf24" strokeWidth="2" vectorEffect="non-scaling-stroke" />}
+      </svg>
+      <p className="mt-1 text-xs text-gray-400">
+        <span className="text-blue-400">━</span> precisión por partida · <span className="text-amber-400">━</span> rating
+        {rs.length ? ` (${Math.min(...rs)}–${Math.max(...rs)})` : ''}
+      </p>
+    </div>
+  )
+}

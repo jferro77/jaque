@@ -1,5 +1,5 @@
 import { Chess } from 'chess.js'
-import { playUci, type Color } from './chess'
+import { playUci, type Color } from './chess.ts'
 
 /** Tupla tal como está en public/data/openings.json */
 export type OpeningTuple = [eco: string, name: string, pgn: string, uci: string, epd: string]

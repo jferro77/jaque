@@ -1,6 +1,6 @@
 import { Chess } from 'chess.js'
 import type { ImportedGame, LinkedAccount } from './db'
-import { levelForRating } from './levels'
+import { levelForRating } from './levels.ts'
 
 /** Integración con Lichess (OAuth PKCE, sin registrar app) y Chess.com (API pública por usuario). */
 
@@ -80,6 +80,8 @@ interface LichessGameJson {
   winner?: 'white' | 'black'
   moves?: string
   opening?: { eco?: string; name?: string }
+  clocks?: number[]
+  clock?: { initial: number; increment: number }
   players: Record<'white' | 'black', { user?: { name?: string }; rating?: number }>
 }
 
@@ -88,6 +90,7 @@ export function parseLichessGame(g: LichessGameJson, username: string): Imported
   if (g.status && ['created', 'started', 'aborted', 'noStart', 'unknownFinish'].includes(g.status)) return null
   const white = g.players.white.user?.name ?? '?'
   const black = g.players.black.user?.name ?? '?'
+  const moves = g.moves.split(' ').filter(Boolean)
   return {
     id: `lichess:${g.id}`,
     source: 'lichess',
@@ -101,12 +104,17 @@ export function parseLichessGame(g: LichessGameJson, username: string): Imported
     result: g.winner === 'white' ? '1-0' : g.winner === 'black' ? '0-1' : '1/2-1/2',
     eco: g.opening?.eco,
     opening: g.opening?.name,
-    moves: g.moves.split(' ').filter(Boolean),
+    moves,
+    // Lichess puede dar un reloj más que jugadas: nos quedamos con uno por media jugada.
+    clocks: g.clocks && g.clocks.length >= moves.length ? g.clocks.slice(0, moves.length).map((c) => c / 100) : undefined,
+    initialTime: g.clock?.initial,
+    increment: g.clock?.increment,
+    termination: g.status === 'outoftime' ? 'timeout' : g.status,
   }
 }
 
 export async function lichessGames(username: string, max = 100): Promise<ImportedGame[]> {
-  const q = new URLSearchParams({ max: String(max), moves: 'true', opening: 'true', perfType: 'bullet,blitz,rapid,classical,correspondence' })
+  const q = new URLSearchParams({ max: String(max), moves: 'true', opening: 'true', clocks: 'true', perfType: 'bullet,blitz,rapid,classical,correspondence' })
   const res = await fetch(`${LICHESS}/api/games/user/${encodeURIComponent(username)}?${q}`, {
     headers: { Accept: 'application/x-ndjson' },
   })
@@ -170,6 +178,11 @@ export function parseChesscomGame(g: ChesscomGameJson, username: string): Import
   const moves = chess.history()
   if (!moves.length) return null
   const headers = chess.getHeaders()
+  const clocks = [...g.pgn.matchAll(/\[%clk (\d+):(\d+):(\d+(?:\.\d+)?)\]/g)].map(
+    (m) => Number(m[1]) * 3600 + Number(m[2]) * 60 + Number(m[3]),
+  )
+  const [base, inc] = (headers.TimeControl ?? '').split('+').map(Number)
+  const loser = g.white.result === 'win' ? g.black.result : g.white.result
   const openingSlug = g.eco?.split('/').pop()
   return {
     id: `chesscom:${g.uuid ?? g.url.split('/').pop()}`,
@@ -185,6 +198,10 @@ export function parseChesscomGame(g: ChesscomGameJson, username: string): Import
     eco: headers.ECO || undefined,
     opening: openingSlug ? decodeURIComponent(openingSlug).replace(/-/g, ' ') : undefined,
     moves,
+    clocks: clocks.length === moves.length ? clocks : undefined,
+    initialTime: Number.isFinite(base) && !headers.TimeControl?.includes('/') ? base : undefined,
+    increment: Number.isFinite(inc) ? inc : undefined,
+    termination: loser === 'timeout' ? 'timeout' : loser === 'checkmated' ? 'mate' : loser === 'resigned' ? 'resign' : loser,
   }
 }
 

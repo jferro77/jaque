@@ -1,6 +1,10 @@
 import { Dexie, type EntityTable } from 'dexie'
 import { DEFAULT_GLICKO, updateGlicko, type Glicko } from './glicko'
 import type { Color } from './chess'
+import type { GameReview } from './review'
+import type { ImportedGame, MistakePuzzle } from './types'
+
+export type { ImportedGame, MistakePuzzle }
 import { newSrsCard, Rating, reviewCard, type Grade, type SrsCard } from './srs'
 
 /** Progreso local (IndexedDB). Se sincroniza con Supabase mediante `sync.ts` cuando hay cuenta. */
@@ -47,25 +51,6 @@ export interface LinkedAccount {
   updatedAt: number
 }
 
-/** Partida importada de Lichess o Chess.com (solo local). */
-export interface ImportedGame {
-  /** `lichess:<id>` o `chesscom:<id>` */
-  id: string
-  source: LinkedAccount['id']
-  playedAt: number
-  speed: string
-  white: string
-  black: string
-  whiteRating?: number
-  blackRating?: number
-  userColor: Color
-  result: '1-0' | '0-1' | '1/2-1/2' | '*'
-  eco?: string
-  opening?: string
-  /** Jugadas en SAN inglesa. */
-  moves: string[]
-}
-
 /** Ajustes y estado pequeño (racha, preferencias…) como clave-valor sincronizado. */
 export interface Setting {
   key: string
@@ -89,6 +74,8 @@ export class JaqueDB extends Dexie {
   games!: EntityTable<ImportedGame, 'id'>
   settings!: EntityTable<Setting, 'key'>
   syncMeta!: EntityTable<SyncMeta, 'id'>
+  reviews!: EntityTable<GameReview, 'gameId'>
+  mistakes!: EntityTable<MistakePuzzle, 'id'>
 
   constructor(name = 'jaque') {
     super(name)
@@ -104,6 +91,10 @@ export class JaqueDB extends Dexie {
       games: 'id, source, playedAt',
       settings: 'key',
       syncMeta: 'id',
+    })
+    this.version(3).stores({
+      reviews: 'gameId',
+      mistakes: 'id, gameId',
     })
   }
 }

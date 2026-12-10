@@ -5,9 +5,9 @@ export type { Card, Grade }
 
 /** Tarjeta de repaso guardada en IndexedDB. */
 export interface SrsCard {
-  /** `puzzle:<id>` o `opening:<lineId>:<ply>` */
+  /** `puzzle:<id>`, `opening:<lineId>#<ply>` o `mistake:<gameId>#<ply>` */
   id: string
-  kind: 'puzzle' | 'opening'
+  kind: 'puzzle' | 'opening' | 'mistake'
   /** Referencia al contenido (id de puzzle o de línea). */
   ref: string
   card: Card

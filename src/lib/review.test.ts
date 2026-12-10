@@ -1,0 +1,118 @@
+import { describe, expect, it } from 'vitest'
+import { Chess } from 'chess.js'
+import {
+  buildReview,
+  classByLoss,
+  countBookPlies,
+  hangingValue,
+  lineMotifs,
+  moveAccuracy,
+  winProb,
+  type PositionEval,
+} from './review'
+
+const ev = (cp: number, pv: string[] = [], mate?: number): PositionEval => ({
+  depth: 12,
+  lines: [mate !== undefined ? { mate, pv } : { cp, pv }],
+})
+
+describe('probabilidad de victoria', () => {
+  it('es simétrica y satura con mate', () => {
+    expect(winProb({ cp: 0 })).toBeCloseTo(0.5)
+    expect(winProb({ cp: 300 }) + winProb({ cp: -300 })).toBeCloseTo(1)
+    expect(winProb({ mate: 3 })).toBe(1)
+    expect(winProb({ mate: -1 })).toBe(0)
+  })
+  it('clasifica por pérdida y da precisión 100 sin pérdida', () => {
+    expect(classByLoss(0.01)).toBe('excellent')
+    expect(classByLoss(0.07)).toBe('inaccuracy')
+    expect(classByLoss(0.15)).toBe('mistake')
+    expect(classByLoss(0.4)).toBe('blunder')
+    expect(moveAccuracy(0)).toBeCloseTo(100, 0)
+    expect(moveAccuracy(0.3)).toBeLessThan(30)
+  })
+})
+
+describe('revisión de partida', () => {
+  // Mate del pastor: 3…Nf6?? permite Dxf7#.
+  const moves = ['e4', 'e5', 'Qh5', 'Nc6', 'Bc4', 'Nf6', 'Qxf7#']
+  const evals = [
+    ev(30, ['e2e4']),
+    ev(-30, ['e7e5']),
+    ev(20, ['d1h5']),
+    ev(-10, ['b8c6']),
+    ev(20, ['f1c4']),
+    ev(-20, ['g7g6', 'h5f3']),
+    ev(0, ['h5f7'], 1),
+    { lines: [], depth: 0 },
+  ]
+  const r = buildReview({ gameId: 'g', moves, evals, bookPlies: 2, result: '1-0' })
+
+  it('marca teoría, mejor jugada y error grave con mate permitido', () => {
+    expect(r.moves.map((m) => m.cls)).toEqual(['book', 'book', 'best', 'best', 'best', 'blunder', 'best'])
+    const bl = r.moves[5]
+    expect(bl.allowed).toContain('mate')
+    expect(bl.allowed).toContain('mateIn1')
+    expect(bl.explanation).toMatch(/Permites mate en 1/)
+    expect(bl.explanation).toMatch(/g6/)
+    expect(r.white.accuracy).toBeGreaterThan(r.black.accuracy)
+    expect(r.keyMoments).toContain(5)
+  })
+
+  it('detecta la oportunidad perdida tras un error del rival', () => {
+    const r2 = buildReview({
+      gameId: 'g2',
+      moves: ['e4', 'e5', 'Nf3', 'Nc6'],
+      evals: [ev(30, ['e2e4']), ev(-30, ['d7d5']), ev(600, ['d1h5']), ev(-30, ['b8c6']), ev(30, ['f1c4'])],
+      bookPlies: 0,
+    })
+    expect(r2.moves[1].cls).toBe('blunder')
+    expect(r2.moves[2].cls).toBe('miss')
+    expect(r2.moves[2].explanation).toMatch(/Oportunidad perdida/)
+  })
+
+  it('reconoce un sacrificio correcto como brillante', () => {
+    const r3 = buildReview({
+      gameId: 'g3',
+      startFen: '4k3/8/4p3/8/8/8/8/3QK3 w - - 0 1',
+      moves: ['Qd5'],
+      evals: [ev(200, ['d1d5']), ev(-200, ['e8f8'])],
+      bookPlies: 0,
+    })
+    expect(r3.moves[0].cls).toBe('brilliant')
+  })
+
+  it('apuros de tiempo con relojes', () => {
+    const r4 = buildReview({
+      gameId: 'g4',
+      moves: ['e4', 'e5', 'Nf3', 'Nc6'],
+      evals: [ev(30, ['e2e4']), ev(-30, ['e7e5']), ev(30, ['g1f3']), ev(-30, ['b8c6']), ev(30)],
+      bookPlies: 0,
+      clocks: [170, 100, 15, 90],
+      initialTime: 180,
+    })
+    expect(r4.moves[0].timeTrouble).toBe(false)
+    expect(r4.moves[2].clock).toBe(170)
+    expect(r4.moves.map((m) => m.clock)).toEqual([180, 180, 170, 100])
+  })
+})
+
+describe('motivos', () => {
+  it('ataque doble de caballo', () => {
+    // Cc7+ ataca rey y torre.
+    const m = lineMotifs('r3k3/8/8/1N6/8/8/8/4K3 w - - 0 1', ['b5c7', 'e8d7', 'c7a8'], { cp: 500 })
+    expect(m.themes).toContain('fork')
+    expect(m.gain).toBeGreaterThanOrEqual(5)
+  })
+  it('pieza colgada', () => {
+    const chess = new Chess('4k3/8/8/3n4/8/8/8/3RK3 w - - 0 1')
+    expect(hangingValue(chess, 'b').value).toBe(3)
+    expect(lineMotifs(chess.fen(), ['d1d5'], { cp: 300 }).themes).toContain('hangingPiece')
+  })
+  it('cuenta las jugadas de libro por posición', () => {
+    const chess = new Chess()
+    chess.move('e4')
+    const epd = chess.fen().split(' ').slice(0, 4).join(' ')
+    expect(countBookPlies(['e4', 'a6'], new Set([epd]))).toBe(1)
+  })
+})

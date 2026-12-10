@@ -34,7 +34,7 @@ export interface Remote {
 type Rec = Record<string, unknown>
 
 interface Spec {
-  name: 'profile' | 'cards' | 'repertoire' | 'lessons' | 'puzzleAttempts' | 'links' | 'settings'
+  name: 'profile' | 'cards' | 'repertoire' | 'lessons' | 'puzzleAttempts' | 'links' | 'settings' | 'mistakes'
   key(r: Rec): string
   /** Marca de tiempo (ms) de la última modificación local, para resolver conflictos. */
   stamp(r: Rec): number
@@ -66,6 +66,7 @@ export const SYNC_SPECS: Spec[] = [
   },
   { name: 'links', key: (r) => String(r.id), stamp: (r) => num(r.updatedAt) },
   { name: 'settings', key: (r) => String(r.key), stamp: (r) => num(r.updatedAt) },
+  { name: 'mistakes', key: (r) => String(r.id), stamp: (r) => num(r.createdAt) },
 ]
 
 /** JSON con claves ordenadas (los jsonb de Postgres no conservan el orden). */

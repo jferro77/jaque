@@ -1,5 +1,5 @@
 import { Chess } from 'chess.js'
-import { playUci, type Color } from './chess'
+import { playUci, type Color } from './chess.ts'
 
 /** Tupla tal como está en public/data/puzzles/rXXXX.json */
 export type PuzzleTuple = [id: string, fen: string, moves: string, rating: number, themes: string]

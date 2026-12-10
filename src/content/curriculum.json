@@ -1,0 +1,1740 @@
+[
+ {
+  "id": "N1-TAC-01",
+  "level": 1,
+  "pillar": "TAC",
+  "title": "¿Cuánto vale cada pieza?",
+  "themes": [
+   "hangingPiece",
+   "oneMove"
+  ]
+ },
+ {
+  "id": "N1-TAC-02",
+  "level": 1,
+  "pillar": "TAC",
+  "title": "Piezas colgadas: cazarlas y protegerlas",
+  "themes": [
+   "hangingPiece",
+   "oneMove"
+  ]
+ },
+ {
+  "id": "N1-TAC-03",
+  "level": 1,
+  "pillar": "TAC",
+  "title": "Jaque, mate y mate en 1",
+  "themes": [
+   "mateIn1",
+   "mate"
+  ]
+ },
+ {
+  "id": "N1-TAC-04",
+  "level": 1,
+  "pillar": "TAC",
+  "title": "El mate del pasillo",
+  "themes": [
+   "backRankMate",
+   "mateIn1"
+  ]
+ },
+ {
+  "id": "N1-TAC-05",
+  "level": 1,
+  "pillar": "TAC",
+  "title": "Ataque doble de dama y caballo",
+  "themes": [
+   "fork",
+   "short"
+  ]
+ },
+ {
+  "id": "N1-TAC-06",
+  "level": 1,
+  "pillar": "TAC",
+  "title": "Horquillas de peón y de rey",
+  "themes": [
+   "fork"
+  ]
+ },
+ {
+  "id": "N1-TAC-07",
+  "level": 1,
+  "pillar": "TAC",
+  "title": "Coronar el peón",
+  "themes": [
+   "promotion",
+   "advancedPawn"
+  ]
+ },
+ {
+  "id": "N1-TAC-08",
+  "level": 1,
+  "pillar": "TAC",
+  "title": "El punto débil f2/f7",
+  "themes": [
+   "attackingF2F7",
+   "mateIn1"
+  ]
+ },
+ {
+  "id": "N1-TAC-09",
+  "level": 1,
+  "pillar": "TAC",
+  "title": "La captura al paso",
+  "themes": [
+   "enPassant"
+  ]
+ },
+ {
+  "id": "N1-CAL-01",
+  "level": 1,
+  "pillar": "CAL",
+  "title": "¿Qué quiere mi rival?",
+  "themes": [
+   "hangingPiece",
+   "defensiveMove"
+  ]
+ },
+ {
+  "id": "N1-CAL-02",
+  "level": 1,
+  "pillar": "CAL",
+  "title": "Contar atacantes y defensores",
+  "themes": [
+   "hangingPiece"
+  ]
+ },
+ {
+  "id": "N1-CAL-03",
+  "level": 1,
+  "pillar": "CAL",
+  "title": "Jaques, capturas y amenazas",
+  "themes": [
+   "oneMove",
+   "mateIn1"
+  ]
+ },
+ {
+  "id": "N1-CAL-04",
+  "level": 1,
+  "pillar": "CAL",
+  "title": "Ver la respuesta del rival",
+  "themes": [
+   "short"
+  ]
+ },
+ {
+  "id": "N1-CAL-05",
+  "level": 1,
+  "pillar": "CAL",
+  "title": "Resolver sin mover las piezas",
+  "themes": [
+   "mateIn1"
+  ]
+ },
+ {
+  "id": "N1-CAL-06",
+  "level": 1,
+  "pillar": "CAL",
+  "title": "Parar un mate en 1",
+  "themes": [
+   "defensiveMove",
+   "mateIn1"
+  ]
+ },
+ {
+  "id": "N1-FIN-01",
+  "level": 1,
+  "pillar": "FIN",
+  "title": "El ahogado: cómo no regalar tablas",
+  "themes": [
+   "endgame"
+  ]
+ },
+ {
+  "id": "N1-FIN-02",
+  "level": 1,
+  "pillar": "FIN",
+  "title": "Mate de la escalera con dos piezas pesadas",
+  "themes": [
+   "mate",
+   "endgame"
+  ]
+ },
+ {
+  "id": "N1-FIN-03",
+  "level": 1,
+  "pillar": "FIN",
+  "title": "Rey y dama contra rey",
+  "themes": [
+   "queenEndgame",
+   "mate"
+  ]
+ },
+ {
+  "id": "N1-FIN-04",
+  "level": 1,
+  "pillar": "FIN",
+  "title": "Rey y torre contra rey",
+  "themes": [
+   "rookEndgame",
+   "mate"
+  ]
+ },
+ {
+  "id": "N1-FIN-05",
+  "level": 1,
+  "pillar": "FIN",
+  "title": "La regla del cuadrado",
+  "themes": [
+   "pawnEndgame",
+   "advancedPawn"
+  ]
+ },
+ {
+  "id": "N1-FIN-06",
+  "level": 1,
+  "pillar": "FIN",
+  "title": "Rey y peón contra rey: el rey delante",
+  "themes": [
+   "pawnEndgame"
+  ]
+ },
+ {
+  "id": "N1-EST-01",
+  "level": 1,
+  "pillar": "EST",
+  "title": "El centro manda",
+  "themes": []
+ },
+ {
+  "id": "N1-EST-02",
+  "level": 1,
+  "pillar": "EST",
+  "title": "Desarrollar todas las piezas",
+  "themes": []
+ },
+ {
+  "id": "N1-EST-03",
+  "level": 1,
+  "pillar": "EST",
+  "title": "El enroque y la seguridad del rey",
+  "themes": [
+   "castling"
+  ]
+ },
+ {
+  "id": "N1-EST-04",
+  "level": 1,
+  "pillar": "EST",
+  "title": "No saques la dama demasiado pronto",
+  "themes": []
+ },
+ {
+  "id": "N1-EST-05",
+  "level": 1,
+  "pillar": "EST",
+  "title": "Piezas activas y piezas pasivas",
+  "themes": []
+ },
+ {
+  "id": "N1-EST-06",
+  "level": 1,
+  "pillar": "EST",
+  "title": "Si vas ganando, cambia piezas",
+  "themes": []
+ },
+ {
+  "id": "N1-MED-01",
+  "level": 1,
+  "pillar": "MED",
+  "title": "Después de la apertura: conectar las torres",
+  "themes": []
+ },
+ {
+  "id": "N1-MED-02",
+  "level": 1,
+  "pillar": "MED",
+  "title": "Buscar objetivos: piezas sueltas y rey en el centro",
+  "themes": [
+   "hangingPiece",
+   "exposedKing"
+  ]
+ },
+ {
+  "id": "N1-MED-03",
+  "level": 1,
+  "pillar": "MED",
+  "title": "Castigar al rey sin enrocar",
+  "themes": [
+   "exposedKing",
+   "attackingF2F7"
+  ]
+ },
+ {
+  "id": "N1-MED-04",
+  "level": 1,
+  "pillar": "MED",
+  "title": "Torre en columna abierta",
+  "themes": []
+ },
+ {
+  "id": "N1-MED-05",
+  "level": 1,
+  "pillar": "MED",
+  "title": "Empujar el peón pasado",
+  "themes": [
+   "advancedPawn",
+   "promotion"
+  ]
+ },
+ {
+  "id": "N1-MED-06",
+  "level": 1,
+  "pillar": "MED",
+  "title": "Ganar con ventaja de material",
+  "themes": []
+ },
+ {
+  "id": "N1-ANA-01",
+  "level": 1,
+  "pillar": "ANA",
+  "title": "Guardar y repasar la partida",
+  "themes": []
+ },
+ {
+  "id": "N1-ANA-02",
+  "level": 1,
+  "pillar": "ANA",
+  "title": "Dos preguntas: ¿regalé algo? ¿perdí un mate?",
+  "themes": [
+   "hangingPiece",
+   "mateIn1"
+  ]
+ },
+ {
+  "id": "N1-ANA-03",
+  "level": 1,
+  "pillar": "ANA",
+  "title": "Tu error se convierte en puzzle",
+  "themes": []
+ },
+ {
+  "id": "N2-TAC-01",
+  "level": 2,
+  "pillar": "TAC",
+  "title": "Ataque doble con todas las piezas",
+  "themes": [
+   "fork"
+  ]
+ },
+ {
+  "id": "N2-TAC-02",
+  "level": 2,
+  "pillar": "TAC",
+  "title": "La clavada",
+  "themes": [
+   "pin"
+  ]
+ },
+ {
+  "id": "N2-TAC-03",
+  "level": 2,
+  "pillar": "TAC",
+  "title": "La enfilada",
+  "themes": [
+   "skewer"
+  ]
+ },
+ {
+  "id": "N2-TAC-04",
+  "level": 2,
+  "pillar": "TAC",
+  "title": "Ataque a la descubierta",
+  "themes": [
+   "discoveredAttack"
+  ]
+ },
+ {
+  "id": "N2-TAC-05",
+  "level": 2,
+  "pillar": "TAC",
+  "title": "Eliminar al defensor",
+  "themes": [
+   "capturingDefender"
+  ]
+ },
+ {
+  "id": "N2-TAC-06",
+  "level": 2,
+  "pillar": "TAC",
+  "title": "Pieza atrapada",
+  "themes": [
+   "trappedPiece"
+  ]
+ },
+ {
+  "id": "N2-TAC-07",
+  "level": 2,
+  "pillar": "TAC",
+  "title": "Patrones de mate I: ahogado, Anastasia y árabe",
+  "themes": [
+   "smotheredMate",
+   "anastasiaMate",
+   "arabianMate"
+  ]
+ },
+ {
+  "id": "N2-TAC-08",
+  "level": 2,
+  "pillar": "TAC",
+  "title": "Patrones de mate II: mate de la Ópera y mate de Morphy",
+  "themes": [
+   "operaMate",
+   "morphysMate",
+   "mateIn2"
+  ]
+ },
+ {
+  "id": "N2-TAC-09",
+  "level": 2,
+  "pillar": "TAC",
+  "title": "Defenderse de dobles ataques y clavadas",
+  "themes": [
+   "defensiveMove",
+   "fork",
+   "pin"
+  ]
+ },
+ {
+  "id": "N2-CAL-01",
+  "level": 2,
+  "pillar": "CAL",
+  "title": "La rutina antes de mover",
+  "themes": []
+ },
+ {
+  "id": "N2-CAL-02",
+  "level": 2,
+  "pillar": "CAL",
+  "title": "Mate en 2: jugada, respuesta, mate",
+  "themes": [
+   "mateIn2"
+  ]
+ },
+ {
+  "id": "N2-CAL-03",
+  "level": 2,
+  "pillar": "CAL",
+  "title": "Las jugadas forzantes primero",
+  "themes": [
+   "short",
+   "mateIn2"
+  ]
+ },
+ {
+  "id": "N2-CAL-04",
+  "level": 2,
+  "pillar": "CAL",
+  "title": "Contar una secuencia de cambios",
+  "themes": [
+   "capturingDefender"
+  ]
+ },
+ {
+  "id": "N2-CAL-05",
+  "level": 2,
+  "pillar": "CAL",
+  "title": "¿Qué responde el rival a mi táctica?",
+  "themes": [
+   "defensiveMove"
+  ]
+ },
+ {
+  "id": "N2-CAL-06",
+  "level": 2,
+  "pillar": "CAL",
+  "title": "Ejercicios de 2–4 medias jugadas a ciegas",
+  "themes": [
+   "short"
+  ]
+ },
+ {
+  "id": "N2-FIN-01",
+  "level": 2,
+  "pillar": "FIN",
+  "title": "La oposición directa",
+  "themes": [
+   "pawnEndgame"
+  ]
+ },
+ {
+  "id": "N2-FIN-02",
+  "level": 2,
+  "pillar": "FIN",
+  "title": "Casillas clave",
+  "themes": []
+ },
+ {
+  "id": "N2-FIN-03",
+  "level": 2,
+  "pillar": "FIN",
+  "title": "Oposición diagonal y regla de \"apartar al rey\"",
+  "themes": []
+ },
+ {
+  "id": "N2-FIN-04",
+  "level": 2,
+  "pillar": "FIN",
+  "title": "El peón de torre: tablas casi siempre",
+  "themes": []
+ },
+ {
+  "id": "N2-FIN-05",
+  "level": 2,
+  "pillar": "FIN",
+  "title": "Rey y dos peones contra rey",
+  "themes": []
+ },
+ {
+  "id": "N2-FIN-06",
+  "level": 2,
+  "pillar": "FIN",
+  "title": "Carreras de peones y coronar con jaque",
+  "themes": [
+   "pawnEndgame",
+   "promotion"
+  ]
+ },
+ {
+  "id": "N2-FIN-07",
+  "level": 2,
+  "pillar": "FIN",
+  "title": "Dama contra peón en séptima",
+  "themes": [
+   "queenEndgame"
+  ]
+ },
+ {
+  "id": "N2-FIN-08",
+  "level": 2,
+  "pillar": "FIN",
+  "title": "La idea de Réti: dos objetivos a la vez",
+  "themes": [
+   "pawnEndgame"
+  ]
+ },
+ {
+  "id": "N2-EST-01",
+  "level": 2,
+  "pillar": "EST",
+  "title": "Columnas abiertas y semiabiertas",
+  "themes": []
+ },
+ {
+  "id": "N2-EST-02",
+  "level": 2,
+  "pillar": "EST",
+  "title": "La séptima fila",
+  "themes": []
+ },
+ {
+  "id": "N2-EST-03",
+  "level": 2,
+  "pillar": "EST",
+  "title": "Pieza buena y pieza mala",
+  "themes": []
+ },
+ {
+  "id": "N2-EST-04",
+  "level": 2,
+  "pillar": "EST",
+  "title": "Peones aislados, doblados y retrasados",
+  "themes": []
+ },
+ {
+  "id": "N2-EST-05",
+  "level": 2,
+  "pillar": "EST",
+  "title": "El peón pasado como ventaja",
+  "themes": []
+ },
+ {
+  "id": "N2-EST-06",
+  "level": 2,
+  "pillar": "EST",
+  "title": "Cambiar con criterio",
+  "themes": []
+ },
+ {
+  "id": "N2-EST-07",
+  "level": 2,
+  "pillar": "EST",
+  "title": "Casillas débiles cerca del rey",
+  "themes": [
+   "kingsideAttack"
+  ]
+ },
+ {
+  "id": "N2-MED-01",
+  "level": 2,
+  "pillar": "MED",
+  "title": "Desarrollo, clavada y sacrificio: la partida de la Ópera",
+  "themes": [
+   "operaMate",
+   "pin"
+  ]
+ },
+ {
+  "id": "N2-MED-02",
+  "level": 2,
+  "pillar": "MED",
+  "title": "El plan de la Italiana lenta",
+  "themes": []
+ },
+ {
+  "id": "N2-MED-03",
+  "level": 2,
+  "pillar": "MED",
+  "title": "Doblar torres y entrar",
+  "themes": []
+ },
+ {
+  "id": "N2-MED-04",
+  "level": 2,
+  "pillar": "MED",
+  "title": "Dama y caballo contra el rey",
+  "themes": [
+   "kingsideAttack",
+   "mateIn2"
+  ]
+ },
+ {
+  "id": "N2-MED-05",
+  "level": 2,
+  "pillar": "MED",
+  "title": "Atacar un peón débil",
+  "themes": []
+ },
+ {
+  "id": "N2-MED-06",
+  "level": 2,
+  "pillar": "MED",
+  "title": "Convertir una pieza de ventaja",
+  "themes": []
+ },
+ {
+  "id": "N2-ANA-01",
+  "level": 2,
+  "pillar": "ANA",
+  "title": "Error, error grave y oportunidad perdida",
+  "themes": []
+ },
+ {
+  "id": "N2-ANA-02",
+  "level": 2,
+  "pillar": "ANA",
+  "title": "¿Lo habría evitado la rutina?",
+  "themes": []
+ },
+ {
+  "id": "N2-ANA-03",
+  "level": 2,
+  "pillar": "ANA",
+  "title": "¿En qué fase fallo?",
+  "themes": []
+ },
+ {
+  "id": "N2-ANA-04",
+  "level": 2,
+  "pillar": "ANA",
+  "title": "Aprender de los errores paso a paso",
+  "themes": []
+ },
+ {
+  "id": "N3-TAC-01",
+  "level": 3,
+  "pillar": "TAC",
+  "title": "Jaque a la descubierta",
+  "themes": [
+   "discoveredCheck"
+  ]
+ },
+ {
+  "id": "N3-TAC-02",
+  "level": 3,
+  "pillar": "TAC",
+  "title": "Jaque doble",
+  "themes": [
+   "doubleCheck"
+  ]
+ },
+ {
+  "id": "N3-TAC-03",
+  "level": 3,
+  "pillar": "TAC",
+  "title": "Desviación",
+  "themes": [
+   "deflection"
+  ]
+ },
+ {
+  "id": "N3-TAC-04",
+  "level": 3,
+  "pillar": "TAC",
+  "title": "Atracción (el \"imán\")",
+  "themes": [
+   "attraction",
+   "exposedKing"
+  ]
+ },
+ {
+  "id": "N3-TAC-05",
+  "level": 3,
+  "pillar": "TAC",
+  "title": "Rayos X",
+  "themes": [
+   "xRayAttack"
+  ]
+ },
+ {
+  "id": "N3-TAC-06",
+  "level": 3,
+  "pillar": "TAC",
+  "title": "Tácticas de séptima fila y peón avanzado",
+  "themes": [
+   "advancedPawn",
+   "promotion"
+  ]
+ },
+ {
+  "id": "N3-TAC-07",
+  "level": 3,
+  "pillar": "TAC",
+  "title": "Patrones de mate III: Boden, gancho, cola de milano y charreteras",
+  "themes": [
+   "bodenMate",
+   "hookMate",
+   "dovetailMate",
+   "epauletteMate",
+   "mateIn3"
+  ]
+ },
+ {
+  "id": "N3-TAC-08",
+  "level": 3,
+  "pillar": "TAC",
+  "title": "Defensa táctica",
+  "themes": [
+   "defensiveMove",
+   "long"
+  ]
+ },
+ {
+  "id": "N3-TAC-09",
+  "level": 3,
+  "pillar": "TAC",
+  "title": "Bloque mixto sin etiquetas",
+  "themes": [
+   "long"
+  ]
+ },
+ {
+  "id": "N3-CAL-01",
+  "level": 3,
+  "pillar": "CAL",
+  "title": "Jugadas candidatas",
+  "themes": []
+ },
+ {
+  "id": "N3-CAL-02",
+  "level": 3,
+  "pillar": "CAL",
+  "title": "El árbol de variantes",
+  "themes": []
+ },
+ {
+  "id": "N3-CAL-03",
+  "level": 3,
+  "pillar": "CAL",
+  "title": "Prioridades al calcular",
+  "themes": []
+ },
+ {
+  "id": "N3-CAL-04",
+  "level": 3,
+  "pillar": "CAL",
+  "title": "Ver la posición final",
+  "themes": []
+ },
+ {
+  "id": "N3-CAL-05",
+  "level": 3,
+  "pillar": "CAL",
+  "title": "Los recursos del defensor",
+  "themes": [
+   "defensiveMove"
+  ]
+ },
+ {
+  "id": "N3-CAL-06",
+  "level": 3,
+  "pillar": "CAL",
+  "title": "Mate en 3 sin mover piezas",
+  "themes": [
+   "mateIn3"
+  ]
+ },
+ {
+  "id": "N3-CAL-07",
+  "level": 3,
+  "pillar": "CAL",
+  "title": "Ciclo Woodpecker I",
+  "themes": []
+ },
+ {
+  "id": "N3-FIN-01",
+  "level": 3,
+  "pillar": "FIN",
+  "title": "Oposición a distancia",
+  "themes": [
+   "pawnEndgame"
+  ]
+ },
+ {
+  "id": "N3-FIN-02",
+  "level": 3,
+  "pillar": "FIN",
+  "title": "Triangulación",
+  "themes": [
+   "zugzwang",
+   "pawnEndgame"
+  ]
+ },
+ {
+  "id": "N3-FIN-03",
+  "level": 3,
+  "pillar": "FIN",
+  "title": "Pasado alejado y pasado protegido",
+  "themes": []
+ },
+ {
+  "id": "N3-FIN-04",
+  "level": 3,
+  "pillar": "FIN",
+  "title": "La ruptura de peones",
+  "themes": [
+   "pawnEndgame",
+   "advancedPawn"
+  ]
+ },
+ {
+  "id": "N3-FIN-05",
+  "level": 3,
+  "pillar": "FIN",
+  "title": "Caballo o alfil contra peón",
+  "themes": [
+   "knightEndgame",
+   "bishopEndgame"
+  ]
+ },
+ {
+  "id": "N3-FIN-06",
+  "level": 3,
+  "pillar": "FIN",
+  "title": "Peón de torre y alfil del color equivocado",
+  "themes": []
+ },
+ {
+  "id": "N3-FIN-07",
+  "level": 3,
+  "pillar": "FIN",
+  "title": "Torre contra peón",
+  "themes": [
+   "rookEndgame"
+  ]
+ },
+ {
+  "id": "N3-FIN-08",
+  "level": 3,
+  "pillar": "FIN",
+  "title": "La posición de Lucena: construir el puente",
+  "themes": [
+   "rookEndgame"
+  ]
+ },
+ {
+  "id": "N3-FIN-09",
+  "level": 3,
+  "pillar": "FIN",
+  "title": "La posición de Philidor: defensa en tercera fila",
+  "themes": [
+   "rookEndgame"
+  ]
+ },
+ {
+  "id": "N3-FIN-10",
+  "level": 3,
+  "pillar": "FIN",
+  "title": "Torre activa y torre detrás del pasado",
+  "themes": []
+ },
+ {
+  "id": "N3-EST-01",
+  "level": 3,
+  "pillar": "EST",
+  "title": "Desequilibrios: leer la posición",
+  "themes": []
+ },
+ {
+  "id": "N3-EST-02",
+  "level": 3,
+  "pillar": "EST",
+  "title": "Puestos avanzados",
+  "themes": []
+ },
+ {
+  "id": "N3-EST-03",
+  "level": 3,
+  "pillar": "EST",
+  "title": "Alfil bueno y alfil malo",
+  "themes": []
+ },
+ {
+  "id": "N3-EST-04",
+  "level": 3,
+  "pillar": "EST",
+  "title": "Casillas débiles y complejos de color",
+  "themes": []
+ },
+ {
+  "id": "N3-EST-05",
+  "level": 3,
+  "pillar": "EST",
+  "title": "Cadenas de peones: atacar la base",
+  "themes": []
+ },
+ {
+  "id": "N3-EST-06",
+  "level": 3,
+  "pillar": "EST",
+  "title": "Bloquear un peón pasado",
+  "themes": []
+ },
+ {
+  "id": "N3-EST-07",
+  "level": 3,
+  "pillar": "EST",
+  "title": "Ventaja de espacio",
+  "themes": []
+ },
+ {
+  "id": "N3-EST-08",
+  "level": 3,
+  "pillar": "EST",
+  "title": "Pareja de alfiles",
+  "themes": []
+ },
+ {
+  "id": "N3-EST-09",
+  "level": 3,
+  "pillar": "EST",
+  "title": "El peón aislado de dama (introducción)",
+  "themes": []
+ },
+ {
+  "id": "N3-MED-01",
+  "level": 3,
+  "pillar": "MED",
+  "title": "El sacrificio griego (Bxh7+)",
+  "themes": [
+   "sacrifice",
+   "kingsideAttack"
+  ]
+ },
+ {
+  "id": "N3-MED-02",
+  "level": 3,
+  "pillar": "MED",
+  "title": "El doble sacrificio de alfiles",
+  "themes": [
+   "sacrifice",
+   "kingsideAttack"
+  ]
+ },
+ {
+  "id": "N3-MED-03",
+  "level": 3,
+  "pillar": "MED",
+  "title": "Bloqueo y zugzwang en el medio juego",
+  "themes": [
+   "zugzwang"
+  ]
+ },
+ {
+  "id": "N3-MED-04",
+  "level": 3,
+  "pillar": "MED",
+  "title": "Planes del Pianissimo",
+  "themes": []
+ },
+ {
+  "id": "N3-MED-05",
+  "level": 3,
+  "pillar": "MED",
+  "title": "Planes de la Caro-Kann Clásica",
+  "themes": []
+ },
+ {
+  "id": "N3-MED-06",
+  "level": 3,
+  "pillar": "MED",
+  "title": "El ataque de minorías (introducción)",
+  "themes": []
+ },
+ {
+  "id": "N3-MED-07",
+  "level": 3,
+  "pillar": "MED",
+  "title": "Cómo piensa un maestro",
+  "themes": []
+ },
+ {
+  "id": "N3-ANA-01",
+  "level": 3,
+  "pillar": "ANA",
+  "title": "Primero tú, luego el motor",
+  "themes": []
+ },
+ {
+  "id": "N3-ANA-02",
+  "level": 3,
+  "pillar": "ANA",
+  "title": "Encontrar el momento crítico",
+  "themes": []
+ },
+ {
+  "id": "N3-ANA-03",
+  "level": 3,
+  "pillar": "ANA",
+  "title": "¿Por qué me equivoqué?",
+  "themes": []
+ },
+ {
+  "id": "N3-ANA-04",
+  "level": 3,
+  "pillar": "ANA",
+  "title": "Compararme con mi repertorio",
+  "themes": []
+ },
+ {
+  "id": "N3-ANA-05",
+  "level": 3,
+  "pillar": "ANA",
+  "title": "Mazo personal etiquetado",
+  "themes": []
+ },
+ {
+  "id": "N4-TAC-01",
+  "level": 4,
+  "pillar": "TAC",
+  "title": "Interferencia",
+  "themes": [
+   "interference"
+  ]
+ },
+ {
+  "id": "N4-TAC-02",
+  "level": 4,
+  "pillar": "TAC",
+  "title": "Despeje de líneas y casillas",
+  "themes": [
+   "clearance"
+  ]
+ },
+ {
+  "id": "N4-TAC-03",
+  "level": 4,
+  "pillar": "TAC",
+  "title": "La jugada intermedia",
+  "themes": [
+   "intermezzo"
+  ]
+ },
+ {
+  "id": "N4-TAC-04",
+  "level": 4,
+  "pillar": "TAC",
+  "title": "Jugadas tranquilas en combinaciones",
+  "themes": [
+   "quietMove"
+  ]
+ },
+ {
+  "id": "N4-TAC-05",
+  "level": 4,
+  "pillar": "TAC",
+  "title": "El molino",
+  "themes": [
+   "discoveredCheck"
+  ]
+ },
+ {
+  "id": "N4-TAC-06",
+  "level": 4,
+  "pillar": "TAC",
+  "title": "Coronación menor",
+  "themes": [
+   "underPromotion"
+  ]
+ },
+ {
+  "id": "N4-TAC-07",
+  "level": 4,
+  "pillar": "TAC",
+  "title": "Ruptura y carrera de peones",
+  "themes": [
+   "pawnEndgame",
+   "advancedPawn"
+  ]
+ },
+ {
+  "id": "N4-TAC-08",
+  "level": 4,
+  "pillar": "TAC",
+  "title": "Zugzwang táctico",
+  "themes": [
+   "zugzwang"
+  ]
+ },
+ {
+  "id": "N4-TAC-09",
+  "level": 4,
+  "pillar": "TAC",
+  "title": "Salvar la partida: tácticas defensivas hacia la igualdad",
+  "themes": [
+   "equality",
+   "defensiveMove"
+  ]
+ },
+ {
+  "id": "N4-TAC-10",
+  "level": 4,
+  "pillar": "TAC",
+  "title": "Combinaciones largas",
+  "themes": [
+   "veryLong",
+   "mateIn4",
+   "sacrifice"
+  ]
+ },
+ {
+  "id": "N4-CAL-01",
+  "level": 4,
+  "pillar": "CAL",
+  "title": "Comparar posiciones finales",
+  "themes": []
+ },
+ {
+  "id": "N4-CAL-02",
+  "level": 4,
+  "pillar": "CAL",
+  "title": "Eliminación",
+  "themes": []
+ },
+ {
+  "id": "N4-CAL-03",
+  "level": 4,
+  "pillar": "CAL",
+  "title": "Intermedias dentro del cálculo",
+  "themes": [
+   "intermezzo"
+  ]
+ },
+ {
+  "id": "N4-CAL-04",
+  "level": 4,
+  "pillar": "CAL",
+  "title": "Profilaxis: ¿qué quiere el rival?",
+  "themes": []
+ },
+ {
+  "id": "N4-CAL-05",
+  "level": 4,
+  "pillar": "CAL",
+  "title": "La mejor defensa del rival",
+  "themes": []
+ },
+ {
+  "id": "N4-CAL-06",
+  "level": 4,
+  "pillar": "CAL",
+  "title": "Cálculo largo en un final",
+  "themes": [
+   "veryLong"
+  ]
+ },
+ {
+  "id": "N4-CAL-07",
+  "level": 4,
+  "pillar": "CAL",
+  "title": "Ejercicios con reloj de 20–30 minutos",
+  "themes": []
+ },
+ {
+  "id": "N4-CAL-08",
+  "level": 4,
+  "pillar": "CAL",
+  "title": "Ciclo Woodpecker II",
+  "themes": []
+ },
+ {
+  "id": "N4-FIN-01",
+  "level": 4,
+  "pillar": "FIN",
+  "title": "Alfiles de distinto color: bloqueo y fortaleza",
+  "themes": [
+   "bishopEndgame"
+  ]
+ },
+ {
+  "id": "N4-FIN-02",
+  "level": 4,
+  "pillar": "FIN",
+  "title": "Alfiles del mismo color con peón",
+  "themes": []
+ },
+ {
+  "id": "N4-FIN-03",
+  "level": 4,
+  "pillar": "FIN",
+  "title": "Alfil contra caballo con peones",
+  "themes": [
+   "bishopEndgame",
+   "knightEndgame"
+  ]
+ },
+ {
+  "id": "N4-FIN-04",
+  "level": 4,
+  "pillar": "FIN",
+  "title": "Torre y dos peones contra torre",
+  "themes": [
+   "rookEndgame"
+  ]
+ },
+ {
+  "id": "N4-FIN-05",
+  "level": 4,
+  "pillar": "FIN",
+  "title": "Posición de Vančura",
+  "themes": []
+ },
+ {
+  "id": "N4-FIN-06",
+  "level": 4,
+  "pillar": "FIN",
+  "title": "Defensa desde el lado corto",
+  "themes": []
+ },
+ {
+  "id": "N4-FIN-07",
+  "level": 4,
+  "pillar": "FIN",
+  "title": "Dama contra peón: teoría completa",
+  "themes": [
+   "queenEndgame"
+  ]
+ },
+ {
+  "id": "N4-FIN-08",
+  "level": 4,
+  "pillar": "FIN",
+  "title": "Dama contra torre",
+  "themes": []
+ },
+ {
+  "id": "N4-FIN-09",
+  "level": 4,
+  "pillar": "FIN",
+  "title": "Mate con alfil y caballo",
+  "themes": []
+ },
+ {
+  "id": "N4-FIN-10",
+  "level": 4,
+  "pillar": "FIN",
+  "title": "Casillas minadas y casillas correspondientes (introducción)",
+  "themes": [
+   "pawnEndgame",
+   "zugzwang"
+  ]
+ },
+ {
+  "id": "N4-EST-01",
+  "level": 4,
+  "pillar": "EST",
+  "title": "El peón aislado de dama a fondo",
+  "themes": []
+ },
+ {
+  "id": "N4-EST-02",
+  "level": 4,
+  "pillar": "EST",
+  "title": "Peones colgantes",
+  "themes": []
+ },
+ {
+  "id": "N4-EST-03",
+  "level": 4,
+  "pillar": "EST",
+  "title": "Estructura Carlsbad",
+  "themes": []
+ },
+ {
+  "id": "N4-EST-04",
+  "level": 4,
+  "pillar": "EST",
+  "title": "Estructura Caro-Eslava",
+  "themes": []
+ },
+ {
+  "id": "N4-EST-05",
+  "level": 4,
+  "pillar": "EST",
+  "title": "Cadena francesa",
+  "themes": []
+ },
+ {
+  "id": "N4-EST-06",
+  "level": 4,
+  "pillar": "EST",
+  "title": "Estructuras sicilianas: Scheveningen y Dragón",
+  "themes": []
+ },
+ {
+  "id": "N4-EST-07",
+  "level": 4,
+  "pillar": "EST",
+  "title": "Maroczy, India de Rey y Stonewall",
+  "themes": []
+ },
+ {
+  "id": "N4-EST-08",
+  "level": 4,
+  "pillar": "EST",
+  "title": "Profilaxis y sobreprotección",
+  "themes": []
+ },
+ {
+  "id": "N4-EST-09",
+  "level": 4,
+  "pillar": "EST",
+  "title": "El principio de las dos debilidades",
+  "themes": []
+ },
+ {
+  "id": "N4-EST-10",
+  "level": 4,
+  "pillar": "EST",
+  "title": "Cambiar la estructura",
+  "themes": []
+ },
+ {
+  "id": "N4-MED-01",
+  "level": 4,
+  "pillar": "MED",
+  "title": "Ataque de minorías completo",
+  "themes": []
+ },
+ {
+  "id": "N4-MED-02",
+  "level": 4,
+  "pillar": "MED",
+  "title": "Enroques opuestos: carrera de peones",
+  "themes": [
+   "kingsideAttack",
+   "queensideAttack"
+  ]
+ },
+ {
+  "id": "N4-MED-03",
+  "level": 4,
+  "pillar": "MED",
+  "title": "Romper la cadena francesa",
+  "themes": []
+ },
+ {
+  "id": "N4-MED-04",
+  "level": 4,
+  "pillar": "MED",
+  "title": "Atacar con el aislado",
+  "themes": []
+ },
+ {
+  "id": "N4-MED-05",
+  "level": 4,
+  "pillar": "MED",
+  "title": "Jugar contra el aislado",
+  "themes": []
+ },
+ {
+  "id": "N4-MED-06",
+  "level": 4,
+  "pillar": "MED",
+  "title": "Pasar al final correcto",
+  "themes": []
+ },
+ {
+  "id": "N4-MED-07",
+  "level": 4,
+  "pillar": "MED",
+  "title": "Defensa activa",
+  "themes": [
+   "defensiveMove",
+   "equality"
+  ]
+ },
+ {
+  "id": "N4-MED-08",
+  "level": 4,
+  "pillar": "MED",
+  "title": "Maniobras de la Española cerrada",
+  "themes": []
+ },
+ {
+  "id": "N4-ANA-01",
+  "level": 4,
+  "pillar": "ANA",
+  "title": "Patrones en 10–20 partidas",
+  "themes": []
+ },
+ {
+  "id": "N4-ANA-02",
+  "level": 4,
+  "pillar": "ANA",
+  "title": "Seis áreas de diagnóstico",
+  "themes": []
+ },
+ {
+  "id": "N4-ANA-03",
+  "level": 4,
+  "pillar": "ANA",
+  "title": "Mi fichero de aperturas",
+  "themes": []
+ },
+ {
+  "id": "N4-ANA-04",
+  "level": 4,
+  "pillar": "ANA",
+  "title": "Mi fichero de finales",
+  "themes": []
+ },
+ {
+  "id": "N4-ANA-05",
+  "level": 4,
+  "pillar": "ANA",
+  "title": "Apuros de tiempo",
+  "themes": []
+ },
+ {
+  "id": "N5-TAC-01",
+  "level": 5,
+  "pillar": "TAC",
+  "title": "Mezcla de partidas de maestros",
+  "themes": [
+   "master",
+   "superGM"
+  ]
+ },
+ {
+  "id": "N5-TAC-02",
+  "level": 5,
+  "pillar": "TAC",
+  "title": "Mates largos",
+  "themes": [
+   "mateIn5",
+   "veryLong"
+  ]
+ },
+ {
+  "id": "N5-TAC-03",
+  "level": 5,
+  "pillar": "TAC",
+  "title": "Patrones de mate raros",
+  "themes": [
+   "vukovicMate",
+   "killBoxMate",
+   "triangleMate",
+   "balestraMate",
+   "blindSwineMate",
+   "swallowstailMate",
+   "pillsburysMate",
+   "cornerMate",
+   "doubleBishopMate"
+  ]
+ },
+ {
+  "id": "N5-TAC-04",
+  "level": 5,
+  "pillar": "TAC",
+  "title": "Defensa táctica de alto nivel",
+  "themes": [
+   "defensiveMove",
+   "equality"
+  ]
+ },
+ {
+  "id": "N5-TAC-05",
+  "level": 5,
+  "pillar": "TAC",
+  "title": "Combinaciones en el final",
+  "themes": [
+   "endgame",
+   "underPromotion",
+   "zugzwang"
+  ]
+ },
+ {
+  "id": "N5-TAC-06",
+  "level": 5,
+  "pillar": "TAC",
+  "title": "Sacrificios posicionales",
+  "themes": [
+   "sacrifice",
+   "advantage"
+  ]
+ },
+ {
+  "id": "N5-TAC-07",
+  "level": 5,
+  "pillar": "TAC",
+  "title": "Ciclo Woodpecker de maestría",
+  "themes": []
+ },
+ {
+  "id": "N5-CAL-01",
+  "level": 5,
+  "pillar": "CAL",
+  "title": "Imaginación",
+  "themes": []
+ },
+ {
+  "id": "N5-CAL-02",
+  "level": 5,
+  "pillar": "CAL",
+  "title": "Trampas al calcular",
+  "themes": []
+ },
+ {
+  "id": "N5-CAL-03",
+  "level": 5,
+  "pillar": "CAL",
+  "title": "Posiciones difíciles",
+  "themes": []
+ },
+ {
+  "id": "N5-CAL-04",
+  "level": 5,
+  "pillar": "CAL",
+  "title": "Calcular desde la posición inicial",
+  "themes": []
+ },
+ {
+  "id": "N5-CAL-05",
+  "level": 5,
+  "pillar": "CAL",
+  "title": "Pruebas por rating",
+  "themes": []
+ },
+ {
+  "id": "N5-CAL-06",
+  "level": 5,
+  "pillar": "CAL",
+  "title": "Intuición frente a cálculo",
+  "themes": []
+ },
+ {
+  "id": "N5-FIN-01",
+  "level": 5,
+  "pillar": "FIN",
+  "title": "Casillas correspondientes",
+  "themes": [
+   "pawnEndgame"
+  ]
+ },
+ {
+  "id": "N5-FIN-02",
+  "level": 5,
+  "pillar": "FIN",
+  "title": "Torres con tres contra cuatro en el mismo flanco",
+  "themes": [
+   "rookEndgame"
+  ]
+ },
+ {
+  "id": "N5-FIN-03",
+  "level": 5,
+  "pillar": "FIN",
+  "title": "Torre contra alfil y torre contra caballo",
+  "themes": []
+ },
+ {
+  "id": "N5-FIN-04",
+  "level": 5,
+  "pillar": "FIN",
+  "title": "Dama y peón contra dama",
+  "themes": [
+   "queenEndgame"
+  ]
+ },
+ {
+  "id": "N5-FIN-05",
+  "level": 5,
+  "pillar": "FIN",
+  "title": "Fortalezas",
+  "themes": []
+ },
+ {
+  "id": "N5-FIN-06",
+  "level": 5,
+  "pillar": "FIN",
+  "title": "Los principios del maestro",
+  "themes": []
+ },
+ {
+  "id": "N5-FIN-07",
+  "level": 5,
+  "pillar": "FIN",
+  "title": "Selección del Manual de Dvoretsky",
+  "themes": []
+ },
+ {
+  "id": "N5-EST-01",
+  "level": 5,
+  "pillar": "EST",
+  "title": "El erizo",
+  "themes": []
+ },
+ {
+  "id": "N5-EST-02",
+  "level": 5,
+  "pillar": "EST",
+  "title": "Estructuras Benoni",
+  "themes": []
+ },
+ {
+  "id": "N5-EST-03",
+  "level": 5,
+  "pillar": "EST",
+  "title": "Profilaxis avanzada",
+  "themes": []
+ },
+ {
+  "id": "N5-EST-04",
+  "level": 5,
+  "pillar": "EST",
+  "title": "Factores estáticos y dinámicos",
+  "themes": []
+ },
+ {
+  "id": "N5-EST-05",
+  "level": 5,
+  "pillar": "EST",
+  "title": "Transformar ventajas",
+  "themes": []
+ },
+ {
+  "id": "N5-EST-06",
+  "level": 5,
+  "pillar": "EST",
+  "title": "Sacrificio de calidad posicional",
+  "themes": []
+ },
+ {
+  "id": "N5-EST-07",
+  "level": 5,
+  "pillar": "EST",
+  "title": "Decidir los cambios",
+  "themes": []
+ },
+ {
+  "id": "N5-MED-01",
+  "level": 5,
+  "pillar": "MED",
+  "title": "Ataques de la Najdorf y del Dragón",
+  "themes": []
+ },
+ {
+  "id": "N5-MED-02",
+  "level": 5,
+  "pillar": "MED",
+  "title": "India de Rey: ataque frente a flanco de dama",
+  "themes": []
+ },
+ {
+  "id": "N5-MED-03",
+  "level": 5,
+  "pillar": "MED",
+  "title": "Presión catalana",
+  "themes": []
+ },
+ {
+  "id": "N5-MED-04",
+  "level": 5,
+  "pillar": "MED",
+  "title": "Maniobra en posiciones cerradas",
+  "themes": []
+ },
+ {
+  "id": "N5-MED-05",
+  "level": 5,
+  "pillar": "MED",
+  "title": "Convertir posiciones mejores",
+  "themes": []
+ },
+ {
+  "id": "N5-MED-06",
+  "level": 5,
+  "pillar": "MED",
+  "title": "Defensa de posiciones inferiores",
+  "themes": []
+ },
+ {
+  "id": "N5-ANA-01",
+  "level": 5,
+  "pillar": "ANA",
+  "title": "Anotación profunda",
+  "themes": []
+ },
+ {
+  "id": "N5-ANA-02",
+  "level": 5,
+  "pillar": "ANA",
+  "title": "Plan de entrenamiento por debilidades",
+  "themes": []
+ },
+ {
+  "id": "N5-ANA-03",
+  "level": 5,
+  "pillar": "ANA",
+  "title": "Posiciones ganadas que se perdieron",
+  "themes": []
+ },
+ {
+  "id": "N5-ANA-04",
+  "level": 5,
+  "pillar": "ANA",
+  "title": "Preparar al rival",
+  "themes": []
+ },
+ {
+  "id": "N5-ANA-05",
+  "level": 5,
+  "pillar": "ANA",
+  "title": "Base de posiciones críticas",
+  "themes": []
+ }
+]

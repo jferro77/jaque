@@ -1,0 +1,173 @@
+import { useCallback, useEffect, useState } from 'react'
+import { Chess } from 'chess.js'
+import Board from '../board/Board'
+import { playUci, uciLineToSan } from '../../lib/chess'
+import { db, dueCards, gradeCard, type MistakePuzzle } from '../../lib/db'
+import { sanToSpanish } from '../../lib/openings'
+import { acceptableAlternative, CLASS_INFO, type Score } from '../../lib/review'
+import { gradeFromResult, Rating } from '../../lib/srs'
+import { getEngine } from '../engine/engine'
+import MoveBadge from './MoveBadge'
+
+type Status = 'loading' | 'play' | 'checking' | 'solved' | 'failed' | 'empty'
+
+const neg = (s: Score): Score => ({ cp: s.cp !== undefined ? -s.cp : undefined, mate: s.mate !== undefined ? -s.mate : undefined })
+
+/**
+ * "Reintentar errores": tus errores graves y oportunidades perdidas como puzzles con repaso FSRS.
+ * Vale la mejor jugada o cualquier otra que el motor considere casi igual de buena.
+ */
+export default function MistakeTrainer({ gameId, onOpenGame }: { gameId?: string; onOpenGame: (gameId: string, ply: number) => void }) {
+  const [queue, setQueue] = useState<MistakePuzzle[]>([])
+  const [p, setP] = useState<MistakePuzzle | null>(null)
+  const [fen, setFen] = useState('')
+  const [lastMove, setLastMove] = useState<string>()
+  const [status, setStatus] = useState<Status>('loading')
+  const [msg, setMsg] = useState('')
+  const [hint, setHint] = useState(false)
+  const [started, setStarted] = useState(0)
+  const [, setTick] = useState(0)
+
+  const load = useCallback(async () => {
+    let list: MistakePuzzle[]
+    if (gameId) list = await db.mistakes.where('gameId').equals(gameId).sortBy('ply')
+    else {
+      const due = await dueCards('mistake')
+      list = (await db.mistakes.bulkGet(due.map((c) => c.ref))).filter((x): x is MistakePuzzle => !!x)
+    }
+    setQueue(list)
+    return list
+  }, [gameId])
+
+  const start = useCallback((x: MistakePuzzle | undefined) => {
+    setHint(false)
+    setMsg('')
+    if (!x) {
+      setP(null)
+      setStatus('empty')
+      return
+    }
+    setP(x)
+    setFen(x.fen)
+    setLastMove(undefined)
+    setStatus('play')
+    setStarted(Date.now())
+  }, [])
+
+  useEffect(() => {
+    load().then((l) => start(l[0]))
+  }, [load, start])
+
+  async function finish(correct: boolean) {
+    if (!p) return
+    const grade = correct ? gradeFromResult({ correct, hinted: hint, ms: Date.now() - started }) : Rating.Again
+    await gradeCard('mistake', `mistake:${p.id}`, p.id, grade)
+  }
+
+  async function onMove(uci: string) {
+    if (!p || status !== 'play') return
+    const after = new Chess(p.fen)
+    if (!playUci(after, uci)) return
+    let ok = uci === p.best || after.isCheckmate()
+    if (!ok && uci !== p.played) {
+      setStatus('checking')
+      setMsg('Comprobando con el motor…')
+      const engine = getEngine()
+      const best = await engine.lines(p.fen, 12, 1)
+      const alt = await engine.lines(after.fen(), 12, 1)
+      ok = !!best.lines[0] && !!alt.lines[0] && acceptableAlternative(best.lines[0], neg(alt.lines[0]))
+    }
+    setFen(after.fen())
+    setLastMove(uci)
+    if (ok) {
+      setStatus('solved')
+      setMsg(uci === p.best ? '¡Correcto! Esa es la mejor jugada.' : '¡Bien! Es tan buena como la del motor.')
+      finish(true)
+    } else {
+      setStatus('failed')
+      setMsg(uci === p.played ? 'Es lo que jugaste en la partida: sigue siendo un error.' : 'No es suficiente. Mira la solución.')
+      finish(false)
+    }
+    setTick((t) => t + 1)
+  }
+
+  function next() {
+    const rest = queue.filter((x) => x.id !== p?.id)
+    setQueue(rest)
+    start(rest[0])
+  }
+
+  if (status === 'empty' || (!p && status !== 'loading'))
+    return (
+      <p className="rounded bg-gray-800 p-4 text-gray-300">
+        {gameId ? 'Esta partida no tiene errores graves ni oportunidades perdidas tuyas.' : 'No tienes errores pendientes de repaso. ¡Buen trabajo!'}
+      </p>
+    )
+  if (!p) return <p className="text-gray-400">Cargando…</p>
+
+  const done = status === 'solved' || status === 'failed'
+  let solution = ''
+  try {
+    solution = uciLineToSan(p.fen, p.bestPv.slice(0, 5)).map(sanToSpanish).join(' ')
+  } catch {
+    solution = ''
+  }
+  const played = (() => {
+    try {
+      return sanToSpanish(uciLineToSan(p.fen, [p.played])[0])
+    } catch {
+      return p.played
+    }
+  })()
+
+  return (
+    <div className="grid gap-4 md:grid-cols-[minmax(0,520px)_1fr]">
+      <Board
+        fen={fen}
+        orientation={p.color}
+        movable={status === 'play' ? p.color : 'none'}
+        lastMove={lastMove}
+        highlights={hint ? [p.best.slice(0, 2)] : undefined}
+        arrows={done ? [p.best] : undefined}
+        redArrows={done && status === 'failed' ? [p.played] : undefined}
+        onMove={onMove}
+      />
+      <div className="space-y-3">
+        <div className="rounded bg-gray-800 p-3">
+          <p className="flex items-center gap-2 font-semibold">
+            <MoveBadge cls={p.cls} /> {CLASS_INFO[p.cls].name} en tu partida
+          </p>
+          <p className="mt-1 text-gray-200">
+            Juegan las {p.color === 'white' ? 'blancas' : 'negras'}. En la partida jugaste <b>{played}</b>. Encuentra una jugada mejor.
+          </p>
+          {msg && <p className={`mt-2 ${status === 'solved' ? 'text-green-400' : status === 'failed' ? 'text-red-300' : 'text-gray-300'}`}>{msg}</p>}
+          {done && solution && <p className="mt-1 font-mono text-sm text-green-300">Mejor línea: {solution}</p>}
+        </div>
+        <p className="text-sm text-gray-400">{queue.length} en esta sesión</p>
+        <div className="flex flex-wrap gap-2">
+          {status === 'play' && (
+            <>
+              <button className="btn" onClick={() => setHint(true)}>Pista</button>
+              <button
+                className="btn"
+                onClick={() => {
+                  setStatus('failed')
+                  setMsg('Solución:')
+                  finish(false)
+                }}
+              >
+                Ver solución
+              </button>
+            </>
+          )}
+          {done && (
+            <>
+              <button className="btn btn-primary" onClick={next}>Siguiente</button>
+              <button className="btn" onClick={() => onOpenGame(p.gameId, p.ply)}>Ver en la partida</button>
+            </>
+          )}
+        </div>
+      </div>
+    </div>
+  )
+}

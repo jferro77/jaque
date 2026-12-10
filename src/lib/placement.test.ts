@@ -1,0 +1,41 @@
+import { describe, expect, it } from 'vitest'
+import { answer, isFinished, nextTarget, placementResult, PLACEMENT_QUESTIONS, startPlacement } from './placement'
+import { findDeviation } from './deviations'
+import { REPERTOIRES } from '../content/repertoires'
+import { Chess } from 'chess.js'
+
+describe('test de colocación', () => {
+  it('sube con aciertos y baja con fallos', () => {
+    let up = startPlacement()
+    let down = startPlacement()
+    for (let i = 0; i < PLACEMENT_QUESTIONS; i++) {
+      up = answer(up, { id: `u${i}`, rating: nextTarget(up) }, true)
+      down = answer(down, { id: `d${i}`, rating: nextTarget(down) }, false)
+    }
+    expect(isFinished(up)).toBe(true)
+    expect(placementResult(up).rating).toBeGreaterThan(1600)
+    expect(placementResult(down).level.id).toBe(1)
+  })
+})
+
+describe('desviaciones del repertorio', () => {
+  const line = { id: 'w:e2e4 e7e5 g1f3', name: 'Italiana', color: 'white' as const, uci: ['e2e4', 'e7e5', 'g1f3', 'b8c6', 'f1c4'] }
+  it('detecta tu desviación', () => {
+    expect(findDeviation(['e2e4', 'e7e5', 'f1c4'], 'white', [line])).toMatchObject({ ply: 2, expected: 'g1f3', played: 'f1c4' })
+  })
+  it('no cuenta si el rival se sale antes', () => {
+    expect(findDeviation(['e2e4', 'c7c5', 'g1f3'], 'white', [line])).toBeNull()
+    expect(findDeviation(['e2e4', 'e7e5', 'g1f3', 'b8c6', 'f1c4', 'f8c5'], 'white', [line])).toBeNull()
+  })
+})
+
+describe('repertorios', () => {
+  it('todas las líneas son legales y cada nivel tiene las tres casillas', () => {
+    for (const o of REPERTOIRES) {
+      const c = new Chess()
+      for (const san of o.san.split(' ')) expect(() => c.move(san), `${o.id} ${san}`).not.toThrow()
+    }
+    for (let l = 1; l <= 5; l++)
+      for (const s of ['white', 'vsE4', 'vsD4']) expect(REPERTOIRES.some((o) => o.level === l && o.slot === s)).toBe(true)
+  })
+})

@@ -41,5 +41,42 @@ Decisiones:
 Pendiente (para Fase 5): revisar la sección "Lagunas" de `docs/curriculum.md`; todas las partidas y
 ejemplos marcados "(validar)" deben pasar el validador.
 
-## Siguiente: Fase 2 — Núcleo de ajedrez
-Ver `PLAN.md` § Fase 2.
+## Fase 2 — Núcleo de ajedrez ✅ (2026-12-10)
+Hecho:
+- Paquetes: `chessground` 9.2 (tablero, GPL como el proyecto), `dexie` 4, `ts-fsrs` 6; dev: `fake-indexeddb`.
+- Lógica pura con tests en `src/lib/`: `chess.ts` (destinos legales, UCI↔SAN), `glicko.ts` (Glicko-2 usuario vs puzzle),
+  `puzzles.ts` (parseo, franja, selección por tema/rating, verificación de jugada; acepta mates alternativos),
+  `srs.ts` (FSRS), `openings.ts` (búsqueda, identificar por prefijo, pasos de línea, SAN en español),
+  `uci.ts` (salida de Stockfish), `lesson.ts` (validador de lecciones), `db.ts` (Dexie: perfil, intentos,
+  tarjetas FSRS, repertorio, progreso de lecciones). 39 tests.
+- UI (`src/features/`): `board/Board.tsx` (chessground + chess.js, elección de coronación), `engine/` (Stockfish
+  en Web Worker, `EvalPanel`, página Análisis), `puzzles/PuzzleTrainer.tsx` (Entrenar por tema + Repaso FSRS de
+  fallados, pista, ver solución, análisis), `openings/OpeningTrainer.tsx` (añadir líneas de `openings.json`,
+  modos Aprender/Repasar tipo MoveTrainer), `lessons/LessonViewer.tsx`. Navegación por pestañas en `App.tsx`.
+- Esquema de lecciones: `src/content/schema.ts` (pasos `explain`, `demo`, `guess`, `quiz`); cargador
+  `src/content/lessons.ts`; lección de ejemplo original `src/content/lessons/N1-TAC-02.json`.
+- `npm run validate:content` (`scripts/validate-content.ts`): estructura + legalidad + Stockfish (profundidad 14;
+  cada jugada del alumno en `guess` debe perder ≤ 60 cp frente a la mejor).
+- PWA: motor en el precache (offline); `public/data/**/*.json` con runtime cache StaleWhileRevalidate (`jaque-data`).
+- Probado en `npm run dev`: puzzle (jugada correcta, respuesta del rival, ver solución, rating, repaso), análisis,
+  aprender y repasar la Giuoco Piano, y la lección de ejemplo completa.
+
+Decisiones:
+- Stockfish se copia de `node_modules` a `public/engine/` con `scripts/copy-engine.ts` (hooks `predev`/`prebuild`;
+  la carpeta está en `.gitignore`). Si se lanza `vite` directamente, ejecutar antes `node scripts/copy-engine.ts`.
+- Rating de puzzles: Glicko-2, inicio 1000/RD 350; el puzzle cuenta como rival con RD 80. Un puzzle fallado
+  (o resuelto tras un error / viendo la solución) crea una tarjeta FSRS; en modo Repaso no cambia el rating.
+- FSRS: retención 0,9 y sin fuzz. Nota: fallo → Again, pista → Hard, < 8 s → Easy, resto → Good.
+  Aperturas: una tarjeta por jugada del usuario (`opening:<lineId>#<ply>`); el repaso recorre la línea entera.
+- Lecciones: jugadas en SAN inglesa en el JSON; la interfaz las muestra en español (C, A, T, D, R).
+- Progreso solo en local (IndexedDB `jaque`); la sincronización es la Fase 3.
+
+Pendiente / mejoras posibles:
+- Repaso de aperturas solo de las jugadas pendientes (ahora repasa la línea completa) y árbol de variantes
+  (ahora una línea por apertura de `openings.json`).
+- Nombres de apertura en inglés (vienen del dataset); traducir los más comunes más adelante.
+- Avisos de oxlint (set-state-in-effect, exhaustive-deps) sin errores; revisar si molestan.
+- `.claude/launch.json` para la vista previa no se pudo crear desde la sesión (se arranca con `npm run dev`).
+
+## Siguiente: Fase 3 — Cuentas, sincronización e integraciones
+Ver `PLAN.md` § Fase 3.

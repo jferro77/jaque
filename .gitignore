@@ -25,3 +25,6 @@ dist-ssr
 
 # Datos brutos descargados por scripts/ (no se suben)
 .cache
+
+# Stockfish copiado desde node_modules (scripts/copy-engine.ts)
+public/engine

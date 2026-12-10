@@ -1,0 +1,68 @@
+/**
+ * Esquema único de las lecciones (src/content/lessons/*.json).
+ * Las jugadas se escriben en SAN inglesa (la que entiende chess.js);
+ * la interfaz las muestra con letras españolas.
+ * Todo lo que sea ajedrez lo comprueba `npm run validate:content` (chess.js + Stockfish).
+ */
+
+export type Pillar = 'TAC' | 'CAL' | 'FIN' | 'EST' | 'MED' | 'ANA'
+
+export interface Lesson {
+  /** Id estable del temario: N<nivel>-<PILAR>-<nn> */
+  id: string
+  title: string
+  level: 1 | 2 | 3 | 4 | 5
+  pillar: Pillar
+  summary: string
+  objectives: string[]
+  /** Etiquetas de puzzles de Lichess para practicar después. */
+  puzzleThemes?: string[]
+  steps: LessonStep[]
+}
+
+interface StepBase {
+  /** Texto principal del paso (explicación o enunciado). */
+  text: string
+  /** Flechas "e2e4" (de-a). */
+  arrows?: string[]
+  /** Casillas resaltadas. */
+  highlights?: string[]
+  orientation?: 'white' | 'black'
+}
+
+/** Explicación sobre una posición fija. */
+export interface ExplainStep extends StepBase {
+  type: 'explain'
+  fen: string
+}
+
+/** Secuencia de jugadas que el alumno avanza paso a paso. */
+export interface DemoStep extends StepBase {
+  type: 'demo'
+  fen: string
+  moves: string[]
+  /** Comentario tras cada jugada (mismo índice que `moves`; vacío = sin comentario). */
+  notes?: string[]
+}
+
+/** "Adivina la jugada": el alumno juega las jugadas impares; las pares las responde el rival. */
+export interface GuessStep extends StepBase {
+  type: 'guess'
+  fen: string
+  solution: string[]
+  hint?: string
+  success: string
+  /** Explicación si falla. */
+  failure?: string
+}
+
+/** Pregunta de opción múltiple (con posición opcional). */
+export interface QuizStep extends StepBase {
+  type: 'quiz'
+  fen?: string
+  options: string[]
+  answer: number
+  explanation: string
+}
+
+export type LessonStep = ExplainStep | DemoStep | GuessStep | QuizStep

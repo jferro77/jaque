@@ -1,1 +1,25 @@
 @import 'tailwindcss';
+@import 'chessground/assets/chessground.base.css';
+@import 'chessground/assets/chessground.brown.css';
+@import 'chessground/assets/chessground.cburnett.css';
+
+@layer components {
+  .btn {
+    @apply rounded bg-gray-700 px-3 py-2 text-sm font-medium text-gray-100 hover:bg-gray-600 disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  .btn-primary {
+    @apply bg-green-600 hover:bg-green-500;
+  }
+  .btn-active {
+    @apply bg-gray-100 text-gray-900 hover:bg-gray-200;
+  }
+  .input {
+    @apply rounded border border-gray-600 bg-gray-800 px-3 py-2 text-sm text-gray-100;
+  }
+}
+
+/* chessground: el tablero ocupa el contenedor */
+.cg-wrap {
+  position: relative;
+  display: block;
+}

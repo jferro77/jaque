@@ -1,0 +1,81 @@
+{
+  "id": "N1-TAC-02",
+  "title": "Piezas colgadas: cazarlas y protegerlas",
+  "level": 1,
+  "pillar": "TAC",
+  "summary": "Aprende a ver qué piezas están atacadas y sin defensa, las tuyas y las del rival.",
+  "objectives": [
+    "Distinguir una pieza atacada de una pieza defendida.",
+    "Capturar las piezas que el rival deja sin defensa.",
+    "Poner a salvo tus piezas cuando las atacan."
+  ],
+  "puzzleThemes": ["hangingPiece", "oneMove"],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+      "text": "Una pieza está ATACADA cuando una pieza rival puede capturarla, y está DEFENDIDA cuando, si la capturan, puedes recapturar. Aquí el caballo blanco de f3 ataca el peón de e5, pero el caballo negro de c6 lo defiende.",
+      "arrows": ["f3e5", "c6e5"],
+      "highlights": ["e5"]
+    },
+    {
+      "type": "quiz",
+      "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+      "text": "¿Conviene a las blancas capturar el peón con Cxe5?",
+      "options": [
+        "Sí: ganan un peón gratis.",
+        "No: tras Cxe5 Cxe5 las blancas entregan un caballo (3) por un peón (1)."
+      ],
+      "answer": 1,
+      "explanation": "El peón de e5 está defendido. Antes de capturar, cuenta: ¿cuánto gano y qué puedo perder si me recapturan?"
+    },
+    {
+      "type": "demo",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "text": "Una pieza COLGADA es una pieza atacada que nadie defiende. Mira cómo aparece una en esta partida. Avanza jugada a jugada.",
+      "moves": ["e4", "e5", "Nf3", "d6", "h3", "Bg4"],
+      "notes": [
+        "Las blancas ocupan el centro.",
+        "Las negras responden igual.",
+        "El caballo desarrolla y ataca e5.",
+        "Las negras defienden e5 con un peón.",
+        "Una jugada tranquila: el peón controla g4.",
+        "¡Error! El alfil va a g4, una casilla que vigila el peón de h3, y ninguna pieza negra lo defiende."
+      ]
+    },
+    {
+      "type": "guess",
+      "fen": "rn1qkbnr/ppp2ppp/3p4/4p3/4P1b1/5N1P/PPPP1PP1/RNBQKB1R w KQkq - 1 4",
+      "text": "Te toca con blancas. El alfil negro de g4 está colgado. ¡Cázalo!",
+      "solution": ["hxg4"],
+      "hint": "¿Qué pieza blanca ataca la casilla g4?",
+      "success": "¡Bien! Un peón (1) captura un alfil (3) y nadie puede recapturar.",
+      "failure": "El peón de h3 ataca g4 en diagonal: captura con hxg4."
+    },
+    {
+      "type": "quiz",
+      "fen": "rnb1kbnr/ppp1pppp/8/3q4/8/2N5/PPPP1PPP/R1BQKBNR b KQkq - 1 3",
+      "orientation": "black",
+      "text": "Ahora juegas con negras. El caballo de c3 ataca tu dama. ¿A qué casilla puedes llevarla sin que quede colgada?",
+      "arrows": ["c3d5"],
+      "options": ["e4", "c4", "a5", "b5"],
+      "answer": 2,
+      "explanation": "En e4 y b5 la captura el caballo de c3, y en c4 el alfil de f1. En a5 ninguna pieza blanca la ataca."
+    },
+    {
+      "type": "guess",
+      "fen": "rnbqkb1r/pppp1Bpp/5n2/4p3/4P3/8/PPPP1PPP/RNBQK1NR b KQkq - 0 3",
+      "orientation": "black",
+      "text": "El alfil blanco ha capturado en f7 dando jaque. ¿Está defendido? Si no lo está, ¡cázalo!",
+      "solution": ["Kxf7"],
+      "hint": "El rey también puede capturar, siempre que la pieza no esté defendida.",
+      "success": "¡Exacto! Ninguna pieza blanca defendía f7, así que el rey se come el alfil.",
+      "failure": "Ninguna pieza blanca defiende f7: el rey puede capturar con Rxf7."
+    },
+    {
+      "type": "explain",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "text": "Hábito para cada jugada: 1) ¿Qué ataca la última jugada del rival? 2) ¿Tengo alguna pieza atacada y sin defensa? 3) ¿Ha dejado el rival alguna pieza colgada? Ahora practica con puzzles de piezas colgadas."
+    }
+  ]
+}

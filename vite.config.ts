@@ -10,6 +10,23 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: 'autoUpdate',
+      workbox: {
+        // El motor (≈1,9 MB) va en el precache para analizar sin conexión.
+        globPatterns: ['**/*.{js,css,html,svg,wasm,webmanifest}'],
+        globIgnores: ['data/**'],
+        maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
+        runtimeCaching: [
+          {
+            // Puzzles y aperturas: se cachean al usarlos y se actualizan en segundo plano.
+            urlPattern: ({ url }) => url.pathname.includes('/data/') && url.pathname.endsWith('.json'),
+            handler: 'StaleWhileRevalidate',
+            options: {
+              cacheName: 'jaque-data',
+              expiration: { maxEntries: 40 },
+            },
+          },
+        ],
+      },
       manifest: {
         name: 'Jaque — Aprende ajedrez',
         short_name: 'Jaque',

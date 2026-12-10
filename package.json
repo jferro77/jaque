@@ -11,13 +11,19 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "data:puzzles": "node scripts/fetch-puzzles.ts",
-    "data:openings": "node scripts/fetch-openings.ts"
+    "data:openings": "node scripts/fetch-openings.ts",
+    "predev": "node scripts/copy-engine.ts",
+    "prebuild": "node scripts/copy-engine.ts",
+    "validate:content": "node scripts/validate-content.ts"
   },
   "dependencies": {
     "chess.js": "^1.4.0",
+    "chessground": "^9.2.1",
+    "dexie": "^4.4.7",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "stockfish": "^19.0.1"
+    "stockfish": "^19.0.1",
+    "ts-fsrs": "^6.0.1"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
@@ -25,6 +31,7 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
+    "fake-indexeddb": "^6.2.9",
     "oxlint": "^1.94.0",
     "tailwindcss": "^4.3.5",
     "typescript": "~7.0.2",

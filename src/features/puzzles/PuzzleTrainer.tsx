@@ -1,0 +1,288 @@
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { Chess } from 'chess.js'
+import Board from '../board/Board'
+import EvalPanel from '../engine/EvalPanel'
+import { playUci } from '../../lib/chess'
+import { db, dueCards, getProfile, gradeCard, recordPuzzleAttempt, seenPuzzleIds } from '../../lib/db'
+import { checkPuzzleMove, puzzleStart, selectPuzzle, themeName, type Puzzle } from '../../lib/puzzles'
+import { gradeFromResult, Rating } from '../../lib/srs'
+import { bandsByDistance, findPuzzle, loadBand, loadPuzzleIndex } from './data'
+
+type Status = 'loading' | 'play' | 'solved' | 'failed' | 'empty'
+type Mode = 'rated' | 'review'
+
+interface Run {
+  puzzle: Puzzle
+  fen: string
+  ply: number
+  lastMove?: string
+  userColor: 'white' | 'black'
+}
+
+export default function PuzzleTrainer({ initialTheme = '' }: { initialTheme?: string }) {
+  const [themes, setThemes] = useState<[string, number][]>([])
+  const [theme, setTheme] = useState(initialTheme)
+  const [mode, setMode] = useState<Mode>('rated')
+  const [rating, setRating] = useState<{ rating: number; rd: number } | null>(null)
+  const [delta, setDelta] = useState<number | null>(null)
+  const [dueCount, setDueCount] = useState(0)
+  const [run, setRun] = useState<Run | null>(null)
+  const [status, setStatus] = useState<Status>('loading')
+  const [failed, setFailed] = useState(false)
+  const [hint, setHint] = useState(false)
+  const [message, setMessage] = useState('')
+  const [, setTick] = useState(0)
+  const [analyse, setAnalyse] = useState(false)
+  const startedAt = useRef(0)
+  const usedHint = useRef(false)
+  const timers = useRef<number[]>([])
+
+  const clearTimers = () => {
+    timers.current.forEach(clearTimeout)
+    timers.current = []
+  }
+  const later = (fn: () => void, ms: number) => timers.current.push(window.setTimeout(fn, ms))
+
+  const refreshStats = useCallback(async () => {
+    const p = await getProfile()
+    setRating({ rating: p.puzzle.rating, rd: p.puzzle.rd })
+    setDueCount((await dueCards('puzzle')).length)
+  }, [])
+
+  const next = useCallback(async () => {
+    clearTimers()
+    setStatus('loading')
+    setFailed(false)
+    usedHint.current = false
+    setHint(false)
+    setMessage('')
+    setDelta(null)
+    setAnalyse(false)
+    const prof = await getProfile()
+    let puzzle: Puzzle | undefined
+    if (mode === 'review') {
+      const due = await dueCards('puzzle')
+      if (due.length) {
+        const c = due[Math.floor(Math.random() * due.length)]
+        const att = await db.puzzleAttempts.where('puzzleId').equals(c.ref).first()
+        puzzle = await findPuzzle(c.ref, att?.puzzleRating ?? prof.puzzle.rating)
+      }
+    } else {
+      const seen = await seenPuzzleIds()
+      for (const b of await bandsByDistance(prof.puzzle.rating)) {
+        puzzle = selectPuzzle(await loadBand(b.file), {
+          rating: prof.puzzle.rating,
+          theme: theme || undefined,
+          exclude: seen,
+        })
+        if (puzzle) break
+      }
+    }
+    if (!puzzle) {
+      setRun(null)
+      setStatus('empty')
+      return
+    }
+    const s = puzzleStart(puzzle)
+    // Se muestra la posición previa y se anima la jugada del rival.
+    setRun({ puzzle, fen: puzzle.fen, ply: 0, userColor: s.userColor })
+    later(() => {
+      setRun({ puzzle: puzzle!, fen: s.fen, ply: 1, lastMove: s.lastMove, userColor: s.userColor })
+      setStatus('play')
+      startedAt.current = Date.now()
+    }, 500)
+  }, [mode, theme])
+
+  useEffect(() => {
+    loadPuzzleIndex().then((i) =>
+      setThemes(Object.entries(i.themes).sort((a, b) => b[1] - a[1])),
+    )
+    refreshStats()
+  }, [refreshStats])
+
+  useEffect(() => {
+    next()
+    return clearTimers
+  }, [next])
+
+  async function finish(solved: boolean) {
+    if (!run) return
+    if (mode === 'rated') {
+      const before = rating?.rating ?? 0
+      const p = await recordPuzzleAttempt(run.puzzle, solved)
+      setDelta(Math.round(p.puzzle.rating - before))
+    } else {
+      const grade = solved
+        ? gradeFromResult({ correct: true, hinted: usedHint.current, ms: Date.now() - startedAt.current })
+        : Rating.Again
+      await gradeCard('puzzle', `puzzle:${run.puzzle.id}`, run.puzzle.id, grade)
+    }
+    refreshStats()
+  }
+
+  function onMove(uci: string) {
+    if (!run || status !== 'play') return
+    const verdict = checkPuzzleMove(run.puzzle, run.ply, uci, run.fen)
+    if (verdict === 'wrong') {
+      setMessage('No es la jugada. Inténtalo otra vez.')
+      if (!failed) {
+        setFailed(true)
+        finish(false)
+      }
+      setTick((t) => t + 1) // re-render: la pieza vuelve a su sitio
+      return
+    }
+    const chess = new Chess(run.fen)
+    playUci(chess, uci)
+    const afterUser = { ...run, fen: chess.fen(), lastMove: uci }
+    setHint(false)
+    if (verdict === 'solved') {
+      setRun(afterUser)
+      setStatus(failed ? 'failed' : 'solved')
+      setMessage(failed ? 'Resuelto, pero con un error: irá a tu repaso.' : '¡Correcto!')
+      if (!failed) finish(true)
+      return
+    }
+    setMessage('¡Bien! Sigue…')
+    setRun(afterUser)
+    const reply = run.puzzle.moves[run.ply + 1]
+    later(() => {
+      playUci(chess, reply)
+      setRun({ ...afterUser, fen: chess.fen(), lastMove: reply, ply: run.ply + 2 })
+    }, 400)
+  }
+
+  function showSolution() {
+    if (!run || status !== 'play') return
+    if (!failed) finish(false)
+    setFailed(true)
+    setStatus('failed')
+    setMessage('Solución:')
+    const chess = new Chess(run.fen)
+    const rest = run.puzzle.moves.slice(run.ply)
+    rest.forEach((m, i) =>
+      later(() => {
+        playUci(chess, m)
+        setRun((r) => r && { ...r, fen: chess.fen(), lastMove: m, ply: r.ply + 1 })
+      }, 600 * (i + 1)),
+    )
+  }
+
+  const expected = run && status === 'play' ? run.puzzle.moves[run.ply] : undefined
+  const finished = status === 'solved' || status === 'failed'
+
+  return (
+    <div className="grid gap-4 md:grid-cols-[minmax(0,560px)_1fr]">
+      <div>
+        {run ? (
+          <Board
+            fen={run.fen}
+            orientation={run.userColor}
+            movable={status === 'play' ? run.userColor : 'none'}
+            lastMove={run.lastMove}
+            highlights={hint && expected ? [expected.slice(0, 2)] : undefined}
+            onMove={onMove}
+          />
+        ) : (
+          <div className="flex aspect-square w-full items-center justify-center rounded bg-gray-800 text-gray-400">
+            {status === 'empty'
+              ? mode === 'review'
+                ? 'No tienes puzzles pendientes de repaso.'
+                : 'No quedan puzzles de este tema.'
+              : 'Cargando…'}
+          </div>
+        )}
+      </div>
+
+      <div className="space-y-4">
+        <div className="rounded bg-gray-800 p-3">
+          <p className="text-sm text-gray-400">Tu rating de puzzles</p>
+          <p className="text-2xl font-bold">
+            {rating ? Math.round(rating.rating) : '…'}
+            {rating && rating.rd > 110 && <span className="text-base text-gray-400">?</span>}
+            {delta !== null && (
+              <span className={`ml-2 text-base ${delta >= 0 ? 'text-green-400' : 'text-red-400'}`}>
+                {delta >= 0 ? `+${delta}` : delta}
+              </span>
+            )}
+          </p>
+        </div>
+
+        <div className="flex flex-wrap gap-2">
+          <button className={`btn ${mode === 'rated' ? 'btn-active' : ''}`} onClick={() => setMode('rated')}>
+            Entrenar
+          </button>
+          <button className={`btn ${mode === 'review' ? 'btn-active' : ''}`} onClick={() => setMode('review')}>
+            Repaso ({dueCount})
+          </button>
+        </div>
+
+        {mode === 'rated' && (
+          <label className="block text-sm">
+            <span className="text-gray-400">Tema</span>
+            <select className="input mt-1 w-full" value={theme} onChange={(e) => setTheme(e.target.value)}>
+              <option value="">Mezcla</option>
+              {themes.map(([t, n]) => (
+                <option key={t} value={t}>
+                  {themeName(t)} ({n})
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
+
+        {run && (
+          <div className="rounded bg-gray-800 p-3">
+            <p className="font-semibold">
+              {status === 'play' || status === 'loading'
+                ? `Juegan las ${run.userColor === 'white' ? 'blancas' : 'negras'}`
+                : `Puzzle ${run.puzzle.rating}`}
+            </p>
+            {message && (
+              <p className={status === 'solved' ? 'text-green-400' : failed ? 'text-red-300' : 'text-gray-200'}>
+                {message}
+              </p>
+            )}
+            {finished && (
+              <p className="mt-1 text-sm text-gray-400">
+                Temas: {run.puzzle.themes.map(themeName).join(', ')}
+              </p>
+            )}
+          </div>
+        )}
+
+        <div className="flex flex-wrap gap-2">
+          {status === 'play' && (
+            <>
+              <button className="btn" onClick={() => {
+                  usedHint.current = true
+                  setHint(true)
+                }}>
+                Pista
+              </button>
+              <button className="btn" onClick={showSolution}>
+                Ver solución
+              </button>
+            </>
+          )}
+          {finished && (
+            <>
+              <button className="btn btn-primary" onClick={next}>
+                Siguiente
+              </button>
+              <button className="btn" onClick={() => setAnalyse(!analyse)}>
+                {analyse ? 'Ocultar análisis' : 'Analizar'}
+              </button>
+            </>
+          )}
+          {status === 'empty' && (
+            <button className="btn" onClick={() => setMode('rated')}>
+              Volver a entrenar
+            </button>
+          )}
+        </div>
+        {analyse && run && <EvalPanel fen={run.fen} />}
+      </div>
+    </div>
+  )
+}

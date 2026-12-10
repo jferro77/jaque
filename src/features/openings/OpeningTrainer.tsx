@@ -1,0 +1,273 @@
+import { useEffect, useRef, useState } from 'react'
+import { Chess } from 'chess.js'
+import Board from '../board/Board'
+import { playUci, type Color } from '../../lib/chess'
+import { db, gradeCard, type RepertoireLine } from '../../lib/db'
+import {
+  formatLine,
+  lineId,
+  lineSteps,
+  openingCardId,
+  parseOpening,
+  sanToSpanish,
+  searchOpenings,
+  type LineStep,
+  type Opening,
+  type OpeningTuple,
+} from '../../lib/openings'
+import { gradeFromResult, Rating } from '../../lib/srs'
+
+let openingsP: Promise<Opening[]> | null = null
+const loadOpenings = () =>
+  (openingsP ??= fetch(`${import.meta.env.BASE_URL}data/openings.json`)
+    .then((r) => r.json() as Promise<{ openings: OpeningTuple[] }>)
+    .then((d) => d.openings.map(parseOpening)))
+
+type LineWithDue = RepertoireLine & { due: number; total: number }
+
+/** Entrenador de aperturas tipo MoveTrainer: aprender una línea y repasarla con FSRS. */
+export default function OpeningTrainer() {
+  const [lines, setLines] = useState<LineWithDue[]>([])
+  const [session, setSession] = useState<{ line: RepertoireLine; learn: boolean } | null>(null)
+
+  async function reload() {
+    const now = Date.now()
+    const all = await db.repertoire.orderBy('id').toArray()
+    const cards = await db.cards.where('kind').equals('opening').toArray()
+    setLines(
+      all.map((l) => {
+        const mine = cards.filter((c) => c.ref === l.id)
+        const userMoves = lineSteps(l.uci, l.color).filter((s) => s.byUser).length
+        return {
+          ...l,
+          total: userMoves,
+          // Las jugadas nunca estudiadas no cuentan como repaso: se aprenden primero.
+          due: mine.filter((c) => c.due <= now).length,
+        }
+      }),
+    )
+  }
+
+  useEffect(() => {
+    reload()
+  }, [])
+
+  if (session)
+    return (
+      <TrainSession
+        line={session.line}
+        learn={session.learn}
+        onExit={() => {
+          setSession(null)
+          reload()
+        }}
+      />
+    )
+
+  return (
+    <div className="grid gap-6 md:grid-cols-2">
+      <section>
+        <h2 className="mb-2 text-xl font-semibold">Mi repertorio</h2>
+        {lines.length === 0 && <p className="text-gray-400">Aún no has añadido ninguna línea.</p>}
+        <ul className="space-y-2">
+          {lines.map((l) => (
+            <li key={l.id} className="rounded bg-gray-800 p-3">
+              <p className="font-semibold">
+                {l.name} <span className="text-sm text-gray-400">({l.eco})</span>
+              </p>
+              <p className="text-sm text-gray-400">
+                Con {l.color === 'white' ? 'blancas' : 'negras'} · {formatLine(lineSteps(l.uci, l.color))}
+              </p>
+              <div className="mt-2 flex flex-wrap gap-2">
+                <button className="btn" onClick={() => setSession({ line: l, learn: true })}>
+                  Aprender
+                </button>
+                <button className="btn btn-primary" onClick={() => setSession({ line: l, learn: false })}>
+                  Repasar {l.due > 0 ? `(${l.due} pendientes)` : ''}
+                </button>
+                <button
+                  className="btn"
+                  onClick={async () => {
+                    await db.repertoire.delete(l.id)
+                    await db.cards.where('ref').equals(l.id).delete()
+                    reload()
+                  }}
+                >
+                  Quitar
+                </button>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <AddLine onAdded={reload} />
+    </div>
+  )
+}
+
+function AddLine({ onAdded }: { onAdded: () => void }) {
+  const [all, setAll] = useState<Opening[]>([])
+  const [q, setQ] = useState('')
+  const [color, setColor] = useState<Color>('white')
+
+  useEffect(() => {
+    loadOpenings().then(setAll)
+  }, [])
+
+  const results = q.length >= 2 ? searchOpenings(all, q, 20) : []
+  return (
+    <section>
+      <h2 className="mb-2 text-xl font-semibold">Añadir una línea</h2>
+      <div className="mb-2 flex gap-2">
+        <input
+          className="input flex-1"
+          placeholder="Busca por nombre o ECO (p. ej. Italian, Caro-Kann, B12)"
+          value={q}
+          onChange={(e) => setQ(e.target.value)}
+        />
+        <select className="input" value={color} onChange={(e) => setColor(e.target.value as Color)}>
+          <option value="white">Blancas</option>
+          <option value="black">Negras</option>
+        </select>
+      </div>
+      {q.length >= 2 && all.length === 0 && <p className="text-gray-400">Cargando aperturas…</p>}
+      <ul className="max-h-[60vh] space-y-1 overflow-y-auto">
+        {results.map((o) => (
+          <li key={o.eco + o.name + o.pgn}>
+            <button
+              className="w-full rounded bg-gray-800 p-2 text-left hover:bg-gray-700"
+              onClick={async () => {
+                await db.repertoire.put({
+                  id: lineId(color, o.uci),
+                  name: o.name,
+                  eco: o.eco,
+                  color,
+                  uci: o.uci,
+                  addedAt: Date.now(),
+                })
+                setQ('')
+                onAdded()
+              }}
+            >
+              <span className="font-medium">{o.name}</span>{' '}
+              <span className="text-sm text-gray-400">
+                {o.eco} · {formatLine(lineSteps(o.uci, color))}
+              </span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+function TrainSession({ line, learn, onExit }: { line: RepertoireLine; learn: boolean; onExit: () => void }) {
+  const [steps] = useState<LineStep[]>(() => lineSteps(line.uci, line.color))
+  const [ply, setPly] = useState(0)
+  const [errors, setErrors] = useState<Set<number>>(new Set())
+  const [showAnswer, setShowAnswer] = useState(false)
+  const [message, setMessage] = useState('')
+  const [done, setDone] = useState(false)
+  const [, setTick] = useState(0)
+  const plyStart = useRef(Date.now())
+  const times = useRef<Record<number, number>>({})
+
+  // Avanza automáticamente las jugadas del rival.
+  useEffect(() => {
+    if (ply >= steps.length) {
+      if (!done) finish()
+      return
+    }
+    if (!steps[ply].byUser) {
+      const t = setTimeout(() => setPly((p) => p + 1), 450)
+      return () => clearTimeout(t)
+    }
+    plyStart.current = Date.now()
+  }, [ply])
+
+  async function finish() {
+    setDone(true)
+    for (const s of steps.filter((x) => x.byUser)) {
+      const wrong = errors.has(s.ply)
+      const grade = wrong
+        ? Rating.Again
+        : learn
+          ? Rating.Good
+          : gradeFromResult({ correct: true, ms: times.current[s.ply] })
+      await gradeCard('opening', openingCardId(line.id, s.ply), line.id, grade)
+    }
+  }
+
+  function onMove(uci: string) {
+    const s = steps[ply]
+    if (!s?.byUser) return
+    if (uci === s.uci) {
+      times.current[s.ply] = Date.now() - plyStart.current
+      setShowAnswer(false)
+      setMessage('')
+      setPly(ply + 1)
+    } else {
+      setErrors(new Set(errors).add(s.ply))
+      setShowAnswer(true)
+      setMessage(`En tu repertorio se juega ${sanToSpanish(s.san)}. Juégala para seguir.`)
+      setTick((t) => t + 1)
+    }
+  }
+
+  const fen = ply < steps.length ? steps[ply].fen : null
+  const current = steps[ply]
+  const hintArrow = current?.byUser && (learn || showAnswer) ? [current.uci] : undefined
+  const userCount = steps.filter((s) => s.byUser).length
+
+  return (
+    <div className="grid gap-4 md:grid-cols-[minmax(0,560px)_1fr]">
+      <Board
+        fen={fen ?? endFen(line)}
+        orientation={line.color}
+        movable={done ? 'none' : line.color}
+        lastMove={ply > 0 ? steps[ply - 1].uci : undefined}
+        arrows={learn ? hintArrow : undefined}
+        redArrows={!learn ? hintArrow : undefined}
+        onMove={onMove}
+      />
+      <div className="space-y-3">
+        <h2 className="text-xl font-semibold">{line.name}</h2>
+        <p className="text-sm text-gray-400">
+          {learn ? 'Modo aprender: juega la jugada de la flecha.' : 'Modo repaso: recuerda tu jugada.'}
+        </p>
+        <p className="font-mono text-gray-200">{formatLine(steps, ply) || '—'}</p>
+        {message && <p className="text-red-300">{message}</p>}
+        {done && (
+          <div className="rounded bg-gray-800 p-3">
+            <p className="font-semibold text-green-400">¡Línea completada!</p>
+            <p className="text-sm text-gray-300">
+              Aciertos: {userCount - errors.size}/{userCount}. Los fallos volverán antes en tu repaso.
+            </p>
+          </div>
+        )}
+        <div className="flex gap-2">
+          {!done && !learn && current?.byUser && (
+            <button
+              className="btn"
+              onClick={() => {
+                setErrors(new Set(errors).add(current.ply))
+                setShowAnswer(true)
+              }}
+            >
+              No me acuerdo
+            </button>
+          )}
+          <button className="btn" onClick={onExit}>
+            {done ? 'Volver' : 'Salir'}
+          </button>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function endFen(line: RepertoireLine): string {
+  const c = new Chess()
+  for (const u of line.uci) playUci(c, u)
+  return c.fen()
+}

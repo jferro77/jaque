@@ -497,5 +497,10 @@ Hecho:
 - **Supabase**: Site URL = la web; Redirect URLs = `http://localhost:5173/**`, `https://jaque-9e3.pages.dev/**`,
   `app.jaque://auth/**`.
 
+- **Web Push desplegado**: tabla `push_subscriptions`, función `send-reminders` (sin JWT, protegida con `CRON_SECRET` en la
+  cabecera `x-cron-secret`), secretos VAPID y cron horario `jaque-reminders` (pg_cron + pg_net, secreto en Vault).
+  Claves en `.env.local` (`VITE_VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `CRON_SECRET`); la pública también en Cloudflare.
+  Probado: 401 sin secreto, 200 desde el cron. Falta suscribirse desde la web y recibir un aviso real.
+
 Pendiente (usuario): prueba de sync en dos dispositivos, enlace mágico y
 OAuth de Lichess en la app Android, test de colocación completo, Web Push y Google Play (opcionales).

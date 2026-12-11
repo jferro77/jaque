@@ -47,7 +47,10 @@ const TEXT: Record<Kind, (n: number) => { title: string; body: string; go: strin
   reviews: (n) => ({ title: '🔁 Tienes repasos pendientes', body: `${n} ${n === 1 ? 'tarjeta espera' : 'tarjetas esperan'} tu repaso.`, go: 'review' }),
 }
 
-Deno.serve(async () => {
+Deno.serve(async (req) => {
+  // Se despliega sin verificación de JWT (--no-verify-jwt): solo el cron, que conoce CRON_SECRET, puede lanzarla.
+  const secret = Deno.env.get('CRON_SECRET')
+  if (secret && req.headers.get('x-cron-secret') !== secret) return new Response('No autorizado', { status: 401 })
   webpush.setVapidDetails(env('VAPID_SUBJECT'), env('VAPID_PUBLIC_KEY'), env('VAPID_PRIVATE_KEY'))
   const db = createClient(env('SUPABASE_URL'), env('SUPABASE_SERVICE_ROLE_KEY'))
   const now = new Date()

@@ -1,0 +1,38 @@
+import { describe, expect, it } from 'vitest'
+import { urlFor, viewFromSearch, viewToSearch, type View } from './route'
+
+const roundTrip = (v: View) => viewFromSearch(viewToSearch(v))
+
+describe('rutas', () => {
+  it('Inicio no lleva query', () => {
+    expect(viewToSearch({ name: 'home' })).toBe('')
+    expect(viewFromSearch('')).toEqual({ name: 'home' })
+  })
+
+  it('ida y vuelta de las pantallas con datos', () => {
+    expect(roundTrip({ name: 'lessons', lessonId: 'N1-TAC-03' })).toEqual({ name: 'lessons', lessonId: 'N1-TAC-03' })
+    expect(roundTrip({ name: 'puzzles', theme: 'fork', review: true })).toEqual({ name: 'puzzles', theme: 'fork', review: true })
+    expect(roundTrip({ name: 'review', gameId: 'lichess:abc', ply: 0 })).toEqual({ name: 'review', gameId: 'lichess:abc', ply: 0, tab: undefined })
+    expect(roundTrip({ name: 'review', tab: 'tree' })).toEqual({ name: 'review', tab: 'tree', gameId: undefined, ply: undefined })
+    expect(roundTrip({ name: 'run', mode: 'survival' })).toEqual({ name: 'run', mode: 'survival' })
+    expect(roundTrip({ name: 'progress' })).toEqual({ name: 'progress' })
+  })
+
+  it('una FEN con espacios y barras sobrevive a la URL', () => {
+    const fen = 'r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3'
+    const v = roundTrip({ name: 'play', fen, color: 'black', back: { name: 'home' } })
+    expect(v).toEqual({ name: 'play', fen, color: 'black', back: { name: 'review' } })
+  })
+
+  it('lo desconocido o incompleto lleva a Inicio', () => {
+    expect(viewFromSearch('v=inventada')).toEqual({ name: 'home' })
+    expect(viewFromSearch('v=play&fen=x')).toEqual({ name: 'home' })
+    expect(viewFromSearch('v=run&modo=otro')).toEqual({ name: 'run', mode: undefined })
+    expect(viewFromSearch('lichess=callback&code=1')).toEqual({ name: 'home' })
+  })
+
+  it('urlFor conserva la ruta y el hash', () => {
+    expect(urlFor({ name: 'lessons' }, { pathname: '/', hash: '#x' })).toBe('/?v=lessons#x')
+    expect(urlFor({ name: 'home' }, { pathname: '/', hash: '' })).toBe('/')
+  })
+})

@@ -17,6 +17,10 @@ export const DEFAULT_GLICKO: Glicko = { rating: 1000, rd: 350, vol: 0.06 }
 export const PUZZLE_RD = 80
 export const MIN_RD = 45
 export const MAX_RD = 350
+/** Por encima de este RD el rating aún es provisional (se muestra con «?»). */
+export const PROVISIONAL_RD = 110
+
+export const isProvisional = (g: Pick<Glicko, 'rd'>) => g.rd > PROVISIONAL_RD
 
 const g = (phi: number) => 1 / Math.sqrt(1 + (3 * phi * phi) / (Math.PI * Math.PI))
 

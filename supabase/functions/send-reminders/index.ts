@@ -49,8 +49,9 @@ const TEXT: Record<Kind, (n: number) => { title: string; body: string; go: strin
 
 Deno.serve(async (req) => {
   // Se despliega sin verificación de JWT (--no-verify-jwt): solo el cron, que conoce CRON_SECRET, puede lanzarla.
+  // Sin el secreto configurado se rechaza todo (nunca queda abierta por olvido).
   const secret = Deno.env.get('CRON_SECRET')
-  if (secret && req.headers.get('x-cron-secret') !== secret) return new Response('No autorizado', { status: 401 })
+  if (!secret || req.headers.get('x-cron-secret') !== secret) return new Response('No autorizado', { status: 401 })
   webpush.setVapidDetails(env('VAPID_SUBJECT'), env('VAPID_PUBLIC_KEY'), env('VAPID_PRIVATE_KEY'))
   const db = createClient(env('SUPABASE_URL'), env('SUPABASE_SERVICE_ROLE_KEY'))
   const now = new Date()

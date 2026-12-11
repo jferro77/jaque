@@ -1,0 +1,120 @@
+import type { Color } from './chess.ts'
+import type { RunMode } from './rush.ts'
+
+/**
+ * Pantallas de la app y su dirección. La app no usa rutas por ruta (`/lecciones`): cada pantalla va en la
+ * query (`/?v=lessons&id=N1-TAC-03`), así la página es siempre `/` (Cloudflare, Capacitor y las URL de
+ * vuelta de Supabase/Lichess no cambian) y el historial del navegador y el botón atrás funcionan.
+ */
+export type ReviewTab = 'games' | 'report' | 'tree'
+
+export type View =
+  | { name: 'home' }
+  | { name: 'puzzles'; theme?: string; review?: boolean }
+  | { name: 'openings' }
+  | { name: 'lessons'; lessonId?: string }
+  | { name: 'analysis' }
+  | { name: 'account' }
+  | { name: 'review'; tab?: ReviewTab; gameId?: string; ply?: number }
+  | { name: 'mistakes'; gameId?: string }
+  | { name: 'play'; fen: string; color: Color; back: View }
+  | { name: 'placement' }
+  | { name: 'repertoire' }
+  | { name: 'progress' }
+  | { name: 'daily' }
+  | { name: 'run'; mode?: RunMode }
+
+const SIMPLE = ['home', 'openings', 'analysis', 'account', 'placement', 'repertoire', 'progress', 'daily'] as const
+const TABS: ReviewTab[] = ['games', 'report', 'tree']
+const RUN_MODES: RunMode[] = ['rush3', 'rush5', 'survival', 'streak']
+
+/** Query de una pantalla (sin `?`; vacía para Inicio). */
+export function viewToSearch(v: View): string {
+  const p = new URLSearchParams()
+  if (v.name === 'home') return ''
+  p.set('v', v.name)
+  switch (v.name) {
+    case 'puzzles':
+      if (v.theme) p.set('tema', v.theme)
+      if (v.review) p.set('repaso', '1')
+      break
+    case 'lessons':
+      if (v.lessonId) p.set('id', v.lessonId)
+      break
+    case 'review':
+      if (v.gameId) p.set('partida', v.gameId)
+      if (v.ply !== undefined) p.set('jugada', String(v.ply))
+      if (v.tab && v.tab !== 'games' && !v.gameId) p.set('pestana', v.tab)
+      break
+    case 'mistakes':
+      if (v.gameId) p.set('partida', v.gameId)
+      break
+    case 'play':
+      p.set('fen', v.fen)
+      p.set('color', v.color)
+      break
+    case 'run':
+      if (v.mode) p.set('modo', v.mode)
+      break
+  }
+  return p.toString()
+}
+
+/** Pantalla a partir de la query; lo desconocido o incompleto lleva a Inicio. */
+export function viewFromSearch(search: string): View {
+  const p = new URLSearchParams(search)
+  const name = p.get('v')
+  const opt = (k: string) => p.get(k) || undefined
+  if (!name) return { name: 'home' }
+  if ((SIMPLE as readonly string[]).includes(name)) return { name } as View
+  switch (name) {
+    case 'puzzles':
+      return { name, theme: opt('tema'), review: p.get('repaso') === '1' || undefined }
+    case 'lessons':
+      return { name, lessonId: opt('id') }
+    case 'review': {
+      const ply = Number(p.get('jugada'))
+      const tab = p.get('pestana') as ReviewTab | null
+      return {
+        name,
+        gameId: opt('partida'),
+        ply: p.has('jugada') && Number.isInteger(ply) && ply >= 0 ? ply : undefined,
+        tab: tab && TABS.includes(tab) ? tab : undefined,
+      }
+    }
+    case 'mistakes':
+      return { name, gameId: opt('partida') }
+    case 'play': {
+      const fen = p.get('fen')
+      const color = p.get('color')
+      if (!fen || (color !== 'white' && color !== 'black')) return { name: 'home' }
+      return { name, fen, color, back: { name: 'review' } }
+    }
+    case 'run': {
+      const mode = p.get('modo') as RunMode | null
+      return { name, mode: mode && RUN_MODES.includes(mode) ? mode : undefined }
+    }
+  }
+  return { name: 'home' }
+}
+
+/** Lo que se guarda en `history.state`: la pantalla completa y su posición en el historial de la app. */
+export interface RouteState {
+  view: View
+  /** 0 en la primera pantalla de la sesión; sube con cada pantalla nueva. */
+  idx: number
+}
+
+export const isRouteState = (s: unknown): s is RouteState =>
+  !!s && typeof s === 'object' && 'view' in s && 'idx' in s && typeof (s as RouteState).idx === 'number'
+
+/** URL de una pantalla conservando la ruta y el hash actuales. */
+export const urlFor = (v: View, loc: { pathname: string; hash: string } = location) => {
+  const q = viewToSearch(v)
+  return loc.pathname + (q ? `?${q}` : '') + loc.hash
+}
+
+/** Sustituye la entrada actual del historial por esta pantalla (sin crear una nueva). */
+export function replaceRoute(view: View, idx = isRouteState(history.state) ? history.state.idx : 0) {
+  history.replaceState({ view, idx } satisfies RouteState, '', urlFor(view))
+}

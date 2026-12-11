@@ -235,6 +235,25 @@ async function syncPushSubscription(settings: ReminderSettings) {
   if (error) console.warn('Web Push:', error.message)
 }
 
+/**
+ * Al cerrar sesión: borra la suscripción Web Push de esta cuenta en el servidor (hace falta la sesión,
+ * así que va antes del signOut) y la anula en el navegador. Si no, el dispositivo seguiría recibiendo
+ * los avisos de la cuenta y otra cuenta no podría registrar el mismo endpoint (es de la anterior).
+ */
+export async function removePushSubscription() {
+  if (!supabase || !('serviceWorker' in navigator)) return
+  try {
+    const reg = await navigator.serviceWorker.getRegistration()
+    const sub = await reg?.pushManager?.getSubscription()
+    if (!sub) return
+    const { data } = await supabase.auth.getSession()
+    if (data.session) await supabase.from('push_subscriptions').delete().eq('endpoint', sub.endpoint)
+    await sub.unsubscribe()
+  } catch (e) {
+    console.warn('Web Push:', e)
+  }
+}
+
 /** Arranque: reprograma, escucha cambios y toques en notificaciones nativas. */
 let started = false
 export function startReminders() {

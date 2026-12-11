@@ -12,36 +12,20 @@ import RepertoireChooser from './features/plan/RepertoireChooser'
 import GameReviewView from './features/review/GameReviewView'
 import MistakeTrainer from './features/review/MistakeTrainer'
 import PlayVsEngine from './features/review/PlayVsEngine'
-import ReviewPage, { type ReviewTab } from './features/review/ReviewPage'
+import ReviewPage from './features/review/ReviewPage'
 import DailyPuzzle from './features/gamification/DailyPuzzle'
 import { GO_EVENT, startReminders } from './features/gamification/notify'
 import ProgressPage from './features/gamification/ProgressPage'
 import PuzzleRun from './features/gamification/PuzzleRun'
 import Toasts from './features/gamification/Toasts'
 import TodayCard, { HeaderBadge } from './features/gamification/TodayCard'
-import type { Color } from './lib/chess'
-import type { RunMode } from './lib/rush'
 import type { PlanTask } from './lib/plan'
+import { isRouteState, replaceRoute, urlFor, viewFromSearch, type RouteState, type View } from './lib/route'
+import { exitApp, onBackButton } from './lib/native'
 import Icon, { type IconName } from './ui/Icon'
 import Logo from './ui/Logo'
 import Onboarding from './features/onboarding/Onboarding'
 import { isOnboarded } from './features/onboarding/state'
-
-type View =
-  | { name: 'home' }
-  | { name: 'puzzles'; theme?: string; review?: boolean }
-  | { name: 'openings' }
-  | { name: 'lessons'; lessonId?: string }
-  | { name: 'analysis' }
-  | { name: 'account' }
-  | { name: 'review'; tab?: ReviewTab; gameId?: string; ply?: number }
-  | { name: 'mistakes'; gameId?: string }
-  | { name: 'play'; fen: string; color: Color; back: View }
-  | { name: 'placement' }
-  | { name: 'repertoire' }
-  | { name: 'progress' }
-  | { name: 'daily' }
-  | { name: 'run'; mode?: RunMode }
 
 const TABS: { name: View['name']; label: string; icon: IconName; primary?: boolean }[] = [
   { name: 'home', label: 'Inicio', icon: 'home', primary: true },
@@ -73,17 +57,23 @@ function viewFor(go: string | null): View | null {
   return null
 }
 
+/**
+ * Pantalla inicial: la de la notificación (`?go=`), la guardada en el historial (recarga) o la de la URL.
+ * La vuelta de Lichess (`?lichess=callback&code=…`) la procesa Cuenta y deja ella la URL limpia.
+ */
 function initialView(): View {
   if (isLichessCallback()) return { name: 'account' }
   const params = new URLSearchParams(location.search)
-  const v = viewFor(params.get('go'))
-  if (params.has('go')) {
-    params.delete('go')
-    const q = params.toString()
-    history.replaceState(null, '', location.pathname + (q ? `?${q}` : '') + location.hash)
-  }
-  return v ?? { name: 'home' }
+  const v: View = params.has('go')
+    ? (viewFor(params.get('go')) ?? { name: 'home' })
+    : isRouteState(history.state)
+      ? history.state.view
+      : viewFromSearch(location.search)
+  replaceRoute(v)
+  return v
 }
+
+const routeIdx = () => (isRouteState(history.state) ? history.state.idx : 0)
 
 const PUZZLE_MODES: { label: string; view: View }[] = [
   { label: 'Entrenar', view: { name: 'puzzles' } },
@@ -109,7 +99,11 @@ export default function App() {
   const [onboarded, setOnboarded] = useState(isOnboarded)
   const [moreOpen, setMoreOpen] = useState(false)
   const mainRef = useRef<HTMLElement>(null)
-  const setView = (v: View) => {
+  /** Cambia de pantalla y crea una entrada en el historial (con `replace`, sustituye la actual). */
+  const setView = (v: View, replace = false) => {
+    const url = urlFor(v)
+    if (replace || url === location.pathname + location.search + location.hash) replaceRoute(v)
+    else history.pushState({ view: v, idx: routeIdx() + 1 } satisfies RouteState, '', url)
     setViewState(v)
     setMoreOpen(false)
     // Lectores de pantalla y teclado: el foco pasa al contenido nuevo.
@@ -121,10 +115,31 @@ export default function App() {
     currentLevel().then((l) => setLevel(l.level.id))
   }, [view.name, levelVersion])
 
-  const go = (v: View) => {
-    setView(v)
+  const go = (v: View, replace = false) => {
+    setView(v, replace)
     window.scrollTo(0, 0)
   }
+  // Atrás/adelante del navegador.
+  useEffect(() => {
+    const on = (e: PopStateEvent) => {
+      setViewState(isRouteState(e.state) ? e.state.view : viewFromSearch(location.search))
+      setMoreOpen(false)
+      window.scrollTo(0, 0)
+    }
+    window.addEventListener('popstate', on)
+    return () => window.removeEventListener('popstate', on)
+  }, [])
+  // Botón atrás de Android: cierra el menú, vuelve a la pantalla anterior, luego a Inicio y solo entonces sale.
+  const backRef = useRef<() => void>(() => {})
+  useEffect(() => {
+    backRef.current = () => {
+      if (moreOpen) setMoreOpen(false)
+      else if (routeIdx() > 0) history.back()
+      else if (view.name !== 'home') go({ name: 'home' }, true)
+      else exitApp()
+    }
+  })
+  useEffect(() => onBackButton(() => backRef.current()), [])
   useEffect(() => {
     const on = (e: Event) => {
       const v = viewFor((e as CustomEvent<string>).detail)
@@ -284,7 +299,7 @@ export default function App() {
           ) : (
             <ReviewPage
               tab={view.tab ?? 'games'}
-              setTab={(tab) => setView({ name: 'review', tab })}
+              setTab={(tab) => setView({ name: 'review', tab }, true)}
               level={level}
               nav={{
                 onOpenGame: openGame,
@@ -306,7 +321,7 @@ export default function App() {
           <PlacementTest
             onFinish={() => {
               setLevelVersion((v) => v + 1)
-              go({ name: 'home' })
+              go({ name: 'home' }, true)
             }}
           />
         )}

@@ -13,7 +13,9 @@ import {
   randomToken,
   suggestedLevel,
 } from '../../lib/external'
+import { replaceRoute } from '../../lib/route'
 import { supabase } from '../../lib/supabase'
+import { removePushSubscription } from '../gamification/notify'
 import { KEY as ONBOARDING_KEY } from '../onboarding/state'
 import Icon, { type IconName } from '../../ui/Icon'
 import { setThemePref, useThemePref, type ThemePref } from '../../ui/theme'
@@ -78,6 +80,18 @@ function AccountBox() {
   const s = useSyncState()
   const [email, setEmail] = useState('')
   const [msg, setMsg] = useState<string | null>(null)
+  const [askLeave, setAskLeave] = useState(false)
+  const [leaving, setLeaving] = useState(false)
+  const leave = async (clearDevice: boolean) => {
+    setLeaving(true)
+    try {
+      await removePushSubscription()
+      await signOut({ clearDevice })
+    } finally {
+      setLeaving(false)
+      setAskLeave(false)
+    }
+  }
 
   if (!s.configured) {
     return (
@@ -149,7 +163,7 @@ function AccountBox() {
             <button className={primary} onClick={() => replaceLocalWithAccount()}>
               Borrar de este dispositivo y descargar mi progreso
             </button>
-            <button className={btn} onClick={() => signOut()}>
+            <button className={btn} onClick={() => leave(false)}>
               Cerrar sesión
             </button>
           </div>
@@ -161,10 +175,27 @@ function AccountBox() {
         <button className={btn} disabled={s.status === 'syncing'} onClick={() => syncNow()}>
           Sincronizar ahora
         </button>
-        <button className={btn} onClick={() => signOut()}>
+        <button className={btn} aria-expanded={askLeave} onClick={() => setAskLeave(!askLeave)}>
           Cerrar sesión
         </button>
       </div>
+      {askLeave && (
+        <div className="space-y-2 rounded-lg bg-gray-900 p-3 text-sm" role="group" aria-label="Cerrar sesión">
+          <p>Tu progreso ya está guardado en tu cuenta. ¿Qué hacemos con la copia de este dispositivo?</p>
+          <div className="flex flex-wrap gap-2">
+            <button className={btn} disabled={leaving} onClick={() => leave(false)}>
+              Mantenerla aquí
+            </button>
+            <button className={btn} disabled={leaving} onClick={() => leave(true)}>
+              Borrarla de este dispositivo
+            </button>
+            <button className={btn} disabled={leaving} onClick={() => setAskLeave(false)}>
+              Cancelar
+            </button>
+          </div>
+          <p className="text-xs text-gray-400">Bórrala si el dispositivo es compartido.</p>
+        </div>
+      )}
     </section>
   )
 }
@@ -212,7 +243,7 @@ export function LinksBox() {
     if (handled.current || !isLichessCallback()) return
     handled.current = true
     const params = new URLSearchParams(location.search)
-    history.replaceState(null, '', location.pathname)
+    replaceRoute({ name: 'account' })
     const saved = JSON.parse(sessionStorage.getItem(OAUTH_KEY) ?? 'null') as { state: string; verifier: string } | null
     sessionStorage.removeItem(OAUTH_KEY)
     const code = params.get('code')

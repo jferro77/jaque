@@ -11,7 +11,8 @@ import { Progress } from './GameReviewView'
 import InsightsView, { type InsightsNav } from './InsightsView'
 import MoveBadge from './MoveBadge'
 
-export type ReviewTab = 'games' | 'report' | 'tree'
+import type { ReviewTab } from '../../lib/route'
+export type { ReviewTab }
 
 /** Pestaña "Mis partidas": lista y análisis por lotes, informe y árbol de aperturas. */
 export default function ReviewPage({

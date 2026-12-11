@@ -1,6 +1,6 @@
 import { db, getProfile, getSetting } from '../../lib/db'
 import { suggestedLevel } from '../../lib/external'
-import { LEVELS, levelForRating } from '../../lib/levels'
+import { LEVELS, levelForPuzzleRating } from '../../lib/levels'
 
 export interface PlacementResult {
   rating: number
@@ -12,7 +12,7 @@ export type LevelSource = 'elegido' | 'test' | 'cuentas' | 'puzzles'
 
 /**
  * Nivel actual: el elegido por el usuario; si no, el del test de colocación; si no, el sugerido por
- * Lichess/Chess.com; si no, el del rating de puzzles.
+ * Lichess/Chess.com; si no, el del rating de puzzles (Iniciación mientras sea provisional).
  */
 export async function currentLevel(): Promise<{ level: (typeof LEVELS)[number]; source: LevelSource }> {
   const chosen = await getSetting<number | null>('level', null)
@@ -21,7 +21,7 @@ export async function currentLevel(): Promise<{ level: (typeof LEVELS)[number]; 
   if (placement) return { level: LEVELS.find((l) => l.id === placement.level) ?? LEVELS[0], source: 'test' }
   const s = suggestedLevel(await db.links.toArray())
   if (s) return { level: s.level, source: 'cuentas' }
-  return { level: levelForRating((await getProfile()).puzzle.rating), source: 'puzzles' }
+  return { level: levelForPuzzleRating((await getProfile()).puzzle), source: 'puzzles' }
 }
 
 export const SOURCE_TEXT: Record<LevelSource, string> = {

@@ -5,6 +5,7 @@ import EvalPanel from '../engine/EvalPanel'
 import { playUci } from '../../lib/chess'
 import { db, dueCards, getProfile, gradeCard, recordPuzzleAttempt, seenPuzzleIds } from '../../lib/db'
 import { checkPuzzleMove, puzzleStart, selectPuzzle, themeName, type Puzzle } from '../../lib/puzzles'
+import { isProvisional } from '../../lib/glicko'
 import { gradeFromResult, Rating } from '../../lib/srs'
 import { bandsByDistance, findPuzzle, loadBand, loadPuzzleIndex } from './data'
 import { award } from '../gamification/store'
@@ -256,7 +257,7 @@ export default function PuzzleTrainer({ initialTheme = '', initialMode = 'rated'
           <p className="text-sm text-gray-400">Tu rating de puzzles</p>
           <p className="figure text-3xl">
             {rating ? Math.round(rating.rating) : '…'}
-            {rating && rating.rd > 110 && <span className="text-base text-gray-400">?</span>}
+            {rating && isProvisional(rating) && <span className="text-base text-gray-400">?</span>}
             {delta !== null && (
               <span className={`ml-2 text-lg ${delta >= 0 ? 'text-ok' : 'text-coral'}`}>
                 {delta >= 0 ? `+${delta}` : delta}

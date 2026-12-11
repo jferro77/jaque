@@ -37,3 +37,28 @@ export async function initNative() {
   })
   await SplashScreen.hide()
 }
+
+/**
+ * Botón atrás de Android. Con un oyente registrado, Capacitor deja de cerrar la app por su cuenta:
+ * la app decide (volver en el historial, ir a Inicio o salir). Devuelve la función para quitarlo.
+ */
+export function onBackButton(handler: () => void): () => void {
+  if (!isNative()) return () => {}
+  let remove: (() => void) | null = null
+  let cancelled = false
+  import('@capacitor/app').then(async ({ App }) => {
+    const l = await App.addListener('backButton', handler)
+    if (cancelled) l.remove()
+    else remove = () => l.remove()
+  })
+  return () => {
+    cancelled = true
+    remove?.()
+  }
+}
+
+export async function exitApp() {
+  if (!isNative()) return
+  const { App } = await import('@capacitor/app')
+  await App.exitApp()
+}

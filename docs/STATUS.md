@@ -506,3 +506,24 @@ Hecho:
 
 Pendiente (usuario): prueba de sync en dos dispositivos, enlace mágico y
 OAuth de Lichess en la app Android, test de colocación completo, Web Push y Google Play (opcionales).
+
+## Revisión crítica — arreglos (2026-12-11)
+Hecho:
+- **Historial y botón atrás**: cada pantalla va en la query (`/?v=lessons&id=N1-TAC-03`, `lib/route.ts` con tests) y en
+  `history.state`; atrás/adelante del navegador, recarga y enlaces directos llevan a la misma pantalla. En Android el botón
+  atrás cierra el menú «Más», vuelve a la pantalla anterior, luego a Inicio y solo entonces sale (`onBackButton`/`exitApp`
+  en `lib/native.ts`). Las pestañas de Mis partidas y el final del test de colocación sustituyen la entrada (no la apilan).
+- **Nivel inicial**: con el rating de puzzles aún provisional (RD > 110, `isProvisional` en `lib/glicko.ts`) el nivel es
+  Iniciación, no Club bajo (`levelForPuzzleRating`, con test).
+- **Cerrar sesión**: borra la suscripción Web Push de la cuenta (servidor y navegador) y pregunta si mantener o borrar la
+  copia del progreso en el dispositivo.
+- **send-reminders**: sin `CRON_SECRET` configurado rechaza todas las llamadas (antes quedaba abierta). Hay que
+  redesplegarla: `npx supabase functions deploy send-reminders --no-verify-jwt`.
+- 112 tests; lint sin avisos nuevos; build OK. Probado en el navegador: atrás/adelante, recarga, enlace directo y `?go=`.
+
+Pendiente:
+- No probado con sesión iniciada: el diálogo de cerrar sesión y el borrado de la suscripción push. Botón atrás de Android
+  sin probar en un móvil.
+- Resto de la revisión: dividir el JS (1,5 MB; lecciones con `eager`), fuentes solo latinas, cabeceras de seguridad
+  (CSP, X-Frame-Options), límite de tamaño en `sync_records.data`, `updatedAt` en `mistakes`, `supabase/.temp` fuera de
+  Git, licencia GPL-3.0 (Chessground y Stockfish) antes de Google Play.

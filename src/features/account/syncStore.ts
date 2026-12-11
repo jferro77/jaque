@@ -87,9 +87,17 @@ export function startSync() {
   window.addEventListener('offline', () => set({ status: 'offline' }))
 }
 
-export async function signOut() {
+/**
+ * Cierra la sesión tras subir lo pendiente. Con `clearDevice`, borra además el progreso de este
+ * dispositivo (ordenador compartido); si no, se queda aquí y solo esta cuenta podrá sincronizarlo.
+ */
+export async function signOut({ clearDevice = false }: { clearDevice?: boolean } = {}) {
   await syncNow()
   await supabase?.auth.signOut()
+  if (clearDevice) {
+    await clearLocalData(db)
+    window.dispatchEvent(new Event(SYNCED_EVENT))
+  }
 }
 
 /** Borra la cuenta en el servidor (y sus datos, en cascada) y los datos de este dispositivo. */

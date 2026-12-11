@@ -132,6 +132,12 @@ async function fireIfStillNeeded(r: Reminder) {
 }
 
 export async function showNotification(title: string, body: string, go = 'home', tag?: string) {
+  // En la app nativa no hay service worker ni `Notification`: aviso local inmediato.
+  const cap = capacitorNotifications()
+  if (cap) {
+    await cap.schedule({ notifications: [{ id: 1, title, body, extra: { go } }] })
+    return
+  }
   const reg = 'serviceWorker' in navigator ? await navigator.serviceWorker.getRegistration() : undefined
   const opts: NotificationOptions = { body, icon: `${import.meta.env.BASE_URL}pwa-192.png`, tag, data: { go } }
   if (reg) return reg.showNotification(title, opts)

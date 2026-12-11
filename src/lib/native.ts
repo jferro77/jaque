@@ -20,6 +20,15 @@ export function authReturnUrl(): string {
  */
 export async function initNative() {
   if (!isNative()) return
+  // Instalaciones antiguas registraron el service worker de la PWA, que sigue sirviendo la versión
+  // vieja tras actualizar el APK: se quita (con sus cachés) y se recarga una vez.
+  const regs = (await navigator.serviceWorker?.getRegistrations()) ?? []
+  if (regs.length) {
+    await Promise.all(regs.map((r) => r.unregister()))
+    if ('caches' in window) await Promise.all((await caches.keys()).map((k) => caches.delete(k)))
+    location.reload()
+    return
+  }
   const [{ App }, { SplashScreen }] = await Promise.all([import('@capacitor/app'), import('@capacitor/splash-screen')])
   App.addListener('appUrlOpen', ({ url }) => {
     if (!url.startsWith(`${APP_SCHEME}://`)) return

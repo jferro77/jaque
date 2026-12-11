@@ -10,6 +10,8 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: 'autoUpdate',
+      // Se registra en `main.tsx` solo en la web: en la app nativa el SW serviría una versión antigua.
+      injectRegister: false,
       workbox: {
         // El motor (≈1,9 MB) va en el precache para analizar sin conexión.
         globPatterns: ['**/*.{js,css,html,svg,png,woff2,wasm,webmanifest}'],

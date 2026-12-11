@@ -491,5 +491,11 @@ Hecho:
 - Push: la configuración global de Git apunta a un `gh.exe` que ya no existe (credential helper roto); el push funciona con
   `git -c credential.helper= -c credential.helper=manager push`.
 
-Pendiente (usuario): despliegue web, Redirect URLs de Supabase, prueba de sync en dos dispositivos, enlace mágico y
+- **Web publicada** en https://jaque-9e3.pages.dev (Cloudflare Pages, proyecto `jaque`, conectado a GitHub: cada push a
+  `main` despliega). Se añadieron `VITE_SUPABASE_URL` y `VITE_SUPABASE_PUBLISHABLE_KEY` a las variables del proyecto
+  (antes el build desde Git salía sin Supabase). Comprobado: la web carga y Cuenta ofrece enlace mágico y Google.
+- **Supabase**: Site URL = la web; Redirect URLs = `http://localhost:5173/**`, `https://jaque-9e3.pages.dev/**`,
+  `app.jaque://auth/**`.
+
+Pendiente (usuario): prueba de sync en dos dispositivos, enlace mágico y
 OAuth de Lichess en la app Android, test de colocación completo, Web Push y Google Play (opcionales).

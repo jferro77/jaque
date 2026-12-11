@@ -57,12 +57,14 @@ con todo cerrado.
 4. **Función**: con la CLI de Supabase (`npx supabase login`, `npx supabase link --project-ref <ref>`):
    ```
    npx supabase secrets set VAPID_PUBLIC_KEY=<pública> VAPID_PRIVATE_KEY=<privada> VAPID_SUBJECT=mailto:tu@correo
-   npx supabase functions deploy send-reminders
+   npx supabase secrets set CRON_SECRET=<cadena aleatoria>
+   npx supabase functions deploy send-reminders --no-verify-jwt
    ```
    (Código en `supabase/functions/send-reminders/index.ts`.)
-5. **Cada hora**: Dashboard → **Integrations → Cron** → activa → *Create job*: nombre `jaque-reminders`, horario
-   `0 * * * *`, tipo **Supabase Edge Function**, función `send-reminders`, método POST. (Las horas de aviso son en
-   punto, así que basta una vez por hora.)
+5. **Cada hora** (SQL Editor): activa `pg_cron` y `pg_net`, guarda el secreto en Vault
+   (`select vault.create_secret('<CRON_SECRET>', 'jaque_cron_secret')`) y programa `jaque-reminders` (`0 * * * *`) con
+   `net.http_post` a `…/functions/v1/send-reminders` y la cabecera `x-cron-secret` leída de `vault.decrypted_secrets`.
+   La función responde 401 sin esa cabecera. (Las horas de aviso son en punto: basta una vez por hora.)
 6. **Probar**: en la app entra con tu cuenta → **Progreso → Recordatorios** → activa y acepta el permiso. En
    Table Editor aparece tu fila en `push_subscriptions`. Pon la hora de "Puzzle del día" en la hora siguiente (o
    ejecuta la función a mano desde Dashboard → Edge Functions → send-reminders → *Test*, con la hora configurada

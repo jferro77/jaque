@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { exportData, importData, clearLocalData } from './backup'
 import { gradeCard, JaqueDB, recordPuzzleAttempt } from './db'
 import {
+  chesscomOpeningName,
   chesscomRatings,
   estimateRating,
   lichessAuthUrl,
@@ -61,6 +62,13 @@ describe('integraciones', () => {
     )!
     expect(g).toMatchObject({ id: 'chesscom:u1', userColor: 'white', result: '1-0', eco: 'C20', opening: 'Kings Pawn Opening' })
     expect(g.moves.at(-1)).toBe('Qxf7#')
+  })
+
+  it('nombre de apertura de Chess.com sin la cola de jugadas', () => {
+    expect(chesscomOpeningName('Pirc-Defense-Main-Line...5.g3-O-O-6.Bg2-c6-7.O-O')).toBe('Pirc Defense Main Line')
+    expect(chesscomOpeningName('Indian-Game-East-Indian-Colle-System-4...O-O-5.O-O-d6')).toBe('Indian Game East Indian Colle System')
+    expect(chesscomOpeningName('Kings-Indian-Defense-Samisch-Normal-Defense-6.Be3-a6')).toBe('Kings Indian Defense Samisch Normal Defense')
+    expect(chesscomOpeningName('Four-Knights-Game-Glek-Variation')).toBe('Four Knights Game Glek Variation')
   })
 
   it('ratings y nivel sugerido', () => {

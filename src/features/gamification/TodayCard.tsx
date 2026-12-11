@@ -17,7 +17,7 @@ export function HeaderBadge({ onClick }: { onClick: () => void }) {
     <button
       className="flex shrink-0 items-center gap-2.5 rounded-[10px] px-2 py-1.5 text-sm font-semibold hover:bg-gray-700"
       onClick={onClick}
-      aria-label={`Racha de ${g.streak.current} días; ${g.xp.today} de ${g.goal} XP hoy. Ver tu progreso`}
+      aria-label={`Racha de ${g.streak.current} ${g.streak.current === 1 ? 'día' : 'días'}; ${g.xp.today} de ${g.goal} XP hoy. Ver tu progreso`}
     >
       <span className={`flex items-center gap-1 ${g.streak.activeToday ? 'text-coral' : 'text-gray-400'}`}>
         <Icon name="flame" size={18} />
@@ -49,7 +49,7 @@ export default function TodayCard({ nav }: { nav: GamiNav }) {
       className="grid gap-5 overflow-hidden rounded-[20px] bg-brand-field p-5 text-white sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:p-6"
     >
       <div className="flex items-center gap-4 sm:gap-5">
-        <button className="flex items-center gap-3 rounded-[12px] text-left" onClick={nav.onProgress} aria-label={`Racha: ${s.current} días. Ver progreso`}>
+        <button className="flex items-center gap-3 rounded-[12px] text-left" onClick={nav.onProgress} aria-label={`Racha: ${s.current} ${s.current === 1 ? 'día' : 'días'}. Ver progreso`}>
           <span className={`grid h-14 w-14 shrink-0 place-items-center rounded-full ${s.activeToday ? 'bg-[#ff6a4a] text-white' : 'bg-white/12 text-white/70'}`}>
             <Icon name="flame" size={30} />
           </span>

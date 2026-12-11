@@ -278,7 +278,7 @@ export default function App() {
               initialPly={view.ply}
               onBack={() => go({ name: 'review' })}
               onRetry={(gameId) => go({ name: 'mistakes', gameId })}
-              onPlay={(fen, color) => go({ name: 'play', fen, color, back: view })}
+              onPlay={(fen, color, ply) => go({ name: 'play', fen, color, back: { ...view, ply } })}
               onPractice={practice}
             />
           ) : (

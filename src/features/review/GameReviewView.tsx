@@ -14,11 +14,13 @@ import { REVIEWS_EVENT, runAnalysis, useQueue } from './analysisQueue'
 export interface ReviewNav {
   onBack: () => void
   onRetry: (gameId: string) => void
-  onPlay: (fen: string, color: 'white' | 'black') => void
+  onPlay: (fen: string, color: 'white' | 'black', ply: number) => void
   onPractice: (theme: string) => void
 }
 
-const fmtClock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`
+const pad = (n: number) => String(Math.floor(n)).padStart(2, '0')
+const fmtClock = (s: number) =>
+  s >= 3600 ? `${Math.floor(s / 3600)}:${pad((s % 3600) / 60)}:${pad(s % 60)}` : `${Math.floor(s / 60)}:${pad(s % 60)}`
 
 /** Revisión de una partida: clasificación de jugadas, precisión, gráfico, momentos clave y explicaciones. */
 export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId: string; initialPly?: number } & ReviewNav) {
@@ -149,7 +151,11 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
                         {showBest ? 'Volver a la partida' : 'Ver la mejor'}
                       </button>
                     )}
-                    <button className="btn" onClick={() => nav.onPlay(m.fenBefore, m.color === 'w' ? 'white' : 'black')}>
+                    <button
+                      className="btn"
+                      // Siempre con tu color: si la jugada es del rival, se practica desde la posición resultante.
+                      onClick={() => nav.onPlay((m.color === 'w') === userIsWhite ? m.fenBefore : fens[ply + 1], game.userColor, ply)}
+                    >
                       Practicar desde aquí
                     </button>
                     {practiceTheme && ERROR_CLASSES.includes(m.cls) && (

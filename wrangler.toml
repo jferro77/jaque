@@ -1,0 +1,4 @@
+# Cloudflare Pages (despliegue con `npx wrangler pages deploy` o desde el panel conectando el repositorio).
+name = "jaque"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-12-01"

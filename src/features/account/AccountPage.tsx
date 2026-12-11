@@ -1,3 +1,4 @@
+import { authReturnUrl } from '../../lib/native'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { clearLocalData, exportData, importData } from '../../lib/backup'
 import { db, type LinkedAccount } from '../../lib/db'
@@ -24,7 +25,7 @@ const primary = 'btn btn-primary'
 const input = 'input'
 
 const OAUTH_KEY = 'jaque-lichess-oauth'
-const redirectUri = () => `${location.origin}${location.pathname}?lichess=callback`
+const redirectUri = () => `${authReturnUrl()}?lichess=callback`
 
 /** ¿La URL actual es la vuelta del OAuth de Lichess? */
 export const isLichessCallback = () => new URLSearchParams(location.search).get('lichess') === 'callback'
@@ -95,7 +96,7 @@ function AccountBox() {
       setMsg(null)
       const { error } = await supabase!.auth.signInWithOtp({
         email,
-        options: { emailRedirectTo: location.origin + location.pathname },
+        options: { emailRedirectTo: authReturnUrl() },
       })
       setMsg(error ? `Error: ${error.message}` : 'Te hemos enviado un enlace. Ábrelo en este dispositivo para entrar.')
     }
@@ -119,7 +120,7 @@ function AccountBox() {
         <button
           className={btn}
           onClick={() =>
-            supabase!.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } })
+            supabase!.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: authReturnUrl() } })
           }
         >
           Entrar con Google

@@ -5,6 +5,7 @@ import type { GameReview } from './review'
 import type { ImportedGame, MistakePuzzle } from './types'
 import type { RunRecord } from './rush'
 import type { XpEvent } from './xp'
+import { chesscomOpeningName } from './external'
 
 export type { ImportedGame, MistakePuzzle, RunRecord, XpEvent }
 import { newSrsCard, Rating, reviewCard, type Grade, type SrsCard } from './srs'
@@ -114,6 +115,32 @@ export class JaqueDB extends Dexie {
       runs: 'id, mode',
       achievements: 'id',
     })
+    // Fase 8: las partidas diarias de Chess.com no tienen reloj útil y sus nombres de apertura traían jugadas.
+    this.version(5)
+      .stores({})
+      .upgrade(async (tx) => {
+        const noClock = new Set<string>()
+        await tx
+          .table('games')
+          .toCollection()
+          .modify((g: ImportedGame) => {
+            if (g.clocks && g.initialTime === undefined) {
+              delete g.clocks
+              noClock.add(g.id)
+            }
+            if (g.source === 'chesscom' && g.opening) g.opening = chesscomOpeningName(g.opening)
+          })
+        await tx
+          .table('reviews')
+          .toCollection()
+          .modify((r: GameReview) => {
+            if (!noClock.has(r.gameId)) return
+            for (const m of r.moves) {
+              delete m.clock
+              delete m.timeTrouble
+            }
+          })
+      })
   }
 }
 

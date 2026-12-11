@@ -1,0 +1,30 @@
+import { Capacitor } from '@capacitor/core'
+
+/** Esquema de los deep links de la app Android (ver `android/app/src/main/AndroidManifest.xml`). */
+export const APP_SCHEME = 'app.jaque'
+
+export const isNative = () => Capacitor.isNativePlatform()
+
+/**
+ * URL a la que vuelven Lichess (OAuth) y Supabase (enlace mágico, Google).
+ * En la web es la propia página; en la app nativa, un deep link que abre la app.
+ */
+export function authReturnUrl(): string {
+  return isNative() ? `${APP_SCHEME}://auth/` : location.origin + location.pathname
+}
+
+/**
+ * Arranque nativo: oculta el splash y, cuando el sistema abre la app con un deep link
+ * (`app.jaque://auth/?code=…`), recarga la app con su query/hash para que el código web
+ * (callback de Lichess, sesión de Supabase) lo procese igual que en el navegador.
+ */
+export async function initNative() {
+  if (!isNative()) return
+  const [{ App }, { SplashScreen }] = await Promise.all([import('@capacitor/app'), import('@capacitor/splash-screen')])
+  App.addListener('appUrlOpen', ({ url }) => {
+    if (!url.startsWith(`${APP_SCHEME}://`)) return
+    const u = new URL(url.replace(`${APP_SCHEME}://`, 'https://x/'))
+    location.href = `${location.origin}/${u.search}${u.hash}`
+  })
+  await SplashScreen.hide()
+}

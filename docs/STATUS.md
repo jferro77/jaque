@@ -452,5 +452,31 @@ Pendiente:
 - Barra de evaluación vertical en Análisis y pantalla de resumen de partida con más gráfico (mejora opcional).
 - El navegador interno quedó con el onboarding hecho y el test de colocación sin completar.
 
-## Siguiente: Fase 8 — Empaquetado, QA y despliegue
-Ver `PLAN.md` § Fase 8.
+## Fase 8 — Empaquetado, QA y despliegue ✅ (2026-12-11)
+Hecho:
+- **QA en el navegador** (1024×768 y 375×812): Inicio, Lecciones (visor), Puzzles, Aperturas, Análisis, Progreso,
+  Cuenta y, con datos reales (26 partidas públicas de Chess.com, usuario `erik`, 10 analizadas): lista, análisis en
+  cola, revisión de partida, Informe, Árbol de aperturas, Reintentar errores (pista, solución, jugada correcta) y
+  Practicar contra el motor. Sin errores de consola.
+- **Fallos corregidos**: las partidas diarias de Chess.com tenían reloj y salían «apuros de tiempo en 10 de 10»
+  (ahora sin reloj si el ritmo no es en tiempo real); nombres de apertura de Chess.com con la cola de jugadas
+  (`chesscomOpeningName`, con test); migración Dexie v5 que limpia ambos en datos ya guardados; «Practicar desde
+  aquí» siempre con tu color y «Volver» regresa a la misma jugada; reloj con horas; «1 día» en singular; textos de
+  debilidades sin plurales rotos. `/code-review` (low): 1 hallazgo (base de 0 s tratada como sin reloj), corregido.
+- **Capacitor Android** (`android/`, `capacitor.config.ts`, appId `app.jaque`): plugins local-notifications,
+  splash-screen y app; notify.ts usa el paquete real; iconos adaptativos y splash con `@capacitor/assets` desde
+  `scripts/make-icons.ts` (+ `ic_stat_jaque` para avisos); permisos POST_NOTIFICATIONS, alarmas exactas y arranque;
+  deep link `app.jaque://auth/` para Lichess y Supabase (`src/lib/native.ts`). Ver `docs/android.md`.
+- **Despliegue web**: `.node-version`, `public/_headers` y `wrangler.toml` (Cloudflare Pages), `vercel.json`;
+  pasos en `docs/deploy.md`.
+- 104 tests; lint sin avisos nuevos; build OK; `npx cap sync android` OK.
+
+Pendiente / lo que tiene que hacer el usuario:
+- **Android**: instalar JDK 21 (`gradlew assembleDebug` falla sin él: Android Studio solo trae Java 25), luego
+  `npm run build`, `npx cap sync android`, `npx cap open android` y probar en un móvil (avisos, deep links de
+  Lichess/correo). Pasos y Google Play en `docs/android.md`.
+- **Web**: subir el repo a GitHub y conectar Cloudflare Pages o Vercel con las variables `VITE_…` (`docs/deploy.md`).
+- **Supabase**: terminar `docs/supabase.md` y añadir en Redirect URLs la URL de producción y `app.jaque://auth/**`.
+- No probado: inicio de sesión real (sin proyecto Supabase), OAuth de Lichess en la app nativa (comprobar que
+  Lichess acepta la `redirect_uri` con esquema propio), test de colocación completo.
+- Mejoras opcionales: barra de evaluación vertical en Análisis; avisos `set-state-in-effect` de oxlint (antiguos).

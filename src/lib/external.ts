@@ -167,6 +167,13 @@ interface ChesscomGameJson {
   black: { username: string; rating?: number; result: string }
 }
 
+/** "Pirc-Defense-Main-Line...5.g3-O-O" → "Pirc Defense Main Line" (sin la cola de jugadas). */
+export function chesscomOpeningName(slug: string): string {
+  const full = decodeURIComponent(slug).replace(/-/g, ' ').trim()
+  const name = full.replace(/(\.\.\.| )?\d+\.(\.\.)?.*$/, '').replace(/\.+$/, '').trim()
+  return name || full
+}
+
 export function parseChesscomGame(g: ChesscomGameJson, username: string): ImportedGame | null {
   if ((g.rules && g.rules !== 'chess') || !g.pgn) return null
   const chess = new Chess()
@@ -182,6 +189,8 @@ export function parseChesscomGame(g: ChesscomGameJson, username: string): Import
     (m) => Number(m[1]) * 3600 + Number(m[2]) * 60 + Number(m[3]),
   )
   const [base, inc] = (headers.TimeControl ?? '').split('+').map(Number)
+  // Las partidas diarias ("1/86400") no tienen reloj útil: se ignora.
+  const realtime = Number.isFinite(base) && !headers.TimeControl?.includes('/')
   const loser = g.white.result === 'win' ? g.black.result : g.white.result
   const openingSlug = g.eco?.split('/').pop()
   return {
@@ -196,10 +205,10 @@ export function parseChesscomGame(g: ChesscomGameJson, username: string): Import
     userColor: g.white.username.toLowerCase() === username.toLowerCase() ? 'white' : 'black',
     result: g.white.result === 'win' ? '1-0' : g.black.result === 'win' ? '0-1' : '1/2-1/2',
     eco: headers.ECO || undefined,
-    opening: openingSlug ? decodeURIComponent(openingSlug).replace(/-/g, ' ') : undefined,
+    opening: openingSlug ? chesscomOpeningName(openingSlug) : undefined,
     moves,
-    clocks: clocks.length === moves.length ? clocks : undefined,
-    initialTime: Number.isFinite(base) && !headers.TimeControl?.includes('/') ? base : undefined,
+    clocks: realtime && clocks.length === moves.length ? clocks : undefined,
+    initialTime: realtime ? base : undefined,
     increment: Number.isFinite(inc) ? inc : undefined,
     termination: loser === 'timeout' ? 'timeout' : loser === 'checkmated' ? 'mate' : loser === 'resigned' ? 'resign' : loser,
   }

@@ -1,6 +1,6 @@
 // Genera los iconos de la PWA a partir de la geometría del logotipo (src/ui/Logo.tsx).
-// Uso: node scripts/make-icons.ts
-import { writeFileSync } from 'node:fs'
+// y los de la app Android. Uso: node scripts/make-icons.ts && npx capacitor-assets generate --android
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
 import { Resvg } from '@resvg/resvg-js'
 
 const KING =
@@ -23,3 +23,26 @@ png(rounded, 192, 'public/pwa-192.png')
 png(rounded, 512, 'public/pwa-512.png')
 png(full, 512, 'public/pwa-maskable-512.png')
 png(full, 180, 'public/apple-touch-icon.png')
+
+// ---------- App Android (Capacitor) ----------
+// `assets/` es la entrada de `npx capacitor-assets generate --android` (iconos adaptativos y splash).
+const svg = (body: string, w = 512, h = 512) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}">${body}</svg>`
+const scaled = (s: number) => `<g transform="translate(256 264) scale(${s}) translate(-256 -264)">${mark}</g>`
+mkdirSync('assets', { recursive: true })
+png(full, 1024, 'assets/icon-only.png')
+// Icono adaptativo: el primer plano debe caber en el 66 % central (zona segura de Android).
+png(svg(scaled(0.6)), 1024, 'assets/icon-foreground.png')
+png(svg('<rect width="512" height="512" fill="#2f43d0"/>'), 1024, 'assets/icon-background.png')
+const splash = svg(`<rect width="512" height="512" fill="#2f43d0"/>${scaled(0.3)}`)
+png(splash, 2732, 'assets/splash.png')
+png(splash, 2732, 'assets/splash-dark.png')
+
+// Icono pequeño de las notificaciones: silueta blanca sobre transparente (24 dp).
+const stat = svg(`<g transform="translate(256 260) scale(1.05) translate(-256 -260)"><path d="${KING}" fill="#fff"/><path d="${BASE}" fill="#fff"/><circle cx="378" cy="138" r="40" fill="#fff"/></g>`)
+if (existsSync('android/app/src/main/res')) {
+  for (const [dpi, px] of [['mdpi', 24], ['hdpi', 36], ['xhdpi', 48], ['xxhdpi', 72], ['xxxhdpi', 96]] as const) {
+    const dir = `android/app/src/main/res/drawable-${dpi}`
+    mkdirSync(dir, { recursive: true })
+    png(stat, px, `${dir}/ic_stat_jaque.png`)
+  }
+}

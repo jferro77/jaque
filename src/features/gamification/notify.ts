@@ -1,3 +1,5 @@
+import { Capacitor } from '@capacitor/core'
+import { LocalNotifications } from '@capacitor/local-notifications'
 import { dueCards, getSetting, setSetting } from '../../lib/db'
 import { DEFAULT_REMINDERS, planReminders, type Reminder, type ReminderSettings } from '../../lib/reminders'
 import { supabase } from '../../lib/supabase'
@@ -6,8 +8,7 @@ import { loadGami, XP_EVENT } from './store'
 
 /**
  * Recordatorios en cada plataforma:
- * - App nativa (Capacitor): `@capacitor/local-notifications` programa los avisos de 7 días (funciona con la app
- *   cerrada). Se usa a través de `window.Capacitor.Plugins` para no depender del paquete hasta la Fase 8.
+ * - App nativa (Capacitor): `@capacitor/local-notifications` programa los avisos de 7 días (funciona con la app cerrada).
  * - PWA: temporizadores mientras la app está abierta, sincronización periódica del service worker
  *   (Chrome/Edge con la PWA instalada; lee el plan guardado en IndexedDB, ver `public/notify-sw.js`) y,
  *   si hay cuenta y clave VAPID, Web Push desde Supabase (llega con todo cerrado).
@@ -26,23 +27,12 @@ export async function setReminderSettings(s: ReminderSettings) {
 }
 
 // ---------------------------------------------------------------------------
-// Capacitor (preparado; el plugin se instala al empaquetar)
+// Capacitor: notificaciones locales en la app nativa
 // ---------------------------------------------------------------------------
-interface LocalNotificationsPlugin {
-  requestPermissions(): Promise<{ display: string }>
-  checkPermissions(): Promise<{ display: string }>
-  getPending(): Promise<{ notifications: { id: number }[] }>
-  cancel(o: { notifications: { id: number }[] }): Promise<void>
-  schedule(o: {
-    notifications: { id: number; title: string; body: string; schedule: { at: Date; allowWhileIdle?: boolean }; extra?: unknown }[]
-  }): Promise<unknown>
-  addListener(ev: 'localNotificationActionPerformed', cb: (a: { notification: { extra?: { go?: string } } }) => void): unknown
-}
+type LocalNotificationsPlugin = typeof LocalNotifications
 
 function capacitorNotifications(): LocalNotificationsPlugin | null {
-  const cap = (window as unknown as { Capacitor?: { isNativePlatform?: () => boolean; Plugins?: Record<string, unknown> } }).Capacitor
-  if (!cap?.isNativePlatform?.()) return null
-  return (cap.Plugins?.LocalNotifications as LocalNotificationsPlugin | undefined) ?? null
+  return Capacitor.isNativePlatform() ? LocalNotifications : null
 }
 
 export type NotifyPlatform = 'native' | 'web' | 'none'

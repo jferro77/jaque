@@ -529,7 +529,7 @@ export function buildReview(input: ReviewInput, depth = 0, now = Date.now()): Ga
     }
 
     // Reloj del jugador antes de mover: lo que le quedaba tras su jugada anterior.
-    const clock = input.clocks?.length ? (i >= 2 ? input.clocks[i - 2] : input.initialTime) : undefined
+    const clock = input.clocks?.length && input.initialTime !== undefined ? (i >= 2 ? input.clocks[i - 2] : input.initialTime) : undefined
     const limit = input.initialTime ? Math.max(10, Math.min(60, input.initialTime * 0.1)) : 30
     const mr: MoveReview = {
       ply: i,

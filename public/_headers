@@ -1,0 +1,13 @@
+# Cloudflare Pages: cabeceras de caché (Vercel usa vercel.json)
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+/sw.js
+  Cache-Control: no-cache
+/notify-sw.js
+  Cache-Control: no-cache
+/manifest.webmanifest
+  Cache-Control: no-cache
+/data/*
+  Cache-Control: public, max-age=86400
+/engine/*
+  Cache-Control: public, max-age=604800

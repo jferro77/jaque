@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Chess } from 'chess.js'
 import Board from '../board/Board'
 import { moveToUci, type Color } from '../../lib/chess'
@@ -6,6 +6,8 @@ import { db } from '../../lib/db'
 import { sanToSpanish } from '../../lib/openings'
 import { themeName } from '../../lib/puzzles'
 import { LESSONS } from '../../content/lessons'
+import { XP } from '../../lib/xp'
+import { award } from '../gamification/store'
 import type { DemoStep, GuessStep, LessonStep, QuizStep } from '../../content/schema'
 
 
@@ -56,6 +58,7 @@ export default function LessonViewer({
   const [i, setI] = useState(0)
   const [stepDone, setStepDone] = useState(false)
   const finished = lesson ? i >= lesson.steps.length : false
+  const awarded = useRef(new Set<string>())
 
   useEffect(() => {
     if (!lesson) return
@@ -66,14 +69,19 @@ export default function LessonViewer({
 
   useEffect(() => {
     if (!lesson) return
-    db.lessons.get(lesson.id).then((p) =>
-      db.lessons.put({
+    db.lessons.get(lesson.id).then(async (p) => {
+      await db.lessons.put({
         lessonId: lesson.id,
         step: Math.min(i, lesson.steps.length - 1),
         completedAt: p?.completedAt ?? (finished ? Date.now() : undefined),
         updatedAt: Date.now(),
-      }),
-    )
+      })
+      // XP solo la primera vez que se completa.
+      if (finished && !p?.completedAt && !awarded.current.has(lesson.id)) {
+        awarded.current.add(lesson.id)
+        award('lesson', XP.lesson, lesson.id)
+      }
+    })
   }, [i, finished, lesson])
 
   if (!lesson) return <p>Lección no encontrada.</p>

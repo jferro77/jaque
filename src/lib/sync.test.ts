@@ -2,6 +2,8 @@ import 'fake-indexeddb/auto'
 import { describe, expect, it } from 'vitest'
 import { getProfile, gradeCard, JaqueDB, recordPuzzleAttempt, setSetting } from './db'
 import { Rating } from './srs'
+import { computeStreak } from './streak'
+import { makeXpEvent, xpSummary } from './xp'
 import { claimDevice, hashString, memoryRemote, stableStringify, sync } from './sync'
 
 const t0 = new Date('2026-01-01T10:00:00Z')
@@ -67,6 +69,29 @@ describe('sync', () => {
 
     // Una sincronización sin cambios no sube nada.
     expect((await sync(remote, a, later(20).getTime())).pushed).toBe(0)
+  })
+
+  it('XP, racha y récords ganados offline en dos dispositivos se suman', async () => {
+    const remote = memoryRemote()
+    const a = new JaqueDB('sync-xa')
+    const b = new JaqueDB('sync-xb')
+    await claimDevice('u1', a)
+    await claimDevice('u1', b)
+    const day = (d: number) => new Date(2026, 0, d, 12)
+    // Días alternos en cada dispositivo, sin sincronizar entre medias.
+    for (const d of [1, 3, 5]) await a.xp.put(makeXpEvent('puzzle', 10, `a${d}`, day(d)))
+    for (const d of [2, 4, 6]) await b.xp.put(makeXpEvent('lesson', 20, `b${d}`, day(d)))
+    await a.runs.put({ id: 'r1', mode: 'rush3', score: 14, mistakes: 3, at: day(5).getTime(), durationMs: 180_000 })
+    await b.achievements.put({ id: 'streak-1', at: day(3).getTime() })
+    for (const [d, n] of [[a, 1], [b, 2], [a, 3]] as const) await sync(remote, d, day(7).getTime() + n)
+
+    for (const d of [a, b]) {
+      const ev = await d.xp.toArray()
+      expect(xpSummary(ev, 50, '2026-01-06').total).toBe(90)
+      expect(computeStreak(ev.map((e) => e.day), '2026-01-06').current).toBe(6)
+      expect(await d.runs.count()).toBe(1)
+      expect(await d.achievements.count()).toBe(1)
+    }
   })
 
   it('no mezcla datos de otra cuenta', async () => {

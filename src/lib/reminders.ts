@@ -1,0 +1,103 @@
+/**
+ * Recordatorios (lógica pura): decide qué notificaciones programar y cuándo.
+ * Lo usan las notificaciones locales de Capacitor (se programan varios días), la PWA (temporizadores y
+ * sincronización periódica del service worker) y, con la misma idea, la función de Web Push del servidor.
+ */
+
+export type ReminderKind = 'streak' | 'daily' | 'reviews'
+
+export interface ReminderSettings {
+  enabled: boolean
+  streak: { on: boolean; hour: number }
+  daily: { on: boolean; hour: number }
+  reviews: { on: boolean; hour: number }
+}
+
+export const DEFAULT_REMINDERS: ReminderSettings = {
+  enabled: false,
+  streak: { on: true, hour: 20 },
+  daily: { on: true, hour: 9 },
+  reviews: { on: true, hour: 18 },
+}
+
+export interface ReminderState {
+  /** Ya hubo actividad hoy (racha a salvo). */
+  activeToday: boolean
+  dailyDoneToday: boolean
+  streak: number
+  freezes: number
+  /** Repasos pendientes ahora mismo (puzzles + aperturas + errores). */
+  due: number
+}
+
+export interface Reminder {
+  /** Entero estable por tipo y día (Capacitor necesita ids numéricos). */
+  id: number
+  kind: ReminderKind
+  at: number
+  title: string
+  body: string
+  /** Pantalla que abre al tocarla. */
+  go: 'home' | 'daily' | 'review'
+}
+
+const KIND_N: Record<ReminderKind, number> = { streak: 1, daily: 2, reviews: 3 }
+
+function reminderId(kind: ReminderKind, d: Date): number {
+  return (d.getFullYear() % 100) * 100000 + (d.getMonth() + 1) * 1000 + d.getDate() * 10 + KIND_N[kind]
+}
+
+export function reminderText(kind: ReminderKind, s: Pick<ReminderState, 'streak' | 'freezes' | 'due'>, today: boolean) {
+  switch (kind) {
+    case 'streak':
+      return s.streak > 0
+        ? {
+            title: `🔥 No pierdas tu racha de ${s.streak} ${s.streak === 1 ? 'día' : 'días'}`,
+            body: s.freezes > 0 && today ? 'Tienes un congelador, pero mejor no gastarlo: haz un puzzle.' : 'Un puzzle o una lección bastan para mantenerla.',
+          }
+        : { title: '♞ Hora de entrenar', body: 'Cinco minutos al día marcan la diferencia. Empieza una racha hoy.' }
+    case 'daily':
+      return { title: '🧩 Nuevo puzzle del día', body: '¿Lo resuelves a la primera?' }
+    case 'reviews':
+      return {
+        title: '🔁 Tienes repasos pendientes',
+        body: s.due > 0 && today ? `${s.due} ${s.due === 1 ? 'tarjeta espera' : 'tarjetas esperan'} tu repaso.` : 'Repasa ahora para no olvidarlo.',
+      }
+  }
+}
+
+/**
+ * Recordatorios de hoy (si aún no ha pasado la hora y siguen haciendo falta) y de los próximos `days - 1` días.
+ * Para los días futuros se supone que no habrá actividad; al practicar se vuelve a calcular.
+ */
+export function planReminders(now: Date, settings: ReminderSettings, state: ReminderState, days = 7): Reminder[] {
+  if (!settings.enabled) return []
+  const out: Reminder[] = []
+  for (let i = 0; i < days; i++) {
+    const today = i === 0
+    for (const kind of ['daily', 'reviews', 'streak'] as ReminderKind[]) {
+      const cfg = settings[kind]
+      if (!cfg.on) continue
+      const at = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i, cfg.hour, 0, 0, 0)
+      if (at.getTime() <= now.getTime()) continue
+      if (today) {
+        if (kind === 'streak' && state.activeToday) continue
+        if (kind === 'daily' && state.dailyDoneToday) continue
+        if (kind === 'reviews' && state.due === 0) continue
+      } else if (kind === 'reviews' && i > 1) {
+        // Más allá de mañana no se sabe si habrá repasos: no se programan.
+        continue
+      }
+      // Días futuros: se supone que se practica cada día hasta entonces (si no, se recalcula al abrir).
+      const s = today ? state : { ...state, streak: state.streak + i - (state.activeToday ? 1 : 0), due: 0 }
+      out.push({
+        id: reminderId(kind, at),
+        kind,
+        at: at.getTime(),
+        ...reminderText(kind, s, today),
+        go: kind === 'daily' ? 'daily' : kind === 'reviews' ? 'review' : 'home',
+      })
+    }
+  }
+  return out.sort((a, b) => a.at - b.at)
+}

@@ -1,0 +1,207 @@
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { selectPuzzle, type Puzzle } from '../../lib/puzzles'
+import { answer, currentIndex, end, isOver, RUN_MODES, skip, startRun, targetRating, timeLeft, type RunMode, type RunState } from '../../lib/rush'
+import { runXp } from '../../lib/xp'
+import PuzzleSolver from '../puzzles/PuzzleSolver'
+import { bandsByDistance, loadBand } from '../puzzles/data'
+import { saveRun, useGami } from './store'
+
+const fmt = (ms: number) => {
+  const s = Math.ceil(ms / 1000)
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
+}
+
+async function pickPuzzle(target: number, used: Set<string>): Promise<Puzzle | undefined> {
+  for (const b of await bandsByDistance(target)) {
+    const p = selectPuzzle(await loadBand(b.file), { rating: target, exclude: used, window: 60 })
+    if (p) return p
+  }
+  return undefined
+}
+
+/** Contrarreloj (3/5 min), Supervivencia y Sin fallos. No cambian el rating de puzzles. */
+export default function PuzzleRun({ initialMode }: { initialMode?: RunMode }) {
+  const g = useGami()
+  const [mode, setMode] = useState<RunMode | null>(initialMode ?? null)
+  const [run, setRun] = useState<RunState | null>(null)
+  const [puzzle, setPuzzle] = useState<Puzzle | null>(null)
+  const [played, setPlayed] = useState<{ p: Puzzle; ok: boolean | null }[]>([])
+  const [now, setNow] = useState(0)
+  const [record, setRecord] = useState<{ best: number; xp: number } | null>(null)
+  const used = useRef(new Set<string>())
+  const saved = useRef(false)
+  const runRef = useRef<RunState | null>(null)
+  useEffect(() => {
+    runRef.current = run
+  }, [run])
+
+  const loadNext = useCallback(async (s: RunState) => {
+    setPuzzle(null)
+    const p = await pickPuzzle(targetRating(s.mode, currentIndex(s)), used.current)
+    if (!p) {
+      setRun((r) => r && end(r, Date.now()))
+      return
+    }
+    used.current.add(p.id)
+    setPuzzle(p)
+  }, [])
+
+  const start = useCallback(
+    (m: RunMode) => {
+      const s = startRun(m, Date.now())
+      used.current = new Set()
+      saved.current = false
+      setMode(m)
+      setRecord(null)
+      setPlayed([])
+      setRun(s)
+      loadNext(s)
+    },
+    [loadNext],
+  )
+
+  // Reloj
+  useEffect(() => {
+    if (!run || run.endedAt !== undefined) return
+    const t = setInterval(() => {
+      const n = Date.now()
+      setNow(n)
+      const r = runRef.current
+      if (r && r.endedAt === undefined && isOver(r, n)) setRun(end(r, n))
+    }, 200)
+    return () => clearInterval(t)
+  }, [run])
+
+  // Fin: se guarda una vez
+  useEffect(() => {
+    if (!run || run.endedAt === undefined || saved.current || !g) return
+    saved.current = true
+    const prevBest = g.best[run.mode]
+    const xp = runXp(run.mode === 'streak' ? 'streak' : 'rush', run.score)
+    saveRun(run, xp).then(() => setRecord({ best: prevBest, xp }))
+  }, [run, g])
+
+  function onDone(ok: boolean) {
+    const r = runRef.current
+    if (!r || !puzzle || r.endedAt !== undefined) return
+    const n = Date.now()
+    const next = answer(r, ok, n)
+    if (next.results.length > r.results.length) setPlayed((p) => [...p, { p: puzzle, ok }])
+    setRun(next)
+    if (next.endedAt === undefined) window.setTimeout(() => loadNext(next), ok ? 250 : 700)
+  }
+
+  function onSkip() {
+    if (!run || !puzzle) return
+    const next = skip(run, Date.now())
+    if (next === run) return
+    setPlayed((p) => [...p, { p: puzzle, ok: null }])
+    setRun(next)
+    loadNext(next)
+  }
+
+  if (!run) {
+    return (
+      <div className="space-y-3">
+        <h2 className="text-xl font-semibold">Modos de puzzles</h2>
+        <p className="text-sm text-gray-400">La dificultad sube con cada puzzle. No cambian tu rating; dan XP y récords. Elige uno para empezar.</p>
+        <div className="grid gap-3 sm:grid-cols-2">
+          {(Object.keys(RUN_MODES) as RunMode[]).map((m) => (
+            <button key={m} className={`rounded bg-gray-800 p-4 text-left hover:bg-gray-700 ${m === mode ? 'ring-2 ring-green-500' : ''}`} onClick={() => start(m)}>
+              <span className="block text-lg font-semibold">
+                {m === 'streak' ? '💎' : m === 'survival' ? '🛡' : '⏱'} {RUN_MODES[m].name}
+              </span>
+              <span className="block text-sm text-gray-400">{RUN_MODES[m].description}</span>
+              <span className="mt-1 block text-sm">Récord: {g?.best[m] ?? 0}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+    )
+  }
+
+  const info = RUN_MODES[run.mode]
+  const left = timeLeft(run, Math.max(now, run.startedAt))
+  const over = run.endedAt !== undefined
+  const lives = info.lives - run.mistakes
+
+  return (
+    <div className="grid gap-4 md:grid-cols-[minmax(0,560px)_1fr]">
+      <div>
+        {puzzle && !over ? (
+          <PuzzleSolver key={puzzle.id} puzzle={puzzle} onDone={onDone} />
+        ) : (
+          <div className="flex aspect-square w-full items-center justify-center rounded bg-gray-800 text-gray-400">
+            {over ? `Fin: ${run.score} ${run.score === 1 ? 'puzzle' : 'puzzles'}` : 'Cargando…'}
+          </div>
+        )}
+      </div>
+      <div className="space-y-3">
+        <div className="rounded bg-gray-800 p-3">
+          <p className="text-sm text-gray-400">{info.name}</p>
+          <div className="flex items-end justify-between">
+            <p className="text-4xl font-bold">{run.score}</p>
+            {left !== null && <p className={`font-mono text-2xl ${left < 20_000 ? 'text-red-400' : ''}`}>{fmt(left)}</p>}
+          </div>
+          <p className="mt-1 text-sm">
+            {info.lives > 1 ? (
+              <>
+                Vidas: {'❤'.repeat(Math.max(0, lives))}
+                <span className="text-gray-600">{'❤'.repeat(info.lives - Math.max(0, lives))}</span>
+              </>
+            ) : (
+              'Un fallo y se acaba'
+            )}
+            {puzzle && !over && <span className="ml-2 text-gray-400">· puzzle {puzzle.rating}</span>}
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-1">
+          {played.map((x, i) => (
+            <span
+              key={i}
+              title={`${x.p.rating}`}
+              className={`rounded px-1.5 py-0.5 text-xs ${x.ok === null ? 'bg-gray-700' : x.ok ? 'bg-green-700' : 'bg-red-800'}`}
+            >
+              {x.ok === null ? '↷' : x.ok ? '✓' : '✗'}
+            </span>
+          ))}
+        </div>
+        {!over && (
+          <div className="flex flex-wrap gap-2">
+            {run.skipsLeft > 0 && (
+              <button className="btn" onClick={onSkip} disabled={!puzzle}>
+                Saltar ({run.skipsLeft})
+              </button>
+            )}
+            <button className="btn" onClick={() => setRun(end(run, Date.now()))}>
+              Terminar
+            </button>
+          </div>
+        )}
+        {over && (
+          <div className="space-y-2 rounded bg-gray-800 p-3">
+            {record && (
+              <>
+                <p className="text-lg font-semibold">
+                  {run.score > record.best ? `🏆 ¡Nuevo récord! (antes ${record.best})` : `Récord: ${record.best}`}
+                </p>
+                <p className="text-sm text-gray-300">+{record.xp} XP</p>
+              </>
+            )}
+            <div className="flex flex-wrap gap-2">
+              <button className="btn btn-primary" onClick={() => start(run.mode)}>
+                Otra vez
+              </button>
+              <button
+                className="btn"
+                onClick={() => setRun(null)}
+              >
+                Elegir modo
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  )
+}

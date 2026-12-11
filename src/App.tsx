@@ -13,7 +13,14 @@ import GameReviewView from './features/review/GameReviewView'
 import MistakeTrainer from './features/review/MistakeTrainer'
 import PlayVsEngine from './features/review/PlayVsEngine'
 import ReviewPage, { type ReviewTab } from './features/review/ReviewPage'
+import DailyPuzzle from './features/gamification/DailyPuzzle'
+import { GO_EVENT, startReminders } from './features/gamification/notify'
+import ProgressPage from './features/gamification/ProgressPage'
+import PuzzleRun from './features/gamification/PuzzleRun'
+import Toasts from './features/gamification/Toasts'
+import TodayCard, { HeaderBadge } from './features/gamification/TodayCard'
 import type { Color } from './lib/chess'
+import type { RunMode } from './lib/rush'
 import type { PlanTask } from './lib/plan'
 
 type View =
@@ -28,6 +35,9 @@ type View =
   | { name: 'play'; fen: string; color: Color; back: View }
   | { name: 'placement' }
   | { name: 'repertoire' }
+  | { name: 'progress' }
+  | { name: 'daily' }
+  | { name: 'run'; mode?: RunMode }
 
 const TABS: { name: View['name']; label: string }[] = [
   { name: 'home', label: 'Inicio' },
@@ -36,13 +46,41 @@ const TABS: { name: View['name']; label: string }[] = [
   { name: 'openings', label: 'Aperturas' },
   { name: 'review', label: 'Mis partidas' },
   { name: 'analysis', label: 'Análisis' },
+  { name: 'progress', label: 'Progreso' },
   { name: 'account', label: 'Cuenta' },
 ]
 
 startSync()
+startReminders()
+
+/** Pantalla pedida al abrir desde una notificación (`?go=`). */
+function viewFor(go: string | null): View | null {
+  if (go === 'daily') return { name: 'daily' }
+  if (go === 'review') return { name: 'puzzles', review: true }
+  if (go === 'home') return { name: 'home' }
+  return null
+}
+
+function initialView(): View {
+  if (isLichessCallback()) return { name: 'account' }
+  const params = new URLSearchParams(location.search)
+  const v = viewFor(params.get('go'))
+  if (params.has('go')) {
+    params.delete('go')
+    const q = params.toString()
+    history.replaceState(null, '', location.pathname + (q ? `?${q}` : '') + location.hash)
+  }
+  return v ?? { name: 'home' }
+}
+
+const PUZZLE_MODES: { label: string; view: View }[] = [
+  { label: 'Entrenar', view: { name: 'puzzles' } },
+  { label: '🧩 Del día', view: { name: 'daily' } },
+  { label: '⏱ Contrarreloj y más', view: { name: 'run' } },
+]
 
 export default function App() {
-  const [view, setView] = useState<View>(() => (isLichessCallback() ? { name: 'account' } : { name: 'home' }))
+  const [view, setView] = useState<View>(initialView)
   const sync = useSyncState()
   const [level, setLevel] = useState(1)
   const [levelVersion, setLevelVersion] = useState(0)
@@ -54,6 +92,15 @@ export default function App() {
     setView(v)
     window.scrollTo(0, 0)
   }
+  useEffect(() => {
+    const on = (e: Event) => {
+      const v = viewFor((e as CustomEvent<string>).detail)
+      if (v) go(v)
+    }
+    window.addEventListener(GO_EVENT, on)
+    return () => window.removeEventListener(GO_EVENT, on)
+  }, [])
+  const puzzleArea = view.name === 'puzzles' || view.name === 'daily' || view.name === 'run'
   const openGame = (gameId: string, ply?: number) => go({ name: 'review', gameId, ply })
   const practice = (theme: string) => go({ name: 'puzzles', theme })
   const openLesson = (lessonId: string) => go({ name: 'lessons', lessonId })
@@ -84,20 +131,45 @@ export default function App() {
           {TABS.map((t) => (
             <button
               key={t.name}
-              className={`rounded px-3 py-1.5 text-sm ${view.name === t.name ? 'bg-gray-700' : 'hover:bg-gray-800'}`}
+              className={`rounded px-3 py-1.5 text-sm ${view.name === t.name || (t.name === 'puzzles' && puzzleArea) ? 'bg-gray-700' : 'hover:bg-gray-800'}`}
               onClick={() => go({ name: t.name } as View)}
             >
               {t.label}
             </button>
           ))}
+          <span className="ml-auto" />
+          <HeaderBadge onClick={() => go({ name: 'progress' })} />
           {sync.configured && (
-            <span className="ml-auto shrink-0 text-xs text-gray-400" title={sync.error}>
+            <span className="shrink-0 text-xs text-gray-400" title={sync.error}>
               {!sync.user ? '' : sync.status === 'syncing' ? 'Sincronizando…' : sync.status === 'idle' ? '☁ Sincronizado' : sync.status === 'offline' ? 'Sin conexión' : '⚠ Sin sincronizar'}
             </span>
           )}
         </nav>
       </header>
       <main className="mx-auto max-w-6xl px-4 py-4">
+        {view.name === 'home' && (
+          <div className="mb-4">
+            <TodayCard
+              nav={{
+                onDaily: () => go({ name: 'daily' }),
+                onRun: (mode) => go({ name: 'run', mode }),
+                onProgress: () => go({ name: 'progress' }),
+              }}
+            />
+          </div>
+        )}
+        {puzzleArea && (
+          <div className="mb-3 flex flex-wrap gap-2">
+            {PUZZLE_MODES.map((m) => (
+              <button key={m.label} className={`btn ${m.view.name === view.name ? 'btn-active' : ''}`} onClick={() => go(m.view)}>
+                {m.label}
+              </button>
+            ))}
+          </div>
+        )}
+        {view.name === 'daily' && <DailyPuzzle />}
+        {view.name === 'run' && <PuzzleRun key={view.mode ?? ''} initialMode={view.mode} />}
+        {view.name === 'progress' && <ProgressPage />}
         {view.name === 'home' && (
           <DailyPlan
             onLevelChange={() => setLevelVersion((v) => v + 1)}
@@ -168,6 +240,7 @@ export default function App() {
             <LessonList onOpen={(lessonId) => setView({ name: 'lessons', lessonId })} />
           ))}
       </main>
+      <Toasts />
     </div>
   )
 }

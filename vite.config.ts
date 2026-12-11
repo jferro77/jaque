@@ -15,6 +15,8 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,svg,wasm,webmanifest}'],
         globIgnores: ['data/**'],
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
+        // Notificaciones: push, sincronización periódica y toque en el aviso (Fase 6).
+        importScripts: ['notify-sw.js'],
         runtimeCaching: [
           {
             // Puzzles y aperturas: se cachean al usarlos y se actualizan en segundo plano.

@@ -1,10 +1,12 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import PuzzleSolver from '../puzzles/PuzzleSolver'
 import { bandsByDistance, loadBand } from '../puzzles/data'
 import { setSetting } from '../../lib/db'
 import { answer, isFinished, nextTarget, placementResult, PLACEMENT_QUESTIONS, startPlacement, type PlacementState } from '../../lib/placement'
 import { puzzleStart, selectPuzzle, type Puzzle } from '../../lib/puzzles'
 import type { PlacementResult } from './level'
+import { XP } from '../../lib/xp'
+import { award } from '../gamification/store'
 
 /** Test de colocación: 12 puzzles que se adaptan a tus respuestas y estiman tu nivel. */
 export default function PlacementTest({ onFinish }: { onFinish: () => void }) {
@@ -35,11 +37,16 @@ export default function PlacementTest({ onFinish }: { onFinish: () => void }) {
   }, [state, started])
 
   const finished = isFinished(state)
+  const awarded = useRef(false)
   useEffect(() => {
     if (!finished) return
     const r = placementResult(state)
     const res: PlacementResult = { rating: r.rating, level: r.level.id, at: Date.now() }
     setSetting('placement', res)
+    if (!awarded.current) {
+      awarded.current = true
+      award('placement', XP.placement)
+    }
   }, [finished, state])
 
   if (!started)

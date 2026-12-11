@@ -3,8 +3,10 @@ import { DEFAULT_GLICKO, updateGlicko, type Glicko } from './glicko'
 import type { Color } from './chess'
 import type { GameReview } from './review'
 import type { ImportedGame, MistakePuzzle } from './types'
+import type { RunRecord } from './rush'
+import type { XpEvent } from './xp'
 
-export type { ImportedGame, MistakePuzzle }
+export type { ImportedGame, MistakePuzzle, RunRecord, XpEvent }
 import { newSrsCard, Rating, reviewCard, type Grade, type SrsCard } from './srs'
 
 /** Progreso local (IndexedDB). Se sincroniza con Supabase mediante `sync.ts` cuando hay cuenta. */
@@ -66,6 +68,12 @@ export interface SyncMeta {
   value: string
 }
 
+/** Logro desbloqueado (id de `ACHIEVEMENTS`). */
+export interface UnlockedAchievement {
+  id: string
+  at: number
+}
+
 export class JaqueDB extends Dexie {
   profile!: EntityTable<Profile, 'id'>
   puzzleAttempts!: EntityTable<PuzzleAttempt, 'id'>
@@ -78,6 +86,9 @@ export class JaqueDB extends Dexie {
   syncMeta!: EntityTable<SyncMeta, 'id'>
   reviews!: EntityTable<GameReview, 'gameId'>
   mistakes!: EntityTable<MistakePuzzle, 'id'>
+  xp!: EntityTable<XpEvent, 'id'>
+  runs!: EntityTable<RunRecord, 'id'>
+  achievements!: EntityTable<UnlockedAchievement, 'id'>
 
   constructor(name = 'jaque') {
     super(name)
@@ -97,6 +108,11 @@ export class JaqueDB extends Dexie {
     this.version(3).stores({
       reviews: 'gameId',
       mistakes: 'id, gameId',
+    })
+    this.version(4).stores({
+      xp: 'id, day, source',
+      runs: 'id, mode',
+      achievements: 'id',
     })
   }
 }

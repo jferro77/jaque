@@ -34,7 +34,7 @@ export interface Remote {
 type Rec = Record<string, unknown>
 
 interface Spec {
-  name: 'profile' | 'cards' | 'repertoire' | 'lessons' | 'puzzleAttempts' | 'links' | 'settings' | 'mistakes'
+  name: 'profile' | 'cards' | 'repertoire' | 'lessons' | 'puzzleAttempts' | 'links' | 'settings' | 'mistakes' | 'xp' | 'runs' | 'achievements'
   key(r: Rec): string
   /** Marca de tiempo (ms) de la última modificación local, para resolver conflictos. */
   stamp(r: Rec): number
@@ -67,6 +67,10 @@ export const SYNC_SPECS: Spec[] = [
   { name: 'links', key: (r) => String(r.id), stamp: (r) => num(r.updatedAt) },
   { name: 'settings', key: (r) => String(r.key), stamp: (r) => num(r.updatedAt) },
   { name: 'mistakes', key: (r) => String(r.id), stamp: (r) => num(r.createdAt) },
+  // Gamificación: registros de solo añadir (la racha y los totales se derivan de ellos).
+  { name: 'xp', key: (r) => String(r.id), stamp: (r) => num(r.at) },
+  { name: 'runs', key: (r) => String(r.id), stamp: (r) => num(r.at) },
+  { name: 'achievements', key: (r) => String(r.id), stamp: (r) => num(r.at) },
 ]
 
 /** JSON con claves ordenadas (los jsonb de Postgres no conservan el orden). */

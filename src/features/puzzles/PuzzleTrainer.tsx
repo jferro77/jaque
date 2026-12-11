@@ -7,6 +7,8 @@ import { db, dueCards, getProfile, gradeCard, recordPuzzleAttempt, seenPuzzleIds
 import { checkPuzzleMove, puzzleStart, selectPuzzle, themeName, type Puzzle } from '../../lib/puzzles'
 import { gradeFromResult, Rating } from '../../lib/srs'
 import { bandsByDistance, findPuzzle, loadBand, loadPuzzleIndex } from './data'
+import { award } from '../gamification/store'
+import { XP } from '../../lib/xp'
 
 type Status = 'loading' | 'play' | 'solved' | 'failed' | 'empty'
 type Mode = 'rated' | 'review'
@@ -111,11 +113,13 @@ export default function PuzzleTrainer({ initialTheme = '', initialMode = 'rated'
       const before = rating?.rating ?? 0
       const p = await recordPuzzleAttempt(run.puzzle, solved)
       setDelta(Math.round(p.puzzle.rating - before))
+      award('puzzle', solved ? XP.puzzleSolved : XP.puzzleFailed, run.puzzle.id)
     } else {
       const grade = solved
         ? gradeFromResult({ correct: true, hinted: usedHint.current, ms: Date.now() - startedAt.current })
         : Rating.Again
       await gradeCard('puzzle', `puzzle:${run.puzzle.id}`, run.puzzle.id, grade)
+      award('review', solved ? XP.review : XP.puzzleFailed, run.puzzle.id)
     }
     refreshStats()
   }

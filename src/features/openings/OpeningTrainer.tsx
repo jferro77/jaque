@@ -3,6 +3,8 @@ import { Chess } from 'chess.js'
 import Board from '../board/Board'
 import { playUci, sanLineToUci, type Color } from '../../lib/chess'
 import { db, gradeCard, type RepertoireLine } from '../../lib/db'
+import { openingXp } from '../../lib/xp'
+import { award } from '../gamification/store'
 import {
   formatLine,
   lineId,
@@ -233,6 +235,8 @@ function TrainSession({ line, learn, onExit }: { line: RepertoireLine; learn: bo
           : gradeFromResult({ correct: true, ms: times.current[s.ply] })
       await gradeCard('opening', openingCardId(line.id, s.ply), line.id, grade)
     }
+    const userMoves = steps.filter((x) => x.byUser).length
+    award('opening', openingXp(userMoves - errors.size), line.id)
   }
 
   function onMove(uci: string) {

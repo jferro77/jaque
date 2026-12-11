@@ -370,5 +370,46 @@ Pendiente / mejoras posibles:
 - Nombres de apertura del buscador libre siguen en inglés (vienen del dataset).
 - El navegador interno de la app quedó con un repertorio de nivel 2 guardado (borrable en Cuenta).
 
-## Siguiente: Fase 6 — Gamificación y notificaciones
-Ver `PLAN.md` § Fase 6.
+## Fase 6 — Gamificación y notificaciones ✅ (2026-12-11)
+Hecho:
+- **Lógica pura con tests** (`gamification.test.ts`, + test de sync): `lib/xp.ts` (eventos de XP, días locales,
+  objetivo diario 30/50/100/150, resumen hoy/7 días/total, XP de la actividad previa), `lib/streak.ts` (racha con
+  congeladores), `lib/achievements.ts` (38 logros por niveles), `lib/rush.ts` (Contrarreloj 3/5 min, Supervivencia,
+  Sin fallos), `lib/dailyPuzzle.ts` (puzzle del día determinista), `lib/reminders.ts` (qué avisos programar y cuándo).
+- **XP** al resolver puzzles (8/2), repasos (5), lecciones (20, solo la 1.ª vez), líneas de aperturas (3 + aciertos),
+  errores propios (6/2), test de colocación (30), puzzle del día (20/5) y modos de puzzles (2–3 por puzzle).
+- **Inicio**: tarjeta con racha, congeladores, barra del objetivo y accesos a puzzle del día / Contrarreloj / Sin
+  fallos. **Cabecera**: 🔥 racha y XP de hoy. Avisos flotantes de XP, racha, objetivo cumplido y logros.
+- **Puzzles**: subpestañas Entrenar · Del día · Contrarreloj y más (4 modos con récords, vidas, reloj, salto).
+- **Progreso** (pestaña nueva): racha + calendario de 5 semanas (actividad / objetivo / congelador), XP, selector de
+  objetivo, récords, logros con progreso y ajustes de recordatorios.
+- **Notificaciones** (`features/gamification/notify.ts`): racha (si no has practicado), puzzle del día y repasos, cada
+  uno con su hora. Capacitor Local Notifications preparado (vía `window.Capacitor.Plugins`, programa 7 días);
+  PWA: temporizadores con la app abierta + `periodicsync` en el SW (`public/notify-sw.js`, importado por Workbox,
+  lee el plan de IndexedDB) + Web Push (suscripción en `push_subscriptions` si hay cuenta y `VITE_VAPID_PUBLIC_KEY`).
+  Tocar un aviso abre la pantalla (`?go=daily|review|home`).
+- **Supabase**: `supabase/migrations/0002_push.sql` y función `supabase/functions/send-reminders` (Deno, web-push,
+  cron horario); pasos en `docs/supabase.md` § 6. Dexie v4: tablas `xp`, `runs`, `achievements` (sincronizadas y en
+  la copia de seguridad).
+- Probado en `npm run dev`: puzzle del día (fallo → +5 XP, racha 1, solución), Contrarreloj (acierto, terminar,
+  récord, +2 XP, logro), Progreso y plan de recordatorios. 103 tests; lint sin avisos nuevos; build OK.
+
+Decisiones:
+- La XP es un registro de solo añadir; racha, congeladores, objetivo y la mayoría de logros se **derivan** de él →
+  sin conflictos de sincronización y la misma racha en todos los dispositivos. Los días se guardan en hora local.
+- Racha: cuenta cualquier XP del día (el objetivo diario va aparte). Congelador: 1 cada 7 días seguidos, máx. 2, se
+  gasta solo. No se compran con XP (no hay moneda).
+- Puzzle del día igual para todos sin servidor (hash de la fecha, franjas 1000–1999); solo cuenta el 1.er intento.
+- Modos de puzzles sin rating (la dificultad sube 35–50 puntos por puzzle).
+- La actividad anterior al 11-12-2026 (`XP_SINCE`) se convierte en XP una vez por dispositivo con ids fijos.
+- Nombres en español: "Contrarreloj" (Rush) y "Sin fallos" (Streak), con iconos propios.
+
+Pendiente:
+- Fase 8: `npm i @capacitor/local-notifications`, `npx cap sync`, permisos Android 13+ y probar en móvil.
+- Desplegar Web Push (migración 0002, claves VAPID, función y cron) y probarlo con la PWA instalada: no se pudo probar
+  aquí (el navegador interno deniega el permiso de notificaciones; la UI lo indica).
+- Ligas semanales (PLAN §4, "más adelante").
+- El navegador interno de la app sigue con un puzzle de prueba hecho hoy (datos de XP borrados).
+
+## Siguiente: Fase 7 — Interfaz y pulido
+Ver `PLAN.md` § Fase 7.

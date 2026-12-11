@@ -20,11 +20,11 @@
       "fen": "r2qkbnr/pp1b1ppp/2n1p3/2ppP3/3P4/2P2N2/PP2BPPP/RNBQK2R b KQkq - 4 6",
       "text": "¿Qué desequilibrio favorece claramente a las negras en esta posición?",
       "options": [
+        "Tienen más material.",
         "La presión sobre d4, la base de la cadena blanca: el negro puede atacarla con varias piezas.",
-        "Su ventaja de espacio en el flanco de rey.",
-        "Tienen más material."
+        "Su ventaja de espacio en el flanco de rey."
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "El negro tiene menos espacio pero un objetivo concreto: d4. Su plan sale de ese desequilibrio (…Db6, …Cge7–f5, …cxd4).",
       "orientation": "black"
     },

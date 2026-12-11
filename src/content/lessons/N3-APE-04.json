@@ -48,12 +48,12 @@
    "fen": "r1bq1rk1/pp2bppp/2n1p3/3n4/3P4/2NB1N2/PP3PPP/R1BQ1RK1 w - - 4 10",
    "text": "Con negras, ¿qué plan sigues contra el peón aislado?",
    "options": [
-    "Bloquear d5 con una pieza y cambiar piezas menores",
-    "Atacar al rey con peones",
     "Avanzar …e5 cuanto antes",
-    "Enrocar largo"
+    "Enrocar largo",
+    "Bloquear d5 con una pieza y cambiar piezas menores",
+    "Atacar al rey con peones"
    ],
-   "answer": 0,
+   "answer": 2,
    "explanation": "Una pieza en d5 frena el peón; cada cambio de piezas menores reduce el ataque blanco y acerca un final donde d4 se puede ganar.",
    "orientation": "black"
   },
@@ -62,12 +62,12 @@
    "fen": "r1bqkb1r/pp2pppp/2n2n2/3p4/3P1B2/2PB4/PP3PPP/RN1QK1NR b KQkq - 2 6",
    "text": "En la variante del Cambio, ¿qué ventaja tiene el negro?",
    "options": [
-    "Ninguna",
-    "Puede hacer él el ataque de minorías (…b5–b4)",
     "Gana un peón",
-    "Su rey está más seguro siempre"
+    "Su rey está más seguro siempre",
+    "Ninguna",
+    "Puede hacer él el ataque de minorías (…b5–b4)"
    ],
-   "answer": 1,
+   "answer": 3,
    "explanation": "Es la Carlsbad con colores invertidos: ahora el negro tiene la minoría en el flanco de dama y puede avanzar …b5–b4.",
    "orientation": "black"
   }

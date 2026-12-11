@@ -47,11 +47,11 @@
       "type": "quiz",
       "text": "¿Por qué la torre sube precisamente a la CUARTA fila?",
       "options": [
+        "Para defender el peón desde atrás.",
         "Para poder interponerse en la columna del rey cuando este salga y reciba jaques desde abajo.",
-        "Para atacar a la torre rival.",
-        "Para defender el peón desde atrás."
+        "Para atacar a la torre rival."
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "El rey blanco sale hacia la quinta fila; desde la cuarta, la torre puede tapar el jaque vertical justo debajo de él. Es el «puente» por el que el rey cruza a salvo."
     }
   ]

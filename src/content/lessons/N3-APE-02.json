@@ -99,12 +99,12 @@
    "fen": "r1bqrnk1/pp2bppp/2p2n2/3p2B1/3P4/2NBPN2/PPQ2PPP/R4RK1 w - - 7 11",
    "text": "¿Por qué se llama \"ataque de minorías\"?",
    "options": [
-    "Porque ataca con menos piezas",
-    "Porque dos peones blancos (a y b) avanzan contra tres negros para crear una debilidad",
     "Porque se juega en el flanco de rey",
-    "Porque se sacrifica la dama"
+    "Porque se sacrifica la dama",
+    "Porque ataca con menos piezas",
+    "Porque dos peones blancos (a y b) avanzan contra tres negros para crear una debilidad"
    ],
-   "answer": 1,
+   "answer": 3,
    "explanation": "El bando con menos peones en un flanco los avanza para provocar cambios y dejar al rival con peones débiles."
   },
   {

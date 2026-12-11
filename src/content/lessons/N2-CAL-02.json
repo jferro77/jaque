@@ -57,11 +57,11 @@
       "type": "quiz",
       "text": "Encuentras una primera jugada tras la cual tienes mate contra cinco de las seis respuestas del rival. ¿Es un mate en 2?",
       "options": [
+        "Depende del nivel del rival.",
         "Sí, casi siempre funcionará.",
-        "No: basta una respuesta sin mate para que no lo sea. Busca otra primera jugada.",
-        "Depende del nivel del rival."
+        "No: basta una respuesta sin mate para que no lo sea. Busca otra primera jugada."
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Un cálculo solo vale si cubre todas las defensas. El rival encontrará la respuesta que olvidaste."
     }
   ]

@@ -30,22 +30,22 @@
       "fen": "6k1/3q2p1/p2bp2p/3p1r2/1p1Pp3/3bQ1PP/PP1B1rB1/1N2R1RK w - - 0 26",
       "text": "Posición final: el blanco tiene una pieza más y le toca mover. ¿Por qué abandonó?",
       "options": [
-        "Está en zugzwang: casi cualquier jugada de pieza deja caer material o permite …Txh2+/…Tf1; y las de peón también debilitan.",
         "Porque le dan mate en una.",
-        "Porque perdió por tiempo."
+        "Porque perdió por tiempo.",
+        "Está en zugzwang: casi cualquier jugada de pieza deja caer material o permite …Txh2+/…Tf1; y las de peón también debilitan."
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Todas las piezas blancas están atadas: la dama defiende g1 y e1, el alfil de d2 y el caballo no tienen casillas, el rey no puede moverse. Con casi todo el material en el tablero, el blanco no tiene jugadas útiles."
     },
     {
       "type": "quiz",
       "text": "¿Qué método lleva a un zugzwang en el medio juego?",
       "options": [
+        "Atacar al rey con los peones.",
         "Restringir primero (bloquear peones, quitar casillas a las piezas) y después esperar con jugadas útiles hasta que el rival se quede sin ellas.",
-        "Cambiar todas las piezas.",
-        "Atacar al rey con los peones."
+        "Cambiar todas las piezas."
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Nimzowitsch lo llamaba juego de restricción: antes de atacar, quítale al rival sus jugadas buenas."
     }
   ]

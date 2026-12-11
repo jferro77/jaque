@@ -60,11 +60,11 @@
       "type": "quiz",
       "text": "En el mate de rey y torre, ¿para qué sirve una jugada de espera con la torre?",
       "options": [
+        "Para proteger a tu rey.",
         "Para pasar el turno y obligar al rey rival a ponerse frente a tu rey.",
-        "Para dar jaque más veces.",
-        "Para proteger a tu rey."
+        "Para dar jaque más veces."
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "A veces el rey rival está a un paso de la oposición. Una jugada de torre que mantiene el corte obliga al rival a mover, y su rey acaba frente al tuyo, listo para el mate."
     }
   ]

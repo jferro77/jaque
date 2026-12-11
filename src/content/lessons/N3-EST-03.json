@@ -34,22 +34,22 @@
       "type": "quiz",
       "text": "Tienes alfil de casillas oscuras. ¿En qué color conviene poner tus peones centrales?",
       "options": [
-        "En casillas claras: así el alfil controla las oscuras y los peones las claras.",
         "En casillas oscuras, para protegerlos con el alfil.",
-        "Da igual."
+        "Da igual.",
+        "En casillas claras: así el alfil controla las oscuras y los peones las claras."
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Alfil y peones se reparten el trabajo. Si todo va en el mismo color, las casillas del otro color quedan débiles."
     },
     {
       "type": "quiz",
       "text": "En un final, tu alfil es «malo» pero está fuera de la cadena, atacando peones rivales. ¿Es un problema?",
       "options": [
+        "Sí, porque no puede defender sus peones.",
         "No necesariamente: lo que importa es su actividad. Un alfil malo pero activo puede ser una buena pieza.",
-        "Sí, siempre hay que cambiarlo.",
-        "Sí, porque no puede defender sus peones."
+        "Sí, siempre hay que cambiarlo."
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "«Malo» describe la relación con la estructura, no su utilidad. Fuera de la cadena, ataca; dentro, sufre."
     }
   ]

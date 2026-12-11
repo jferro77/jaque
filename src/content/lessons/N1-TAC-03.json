@@ -22,12 +22,12 @@
       "type": "quiz",
       "text": "¿Cuál de estas NO es una forma de salir del jaque?",
       "options": [
-        "Mover el rey a una casilla no atacada.",
         "Poner una pieza entre el rey y la pieza que da jaque.",
         "Capturar la pieza que da jaque.",
-        "Dar tú también jaque al rey rival."
+        "Dar tú también jaque al rey rival.",
+        "Mover el rey a una casilla no atacada."
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Dar jaque al rival no te salva: tu rey seguiría atacado, y eso no está permitido. Solo valen mover el rey, tapar o capturar."
     },
     {
@@ -42,8 +42,8 @@
       "fen": "7k/5Q2/6K1/8/8/8/8/8 b - - 0 1",
       "orientation": "black",
       "text": "Les toca a las negras. Su rey no está en jaque, pero todas las casillas a su alrededor están atacadas y no tienen otras piezas. ¿Qué ha pasado?",
-      "options": ["Es jaque mate: ganan las blancas.", "Es ahogado: la partida es tablas.", "Las negras pueden pasar el turno."],
-      "answer": 1,
+      "options": ["Es ahogado: la partida es tablas.", "Las negras pueden pasar el turno.", "Es jaque mate: ganan las blancas."],
+      "answer": 0,
       "explanation": "Si el bando que mueve no está en jaque y no tiene ninguna jugada legal, es AHOGADO y la partida termina en tablas. Las blancas tenían una dama de más y han regalado medio punto."
     },
     {

@@ -29,11 +29,11 @@
       "type": "quiz",
       "text": "Tienes dos torres en la séptima y el rey rival está en g8 con peones en f7, g7 y h7. ¿Qué peligro corren las negras?",
       "options": [
+        "Que las torres queden atrapadas.",
         "Que las torres capturen peones dando jaque o creen redes de mate en la octava.",
-        "Ninguno: las torres están lejos del rey.",
-        "Que las torres queden atrapadas."
+        "Ninguno: las torres están lejos del rey."
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Dos torres en séptima (\"los cerdos en séptima\") devoran peones y a menudo dan mate o jaque perpetuo con el rey encerrado."
     },
     {

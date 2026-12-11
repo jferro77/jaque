@@ -63,11 +63,11 @@
       "type": "quiz",
       "text": "¿Cuándo es mejor repasar una partida?",
       "options": [
-        "Justo después de jugarla, cuando aún recuerdas lo que pensabas, antes de mirar el motor.",
         "Nunca: lo importante es jugar muchas partidas.",
-        "Solo las partidas que ganas."
+        "Solo las partidas que ganas.",
+        "Justo después de jugarla, cuando aún recuerdas lo que pensabas, antes de mirar el motor."
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Primero repásala tú, recordando qué pensabas en cada momento; después compara con el motor. Las derrotas son las que más enseñan."
     }
   ]

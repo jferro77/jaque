@@ -24,11 +24,11 @@
       "fen": "r1b2rk1/pp4pp/1bq5/4Q2n/5p2/P1NB1P2/1PPB2PP/R4R1K b - - 0 1",
       "text": "Tras ...Cg3+, ¿qué puede hacer el rey blanco?",
       "options": [
-        "Solo capturar: hxg3. La casilla g1 la controla tu alfil de b6.",
         "Ir a g1.",
-        "Tapar el jaque."
+        "Tapar el jaque.",
+        "Solo capturar: hxg3. La casilla g1 la controla tu alfil de b6."
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Un jaque de caballo no se puede tapar, y g1 está atacada por el alfil de b6. La rama tiene una sola respuesta: hxg3.",
       "orientation": "black"
     },

@@ -50,11 +50,11 @@
       "type": "quiz",
       "text": "¿Qué pieza puede hacer un ataque doble?",
       "options": [
+        "Todas menos el rey, porque no puede acercarse a las piezas rivales.",
         "Solo la dama y el caballo.",
-        "Cualquier pieza, incluidos el peón y el rey.",
-        "Todas menos el rey, porque no puede acercarse a las piezas rivales."
+        "Cualquier pieza, incluidos el peón y el rey."
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Cualquier pieza que ataque dos objetivos a la vez hace un ataque doble. En los finales, el rey suele atacar dos peones sueltos al mismo tiempo."
     },
     {

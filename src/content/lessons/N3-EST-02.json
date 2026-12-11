@@ -32,22 +32,22 @@
       "type": "quiz",
       "text": "¿Por qué el caballo es la pieza ideal para un puesto avanzado?",
       "options": [
+        "Porque las torres no pueden ocupar casillas centrales.",
         "Porque necesita casillas cercanas al enemigo para ser útil y desde un puesto fijo controla muchas casillas importantes sin poder ser expulsado.",
-        "Porque es la pieza que más vale.",
-        "Porque las torres no pueden ocupar casillas centrales."
+        "Porque es la pieza que más vale."
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Un alfil o una torre trabajan bien desde lejos; el caballo, en cambio, rinde al máximo cuando está anclado cerca del campo rival."
     },
     {
       "type": "quiz",
       "text": "Una casilla del campo rival está protegida por tu peón, pero el rival aún puede atacarla con un peón dentro de dos jugadas. ¿Es ya un puesto avanzado?",
       "options": [
+        "Solo si hay un caballo encima.",
         "No del todo: si un peón rival puede echar a tu pieza, el puesto es provisional.",
-        "Sí, siempre que tu peón la proteja.",
-        "Solo si hay un caballo encima."
+        "Sí, siempre que tu peón la proteja."
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "La condición clave es que ningún peón rival pueda atacarla. Si puede, la pieza será expulsada (aunque a veces ese avance crea otras debilidades)."
     }
   ]

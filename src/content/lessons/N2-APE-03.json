@@ -50,12 +50,12 @@
    "fen": "rnb1kb1r/ppp1pppp/5n2/q7/3P4/2N2N2/PPP2PPP/R1BQKB1R b KQkq - 2 5",
    "text": "¿Por qué …c6 es una jugada útil en la Escandinava?",
    "options": [
+    "Permite enrocar largo enseguida",
     "Da casilla de retirada a la dama y quita b5 y d5 a los caballos blancos",
     "Prepara …c5 en la siguiente",
-    "Ataca d4",
-    "Permite enrocar largo enseguida"
+    "Ataca d4"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "La dama en a5 puede verse acosada (Ad2, Cd5, b4). Con …c6 tiene c7 y los caballos blancos pierden casillas.",
    "orientation": "black"
   },
@@ -64,12 +64,12 @@
    "fen": "rnb1kb1r/pp3ppp/2p1pn2/q7/2BP4/2N2N2/PPP2PPP/R1BQK2R w KQkq - 0 7",
    "text": "Aquí el negro jugó …e6 antes de …Af5. ¿Qué problema crea?",
    "options": [
+    "No puede enrocar",
     "Ninguno",
     "El alfil de c8 queda encerrado detrás de e6",
-    "Pierde la dama",
-    "No puede enrocar"
+    "Pierde la dama"
    ],
-   "answer": 1,
+   "answer": 2,
    "explanation": "Primero el alfil, después …e6. Es la misma regla de la Caro-Kann y de la Eslava.",
    "orientation": "black"
   }

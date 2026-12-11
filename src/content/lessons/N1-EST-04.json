@@ -68,11 +68,11 @@
       "type": "quiz",
       "text": "¿Cuándo suele ser buen momento para mover la dama en la apertura?",
       "options": [
+        "Nunca: la dama debe quedarse en su casilla toda la partida.",
         "En la primera o segunda jugada, para atacar cuanto antes.",
-        "Cuando las piezas menores ya han salido (o para una recaptura o una amenaza concreta).",
-        "Nunca: la dama debe quedarse en su casilla toda la partida."
+        "Cuando las piezas menores ya han salido (o para una recaptura o una amenaza concreta)."
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Primero caballos y alfiles; la dama entra después. Las excepciones son las recapturas y las jugadas que ganan algo concreto."
     }
   ]

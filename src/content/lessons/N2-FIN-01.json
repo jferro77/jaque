@@ -50,11 +50,11 @@
       "fen": "4k3/8/4K3/4P3/8/8/8/8 w - - 0 1",
       "text": "Rey blanco en e6, peón en e5, rey negro en e8. Mueven las blancas. ¿Qué ocurre?",
       "options": [
-        "Ganan las blancas siempre.",
         "Son tablas: el negro tiene la oposición y el rey blanco no puede pasar.",
-        "Ganan las negras."
+        "Ganan las negras.",
+        "Ganan las blancas siempre."
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Si mueven las blancas, el negro tiene la oposición: tras Rd6 Rd8 o Rf6 Rf8 el peón no puede coronar sin ahogar. Si movieran las negras, ganarían las blancas."
     }
   ]

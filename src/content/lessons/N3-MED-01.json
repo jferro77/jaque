@@ -39,11 +39,11 @@
       "type": "quiz",
       "text": "¿Qué detalle suele hacer FALLAR el sacrificio griego?",
       "options": [
-        "Que el negro tenga un caballo que llegue a f6 o un alfil que pueda tapar en f5, o que el rey pueda escapar por g6–f5 sin peligro.",
         "Que el blanco tenga la dama en d1.",
-        "Que el negro haya enrocado corto."
+        "Que el negro haya enrocado corto.",
+        "Que el negro tenga un caballo que llegue a f6 o un alfil que pueda tapar en f5, o que el rey pueda escapar por g6–f5 sin peligro."
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "El sacrificio necesita que h7 caiga. Si el negro puede defender h7 con una pieza o su rey escapa hacia el centro, el blanco se queda con una pieza menos."
     }
   ]

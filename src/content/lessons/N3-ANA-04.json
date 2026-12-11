@@ -19,11 +19,11 @@
       "type": "quiz",
       "text": "En tres partidas seguidas te olvidaste de tu jugada 7 en la misma línea. ¿Qué haces?",
       "options": [
-        "Repasar esa línea en el entrenador de aperturas hasta que salga sola, y entender la idea de la jugada.",
         "Cambiar de apertura.",
-        "Nada: es mala suerte."
+        "Nada: es mala suerte.",
+        "Repasar esa línea en el entrenador de aperturas hasta que salga sola, y entender la idea de la jugada."
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Un olvido repetido es un hueco de memoria o de comprensión. Entender el porqué de la jugada la fija mucho mejor que repetirla."
     },
     {

@@ -42,11 +42,11 @@
       "type": "quiz",
       "text": "Llevas diez minutos calculando una candidata y no encuentras nada claro. ¿Qué haces?",
       "options": [
-        "Paso a la siguiente candidata de la lista; si ninguna gana, elijo la jugada más sólida.",
         "Sigo con la misma variante hasta que salga algo.",
-        "Juego la primera jugada que vi."
+        "Juego la primera jugada que vi.",
+        "Paso a la siguiente candidata de la lista; si ninguna gana, elijo la jugada más sólida."
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "La lista te protege de quedarte atascado. Si ninguna candidata es claramente mejor, decide por criterios generales y guarda tiempo de reloj."
     }
   ]

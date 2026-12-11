@@ -44,15 +44,15 @@
     {
       "type": "quiz",
       "text": "Sin tablero. Blancas: rey en g6 y torre en a1. Negras: rey en g8. Juegan las blancas. ¿Qué jugada da mate?",
-      "options": ["Th1", "Ta8", "Ta7", "Rf6"],
-      "answer": 1,
+      "options": ["Ta8", "Ta7", "Rf6", "Th1"],
+      "answer": 0,
       "explanation": "Es la misma posición del primer ejercicio. Ta8 da jaque en la octava fila, y el rey blanco cubre f7, g7 y h7. Th1 no es jaque y Ta7 tampoco."
     },
     {
       "type": "quiz",
       "text": "Sin tablero. Blancas: rey en b6 y dama en h2. Negras: rey en a8. Juegan las blancas. ¿Qué jugada da mate?",
-      "options": ["Dc7", "Db8+", "Dh8+", "Da2+"],
-      "answer": 2,
+      "options": ["Da2+", "Dc7", "Db8+", "Dh8+"],
+      "answer": 3,
       "explanation": "Dh8 da jaque por la octava fila y cubre b8; tu rey de b6 cubre a7 y b7. Dc7 no da jaque y deja al rey sin jugadas: ahogado. Tras Db8+ el rey la captura, y tras Da2+ escapa a b8."
     },
     {

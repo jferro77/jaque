@@ -25,11 +25,11 @@
       "fen": "6k1/p4p1p/1p4p1/3p4/8/2P2P2/P1P3PP/6K1 w - - 0 1",
       "text": "¿Qué peón negro está aislado?",
       "options": [
+        "El de h7",
         "El de d5",
-        "El de b6",
-        "El de h7"
+        "El de b6"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "No hay peones negros en las columnas c ni e, así que ningún peón puede defender el de d5."
     },
     {
@@ -53,11 +53,11 @@
       "type": "quiz",
       "text": "¿Por qué los peones doblados suelen ser una debilidad?",
       "options": [
-        "Porque no pueden protegerse el uno al otro y el de atrás está bloqueado por el de delante.",
         "Porque no pueden capturar.",
-        "Porque siempre se pierden."
+        "Porque siempre se pierden.",
+        "Porque no pueden protegerse el uno al otro y el de atrás está bloqueado por el de delante."
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Dos peones en la misma columna no se defienden entre sí y tienen menos movilidad. No siempre son malos (a veces abren una columna para tus torres), pero en el final suelen pesar."
     }
   ]

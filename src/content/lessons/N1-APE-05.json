@@ -82,12 +82,12 @@
    "fen": "r1bqkbnr/pppp1ppp/8/4p3/2BnP3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
    "text": "Con blancas, ¿cuál es la respuesta sana a 3…Cd4?",
    "options": [
-    "4.Cxe5, gana un peón",
     "4.Cxd4 exd4 5.O-O, desarrollo con ventaja",
     "4.Axf7+ Rxf7",
-    "4.Dh5"
+    "4.Dh5",
+    "4.Cxe5, gana un peón"
    ],
-   "answer": 1,
+   "answer": 0,
    "explanation": "Cambia el caballo y enroca: el negro ha movido dos veces la misma pieza y tienes más desarrollo. Comer en e5 es exactamente lo que espera."
   }
  ]

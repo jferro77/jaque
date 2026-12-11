@@ -62,11 +62,11 @@
       "type": "quiz",
       "text": "¿Por qué es importante NO gastar los peones de reserva demasiado pronto en un final de peones?",
       "options": [
-        "Porque pueden hacer falta como jugadas de espera para ganar la oposición o forzar el zugzwang.",
         "Porque los peones adelantados se pierden siempre.",
-        "No importa: siempre se pueden mover después."
+        "No importa: siempre se pueden mover después.",
+        "Porque pueden hacer falta como jugadas de espera para ganar la oposición o forzar el zugzwang."
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Un peón que todavía puede avanzar una o dos casillas es un tiempo guardado en el bolsillo. Muchas veces decide la partida."
     }
   ]

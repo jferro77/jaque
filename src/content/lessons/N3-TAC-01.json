@@ -71,11 +71,11 @@
       "type": "quiz",
       "text": "Antes de jugar una descubierta, ¿qué conviene comprobar?",
       "options": [
-        "Que la respuesta al jaque (tapar, capturar o mover el rey) no salve también la pieza atacada.",
         "Que la pieza que se mueve vaya a una casilla defendida.",
-        "Nada: la descubierta siempre gana."
+        "Nada: la descubierta siempre gana.",
+        "Que la respuesta al jaque (tapar, capturar o mover el rey) no salve también la pieza atacada."
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "A veces el rival tapa el jaque con la pieza amenazada, o el rey captura algo al salir. Mira las tres formas de responder al jaque antes de jugar."
     }
   ]

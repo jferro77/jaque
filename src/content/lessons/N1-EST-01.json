@@ -43,8 +43,8 @@
     {
       "type": "quiz",
       "text": "¿Cuál de estas primeras jugadas NO ayuda a controlar el centro?",
-      "options": ["e4", "d4", "Cf3", "h4"],
-      "answer": 3,
+      "options": ["h4", "e4", "d4", "Cf3"],
+      "answer": 0,
       "explanation": "h4 mueve un peón de la banda que no vigila ninguna casilla central y además debilita tu enroque. e4 y d4 ocupan el centro, y Cf3 controla d4 y e5."
     },
     {

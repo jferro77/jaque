@@ -62,12 +62,12 @@
    "fen": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
    "text": "¿Qué pieza negra suele ser la más difícil de activar en esta apertura?",
    "options": [
+    "La torre de h8",
     "El caballo de g8",
     "El alfil de f8",
-    "El alfil de c8",
-    "La torre de h8"
+    "El alfil de c8"
    ],
-   "answer": 2,
+   "answer": 3,
    "explanation": "El alfil de c8 está detrás de los peones e6 y d5. Las rupturas …c5 o …e5 (o …b6 y …Ab7) le dan vida.",
    "orientation": "black"
   },
@@ -76,12 +76,12 @@
    "fen": "r1bq1rk1/pppnbppp/4pn2/3p2B1/2PP4/2N1PN2/PP3PPP/R2QKB1R w KQ - 3 7",
    "text": "¿Qué rupturas de peón liberan el juego negro más adelante?",
    "options": [
-    "…g5 y …h5",
     "…c5 o …e5",
     "…a5 y …b5",
-    "…f5 y …g5"
+    "…f5 y …g5",
+    "…g5 y …h5"
    ],
-   "answer": 1,
+   "answer": 0,
    "explanation": "Con …c5 o …e5 el negro discute el centro y abre líneas para sus piezas. Antes suele cambiar alguna pieza (…dxc4 y …Cd5).",
    "orientation": "black"
   }

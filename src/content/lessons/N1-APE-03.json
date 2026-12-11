@@ -74,12 +74,12 @@
    "fen": "r1bqkb1r/ppp2ppp/2n5/3np1N1/2B5/8/PPPP1PPP/RNBQK2R w KQkq - 0 6",
    "text": "Con blancas, ¿qué sacrificio te ofrece esta posición?",
    "options": [
-    "6.Cxf7, el Fried Liver",
-    "6.Axd5 Dxd5",
     "6.Dh5 g6",
-    "Ninguno: hay que enrocar"
+    "Ninguno: hay que enrocar",
+    "6.Cxf7, el Fried Liver",
+    "6.Axd5 Dxd5"
    ],
-   "answer": 0,
+   "answer": 2,
    "explanation": "6.Cxf7 Rxf7 7.Df3+ obliga al rey a salir. En la práctica es muy peligroso para el negro (6.d4 también es fuerte)."
   }
  ]

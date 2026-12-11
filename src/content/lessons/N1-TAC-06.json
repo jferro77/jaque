@@ -44,8 +44,8 @@
     {
       "type": "quiz",
       "text": "Un peón blanco está en e4 y quiere atacar dos piezas negras avanzando a e5. ¿En qué casillas deberían estar esas piezas?",
-      "options": ["d6 y f6", "d5 y f5", "e6 y e7", "d4 y f4"],
-      "answer": 0,
+      "options": ["d4 y f4", "d6 y f6", "d5 y f5", "e6 y e7"],
+      "answer": 1,
       "explanation": "Un peón blanco en e5 captura en diagonal hacia delante: ataca d6 y f6."
     },
     {

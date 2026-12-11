@@ -53,11 +53,11 @@
       "type": "quiz",
       "text": "Rey blanco en e1, rey negro en e7, le toca mover a las blancas. ¿Quién tiene la oposición?",
       "options": [
-        "Las negras: hay cinco casillas entre ellos (impar) y les toca a las blancas.",
         "Las blancas, porque mueven.",
-        "Nadie: están demasiado lejos."
+        "Nadie: están demasiado lejos.",
+        "Las negras: hay cinco casillas entre ellos (impar) y les toca a las blancas."
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Entre e1 y e7 están e2, e3, e4, e5 y e6: cinco casillas. Con número impar, tiene la oposición el bando que NO mueve."
     }
   ]

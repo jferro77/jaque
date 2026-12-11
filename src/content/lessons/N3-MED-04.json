@@ -32,22 +32,22 @@
       "type": "quiz",
       "text": "¿Cuándo conviene la ruptura d3–d4 en el Pianissimo?",
       "options": [
+        "Nunca: es contraria al espíritu de la apertura.",
         "Cuando las piezas blancas están colocadas (Te1, caballos activos) y el negro no puede castigar el centro abierto.",
-        "En la jugada 4, siempre.",
-        "Nunca: es contraria al espíritu de la apertura."
+        "En la jugada 4, siempre."
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "El Pianissimo retrasa d4 para jugarlo en buenas condiciones. Con c3 ya jugado, d4 crea un centro fuerte si el negro no tiene contragolpe."
     },
     {
       "type": "quiz",
       "text": "¿Para qué sirve la jugada a4 en esta estructura?",
       "options": [
-        "Frena …b5 y da al alfil una retirada en a2, para que no lo encierren ni lo cambien con …Ca5.",
         "Prepara el enroque largo.",
-        "Ataca al rey negro."
+        "Ataca al rey negro.",
+        "Frena …b5 y da al alfil una retirada en a2, para que no lo encierren ni lo cambien con …Ca5."
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "El alfil italiano es una pieza clave. a4 y Aa2 lo mantienen apuntando a f7."
     }
   ]

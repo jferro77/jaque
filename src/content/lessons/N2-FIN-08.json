@@ -44,11 +44,11 @@
       "type": "quiz",
       "text": "¿Por qué funciona la idea de Réti?",
       "options": [
+        "Porque el rey blanco es más rápido que el negro.",
         "Porque un rey que va en diagonal avanza en dos direcciones a la vez sin perder tiempos.",
-        "Porque el peón negro no puede avanzar.",
-        "Porque el rey blanco es más rápido que el negro."
+        "Porque el peón negro no puede avanzar."
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Ir de h8 a e5 cuesta 3 jugadas, igual en diagonal que en línea recta, pero por la diagonal cada paso acerca el rey a los dos objetivos."
     }
   ]

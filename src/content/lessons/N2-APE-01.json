@@ -71,12 +71,12 @@
    "fen": "r1bq1rk1/bpp2pp1/p1np1n1p/4p3/4P3/1BPP1N1P/PP1N1PP1/R1BQR1K1 b - - 1 10",
    "text": "¿Por qué el caballo de b1 va a d2 y no a c3?",
    "options": [
-    "Porque en c3 estorbaría al peón de c3, que prepara d4",
     "Porque en c3 lo clavaría el alfil de b4",
     "Porque desde d2 da mate",
-    "Por costumbre"
+    "Por costumbre",
+    "Porque en c3 estorbaría al peón de c3, que prepara d4"
    ],
-   "answer": 0,
+   "answer": 3,
    "explanation": "El peón ya ocupa c3 para apoyar d4. El caballo da un rodeo por d2 y f1 hacia g3 o e3, donde defiende el rey y mira al centro."
   },
   {
@@ -84,12 +84,12 @@
    "fen": "r2qr1k1/bpp2pp1/p1npbn1p/4p3/4P3/1BPP1N1P/PP3PP1/R1BQRNK1 w - - 4 12",
    "text": "¿Cuándo conviene jugar d4 en el Pianissimo?",
    "options": [
-    "Nunca",
     "Cuando las piezas están colocadas y d4 no pierde material",
     "En la jugada 4, siempre",
-    "Solo si el negro ha enrocado largo"
+    "Solo si el negro ha enrocado largo",
+    "Nunca"
    ],
-   "answer": 1,
+   "answer": 0,
    "explanation": "d4 es la ruptura que abre el juego. Se juega cuando el rey está a salvo y las piezas preparadas para lo que venga: entonces el centro abierto favorece al mejor desarrollado."
   }
  ]

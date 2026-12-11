@@ -74,11 +74,11 @@
       "fen": "8/8/3k4/2pP4/2P5/3K4/8/8 w - - 0 1",
       "text": "Las blancas tienen un pasado PROTEGIDO en d5 (lo defiende c4). ¿Por qué esta posición es ganadora?",
       "options": [
-        "El rey negro no puede capturar d5 y tampoco puede dejarlo avanzar; el rey blanco queda libre para ir a por c5.",
         "Porque el blanco tiene más peones.",
-        "No es ganadora: es tablas."
+        "No es ganadora: es tablas.",
+        "El rey negro no puede capturar d5 y tampoco puede dejarlo avanzar; el rey blanco queda libre para ir a por c5."
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "El rey negro está atado a vigilar d5. El blanco rodea con el rey (Rc3, Rb3, Ra4, Rb5) y gana el peón de c5. Un pasado protegido vale casi una pieza en un final de peones."
     }
   ]

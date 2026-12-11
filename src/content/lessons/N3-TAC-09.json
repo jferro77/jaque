@@ -80,11 +80,11 @@
       "type": "quiz",
       "text": "¿Qué es un ciclo Woodpecker?",
       "options": [
+        "Jugar partidas rápidas sin pensar.",
         "Resolver el mismo conjunto fijo de ejercicios varias veces, cada vez más rápido, para automatizar los patrones.",
-        "Resolver ejercicios siempre nuevos.",
-        "Jugar partidas rápidas sin pensar."
+        "Resolver ejercicios siempre nuevos."
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Repetir los mismos ejercicios convierte el cálculo en reconocimiento: en la partida el patrón salta a la vista. Las tarjetas de repaso de la app hacen algo parecido."
     }
   ]

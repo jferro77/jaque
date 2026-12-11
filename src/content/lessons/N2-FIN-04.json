@@ -46,22 +46,22 @@
       "type": "quiz",
       "text": "¿Por qué un peón de torre gana menos que un peón central?",
       "options": [
+        "Porque al coronar se convierten siempre en torre.",
         "Porque el rey atacante solo puede rodear al defensor por un lado, y el borde provoca ahogados.",
-        "Porque los peones de torre no pueden coronar.",
-        "Porque al coronar se convierten siempre en torre."
+        "Porque los peones de torre no pueden coronar."
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Sin espacio al otro lado, el rey defensor no puede ser empujado fuera de la esquina, y las maniobras para hacerlo acaban en ahogado."
     },
     {
       "type": "quiz",
       "text": "Tienes rey y peón de torre; el rey rival está lejos, fuera del cuadrado del peón. ¿Qué haces?",
       "options": [
+        "Llevar primero mi rey a la esquina contraria.",
         "Empujar el peón: si el rey rival no alcanza la esquina, el peón corona.",
-        "Ofrecer tablas, porque es peón de torre.",
-        "Llevar primero mi rey a la esquina contraria."
+        "Ofrecer tablas, porque es peón de torre."
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Las tablas solo llegan si el defensor alcanza la esquina a tiempo. Si no puede, el peón de torre corona como cualquier otro."
     }
   ]

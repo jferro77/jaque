@@ -32,22 +32,22 @@
       "type": "quiz",
       "text": "Mismo final pero con el alfil blanco de casillas OSCURAS. ¿Qué cambia?",
       "options": [
-        "El alfil controla h8 y puede echar al rey de la esquina: normalmente gana el blanco.",
         "Nada: sigue siendo tablas.",
-        "Gana el negro."
+        "Gana el negro.",
+        "El alfil controla h8 y puede echar al rey de la esquina: normalmente gana el blanco."
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Con el alfil del color de la casilla de coronación, el rey defensor no puede quedarse en la esquina y el peón corona."
     },
     {
       "type": "quiz",
       "text": "Tienes torre y alfil de casillas claras contra torre; te queda un peón de h. ¿Te conviene cambiar torres?",
       "options": [
+        "Nunca se cambian torres en un final.",
         "Cuidado: si el rey rival llega a h8, el final de alfil y peón de h es tablas.",
-        "Siempre: menos piezas, más fácil ganar.",
-        "Nunca se cambian torres en un final."
+        "Siempre: menos piezas, más fácil ganar."
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Antes de simplificar, piensa en el final que queda. Con alfil del color equivocado y peón de torre, el cambio puede regalar medio punto."
     }
   ]

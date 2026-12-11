@@ -28,11 +28,11 @@
       "type": "quiz",
       "text": "Estás atacando al rey rival, que tiene pocos defensores. El rival te ofrece cambiar damas. ¿Qué haces normalmente?",
       "options": [
+        "Cambio también las torres.",
         "Evito el cambio: sin damas, el ataque pierde casi toda su fuerza.",
-        "Lo acepto siempre: cambiar es bueno.",
-        "Cambio también las torres."
+        "Lo acepto siempre: cambiar es bueno."
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "El defensor busca cambios para quitar atacantes. Quien ataca debe conservarlos, salvo que el cambio gane material."
     },
     {

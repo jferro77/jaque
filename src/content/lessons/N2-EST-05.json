@@ -45,11 +45,11 @@
       "type": "quiz",
       "text": "Un peón pasado en la sexta fila, apoyado por su rey, ¿qué obliga a hacer al rival?",
       "options": [
+        "A cambiar damas.",
         "A dedicar una pieza (o su rey) a vigilarlo, lo que le deja con menos fuerzas en el resto del tablero.",
-        "Nada: los peones valen poco.",
-        "A cambiar damas."
+        "Nada: los peones valen poco."
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Un pasado avanzado ata a las piezas rivales. Esa ventaja suele decidir los finales."
     }
   ]

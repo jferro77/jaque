@@ -54,11 +54,11 @@
       "fen": "8/8/8/8/2k5/8/1R6/R6K w - - 0 1",
       "text": "Quieres empezar la escalera hacia arriba, pero el rey negro está cerca de tus torres. ¿Qué haces primero?",
       "options": [
-        "Alejar las torres hacia el otro lado del tablero (por ejemplo a la columna h) y después hacer la escalera.",
         "Dar jaque con la torre aunque el rey pueda capturarla.",
-        "Acercar mi rey: sin él no hay mate."
+        "Acercar mi rey: sin él no hay mate.",
+        "Alejar las torres hacia el otro lado del tablero (por ejemplo a la columna h) y después hacer la escalera."
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Si el rey rival está cerca, puede atacar tus torres. Llévalas lejos, a la otra punta de la fila, y desde allí haz la escalera. No hace falta el rey."
     }
   ]

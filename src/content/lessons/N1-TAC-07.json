@@ -52,10 +52,10 @@
       "fen": "8/5P1k/8/6K1/8/8/8/8 w - - 0 1",
       "text": "Juegas con blancas y vas a coronar en f8. ¿Qué pieza eliges?",
       "options": [
-        "Dama",
-        "Torre"
+        "Torre",
+        "Dama"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Con dama en f8, el rey negro no estaría en jaque y no tendría ninguna casilla libre (g8, h8 y g7 las cubre la dama; g6 y h6, tu rey): ¡ahogado y tablas! Con torre, el rey negro puede ir a g7 y después le das mate con rey y torre."
     },
     {

@@ -45,10 +45,10 @@
         "a6f1"
       ],
       "options": [
-        "Sí: no están en jaque.",
-        "No: el alfil de a6 ataca f1, una casilla por la que pasa el rey."
+        "No: el alfil de a6 ataca f1, una casilla por la que pasa el rey.",
+        "Sí: no están en jaque."
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "El rey no puede atravesar ni llegar a una casilla atacada. El alfil negro vigila f1, así que el enroque corto no es legal ahora."
     },
     {

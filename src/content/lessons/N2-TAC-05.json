@@ -49,11 +49,11 @@
       "type": "quiz",
       "text": "Una pieza rival está atacada dos veces y defendida una vez. ¿Qué te dice eso?",
       "options": [
-        "Que no puedes ganar nada.",
         "Que probablemente puedes ganarla, o eliminar a su único defensor.",
-        "Que debes cambiar damas."
+        "Que debes cambiar damas.",
+        "Que no puedes ganar nada."
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Más atacantes que defensores suele significar material ganado. Y si el defensor es único, quitarlo es a menudo el camino más directo."
     }
   ]

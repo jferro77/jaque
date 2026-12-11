@@ -60,11 +60,11 @@
       "type": "quiz",
       "text": "En el mate ahogado, ¿por qué no puede defenderse el rey tapando el jaque?",
       "options": [
-        "Porque el caballo salta y su jaque no se puede tapar.",
         "Porque el caballo está protegido.",
-        "Porque es jaque doble."
+        "Porque es jaque doble.",
+        "Porque el caballo salta y su jaque no se puede tapar."
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Los jaques de caballo no se pueden interponer. Si además el rey no tiene casillas y nadie captura el caballo, es mate."
     }
   ]

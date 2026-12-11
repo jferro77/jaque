@@ -20,11 +20,11 @@
       "type": "quiz",
       "text": "¿Por qué el caballo bloquea mejor que el alfil o la torre?",
       "options": [
-        "Porque su actividad no depende de las líneas: delante del peón sigue atacando casillas, mientras que la torre o el alfil se quedan atados y con menos alcance.",
         "Porque vale más.",
-        "Porque puede capturar al peón hacia delante."
+        "Porque puede capturar al peón hacia delante.",
+        "Porque su actividad no depende de las líneas: delante del peón sigue atacando casillas, mientras que la torre o el alfil se quedan atados y con menos alcance."
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Un alfil delante de un peón puede seguir siendo útil por su diagonal, pero la torre bloqueando es una pieza desperdiciada. El caballo, en cambio, no pierde nada."
     },
     {

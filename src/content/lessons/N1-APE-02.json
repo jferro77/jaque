@@ -59,12 +59,12 @@
    "fen": "r1bqkb1r/p1pp1ppp/2p2n2/8/4P3/8/PPP2PPP/RNBQKB1R w KQkq - 0 6",
    "text": "Tras 4…Cf6 5.Cxc6 bxc6, el peón de e4 está atacado. ¿Cuál es la respuesta sencilla de tu repertorio?",
    "options": [
+    "6.Cc3 Cxe4 sin pensar",
     "6.Ad3, que defiende e4 y desarrolla",
     "6.f3, que debilita el rey",
-    "6.Dd4, que se expone",
-    "6.Cc3 Cxe4 sin pensar"
+    "6.Dd4, que se expone"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "6.Ad3 desarrolla y defiende el peón. Después vendrá el enroque; la posición es abierta y cómoda."
   }
  ]

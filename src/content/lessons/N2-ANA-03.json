@@ -19,33 +19,33 @@
       "type": "quiz",
       "text": "En tus últimas 10 partidas, la mayoría de errores graves ocurren en las jugadas 5–12, cuando dejas piezas sin defensa o tu rey en el centro. ¿Qué te conviene estudiar?",
       "options": [
+        "Partidas de campeones del mundo.",
         "Principios de apertura y las primeras jugadas de tu repertorio, con atención a la seguridad de las piezas.",
-        "Finales de torres.",
-        "Partidas de campeones del mundo."
+        "Finales de torres."
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Los errores en la apertura se corrigen con principios claros (desarrollo, enroque, no mover la misma pieza dos veces) y conociendo tu repertorio."
     },
     {
       "type": "quiz",
       "text": "Llegas a menudo a finales con ventaja y acabas en tablas. ¿Qué conviene estudiar?",
       "options": [
-        "Finales básicos: oposición, casillas clave, peón pasado y técnica de conversión.",
         "Aperturas más agresivas.",
-        "Nada, es mala suerte."
+        "Nada, es mala suerte.",
+        "Finales básicos: oposición, casillas clave, peón pasado y técnica de conversión."
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Dejar escapar finales ganados es muy común y se corrige con poca teoría bien sabida, como la de este nivel."
     },
     {
       "type": "quiz",
       "text": "¿Por qué no basta con mirar solo el resultado de la partida?",
       "options": [
-        "Porque una partida ganada puede tener errores graves que el rival no castigó, y una perdida puede deberse a un único fallo.",
         "Porque el resultado no se guarda.",
-        "Porque las tablas no cuentan."
+        "Porque las tablas no cuentan.",
+        "Porque una partida ganada puede tener errores graves que el rival no castigó, y una perdida puede deberse a un único fallo."
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Revisa también las partidas ganadas: los errores que el rival no vio volverán a aparecer contra rivales mejores."
     }
   ]

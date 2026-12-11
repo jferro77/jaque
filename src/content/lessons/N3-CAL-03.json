@@ -43,11 +43,11 @@
       "type": "quiz",
       "text": "¿Qué jugadas forzantes del RIVAL debes revisar antes de mover?",
       "options": [
-        "Sus jaques, capturas y amenazas, sobre todo los que aparecen tras tu jugada.",
         "Ninguna: si yo ataco, él no tiene tiempo.",
-        "Solo los jaques a mi rey."
+        "Solo los jaques a mi rey.",
+        "Sus jaques, capturas y amenazas, sobre todo los que aparecen tras tu jugada."
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Muchas combinaciones fallan por un jaque intermedio del rival. Haz la revisión de seguridad en las dos direcciones."
     }
   ]

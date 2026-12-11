@@ -20,11 +20,11 @@
       "type": "quiz",
       "text": "¿Por qué una casilla débil en tu campo es un problema duradero?",
       "options": [
-        "Porque los peones no retroceden: una vez que ningún peón puede protegerla, será débil hasta el final de la partida.",
         "Porque las piezas no pueden defender casillas.",
-        "No lo es: se arregla moviendo una pieza."
+        "No lo es: se arregla moviendo una pieza.",
+        "Porque los peones no retroceden: una vez que ningún peón puede protegerla, será débil hasta el final de la partida."
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Las piezas pueden defenderla un tiempo, pero tienen otras tareas. Los peones, que son la defensa natural, ya no pueden volver atrás."
     },
     {
@@ -42,11 +42,11 @@
       "type": "quiz",
       "text": "¿Qué jugada de peón crea casillas débiles con más facilidad en el enroque?",
       "options": [
+        "Enrocar.",
         "Avanzar los peones del enroque (g6, h6, f6) sin necesidad.",
-        "Desarrollar los caballos.",
-        "Enrocar."
+        "Desarrollar los caballos."
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Cada avance de peón deja atrás casillas que ya no podrá proteger. Delante del rey, esas casillas son puertas para el ataque rival."
     }
   ]

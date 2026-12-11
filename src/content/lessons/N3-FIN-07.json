@@ -43,11 +43,11 @@
       "type": "quiz",
       "text": "¿Qué significa «cortar al rey» con la torre?",
       "options": [
+        "Capturar el peón que protege al rey.",
         "Colocar la torre en una fila o columna que el rey rival no puede cruzar, para separarlo de su peón o de la zona importante.",
-        "Dar jaque al rey.",
-        "Capturar el peón que protege al rey."
+        "Dar jaque al rey."
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Una torre en la columna d, por ejemplo, impide que un rey en la columna f llegue a ayudar a un peón en la b. Cortar es la mitad del trabajo en casi todos los finales de torre."
     }
   ]

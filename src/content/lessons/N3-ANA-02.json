@@ -39,11 +39,11 @@
       "type": "quiz",
       "text": "Durante la partida, ¿cuándo merece la pena gastar mucho tiempo?",
       "options": [
+        "Solo en la apertura.",
         "Cuando la decisión es irreversible (cambio de estructura, sacrificio, cambio de piezas que lleva a un final) o hay táctica en el aire.",
-        "En cada jugada por igual.",
-        "Solo en la apertura."
+        "En cada jugada por igual."
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Las jugadas rutinarias se juegan rápido para guardar tiempo para los momentos críticos."
     }
   ]

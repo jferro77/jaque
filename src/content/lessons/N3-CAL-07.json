@@ -47,11 +47,11 @@
       "type": "quiz",
       "text": "¿Cuál es la clave del método Woodpecker?",
       "options": [
-        "Repetir el MISMO conjunto de ejercicios en ciclos cada vez más cortos.",
         "Hacer muchos ejercicios distintos cada día.",
-        "Resolver solo ejercicios muy difíciles."
+        "Resolver solo ejercicios muy difíciles.",
+        "Repetir el MISMO conjunto de ejercicios en ciclos cada vez más cortos."
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "La repetición fija los patrones en la memoria. Haz un primer ciclo con calma (por ejemplo, 50 puzzles de tu franja) y repítelo en la mitad de tiempo."
     }
   ]

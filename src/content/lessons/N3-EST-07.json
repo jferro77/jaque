@@ -20,22 +20,22 @@
       "type": "quiz",
       "text": "Tienes ventaja de espacio. El rival ofrece cambiar un par de caballos. En general…",
       "options": [
-        "…conviene evitar el cambio: con menos piezas, al rival le sobra sitio y su problema desaparece.",
         "…conviene cambiar: menos piezas, más fácil.",
-        "…da igual."
+        "…da igual.",
+        "…conviene evitar el cambio: con menos piezas, al rival le sobra sitio y su problema desaparece."
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "El espacio es valioso mientras haya muchas piezas que necesitan casillas. Cada cambio alivia al bando apretado."
     },
     {
       "type": "quiz",
       "text": "Estás con poco espacio y las piezas se estorban. ¿Qué dos recursos son típicos?",
       "options": [
+        "Avanzar todos los peones del enroque.",
         "Cambiar piezas y buscar rupturas de peón que ataquen los peones avanzados rivales.",
-        "Esperar sin hacer nada.",
-        "Avanzar todos los peones del enroque."
+        "Esperar sin hacer nada."
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Cambiar quita presión y las rupturas (…f5, …c6, …b5 en la India de Rey, por ejemplo) discuten el espacio del rival."
     },
     {

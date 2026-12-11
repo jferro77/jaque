@@ -40,11 +40,11 @@
       "fen": "6k1/1R3ppp/8/8/8/8/5PPP/1r4K1 w - - 0 1",
       "text": "¿Por qué se dice que una torre en la séptima fila es tan fuerte?",
       "options": [
-        "Ataca los peones que aún no se han movido y encierra al rey rival en la última fila.",
         "Porque desde ahí puede coronar.",
-        "Porque protege a su propio rey."
+        "Porque protege a su propio rey.",
+        "Ataca los peones que aún no se han movido y encierra al rey rival en la última fila."
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Desde la séptima la torre ataca peones que solo pueden defenderse con piezas y corta al rey. Con un peón pasado avanzado, además, apoya su coronación."
     }
   ]

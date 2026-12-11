@@ -43,11 +43,11 @@
       "type": "quiz",
       "text": "¿Por qué el peón de torre (columna a o h) es especialmente incómodo para el caballo?",
       "options": [
+        "No lo es: es el más fácil.",
         "Porque en el borde el caballo tiene muy pocas casillas para acercarse y controlar las del camino del peón.",
-        "Porque el caballo no puede capturar en el borde.",
-        "No lo es: es el más fácil."
+        "Porque el caballo no puede capturar en el borde."
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "En el borde el caballo pierde movilidad. Un peón de torre en séptima apoyado por su rey es muchas veces imparable para el caballo solo."
     }
   ]

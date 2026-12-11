@@ -56,12 +56,12 @@
    "fen": "rnbqkb1r/pp2pppp/2p2n2/8/2pP4/2N2N2/PP2PPPP/R1BQKB1R w KQkq - 0 5",
    "text": "¿Por qué el blanco suele jugar 5.a4?",
    "options": [
-    "Para impedir …b5, que defendería el peón de c4",
-    "Para atacar al rey",
     "Para sacar la torre por a3",
-    "Para nada concreto"
+    "Para nada concreto",
+    "Para impedir …b5, que defendería el peón de c4",
+    "Para atacar al rey"
    ],
-   "answer": 0,
+   "answer": 2,
    "explanation": "Si el negro juega …b5 sostiene el peón de más. a4 lo evita, aunque deja la casilla b4 al alfil negro.",
    "orientation": "black"
   },
@@ -70,12 +70,12 @@
    "fen": "rn1qkb1r/pp3ppp/2p1pn2/3p1b2/2PP3N/2N1P3/PP3PPP/R1BQKB1R b KQkq - 1 6",
    "text": "El caballo va a por el alfil de f5. ¿Qué haces?",
    "options": [
+    "…Dc7",
     "…Ag6, y si Cxg6, …hxg6 con la columna h abierta",
     "…Ae4 perdiendo una pieza",
-    "Dejar que lo capture en f5 y retomar con el peón de e6",
-    "…Dc7"
+    "Dejar que lo capture en f5 y retomar con el peón de e6"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "Pierdes la pareja de alfiles, pero la columna h abierta y una estructura sana compensan.",
    "orientation": "black"
   }

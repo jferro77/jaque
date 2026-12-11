@@ -40,11 +40,11 @@
       "type": "quiz",
       "text": "Has calculado una captura que gana una pieza. ¿Qué te falta comprobar?",
       "options": [
-        "Nada: si gano una pieza, es buena.",
         "Si el rival tiene jaques o capturas antes de recapturar (jugadas intermedias).",
-        "Si la pieza capturada estaba en el centro."
+        "Si la pieza capturada estaba en el centro.",
+        "Nada: si gano una pieza, es buena."
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "El rival no está obligado a recapturar enseguida. Un jaque o una captura intermedia pueden cambiar el resultado de tu cálculo."
     }
   ]

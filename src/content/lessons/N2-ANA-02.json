@@ -19,11 +19,11 @@
       "type": "quiz",
       "text": "Jugaste un ataque sobre la dama rival sin darte cuenta de que dejaba tu torre colgando, y te la capturaron. ¿Qué paso de la rutina habría evitado el error?",
       "options": [
-        "El 4, la comprobación de seguridad de la jugada elegida.",
         "El 1, la amenaza del rival antes de la jugada.",
-        "Ninguno."
+        "Ninguno.",
+        "El 4, la comprobación de seguridad de la jugada elegida."
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "El problema no era la amenaza anterior del rival, sino lo que tu propia jugada dejaba suelto. Eso se detecta mirando la posición después de tu jugada con los ojos del rival."
     },
     {
@@ -31,11 +31,11 @@
       "fen": "r4rk1/ppp2ppp/3b4/8/7q/2N5/PBP2PPP/R2Q1RK1 w - - 0 1",
       "text": "En esta posición jugaste Axg7?? y recibiste Dxh2 mate. ¿Qué paso falló?",
       "options": [
+        "El 2: no tenías candidatas.",
         "El 1: no miraste qué amenazaba el rival.",
-        "El 3: no buscaste capturas.",
-        "El 2: no tenías candidatas."
+        "El 3: no buscaste capturas."
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "La amenaza Dxh2# estaba en el tablero antes de tu jugada. Preguntarte \"¿qué quiere hacer el rival?\" la habría mostrado."
     },
     {

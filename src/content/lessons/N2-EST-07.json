@@ -30,11 +30,11 @@
       "type": "quiz",
       "text": "Con el rey enrocado en g8, ¿qué casillas debilita el avance ...h6?",
       "options": [
-        "g6 (ya no la defiende el peón de h7).",
         "e6 y d6.",
-        "Ninguna."
+        "Ninguna.",
+        "g6 (ya no la defiende el peón de h7)."
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "El peón de h7 defendía g6. En h6 ya no puede hacerlo, y g6 queda como posible entrada para las piezas rivales (por ejemplo un alfil o un caballo)."
     },
     {

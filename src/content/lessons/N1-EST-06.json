@@ -44,11 +44,11 @@
       "type": "quiz",
       "text": "Vas perdiendo por una torre. Tu rival te ofrece cambiar damas. ¿Qué te conviene en general?",
       "options": [
-        "Aceptar: cuantas menos piezas, mejor.",
         "Evitar el cambio: con más piezas en el tablero tienes más opciones de crear complicaciones.",
-        "Da igual."
+        "Da igual.",
+        "Aceptar: cuantas menos piezas, mejor."
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "El que va perdiendo quiere complicar la partida; el que va ganando quiere simplificarla. Por eso, si vas perdiendo, evita los cambios de piezas."
     },
     {

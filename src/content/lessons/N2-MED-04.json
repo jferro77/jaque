@@ -37,11 +37,11 @@
       "type": "quiz",
       "text": "Defiendes con negras, enrocado corto. El rival tiene dama en h5 y caballo en g5. ¿Qué amenaza?",
       "options": [
+        "Nada, el caballo está lejos.",
         "Dxh7 mate (si h7 solo está defendido por el rey).",
-        "Cambiar damas.",
-        "Nada, el caballo está lejos."
+        "Cambiar damas."
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Es el patrón clásico: dama y caballo sobre h7. Hay que defender h7 con otra pieza (por ejemplo un caballo en f6) o eliminar el caballo de g5."
     }
   ]

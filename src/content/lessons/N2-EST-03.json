@@ -42,11 +42,11 @@
       "type": "quiz",
       "text": "En una posición tranquila, sin tácticas, ¿qué pregunta te ayuda a encontrar un buen plan?",
       "options": [
+        "¿Cómo cambio todas las piezas?",
         "¿Cuál es mi peor pieza y adónde puede ir?",
-        "¿Qué peón puedo empujar más lejos?",
-        "¿Cómo cambio todas las piezas?"
+        "¿Qué peón puedo empujar más lejos?"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Mejorar la peor pieza es un plan sencillo y casi siempre útil: una pieza mala es como jugar con una pieza de menos."
     }
   ]

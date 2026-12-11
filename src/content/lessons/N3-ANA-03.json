@@ -19,11 +19,11 @@
       "type": "quiz",
       "text": "Dejaste una pieza colgando en una posición tranquila, sin presión de tiempo. ¿Qué tipo de error es?",
       "options": [
+        "Error de apertura.",
         "Visión táctica: no hiciste la revisión de seguridad.",
-        "Error de cálculo.",
-        "Error de apertura."
+        "Error de cálculo."
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "No había nada que calcular: simplemente no miraste qué atacaba el rival. Remedio: la rutina de «jaques, capturas y amenazas» en cada jugada."
     },
     {

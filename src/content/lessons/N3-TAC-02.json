@@ -45,11 +45,11 @@
       "type": "quiz",
       "text": "Te dan jaque doble. ¿Qué respuestas son posibles?",
       "options": [
-        "Solo mover el rey.",
         "Capturar una de las dos piezas que dan jaque.",
-        "Tapar uno de los jaques."
+        "Tapar uno de los jaques.",
+        "Solo mover el rey."
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Capturar o tapar elimina un jaque, pero el otro sigue. La única jugada legal es mover el rey a una casilla segura; si no la hay, es mate."
     }
   ]

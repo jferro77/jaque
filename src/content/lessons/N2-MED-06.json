@@ -39,11 +39,11 @@
       "type": "quiz",
       "text": "En el final con una pieza de más, ¿qué es más eficaz?",
       "options": [
-        "Usar la pieza y el rey para ganar peones rivales o empujar un peón propio hasta coronar.",
         "Esperar a que el rival se rinda.",
-        "Cambiar la pieza de más por un peón."
+        "Cambiar la pieza de más por un peón.",
+        "Usar la pieza y el rey para ganar peones rivales o empujar un peón propio hasta coronar."
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Para dar mate hace falta coronar un peón (o tener material suficiente). La pieza de más sirve para ganar los peones rivales y escoltar los tuyos."
     }
   ]

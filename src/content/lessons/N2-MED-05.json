@@ -41,11 +41,11 @@
       "type": "quiz",
       "text": "¿Dónde conviene colocar una pieza para FIJAR un peón aislado de d5?",
       "options": [
+        "Lejos, en el flanco de dama.",
         "Justo delante de él, en d4: el peón no puede avanzar y la pieza no puede ser atacada por peones.",
-        "Detrás del peón, en d6.",
-        "Lejos, en el flanco de dama."
+        "Detrás del peón, en d6."
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "La casilla de delante de un peón aislado es un puesto ideal: ningún peón rival puede atacarla, y bloquea el peón para que siga siendo un blanco."
     }
   ]

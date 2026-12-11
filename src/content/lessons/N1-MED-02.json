@@ -61,11 +61,11 @@
       "type": "quiz",
       "text": "En una posición tranquila, ¿qué suele ser un buen objetivo para atacar?",
       "options": [
-        "Un peón rival defendido por tres piezas.",
         "Una pieza rival sin defensa o un rey que no ha enrocado.",
-        "La pieza rival más lejana a tu rey."
+        "La pieza rival más lejana a tu rey.",
+        "Un peón rival defendido por tres piezas."
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Las piezas sueltas caen con ataques dobles, y el rey sin enrocar sufre cuando se abren columnas. Busca primero esos objetivos."
     }
   ]

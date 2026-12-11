@@ -42,12 +42,12 @@
    "fen": "rn1qkbnr/ppp2p1p/3p2p1/4N3/2B1P1b1/2N5/PPPP1PPP/R1BQK2R b KQkq - 0 5",
    "text": "Con negras, ¿qué debiste hacer ahora?",
    "options": [
-    "5…dxe5, aceptando quedarse con un peón menos",
     "5…Axd1",
     "5…Dg5",
-    "5…f6"
+    "5…f6",
+    "5…dxe5, aceptando quedarse con un peón menos"
    ],
-   "answer": 0,
+   "answer": 3,
    "explanation": "Tras 5…dxe5 6.Dxg4 el negro pierde un peón, pero no la partida. Comer la dama lleva al mate. Mejor aún: no jugar …g6 y defender e5 a tiempo.",
    "orientation": "black"
   }

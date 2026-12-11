@@ -56,11 +56,11 @@
       "type": "quiz",
       "text": "Tienes una torre de más y quedan muchas piezas. ¿Qué cambios te interesan?",
       "options": [
+        "Ninguno.",
         "Cambios de piezas (damas, torres, piezas menores).",
-        "Cambios de peones.",
-        "Ninguno."
+        "Cambios de peones."
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Cambia piezas y conserva peones: al final necesitarás un peón para coronar o tu torre para dar mate."
     }
   ]

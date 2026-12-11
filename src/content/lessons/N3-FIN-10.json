@@ -52,11 +52,11 @@
       "type": "quiz",
       "text": "El rival tiene un pasado en la columna d. ¿Dónde pones tu torre?",
       "options": [
+        "En la séptima fila, ignorando el peón.",
         "Detrás del peón: si el peón negro baja hacia d1, tu torre va a d8. Cuanto más avance, más espacio tendrá tu torre.",
-        "Justo delante del peón, siempre.",
-        "En la séptima fila, ignorando el peón."
+        "Justo delante del peón, siempre."
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Detrás del pasado rival, tu torre lo frena y a la vez gana actividad a medida que avanza. Delante, la torre se vuelve pasiva y el rey rival puede apoyarse en ella."
     }
   ]

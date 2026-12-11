@@ -32,11 +32,11 @@
       "fen": "rn3rk1/pbppq1pp/1p2pb2/4N2Q/3PN3/3B4/PPP2PPP/R3K2R w KQ - 6 11",
       "text": "Pregunta 4: ¿por qué candidata empieza un maestro su cálculo?",
       "options": [
-        "Por la más forzante: Dxh7+, porque si funciona termina la partida y si no, se descarta rápido.",
         "Por el enroque, porque es lo más seguro.",
-        "Por una jugada de peón en el flanco de dama."
+        "Por una jugada de peón en el flanco de dama.",
+        "Por la más forzante: Dxh7+, porque si funciona termina la partida y si no, se descarta rápido."
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "El orden importa: primero las forzantes. Aquí Dxh7+ lleva a mate. Enrocar sería razonable, pero dejaría escapar la oportunidad."
     },
     {
@@ -52,11 +52,11 @@
       "type": "quiz",
       "text": "Al repasar una partida comentada, ¿cuál es la mejor forma de aprender?",
       "options": [
-        "Tapar la jugada siguiente, intentar adivinarla y explicar por qué, y solo después leer el comentario.",
         "Leer las jugadas deprisa hasta el final.",
-        "Mirar solo la posición final."
+        "Mirar solo la posición final.",
+        "Tapar la jugada siguiente, intentar adivinarla y explicar por qué, y solo después leer el comentario."
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Adivinar la jugada te obliga a pensar como el maestro. Compara tu razonamiento con el suyo: ahí está el aprendizaje."
     }
   ]

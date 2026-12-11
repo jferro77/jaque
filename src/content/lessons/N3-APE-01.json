@@ -47,12 +47,12 @@
    "fen": "r1bqk1nr/pppp1ppp/2n5/b3p3/2BPP3/2P2N2/P4PPP/RNBQK2R b KQkq - 0 6",
    "text": "Con blancas, ¿qué has conseguido a cambio del peón?",
    "options": [
+    "El enroque largo",
     "Nada",
     "Centro con c3–d4 y tiempos de desarrollo",
-    "Un final mejor",
-    "El enroque largo"
+    "Un final mejor"
    ],
-   "answer": 1,
+   "answer": 2,
    "explanation": "Cada jugada blanca ha atacado algo: el negro ha gastado tiempos con el alfil. Si el blanco no aprovecha la iniciativa rápido, el peón de menos se notará en el final."
   },
   {

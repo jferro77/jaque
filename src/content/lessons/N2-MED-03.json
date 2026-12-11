@@ -48,11 +48,11 @@
       "type": "quiz",
       "text": "¿Qué torre va delante cuando doblas en una columna?",
       "options": [
-        "La que puede entrar antes en el campo rival; la otra queda detrás apoyando.",
         "Siempre la de a1.",
-        "Da igual, nunca entran."
+        "Da igual, nunca entran.",
+        "La que puede entrar antes en el campo rival; la otra queda detrás apoyando."
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "La de delante es la que invadirá; la de atrás la protege y mantiene la columna si la primera se cambia."
     }
   ]

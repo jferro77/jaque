@@ -57,11 +57,11 @@
       "fen": "6k1/5ppp/8/8/8/8/5PPP/2r3K1 w - - 0 1",
       "text": "Las negras ya están dando jaque en tu primera fila. ¿Por qué es mate?",
       "options": [
-        "Porque el rey blanco no tiene casillas: sus peones le tapan la salida y nada puede tapar ni capturar la torre.",
         "No es mate: el rey puede ir a h1.",
-        "No es mate: el peón de f2 puede capturar la torre."
+        "No es mate: el peón de f2 puede capturar la torre.",
+        "Porque el rey blanco no tiene casillas: sus peones le tapan la salida y nada puede tapar ni capturar la torre."
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Es el mate del pasillo. Una jugada antes, h3 o g3 habría dado aire al rey. Abrir una salida es otra forma de parar mates que conviene preparar con tiempo."
     },
     {

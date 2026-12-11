@@ -47,22 +47,22 @@
       "fen": "8/8/8/5k2/8/3K4/8/8 w - - 0 1",
       "text": "Rey blanco en d3 y negro en f5. Mueven las blancas. ¿Quién tiene la oposición diagonal?",
       "options": [
-        "Las negras: las blancas deben mover y ceder terreno.",
         "Las blancas, porque mueven.",
-        "Nadie: la oposición solo existe en columnas."
+        "Nadie: la oposición solo existe en columnas.",
+        "Las negras: las blancas deben mover y ceder terreno."
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "La oposición la tiene el bando que NO debe mover. Si mueven las blancas, son ellas las que tienen que apartarse."
     },
     {
       "type": "quiz",
       "text": "Rey blanco en e1 y negro en e5. ¿Hay oposición?",
       "options": [
+        "Sí, oposición diagonal.",
         "Sí, oposición a distancia: hay tres casillas en medio (e2, e3, e4).",
-        "No, están demasiado lejos.",
-        "Sí, oposición diagonal."
+        "No, están demasiado lejos."
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Misma columna y número impar de casillas en medio: oposición a distancia. La tiene quien no mueve."
     }
   ]

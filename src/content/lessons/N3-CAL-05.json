@@ -30,11 +30,11 @@
       "type": "quiz",
       "text": "Has encontrado un sacrificio que da mate si el rival captura. ¿Qué te falta comprobar?",
       "options": [
+        "Si el sacrificio es bonito.",
         "Qué pasa si NO captura: si puede rechazar el sacrificio, dar un jaque intermedio o contraatacar.",
-        "Nada más: si captura, gano.",
-        "Si el sacrificio es bonito."
+        "Nada más: si captura, gano."
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "El defensor elige su respuesta. Revisa capturas, rechazos y jugadas intermedias antes de entregar material."
     },
     {

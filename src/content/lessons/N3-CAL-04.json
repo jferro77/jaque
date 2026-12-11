@@ -41,11 +41,11 @@
       "fen": "4q2k/pp4p1/2bp3p/5Q2/5P1P/2B3P1/PPP5/2K5 b - - 0 1",
       "text": "En la posición final de esa variante (dama negra en e1, rey blanco en b1), ¿por qué es mate?",
       "options": [
-        "Los peones blancos de a2, b2 y c2 le quitan las casillas de escape y la dama controla toda la primera fila.",
         "Porque el alfil de c6 controla a2.",
-        "Porque el rey no puede capturar la dama."
+        "Porque el rey no puede capturar la dama.",
+        "Los peones blancos de a2, b2 y c2 le quitan las casillas de escape y la dama controla toda la primera fila."
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Es un mate del pasillo en la primera fila. Si en tu foto mental hubieras dejado un peón fuera de sitio (por ejemplo, en b3), creerías que es mate y el rey escaparía.",
       "orientation": "black"
     },

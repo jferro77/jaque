@@ -30,11 +30,11 @@
       "type": "quiz",
       "text": "En la posición de la ruptura, ¿qué pasaría si le tocara mover a las negras?",
       "options": [
+        "Las negras ganarían con su propia ruptura inmediatamente.",
         "Las negras podrían evitarla con ...b6, que bloquea; no siempre hay ruptura si el rival mueve primero.",
-        "La ruptura seguiría funcionando igual.",
-        "Las negras ganarían con su propia ruptura inmediatamente."
+        "La ruptura seguiría funcionando igual."
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "El defensor puede prevenir la ruptura colocando sus peones a tiempo. Por eso hay que contar tiempos: la ruptura funciona cuando tus peones ya están avanzados y el rey rival está lejos."
     },
     {

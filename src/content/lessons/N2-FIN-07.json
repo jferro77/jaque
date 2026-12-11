@@ -49,22 +49,22 @@
       "fen": "8/8/8/8/8/1Q6/2p5/k1K5 b - - 0 1",
       "text": "EXCEPCIÓN (peón de alfil): las blancas acaban de jugar Rc1 y mueven las negras. ¿Qué ocurre?",
       "options": [
-        "Ahogado: el rey negro no tiene jugadas y el peón está bloqueado. Tablas.",
         "Las negras coronan.",
-        "Las blancas dan mate en la jugada siguiente."
+        "Las blancas dan mate en la jugada siguiente.",
+        "Ahogado: el rey negro no tiene jugadas y el peón está bloqueado. Tablas."
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Con el peón de alfil, el defensor se refugia en la esquina (a1) y si la dama captura el peón o el rey se acerca sin cuidado, aparece el ahogado. Con el peón de torre pasa algo parecido: el rey defensor se mete en la esquina delante del peón."
     },
     {
       "type": "quiz",
       "text": "¿Contra qué peones en séptima suele ganar la dama sin problemas?",
       "options": [
+        "Contra ninguno: siempre son tablas.",
         "Peones centrales (d, e) y de caballo (b, g).",
-        "Solo peones de torre.",
-        "Contra ninguno: siempre son tablas."
+        "Solo peones de torre."
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Con peones centrales y de caballo la técnica del ciclo funciona. Con peones de alfil y de torre, el rey defensor encuentra ahogados en la esquina, salvo que tu rey esté ya muy cerca."
     }
   ]

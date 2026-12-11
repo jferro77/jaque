@@ -39,11 +39,11 @@
       "type": "quiz",
       "text": "Al revisar un error, ¿qué es lo más útil?",
       "options": [
-        "Intentar encontrar la jugada buena por mi cuenta antes de mirarla, y luego entender por qué la mía fallaba.",
         "Mirar la evaluación numérica y pasar a la siguiente.",
-        "Revisar solo las partidas perdidas."
+        "Revisar solo las partidas perdidas.",
+        "Intentar encontrar la jugada buena por mi cuenta antes de mirarla, y luego entender por qué la mía fallaba."
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "El esfuerzo de buscar la jugada es lo que entrena. Entender por qué fallaste (qué no viste) te dice qué hábito corregir."
     }
   ]

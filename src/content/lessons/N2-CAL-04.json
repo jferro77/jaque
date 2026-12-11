@@ -55,11 +55,11 @@
       "type": "quiz",
       "text": "Una casilla está atacada por tu torre y tu alfil, y defendida solo por un peón rival. Allí hay un caballo rival. ¿Con qué capturas?",
       "options": [
-        "Con la torre, que es más fuerte.",
         "Con el alfil: si el peón recaptura, cambias alfil por caballo, que valen lo mismo.",
-        "No capturo."
+        "No capturo.",
+        "Con la torre, que es más fuerte."
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Si capturas con la torre y el peón recaptura, das una torre (5) por un caballo (3). Con el alfil, como mucho cambias pieza por pieza. Captura con la pieza más barata para arriesgar menos."
     }
   ]

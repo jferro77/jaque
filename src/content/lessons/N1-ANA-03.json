@@ -19,11 +19,11 @@
       "type": "quiz",
       "text": "Fallas un puzzle de tu mazo personal. ¿Qué pasa?",
       "options": [
-        "Vuelve pronto a tu repaso; cuando lo aciertes, tardará cada vez más en reaparecer.",
         "Se borra para no molestarte.",
-        "Ya no vuelve a salir nunca."
+        "Ya no vuelve a salir nunca.",
+        "Vuelve pronto a tu repaso; cuando lo aciertes, tardará cada vez más en reaparecer."
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Es el repaso espaciado: lo que fallas lo ves enseguida, y lo que dominas, cada vez más de tarde en tarde. Así fijas los patrones con poco tiempo al día."
     },
     {
@@ -41,11 +41,11 @@
       "type": "quiz",
       "text": "¿Por qué es tan útil practicar con tus propios errores?",
       "options": [
+        "No es útil: es mejor hacer solo puzzles al azar.",
         "Porque son justo las ideas que todavía no ves en tus partidas.",
-        "Porque son más fáciles que los puzzles normales.",
-        "No es útil: es mejor hacer solo puzzles al azar."
+        "Porque son más fáciles que los puzzles normales."
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Tus errores muestran tus puntos ciegos. Repasarlos hasta dominarlos hace que no los repitas en la siguiente partida."
     },
     {

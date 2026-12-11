@@ -2,6 +2,7 @@ import Icon from '../../ui/Icon'
 import { useEffect, useState } from 'react'
 import curriculum from '../../content/curriculum.json'
 import { LESSONS } from '../../content/lessons'
+import { REPERTOIRES, type RepSlot } from '../../content/repertoires'
 import { db, dueCards, getSetting, setSetting } from '../../lib/db'
 import { buildReport, PILLAR_NAMES, type Pillar, type Weakness } from '../../lib/insights'
 import { LEVELS } from '../../lib/levels'
@@ -19,6 +20,13 @@ export interface PlanNav {
 }
 
 const available = new Set(LESSONS.map((l) => l.id))
+const lessonTitle = new Map(LESSONS.map((l) => [l.id, l.title]))
+
+/** Lecciones de aperturas de las opciones de repertorio elegidas (blancas, contra 1.e4, contra 1.d4). */
+function openingLessonsFor(choice: Partial<Record<RepSlot, string>>) {
+  const ids = (['white', 'vsE4', 'vsD4'] as RepSlot[]).flatMap((s) => REPERTOIRES.find((o) => o.id === choice[s])?.lessons ?? [])
+  return [...new Set(ids)].filter((id) => lessonTitle.has(id)).map((id) => ({ id, title: lessonTitle.get(id)! }))
+}
 
 /** Inicio: plan diario y curso adaptados al nivel, a los ajustes y al análisis de tus partidas. */
 export default function DailyPlan({ nav, onLevelChange }: { nav: PlanNav; onLevelChange?: () => void }) {
@@ -36,7 +44,7 @@ export default function DailyPlan({ nav, onLevelChange }: { nav: PlanNav; onLeve
 
   useEffect(() => {
     const load = async () => {
-      const [{ level, source }, settings, chosen, games, reviews, dp, dop, dm, lessons, repCount] = await Promise.all([
+      const [{ level, source }, settings, chosen, games, reviews, dp, dop, dm, lessons, repCount, repChoice] = await Promise.all([
         currentLevel(),
         getSetting<PlanSettings>('plan', DEFAULT_PLAN_SETTINGS),
         getSetting<number | null>('level', null),
@@ -47,6 +55,7 @@ export default function DailyPlan({ nav, onLevelChange }: { nav: PlanNav; onLeve
         dueCards('mistake'),
         db.lessons.toArray(),
         db.repertoire.count(),
+        getSetting<Partial<Record<RepSlot, string>>>('repertoireChoice', {}),
       ])
       const byId = new Map(reviews.map((r) => [r.gameId, r]))
       const reviewed = games.filter((g) => byId.has(g.id)).map((g) => ({ game: g, review: byId.get(g.id)! }))
@@ -61,6 +70,7 @@ export default function DailyPlan({ nav, onLevelChange }: { nav: PlanNav; onLeve
         curriculum,
         hasRepertoire: repCount > 0,
         reviewedGames: reviewed.length,
+        openingLessons: openingLessonsFor(repChoice),
       }
       setData({
         level,

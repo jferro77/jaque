@@ -60,11 +60,11 @@
       "type": "quiz",
       "text": "Un alfil blanco en b5 ataca un caballo negro en c6, y detrás, en e8, está el rey negro. ¿Qué tipo de clavada es?",
       "options": [
-        "Absoluta: el caballo no puede moverse legalmente.",
         "Relativa: el caballo puede moverse, aunque pierda el rey.",
-        "No es una clavada."
+        "No es una clavada.",
+        "Absoluta: el caballo no puede moverse legalmente."
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Con el rey detrás, mover la pieza clavada dejaría al propio rey en jaque, y eso es ilegal. Por eso se llama absoluta."
     },
     {

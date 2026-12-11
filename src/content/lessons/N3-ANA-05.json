@@ -19,11 +19,11 @@
       "type": "quiz",
       "text": "¿Por qué los errores propios son mejores ejercicios que los puzzles al azar?",
       "options": [
+        "Porque son más bonitos.",
         "Porque salen de tus aperturas y tus hábitos: son justo los patrones que no ves en tus partidas.",
-        "Porque son más fáciles.",
-        "Porque son más bonitos."
+        "Porque son más fáciles."
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Un puzzle al azar entrena un patrón cualquiera; tu error entrena el patrón que te está costando puntos."
     },
     {
@@ -41,11 +41,11 @@
       "type": "quiz",
       "text": "¿Qué etiqueta pondrías a un error en el que no viste que el rival podía dar mate en la primera fila porque tu rey no tenía casillas de escape?",
       "options": [
-        "Mate del pasillo (backRankMate).",
         "Horquilla.",
-        "Final de torres."
+        "Final de torres.",
+        "Mate del pasillo (backRankMate)."
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Usar los mismos nombres que los temas de puzzles de Lichess permite entrenar después ese tema concreto en la app."
     }
   ]

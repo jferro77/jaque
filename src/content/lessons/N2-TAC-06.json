@@ -41,11 +41,11 @@
       "type": "quiz",
       "text": "¿Por qué se dice \"caballo en el borde, caballo de lerdo\"?",
       "options": [
+        "Porque el caballo no puede volver al centro desde el borde.",
         "Porque en el borde el caballo controla menos casillas y es más fácil de atrapar.",
-        "Porque en el borde no puede capturar.",
-        "Porque el caballo no puede volver al centro desde el borde."
+        "Porque en el borde no puede capturar."
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Un caballo en el centro controla hasta 8 casillas; en el borde, 4 o menos. Con tan pocas salidas, basta con cubrirlas y atacarlo."
     },
     {

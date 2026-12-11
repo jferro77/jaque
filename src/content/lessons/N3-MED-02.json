@@ -88,11 +88,11 @@
       "type": "quiz",
       "text": "¿Por qué la torre que llega por la tercera fila es parte esencial del ataque?",
       "options": [
+        "No es esencial: los alfiles bastan.",
         "Porque tras los sacrificios hace falta otra pieza pesada para dar mate por la columna h o g; sin ella, el rey escapa.",
-        "Porque defiende al rey blanco.",
-        "No es esencial: los alfiles bastan."
+        "Porque defiende al rey blanco."
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Después de entregar dos alfiles, el atacante necesita refuerzos. Comprueba siempre que la torre llega a tiempo antes de sacrificar."
     }
   ]

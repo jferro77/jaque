@@ -52,6 +52,19 @@ describe('plan diario', () => {
     expect(p.tasks.map((t) => t.kind)).toContain('analyze')
     expect(p.tasks.map((t) => t.kind)).toContain('repertoire')
   })
+  it('propone la siguiente lección de aperturas del repertorio si hay tiempo', () => {
+    const openingLessons = [
+      { id: 'N2-APE-01', title: 'Italiana' },
+      { id: 'N2-APE-02', title: 'Escandinava' },
+    ]
+    const available = new Set(['N2-APE-01', 'N2-APE-02'])
+    const p = dailyPlan(base({ openingLessons, available, done: new Set(['N2-APE-01']) }))
+    expect(p.tasks.find((t) => t.lessonId?.includes('APE'))?.lessonId).toBe('N2-APE-02')
+    const all = dailyPlan(base({ openingLessons, available, done: new Set(['N2-APE-01', 'N2-APE-02']) }))
+    expect(all.tasks.some((t) => t.lessonId?.includes('APE'))).toBe(false)
+    const short = dailyPlan(base({ openingLessons, available, settings: { ...DEFAULT_PLAN_SETTINGS, minutes: 5 } }))
+    expect(short.minutes).toBeLessThanOrEqual(5)
+  })
   it('practica los temas de la debilidad principal', () => {
     const p = dailyPlan(base({ weaknesses: [hanging], level: 1 }))
     expect(p.tasks.some((t) => t.kind === 'puzzles' && t.theme === 'hangingPiece')).toBe(true)

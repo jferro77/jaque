@@ -39,11 +39,11 @@
       "type": "quiz",
       "text": "Tus torres están dobladas en la columna d (d1 y d2) y una torre rival en d8 está defendida por otra en d7. ¿Cuántos atacantes tienes sobre d7?",
       "options": [
+        "Ninguno.",
         "Dos: la de d2 directamente y la de d1 por rayos X, detrás de ella.",
-        "Uno: la de d1 está tapada.",
-        "Ninguno."
+        "Uno: la de d1 está tapada."
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Al contar atacantes, las piezas alineadas detrás también cuentan: en cuanto la primera captura, la segunda entra en acción."
     }
   ]

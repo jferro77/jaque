@@ -54,11 +54,11 @@
       "type": "quiz",
       "text": "Antes de hacer una captura que parece gratis, ¿qué debes preguntarte?",
       "options": [
-        "¿Cuál es la mejor respuesta de mi rival después de capturar?",
         "¿Cuántas capturas llevo en la partida?",
-        "Nada: si es gratis, se captura."
+        "Nada: si es gratis, se captura.",
+        "¿Cuál es la mejor respuesta de mi rival después de capturar?"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Imagina tu jugada y busca la mejor respuesta del rival: jaques, capturas y amenazas que tendrá después. Muchas 'piezas gratis' son anzuelos."
     }
   ]

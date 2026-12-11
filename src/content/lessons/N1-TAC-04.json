@@ -49,8 +49,8 @@
     {
       "type": "quiz",
       "text": "Tu rey está enrocado en g1 con los peones en f2, g2 y h2. El rival tiene una torre activa. ¿Qué jugada sencilla evita el mate del pasillo?",
-      "options": ["h3 (o g3): abrir una salida al rey.", "Mover el rey a h1.", "Avanzar el peón de a2."],
-      "answer": 0,
+      "options": ["Mover el rey a h1.", "Avanzar el peón de a2.", "h3 (o g3): abrir una salida al rey."],
+      "answer": 2,
       "explanation": "Un peón de h3 da al rey la casilla h2 para escapar. Ir a h1 no cambia nada, y el peón de a2 no afecta al rey."
     },
     {

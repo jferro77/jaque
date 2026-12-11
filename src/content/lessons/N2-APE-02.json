@@ -65,12 +65,12 @@
    "fen": "rnb1kb1r/pp2pppp/1q3n2/2pp4/3P1B2/4PN2/PPP2PPP/RN1QKB1R w KQkq - 1 5",
    "text": "¿Cuál es la respuesta sencilla de tu repertorio?",
    "options": [
-    "5.Dc1, que defiende b2",
-    "5.b3, que debilita c3",
     "5.Cc3, sin defender b2",
-    "5.Ab5+"
+    "5.Ab5+",
+    "5.Dc1, que defiende b2",
+    "5.b3, que debilita c3"
    ],
-   "answer": 0,
+   "answer": 2,
    "explanation": "5.Dc1 defiende b2 sin crear debilidades. Más tarde la dama puede volver a jugar desde c2 o d1."
   },
   {
@@ -78,12 +78,12 @@
    "fen": "r1bq1rk1/pp3ppp/2nbpn2/2pp4/3P4/2PBPNB1/PP1N1PPP/R2QK2R b KQ - 4 8",
    "text": "¿Qué plan típico tiene el blanco aquí?",
    "options": [
+    "a4–a5 y b4",
     "Ce5, f4 y ataque en el flanco de rey",
     "Enroque largo y g4 inmediato",
-    "Cambiar todas las piezas",
-    "a4–a5 y b4"
+    "Cambiar todas las piezas"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "El caballo salta a e5, f4 lo apoya y la dama y el alfil de d3 apuntan a h7. Es el plan de ataque clásico del Londres."
   }
  ]

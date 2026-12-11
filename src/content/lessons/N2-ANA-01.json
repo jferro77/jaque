@@ -18,15 +18,15 @@
     {
       "type": "quiz",
       "text": "Tu rival deja su dama atacada y sin defensa. No la ves y juegas otra cosa normal. ¿Cómo se clasifica tu jugada?",
-      "options": ["Oportunidad perdida", "Imprecisión", "Jugada teórica"],
-      "answer": 0,
+      "options": ["Jugada teórica", "Oportunidad perdida", "Imprecisión"],
+      "answer": 1,
       "explanation": "El rival te dio una ocasión clara y no la aprovechaste. Aunque tu jugada no empeore tu posición anterior, has dejado escapar una ventaja decisiva."
     },
     {
       "type": "quiz",
       "text": "Ibas ganando claramente y, con una jugada, dejas una torre colgando y la partida pasa a estar igualada. ¿Qué es?",
-      "options": ["Error grave", "Imprecisión", "Buena jugada"],
-      "answer": 0,
+      "options": ["Imprecisión", "Buena jugada", "Error grave"],
+      "answer": 2,
       "explanation": "Cambia el resultado esperado de la partida: de ganada a igualada. Eso es un error grave."
     },
     {

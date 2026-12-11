@@ -34,11 +34,11 @@
       "fen": "7k/8/5K2/3B4/8/8/8/2B5 w - - 0 1",
       "text": "Rey blanco en f6, alfiles en d5 y c1, rey negro en h8. ¿Qué jugada sería un error que regala tablas?",
       "options": [
+        "Ae4",
         "Rg6?? (no hay jaque y el rey negro, en h8, se queda sin jugadas: ahogado)",
-        "Rf7",
-        "Ae4"
+        "Rf7"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Con Rg6 el rey negro no tiene ninguna casilla (g8 la cubre el alfil de d5; g7 y h7, tu rey) y no está en jaque: ahogado. Antes de cada jugada en la esquina, comprueba que el rival tiene alguna jugada o que le das mate."
     }
   ]

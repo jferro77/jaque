@@ -52,11 +52,11 @@
       "type": "quiz",
       "text": "Un peón blanco está en su casilla inicial, b2. ¿Desde dónde cuentas el cuadrado?",
       "options": [
+        "Desde b1.",
         "Desde b3, porque en su primera jugada puede avanzar dos casillas.",
-        "Desde b2, como cualquier otro peón.",
-        "Desde b1."
+        "Desde b2, como cualquier otro peón."
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Como el peón puede saltar dos casillas en su primera jugada, el cuadrado se dibuja como si ya estuviera en b3 (o en g6 para un peón negro en g7)."
     }
   ]

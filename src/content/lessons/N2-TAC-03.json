@@ -49,8 +49,8 @@
     {
       "type": "quiz",
       "text": "¿Qué pieza NO puede hacer una enfilada?",
-      "options": ["El alfil", "La torre", "El caballo"],
-      "answer": 2,
+      "options": ["La torre", "El caballo", "El alfil"],
+      "answer": 1,
       "explanation": "La enfilada necesita una línea (fila, columna o diagonal). El caballo salta y no ataca en línea, así que no puede enfilar."
     }
   ]

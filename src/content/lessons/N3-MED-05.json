@@ -33,22 +33,22 @@
       "type": "quiz",
       "text": "¿Por qué el peón blanco de h5 es a la vez una ventaja y un objetivo?",
       "options": [
-        "Gana espacio y fija g6, pero está lejos de casa y en el final puede convertirse en un peón débil.",
         "Solo es una ventaja.",
-        "Solo es una debilidad."
+        "Solo es una debilidad.",
+        "Gana espacio y fija g6, pero está lejos de casa y en el final puede convertirse en un peón débil."
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Típico de la Caro-Kann: el blanco tiene espacio; el negro, una estructura sólida. Si el negro llega a un final sano, h5 puede caer."
     },
     {
       "type": "quiz",
       "text": "Si el blanco enroca largo, ¿dónde busca juego el negro?",
       "options": [
+        "En ningún sitio: defiende y espera.",
         "En el flanco de dama, con …c5, …Da5 o …b5, contra el rey blanco.",
-        "En el flanco de rey, avanzando …g5.",
-        "En ningún sitio: defiende y espera."
+        "En el flanco de rey, avanzando …g5."
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Con enroques opuestos o un rey en c1, las rupturas negras del flanco de dama ganan fuerza."
     }
   ]

@@ -49,11 +49,11 @@
       "type": "quiz",
       "text": "¿En qué flanco suele atacar cada bando cuando hay cadenas enfrentadas?",
       "options": [
+        "En el centro.",
         "En el flanco hacia el que apunta su propia cadena (donde tiene más espacio).",
-        "Siempre en el flanco de rey.",
-        "En el centro."
+        "Siempre en el flanco de rey."
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "La cadena gana espacio hacia un lado. Ese es el flanco natural para atacar; la ruptura contra la base rival suele ir en ese mismo sentido."
     }
   ]

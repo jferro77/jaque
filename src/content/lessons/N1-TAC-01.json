@@ -21,23 +21,23 @@
       "type": "quiz",
       "text": "Entregas una torre y a cambio capturas un alfil y un peón. ¿Cómo queda el balance?",
       "options": [
+        "Pierdes un punto: das 5 y recibes 4.",
         "Ganas material: 3 + 1 es más que 5.",
-        "Queda igualado.",
-        "Pierdes un punto: das 5 y recibes 4."
+        "Queda igualado."
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Alfil (3) + peón (1) = 4, y la torre vale 5. Has perdido un punto. A veces merece la pena por otras razones, pero en principio es un mal negocio."
     },
     {
       "type": "quiz",
       "text": "¿Cuál de estos cambios te hace ganar material?",
       "options": [
-        "Tu caballo por un alfil del rival.",
-        "Tu alfil por una torre del rival.",
         "Tu dama por una torre y un caballo.",
-        "Tu torre por dos peones."
+        "Tu torre por dos peones.",
+        "Tu caballo por un alfil del rival.",
+        "Tu alfil por una torre del rival."
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Alfil (3) por torre (5) gana dos puntos; a esto se le llama ganar la calidad. Caballo por alfil es un cambio igualado, la dama (9) vale más que torre y caballo (8) y la torre (5) vale más que dos peones (2)."
     },
     {

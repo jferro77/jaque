@@ -63,11 +63,11 @@
       "type": "quiz",
       "text": "¿Qué es una columna semiabierta?",
       "options": [
-        "Una columna en la que solo queda un peón, del rival: tu torre puede presionarlo.",
         "Una columna con peones de los dos bandos.",
-        "Una columna de la banda (a o h)."
+        "Una columna de la banda (a o h).",
+        "Una columna en la que solo queda un peón, del rival: tu torre puede presionarlo."
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Si en una columna no tienes peón propio pero sí hay uno del rival, la columna está semiabierta para ti: tu torre puede atacar ese peón."
     }
   ]

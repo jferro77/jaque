@@ -480,3 +480,16 @@ Pendiente / lo que tiene que hacer el usuario:
 - No probado: inicio de sesión real (sin proyecto Supabase), OAuth de Lichess en la app nativa (comprobar que
   Lichess acepta la `redirect_uri` con esquema propio), test de colocación completo.
 - Mejoras opcionales: barra de evaluación vertical en Análisis; avisos `set-state-in-effect` de oxlint (antiguos).
+
+## Después de la Fase 8 — mejoras (2026-12-11)
+Hecho:
+- Quiz de los niveles 1–3 (incluidas sus lecciones `APE`) con las opciones rotadas de forma determinista, como en los
+  niveles 4–5: la correcta ya no es casi siempre la primera (242 quiz; misma respuesta correcta en cada uno, comprobado).
+- El plan diario (`lib/plan.ts`, `openingLessons`) propone la siguiente lección `APE` pendiente de las opciones de
+  repertorio elegidas («Apertura: …», 3 min) cuando quedan ≥ 3 minutos tras la lección del curso. Con test.
+- 105 tests; lint sin avisos nuevos; build OK; validador (`--fast`) 242/242 y 30/30.
+- Push: la configuración global de Git apunta a un `gh.exe` que ya no existe (credential helper roto); el push funciona con
+  `git -c credential.helper= -c credential.helper=manager push`.
+
+Pendiente (usuario): despliegue web, Redirect URLs de Supabase, prueba de sync en dos dispositivos, enlace mágico y
+OAuth de Lichess en la app Android, test de colocación completo, Web Push y Google Play (opcionales).

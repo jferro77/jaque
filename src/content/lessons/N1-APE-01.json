@@ -80,12 +80,12 @@
    "fen": "r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 w - - 2 7",
    "text": "Con negras, en esta posición simétrica, ¿cuál es el plan más sano?",
    "options": [
+    "Avanzar …g5 y …h5 contra el enroque",
     "Abrir el centro con …d5 cuanto antes aunque se pierda un peón",
     "Mover la dama varias veces para atacar f2",
-    "Completar el desarrollo (…a6, …Aa7, …Te8) y no ceder e5 sin motivo",
-    "Avanzar …g5 y …h5 contra el enroque"
+    "Completar el desarrollo (…a6, …Aa7, …Te8) y no ceder e5 sin motivo"
    ],
-   "answer": 2,
+   "answer": 3,
    "explanation": "El Giuoco Piano es lento: quien mejor coloca sus piezas gana la batalla. Mantén e5, aparta el alfil de c5 a a7 antes de que d4 lo ataque y conecta las torres.",
    "orientation": "black"
   },
@@ -94,12 +94,12 @@
    "fen": "r1bq1rk1/1pp2ppp/p1np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQR1K1 w - - 0 8",
    "text": "El negro acaba de jugar …a6. ¿Qué amenaza?",
    "options": [
-    "…b5 y …Ca5, para cambiar el alfil de c4",
-    "…Axf2+ ganando un peón",
     "…Ag4 con mate",
-    "Nada"
+    "Nada",
+    "…b5 y …Ca5, para cambiar el alfil de c4",
+    "…Axf2+ ganando un peón"
    ],
-   "answer": 0,
+   "answer": 2,
    "explanation": "Con …b5 el alfil tendría que moverse y …Ca5 lo cambiaría. Por eso 8.Ab3 se juega a tiempo."
   }
  ]

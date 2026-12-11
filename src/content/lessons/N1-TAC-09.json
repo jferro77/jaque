@@ -35,11 +35,11 @@
       "type": "quiz",
       "text": "¿Cuándo se puede capturar al paso?",
       "options": [
+        "Solo con el peón del rey.",
         "En cualquier momento, si hay un peón rival al lado del tuyo.",
-        "Solo en la jugada inmediatamente siguiente a que el peón rival avance dos casillas y quede al lado del tuyo.",
-        "Solo con el peón del rey."
+        "Solo en la jugada inmediatamente siguiente a que el peón rival avance dos casillas y quede al lado del tuyo."
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Es ahora o nunca: si haces otra jugada, pierdes el derecho. Y solo vale contra un peón que acaba de avanzar dos casillas desde su posición inicial."
     },
     {

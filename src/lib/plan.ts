@@ -39,6 +39,8 @@ export interface PlanInput {
   curriculum: CurriculumItem[]
   hasRepertoire: boolean
   reviewedGames: number
+  /** Lecciones de aperturas (`APE`) de las opciones de repertorio elegidas, en orden. */
+  openingLessons?: { id: string; title: string }[]
 }
 
 export interface CourseItem {
@@ -150,6 +152,11 @@ export function dailyPlan(input: PlanInput): DailyPlan {
         lessonId: next.item.id,
       })
     }
+  }
+  // Lección de aperturas de tu repertorio, si queda tiempo tras la del curso.
+  const ape = (input.openingLessons ?? []).find((l) => !input.done.has(l.id) && input.available.has(l.id))
+  if (ape && left >= 3) {
+    take({ kind: 'lesson', title: `Apertura: ${ape.title}`, reason: 'Ideas, planes y trampas de tu repertorio.', minutes: 3, lessonId: ape.id })
   }
   if (input.due.puzzle > 0 && left > 1) {
     const n = Math.min(input.due.puzzle, Math.max(2, Math.round(left / 3)))

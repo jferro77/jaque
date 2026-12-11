@@ -22,33 +22,33 @@
       "type": "quiz",
       "text": "Blancas: Rey g1, Torre a1, peones f2, g2, h2. Negras: Rey g8, peones f7, g7, h7. Juegan blancas. ¿Cuál es el mate en una?",
       "options": [
-        "Ta8#",
         "Te1",
-        "Ta7"
+        "Ta7",
+        "Ta8#"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Ta8 da jaque por la octava fila y el rey negro está encerrado por sus propios peones: es el mate del pasillo."
     },
     {
       "type": "quiz",
       "text": "Desde la posición inicial se juega 1.e4 e5 2.Ac4 Cc6 3.Dh5 Cf6. ¿Qué juegan ahora las blancas?",
       "options": [
+        "Axf7+",
         "Dxf7#",
-        "Dxe5+",
-        "Axf7+"
+        "Dxe5+"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "La dama de h5 y el alfil de c4 apuntan a f7, defendido solo por el rey. 3...Cf6 no lo protege y 4.Dxf7 es mate (el mate del pastor)."
     },
     {
       "type": "quiz",
       "text": "Blancas: Rey g1, Dama h5, Caballo g5. Negras: Rey g8, Torre f8, peones f7, g7, h7. Juegan blancas. ¿Qué pasa con 1.Dxh7+?",
       "options": [
+        "El rey escapa a f8.",
         "Es mate: la dama está protegida por el caballo y el rey no tiene casillas.",
-        "El rey captura la dama.",
-        "El rey escapa a f8."
+        "El rey captura la dama."
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "El caballo de g5 protege h7, f8 está ocupada por la torre negra y f7 y g7 por peones: Dxh7 es mate."
     },
     {

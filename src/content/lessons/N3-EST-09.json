@@ -21,11 +21,11 @@
       "fen": "r1bq1rk1/pp2bppp/2n1p3/3n4/3P4/2NB1N2/PP3PPP/R1BQR1K1 b - - 5 10",
       "text": "Juegas con negras contra el aislado. ¿Qué estrategia encaja?",
       "options": [
+        "Dejar que el blanco juegue d4–d5 cuanto antes.",
         "Bloquear en d5, cambiar piezas (sobre todo las de ataque blancas) y presionar d4 en el final.",
-        "Atacar al rey blanco con todos los peones.",
-        "Dejar que el blanco juegue d4–d5 cuanto antes."
+        "Atacar al rey blanco con todos los peones."
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Cada cambio reduce la actividad que compensa el aislado. En el final, d4 será un objetivo fijo.",
       "orientation": "black"
     },

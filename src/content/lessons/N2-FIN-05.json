@@ -35,11 +35,11 @@
       "fen": "8/8/4k3/4P3/5P2/8/8/K7 b - - 0 1",
       "text": "El rey negro está en e6. ¿Puede capturar el peón de e5?",
       "options": [
+        "Sí, pero solo si mueven las blancas.",
         "No: el peón de f4 lo protege.",
-        "Sí, porque está delante del rey.",
-        "Sí, pero solo si mueven las blancas."
+        "Sí, porque está delante del rey."
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "El rey no puede capturar una pieza protegida. Por eso dos peones que se protegen aguantan solos mientras llega su rey."
     },
     {

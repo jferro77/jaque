@@ -23,11 +23,11 @@
       "fen": "r4rk1/ppp2ppp/3b4/8/7q/2N5/PBP2PPP/R2Q1RK1 w - - 0 1",
       "text": "Paso 1: ¿qué amenazan las negras?",
       "options": [
+        "Nada concreto.",
         "Dxh2 mate: la dama y el alfil de d6 apuntan a h2.",
-        "Ganar el alfil de b2.",
-        "Nada concreto."
+        "Ganar el alfil de b2."
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "La dama de h4 y el alfil de d6 atacan h2, que solo defiende tu rey. Dxh2 sería mate. Cualquier plan tuyo debe empezar por parar eso."
     },
     {
@@ -46,22 +46,22 @@
       "type": "quiz",
       "text": "Has encontrado una jugada que gana un peón. ¿Qué haces antes de jugarla?",
       "options": [
+        "Compruebo solo que la pieza que muevo no queda atacada.",
         "La juego enseguida, antes de que se me olvide.",
-        "Miro la posición después de mi jugada y busco los jaques, capturas y ataques del rival.",
-        "Compruebo solo que la pieza que muevo no queda atacada."
+        "Miro la posición después de mi jugada y busco los jaques, capturas y ataques del rival."
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Es el paso 4, la comprobación de seguridad. Muchas jugadas que ganan un peón pierden una pieza o permiten un mate porque se olvida la respuesta del rival."
     },
     {
       "type": "quiz",
       "text": "¿Qué es el \"ajedrez esperanza\"?",
       "options": [
-        "Jugar una amenaza sin comprobar qué puede responder el rival, esperando que no vea la defensa o el contraataque.",
         "Jugar con la esperanza de ganar.",
-        "Jugar siempre a la defensiva."
+        "Jugar siempre a la defensiva.",
+        "Jugar una amenaza sin comprobar qué puede responder el rival, esperando que no vea la defensa o el contraataque."
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Mover y esperar que salga bien es jugar con esperanza. El ajedrez real comprueba las respuestas del rival antes de mover."
     }
   ]

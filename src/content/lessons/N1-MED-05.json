@@ -21,8 +21,8 @@
       "type": "quiz",
       "fen": "8/5ppp/5k2/1P6/8/8/5PPP/6K1 w - - 0 1",
       "text": "¿Qué peones blancos son pasados en esta posición?",
-      "options": ["Solo el de b5.", "Los de f2, g2 y h2.", "Todos."],
-      "answer": 0,
+      "options": ["Todos.", "Solo el de b5.", "Los de f2, g2 y h2."],
+      "answer": 1,
       "explanation": "Los peones del flanco de rey tienen enfrente los peones negros de f7, g7 y h7. El de b5 no tiene ningún peón negro ni en la columna b ni en las vecinas (a y c)."
     },
     {

@@ -19,11 +19,11 @@
       "type": "quiz",
       "text": "¿Por qué conviene analizar sin motor primero?",
       "options": [
+        "Porque está prohibido usar el motor.",
         "Porque así descubres cómo piensas y dónde falla tu razonamiento; el motor solo te dice qué jugada era mejor, no por qué no la viste.",
-        "Porque el motor se equivoca a menudo.",
-        "Porque está prohibido usar el motor."
+        "Porque el motor se equivoca a menudo."
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "El objetivo del análisis es mejorar tu forma de pensar. Si no sabes qué pensabas, el motor no puede corregirlo."
     },
     {
@@ -41,11 +41,11 @@
       "type": "quiz",
       "text": "El motor dice que tu jugada 18 fue un error grave, pero tú pensabas que era buena. ¿Qué haces?",
       "options": [
-        "Buscar la refutación (la jugada que el motor propone para el rival) y entender qué no viste.",
         "Ignorarlo: el motor no entiende la posición.",
-        "Apuntar solo «error» y seguir."
+        "Apuntar solo «error» y seguir.",
+        "Buscar la refutación (la jugada que el motor propone para el rival) y entender qué no viste."
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Juega la línea del motor en el tablero hasta entenderla. Una lección aprendida vale más que diez marcadas en rojo."
     }
   ]

@@ -44,11 +44,11 @@
       "type": "quiz",
       "text": "¿Por qué la torre espera en la tercera fila y no se va a dar jaques desde el principio?",
       "options": [
-        "Porque con el peón en la cuarta o la quinta, el rey blanco se escondería delante de él; cuando el peón llega a la sexta, ese escondite desaparece.",
         "Porque las torres no pueden dar jaques desde lejos.",
-        "Es indiferente."
+        "Es indiferente.",
+        "Porque con el peón en la cuarta o la quinta, el rey blanco se escondería delante de él; cuando el peón llega a la sexta, ese escondite desaparece."
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "El orden importa: primero impedir que el rey avance; solo cuando el peón pisa la sexta (y le quita el refugio a su propio rey) empiezan los jaques desde atrás."
     }
   ]

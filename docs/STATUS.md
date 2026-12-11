@@ -500,6 +500,8 @@ Hecho:
 - **Web Push desplegado**: tabla `push_subscriptions`, función `send-reminders` (sin JWT, protegida con `CRON_SECRET` en la
   cabecera `x-cron-secret`), secretos VAPID y cron horario `jaque-reminders` (pg_cron + pg_net, secreto en Vault).
   Claves en `.env.local` (`VITE_VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `CRON_SECRET`); la pública también en Cloudflare.
+- Cloudflare Pages lee `wrangler.toml` e **ignora las variables del panel**: las `VITE_…` públicas van en `[vars]` de
+  `wrangler.toml` (nunca secretos ahí). Comprobado: la web publicada lleva Supabase y la clave VAPID.
   Probado: 401 sin secreto, 200 desde el cron. Falta suscribirse desde la web y recibir un aviso real.
 
 Pendiente (usuario): prueba de sync en dos dispositivos, enlace mágico y

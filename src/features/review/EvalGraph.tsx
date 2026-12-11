@@ -26,7 +26,7 @@ export default function EvalGraph({
   return (
     <svg
       viewBox={`0 0 ${W} ${height}`}
-      className="h-24 w-full cursor-pointer rounded bg-gray-700"
+      className="h-24 w-full cursor-pointer rounded-lg bg-gray-700"
       preserveAspectRatio="none"
       onClick={(e) => {
         const r = e.currentTarget.getBoundingClientRect()

@@ -8,10 +8,10 @@ interface Toast {
 }
 
 const TONE: Record<Toast['tone'], string> = {
-  xp: 'bg-gray-700',
-  goal: 'bg-green-700',
-  streak: 'bg-orange-700',
-  achievement: 'bg-yellow-700',
+  xp: 'bg-gray-100 text-gray-900',
+  goal: 'bg-ok text-gray-900',
+  streak: 'bg-coral text-gray-900',
+  achievement: 'bg-brand text-on-brand',
 }
 
 let nextId = 1
@@ -25,8 +25,8 @@ export default function Toasts() {
       if (!d) return
       const add: Toast[] = []
       if (d.amount > 0) add.push({ id: nextId++, text: `+${d.amount} XP`, tone: 'xp' })
-      if (d.streak) add.push({ id: nextId++, text: `🔥 Racha: ${d.streak} ${d.streak === 1 ? 'día' : 'días'}`, tone: 'streak' })
-      if (d.goalReached) add.push({ id: nextId++, text: '🎯 ¡Objetivo diario cumplido!', tone: 'goal' })
+      if (d.streak) add.push({ id: nextId++, text: `Racha: ${d.streak} ${d.streak === 1 ? 'día' : 'días'}`, tone: 'streak' })
+      if (d.goalReached) add.push({ id: nextId++, text: '¡Objetivo diario cumplido!', tone: 'goal' })
       for (const a of d.achievements) add.push({ id: nextId++, text: `${a.icon} Logro: ${a.name}`, tone: 'achievement' })
       if (!add.length) return
       setToasts((t) => [...t, ...add].slice(-5))
@@ -37,9 +37,9 @@ export default function Toasts() {
     return () => window.removeEventListener(XP_EVENT, on)
   }, [])
   return (
-    <div className="pointer-events-none fixed bottom-4 right-4 z-50 flex flex-col items-end gap-2" aria-live="polite">
+    <div className="pointer-events-none fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] right-4 z-50 flex flex-col items-end gap-2 lg:bottom-6 lg:right-6" aria-live="polite">
       {toasts.map((t) => (
-        <div key={t.id} className={`rounded px-3 py-2 text-sm font-semibold shadow-lg ${TONE[t.tone]}`}>
+        <div key={t.id} className={`animate-pop rounded-full px-4 py-2 text-sm font-bold shadow-lg ${TONE[t.tone]}`}>
           {t.text}
         </div>
       ))}

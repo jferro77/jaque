@@ -20,7 +20,7 @@ function kv(mode, fn) {
 }
 
 function show(title, body, go, tag) {
-  return self.registration.showNotification(title, { body, tag, icon: 'favicon.svg', data: { go: go || 'home' } })
+  return self.registration.showNotification(title, { body, tag, icon: 'pwa-192.png', badge: 'pwa-192.png', data: { go: go || 'home' } })
 }
 
 self.addEventListener('push', (event) => {

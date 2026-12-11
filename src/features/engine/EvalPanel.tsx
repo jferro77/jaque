@@ -45,7 +45,7 @@ export default function EvalPanel({ fen, depth = 18 }: { fen: string; depth?: nu
     }
   }
   return (
-    <div className="rounded bg-gray-800 p-3 text-sm">
+    <div className="card text-sm">
       <div className="flex items-baseline gap-3">
         <span className="font-mono text-lg font-bold">{info ? formatEval(whitePov(info, side)) : '…'}</span>
         <span className="text-gray-400">

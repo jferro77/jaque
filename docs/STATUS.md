@@ -411,5 +411,46 @@ Pendiente:
 - Ligas semanales (PLAN §4, "más adelante").
 - El navegador interno de la app sigue con un puzzle de prueba hecho hoy (datos de XP borrados).
 
-## Siguiente: Fase 7 — Interfaz y pulido
-Ver `PLAN.md` § Fase 7.
+## Fase 7 — Interfaz y pulido ✅ (2026-12-11)
+Hecho:
+- **Sistema de diseño** (`src/index.css`): tokens en `@theme` de Tailwind con `light-dark()`. La rampa `gray-*` se
+  invierte en modo claro (la UI se escribió sobre `gray-900`/`gray-100`) y las rampas de color (verde, rojo, ámbar…)
+  se reflejan (300/400 ↔ 700/600, 800+ → pálidos) en `src/styles/ramps.css` (generado desde el tema de Tailwind).
+  Marca: cobalto (`brand`, `brand-soft`, `brand-field`), coral para racha/errores (`coral`), `ok` para aciertos.
+  Componentes: `.btn`, `.btn-primary`, `.btn-ghost`, `.input`, `.card`, `.chip` (con `aria-pressed`), `.page-title`,
+  `.figure` (cifras). Tipografía Archivo variable (ancho 112–125 para títulos y cifras) empaquetada con
+  `@fontsource-variable/archivo` (funciona sin conexión). Tablero propio marfil/pizarra azul (sin `chessground.brown`).
+- **Modo claro/oscuro**: sigue al sistema por defecto; selector en Cuenta › Apariencia (`src/ui/theme.ts`,
+  `data-theme` en `<html>` y `theme-color`).
+- **Armazón** (`App.tsx`): barra lateral en PC (≥1024 px) con racha/XP y estado de sincronización; en móvil cabecera
+  compacta + barra inferior (Inicio, Lecciones, Puzzles, Aperturas, Más → hoja con Mis partidas, Análisis, Progreso,
+  Cuenta). Iconos SVG propios (`src/ui/Icon.tsx`), logotipo (`src/ui/Logo.tsx`), zonas seguras (`env(safe-area-*)`).
+- **Pantallas pulidas**: Inicio (tarjeta de hoy en cobalto con racha, anillo de objetivo y accesos), plan diario,
+  Lecciones (filtro por nivel y pilar, progreso del nivel, orden del curso), visor de lecciones, Puzzles (estado y
+  acciones junto al tablero), Puzzle del día, Modos, Aperturas (grupos plegables), Mis partidas, Progreso (calendario
+  y logros en rejilla), Cuenta, Repertorio y Test de colocación. Sin emojis en la interfaz salvo los iconos de logros.
+- **Onboarding** (`features/onboarding/`): bienvenida con tablero (mate del pasillo) → nivel (5 niveles o «hacer el
+  test») → conectar Lichess/Chess.com (reutiliza `LinksBox`, sobrevive a la vuelta del OAuth) → repertorio →
+  objetivo diario. Guarda el paso en localStorage; «Saltar la introducción» y «Repetir la introducción» en Cuenta.
+- **Accesibilidad**: enlace «Saltar al contenido», foco visible (anillo cobalto), el foco pasa al contenido al cambiar
+  de vista, `aria-current`, `aria-pressed`, `role=radio/progressbar/status`, etiquetas en iconos y campos, título de la
+  pestaña por sección, inputs a 16 px (sin zoom en iOS), animaciones cortas desactivadas con `prefers-reduced-motion`.
+- **Iconos PWA**: `scripts/make-icons.ts` (`@resvg/resvg-js`) genera `pwa-192.png`, `pwa-512.png`,
+  `pwa-maskable-512.png`, `apple-touch-icon.png` y `favicon.svg` desde la geometría del logo. Manifiesto actualizado
+  (iconos, `lang`, colores); avisos con `pwa-192.png`.
+- Revisado en el navegador a 375×812 y 1280×800, claro y oscuro. 103 tests; lint sin avisos nuevos; build OK.
+
+Decisiones:
+- Identidad propia: cobalto + coral sobre grafito/blanco, rey con «punto de jaque»; nada de verde/marrón (Chess.com,
+  Lichess) ni mascota (Duolingo).
+- Tema por inversión de rampas en lugar de reescribir cada clase: las pantallas antiguas heredan el modo claro.
+- El dev server ya corría en :5173 (otra sesión); `.claude/launch.json` no se pudo crear desde esta sesión.
+
+Pendiente:
+- Revisión de partida (`GameReviewView`), `MistakeTrainer` y `PlayVsEngine` solo heredan los tokens: no se pudieron ver
+  con datos (no hay partidas importadas en el navegador de pruebas).
+- Barra de evaluación vertical en Análisis y pantalla de resumen de partida con más gráfico (mejora opcional).
+- El navegador interno quedó con el onboarding hecho y el test de colocación sin completar.
+
+## Siguiente: Fase 8 — Empaquetado, QA y despliegue
+Ver `PLAN.md` § Fase 8.

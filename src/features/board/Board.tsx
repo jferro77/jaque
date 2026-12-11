@@ -92,7 +92,7 @@ export default function Board(props: BoardProps) {
             {PROMO.map((x) => (
               <button
                 key={x.p}
-                className="h-14 w-14 rounded bg-gray-200 text-4xl text-gray-900 hover:bg-white"
+                className="h-14 w-14 rounded-lg bg-gray-200 text-4xl text-gray-900 hover:bg-white"
                 onClick={() => {
                   setPromo(null)
                   onMoveRef.current?.(promo.from + promo.to + x.p)

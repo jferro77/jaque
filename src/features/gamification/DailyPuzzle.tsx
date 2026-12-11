@@ -55,12 +55,12 @@ export default function DailyPuzzle() {
         {puzzle ? (
           <PuzzleSolver key={`${puzzle.id}:${replay}`} puzzle={puzzle} onDone={onDone} />
         ) : (
-          <div className="flex aspect-square w-full items-center justify-center rounded bg-gray-800 text-gray-400">{error || 'Cargando…'}</div>
+          <div className="flex aspect-square w-full items-center justify-center rounded-[14px] bg-gray-800 text-gray-400">{error || 'Cargando…'}</div>
         )}
       </div>
       <div className="space-y-3">
-        <div className="rounded bg-gray-800 p-3">
-          <h2 className="text-xl font-semibold">🧩 Puzzle del día</h2>
+        <div className="card">
+          <h1 className="page-title">Puzzle del día</h1>
           <p className="text-sm text-gray-400">
             {new Date(`${g.today}T12:00`).toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' })} · el mismo para todos. Solo cuenta el
             primer intento: {XP.daily} XP si lo resuelves.
@@ -68,7 +68,7 @@ export default function DailyPuzzle() {
           {puzzle && <p className="mt-2 font-semibold">Juegan las {puzzleStart(puzzle).userColor === 'white' ? 'blancas' : 'negras'}</p>}
         </div>
         {done && puzzle && (
-          <div className="rounded bg-gray-800 p-3">
+          <div className="card">
             <p className={solved ? 'text-green-400' : 'text-red-300'}>
               {solved ? '¡Resuelto! Vuelve mañana para el siguiente.' : 'Hoy no salió. Mañana hay otro.'}
             </p>

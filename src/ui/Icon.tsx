@@ -1,0 +1,52 @@
+/** Iconos propios (trazo de 1,8 px sobre rejilla de 24). Decorativos salvo que se pase `label`. */
+const PATHS = {
+  home: 'M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z',
+  lessons: 'M4 5.5C6.5 4 9.5 4 12 5.5 14.5 4 17.5 4 20 5.5V19c-2.5-1.5-5.5-1.5-8 0-2.5-1.5-5.5-1.5-8 0zM12 5.5V19',
+  puzzles:
+    'M9 4h6v3.2a1.8 1.8 0 1 0 0 3.6V14h-3.2a1.8 1.8 0 1 1-3.6 0H5v-3.2a1.8 1.8 0 1 0 0-3.6V4zM5 14v6h14v-6M19 7.2V4h-4',
+  openings: 'M7 20V4M7 8c0 4 10 2 10 8v4M7 8c0 3 4 3 4 6v6M7 4h0',
+  games: 'M4 19V5M4 19h16M8 15l3.5-4 3 2.5L20 7',
+  analysis: 'M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM15.3 15.3 20 20M8 10.5h5M10.5 8v5',
+  progress: 'M12 21c4 0 7-2.8 7-6.8 0-3.6-2.4-5.3-3.6-8.2-.6 2-1.6 3-2.9 3.4C12.8 6.6 11 4.6 9 3c.2 3-2.2 5-3.3 7.2A7.3 7.3 0 0 0 5 14.2C5 18.2 8 21 12 21z',
+  account: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20.5c.8-3.6 3.8-5.5 7.5-5.5s6.7 1.9 7.5 5.5',
+  more: 'M5 4.5h5v5H5zM14 4.5h5v5h-5zM5 14.5h5v5H5zM14 14.5h5v5h-5z',
+  flame: 'M12 21c4 0 7-2.8 7-6.8 0-3.6-2.4-5.3-3.6-8.2-.6 2-1.6 3-2.9 3.4C12.8 6.6 11 4.6 9 3c.2 3-2.2 5-3.3 7.2A7.3 7.3 0 0 0 5 14.2C5 18.2 8 21 12 21z',
+  snow: 'M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5',
+  clock: 'M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 9v4l2.5 2M10 2.5h4',
+  target: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16.5a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zM12 12h.01',
+  calendar: 'M5 6h14a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM4 10h16M8 3.5V7M16 3.5V7',
+  diamond: 'M7 4h10l4 5-9 11L3 9zM3 9h18M10 4 8.5 9l3.5 11 3.5-11L14 4',
+  check: 'M5 12.5 10 17 19 7',
+  arrow: 'M5 12h14M13 6l6 6-6 6',
+  back: 'M19 12H5M11 6l-6 6 6 6',
+  close: 'M6 6l12 12M18 6 6 18',
+  sun: 'M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4',
+  contrast: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 3v18M12 8h4.5M12 12h6M12 16h4.5',
+  moon: 'M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z',
+  cloud: 'M7 18h10.5a4 4 0 0 0 .6-8 6 6 0 0 0-11.5 1.5A3.3 3.3 0 0 0 7 18z',
+  knight:
+    'M8 20h9M9 20c0-3 1.5-4.5 3-6.5-1.6.3-3 .2-4.3-.6L6.5 11c1.6-1.4 2.9-3.3 3.5-5.8L11 3l1.3 2C16 5.8 18 9 18 13.5V20',
+} as const
+
+export type IconName = keyof typeof PATHS
+
+export default function Icon({ name, size = 22, label, className }: { name: IconName; size?: number; label?: string; className?: string }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.8}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      role={label ? 'img' : undefined}
+      aria-label={label}
+      aria-hidden={label ? undefined : true}
+    >
+      <path d={PATHS[name]} />
+    </svg>
+  )
+}

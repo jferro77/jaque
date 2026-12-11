@@ -51,15 +51,20 @@ export default function PlacementTest({ onFinish }: { onFinish: () => void }) {
 
   if (!started)
     return (
-      <div className="max-w-xl space-y-3 rounded bg-gray-800 p-4">
-        <h2 className="text-xl font-semibold">Test de colocación</h2>
-        <p className="text-gray-300">
+      <div className="max-w-2xl space-y-4">
+        <h1 className="page-title">Test de colocación</h1>
+        <p className="text-lg text-gray-300">
           Resuelve {PLACEMENT_QUESTIONS} puzzles. Cada respuesta ajusta la dificultad del siguiente; al final te proponemos un nivel.
           No cuenta para tu rating de puzzles. Si fallas una jugada, pasamos al siguiente.
         </p>
-        <button className="btn btn-primary" onClick={() => setStarted(true)}>
-          Empezar
-        </button>
+        <div className="flex flex-wrap gap-2">
+          <button className="btn btn-primary min-h-12 px-6 text-base" onClick={() => setStarted(true)}>
+            Empezar el test
+          </button>
+          <button className="btn min-h-12" onClick={onFinish}>
+            Ahora no
+          </button>
+        </div>
       </div>
     )
 
@@ -67,11 +72,12 @@ export default function PlacementTest({ onFinish }: { onFinish: () => void }) {
     const r = placementResult(state)
     const ok = state.answers.filter((a) => a.solved).length
     return (
-      <div className="max-w-xl space-y-3 rounded bg-gray-800 p-4">
-        <h2 className="text-xl font-semibold">Resultado</h2>
-        <p>
-          Has resuelto {ok} de {state.answers.length}. Nivel estimado: <b>{r.level.name}</b> (≈ {r.rating}).
+      <div className="card animate-pop max-w-xl space-y-3">
+        <p className="text-gray-400">
+          Has resuelto {ok} de {state.answers.length}
         </p>
+        <h1 className="page-title">Tu nivel: {r.level.name}</h1>
+        <p className="figure text-2xl text-brand">≈ {r.rating}</p>
         <p className="text-sm text-gray-400">Puedes cambiarlo cuando quieras en los ajustes del plan.</p>
         <button className="btn btn-primary" onClick={onFinish}>
           Ver mi plan
@@ -96,16 +102,24 @@ export default function PlacementTest({ onFinish }: { onFinish: () => void }) {
           }}
         />
       ) : (
-        <div className="flex aspect-square items-center justify-center rounded bg-gray-800 text-gray-400">Cargando…</div>
+        <div className="flex aspect-square items-center justify-center rounded-[14px] bg-gray-800 text-gray-400">Cargando…</div>
       )}
-      <div className="space-y-2">
-        <p className="text-lg font-semibold">
+      <div className="space-y-3">
+        <p className="font-display text-xl font-bold">
           Puzzle {state.answers.length + 1} de {PLACEMENT_QUESTIONS}
         </p>
+        <div className="flex gap-1" aria-hidden="true">
+          {Array.from({ length: PLACEMENT_QUESTIONS }, (_, i) => (
+            <span
+              key={i}
+              className={`h-1.5 flex-1 rounded-full ${i < state.answers.length ? (state.answers[i].solved ? 'bg-ok' : 'bg-coral') : 'bg-gray-700'}`}
+            />
+          ))}
+        </div>
         <p className="text-gray-300">
           {puzzle ? `Juegan las ${puzzleStart(puzzle).userColor === 'white' ? 'blancas' : 'negras'}. ` : ''}Encuentra la mejor jugada.
         </p>
-        {feedback !== null && <p className={feedback ? 'text-green-400' : 'text-red-300'}>{feedback ? '¡Correcto!' : 'No era esa.'}</p>}
+        {feedback !== null && <p role="status" className={`font-semibold ${feedback ? 'text-ok' : 'text-coral'}`}>{feedback ? '¡Correcto!' : 'No era esa.'}</p>}
         <button className="btn" onClick={onFinish}>
           Salir
         </button>

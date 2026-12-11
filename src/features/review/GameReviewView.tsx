@@ -111,7 +111,7 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
         </div>
 
         {!review && (
-          <div className="rounded bg-gray-800 p-4">
+          <div className="card">
             <p>Esta partida aún no está analizada.</p>
             {analysing ? (
               <Progress value={queue.partial} label="Analizando con Stockfish…" />
@@ -128,7 +128,7 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
             <Summary review={review} game={game} />
             <EvalGraph moves={review.moves} current={ply} onSelect={go} />
 
-            <div className="min-h-28 rounded bg-gray-800 p-3">
+            <div className="min-h-28 card">
               {m ? (
                 <>
                   <div className="flex items-center gap-2">
@@ -185,7 +185,7 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
           </>
         )}
 
-        <ol className="grid max-h-72 grid-cols-[auto_1fr_1fr] gap-x-2 overflow-y-auto rounded bg-gray-800 p-2 text-sm">
+        <ol className="grid max-h-72 grid-cols-[auto_1fr_1fr] gap-x-2 overflow-y-auto rounded-[12px] bg-gray-800 p-2 text-sm">
           {pairs.map((i) => (
             <li key={i} className="contents">
               <span className="text-gray-500">{i / 2 + 1}.</span>
@@ -194,7 +194,7 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
                   <button
                     key={j}
                     onClick={() => go(j)}
-                    className={`flex items-center gap-1 rounded px-1 text-left ${j === ply ? 'bg-gray-600' : 'hover:bg-gray-700'}`}
+                    className={`flex items-center gap-1 rounded-lg px-1 text-left ${j === ply ? 'bg-gray-600' : 'hover:bg-gray-700'}`}
                   >
                     {review?.moves[j] && <MoveBadge cls={review.moves[j].cls} size={14} />}
                     {sanToSpanish(game.moves[j])}
@@ -240,7 +240,7 @@ export function Progress({ value, label }: { value: number; label?: string }) {
   return (
     <div className="mt-2">
       {label && <p className="text-sm text-gray-300">{label}</p>}
-      <div className="mt-1 h-2 w-full overflow-hidden rounded bg-gray-700">
+      <div className="mt-1 h-2 w-full overflow-hidden rounded-lg bg-gray-700">
         <div className="h-full bg-blue-500 transition-all" style={{ width: `${Math.round(value * 100)}%` }} />
       </div>
     </div>
@@ -253,7 +253,7 @@ function Summary({ review, game }: { review: GameReview; game: ImportedGame }) {
     { name: game.black, s: review.black, me: game.userColor === 'black' },
   ]
   return (
-    <div className="rounded bg-gray-800 p-3">
+    <div className="card">
       <div className="grid grid-cols-[1fr_auto_1fr] items-end gap-2 text-center">
         <Acc {...cols[0]} />
         <span className="pb-2 text-xs text-gray-400">Precisión</span>

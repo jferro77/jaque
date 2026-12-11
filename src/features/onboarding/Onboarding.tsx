@@ -1,0 +1,245 @@
+import { useEffect, useRef, useState } from 'react'
+import { setSetting } from '../../lib/db'
+import { LEVELS } from '../../lib/levels'
+import { DEFAULT_GOAL, GOALS } from '../../lib/xp'
+import { LinksBox } from '../account/AccountPage'
+import { getGoal, setGoal } from '../gamification/store'
+import RepertoireChooser from '../plan/RepertoireChooser'
+import Board from '../board/Board'
+import Icon from '../../ui/Icon'
+import Logo from '../../ui/Logo'
+import { KEY, TEST_KEY } from './state'
+
+type Step = 'welcome' | 'level' | 'connect' | 'repertoire' | 'goal'
+const STEPS: Step[] = ['welcome', 'level', 'connect', 'repertoire', 'goal']
+
+const savedStep = (): Step => {
+  const s = localStorage.getItem(KEY) as Step | null
+  return s && STEPS.includes(s) ? s : 'welcome'
+}
+
+const LEVEL_TEXT: Record<number, string> = {
+  1: 'Sabes mover las piezas o estás aprendiendo. Empezamos por el jaque mate y la táctica básica.',
+  2: 'Juegas partidas completas pero aún se escapan piezas. Táctica, aperturas sanas y finales esenciales.',
+  3: 'Ganas a menudo en tu club. Planes, estructuras de peones y cálculo más profundo.',
+  4: 'Torneos con rating. Estrategia fina, finales técnicos y preparación de aperturas.',
+  5: 'Juego fuerte. Cálculo exigente, profilaxis y finales de nivel maestro.',
+}
+
+const GOAL_TEXT: Record<number, string> = {
+  30: 'unos 5 min al día',
+  50: 'unos 10 min al día',
+  100: 'unos 20 min al día',
+  150: 'unos 30 min al día',
+}
+
+/** Primer arranque: nivel (o test), cuentas de Lichess/Chess.com, repertorio y objetivo diario. */
+export default function Onboarding({ level, onDone }: { level: number; onDone: (next: 'home' | 'placement') => void }) {
+  const [step, setStepState] = useState<Step>(savedStep)
+  const [chosenLevel, setChosenLevelState] = useState<number | 'test' | null>(() => (localStorage.getItem(TEST_KEY) ? 'test' : null))
+  const setChosenLevel = (l: number | 'test') => {
+    if (l === 'test') localStorage.setItem(TEST_KEY, '1')
+    else localStorage.removeItem(TEST_KEY)
+    setChosenLevelState(l)
+  }
+  const [goal, setGoalState] = useState(DEFAULT_GOAL)
+  const heading = useRef<HTMLHeadingElement>(null)
+  const index = STEPS.indexOf(step)
+
+  const setStep = (s: Step) => {
+    localStorage.setItem(KEY, s)
+    setStepState(s)
+    window.scrollTo(0, 0)
+  }
+  useEffect(() => {
+    getGoal().then(setGoalState)
+  }, [])
+  useEffect(() => {
+    if (step !== 'welcome') heading.current?.focus()
+  }, [step])
+
+  const finish = async () => {
+    await setGoal(goal)
+    localStorage.setItem(KEY, 'done')
+    localStorage.removeItem(TEST_KEY)
+    onDone(chosenLevel === 'test' ? 'placement' : 'home')
+  }
+  const skipAll = () => {
+    localStorage.setItem(KEY, 'done')
+    onDone('home')
+  }
+
+  const title = (text: string, sub: string) => (
+    <div className="mb-6 space-y-2">
+      <h1 ref={heading} tabIndex={-1} className="page-title outline-none">
+        {text}
+      </h1>
+      <p className="max-w-prose text-gray-300">{sub}</p>
+    </div>
+  )
+
+  if (step === 'welcome')
+    return (
+      <div className="grid min-h-dvh lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+        <div className="flex items-center justify-center bg-brand-field px-6 pb-5 pt-[max(1.5rem,env(safe-area-inset-top))] sm:p-12">
+          <figure className="w-full max-w-[min(300px,34dvh)] animate-fade lg:max-w-[min(460px,62dvh)]">
+            <div className="rounded-[8px] shadow-[0_24px_60px_-20px_rgb(5_10_50/0.7)]" aria-hidden="true">
+              <Board fen="6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1" arrows={['a1a8']} />
+            </div>
+            <figcaption className="mt-3 text-center text-sm font-medium text-white/85">Mate del pasillo: la torre sube a a8 y el rey no tiene escapatoria.</figcaption>
+          </figure>
+        </div>
+        <main className="flex flex-col justify-center gap-5 px-6 py-7 sm:gap-6 sm:px-12 sm:py-10">
+          <div className="flex items-center gap-3">
+            <Logo size={44} />
+            <span className="figure text-3xl">Jaque</span>
+          </div>
+          <h1 className="text-[34px] leading-[1.05] sm:text-[52px]">Mejora en ajedrez un poco cada día</h1>
+          <p className="max-w-md text-lg text-gray-300">
+            Lecciones por niveles, puzzles que se adaptan a ti y un plan diario que aprende de tus propias partidas. Gratis y sin anuncios.
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <button className="btn btn-primary min-h-12 px-6 text-base" onClick={() => setStep('level')}>
+              Empezar
+              <Icon name="arrow" size={20} />
+            </button>
+            <button className="btn btn-ghost min-h-12 text-base" onClick={skipAll}>
+              Saltar la introducción
+            </button>
+          </div>
+        </main>
+      </div>
+    )
+
+  return (
+    <div className="mx-auto min-h-dvh max-w-3xl px-4 pb-16 pt-6 sm:px-6">
+      <div className="mb-8 flex items-center gap-3">
+        <button className="btn btn-ghost px-2" onClick={() => setStep(STEPS[index - 1])} aria-label="Paso anterior">
+          <Icon name="back" />
+        </button>
+        <div
+          className="flex flex-1 gap-1.5"
+          role="progressbar"
+          aria-valuemin={1}
+          aria-valuemax={STEPS.length - 1}
+          aria-valuenow={index}
+          aria-label={`Paso ${index} de ${STEPS.length - 1}`}
+        >
+          {STEPS.slice(1).map((s, i) => (
+            <span key={s} className={`h-1.5 flex-1 rounded-full transition-colors duration-300 ${i < index ? 'bg-brand' : 'bg-gray-700'}`} />
+          ))}
+        </div>
+        <span className="w-12 text-right text-sm text-gray-400">
+          {index}/{STEPS.length - 1}
+        </span>
+      </div>
+
+      <div key={step} className="view-enter">
+        {step === 'level' && (
+          <>
+            {title('¿Cuál es tu nivel?', 'Elige el que más se parezca a ti. Puedes cambiarlo cuando quieras desde Inicio.')}
+            <div className="grid gap-2" role="radiogroup" aria-label="Nivel">
+              {LEVELS.map((l) => (
+                <OptionCard
+                  key={l.id}
+                  selected={chosenLevel === l.id}
+                  onSelect={() => setChosenLevel(l.id)}
+                  title={`${l.id}. ${l.name}`}
+                  meta={l.max === Infinity ? `${l.min}+` : `${l.min}–${l.max}`}
+                  text={LEVEL_TEXT[l.id]}
+                />
+              ))}
+              <OptionCard
+                selected={chosenLevel === 'test'}
+                onSelect={() => setChosenLevel('test')}
+                title="No lo sé: hacer el test"
+                meta="12 puzzles · 5 min"
+                text="Puzzles que se adaptan a tus respuestas y estiman tu nivel. Lo haces al terminar esta introducción."
+              />
+            </div>
+            <Footer
+              disabled={chosenLevel === null}
+              onNext={async () => {
+                if (typeof chosenLevel === 'number') await setSetting('level', chosenLevel)
+                setStep('connect')
+              }}
+            />
+          </>
+        )}
+
+        {step === 'connect' && (
+          <>
+            {title(
+              'Conecta tus partidas',
+              'Opcional. Con tu usuario de Lichess o Chess.com importamos tu rating y tus partidas para sugerirte nivel y entrenar tus errores reales.',
+            )}
+            <LinksBox />
+            <Footer onNext={() => setStep('repertoire')} nextLabel="Continuar" />
+          </>
+        )}
+
+        {step === 'repertoire' && (
+          <>
+            {title('Elige tu repertorio', 'Una apertura con blancas y una defensa contra 1.e4 y otra contra 1.d4. Todas son sanas para tu nivel.')}
+            <RepertoireChooser level={typeof chosenLevel === 'number' ? chosenLevel : level} onboarding onDone={() => setStep('goal')} />
+          </>
+        )}
+
+        {step === 'goal' && (
+          <>
+            {title('Tu objetivo diario', 'Cuánta XP quieres ganar cada día. Lo importante es la constancia: mejor poco y a diario.')}
+            <div className="grid gap-2 sm:grid-cols-2" role="radiogroup" aria-label="Objetivo diario">
+              {GOALS.map((g) => (
+                <OptionCard
+                  key={g.xp}
+                  selected={goal === g.xp}
+                  onSelect={() => setGoalState(g.xp)}
+                  title={g.name}
+                  meta={`${g.xp} XP`}
+                  text={GOAL_TEXT[g.xp]}
+                />
+              ))}
+            </div>
+            <Footer onNext={finish} nextLabel={chosenLevel === 'test' ? 'Ir al test' : 'Empezar a entrenar'} />
+          </>
+        )}
+      </div>
+    </div>
+  )
+}
+
+function OptionCard(p: { selected: boolean; onSelect: () => void; title: string; meta: string; text: string }) {
+  return (
+    <button
+      role="radio"
+      aria-checked={p.selected}
+      onClick={p.onSelect}
+      className={`flex w-full items-start gap-3 rounded-[14px] border-2 p-4 text-left transition-colors ${p.selected ? 'border-brand bg-brand-soft' : 'border-gray-700 bg-gray-800 hover:border-gray-600'}`}
+    >
+      <span
+        className={`mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full border-2 ${p.selected ? 'border-brand bg-brand text-on-brand' : 'border-gray-500'}`}
+      >
+        {p.selected && <Icon name="check" size={14} />}
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="flex flex-wrap items-baseline justify-between gap-x-3">
+          <span className="font-display text-lg font-bold">{p.title}</span>
+          <span className="whitespace-nowrap text-sm font-semibold text-gray-400 tabular-nums">{p.meta}</span>
+        </span>
+        <span className="mt-0.5 block text-[15px] text-gray-300">{p.text}</span>
+      </span>
+    </button>
+  )
+}
+
+function Footer({ onNext, disabled, nextLabel = 'Siguiente' }: { onNext: () => void; disabled?: boolean; nextLabel?: string }) {
+  return (
+    <div className="sticky bottom-0 -mx-4 mt-6 flex justify-end border-t border-gray-700 bg-gray-900/95 px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur sm:static sm:mx-0 sm:border-0 sm:bg-transparent sm:px-0">
+      <button className="btn btn-primary min-h-12 w-full px-6 text-base sm:w-auto" disabled={disabled} onClick={onNext}>
+        {nextLabel}
+        <Icon name="arrow" size={20} />
+      </button>
+    </div>
+  )
+}
+

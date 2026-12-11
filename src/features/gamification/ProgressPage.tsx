@@ -1,3 +1,4 @@
+import Icon from '../../ui/Icon'
 import { useEffect, useState } from 'react'
 import { ACHIEVEMENTS, progress } from '../../lib/achievements'
 import type { ReminderKind, ReminderSettings } from '../../lib/reminders'
@@ -33,21 +34,30 @@ export default function ProgressPage() {
 
   return (
     <div className="space-y-6">
+      <h1 className="page-title">Tu progreso</h1>
       <section className="grid gap-4 md:grid-cols-2">
-        <div className="rounded bg-gray-800 p-4">
-          <h2 className="text-lg font-semibold">🔥 Racha</h2>
-          <p className="text-4xl font-bold">
-            {s.current} <span className="text-base font-normal text-gray-400">{s.current === 1 ? 'día' : 'días'}</span>
+        <div className="card">
+          <h2 className="flex items-center gap-2 text-lg">
+            <span className="text-coral"><Icon name="flame" size={20} /></span> Racha
+          </h2>
+          <p className="figure mt-1 text-5xl">
+            {s.current} <span className="font-sans text-base font-normal tracking-normal text-gray-400">{s.current === 1 ? 'día' : 'días'}</span>
           </p>
-          <p className="text-sm text-gray-400">
-            Mejor racha: {s.longest} · Congeladores: {'🧊'.repeat(s.freezes)}
-            <span className="opacity-30">{'🧊'.repeat(MAX_FREEZES - s.freezes)}</span>
+          <p className="mt-1 flex flex-wrap items-center gap-x-2 text-sm text-gray-400">
+            Mejor racha: {s.longest} · Congeladores:
+            <span className="flex gap-0.5" aria-label={`${s.freezes} de ${MAX_FREEZES}`}>
+              {Array.from({ length: MAX_FREEZES }, (_, i) => (
+                <span key={i} className={i < s.freezes ? 'text-sky-400' : 'text-gray-600'}>
+                  <Icon name="snow" size={16} />
+                </span>
+              ))}
+            </span>
           </p>
-          <p className="mt-1 text-xs text-gray-500">
+          <p className="mt-2 text-sm text-gray-400">
             Cualquier actividad cuenta para la racha. Cada {FREEZE_EVERY} días seguidos ganas un congelador (máx. {MAX_FREEZES}); si un día
             no practicas, se gasta solo y la racha sigue.
           </p>
-          <div className="mt-3 grid max-w-xs grid-cols-7 gap-1 text-center text-xs">
+          <div className="mt-4 grid max-w-sm grid-cols-7 gap-1.5 text-center text-xs font-semibold tabular-nums">
             {WEEKDAYS.map((d) => (
               <span key={d} className="text-gray-500">
                 {d}
@@ -59,52 +69,55 @@ export default function ProgressPage() {
                 d > g.today
                   ? 'bg-transparent'
                   : xp >= g.goal
-                    ? 'bg-green-600'
+                    ? 'bg-ok text-gray-900'
                     : xp > 0
-                      ? 'bg-orange-600'
+                      ? 'bg-coral text-gray-900'
                       : frozen.has(d)
-                        ? 'bg-sky-700'
-                        : 'bg-gray-700'
+                        ? 'bg-sky-400 text-gray-900'
+                        : 'bg-gray-700 text-gray-400'
               return (
                 <span
                   key={d}
                   title={`${d}: ${xp} XP${frozen.has(d) ? ' (congelador)' : ''}`}
-                  className={`flex aspect-square items-center justify-center rounded ${cls} ${d === g.today ? 'ring-2 ring-white' : ''}`}
+                  className={`flex aspect-square items-center justify-center rounded-lg ${cls} ${d === g.today ? 'ring-2 ring-brand ring-offset-2 ring-offset-gray-800' : ''}`}
                 >
-                  {d > g.today ? '' : frozen.has(d) ? '🧊' : Number(d.slice(8))}
+                  {d > g.today ? '' : frozen.has(d) ? <Icon name="snow" size={14} label="Congelador" /> : Number(d.slice(8))}
                 </span>
               )
             })}
           </div>
-          <p className="mt-2 text-xs text-gray-500">
-            <span className="text-green-500">■</span> objetivo cumplido · <span className="text-orange-500">■</span> actividad ·{' '}
-            <span className="text-sky-500">■</span> congelador
+          <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-gray-400">
+            <span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded bg-ok" /> objetivo cumplido</span>
+            <span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded bg-coral" /> actividad</span>
+            <span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded bg-sky-400" /> congelador</span>
           </p>
         </div>
 
-        <div className="rounded bg-gray-800 p-4">
-          <h2 className="text-lg font-semibold">⭐ Experiencia</h2>
+        <div className="card">
+          <h2 className="flex items-center gap-2 text-lg">
+            <span className="text-brand"><Icon name="target" size={20} /></span> Experiencia
+          </h2>
           <div className="grid grid-cols-3 gap-2 text-center">
             <Stat label="Hoy" value={`${g.xp.today}/${g.goal}`} />
             <Stat label="7 días" value={g.xp.week} />
             <Stat label="Total" value={g.xp.total} />
           </div>
-          <p className="mt-3 text-sm text-gray-400">Objetivo diario</p>
-          <div className="mt-1 flex flex-wrap gap-2">
+          <p className="mt-4 text-sm text-gray-400">Objetivo diario</p>
+          <div className="mt-1.5 flex flex-wrap gap-2" role="radiogroup" aria-label="Objetivo diario">
             {GOALS.map((x) => (
-              <button key={x.xp} className={`btn ${g.goal === x.xp ? 'btn-active' : ''}`} onClick={() => setGoal(x.xp)}>
+              <button key={x.xp} role="radio" aria-checked={g.goal === x.xp} className="chip" aria-pressed={g.goal === x.xp} onClick={() => setGoal(x.xp)}>
                 {x.name} · {x.xp} XP
               </button>
             ))}
           </div>
-          <p className="mt-2 text-xs text-gray-500">
+          <p className="mt-3 text-sm text-gray-400">
             Puzzle resuelto 8 XP · lección 20 · puzzle del día 20 · línea de aperturas 3+ · error corregido 6 · contrarreloj 2 por puzzle.
           </p>
           <h3 className="mt-4 font-semibold">Récords</h3>
           <div className="mt-1 grid grid-cols-2 gap-2 text-sm">
             {(Object.keys(RUN_MODES) as RunMode[]).map((m) => (
-              <div key={m} className="rounded bg-gray-900 px-2 py-1">
-                {RUN_MODES[m].name}: <b>{g.best[m]}</b>
+              <div key={m} className="flex items-baseline justify-between rounded-[10px] bg-gray-900 px-3 py-2">
+                {RUN_MODES[m].name} <b className="figure text-lg">{g.best[m]}</b>
               </div>
             ))}
           </div>
@@ -112,24 +125,24 @@ export default function ProgressPage() {
       </section>
 
       <section>
-        <h2 className="text-lg font-semibold">
-          🏆 Logros <span className="text-sm font-normal text-gray-400">({unlockedCount}/{ACHIEVEMENTS.length})</span>
+        <h2 className="text-xl">
+          Logros <span className="text-sm font-normal text-gray-400">({unlockedCount}/{ACHIEVEMENTS.length})</span>
         </h2>
-        <div className="mt-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-3 grid grid-cols-2 gap-2 lg:grid-cols-3">
           {ACHIEVEMENTS.map((a) => {
             const at = g.unlocked.get(a.id)
             const p = progress(a, g.stats)
             return (
-              <div key={a.id} className={`flex gap-3 rounded p-3 ${at ? 'bg-gray-800' : 'bg-gray-800/50 text-gray-500'}`}>
-                <span className={`text-2xl ${at ? '' : 'opacity-30 grayscale'}`}>{a.icon}</span>
+              <div key={a.id} className={`flex flex-col gap-2 rounded-[14px] p-3 sm:flex-row sm:gap-3 ${at ? 'bg-gray-800 shadow-[var(--shadow-card)]' : 'bg-gray-800/50 text-gray-400'}`}>
+                <span className={`text-2xl ${at ? '' : 'opacity-30 grayscale'}`} aria-hidden="true">{a.icon}</span>
                 <div className="min-w-0 flex-1">
                   <p className="font-semibold">{a.name}</p>
-                  <p className="text-xs">{a.description}</p>
+                  <p className="text-sm">{a.description}</p>
                   {at ? (
-                    <p className="text-xs text-green-400">{new Date(at).toLocaleDateString('es-ES')}</p>
+                    <p className="text-sm text-ok">{new Date(at).toLocaleDateString('es-ES')}</p>
                   ) : (
-                    <div className="mt-1 h-1.5 overflow-hidden rounded bg-gray-700">
-                      <div className="h-full bg-yellow-600" style={{ width: `${Math.round(p * 100)}%` }} />
+                    <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-gray-700">
+                      <div className="h-full rounded-full bg-brand" style={{ width: `${Math.round(p * 100)}%` }} />
                     </div>
                   )}
                 </div>
@@ -146,7 +159,7 @@ export default function ProgressPage() {
 
 function Stat({ label, value }: { label: string; value: string | number }) {
   return (
-    <div className="rounded bg-gray-900 p-2">
+    <div className="rounded-lg bg-gray-900 p-2">
       <p className="text-xl font-bold">{value}</p>
       <p className="text-xs text-gray-400">{label}</p>
     </div>
@@ -189,8 +202,8 @@ function ReminderPanel() {
   }
 
   return (
-    <section className="rounded bg-gray-800 p-4">
-      <h2 className="text-lg font-semibold">🔔 Recordatorios</h2>
+    <section className="card">
+      <h2 className="text-lg">Recordatorios</h2>
       {platform === 'none' ? (
         <p className="text-sm text-gray-400">Este navegador no admite notificaciones.</p>
       ) : (

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import AccountPage, { isLichessCallback } from './features/account/AccountPage'
 import { startSync, useSyncState } from './features/account/syncStore'
 import AnalysisPage from './features/engine/AnalysisPage'
@@ -22,6 +22,10 @@ import TodayCard, { HeaderBadge } from './features/gamification/TodayCard'
 import type { Color } from './lib/chess'
 import type { RunMode } from './lib/rush'
 import type { PlanTask } from './lib/plan'
+import Icon, { type IconName } from './ui/Icon'
+import Logo from './ui/Logo'
+import Onboarding from './features/onboarding/Onboarding'
+import { isOnboarded } from './features/onboarding/state'
 
 type View =
   | { name: 'home' }
@@ -39,16 +43,24 @@ type View =
   | { name: 'daily' }
   | { name: 'run'; mode?: RunMode }
 
-const TABS: { name: View['name']; label: string }[] = [
-  { name: 'home', label: 'Inicio' },
-  { name: 'lessons', label: 'Lecciones' },
-  { name: 'puzzles', label: 'Puzzles' },
-  { name: 'openings', label: 'Aperturas' },
-  { name: 'review', label: 'Mis partidas' },
-  { name: 'analysis', label: 'Análisis' },
-  { name: 'progress', label: 'Progreso' },
-  { name: 'account', label: 'Cuenta' },
+const TABS: { name: View['name']; label: string; icon: IconName; primary?: boolean }[] = [
+  { name: 'home', label: 'Inicio', icon: 'home', primary: true },
+  { name: 'lessons', label: 'Lecciones', icon: 'lessons', primary: true },
+  { name: 'puzzles', label: 'Puzzles', icon: 'puzzles', primary: true },
+  { name: 'openings', label: 'Aperturas', icon: 'openings', primary: true },
+  { name: 'review', label: 'Mis partidas', icon: 'games' },
+  { name: 'analysis', label: 'Análisis', icon: 'analysis' },
+  { name: 'progress', label: 'Progreso', icon: 'progress' },
+  { name: 'account', label: 'Cuenta', icon: 'account' },
 ]
+
+/** Pestaña a la que pertenece cada vista (para marcarla como actual). */
+function tabOf(v: View['name']): View['name'] {
+  if (v === 'daily' || v === 'run') return 'puzzles'
+  if (v === 'mistakes' || v === 'play') return 'review'
+  if (v === 'placement' || v === 'repertoire') return 'home'
+  return v
+}
 
 startSync()
 startReminders()
@@ -75,13 +87,34 @@ function initialView(): View {
 
 const PUZZLE_MODES: { label: string; view: View }[] = [
   { label: 'Entrenar', view: { name: 'puzzles' } },
-  { label: '🧩 Del día', view: { name: 'daily' } },
-  { label: '⏱ Contrarreloj y más', view: { name: 'run' } },
+  { label: 'Puzzle del día', view: { name: 'daily' } },
+  { label: 'Contrarreloj y más', view: { name: 'run' } },
 ]
 
-export default function App() {
-  const [view, setView] = useState<View>(initialView)
+function SyncStatus() {
   const sync = useSyncState()
+  if (!sync.configured || !sync.user) return null
+  const text = sync.status === 'syncing' ? 'Sincronizando…' : sync.status === 'idle' ? 'Sincronizado' : sync.status === 'offline' ? 'Sin conexión' : 'Sin sincronizar'
+  const warn = sync.status !== 'idle' && sync.status !== 'syncing'
+  return (
+    <span className={`flex shrink-0 items-center gap-1.5 text-xs ${warn ? 'text-coral' : 'text-gray-400'}`} title={sync.error}>
+      <Icon name="cloud" size={16} />
+      <span className="sr-only sm:not-sr-only">{text}</span>
+    </span>
+  )
+}
+
+export default function App() {
+  const [view, setViewState] = useState<View>(initialView)
+  const [onboarded, setOnboarded] = useState(isOnboarded)
+  const [moreOpen, setMoreOpen] = useState(false)
+  const mainRef = useRef<HTMLElement>(null)
+  const setView = (v: View) => {
+    setViewState(v)
+    setMoreOpen(false)
+    // Lectores de pantalla y teclado: el foco pasa al contenido nuevo.
+    requestAnimationFrame(() => mainRef.current?.focus({ preventScroll: true }))
+  }
   const [level, setLevel] = useState(1)
   const [levelVersion, setLevelVersion] = useState(0)
   useEffect(() => {
@@ -101,6 +134,17 @@ export default function App() {
     return () => window.removeEventListener(GO_EVENT, on)
   }, [])
   const puzzleArea = view.name === 'puzzles' || view.name === 'daily' || view.name === 'run'
+  const current = tabOf(view.name)
+  const currentTab = TABS.find((t) => t.name === current)
+  useEffect(() => {
+    document.title = currentTab && current !== 'home' ? `${currentTab.label} · Jaque` : 'Jaque — Aprende ajedrez'
+  }, [current, currentTab])
+  useEffect(() => {
+    if (!moreOpen) return
+    const on = (e: KeyboardEvent) => e.key === 'Escape' && setMoreOpen(false)
+    window.addEventListener('keydown', on)
+    return () => window.removeEventListener('keydown', on)
+  }, [moreOpen])
   const openGame = (gameId: string, ply?: number) => go({ name: 'review', gameId, ply })
   const practice = (theme: string) => go({ name: 'puzzles', theme })
   const openLesson = (lessonId: string) => go({ name: 'lessons', lessonId })
@@ -123,30 +167,71 @@ export default function App() {
     }
   }
 
+  if (!onboarded)
+    return (
+      <>
+        <Onboarding
+          level={level}
+          onDone={(next) => {
+            setOnboarded(true)
+            setLevelVersion((v) => v + 1)
+            go(next === 'placement' ? { name: 'placement' } : { name: 'home' })
+          }}
+        />
+        <Toasts />
+      </>
+    )
+
+  const navButton = (t: (typeof TABS)[number], variant: 'side' | 'bottom' | 'sheet') => {
+    const active = current === t.name
+    const cls =
+      variant === 'side'
+        ? `flex w-full items-center gap-3 rounded-[10px] px-3 py-2.5 text-[15px] font-medium transition-colors ${active ? 'bg-brand-soft text-brand-strong' : 'text-gray-300 hover:bg-gray-700 hover:text-gray-100'}`
+        : variant === 'bottom'
+          ? `flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 text-[11px] font-semibold ${active ? 'text-brand' : 'text-gray-400'}`
+          : `flex items-center gap-3 rounded-[12px] bg-gray-900 p-4 text-left font-semibold ${active ? 'ring-2 ring-brand' : ''}`
+    return (
+      <button key={t.name} className={cls} aria-current={active ? 'page' : undefined} onClick={() => go({ name: t.name } as View)}>
+        <span className={variant === 'bottom' && active ? 'rounded-full bg-brand-soft px-4 py-1' : variant === 'bottom' ? 'px-4 py-1' : ''}>
+          <Icon name={t.icon} size={variant === 'side' ? 20 : 22} />
+        </span>
+        {t.label}
+      </button>
+    )
+  }
+  const secondaryActive = TABS.some((t) => !t.primary && t.name === current)
+
   return (
-    <div className="min-h-dvh bg-gray-900 text-gray-100">
-      <header className="sticky top-0 z-20 border-b border-gray-800 bg-gray-900/95">
-        <nav className="mx-auto flex max-w-6xl items-center gap-1 overflow-x-auto px-4 py-2">
-          <span className="mr-3 text-lg font-bold">♞ Jaque</span>
-          {TABS.map((t) => (
-            <button
-              key={t.name}
-              className={`rounded px-3 py-1.5 text-sm ${view.name === t.name || (t.name === 'puzzles' && puzzleArea) ? 'bg-gray-700' : 'hover:bg-gray-800'}`}
-              onClick={() => go({ name: t.name } as View)}
-            >
-              {t.label}
-            </button>
-          ))}
-          <span className="ml-auto" />
-          <HeaderBadge onClick={() => go({ name: 'progress' })} />
-          {sync.configured && (
-            <span className="shrink-0 text-xs text-gray-400" title={sync.error}>
-              {!sync.user ? '' : sync.status === 'syncing' ? 'Sincronizando…' : sync.status === 'idle' ? '☁ Sincronizado' : sync.status === 'offline' ? 'Sin conexión' : '⚠ Sin sincronizar'}
-            </span>
-          )}
+    <div className="min-h-dvh lg:grid lg:grid-cols-[248px_minmax(0,1fr)]">
+      <a href="#main" className="sr-only z-50 rounded bg-brand px-3 py-2 text-on-brand focus:not-sr-only focus:fixed focus:left-3 focus:top-3">
+        Saltar al contenido
+      </a>
+      <aside className="sticky top-0 hidden h-dvh flex-col gap-1 border-r border-gray-700 bg-gray-800 px-3 py-5 lg:flex">
+        <button className="mb-5 flex items-center gap-2.5 px-2" onClick={() => go({ name: 'home' })} aria-label="Jaque, ir a Inicio">
+          <Logo size={34} />
+          <span className="figure text-[22px]">Jaque</span>
+        </button>
+        <nav aria-label="Principal" className="flex flex-col gap-1">
+          {TABS.map((t) => navButton(t, 'side'))}
         </nav>
-      </header>
-      <main className="mx-auto max-w-6xl px-4 py-4">
+        <div className="mt-auto space-y-2 border-t border-gray-700 px-1 pt-4">
+          <HeaderBadge onClick={() => go({ name: 'progress' })} />
+          <SyncStatus />
+        </div>
+      </aside>
+
+      <div className="min-w-0">
+        <header className="sticky top-0 z-20 flex items-center gap-2 border-b border-gray-700 bg-gray-900/90 px-4 py-2 backdrop-blur pt-[max(0.5rem,env(safe-area-inset-top))] lg:hidden">
+          <button className="flex items-center gap-2" onClick={() => go({ name: 'home' })} aria-label="Jaque, ir a Inicio">
+            <Logo size={28} />
+            <span className="figure text-lg">Jaque</span>
+          </button>
+          <span className="ml-auto" />
+          <SyncStatus />
+          <HeaderBadge onClick={() => go({ name: 'progress' })} />
+        </header>
+        <main id="main" ref={mainRef} tabIndex={-1} className="mx-auto max-w-6xl px-4 pb-28 pt-4 outline-none sm:px-6 lg:px-10 lg:pb-12 lg:pt-8">
+          <div key={current} className="view-enter">
         {view.name === 'home' && (
           <div className="mb-4">
             <TodayCard
@@ -159,9 +244,9 @@ export default function App() {
           </div>
         )}
         {puzzleArea && (
-          <div className="mb-3 flex flex-wrap gap-2">
+          <div className="-mx-4 mb-4 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:px-0" role="group" aria-label="Modos de puzzles">
             {PUZZLE_MODES.map((m) => (
-              <button key={m.label} className={`btn ${m.view.name === view.name ? 'btn-active' : ''}`} onClick={() => go(m.view)}>
+              <button key={m.label} className="chip shrink-0" aria-pressed={m.view.name === view.name} onClick={() => go(m.view)}>
                 {m.label}
               </button>
             ))}
@@ -237,9 +322,43 @@ export default function App() {
               onPractice={(theme) => setView({ name: 'puzzles', theme })}
             />
           ) : (
-            <LessonList onOpen={(lessonId) => setView({ name: 'lessons', lessonId })} />
+            <LessonList key={level} level={level} onOpen={(lessonId) => setView({ name: 'lessons', lessonId })} />
           ))}
-      </main>
+          </div>
+        </main>
+      </div>
+
+      <nav
+        aria-label="Principal"
+        className="fixed inset-x-0 bottom-0 z-30 flex border-t border-gray-700 bg-gray-800/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
+      >
+        {TABS.filter((t) => t.primary).map((t) => navButton(t, 'bottom'))}
+        <button
+          className={`flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 text-[11px] font-semibold ${secondaryActive ? 'text-brand' : 'text-gray-400'}`}
+          aria-expanded={moreOpen}
+          aria-controls="more-sheet"
+          onClick={() => setMoreOpen(!moreOpen)}
+        >
+          <span className={`px-4 py-1 ${secondaryActive ? 'rounded-full bg-brand-soft' : ''}`}>
+            <Icon name="more" size={22} />
+          </span>
+          Más
+        </button>
+      </nav>
+      {moreOpen && (
+        <div className="fixed inset-0 z-20 lg:hidden" onClick={() => setMoreOpen(false)}>
+          <div className="absolute inset-0 bg-gray-950/60" />
+          <div
+            id="more-sheet"
+            role="dialog"
+            aria-label="Más secciones"
+            className="absolute inset-x-0 bottom-0 grid grid-cols-2 gap-2 rounded-t-[20px] bg-gray-800 p-4 pb-[calc(5rem+env(safe-area-inset-bottom))] animate-rise"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {TABS.filter((t) => !t.primary).map((t) => navButton(t, 'sheet'))}
+          </div>
+        </div>
+      )}
       <Toasts />
     </div>
   )

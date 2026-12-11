@@ -74,7 +74,7 @@ export default function PlayVsEngine({ fen, color, level, onBack }: { fen: strin
     <div className="grid gap-4 md:grid-cols-[minmax(0,520px)_1fr]">
       <Board fen={pos} orientation={color} movable={thinking ? 'none' : color} lastMove={last} onMove={onMove} />
       <div className="space-y-3">
-        <div className="rounded bg-gray-800 p-3">
+        <div className="card">
           <p className="font-semibold">Practica contra un rival de tu nivel</p>
           <p className="text-sm text-gray-300">Stockfish con habilidad {skill}/20. Juega la posición de tu partida hasta el final.</p>
           <p className="mt-2">{status}</p>

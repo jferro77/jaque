@@ -1,3 +1,4 @@
+import Icon from '../../ui/Icon'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { selectPuzzle, type Puzzle } from '../../lib/puzzles'
 import { answer, currentIndex, end, isOver, RUN_MODES, skip, startRun, targetRating, timeLeft, type RunMode, type RunState } from '../../lib/rush'
@@ -103,16 +104,22 @@ export default function PuzzleRun({ initialMode }: { initialMode?: RunMode }) {
   if (!run) {
     return (
       <div className="space-y-3">
-        <h2 className="text-xl font-semibold">Modos de puzzles</h2>
+        <h1 className="page-title">Modos de puzzles</h1>
         <p className="text-sm text-gray-400">La dificultad sube con cada puzzle. No cambian tu rating; dan XP y récords. Elige uno para empezar.</p>
         <div className="grid gap-3 sm:grid-cols-2">
           {(Object.keys(RUN_MODES) as RunMode[]).map((m) => (
-            <button key={m} className={`rounded bg-gray-800 p-4 text-left hover:bg-gray-700 ${m === mode ? 'ring-2 ring-green-500' : ''}`} onClick={() => start(m)}>
-              <span className="block text-lg font-semibold">
-                {m === 'streak' ? '💎' : m === 'survival' ? '🛡' : '⏱'} {RUN_MODES[m].name}
+            <button key={m} className={`card flex gap-4 text-left transition-colors hover:bg-gray-700 ${m === mode ? 'ring-2 ring-brand' : ''}`} onClick={() => start(m)}>
+              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-[12px] bg-brand-soft text-brand-strong">
+                <Icon name={m === 'streak' ? 'diamond' : m === 'survival' ? 'target' : 'clock'} size={24} />
               </span>
-              <span className="block text-sm text-gray-400">{RUN_MODES[m].description}</span>
-              <span className="mt-1 block text-sm">Récord: {g?.best[m] ?? 0}</span>
+              <span className="min-w-0 flex-1">
+                <span className="block font-display text-lg font-bold">{RUN_MODES[m].name}</span>
+                <span className="block text-sm text-gray-400">{RUN_MODES[m].description}</span>
+              </span>
+              <span className="text-right">
+                <span className="figure block text-2xl leading-none">{g?.best[m] ?? 0}</span>
+                <span className="text-xs text-gray-400">récord</span>
+              </span>
             </button>
           ))}
         </div>
@@ -131,13 +138,13 @@ export default function PuzzleRun({ initialMode }: { initialMode?: RunMode }) {
         {puzzle && !over ? (
           <PuzzleSolver key={puzzle.id} puzzle={puzzle} onDone={onDone} />
         ) : (
-          <div className="flex aspect-square w-full items-center justify-center rounded bg-gray-800 text-gray-400">
+          <div className="flex aspect-square w-full items-center justify-center rounded-[14px] bg-gray-800 text-gray-400">
             {over ? `Fin: ${run.score} ${run.score === 1 ? 'puzzle' : 'puzzles'}` : 'Cargando…'}
           </div>
         )}
       </div>
       <div className="space-y-3">
-        <div className="rounded bg-gray-800 p-3">
+        <div className="card">
           <p className="text-sm text-gray-400">{info.name}</p>
           <div className="flex items-end justify-between">
             <p className="text-4xl font-bold">{run.score}</p>
@@ -160,7 +167,7 @@ export default function PuzzleRun({ initialMode }: { initialMode?: RunMode }) {
             <span
               key={i}
               title={`${x.p.rating}`}
-              className={`rounded px-1.5 py-0.5 text-xs ${x.ok === null ? 'bg-gray-700' : x.ok ? 'bg-green-700' : 'bg-red-800'}`}
+              className={`rounded-lg px-1.5 py-0.5 text-xs ${x.ok === null ? 'bg-gray-700' : x.ok ? 'bg-green-700' : 'bg-red-800'}`}
             >
               {x.ok === null ? '↷' : x.ok ? '✓' : '✗'}
             </span>
@@ -179,7 +186,7 @@ export default function PuzzleRun({ initialMode }: { initialMode?: RunMode }) {
           </div>
         )}
         {over && (
-          <div className="space-y-2 rounded bg-gray-800 p-3">
+          <div className="space-y-2 card">
             {record && (
               <>
                 <p className="text-lg font-semibold">

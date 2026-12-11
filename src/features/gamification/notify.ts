@@ -143,7 +143,7 @@ async function fireIfStillNeeded(r: Reminder) {
 
 export async function showNotification(title: string, body: string, go = 'home', tag?: string) {
   const reg = 'serviceWorker' in navigator ? await navigator.serviceWorker.getRegistration() : undefined
-  const opts: NotificationOptions = { body, icon: `${import.meta.env.BASE_URL}favicon.svg`, tag, data: { go } }
+  const opts: NotificationOptions = { body, icon: `${import.meta.env.BASE_URL}pwa-192.png`, tag, data: { go } }
   if (reg) return reg.showNotification(title, opts)
   const n = new Notification(title, opts)
   n.onclick = () => {

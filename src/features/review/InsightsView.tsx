@@ -19,7 +19,7 @@ const available = new Set(LESSONS.map((l) => l.id))
 
 /** Informe "en qué fallas": radar de habilidades, debilidades, fases, temas, aperturas, tiempo, evolución y récords. */
 export default function InsightsView({ report: r, level, nav }: { report: Report; level: number; nav: InsightsNav }) {
-  if (!r.games) return <p className="rounded bg-gray-800 p-4 text-gray-300">Analiza algunas partidas para ver tu informe.</p>
+  if (!r.games) return <p className="card text-gray-300">Analiza algunas partidas para ver tu informe.</p>
   return (
     <div className="space-y-4">
       <div className="grid gap-4 md:grid-cols-[320px_1fr]">
@@ -37,11 +37,11 @@ export default function InsightsView({ report: r, level, nav }: { report: Report
                 curriculum.find((c) => c.level === level && c.themes.some((t) => w.themes.includes(t))) ??
                 curriculum.find((c) => c.level === level && c.pillar === w.pillar)
               return (
-                <li key={w.id} className="rounded bg-gray-700/50 p-2">
+                <li key={w.id} className="rounded-lg bg-gray-700/50 p-2">
                   <div className="flex items-center gap-2">
                     <span className="font-semibold">{w.label}</span>
                     <span className="text-xs text-gray-400">{PILLAR_NAMES[w.pillar]}</span>
-                    <span className="ml-auto h-2 w-20 overflow-hidden rounded bg-gray-600">
+                    <span className="ml-auto h-2 w-20 overflow-hidden rounded-lg bg-gray-600">
                       <span className="block h-full bg-red-400" style={{ width: `${Math.round(w.severity * 100)}%` }} />
                     </span>
                   </div>
@@ -203,7 +203,7 @@ export default function InsightsView({ report: r, level, nav }: { report: Report
 
 function Card({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="rounded bg-gray-800 p-3">
+    <section className="card">
       <h3 className="mb-2 font-semibold">{title}</h3>
       {children}
     </section>
@@ -213,7 +213,7 @@ function Card({ title, children }: { title: string; children: React.ReactNode })
 function Rec({ label, value, onClick }: { label: string; value: string; onClick: () => void }) {
   return (
     <li>
-      <button className="flex w-full justify-between rounded px-1 hover:bg-gray-700" onClick={onClick}>
+      <button className="flex w-full justify-between rounded-lg px-1 hover:bg-gray-700" onClick={onClick}>
         <span className="text-gray-300">{label}</span>
         <span className="font-semibold">{value}</span>
       </button>
@@ -300,7 +300,7 @@ function Trend({ points }: { points: Report['trend'] }) {
     : ''
   return (
     <div>
-      <svg viewBox={`0 0 ${W} ${H}`} className="h-32 w-full rounded bg-gray-700" preserveAspectRatio="none" role="img" aria-label="Evolución de la precisión y el rating">
+      <svg viewBox={`0 0 ${W} ${H}`} className="h-32 w-full rounded-lg bg-gray-700" preserveAspectRatio="none" role="img" aria-label="Evolución de la precisión y el rating">
         <polyline points={acc} fill="none" stroke="#60a5fa" strokeWidth="2" vectorEffect="non-scaling-stroke" />
         {rating && <polyline points={rating} fill="none" stroke="#fbbf24" strokeWidth="2" vectorEffect="non-scaling-stroke" />}
       </svg>

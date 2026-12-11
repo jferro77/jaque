@@ -13,12 +13,15 @@ import {
   suggestedLevel,
 } from '../../lib/external'
 import { supabase } from '../../lib/supabase'
+import { KEY as ONBOARDING_KEY } from '../onboarding/state'
+import Icon, { type IconName } from '../../ui/Icon'
+import { setThemePref, useThemePref, type ThemePref } from '../../ui/theme'
 import { deleteAccount, replaceLocalWithAccount, signOut, SYNCED_EVENT, syncNow, useSyncState } from './syncStore'
 
-const box = 'space-y-3 rounded bg-gray-800 p-4'
-const btn = 'rounded bg-gray-700 px-3 py-1.5 text-sm hover:bg-gray-600 disabled:opacity-50'
-const primary = 'rounded bg-emerald-600 px-3 py-1.5 text-sm font-semibold hover:bg-emerald-500 disabled:opacity-50'
-const input = 'rounded bg-gray-900 px-3 py-1.5 text-sm outline-none ring-1 ring-gray-700 focus:ring-emerald-500'
+const box = 'card space-y-3'
+const btn = 'btn'
+const primary = 'btn btn-primary'
+const input = 'input'
 
 const OAUTH_KEY = 'jaque-lichess-oauth'
 const redirectUri = () => `${location.origin}${location.pathname}?lichess=callback`
@@ -29,11 +32,44 @@ export const isLichessCallback = () => new URLSearchParams(location.search).get(
 export default function AccountPage() {
   return (
     <div className="mx-auto max-w-2xl space-y-4">
-      <h1 className="text-2xl font-bold">Cuenta</h1>
+      <h1 className="page-title">Cuenta y ajustes</h1>
       <AccountBox />
+      <AppearanceBox />
       <LinksBox />
       <DataBox />
     </div>
+  )
+}
+
+const THEMES: { id: ThemePref; label: string; icon: IconName }[] = [
+  { id: 'system', label: 'Como el sistema', icon: 'contrast' },
+  { id: 'light', label: 'Claro', icon: 'sun' },
+  { id: 'dark', label: 'Oscuro', icon: 'moon' },
+]
+
+function AppearanceBox() {
+  const pref = useThemePref()
+  return (
+    <section className={box}>
+      <h2 className="text-lg">Apariencia</h2>
+      <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Tema">
+        {THEMES.map((t) => (
+          <button key={t.id} role="radio" aria-checked={pref === t.id} className="chip" aria-pressed={pref === t.id} onClick={() => setThemePref(t.id)}>
+            <Icon name={t.icon} size={18} />
+            {t.label}
+          </button>
+        ))}
+      </div>
+      <button
+        className="block text-left text-sm font-semibold text-brand underline-offset-4 hover:underline"
+        onClick={() => {
+          localStorage.removeItem(ONBOARDING_KEY)
+          location.reload()
+        }}
+      >
+        Repetir la introducción (nivel, cuentas, repertorio y objetivo)
+      </button>
+    </section>
   )
 }
 
@@ -45,7 +81,7 @@ function AccountBox() {
   if (!s.configured) {
     return (
       <section className={box}>
-        <h2 className="text-lg font-semibold">Modo local</h2>
+        <h2 className="text-lg">Modo local</h2>
         <p className="text-sm text-gray-300">
           Tu progreso se guarda solo en este dispositivo. La cuenta y la sincronización entre dispositivos se activan
           cuando la app se configura con Supabase (ver <code>docs/supabase.md</code>).
@@ -65,7 +101,7 @@ function AccountBox() {
     }
     return (
       <section className={box}>
-        <h2 className="text-lg font-semibold">Entra para guardar tu progreso en la nube</h2>
+        <h2 className="text-lg">Entra para guardar tu progreso en la nube</h2>
         <p className="text-sm text-gray-300">
           Con una cuenta, tu progreso se sincroniza entre el móvil y el ordenador. Lo que ya has hecho en este
           dispositivo se añade a tu cuenta.
@@ -103,10 +139,10 @@ function AccountBox() {
 
   return (
     <section className={box}>
-      <h2 className="text-lg font-semibold">Tu cuenta</h2>
+      <h2 className="text-lg">Tu cuenta</h2>
       <p className="text-sm text-gray-300">{s.user.email}</p>
       {s.status === 'other-account' ? (
-        <div className="space-y-2 rounded bg-amber-900/40 p-3 text-sm">
+        <div className="space-y-2 rounded-lg bg-amber-900/40 p-3 text-sm">
           <p>Los datos de este dispositivo pertenecen a otra cuenta. Para usar esta, hay que borrarlos de aquí (siguen en la otra cuenta).</p>
           <div className="flex gap-2">
             <button className={primary} onClick={() => replaceLocalWithAccount()}>
@@ -132,7 +168,7 @@ function AccountBox() {
   )
 }
 
-function LinksBox() {
+export function LinksBox() {
   const [links, setLinks] = useState<LinkedAccount[]>([])
   const [games, setGames] = useState(0)
   const [busy, setBusy] = useState<string | null>(null)
@@ -222,13 +258,13 @@ function LinksBox() {
 
   return (
     <section className={box}>
-      <h2 className="text-lg font-semibold">Lichess y Chess.com</h2>
+      <h2 className="text-lg">Lichess y Chess.com</h2>
       <p className="text-sm text-gray-300">
         Conecta tus cuentas para importar tu rating y tus partidas. Así te sugerimos un nivel y, más adelante,
         personalizamos los ejercicios según tus partidas.
       </p>
       {suggestion && (
-        <p className="rounded bg-gray-900 p-3">
+        <p className="rounded-lg bg-gray-900 p-3">
           Nivel sugerido: <strong>{suggestion.level.name}</strong>{' '}
           <span className="text-sm text-gray-400">(≈ {suggestion.rating} en la escala de la app)</span>
         </p>
@@ -237,7 +273,7 @@ function LinksBox() {
       {[lichess, chesscom].map(
         (l) =>
           l && (
-            <div key={l.id} className="space-y-1 rounded bg-gray-900 p-3 text-sm">
+            <div key={l.id} className="space-y-1 rounded-lg bg-gray-900 p-3 text-sm">
               <p>
                 <strong>{l.id === 'lichess' ? 'Lichess' : 'Chess.com'}</strong>: {l.username}
               </p>
@@ -322,7 +358,7 @@ function DataBox() {
 
   return (
     <section className={box}>
-      <h2 className="text-lg font-semibold">Tus datos</h2>
+      <h2 className="text-lg">Tus datos</h2>
       <div className="flex flex-wrap gap-2">
         <button className={btn} onClick={doExport}>
           Exportar progreso (JSON)
@@ -356,7 +392,7 @@ function DataBox() {
         )}
         {s.user && (
           <button
-            className="rounded bg-red-800 px-3 py-1.5 text-sm hover:bg-red-700"
+            className="rounded-lg bg-red-800 px-3 py-1.5 text-sm hover:bg-red-700"
             onClick={async () => {
               if (!confirm('Se borrará tu cuenta y todo tu progreso, en la nube y en este dispositivo. No se puede deshacer. ¿Continuar?')) return
               try {

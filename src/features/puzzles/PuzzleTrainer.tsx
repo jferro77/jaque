@@ -188,7 +188,7 @@ export default function PuzzleTrainer({ initialTheme = '', initialMode = 'rated'
             onMove={onMove}
           />
         ) : (
-          <div className="flex aspect-square w-full items-center justify-center rounded bg-gray-800 text-gray-400">
+          <div className="flex aspect-square w-full items-center justify-center rounded-[14px] bg-gray-800 text-gray-400">
             {status === 'empty'
               ? mode === 'review'
                 ? 'No tienes puzzles pendientes de repaso.'
@@ -199,51 +199,18 @@ export default function PuzzleTrainer({ initialTheme = '', initialMode = 'rated'
       </div>
 
       <div className="space-y-4">
-        <div className="rounded bg-gray-800 p-3">
-          <p className="text-sm text-gray-400">Tu rating de puzzles</p>
-          <p className="text-2xl font-bold">
-            {rating ? Math.round(rating.rating) : '…'}
-            {rating && rating.rd > 110 && <span className="text-base text-gray-400">?</span>}
-            {delta !== null && (
-              <span className={`ml-2 text-base ${delta >= 0 ? 'text-green-400' : 'text-red-400'}`}>
-                {delta >= 0 ? `+${delta}` : delta}
-              </span>
-            )}
-          </p>
-        </div>
-
-        <div className="flex flex-wrap gap-2">
-          <button className={`btn ${mode === 'rated' ? 'btn-active' : ''}`} onClick={() => setMode('rated')}>
-            Entrenar
-          </button>
-          <button className={`btn ${mode === 'review' ? 'btn-active' : ''}`} onClick={() => setMode('review')}>
-            Repaso ({dueCount})
-          </button>
-        </div>
-
-        {mode === 'rated' && (
-          <label className="block text-sm">
-            <span className="text-gray-400">Tema</span>
-            <select className="input mt-1 w-full" value={theme} onChange={(e) => setTheme(e.target.value)}>
-              <option value="">Mezcla</option>
-              {themes.map(([t, n]) => (
-                <option key={t} value={t}>
-                  {themeName(t)} ({n})
-                </option>
-              ))}
-            </select>
-          </label>
-        )}
-
         {run && (
-          <div className="rounded bg-gray-800 p-3">
-            <p className="font-semibold">
+          <div className="card">
+            <p className="flex items-center gap-2 font-display text-lg font-bold">
+              {(status === 'play' || status === 'loading') && (
+                <span className={`h-4 w-4 rounded-full border-2 border-gray-500 ${run.userColor === 'white' ? 'bg-white' : 'bg-gray-950'}`} aria-hidden="true" />
+              )}
               {status === 'play' || status === 'loading'
                 ? `Juegan las ${run.userColor === 'white' ? 'blancas' : 'negras'}`
                 : `Puzzle ${run.puzzle.rating}`}
             </p>
             {message && (
-              <p className={status === 'solved' ? 'text-green-400' : failed ? 'text-red-300' : 'text-gray-200'}>
+              <p role="status" className={`mt-1 font-medium ${status === 'solved' ? 'text-ok' : failed ? 'text-coral' : 'text-gray-200'}`}>
                 {message}
               </p>
             )}
@@ -285,6 +252,42 @@ export default function PuzzleTrainer({ initialTheme = '', initialMode = 'rated'
             </button>
           )}
         </div>
+        <div className="card">
+          <p className="text-sm text-gray-400">Tu rating de puzzles</p>
+          <p className="figure text-3xl">
+            {rating ? Math.round(rating.rating) : '…'}
+            {rating && rating.rd > 110 && <span className="text-base text-gray-400">?</span>}
+            {delta !== null && (
+              <span className={`ml-2 text-lg ${delta >= 0 ? 'text-ok' : 'text-coral'}`}>
+                {delta >= 0 ? `+${delta}` : delta}
+              </span>
+            )}
+          </p>
+        </div>
+
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Modo">
+          <button className="chip" aria-pressed={mode === 'rated'} onClick={() => setMode('rated')}>
+            Con rating
+          </button>
+          <button className="chip" aria-pressed={mode === 'review'} onClick={() => setMode('review')}>
+            Repaso ({dueCount})
+          </button>
+        </div>
+
+        {mode === 'rated' && (
+          <label className="block text-sm">
+            <span className="text-gray-400">Tema</span>
+            <select className="input mt-1 w-full" value={theme} onChange={(e) => setTheme(e.target.value)}>
+              <option value="">Mezcla</option>
+              {themes.map(([t, n]) => (
+                <option key={t} value={t}>
+                  {themeName(t)} ({n})
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
+
         {analyse && run && <EvalPanel fen={run.fen} />}
       </div>
     </div>

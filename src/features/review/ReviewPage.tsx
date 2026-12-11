@@ -62,27 +62,33 @@ export default function ReviewPage({
   ]
 
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center gap-2">
-        {tabs.map(([t, label]) => (
-          <button key={t} className={`btn ${tab === t ? 'btn-active' : ''}`} onClick={() => setTab(t)}>
-            {label}
-          </button>
-        ))}
-        <button className="btn" onClick={nav.onRetry}>
+    <div className="space-y-5">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h1 className="page-title">Mis partidas</h1>
+          <p className="mt-1 text-gray-400">Revisa tus partidas jugada a jugada y entrena tus propios errores.</p>
+        </div>
+        <button className="btn btn-primary" onClick={nav.onRetry}>
           Reintentar errores
         </button>
       </div>
+      <div className="-mx-4 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:px-0" role="tablist" aria-label="Secciones">
+        {tabs.map(([t, label]) => (
+          <button key={t} role="tab" aria-selected={tab === t} className="chip shrink-0" aria-pressed={tab === t} onClick={() => setTab(t)}>
+            {label}
+          </button>
+        ))}
+      </div>
 
       {games.length === 0 ? (
-        <div className="rounded bg-gray-800 p-4">
+        <div className="card">
           <p>No hay partidas importadas en este dispositivo.</p>
           <button className="btn btn-primary mt-2" onClick={nav.onAccount}>
             Conectar Lichess o Chess.com
           </button>
         </div>
       ) : (
-        <div className="rounded bg-gray-800 p-3">
+        <div className="card">
           <div className="flex flex-wrap items-end gap-3">
             <label className="text-sm">
               <span className="block text-gray-400">Partidas a analizar</span>
@@ -141,7 +147,7 @@ export default function ReviewPage({
 
 function GameList({ games, reviews, onOpen }: { games: ImportedGame[]; reviews: Map<string, GameReview>; onOpen: (id: string) => void }) {
   return (
-    <ul className="divide-y divide-gray-700 rounded bg-gray-800">
+    <ul className="divide-y divide-gray-700 rounded-[14px] bg-gray-800">
       {games.slice(0, 200).map((g) => {
         const r = reviews.get(g.id)
         const s = r && (g.userColor === 'white' ? r.white : r.black)
@@ -222,7 +228,7 @@ function OpeningTree({ games }: { games: ImportedGame[] }) {
   )
   const myTurn = (sans.length % 2 === 0) === (color === 'white')
   return (
-    <div className="space-y-2 rounded bg-gray-800 p-3">
+    <div className="space-y-2 card">
       <p className="text-sm text-gray-400">Tus partidas reales jugada a jugada, con tus resultados. ★ = jugada de tu repertorio.</p>
       <div className="flex gap-2">
         {(['white', 'black'] as const).map((c) => (
@@ -277,7 +283,7 @@ function OpeningTree({ games }: { games: ImportedGame[] }) {
                   </td>
                   <td>{c.games}</td>
                   <td>
-                    <span className="inline-block h-2 w-24 overflow-hidden rounded bg-red-400/60 align-middle">
+                    <span className="inline-block h-2 w-24 overflow-hidden rounded-lg bg-red-400/60 align-middle">
                       <span className="block h-full bg-green-400" style={{ width: `${Math.round(score * 100)}%` }} />
                     </span>{' '}
                     {Math.round(score * 100)} %

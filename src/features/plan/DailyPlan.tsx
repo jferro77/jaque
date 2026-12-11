@@ -1,3 +1,4 @@
+import Icon from '../../ui/Icon'
 import { useEffect, useState } from 'react'
 import curriculum from '../../content/curriculum.json'
 import { LESSONS } from '../../content/lessons'
@@ -97,8 +98,8 @@ export default function DailyPlan({ nav, onLevelChange }: { nav: PlanNav; onLeve
     <div className="space-y-4">
       <div className="flex flex-wrap items-end gap-3">
         <div>
-          <h1 className="text-3xl font-bold">Tu plan de hoy</h1>
-          <p className="text-gray-400">
+          <h1 className="page-title">Tu plan de hoy</h1>
+          <p className="mt-1 text-gray-400">
             Nivel {level.id}: {level.name} ({SOURCE_TEXT[source]}) · {plan.minutes} min
           </p>
         </div>
@@ -110,7 +111,7 @@ export default function DailyPlan({ nav, onLevelChange }: { nav: PlanNav; onLeve
       </div>
 
       {showSettings && (
-        <div className="grid gap-4 rounded bg-gray-800 p-3 md:grid-cols-3">
+        <div className="card grid gap-4 md:grid-cols-3">
           <label className="text-sm">
             <span className="block text-gray-400">Sesión diaria</span>
             <select className="input w-full" value={settings.minutes} onChange={(e) => saveSettings({ ...settings, minutes: Number(e.target.value) as PlanSettings['minutes'] })}>
@@ -132,8 +133,10 @@ export default function DailyPlan({ nav, onLevelChange }: { nav: PlanNav; onLeve
             <span className="block text-gray-400">Peso de cada pilar</span>
             {(Object.keys(PILLAR_NAMES) as Pillar[]).map((p) => (
               <label key={p} className="flex items-center gap-2">
-                <span className="w-36">{PILLAR_NAMES[p]}</span>
+                <span className="w-36 shrink-0">{PILLAR_NAMES[p]}</span>
                 <input
+                  className="min-w-0 flex-1 accent-[var(--color-brand)]"
+                  aria-label={`Peso de ${PILLAR_NAMES[p]}`}
                   type="range"
                   min={0.5}
                   max={2}
@@ -141,7 +144,7 @@ export default function DailyPlan({ nav, onLevelChange }: { nav: PlanNav; onLeve
                   value={settings.weights[p]}
                   onChange={(e) => saveSettings({ ...settings, weights: { ...settings.weights, [p]: Number(e.target.value) } })}
                 />
-                <span className="w-8 text-right">{settings.weights[p]}×</span>
+                <span className="w-10 text-right tabular-nums">{settings.weights[p]}×</span>
               </label>
             ))}
           </div>
@@ -149,7 +152,7 @@ export default function DailyPlan({ nav, onLevelChange }: { nav: PlanNav; onLeve
       )}
 
       {plan.focus && (
-        <div className="rounded border border-amber-500/40 bg-amber-500/10 p-3">
+        <div className="rounded-[14px] border-l-4 border-coral bg-coral-soft p-4">
           <p className="font-semibold">Foco de hoy: {plan.focus.label.toLowerCase()}</p>
           <p className="text-sm text-gray-300">{plan.focus.detail}</p>
         </div>
@@ -158,24 +161,25 @@ export default function DailyPlan({ nav, onLevelChange }: { nav: PlanNav; onLeve
       <ol className="space-y-2">
         {plan.tasks.map((t, i) => (
           <li key={i}>
-            <button className="flex w-full items-center gap-3 rounded bg-gray-800 p-3 text-left hover:bg-gray-700" onClick={() => nav.onTask(t)}>
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gray-700 font-bold">{i + 1}</span>
+            <button className="card group flex w-full items-center gap-4 text-left transition-colors hover:bg-gray-700" onClick={() => nav.onTask(t)}>
+              <span className="figure grid h-10 w-10 shrink-0 place-items-center rounded-full bg-brand-soft text-lg text-brand-strong">{i + 1}</span>
               <span className="flex-1">
                 <span className="block font-semibold">{t.title}</span>
                 <span className="block text-sm text-gray-400">{t.reason}</span>
               </span>
-              {t.minutes > 0 && <span className="text-sm text-gray-400">{t.minutes} min</span>}
+              {t.minutes > 0 && <span className="whitespace-nowrap text-sm text-gray-400">{t.minutes} min</span>}
+              <span className="text-gray-500 transition-transform group-hover:translate-x-0.5"><Icon name="arrow" size={20} /></span>
             </button>
           </li>
         ))}
       </ol>
 
-      <section className="rounded bg-gray-800 p-3">
-        <h2 className="mb-2 font-semibold">Tu curso, adaptado</h2>
+      <section className="card">
+        <h2 className="mb-1 text-xl">Tu curso, adaptado</h2>
         <p className="mb-2 text-sm text-gray-400">El temario de tu nivel es el mismo para todos; el orden se adapta a tus partidas y a tus ajustes.</p>
-        <ul className="space-y-1">
+        <ul>
           {course.map((c) => (
-            <li key={c.item.id} className="flex flex-wrap items-center gap-2 text-sm">
+            <li key={c.item.id} className="flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-gray-700 py-2.5 text-sm first:border-0">
               <span className="font-mono text-xs text-gray-500">{c.item.id}</span>
               <span className="font-semibold">{c.item.title}</span>
               <span className="text-gray-400">— {c.reason}</span>

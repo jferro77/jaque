@@ -102,7 +102,7 @@ export default function MistakeTrainer({ gameId, onOpenGame }: { gameId?: string
 
   if (status === 'empty' || (!p && status !== 'loading'))
     return (
-      <p className="rounded bg-gray-800 p-4 text-gray-300">
+      <p className="card text-gray-300">
         {gameId ? 'Esta partida no tiene errores graves ni oportunidades perdidas tuyas.' : 'No tienes errores pendientes de repaso. ¡Buen trabajo!'}
       </p>
     )
@@ -136,7 +136,7 @@ export default function MistakeTrainer({ gameId, onOpenGame }: { gameId?: string
         onMove={onMove}
       />
       <div className="space-y-3">
-        <div className="rounded bg-gray-800 p-3">
+        <div className="card">
           <p className="flex items-center gap-2 font-semibold">
             <MoveBadge cls={p.cls} /> {CLASS_INFO[p.cls].name} en tu partida
           </p>

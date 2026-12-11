@@ -1,3 +1,4 @@
+import Icon from '../../ui/Icon'
 import { useEffect, useRef, useState } from 'react'
 import { Chess } from 'chess.js'
 import Board from '../board/Board'
@@ -74,57 +75,77 @@ export default function OpeningTrainer() {
       />
     )
 
+  const due = lines.reduce((a, l) => a + l.due, 0)
   return (
-    <div className="grid gap-6 md:grid-cols-2">
-      <section>
-        <h2 className="mb-2 text-xl font-semibold">Mi repertorio</h2>
-        {lines.length === 0 && <p className="text-gray-400">Aún no has añadido ninguna línea.</p>}
-        <div className="space-y-3">
-          {groupLines(lines).map(([title, group], gi) => (
-            <details key={gi} open={lines.length <= 12} className="rounded bg-gray-900 p-2">
-              <summary className="cursor-pointer font-semibold">
-                {title}{' '}
-                <span className="text-sm text-gray-400">
-                  ({group.length} {group.length === 1 ? 'línea' : 'líneas'}
-                  {group.some((l) => l.due > 0) ? `, ${group.reduce((a, l) => a + l.due, 0)} pendientes` : ''})
-                </span>
-              </summary>
-              <ul className="mt-2 space-y-2">
-                {group.map((l) => (
-                  <li key={l.id} className="rounded bg-gray-800 p-3">
-                    <p className="font-semibold">
-                      {l.repId ? l.name.split(' — ').slice(1).join(' — ') || l.name : l.name}{' '}
-                      <span className="text-sm text-gray-400">({l.eco})</span>
-                    </p>
-                    <p className="text-sm text-gray-400">
-                      Con {l.color === 'white' ? 'blancas' : 'negras'} · {formatLine(lineSteps(l.uci, l.color))}
-                    </p>
-                    <div className="mt-2 flex flex-wrap gap-2">
-                      <button className="btn" onClick={() => setSession({ line: l, learn: true })}>
-                        Aprender
-                      </button>
-                      <button className="btn btn-primary" onClick={() => setSession({ line: l, learn: false })}>
-                        Repasar {l.due > 0 ? `(${l.due} pendientes)` : ''}
-                      </button>
-                      <button
-                        className="btn"
-                        onClick={async () => {
-                          await db.repertoire.delete(l.id)
-                          await db.cards.where('ref').equals(l.id).delete()
-                          reload()
-                        }}
-                      >
-                        Quitar
-                      </button>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </details>
-          ))}
-        </div>
-      </section>
-      <AddLine onAdded={reload} />
+    <div className="space-y-5">
+      <div>
+        <h1 className="page-title">Aperturas</h1>
+        <p className="mt-1 text-gray-400">
+          {lines.length} {lines.length === 1 ? 'línea' : 'líneas'} en tu repertorio
+          {due > 0 ? ` · ${due} jugadas pendientes de repaso` : ' · todo al día'}
+        </p>
+      </div>
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+        <section aria-labelledby="rep-title">
+          <h2 id="rep-title" className="mb-3 text-xl">
+            Mi repertorio
+          </h2>
+          {lines.length === 0 && <p className="card text-gray-400">Aún no has añadido ninguna línea. Elige un repertorio en Inicio o añade líneas sueltas.</p>}
+          <div className="space-y-3">
+            {groupLines(lines).map(([title, group], gi) => {
+              const gDue = group.reduce((a, l) => a + l.due, 0)
+              return (
+                <details key={gi} open={lines.length <= 12} className="card group/det p-0 sm:p-0">
+                  <summary className="flex list-none items-center gap-3 p-4 [&::-webkit-details-marker]:hidden">
+                    <span className="min-w-0 flex-1">
+                      <span className="block font-display text-lg font-bold">{title}</span>
+                      <span className="text-sm text-gray-400">
+                        {group.length} {group.length === 1 ? 'línea' : 'líneas'}
+                      </span>
+                    </span>
+                    {gDue > 0 && <span className="rounded-full bg-coral-soft px-2.5 py-0.5 text-sm font-semibold text-coral">{gDue} pendientes</span>}
+                    <span className="text-gray-400 transition-transform group-open/det:rotate-90">
+                      <Icon name="arrow" size={18} />
+                    </span>
+                  </summary>
+                  <ul className="divide-y divide-gray-700 border-t border-gray-700">
+                    {group.map((l) => (
+                      <li key={l.id} className="px-4 py-3">
+                        <p className="font-semibold">
+                          {l.repId ? l.name.split(' — ').slice(1).join(' — ') || l.name : l.name}{' '}
+                          <span className="text-sm font-normal text-gray-400">{l.eco}</span>
+                        </p>
+                        <p className="text-sm text-gray-400">
+                          Con {l.color === 'white' ? 'blancas' : 'negras'} · {formatLine(lineSteps(l.uci, l.color))}
+                        </p>
+                        <div className="mt-2 flex flex-wrap gap-2">
+                          <button className={`btn ${l.due > 0 ? 'btn-primary' : ''}`} onClick={() => setSession({ line: l, learn: false })}>
+                            Repasar{l.due > 0 ? ` (${l.due})` : ''}
+                          </button>
+                          <button className="btn" onClick={() => setSession({ line: l, learn: true })}>
+                            Aprender
+                          </button>
+                          <button
+                            className="btn btn-ghost text-gray-400"
+                            onClick={async () => {
+                              await db.repertoire.delete(l.id)
+                              await db.cards.where('ref').equals(l.id).delete()
+                              reload()
+                            }}
+                          >
+                            Quitar
+                          </button>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              )
+            })}
+          </div>
+        </section>
+        <AddLine onAdded={reload} />
+      </div>
     </div>
   )
 }
@@ -154,16 +175,19 @@ function AddLine({ onAdded }: { onAdded: () => void }) {
 
   const results = q.length >= 2 ? searchOpenings(all, q, 20) : []
   return (
-    <section>
-      <h2 className="mb-2 text-xl font-semibold">Añadir una línea</h2>
+    <section className="card h-fit lg:sticky lg:top-8">
+      <h2 className="mb-1 text-xl">Añadir una línea</h2>
+      <p className="mb-3 text-sm text-gray-400">Busca cualquier apertura por nombre o código ECO.</p>
       <div className="mb-2 flex gap-2">
         <input
-          className="input flex-1"
-          placeholder="Busca por nombre o ECO (p. ej. Italian, Caro-Kann, B12)"
+          className="input min-w-0 flex-1"
+          aria-label="Buscar apertura"
+          type="search"
+          placeholder="Italian, Caro-Kann, B12…"
           value={q}
           onChange={(e) => setQ(e.target.value)}
         />
-        <select className="input" value={color} onChange={(e) => setColor(e.target.value as Color)}>
+        <select className="input" aria-label="Color" value={color} onChange={(e) => setColor(e.target.value as Color)}>
           <option value="white">Blancas</option>
           <option value="black">Negras</option>
         </select>
@@ -173,7 +197,7 @@ function AddLine({ onAdded }: { onAdded: () => void }) {
         {results.map((o) => (
           <li key={o.eco + o.name + o.pgn}>
             <button
-              className="w-full rounded bg-gray-800 p-2 text-left hover:bg-gray-700"
+              className="w-full rounded-[10px] p-2.5 text-left hover:bg-gray-700"
               onClick={async () => {
                 await db.repertoire.put({
                   id: lineId(color, o.uci),
@@ -272,15 +296,15 @@ function TrainSession({ line, learn, onExit }: { line: RepertoireLine; learn: bo
         onMove={onMove}
       />
       <div className="space-y-3">
-        <h2 className="text-xl font-semibold">{line.name}</h2>
+        <h2 className="text-xl">{line.name}</h2>
         <p className="text-sm text-gray-400">
           {learn ? 'Modo aprender: juega la jugada de la flecha.' : 'Modo repaso: recuerda tu jugada.'}
         </p>
         <p className="font-mono text-gray-200">{formatLine(steps, ply) || '—'}</p>
-        {note && (learn || done) && <p className="rounded bg-gray-800 p-3 text-sm text-gray-200">💡 {note}</p>}
+        {note && (learn || done) && <p className="card text-sm text-gray-200">💡 {note}</p>}
         {message && <p className="text-red-300">{message}</p>}
         {done && (
-          <div className="rounded bg-gray-800 p-3">
+          <div className="card">
             <p className="font-semibold text-green-400">¡Línea completada!</p>
             <p className="text-sm text-gray-300">
               Aciertos: {userCount - errors.size}/{userCount}. Los fallos volverán antes en tu repaso.

@@ -18,7 +18,7 @@ function pretty(san: string) {
 }
 
 /** Elección de repertorio dentro de las opciones del nivel: añade las líneas al entrenador de aperturas. */
-export default function RepertoireChooser({ level: initialLevel, onDone }: { level: number; onDone: () => void }) {
+export default function RepertoireChooser({ level: initialLevel, onDone, onboarding }: { level: number; onDone: () => void; onboarding?: boolean }) {
   const [level, setLevel] = useState(initialLevel)
   const [choice, setChoice] = useState<Choice>({})
   const [saved, setSaved] = useState<Choice>({})
@@ -54,13 +54,14 @@ export default function RepertoireChooser({ level: initialLevel, onDone }: { lev
     }
     await setSetting('repertoireChoice', choice)
     setSaved(choice)
+    if (onboarding) return onDone()
     setMsg('Repertorio guardado: sus líneas ya están en Aperturas para aprenderlas y repasarlas, y sus lecciones en Lecciones › Aperturas.')
   }
 
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center gap-3">
-        <h2 className="text-xl font-semibold">Tu repertorio</h2>
+        {!onboarding && <h1 className="page-title">Tu repertorio</h1>}
         <select className="input" value={level} onChange={(e) => setLevel(Number(e.target.value))}>
           {LEVELS.map((l) => (
             <option key={l.id} value={l.id}>
@@ -73,12 +74,12 @@ export default function RepertoireChooser({ level: initialLevel, onDone }: { lev
         Elige una apertura por casilla. Todas son sanas para este nivel; lo que cambia es cuál estudias, no la calidad del curso.
       </p>
       {SLOTS.map((slot) => (
-        <fieldset key={slot} className="rounded bg-gray-800 p-3">
-          <legend className="px-1 font-semibold">{SLOT_NAMES[slot]}</legend>
+        <fieldset key={slot} className="card min-w-0">
+          <legend className="mb-3 font-display text-lg font-bold">{SLOT_NAMES[slot]}</legend>
           <div className="grid gap-2 md:grid-cols-2">
             {optionsFor(level, slot).map((o) => (
-              <label key={o.id} className={`cursor-pointer rounded border p-2 ${choice[slot] === o.id ? 'border-blue-400 bg-gray-700' : 'border-gray-700'}`}>
-                <input type="radio" className="mr-2" name={slot} checked={choice[slot] === o.id} onChange={() => setChoice({ ...choice, [slot]: o.id })} />
+              <label key={o.id} className={`block cursor-pointer rounded-[12px] border-2 p-3 transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-brand ${choice[slot] === o.id ? 'border-brand bg-brand-soft' : 'border-gray-700 hover:border-gray-600'}`}>
+                <input type="radio" className="mr-2 accent-[var(--color-brand)]" name={slot} checked={choice[slot] === o.id} onChange={() => setChoice({ ...choice, [slot]: o.id })} />
                 <span className="font-semibold">{o.name}</span> <span className="text-xs text-gray-400">{o.eco}</span>
                 <p className="mt-1 font-mono text-xs text-gray-300">{pretty(o.san)}</p>
                 <p className="text-sm text-gray-300">{o.idea}</p>
@@ -93,12 +94,12 @@ export default function RepertoireChooser({ level: initialLevel, onDone }: { lev
           </div>
         </fieldset>
       ))}
-      <div className="flex gap-2">
+      <div className="flex flex-wrap gap-2">
         <button className="btn btn-primary" onClick={save}>
-          Guardar repertorio
+          {onboarding ? 'Guardar y seguir' : 'Guardar repertorio'}
         </button>
         <button className="btn" onClick={onDone}>
-          Volver
+          {onboarding ? 'Elegir más tarde' : 'Volver'}
         </button>
       </div>
       {msg && <p className="text-green-400">{msg}</p>}

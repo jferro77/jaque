@@ -6,6 +6,8 @@ import { db } from '../../lib/db'
 import { sanToSpanish } from '../../lib/openings'
 import { themeName } from '../../lib/puzzles'
 import { LESSONS } from '../../content/lessons'
+import { LEVELS } from '../../lib/levels'
+import Icon from '../../ui/Icon'
 import { XP } from '../../lib/xp'
 import { award } from '../gamification/store'
 import type { DemoStep, GuessStep, LessonStep, QuizStep } from '../../content/schema'
@@ -21,25 +23,86 @@ const PILLAR_NAMES: Record<string, string> = {
   APE: 'Aperturas',
 }
 
-export function LessonList({ onOpen }: { onOpen: (id: string) => void }) {
+export function LessonList({ onOpen, level }: { onOpen: (id: string) => void; level: number }) {
   const [done, setDone] = useState<Set<string>>(new Set())
+  const [lv, setLv] = useState(level)
+  const [pillar, setPillar] = useState<string | null>(null)
   useEffect(() => {
     db.lessons.toArray().then((ls) => setDone(new Set(ls.filter((l) => l.completedAt).map((l) => l.lessonId))))
   }, [])
+  const order = Object.keys(PILLAR_NAMES)
+  const ofLevel = LESSONS.filter((l) => l.level === lv).sort((a, b) => order.indexOf(a.pillar) - order.indexOf(b.pillar))
+  const pillars = Object.keys(PILLAR_NAMES).filter((p) => ofLevel.some((l) => l.pillar === p))
+  const shown = pillar ? ofLevel.filter((l) => l.pillar === pillar) : ofLevel
+  const doneCount = ofLevel.filter((l) => done.has(l.id)).length
+  const pct = ofLevel.length ? Math.round((doneCount / ofLevel.length) * 100) : 0
   return (
-    <ul className="grid gap-3 sm:grid-cols-2">
-      {LESSONS.map((l) => (
-        <li key={l.id}>
-          <button className="w-full rounded bg-gray-800 p-4 text-left hover:bg-gray-700" onClick={() => onOpen(l.id)}>
-            <p className="text-sm text-gray-400">
-              Nivel {l.level} · {PILLAR_NAMES[l.pillar]} {done.has(l.id) && '· ✓ completada'}
-            </p>
-            <p className="font-semibold">{l.title}</p>
-            <p className="text-sm text-gray-300">{l.summary}</p>
+    <div className="space-y-5">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 className="page-title">Lecciones</h1>
+          <p className="mt-1 text-gray-400">Explicaciones paso a paso, «adivina la jugada» y ejercicios sobre el tablero.</p>
+        </div>
+        <div className="min-w-[220px] flex-1 sm:max-w-xs">
+          <div className="flex justify-between text-sm">
+            <span className="text-gray-300">Nivel {lv} completado</span>
+            <span className="font-semibold tabular-nums">
+              {doneCount}/{ofLevel.length}
+            </span>
+          </div>
+          <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-gray-700" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Lecciones completadas del nivel">
+            <div className="h-full rounded-full bg-brand transition-[width] duration-500" style={{ width: `${pct}%` }} />
+          </div>
+        </div>
+      </div>
+      <div className="flex flex-wrap gap-2" role="group" aria-label="Nivel">
+        {LEVELS.map((l) => (
+          <button
+            key={l.id}
+            className="chip"
+            aria-pressed={lv === l.id}
+            onClick={() => {
+              setLv(l.id)
+              setPillar(null)
+            }}
+          >
+            <span className="figure">{l.id}</span> {l.name}
           </button>
-        </li>
-      ))}
-    </ul>
+        ))}
+      </div>
+      <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0" role="group" aria-label="Pilar">
+        <button className="chip shrink-0" aria-pressed={pillar === null} onClick={() => setPillar(null)}>
+          Todos <span className="text-gray-500">{ofLevel.length}</span>
+        </button>
+        {pillars.map((p) => (
+          <button key={p} className="chip shrink-0" aria-pressed={pillar === p} onClick={() => setPillar(p)}>
+            {PILLAR_NAMES[p]} <span className="opacity-60">{ofLevel.filter((l) => l.pillar === p).length}</span>
+          </button>
+        ))}
+      </div>
+      <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+        {shown.map((l, i) => {
+          const isDone = done.has(l.id)
+          return (
+            <li key={l.id}>
+              <button className="card group flex h-full w-full gap-3 text-left transition-colors hover:bg-gray-700" onClick={() => onOpen(l.id)}>
+                <span
+                  className={`figure mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full text-sm ${isDone ? 'bg-ok text-gray-900' : 'bg-brand-soft text-brand-strong'}`}
+                  aria-label={isDone ? 'Completada' : undefined}
+                >
+                  {isDone ? <Icon name="check" size={16} /> : i + 1}
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-sm text-gray-400">{PILLAR_NAMES[l.pillar]}</span>
+                  <span className="block font-semibold leading-snug">{l.title}</span>
+                  <span className="mt-1 block text-sm text-gray-300">{l.summary}</span>
+                </span>
+              </button>
+            </li>
+          )
+        })}
+      </ul>
+    </div>
   )
 }
 
@@ -88,23 +151,44 @@ export default function LessonViewer({
   const step = lesson.steps[i]
 
   return (
-    <div className="space-y-3">
-      <div className="flex items-center gap-3">
-        <button className="btn" onClick={onExit}>
-          ← Lecciones
+    <div className="space-y-4">
+      <div className="flex items-start gap-3">
+        <button className="btn btn-ghost -ml-2 px-2" onClick={onExit} aria-label="Volver a Lecciones">
+          <Icon name="back" />
         </button>
-        <h2 className="text-xl font-semibold">{lesson.title}</h2>
+        <div className="min-w-0 flex-1">
+          <p className="text-sm text-gray-400">
+            Nivel {lesson.level} · {PILLAR_NAMES[lesson.pillar]}
+          </p>
+          <h1 className="text-2xl sm:text-[28px]">{lesson.title}</h1>
+        </div>
+        <span className="mt-1 whitespace-nowrap text-sm font-semibold text-gray-400 tabular-nums">
+          {Math.min(i + 1, lesson.steps.length)}/{lesson.steps.length}
+        </span>
       </div>
-      <div className="h-2 w-full rounded bg-gray-800">
+      <div
+        className="h-2 w-full overflow-hidden rounded-full bg-gray-700"
+        role="progressbar"
+        aria-label="Progreso de la lección"
+        aria-valuemin={0}
+        aria-valuemax={lesson.steps.length}
+        aria-valuenow={Math.min(i, lesson.steps.length)}
+      >
         <div
-          className="h-2 rounded bg-green-500 transition-all"
+          className="h-full rounded-full bg-brand transition-[width] duration-500"
           style={{ width: `${(Math.min(i, lesson.steps.length) / lesson.steps.length) * 100}%` }}
         />
       </div>
 
       {finished ? (
-        <div className="space-y-3 rounded bg-gray-800 p-4">
-          <p className="text-lg font-semibold text-green-400">¡Lección completada!</p>
+        <div className="card animate-pop space-y-3">
+          <p className="flex items-center gap-3 font-display text-2xl font-extrabold">
+            <span className="grid h-11 w-11 place-items-center rounded-full bg-ok text-gray-900">
+              <Icon name="check" size={24} />
+            </span>
+            ¡Lección completada!
+          </p>
+          <p className="text-gray-400">Lo que te llevas:</p>
           <ul className="list-inside list-disc text-gray-300">
             {lesson.objectives.map((o) => (
               <li key={o}>{o}</li>
@@ -127,7 +211,7 @@ export default function LessonViewer({
           step={step}
           onDone={() => setStepDone(true)}
           footer={
-            <div className="flex gap-2">
+            <div className="flex gap-2 pt-1">
               <button className="btn" disabled={i === 0} onClick={() => (setI(i - 1), setStepDone(false))}>
                 Atrás
               </button>
@@ -153,7 +237,7 @@ function StepView({ step, onDone, footer }: { step: LessonStep; onDone: () => vo
         <Layout
           board={<Board fen={step.fen} orientation={step.orientation} arrows={step.arrows} highlights={step.highlights} />}
         >
-          <p className="whitespace-pre-line">{step.text}</p>
+          <p className="whitespace-pre-line text-[17px] leading-relaxed">{step.text}</p>
           {footer}
         </Layout>
       )
@@ -170,7 +254,7 @@ function Layout({ board, children }: { board?: React.ReactNode; children: React.
   return (
     <div className="grid gap-4 md:grid-cols-[minmax(0,520px)_1fr]">
       {board ?? <div />}
-      <div className="space-y-3">{children}</div>
+      <div className="space-y-4 md:pt-1">{children}</div>
     </div>
   )
 }
@@ -210,7 +294,7 @@ function Demo({ step, onDone, footer }: { step: DemoStep; onDone: () => void; fo
           .map((p, k) => (k % 2 === 0 ? `${k / 2 + 1}. ` : '') + sanToSpanish(p.san))
           .join(' ') || '—'}
       </p>
-      {note && <p className="rounded bg-gray-800 p-3 text-gray-200">{note}</p>}
+      {note && <p className="card text-gray-200">{note}</p>}
       <div className="flex gap-2">
         <button className="btn" disabled={n === 0} onClick={() => setN(n - 1)}>
           ◀
@@ -331,7 +415,7 @@ function Quiz({ step, onDone, footer }: { step: QuizStep; onDone: () => void; fo
           <button
             key={k}
             disabled={right}
-            className={`w-full rounded p-3 text-left ${
+            className={`w-full rounded-lg p-3 text-left ${
               picked === k ? (right ? 'bg-green-700' : 'bg-red-800') : 'bg-gray-800 hover:bg-gray-700'
             }`}
             onClick={() => {

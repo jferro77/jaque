@@ -594,3 +594,8 @@ Ideas tomadas de Aimchess, Chess.com y Lichess (implementación propia):
 Pendiente:
 - Ver la notificación del sistema en segundo plano en Android/web real (solo se probó la tarjeta en código).
 - Rival en Lichess: solo con la API pública (100 partidas); no probado con un usuario real de Lichess.
+
+## Logo nuevo (2026-12-11)
+- Caballo simpático con el bocadillo «!!» de jugada brillante, degradado cobalto con casillas y destellos
+  (`src/ui/logoArt.ts`, único origen). `Logo.tsx`, favicon, iconos PWA, iconos adaptativos y splash de Android y el
+  icono de notificación se regeneran con `node scripts/make-icons.ts && npx capacitor-assets generate --android`.

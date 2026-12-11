@@ -104,3 +104,23 @@ export function periodSummary(all: GameItem[], period: Period, now = Date.now())
     winStreak,
   }
 }
+
+/** Estadísticas de tus partidas para los logros. */
+export function gameStats(items: GameItem[]) {
+  let bestGameAccuracy = 0
+  let brilliantsTotal = 0
+  let bestUpset = 0
+  let gamesAnalyzed = 0
+  for (const { game, review } of items) {
+    if (review) {
+      const s = mySide(game, review)
+      gamesAnalyzed++
+      bestGameAccuracy = Math.max(bestGameAccuracy, Math.floor(s.accuracy))
+      brilliantsTotal += s.counts.brilliant ?? 0
+    }
+    const mine = myRating(game)
+    const theirs = opponentOf(game).rating
+    if (outcomeOf(game) === 'win' && mine && theirs) bestUpset = Math.max(bestUpset, theirs - mine)
+  }
+  return { gamesAnalyzed, bestGameAccuracy, brilliantsTotal, bestUpset }
+}

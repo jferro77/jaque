@@ -6,7 +6,7 @@ import type { RunMode } from './rush.ts'
  * query (`/?v=lessons&id=N1-TAC-03`), así la página es siempre `/` (Cloudflare, Capacitor y las URL de
  * vuelta de Supabase/Lichess no cambian) y el historial del navegador y el botón atrás funcionan.
  */
-export type ReviewTab = 'games' | 'report' | 'tree'
+export type ReviewTab = 'games' | 'report' | 'tree' | 'scout'
 
 export type View =
   | { name: 'home' }
@@ -15,7 +15,7 @@ export type View =
   | { name: 'lessons'; lessonId?: string }
   | { name: 'analysis' }
   | { name: 'account' }
-  | { name: 'review'; tab?: ReviewTab; gameId?: string; ply?: number }
+  | { name: 'review'; tab?: ReviewTab; gameId?: string; ply?: number; rival?: string; site?: 'lichess' | 'chesscom' }
   | { name: 'mistakes'; gameId?: string }
   | { name: 'play'; fen: string; color: Color; back: View }
   | { name: 'placement' }
@@ -25,7 +25,7 @@ export type View =
   | { name: 'run'; mode?: RunMode }
 
 const SIMPLE = ['home', 'openings', 'analysis', 'account', 'placement', 'repertoire', 'progress', 'daily'] as const
-const TABS: ReviewTab[] = ['games', 'report', 'tree']
+const TABS: ReviewTab[] = ['games', 'report', 'tree', 'scout']
 const RUN_MODES: RunMode[] = ['rush3', 'rush5', 'survival', 'streak']
 
 /** Query de una pantalla (sin `?`; vacía para Inicio). */
@@ -45,6 +45,8 @@ export function viewToSearch(v: View): string {
       if (v.gameId) p.set('partida', v.gameId)
       if (v.ply !== undefined) p.set('jugada', String(v.ply))
       if (v.tab && v.tab !== 'games' && !v.gameId) p.set('pestana', v.tab)
+      if (v.rival) p.set('rival', v.rival)
+      if (v.site) p.set('sitio', v.site)
       break
     case 'mistakes':
       if (v.gameId) p.set('partida', v.gameId)
@@ -80,6 +82,8 @@ export function viewFromSearch(search: string): View {
         gameId: opt('partida'),
         ply: p.has('jugada') && Number.isInteger(ply) && ply >= 0 ? ply : undefined,
         tab: tab && TABS.includes(tab) ? tab : undefined,
+        ...(p.get('rival') ? { rival: p.get('rival')! } : {}),
+        ...(p.get('sitio') === 'lichess' || p.get('sitio') === 'chesscom' ? { site: p.get('sitio') as 'lichess' | 'chesscom' } : {}),
       }
     }
     case 'mistakes':

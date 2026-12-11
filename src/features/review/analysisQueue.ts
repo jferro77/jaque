@@ -17,6 +17,8 @@ import { createEngine, type Engine } from '../engine/engine'
  */
 
 export const REVIEWS_EVENT = 'jaque:reviews'
+/** Una partida acaba de analizarse (detail: id de la partida). */
+export const ANALYZED_EVENT = 'jaque:analyzed'
 
 export interface AnalysisSettings {
   /** Máximo de partidas (las más recientes) que se analizan. */
@@ -97,6 +99,7 @@ export async function runAnalysis(ids?: string[]) {
       })
       await saveReview(g.id, review)
       set({ done: state.done + 1 })
+      window.dispatchEvent(new CustomEvent<string>(ANALYZED_EVENT, { detail: g.id }))
       window.dispatchEvent(new Event(REVIEWS_EVENT))
     }
   } catch (e) {

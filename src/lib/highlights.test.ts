@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { outcomeOf, periodSummary, type GameItem } from './highlights'
+import { gameStats, outcomeOf, periodSummary, type GameItem } from './highlights'
 import type { GameReview, MoveClass, PlayerSummary } from './review'
 import type { ImportedGame } from './types'
 
@@ -52,5 +52,17 @@ describe('periodSummary', () => {
   it('resultado desde el punto de vista del jugador', () => {
     expect(outcomeOf({ ...game('z', 0, '0-1'), userColor: 'black' })).toBe('win')
     expect(outcomeOf(game('z', 0, '*'))).toBe('unknown')
+  })
+})
+
+describe('gameStats', () => {
+  it('estadísticas para los logros', () => {
+    const won = { ...game('w', 1, '1-0', 1800), whiteRating: 1500 }
+    expect(gameStats([item(won, side(91.7, 2)), item(game('l', 1, '0-1', 2000), side(60, 1)), item(game('n', 1, '1-0'))])).toEqual({
+      gamesAnalyzed: 2,
+      bestGameAccuracy: 91,
+      brilliantsTotal: 3,
+      bestUpset: 300,
+    })
   })
 })

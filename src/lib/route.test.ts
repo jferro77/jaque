@@ -36,3 +36,10 @@ describe('rutas', () => {
     expect(urlFor({ name: 'home' }, { pathname: '/', hash: '' })).toBe('/')
   })
 })
+
+describe('rutas del rival', () => {
+  it('rival y sitio en la pestaña de estudio', () => {
+    const v: View = { name: 'review', tab: 'scout', rival: 'Magnus', site: 'lichess' }
+    expect(viewFromSearch(viewToSearch(v))).toEqual({ ...v, gameId: undefined, ply: undefined })
+  })
+})

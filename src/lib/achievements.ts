@@ -14,6 +14,12 @@ export interface GamiStats {
   bestStreakRun: number
   puzzleRating: number
   freezesUsed: number
+  /** De tus partidas reales (Lichess/Chess.com) analizadas. */
+  gamesAnalyzed: number
+  bestGameAccuracy: number
+  brilliantsTotal: number
+  /** Mayor diferencia de rating en una victoria contra alguien más fuerte (0 si ninguna). */
+  bestUpset: number
 }
 
 export interface Achievement {
@@ -94,6 +100,24 @@ export const ACHIEVEMENTS: Achievement[] = [
     [1200, 'Club', 'Rating de puzzles 1200.'],
     [1600, 'Fuerte', 'Rating de puzzles 1600.'],
     [2000, 'Experto', 'Rating de puzzles 2000.'],
+  ]),
+  ...tiers('games', '📊', 'gamesAnalyzed', [
+    [1, 'Primera revisión', 'Analiza tu primera partida.'],
+    [25, 'Autocrítico', 'Analiza 25 partidas tuyas.'],
+    [100, 'Archivo personal', 'Analiza 100 partidas tuyas.'],
+  ]),
+  ...tiers('accuracy', '🎯', 'bestGameAccuracy', [
+    [85, 'Juego limpio', 'Una partida con un 85 % de precisión.'],
+    [92, 'Quirúrgico', 'Una partida con un 92 % de precisión.'],
+    [97, 'Como un motor', 'Una partida con un 97 % de precisión.'],
+  ]),
+  ...tiers('brilliant', '‼️', 'brilliantsTotal', [
+    [1, 'Brillante', 'Haz tu primera jugada brillante en una partida.'],
+    [10, 'Artista', 'Suma 10 jugadas brillantes en tus partidas.'],
+  ]),
+  ...tiers('upset', '🏆', 'bestUpset', [
+    [100, 'David contra Goliat', 'Gana a alguien con 100 puntos más que tú.'],
+    [300, 'Matagigantes', 'Gana a alguien con 300 puntos más que tú.'],
   ]),
   { id: 'freeze-1', icon: '🧊', name: 'Salvado por el hielo', description: 'Un congelador salvó tu racha.', stat: 'freezesUsed', goal: 1 },
 ]

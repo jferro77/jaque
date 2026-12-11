@@ -145,6 +145,7 @@ describe('logros', () => {
   const zero: GamiStats = {
     totalXp: 0, longestStreak: 0, puzzlesSolved: 0, lessonsCompleted: 0, dailyPuzzles: 0, goalDays: 0, openingLines: 0,
     mistakesFixed: 0, bestRush: 0, bestSurvival: 0, bestStreakRun: 0, puzzleRating: 0, freezesUsed: 0,
+    gamesAnalyzed: 0, bestGameAccuracy: 0, brilliantsTotal: 0, bestUpset: 0,
   }
   it('ids únicos y desbloqueo por umbral', () => {
     expect(new Set(ACHIEVEMENTS.map((a) => a.id)).size).toBe(ACHIEVEMENTS.length)

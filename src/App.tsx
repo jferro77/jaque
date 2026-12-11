@@ -21,6 +21,7 @@ import { startGamesRefresh } from './features/account/links'
 import LevelCard from './features/home/LevelCard'
 import RecentGames from './features/home/RecentGames'
 import SuccessDialog from './ui/SuccessDialog'
+import AnalyzedToast from './features/review/AnalyzedToast'
 import { isOnboarded } from './features/onboarding/state'
 
 // Pantallas menos usadas o pesadas (motor, informes): se descargan al abrirlas.
@@ -61,6 +62,8 @@ function viewFor(go: string | null): View | null {
   if (go === 'daily') return { name: 'daily' }
   if (go === 'review') return { name: 'puzzles', review: true }
   if (go === 'home') return { name: 'home' }
+  if (go === 'games') return { name: 'review' }
+  if (go?.startsWith('game:')) return { name: 'review', gameId: go.slice(5) }
   return null
 }
 
@@ -316,10 +319,13 @@ export default function App() {
               onRetry={(gameId) => go({ name: 'mistakes', gameId })}
               onPlay={(fen, color, ply) => go({ name: 'play', fen, color, back: { ...view, ply } })}
               onPractice={practice}
+              onScout={(rival, site) => go({ name: 'review', tab: 'scout', rival, site })}
             />
           ) : (
             <ReviewPage
               tab={view.tab ?? 'games'}
+              rival={view.rival}
+              site={view.site}
               setTab={(tab) => setView({ name: 'review', tab }, true)}
               level={level}
               nav={{
@@ -398,6 +404,7 @@ export default function App() {
       )}
       <Toasts />
       <SuccessDialog onNavigate={(v) => go(v)} />
+      <AnalyzedToast onOpen={(gameId) => go(gameId ? { name: 'review', gameId } : { name: 'review' })} />
     </div>
   )
 }

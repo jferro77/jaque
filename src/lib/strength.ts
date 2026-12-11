@@ -113,3 +113,24 @@ export function estimateStrength(input: { links: LinkedAccount[]; games: GamePer
     fromGames: parts.some((p) => p.kind !== 'puzzles'),
   }
 }
+
+export interface StrengthPoint {
+  at: number
+  rating: number
+  /** Partidas que entran en la media de ese punto. */
+  games: number
+}
+
+/**
+ * Evolución del nivel en partidas: tras cada partida analizada, la media recortada de las últimas `window`
+ * (desde la tercera, para no dibujar ruido). Puntos en orden cronológico.
+ */
+export function strengthHistory(games: GamePerformance[], window = 10): StrengthPoint[] {
+  const sorted = [...games].sort((a, b) => a.playedAt - b.playedAt)
+  const out: StrengthPoint[] = []
+  for (let i = 2; i < sorted.length; i++) {
+    const w = sorted.slice(Math.max(0, i + 1 - window), i + 1)
+    out.push({ at: sorted[i].playedAt, rating: round10(trimmedMean(w.map((g) => g.performance))), games: w.length })
+  }
+  return out
+}

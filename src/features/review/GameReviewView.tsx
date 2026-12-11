@@ -7,6 +7,8 @@ import { sanToSpanish } from '../../lib/openings'
 import { themeName, THEME_NAMES } from '../../lib/puzzles'
 import { CLASS_INFO, CLASS_ORDER, ERROR_CLASSES, type GameReview } from '../../lib/review'
 import { formatEval } from '../../lib/uci'
+import { summarizeGame, type GameSummary, type MomentKind } from '../../lib/gameSummary'
+import Icon, { type IconName } from '../../ui/Icon'
 import EvalGraph from './EvalGraph'
 import MoveBadge from './MoveBadge'
 import { REVIEWS_EVENT, runAnalysis, useQueue } from './analysisQueue'
@@ -16,6 +18,7 @@ export interface ReviewNav {
   onRetry: (gameId: string) => void
   onPlay: (fen: string, color: 'white' | 'black', ply: number) => void
   onPractice: (theme: string) => void
+  onScout: (rival: string, site: 'lichess' | 'chesscom') => void
 }
 
 const pad = (n: number) => String(Math.floor(n)).padStart(2, '0')
@@ -107,6 +110,9 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
       <div className="space-y-3">
         <div className="flex flex-wrap items-center gap-2">
           <button className="btn" onClick={nav.onBack}>← Partidas</button>
+          <button className="btn btn-ghost" onClick={() => nav.onScout(userIsWhite ? game.black : game.white, game.source)}>
+            Estudiar a {userIsWhite ? game.black : game.white}
+          </button>
           <span className="text-sm text-gray-400">
             {new Date(game.playedAt).toLocaleDateString('es')} · {game.speed} · {game.opening ?? 'Apertura desconocida'} · {game.result}
           </span>
@@ -127,6 +133,7 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
 
         {review && (
           <>
+            <CoachCard summary={summarizeGame(game, review, sanToSpanish)} current={ply} onGo={go} />
             <Summary review={review} game={game} />
             <EvalGraph moves={review.moves} current={ply} onSelect={go} />
 
@@ -291,5 +298,47 @@ function Acc({ name, s, me }: { name: string; s: GameReview['white']; me: boolea
       <p className={`truncate text-sm ${me ? 'font-semibold' : 'text-gray-300'}`}>{name}</p>
       <p className="text-3xl font-bold">{s.accuracy.toFixed(1)}</p>
     </div>
+  )
+}
+
+const MOMENT: Record<MomentKind, { icon: IconName; cls: string }> = {
+  best: { icon: 'star', cls: 'bg-ok/20 text-ok' },
+  turn: { icon: 'refresh', cls: 'bg-brand-soft text-brand-strong' },
+  worst: { icon: 'target', cls: 'bg-coral/20 text-coral' },
+}
+
+/** Resumen de entrenador: titular, cómo jugaste y los tres momentos clave (cada uno lleva a su jugada). */
+function CoachCard({ summary, current, onGo }: { summary: GameSummary; current: number; onGo: (ply: number) => void }) {
+  return (
+    <section className="card space-y-3" aria-labelledby="coach-title">
+      <div>
+        <p className="eyebrow">Resumen de la partida</p>
+        <h2 id="coach-title" className="text-2xl font-extrabold">
+          {summary.headline}
+        </h2>
+        <p className="mt-1 text-sm text-gray-300">{summary.sentences.join(' ')}</p>
+      </div>
+      {summary.moments.length > 0 && (
+        <ol className="grid gap-2">
+          {summary.moments.map((m) => (
+            <li key={m.ply}>
+              <button
+                className={`flex w-full items-center gap-3 rounded-[12px] p-2.5 text-left transition-colors ${current === m.ply ? 'bg-gray-600' : 'bg-gray-900 hover:bg-gray-700'}`}
+                onClick={() => onGo(m.ply)}
+              >
+                <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-full ${MOMENT[m.kind].cls}`}>
+                  <Icon name={MOMENT[m.kind].icon} size={18} />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-sm font-semibold">{m.title}</span>
+                  <span className="block text-sm text-gray-400">{m.text}</span>
+                </span>
+                <Icon name="arrow" size={16} />
+              </button>
+            </li>
+          ))}
+        </ol>
+      )}
+    </section>
   )
 }

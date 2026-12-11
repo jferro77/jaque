@@ -12,6 +12,7 @@ import InsightsView, { type InsightsNav } from './InsightsView'
 import GameRow from './GameRow'
 import Highlights from './Highlights'
 import ConnectAccounts from '../home/ConnectAccounts'
+import ScoutView from './ScoutView'
 import { GAMES_EVENT, refreshLinkedGames } from '../account/links'
 import Icon from '../../ui/Icon'
 
@@ -24,7 +25,11 @@ export default function ReviewPage({
   setTab,
   level,
   nav,
+  rival,
+  site,
 }: {
+  rival?: string
+  site?: 'lichess' | 'chesscom'
   tab: ReviewTab
   setTab: (t: ReviewTab) => void
   level: number
@@ -71,6 +76,7 @@ export default function ReviewPage({
     ['games', 'Partidas'],
     ['report', 'Tus puntos débiles'],
     ['tree', 'Tus aperturas'],
+    ['scout', 'Estudia a un rival'],
   ]
 
   return (
@@ -113,7 +119,7 @@ export default function ReviewPage({
         ))}
       </div>
 
-      {games.length === 0 ? (
+      {tab === 'scout' ? null : games.length === 0 ? (
         <div className="card border-2 border-dashed border-brand/40">
           <ConnectAccounts />
         </div>
@@ -196,6 +202,7 @@ export default function ReviewPage({
       )}
       {tab === 'report' && <InsightsView report={report} level={level} nav={nav} />}
       {tab === 'tree' && <OpeningTree games={games} />}
+      {tab === 'scout' && <ScoutView rival={rival} site={site} onOpenGame={(id) => nav.onOpenGame(id)} />}
     </div>
   )
 }

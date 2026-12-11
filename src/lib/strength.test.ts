@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { LinkedAccount } from './db'
 import { DEFAULT_GLICKO } from './glicko'
-import { estimateStrength, trimmedMean } from './strength'
+import { estimateStrength, strengthHistory, trimmedMean } from './strength'
 
 const chesscom = (rating: number, games: number): LinkedAccount => ({ id: 'chesscom', username: 'yo', ratings: { rapid: { rating, games } }, updatedAt: 0 })
 const lichess = (rating: number, games: number): LinkedAccount => ({ id: 'lichess', username: 'yo', ratings: { blitz: { rating, games } }, updatedAt: 0 })
@@ -46,5 +46,20 @@ describe('trimmedMean', () => {
   it('quita los extremos con 5 o más valores', () => {
     expect(trimmedMean([1, 2, 3])).toBe(2)
     expect(trimmedMean([0, 10, 10, 10, 10, 10, 10, 10, 10, 1000])).toBe(10)
+  })
+})
+
+describe('strengthHistory', () => {
+  it('media móvil desde la tercera partida, en orden cronológico', () => {
+    const h = strengthHistory([
+      { performance: 1300, playedAt: 3 },
+      { performance: 1000, playedAt: 1 },
+      { performance: 1100, playedAt: 2 },
+      { performance: 1600, playedAt: 4 },
+    ], 3)
+    expect(h).toEqual([
+      { at: 3, rating: 1130, games: 3 },
+      { at: 4, rating: 1330, games: 3 },
+    ])
   })
 })

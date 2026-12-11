@@ -1,7 +1,7 @@
 import { db, getProfile, getSetting } from '../../lib/db'
 import { mySide } from '../../lib/highlights'
 import { LEVELS, levelForPuzzleRating } from '../../lib/levels'
-import { estimateStrength, type Strength } from '../../lib/strength'
+import { estimateStrength, type GamePerformance, type Strength } from '../../lib/strength'
 
 export interface PlacementResult {
   rating: number
@@ -11,15 +11,20 @@ export interface PlacementResult {
 
 export type LevelSource = 'elegido' | 'partidas' | 'test' | 'puzzles'
 
-/** Fuerza estimada con todo lo que hay en el dispositivo: cuentas, partidas analizadas y puzzles. */
-export async function loadStrength(): Promise<Strength | null> {
-  const [links, games, reviews, profile] = await Promise.all([db.links.toArray(), db.games.toArray(), db.reviews.toArray(), getProfile()])
+/** Rendimiento de cada partida analizada (tus jugadas), para el nivel y su evolución. */
+export async function loadGamePerformances(): Promise<GamePerformance[]> {
+  const [games, reviews] = await Promise.all([db.games.toArray(), db.reviews.toArray()])
   const byId = new Map(games.map((g) => [g.id, g]))
-  const perfs = reviews.flatMap((r) => {
+  return reviews.flatMap((r) => {
     const g = byId.get(r.gameId)
     return g ? [{ performance: mySide(g, r).performance, playedAt: g.playedAt }] : []
   })
-  return estimateStrength({ links, games: perfs, puzzle: profile.puzzle })
+}
+
+/** Fuerza estimada con todo lo que hay en el dispositivo: cuentas, partidas analizadas y puzzles. */
+export async function loadStrength(): Promise<Strength | null> {
+  const [links, games, profile] = await Promise.all([db.links.toArray(), loadGamePerformances(), getProfile()])
+  return estimateStrength({ links, games, puzzle: profile.puzzle })
 }
 
 /**

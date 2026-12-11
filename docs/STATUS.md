@@ -573,3 +573,24 @@ Hecho:
 Pendiente:
 - Probar la ventana de inicio de sesión con una cuenta real y conectar Lichess desde Inicio en la web publicada.
 - Calibrar la escala de Lichess (−300) y del rendimiento por precisión con datos reales.
+
+## Resumen de partida, avisos, evolución del nivel y estudio del rival (2026-12-11)
+Ideas tomadas de Aimchess, Chess.com y Lichess (implementación propia):
+- **Resumen al revisar una partida** (`lib/gameSummary.ts`, con tests; `CoachCard` en `GameReviewView`): titular
+  («¡Partidaza!», «Victoria con apuros»…), frases por fases y hasta 3 momentos clave (tu mejor jugada, tu momento
+  difícil y el giro de la partida), cada uno lleva a esa jugada.
+- **Aviso al terminar un análisis** (`features/review/AnalyzedToast.tsx`, evento `jaque:analyzed`): tarjeta con «Ver»
+  (agrupa las que acaban seguidas) y notificación del sistema si la app está en segundo plano y hay permiso.
+  `?go=games` y `?go=game:<id>` abren Partidas o esa partida.
+- **Evolución del nivel** (`strengthHistory`, `features/home/LevelChart.tsx`): media móvil de 10 partidas, una partida
+  por punto, guía al pasar el dedo y tabla «Ver los datos». **Objetivo de rating** en la tarjeta de nivel (`ratingGoal`).
+- **Logros por tus partidas**: partidas analizadas, precisión 85/92/97 %, brillantes y ganar a alguien +100/+300.
+  Se comprueban al terminar análisis (`announceAchievements`).
+- **Estudia a un rival** (pestaña de Partidas, `lib/scout.ts` con tests, `ScoutView.tsx`): sus aperturas por color con
+  puntuación, primera jugada, respuesta a 1.e4/1.d4, consejos y vuestro historial. Botón «Estudiar a X» en cada
+  partida. Agrupa los nombres largos de Chess.com por familia (`familyOf`).
+- 135 tests; lint sin avisos nuevos; build OK. Probado en el navegador: gráfica, objetivo, resumen y rival (Chess.com).
+
+Pendiente:
+- Ver la notificación del sistema en segundo plano en Android/web real (solo se probó la tarjeta en código).
+- Rival en Lichess: solo con la API pública (100 partidas); no probado con un usuario real de Lichess.

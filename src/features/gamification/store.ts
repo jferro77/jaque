@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { gameStats } from '../../lib/highlights'
 import { newlyUnlocked, type Achievement, type GamiStats } from '../../lib/achievements'
 import { db, getProfile, getSetting, setSetting } from '../../lib/db'
 import { bestScores, type RunMode, type RunRecord, type RunState } from '../../lib/rush'
@@ -61,7 +62,7 @@ function ensureBackfill(): Promise<void> {
 export async function loadGami(now = new Date()): Promise<GamiData> {
   await ensureBackfill()
   const today = dayKey(now)
-  const [events, runs, ach, goal, profile, solved, lessons] = await Promise.all([
+  const [events, runs, ach, goal, profile, solved, lessons, games, reviews] = await Promise.all([
     db.xp.toArray(),
     db.runs.toArray(),
     db.achievements.toArray(),
@@ -69,7 +70,10 @@ export async function loadGami(now = new Date()): Promise<GamiData> {
     getProfile(),
     db.puzzleAttempts.filter((a) => a.solved).count(),
     db.lessons.filter((l) => !!l.completedAt).count(),
+    db.games.toArray(),
+    db.reviews.toArray(),
   ])
+  const reviewById = new Map(reviews.map((r) => [r.gameId, r]))
   const xp = xpSummary(events, goal, today)
   const streak = computeStreak(
     events.map((e) => e.day),
@@ -92,6 +96,7 @@ export async function loadGami(now = new Date()): Promise<GamiData> {
     bestStreakRun: best.streak,
     puzzleRating: profile.puzzle.rd < 110 ? Math.round(profile.puzzle.rating) : 0,
     freezesUsed: streak.frozenDays.length,
+    ...gameStats(games.map((game) => ({ game, review: reviewById.get(game.id) }))),
   }
   return {
     events,
@@ -114,6 +119,14 @@ async function checkAchievements(): Promise<Achievement[]> {
   const at = Date.now()
   if (fresh.length) await db.achievements.bulkPut(fresh.map((a) => ({ id: a.id, at })))
   return fresh
+}
+
+/** Comprueba logros sin dar XP (p. ej. tras analizar partidas) y avisa si hay alguno nuevo. */
+export async function announceAchievements() {
+  const achievements = await checkAchievements()
+  if (!achievements.length) return
+  const detail: XpAward = { amount: 0, source: 'review', goalReached: false, achievements }
+  window.dispatchEvent(new CustomEvent(XP_EVENT, { detail }))
 }
 
 /** Da XP por una actividad, comprueba logros y avisa a la interfaz y a los recordatorios. */

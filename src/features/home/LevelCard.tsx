@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react'
-import type { Strength } from '../../lib/strength'
+import { getSetting, setSetting } from '../../lib/db'
+import { strengthHistory, type Strength, type StrengthPoint } from '../../lib/strength'
+import LevelChart from './LevelChart'
 import Icon from '../../ui/Icon'
 import { GAMES_EVENT } from '../account/links'
 import { SYNCED_EVENT } from '../account/syncStore'
-import { loadStrength } from '../plan/level'
+import { loadGamePerformances, loadStrength } from '../plan/level'
 import { REVIEWS_EVENT } from '../review/analysisQueue'
 
 const CONFIDENCE: Record<Strength['confidence'], string> = {
@@ -16,9 +18,16 @@ const CONFIDENCE: Record<Strength['confidence'], string> = {
 export default function LevelCard({ onPlacement }: { onPlacement: () => void }) {
   const [s, setS] = useState<Strength | null | undefined>(undefined)
   const [open, setOpen] = useState(false)
+  const [history, setHistory] = useState<StrengthPoint[]>([])
+  const [goal, setGoal] = useState<number | null>(null)
+  const [editGoal, setEditGoal] = useState(false)
 
   useEffect(() => {
-    const load = () => loadStrength().then(setS)
+    const load = () => {
+      loadStrength().then(setS)
+      loadGamePerformances().then((g) => setHistory(strengthHistory(g)))
+      getSetting<number | null>('ratingGoal', null).then(setGoal)
+    }
     load()
     const evs = [GAMES_EVENT, REVIEWS_EVENT, SYNCED_EVENT]
     evs.forEach((e) => window.addEventListener(e, load))
@@ -59,6 +68,12 @@ export default function LevelCard({ onPlacement }: { onPlacement: () => void }) 
         </span>
         <span className="block text-sm text-gray-400">{CONFIDENCE[s.confidence]}</span>
       </p>
+      {history.length >= 3 && <LevelChart points={history} />}
+      <GoalBox rating={s.rating} goal={goal} editing={editGoal} onEdit={setEditGoal} onSave={async (g) => {
+        await setSetting('ratingGoal', g)
+        setGoal(g)
+        setEditGoal(false)
+      }} />
       <button className="flex w-full items-center justify-between text-sm font-semibold text-brand" aria-expanded={open} onClick={() => setOpen(!open)}>
         ¿De dónde sale?
         <span className={`transition-transform ${open ? 'rotate-90' : ''}`}>
@@ -83,5 +98,59 @@ export default function LevelCard({ onPlacement }: { onPlacement: () => void }) 
         </ul>
       )}
     </section>
+  )
+}
+
+/** Objetivo de rating: cuánto falta y una barra desde 400 puntos por debajo del objetivo. */
+function GoalBox({
+  rating,
+  goal,
+  editing,
+  onEdit,
+  onSave,
+}: {
+  rating: number
+  goal: number | null
+  editing: boolean
+  onEdit: (v: boolean) => void
+  onSave: (g: number | null) => void
+}) {
+  const base = Math.ceil(rating / 100) * 100
+  if (editing)
+    return (
+      <div className="space-y-2 rounded-[12px] bg-gray-900 p-3">
+        <p className="text-sm font-semibold">¿A qué nivel quieres llegar?</p>
+        <div className="flex flex-wrap gap-2">
+          {[100, 200, 300, 500].map((d) => (
+            <button key={d} className="chip" onClick={() => onSave(base + d)}>
+              {base + d}
+            </button>
+          ))}
+          {goal && (
+            <button className="chip" onClick={() => onSave(null)}>
+              Quitar objetivo
+            </button>
+          )}
+        </div>
+      </div>
+    )
+  if (!goal)
+    return (
+      <button className="btn w-full" onClick={() => onEdit(true)}>
+        Ponerte un objetivo
+      </button>
+    )
+  const left = goal - rating
+  const pct = Math.max(0, Math.min(100, ((rating - (goal - 400)) / 400) * 100))
+  return (
+    <button className="block w-full rounded-[12px] bg-gray-900 p-3 text-left hover:bg-gray-700" onClick={() => onEdit(true)} aria-label={`Objetivo ${goal}. Cambiar`}>
+      <span className="flex justify-between text-sm">
+        <span className="font-semibold">Objetivo: {goal}</span>
+        <span className="text-gray-400">{left > 0 ? `te faltan ${left}` : '¡conseguido!'}</span>
+      </span>
+      <span className="mt-1.5 block h-2 overflow-hidden rounded-full bg-gray-700">
+        <span className={`block h-full rounded-full ${left > 0 ? 'bg-brand' : 'bg-ok'}`} style={{ width: `${left > 0 ? pct : 100}%` }} />
+      </span>
+    </button>
   )
 }

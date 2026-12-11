@@ -39,3 +39,20 @@ describe('repertorios', () => {
       for (const s of ['white', 'vsE4', 'vsD4']) expect(REPERTOIRES.some((o) => o.level === l && o.slot === s)).toBe(true)
   })
 })
+
+describe('repertorios en el entrenador', () => {
+  it('cada línea de cada repertorio se carga como línea del entrenador y acaba en jugada del alumno', async () => {
+    const { lineSteps } = await import('./openings')
+    const { sanLineToUci } = await import('./chess')
+    const { SLOT_COLOR } = await import('../content/repertoires')
+    let n = 0
+    for (const o of REPERTOIRES)
+      for (const l of o.lines) {
+        const steps = lineSteps(sanLineToUci(new Chess().fen(), l.san.split(' ')), SLOT_COLOR[o.slot])
+        expect(steps.at(-1)?.byUser, `${o.id}/${l.name}`).toBe(true)
+        n++
+      }
+    expect(REPERTOIRES.length).toBe(30)
+    expect(n).toBeGreaterThan(500)
+  })
+})

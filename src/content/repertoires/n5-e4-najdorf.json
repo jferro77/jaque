@@ -1,0 +1,110 @@
+{
+ "id": "n5-e4-najdorf",
+ "level": 5,
+ "slot": "vsE4",
+ "name": "Siciliana Najdorf",
+ "eco": "B90",
+ "idea": "Ataque Inglés y 6.Ag5: teoría afilada con …a6, …e5 o …e6.",
+ "lines": [
+  {
+   "name": "Principal: Ataque Inglés",
+   "san": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 e5 Nb3 Be6 f3 Be7 Qd2 O-O O-O-O Nbd7 g4 b5 g5 b4 Ne2 Ne8 f4 a5",
+   "note": "…e5 gana espacio en el centro y deja d5 como casilla clave. Contra el enroque largo, …b5–b4 y …a5: quien ataque primero suele ganar."
+  },
+  {
+   "name": "7.Cf3",
+   "san": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 e5 Nf3 Be7 Bc4 O-O O-O Be6"
+  },
+  {
+   "name": "6.Ag5",
+   "san": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bg5 e6 f4 Be7 Qf3 Qc7 O-O-O Nbd7 g4 b5 Bxf6 Nxf6 g5 Nd7 f5 Nc5",
+   "note": "Contra 6.Ag5, …e6 sólido y contraataque con …b5 y …Cc5."
+  },
+  {
+   "name": "6.Ag5 7.Df3",
+   "san": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bg5 e6 Qf3 Nbd7 O-O-O Qc7 Qg3 b5"
+  },
+  {
+   "name": "6.Ae2",
+   "san": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be2 e5 Nb3 Be7 O-O O-O Be3 Be6 Qd2 Nbd7 a4 Rc8",
+   "note": "Contra el plan clásico, …e5, …Ae6 y presión por la columna c."
+  },
+  {
+   "name": "6.Ac4",
+   "san": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bc4 e6 Bb3 b5 O-O Be7 Qf3 Qc7 Qg3 O-O Bh6 Ne8",
+   "note": "Contra Ac4, …e6 cierra la diagonal y …b5 molesta al alfil."
+  },
+  {
+   "name": "6.h3",
+   "san": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 h3 e5 Nde2 h5 g3 Be7 Bg2 Nbd7"
+  },
+  {
+   "name": "6.f3",
+   "san": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 f3 e5 Nb3 Be6 Be3 Be7 Qd2 O-O O-O-O Nbd7"
+  },
+  {
+   "name": "6.g3",
+   "san": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 g3 e5 Nde2 Be7 Bg2 O-O O-O b5"
+  },
+  {
+   "name": "6.a4",
+   "san": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 a4 e5 Nf3 Be7 Bc4 O-O O-O Be6"
+  },
+  {
+   "name": "6.f4",
+   "san": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 f4 e5 Nf3 Nbd7 a4 Be7 Bd3 O-O O-O exf4"
+  },
+  {
+   "name": "5.f3",
+   "san": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 f3 e5 Bb5+ Bd7 Bxd7+ Qxd7 Nf5 d5"
+  },
+  {
+   "name": "3.Ab5+",
+   "san": "e4 c5 Nf3 d6 Bb5+ Bd7 Bxd7+ Qxd7 c4 Nc6 Nc3 Nf6 O-O g6 d4 cxd4 Nxd4 Bg7",
+   "note": "Cambia alfiles y fianchetto: el negro no tiene problemas en esta estructura Maroczy."
+  },
+  {
+   "name": "3.Ab5+ 5.O-O",
+   "san": "e4 c5 Nf3 d6 Bb5+ Bd7 Bxd7+ Qxd7 O-O Nf6 Qe2 Nc6 c3 e6 d4 cxd4 cxd4 d5"
+  },
+  {
+   "name": "4.Dxd4",
+   "san": "e4 c5 Nf3 d6 d4 cxd4 Qxd4 Nc6 Bb5 Bd7 Bxc6 Bxc6 Nc3 Nf6 Bg5 e6 O-O-O Be7",
+   "note": "La dama blanca sale pronto: …Cc6 gana tiempo y la pareja de alfiles compensa."
+  },
+  {
+   "name": "3.c3",
+   "san": "e4 c5 Nf3 d6 c3 Nf6 Be2 Nbd7 d3 g6 O-O Bg7"
+  },
+  {
+   "name": "2.c3: Alapin",
+   "san": "e4 c5 c3 Nf6 e5 Nd5 d4 cxd4 Nf3 Nc6 cxd4 d6 Bc4 Nb6 Bb5 dxe5 Nxe5 Bd7 Nxd7 Qxd7",
+   "note": "Contra la Alapin, …Cf6 ataca e4 enseguida; tras e5, el caballo va a d5 y b6."
+  },
+  {
+   "name": "2.d4 3.c3",
+   "san": "e4 c5 d4 cxd4 c3 Nf6 e5 Nd5 Nf3 Nc6 cxd4 d6 Bc4 Nb6 Bb5 dxe5 Nxe5 Bd7 Nxd7 Qxd7",
+   "note": "Contra el Smith-Morra, …Cf6 transpone a la Alapin y evita el gambito."
+  },
+  {
+   "name": "2.Cc3",
+   "san": "e4 c5 Nc3 d6 Nf3 Nf6 d4 cxd4 Nxd4 a6"
+  },
+  {
+   "name": "2.Cc3 3.f4: Grand Prix",
+   "san": "e4 c5 Nc3 d6 f4 Nc6 Nf3 g6 Bb5 Bd7 O-O Bg7 d3 Nf6"
+  },
+  {
+   "name": "2.Cc3 3.g3: Cerrada",
+   "san": "e4 c5 Nc3 d6 g3 Nc6 Bg2 g6 d3 Bg7 Be3 e5 Qd2 Nge7",
+   "note": "Contra la Cerrada, …e5 y …Cge7: el negro frena f4–f5 y juega en el flanco de dama."
+  },
+  {
+   "name": "2.f4",
+   "san": "e4 c5 f4 d5 exd5 Nf6 Bb5+ Bd7 Bxd7+ Qxd7 c4 e6"
+  }
+ ],
+ "lessons": [
+  "N5-APE-03"
+ ]
+}

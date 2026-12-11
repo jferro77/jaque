@@ -1,0 +1,89 @@
+{
+ "id": "n4-d4-nimzo",
+ "level": 4,
+ "slot": "vsD4",
+ "name": "Nimzoindia",
+ "eco": "E20",
+ "idea": "Clava el caballo de c3 y lucha por e4.",
+ "lines": [
+  {
+   "name": "Principal: 4.e3",
+   "san": "d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Bd3 d5 Nf3 c5 O-O Nc6 a3 Bxc3 bxc3 dxc4 Bxc4 Qc7",
+   "note": "La clavada en c3 lucha por e4; si el blanco juega a3, cambia en c3 y deja peones doblados."
+  },
+  {
+   "name": "4.Dc2",
+   "san": "d4 Nf6 c4 e6 Nc3 Bb4 Qc2 O-O a3 Bxc3+ Qxc3 b6 Bg5 Bb7 f3 h6 Bh4 d5",
+   "note": "Contra Dc2 el blanco evita los peones doblados: …b6 y …Ab7 controlan e4."
+  },
+  {
+   "name": "4.a3: Sämisch",
+   "san": "d4 Nf6 c4 e6 Nc3 Bb4 a3 Bxc3+ bxc3 c5 e3 Nc6 Bd3 O-O Ne2 b6"
+  },
+  {
+   "name": "4.f3",
+   "san": "d4 Nf6 c4 e6 Nc3 Bb4 f3 d5 a3 Bxc3+ bxc3 c5 cxd5 Nxd5"
+  },
+  {
+   "name": "4.Ag5: Leningrado",
+   "san": "d4 Nf6 c4 e6 Nc3 Bb4 Bg5 h6 Bh4 c5 d5 d6 e3 Bxc3+ bxc3 e5"
+  },
+  {
+   "name": "4.g3",
+   "san": "d4 Nf6 c4 e6 Nc3 Bb4 g3 O-O Bg2 d5 Nf3 dxc4 O-O Nc6"
+  },
+  {
+   "name": "4.Cf3",
+   "san": "d4 Nf6 c4 e6 Nc3 Bb4 Nf3 c5 g3 cxd4 Nxd4 O-O Bg2 d5"
+  },
+  {
+   "name": "4.Db3",
+   "san": "d4 Nf6 c4 e6 Nc3 Bb4 Qb3 c5 dxc5 Nc6 Nf3 Ne4 Bd2 Nxd2"
+  },
+  {
+   "name": "3.Cf3 Ab4+: Bogoindia",
+   "san": "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Qe7 g3 Nc6 Bg2 Bxd2+ Nbxd2 d6 O-O O-O",
+   "note": "Contra 3.Cf3, el jaque en b4 mantiene el espíritu de la Nimzoindia."
+  },
+  {
+   "name": "Bogoindia 4.Cbd2",
+   "san": "d4 Nf6 c4 e6 Nf3 Bb4+ Nbd2 O-O a3 Be7 e4 d5"
+  },
+  {
+   "name": "3.g3: Catalana",
+   "san": "d4 Nf6 c4 e6 g3 d5 Bg2 Be7 Nf3 O-O O-O dxc4 Qc2 a6 Qxc4 b5 Qc2 Bb7"
+  },
+  {
+   "name": "2.Cf3 3.g3",
+   "san": "d4 Nf6 Nf3 e6 g3 d5 Bg2 Be7 O-O O-O c4 dxc4"
+  },
+  {
+   "name": "2.Cf3 3.Af4: Londres",
+   "san": "d4 Nf6 Nf3 e6 Bf4 c5 e3 Nc6 c3 d5 Nbd2 Bd6",
+   "note": "Contra el Londres, …c5, …Cc6 y …Ad6 para cambiar el alfil de f4."
+  },
+  {
+   "name": "2.Af4",
+   "san": "d4 Nf6 Bf4 e6 e3 c5 c3 Nc6 Nd2 d5 Ngf3 Bd6"
+  },
+  {
+   "name": "2.Cf3 3.Ag5: Torre",
+   "san": "d4 Nf6 Nf3 e6 Bg5 c5 e3 h6 Bh4 cxd4 exd4 Be7"
+  },
+  {
+   "name": "2.Cf3 3.e3: Colle",
+   "san": "d4 Nf6 Nf3 e6 e3 c5 Bd3 d5 O-O Nc6 c3 Bd6"
+  },
+  {
+   "name": "2.Ag5: Trompowsky",
+   "san": "d4 Nf6 Bg5 e6 e4 h6 Bxf6 Qxf6 Nc3 d6 Qd2 Nd7 O-O-O a6"
+  },
+  {
+   "name": "2.Cc3",
+   "san": "d4 Nf6 Nc3 d5 Bg5 Nbd7 Nf3 h6 Bh4 e6 e3 Be7"
+  }
+ ],
+ "lessons": [
+  "N4-APE-03"
+ ]
+}

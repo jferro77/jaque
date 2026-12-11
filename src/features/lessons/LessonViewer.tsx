@@ -16,6 +16,7 @@ const PILLAR_NAMES: Record<string, string> = {
   EST: 'Estrategia',
   MED: 'Medio juego',
   ANA: 'Análisis',
+  APE: 'Aperturas',
 }
 
 export function LessonList({ onOpen }: { onOpen: (id: string) => void }) {

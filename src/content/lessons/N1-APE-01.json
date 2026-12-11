@@ -1,0 +1,106 @@
+{
+ "id": "N1-APE-01",
+ "title": "La Italiana: ideas y planes",
+ "level": 1,
+ "pillar": "APE",
+ "summary": "Por qué 3.Ac4 y 3…Ac5, y qué hacer después con c3, d3 y el enroque.",
+ "objectives": [
+  "Reconocer la Italiana y sus jugadas típicas",
+  "Conocer el plan c3–d3–enroque–d4",
+  "Saber cómo juega el negro en el Giuoco Piano"
+ ],
+ "steps": [
+  {
+   "type": "explain",
+   "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+   "text": "Después de 1.e4 e5 2.Cf3 Cc6 3.Ac4 Ac5 los dos bandos han hecho lo mismo: un peón al centro, un caballo que lo ataca o lo defiende y un alfil que apunta al punto débil del rival (f7 para el blanco, f2 para el negro). Esos puntos solo los defiende el rey.",
+   "arrows": [
+    "c4f7",
+    "c5f2"
+   ],
+   "highlights": [
+    "f7",
+    "f2"
+   ]
+  },
+  {
+   "type": "demo",
+   "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "moves": [
+    "e4",
+    "e5",
+    "Nf3",
+    "Nc6",
+    "Bc4",
+    "Bc5",
+    "c3",
+    "Nf6",
+    "d3",
+    "d6",
+    "O-O",
+    "O-O",
+    "Re1",
+    "a6",
+    "Bb3"
+   ],
+   "text": "Línea principal de tu repertorio con blancas. Avanza jugada a jugada.",
+   "notes": [
+    "El peón ocupa el centro.",
+    "",
+    "Desarrolla y ataca e5.",
+    "",
+    "El alfil apunta a f7.",
+    "",
+    "c3 prepara d4 y quita la casilla d4 al caballo negro.",
+    "",
+    "d3 sostiene e4; abre la diagonal del alfil de c1.",
+    "",
+    "El rey, a salvo.",
+    "",
+    "La torre a la columna e, donde se abrirá el centro.",
+    "…a6 amenaza …b5 y …Ca5 contra el alfil.",
+    "El alfil se retira a tiempo y sigue mirando a f7."
+   ]
+  },
+  {
+   "type": "quiz",
+   "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R b KQkq - 0 4",
+   "text": "¿Para qué sirve 4.c3?",
+   "options": [
+    "Para preparar d4 y formar un centro de peones",
+    "Para atacar al alfil de c5",
+    "Para sacar la dama por a4 enseguida",
+    "Para enrocar largo"
+   ],
+   "answer": 0,
+   "explanation": "c3 apoya el avance d4: con peones en c3, d4 y e4 el blanco tendría el centro. Además el caballo negro ya no puede ir a d4."
+  },
+  {
+   "type": "quiz",
+   "fen": "r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 w - - 2 7",
+   "text": "Con negras, en esta posición simétrica, ¿cuál es el plan más sano?",
+   "options": [
+    "Abrir el centro con …d5 cuanto antes aunque se pierda un peón",
+    "Mover la dama varias veces para atacar f2",
+    "Completar el desarrollo (…a6, …Aa7, …Te8) y no ceder e5 sin motivo",
+    "Avanzar …g5 y …h5 contra el enroque"
+   ],
+   "answer": 2,
+   "explanation": "El Giuoco Piano es lento: quien mejor coloca sus piezas gana la batalla. Mantén e5, aparta el alfil de c5 a a7 antes de que d4 lo ataque y conecta las torres.",
+   "orientation": "black"
+  },
+  {
+   "type": "quiz",
+   "fen": "r1bq1rk1/1pp2ppp/p1np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQR1K1 w - - 0 8",
+   "text": "El negro acaba de jugar …a6. ¿Qué amenaza?",
+   "options": [
+    "…b5 y …Ca5, para cambiar el alfil de c4",
+    "…Axf2+ ganando un peón",
+    "…Ag4 con mate",
+    "Nada"
+   ],
+   "answer": 0,
+   "explanation": "Con …b5 el alfil tendría que moverse y …Ca5 lo cambiaría. Por eso 8.Ab3 se juega a tiempo."
+  }
+ ]
+}

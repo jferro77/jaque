@@ -1,7 +1,7 @@
 import { Chess, SQUARES } from 'chess.js'
 import type { Lesson, LessonStep } from '../content/schema.ts'
 
-const PILLARS = ['TAC', 'CAL', 'FIN', 'EST', 'MED', 'ANA']
+const PILLARS = ['TAC', 'CAL', 'FIN', 'EST', 'MED', 'ANA', 'APE']
 const SQUARE_SET = new Set<string>(SQUARES)
 const isStr = (v: unknown): v is string => typeof v === 'string' && v.trim().length > 0
 
@@ -14,7 +14,7 @@ export function validateLesson(l: unknown): string[] {
   const errs: string[] = []
   const lesson = l as Partial<Lesson>
   if (!lesson || typeof lesson !== 'object') return ['no es un objeto']
-  if (!isStr(lesson.id) || !/^N[1-5]-(TAC|CAL|FIN|EST|MED|ANA)-\d{2}$/.test(lesson.id))
+  if (!isStr(lesson.id) || !/^N[1-5]-(TAC|CAL|FIN|EST|MED|ANA|APE)-\d{2}$/.test(lesson.id))
     errs.push(`id inválido: ${lesson.id}`)
   if (!isStr(lesson.title)) errs.push('falta title')
   if (!isStr(lesson.summary)) errs.push('falta summary')

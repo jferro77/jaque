@@ -1,16 +1,21 @@
 // Valida todas las lecciones de src/content/lessons/: estructura y legalidad (chess.js), etiquetas de puzzles
 // y, con Stockfish, que cada jugada del alumno en los pasos "guess" sea la mejor o casi (y avisa si hay otra
 // jugada igual de buena, porque el visor solo acepta la de la solución).
+// Después valida los repertorios (src/content/repertoires/*.json): estructura, legalidad y coherencia
+// (src/lib/repertoire.ts) y, con Stockfish, que cada jugada del alumno sea sana (cache en .cache/).
 // Uso: node scripts/validate-content.ts [--depth=14] [--tolerance=60] [--only=N1-TAC] [--strict]
-//   --strict convierte los avisos en errores.
+//        [--repertoires | --no-repertoires] [--rep-depth=12] [--rep-tolerance=80] [--fast]
+//   --strict convierte los avisos en errores. --only filtra lecciones y omite los repertorios;
+//   --repertoires valida solo los repertorios; --fast no usa el motor con los repertorios.
 
-import { readdirSync, readFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { join } from 'node:path'
 import { Chess } from 'chess.js'
 import { assessGuessMove, engineScore, guessUserPositions, MATE_SCORE, unknownThemes, validateLesson } from '../src/lib/lesson.ts'
 import { parseInfo } from '../src/lib/uci.ts'
 import type { Lesson } from '../src/content/schema.ts'
+import { assessRepMove, checkRepertoire, unknownLessons, type RepOption, type UserMove } from '../src/lib/repertoire.ts'
 
 const opt = (k: string) => process.argv.find((a) => a.startsWith(`--${k}=`))?.split('=')[1]
 const DEPTH = Number(opt('depth') ?? 14)
@@ -18,6 +23,11 @@ const DEPTH = Number(opt('depth') ?? 14)
 const TOLERANCE = Number(opt('tolerance') ?? 60)
 const ONLY = opt('only')
 const STRICT = process.argv.includes('--strict')
+const flag = (k: string) => process.argv.includes(`--${k}`)
+const REP_ONLY = flag('repertoires')
+const DO_REPS = REP_ONLY || (!ONLY && !flag('no-repertoires'))
+const REP_DEPTH = Number(opt('rep-depth') ?? 12)
+const REP_TOLERANCE = Number(opt('rep-tolerance') ?? 80)
 const ROOT = join(import.meta.dirname, '..')
 const DIR = join(ROOT, 'src', 'content', 'lessons')
 const THEMES = Object.keys(
@@ -30,7 +40,7 @@ let listener: (line: string) => void = () => {}
 const engine: Engine = require('stockfish')('lite-single', (line: string) => listener(line))
 
 /** Las dos mejores jugadas (MultiPV 2) con su puntuación desde el bando que mueve. */
-function analyse(fen: string, moves: string[] = []): Promise<{ uci: string; score: number }[]> {
+function analyse(fen: string, moves: string[] = [], depth = DEPTH): Promise<{ uci: string; score: number }[]> {
   return new Promise((resolve) => {
     const lines: { uci: string; score: number }[] = []
     listener = (line) => {
@@ -39,18 +49,20 @@ function analyse(fen: string, moves: string[] = []): Promise<{ uci: string; scor
       if (line.startsWith('bestmove')) resolve(lines.filter(Boolean))
     }
     engine.processCommand(`position fen ${fen}${moves.length ? ' moves ' + moves.join(' ') : ''}`)
-    engine.processCommand(`go depth ${DEPTH}`)
+    engine.processCommand(`go depth ${depth}`)
   })
 }
 
+const analyseAt = (fen: string, depth: number) => analyse(fen, [], depth)
+
 /** Puntuación (desde el bando que mueve) de jugar `san` en `fen`. */
-async function scoreMove(fen: string, san: string) {
+async function scoreMove(fen: string, san: string, depth = DEPTH) {
   const chess = new Chess(fen)
   const m = chess.move(san)
   const uci = m.from + m.to + (m.promotion ?? '')
   if (chess.isCheckmate()) return { uci, san: m.san, played: MATE_SCORE - 1 }
   if (chess.isDraw()) return { uci, san: m.san, played: 0 }
-  const reply = await analyse(fen, [uci])
+  const reply = await analyse(fen, [uci], depth)
   let played = -(reply[0]?.score ?? 0)
   // "mate en N" tras la jugada equivale a mate en N+1 antes de ella (el de recibir mate no cambia).
   if (played > MATE_SCORE / 2) played -= 1
@@ -78,7 +90,7 @@ engine.processCommand('uci')
 engine.processCommand('setoption name MultiPV value 2')
 let failed = 0
 let warned = 0
-const files = readdirSync(DIR).filter((f) => f.endsWith('.json') && (!ONLY || f.startsWith(ONLY)))
+const files = REP_ONLY ? [] : readdirSync(DIR).filter((f) => f.endsWith('.json') && (!ONLY || f.startsWith(ONLY)))
 for (const f of files) {
   const lesson = JSON.parse(readFileSync(join(DIR, f), 'utf8')) as Lesson
   const errs = validateLesson(lesson)
@@ -103,6 +115,71 @@ for (const f of files) {
     console.warn(`⚠ ${f}\n  ${warns.join('\n  ')}`)
   } else console.log(`✓ ${f}`)
 }
+if (files.length)
+  console.log(`${files.length - failed}/${files.length} lecciones válidas${warned ? ` (${warned} con avisos)` : ''}`)
+const repFailed = DO_REPS ? await validateRepertoires() : 0
 engine.terminate()
-console.log(`${files.length - failed}/${files.length} lecciones válidas${warned ? ` (${warned} con avisos)` : ''}`)
-process.exit(failed ? 1 : 0)
+process.exit(failed || repFailed ? 1 : 0)
+
+/** Repertorios: comprobaciones puras y, salvo --fast, cada jugada del alumno con el motor. Devuelve los fallos. */
+async function validateRepertoires() {
+  const REP_DIR = join(ROOT, 'src', 'content', 'repertoires')
+  const options = readdirSync(REP_DIR)
+    .filter((f) => f.endsWith('.json'))
+    .map((f) => {
+      const o = JSON.parse(readFileSync(join(REP_DIR, f), 'utf8')) as RepOption
+      if (`${o.id}.json` !== f) console.error(`✗ ${f}: el fichero debe llamarse ${o.id}.json`)
+      return o
+    })
+  const lessonIds = readdirSync(DIR).map((f) => f.replace(/\.json$/, ''))
+  const errs = new Map<string, string[]>()
+  const add = (id: string, e: string) => errs.set(id, [...(errs.get(id) ?? []), e])
+  const ids = new Set<string>()
+  const moves: { option: string; m: UserMove }[] = []
+  for (const o of options) {
+    if (ids.has(o.id)) add(o.id, 'id repetido')
+    ids.add(o.id)
+    const r = checkRepertoire(o)
+    r.errors.forEach((e) => add(o.id, e))
+    for (const m of r.userMoves.values()) moves.push({ option: o.id, m })
+  }
+  for (const e of unknownLessons(options, lessonIds)) add(e.split(':')[0], e)
+  for (const l of [1, 2, 3, 4, 5])
+    for (const s of ['white', 'vsE4', 'vsD4'])
+      if (!options.some((o) => o.level === l && o.slot === s)) add(`nivel ${l}`, `sin opciones para ${s}`)
+
+  if (!flag('fast')) {
+    const cacheFile = join(ROOT, '.cache', 'repertoire-eval.json')
+    const cache: Record<string, { best: number; played: number }> = existsSync(cacheFile)
+      ? JSON.parse(readFileSync(cacheFile, 'utf8'))
+      : {}
+    const unique = new Map<string, { option: string; m: UserMove }[]>()
+    for (const x of moves) {
+      const k = `${REP_DEPTH}|${x.m.fen.split(' ').slice(0, 4).join(' ')}|${x.m.uci}`
+      unique.set(k, [...(unique.get(k) ?? []), x])
+    }
+    let n = 0
+    for (const [k, xs] of unique) {
+      if (++n % 50 === 0) {
+        console.log(`  motor: ${n}/${unique.size} jugadas de repertorio`)
+        mkdirSync(join(ROOT, '.cache'), { recursive: true })
+        writeFileSync(cacheFile, JSON.stringify(cache))
+      }
+      const { fen, san, uci } = xs[0].m
+      if (!cache[k]) {
+        const lines = await analyseAt(fen, REP_DEPTH)
+        const inPv = lines.find((l) => l.uci === uci)
+        cache[k] = { best: lines[0]?.score ?? 0, played: inPv ? inPv.score : (await scoreMove(fen, san, REP_DEPTH)).played }
+      }
+      const e = assessRepMove({ san, ...cache[k] }, REP_TOLERANCE)
+      if (e) for (const x of xs) add(x.option, `${x.m.where}: ${e} (${fen})`)
+    }
+    mkdirSync(join(ROOT, '.cache'), { recursive: true })
+    writeFileSync(cacheFile, JSON.stringify(cache))
+  }
+  for (const [id, es] of errs) console.error(`✗ repertorio ${id}\n  ${es.join('\n  ')}`)
+  const bad = options.filter((o) => errs.has(o.id)).length
+  const lines = options.reduce((a, o) => a + o.lines.length, 0)
+  console.log(`${options.length - bad}/${options.length} repertorios válidos (${lines} líneas, ${moves.length} jugadas del alumno)`)
+  return errs.size
+}

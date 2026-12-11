@@ -1,0 +1,96 @@
+{
+ "id": "N2-APE-01",
+ "title": "Giuoco Pianissimo: el plan lento",
+ "level": 2,
+ "pillar": "APE",
+ "summary": "La Italiana tranquila: h3, Te1, Cbd2–f1–g3 y d4 en el momento justo.",
+ "objectives": [
+  "Conocer la maniobra Cbd2–f1–g3",
+  "Saber para qué sirven h3 y Ab3",
+  "Elegir el momento de d4"
+ ],
+ "steps": [
+  {
+   "type": "demo",
+   "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "moves": [
+    "e4",
+    "e5",
+    "Nf3",
+    "Nc6",
+    "Bc4",
+    "Bc5",
+    "d3",
+    "Nf6",
+    "c3",
+    "d6",
+    "O-O",
+    "O-O",
+    "Re1",
+    "a6",
+    "Bb3",
+    "Ba7",
+    "h3",
+    "h6",
+    "Nbd2"
+   ],
+   "text": "Tu línea principal. Fíjate en que ninguna jugada blanca abre el centro todavía.",
+   "notes": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "d3 primero: e4 queda sólido.",
+    "",
+    "c3 prepara d4 y deja c2 libre para el alfil.",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "h3 quita g4 al alfil y al caballo negros.",
+    "",
+    "El caballo empieza su viaje: d2, f1 y g3."
+   ]
+  },
+  {
+   "type": "explain",
+   "fen": "r1bqr1k1/bpp2pp1/p1np1n1p/4p3/4P3/1BPP1N1P/PP3PP1/R1BQRNK1 b - - 3 11",
+   "text": "Desde f1 el caballo irá a g3 (vigilando f5 y h5) o a e3 (vigilando d5 y f5). Así el alfil de c1 y la dama quedan libres y el rey bien defendido.",
+   "arrows": [
+    "f1g3",
+    "f1e3"
+   ]
+  },
+  {
+   "type": "quiz",
+   "fen": "r1bq1rk1/bpp2pp1/p1np1n1p/4p3/4P3/1BPP1N1P/PP1N1PP1/R1BQR1K1 b - - 1 10",
+   "text": "¿Por qué el caballo de b1 va a d2 y no a c3?",
+   "options": [
+    "Porque en c3 estorbaría al peón de c3, que prepara d4",
+    "Porque en c3 lo clavaría el alfil de b4",
+    "Porque desde d2 da mate",
+    "Por costumbre"
+   ],
+   "answer": 0,
+   "explanation": "El peón ya ocupa c3 para apoyar d4. El caballo da un rodeo por d2 y f1 hacia g3 o e3, donde defiende el rey y mira al centro."
+  },
+  {
+   "type": "quiz",
+   "fen": "r2qr1k1/bpp2pp1/p1npbn1p/4p3/4P3/1BPP1N1P/PP3PP1/R1BQRNK1 w - - 4 12",
+   "text": "¿Cuándo conviene jugar d4 en el Pianissimo?",
+   "options": [
+    "Nunca",
+    "Cuando las piezas están colocadas y d4 no pierde material",
+    "En la jugada 4, siempre",
+    "Solo si el negro ha enrocado largo"
+   ],
+   "answer": 1,
+   "explanation": "d4 es la ruptura que abre el juego. Se juega cuando el rey está a salvo y las piezas preparadas para lo que venga: entonces el centro abierto favorece al mejor desarrollado."
+  }
+ ]
+}

@@ -1,0 +1,106 @@
+{
+ "id": "N3-APE-03",
+ "title": "Caro-Kann Clásica: ideas y la trampa de Cd6",
+ "level": 3,
+ "pillar": "APE",
+ "summary": "El alfil sale a f5 antes de …e6; …h6 frente a h4–h5; y por qué …Cd7 sin cuidado puede costar el mate.",
+ "objectives": [
+  "Conocer el orden de desarrollo de la Clásica",
+  "Responder a h4–h5",
+  "Conocer el mate Cd6#"
+ ],
+ "steps": [
+  {
+   "type": "demo",
+   "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "moves": [
+    "e4",
+    "c6",
+    "d4",
+    "d5",
+    "Nc3",
+    "dxe4",
+    "Nxe4",
+    "Bf5",
+    "Ng3",
+    "Bg6",
+    "h4",
+    "h6",
+    "Nf3",
+    "Nd7",
+    "h5",
+    "Bh7",
+    "Bd3",
+    "Bxd3",
+    "Qxd3",
+    "e6",
+    "Bd2",
+    "Ngf6",
+    "O-O-O",
+    "Be7"
+   ],
+   "text": "Tu línea principal con negras.",
+   "notes": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "El alfil sale ANTES de …e6.",
+    "El caballo ataca al alfil.",
+    "",
+    "h4 amenaza h5 y encerrar al alfil.",
+    "…h6 deja h7 libre al alfil.",
+    "",
+    "…Cd7 vigila e5 y prepara …Cgf6.",
+    "",
+    "",
+    "",
+    "Se cambian los alfiles.",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "El negro enroca después y prepara …c5."
+   ],
+   "orientation": "black"
+  },
+  {
+   "type": "explain",
+   "fen": "r1bqkbnr/pp1npppp/2p5/8/3PN3/8/PPP1QPPP/R1B1KBNR b KQkq - 2 5",
+   "text": "Otra línea (4…Cd7). La dama blanca en e2 está en la columna del rey negro: el peón de e7 está clavado.",
+   "highlights": [
+    "e7",
+    "d6"
+   ],
+   "orientation": "black"
+  },
+  {
+   "type": "guess",
+   "fen": "r1bqkb1r/pp1npppp/2p2n2/8/3PN3/8/PPP1QPPP/R1B1KBNR w KQkq - 3 6",
+   "solution": [
+    "Nd6#"
+   ],
+   "text": "El negro jugó 5…Cgf6??. Con blancas, ¿cómo terminas?",
+   "success": "6.Cd6#: el peón de e7 no puede capturar porque está clavado y el rey no tiene casillas.",
+   "hint": "El peón de e7 está clavado por la dama."
+  },
+  {
+   "type": "quiz",
+   "fen": "r2qk2r/pp1nbpp1/2p1pn1p/7P/3P4/3Q1NN1/PPPB1PP1/2KR3R w kq - 4 13",
+   "text": "¿Qué ruptura de peón busca el negro en la Clásica una vez enrocado?",
+   "options": [
+    "…c5",
+    "…g5",
+    "…f5",
+    "…b5"
+   ],
+   "answer": 0,
+   "explanation": "…c5 ataca d4, el peón que da espacio al blanco. Con …e6 y …c5 el negro iguala en el centro.",
+   "orientation": "black"
+  }
+ ]
+}

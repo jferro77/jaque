@@ -1,0 +1,89 @@
+{
+ "id": "N1-APE-04",
+ "title": "Gambito de Dama Rehusado: el centro firme",
+ "level": 1,
+ "pillar": "APE",
+ "summary": "Por qué el negro no toma en c4 y cómo se desarrolla en el esquema ortodoxo.",
+ "objectives": [
+  "Entender por qué …e6 sostiene d5",
+  "Conocer el esquema …Ae7, …O-O, …Cbd7",
+  "Saber cuál es la pieza problemática del negro"
+ ],
+ "steps": [
+  {
+   "type": "explain",
+   "fen": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+   "text": "El blanco ofrece el peón de c4 para desviar el de d5. Con 2…e6 el negro mantiene d5 apoyado y conserva su parte del centro. Inconveniente: el alfil de c8 queda encerrado detrás de e6.",
+   "arrows": [
+    "e6d5",
+    "c4d5"
+   ],
+   "highlights": [
+    "c8"
+   ],
+   "orientation": "black"
+  },
+  {
+   "type": "demo",
+   "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "moves": [
+    "d4",
+    "d5",
+    "c4",
+    "e6",
+    "Nc3",
+    "Nf6",
+    "Bg5",
+    "Be7",
+    "e3",
+    "O-O",
+    "Nf3",
+    "Nbd7"
+   ],
+   "text": "El esquema ortodoxo de tu repertorio.",
+   "notes": [
+    "",
+    "",
+    "",
+    "Defiende d5 con un peón.",
+    "",
+    "El caballo defiende d5 otra vez.",
+    "Clava el caballo de f6.",
+    "Rompe la clavada.",
+    "",
+    "El rey a salvo antes de nada.",
+    "",
+    "El caballo va a d7 para apoyar …c5 o …e5 más tarde."
+   ],
+   "orientation": "black"
+  },
+  {
+   "type": "quiz",
+   "fen": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+   "text": "¿Qué pieza negra suele ser la más difícil de activar en esta apertura?",
+   "options": [
+    "El caballo de g8",
+    "El alfil de f8",
+    "El alfil de c8",
+    "La torre de h8"
+   ],
+   "answer": 2,
+   "explanation": "El alfil de c8 está detrás de los peones e6 y d5. Las rupturas …c5 o …e5 (o …b6 y …Ab7) le dan vida.",
+   "orientation": "black"
+  },
+  {
+   "type": "quiz",
+   "fen": "r1bq1rk1/pppnbppp/4pn2/3p2B1/2PP4/2N1PN2/PP3PPP/R2QKB1R w KQ - 3 7",
+   "text": "¿Qué rupturas de peón liberan el juego negro más adelante?",
+   "options": [
+    "…g5 y …h5",
+    "…c5 o …e5",
+    "…a5 y …b5",
+    "…f5 y …g5"
+   ],
+   "answer": 1,
+   "explanation": "Con …c5 o …e5 el negro discute el centro y abre líneas para sus piezas. Antes suele cambiar alguna pieza (…dxc4 y …Cd5).",
+   "orientation": "black"
+  }
+ ]
+}

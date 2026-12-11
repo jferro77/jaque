@@ -1,0 +1,125 @@
+{
+ "id": "N3-APE-02",
+ "title": "Estructura Carlsbad y ataque de minorías",
+ "level": 3,
+ "pillar": "APE",
+ "summary": "El plan b4–b5 de la variante del Cambio del Gambito de Dama, y cómo responde el negro.",
+ "objectives": [
+  "Reconocer la estructura Carlsbad",
+  "Ejecutar el ataque de minorías",
+  "Conocer el contrajuego negro en el flanco de rey"
+ ],
+ "steps": [
+  {
+   "type": "explain",
+   "fen": "rnbqkb1r/ppp2ppp/5n2/3p4/3P4/2N5/PP2PPPP/R1BQKBNR w KQkq - 0 5",
+   "text": "Tras cxd5 exd5 cada bando tiene una mayoría: el blanco en el centro (d4, e3), el negro en el flanco de dama (a7, b7, c6 contra a2, b2).",
+   "highlights": [
+    "a2",
+    "b2",
+    "a7",
+    "b7",
+    "c6"
+   ]
+  },
+  {
+   "type": "demo",
+   "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "moves": [
+    "d4",
+    "d5",
+    "c4",
+    "e6",
+    "Nc3",
+    "Nf6",
+    "cxd5",
+    "exd5",
+    "Bg5",
+    "c6",
+    "Qc2",
+    "Be7",
+    "e3",
+    "Nbd7",
+    "Bd3",
+    "O-O",
+    "Nf3",
+    "Re8",
+    "O-O",
+    "Nf8",
+    "Rab1",
+    "Ng6",
+    "b4",
+    "a6",
+    "a4",
+    "Bd6",
+    "b5"
+   ],
+   "text": "Tu línea con blancas y el ataque de minorías.",
+   "notes": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "Tab1 prepara b4.",
+    "",
+    "Empieza el ataque de minorías.",
+    "",
+    "a4 apoya b5.",
+    "",
+    "b5 busca cambiar en c6."
+   ]
+  },
+  {
+   "type": "explain",
+   "fen": "r1bqr1k1/1p3ppp/2pb1nn1/1P1p2B1/3P4/2NBPN2/2Q2PPP/1R3RK1 b - - 0 15",
+   "text": "Tras b5 y el cambio, si el negro toma en b5 queda un peón aislado en d5; si deja que el blanco cambie en c6, queda un peón retrasado en c6. En los dos casos hay un blanco fijo.",
+   "highlights": [
+    "c6",
+    "d5"
+   ]
+  },
+  {
+   "type": "quiz",
+   "fen": "r1bqrnk1/pp2bppp/2p2n2/3p2B1/3P4/2NBPN2/PPQ2PPP/R4RK1 w - - 7 11",
+   "text": "¿Por qué se llama \"ataque de minorías\"?",
+   "options": [
+    "Porque ataca con menos piezas",
+    "Porque dos peones blancos (a y b) avanzan contra tres negros para crear una debilidad",
+    "Porque se juega en el flanco de rey",
+    "Porque se sacrifica la dama"
+   ],
+   "answer": 1,
+   "explanation": "El bando con menos peones en un flanco los avanza para provocar cambios y dejar al rival con peones débiles."
+  },
+  {
+   "type": "quiz",
+   "fen": "r1bqrnk1/pp2bppp/2p2n2/3p2B1/3P4/2NBPN2/PPQ2PPP/R4RK1 w - - 7 11",
+   "text": "Con negras, ¿qué contrajuego típico tienes?",
+   "options": [
+    "Atacar en el flanco de rey con …Ce4, …Cg6 y piezas",
+    "Ganar el peón de a2",
+    "Enrocar largo",
+    "Cambiar damas en la jugada 12"
+   ],
+   "answer": 0,
+   "explanation": "Mientras el blanco juega en el flanco de dama, el negro lleva piezas hacia el rey blanco (…Cf8–g6, …Ce4, …Ad6) o refuerza c6 con …a5 y …b6.",
+   "orientation": "black"
+  }
+ ]
+}

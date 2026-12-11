@@ -1,0 +1,83 @@
+{
+ "id": "N5-APE-04",
+ "title": "Dragón: el alfil de g7 y la columna c",
+ "level": 5,
+ "pillar": "APE",
+ "summary": "El Yugoslavo: enroque largo blanco, …Tc8, …Ce5–c4 y el sacrificio de calidad en c3.",
+ "objectives": [
+  "Entender la fuerza del alfil de g7",
+  "Conocer el plan …Tc8, …Ce5–c4",
+  "Conocer el golpe …d5 contra 9.O-O-O"
+ ],
+ "steps": [
+  {
+   "type": "explain",
+   "fen": "r1bq1rk1/pp2ppbp/2np1np1/8/3NP3/2N1BP2/PPPQ2PP/R3KB1R w KQ - 3 9",
+   "text": "El alfil de g7 mira a b2 y al rey blanco si enroca largo. El blanco quiere cambiarlo con Ah6 y abrir la columna h.",
+   "arrows": [
+    "g7b2"
+   ],
+   "orientation": "black"
+  },
+  {
+   "type": "demo",
+   "fen": "r1bq1rk1/pp2ppbp/2np1np1/8/3NP3/2N1BP2/PPPQ2PP/R3KB1R w KQ - 3 9",
+   "moves": [
+    "Bc4",
+    "Bd7",
+    "O-O-O",
+    "Rc8",
+    "Bb3",
+    "Ne5",
+    "Kb1",
+    "Nc4",
+    "Bxc4",
+    "Rxc4",
+    "g4",
+    "b5"
+   ],
+   "text": "Línea principal.",
+   "notes": [
+    "",
+    "…Ad7 conecta y prepara …Tc8.",
+    "",
+    "Torre a la columna semiabierta.",
+    "",
+    "El caballo va hacia c4.",
+    "",
+    "",
+    "",
+    "La torre en c4 presiona c3 y d4.",
+    "",
+    "…b5–b4 contra el caballo de c3."
+   ],
+   "orientation": "black"
+  },
+  {
+   "type": "guess",
+   "fen": "r1bq1rk1/pp2ppbp/2np1np1/8/3NP3/2N1BP2/PPPQ2PP/2KR1B1R b - - 4 9",
+   "solution": [
+    "d5"
+   ],
+   "text": "El blanco ha enrocado sin jugar Ac4. Golpea en el centro.",
+   "success": "…d5: si exd5 Cxd5, el alfil de g7 se abre y el negro gana en actividad.",
+   "orientation": "black",
+   "exact": true,
+   "hint": "Un peón central rompe hacia adelante."
+  },
+  {
+   "type": "quiz",
+   "fen": "3q1rk1/pp1bppbp/3p1np1/8/2rNP1P1/2N1BP2/PPPQ3P/1K1R3R b - - 0 14",
+   "text": "Un sacrificio típico del Dragón es …Txc3. ¿Qué gana el negro con él?",
+   "options": [
+    "Nada",
+    "Destruye la protección del rey blanco y deja al alfil de g7 sin oponente",
+    "Gana la dama",
+    "Fuerza tablas siempre"
+   ],
+   "answer": 1,
+   "explanation": "Tras …Txc3 bxc3 los peones del rey blanco quedan rotos y el alfil de g7 ataca a lo largo de la gran diagonal.",
+   "orientation": "black"
+  }
+ ]
+}

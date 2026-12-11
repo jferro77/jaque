@@ -1,0 +1,74 @@
+{
+ "id": "n4-e4-kan",
+ "level": 4,
+ "slot": "vsE4",
+ "name": "Siciliana Kan",
+ "eco": "B41",
+ "idea": "Erizo y rupturas …d5 o …b5.",
+ "lines": [
+  {
+   "name": "Principal: 5.Ad3",
+   "san": "e4 c5 Nf3 e6 d4 cxd4 Nxd4 a6 Bd3 Nf6 O-O Qc7 Qe2 d6 c4 g6 Nc3 Bg7",
+   "note": "Erizo: peones en a6, b6/d6 y e6, piezas detrás. El negro espera el momento de …b5 o …d5."
+  },
+  {
+   "name": "5.Cc3",
+   "san": "e4 c5 Nf3 e6 d4 cxd4 Nxd4 a6 Nc3 Qc7 Bd3 Nc6 Nxc6 bxc6 O-O Nf6"
+  },
+  {
+   "name": "5.c4",
+   "san": "e4 c5 Nf3 e6 d4 cxd4 Nxd4 a6 c4 Nf6 Nc3 Bb4 Bd3 Nc6 Nxc6 dxc6"
+  },
+  {
+   "name": "5.Ae2",
+   "san": "e4 c5 Nf3 e6 d4 cxd4 Nxd4 a6 Be2 Nf6 Nc3 Bb4"
+  },
+  {
+   "name": "5.g3",
+   "san": "e4 c5 Nf3 e6 d4 cxd4 Nxd4 a6 g3 Qc7 Bg2 Nf6 O-O Be7"
+  },
+  {
+   "name": "2.c3: Alapin",
+   "san": "e4 c5 c3 d5 exd5 Qxd5 d4 Nf6 Nf3 e6 Be2 Nc6 O-O cxd4 cxd4 Be7",
+   "note": "Contra la Alapin, …d5 libera el juego y la dama está bien en d5 mientras no haya Cc3."
+  },
+  {
+   "name": "2.Cf3 3.c3",
+   "san": "e4 c5 Nf3 e6 c3 d5 exd5 Qxd5 d4 Nf6 Be2 Nc6 O-O cxd4 cxd4 Be7"
+  },
+  {
+   "name": "2.d4: Smith-Morra",
+   "san": "e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 d6 Bc4 e6 O-O Nf6 Qe2 Be7 Rd1 e5",
+   "note": "Acepta el peón: desarrollo prudente (…d6, …e6, …Ae7) y …e5 para frenar las columnas abiertas."
+  },
+  {
+   "name": "2.Cc3",
+   "san": "e4 c5 Nc3 e6 Nf3 a6 d4 cxd4 Nxd4 Qc7"
+  },
+  {
+   "name": "2.Cc3 3.g3",
+   "san": "e4 c5 Nc3 e6 g3 d5 exd5 exd5 Bg2 Nf6 d3 Be7 Nge2 O-O"
+  },
+  {
+   "name": "2.Cc3 3.f4",
+   "san": "e4 c5 Nc3 e6 f4 d5 Nf3 Nf6 e5 Nfd7"
+  },
+  {
+   "name": "3.Cc3",
+   "san": "e4 c5 Nf3 e6 Nc3 a6 d4 cxd4 Nxd4 Qc7"
+  },
+  {
+   "name": "3.d3",
+   "san": "e4 c5 Nf3 e6 d3 Nc6 g3 d5 Nbd2 Nf6 Bg2 Be7 O-O O-O",
+   "note": "Contra el Ataque Indio de Rey, centro con …d5 y enroque."
+  },
+  {
+   "name": "2.f4",
+   "san": "e4 c5 f4 d5 exd5 Nf6 Bb5+ Bd7 Bxd7+ Qxd7 c4 e6"
+  }
+ ],
+ "lessons": [
+  "N4-APE-04",
+  "N4-APE-05"
+ ]
+}

@@ -1,0 +1,92 @@
+{
+ "id": "N4-APE-02",
+ "title": "Marshall y Berlinesa desde el lado blanco",
+ "level": 4,
+ "pillar": "APE",
+ "summary": "Qué concede el blanco con 8.c3 d5 y por qué 4.d3 evita el final berlinés.",
+ "objectives": [
+  "Saber defenderse del Ataque Marshall",
+  "Conocer la defensa g3, Ae3, Dd3",
+  "Entender la idea de 4.d3 contra la Berlinesa"
+ ],
+ "steps": [
+  {
+   "type": "explain",
+   "fen": "r1bq1rk1/2p1bppp/p1n2n2/1p1pp3/4P3/1BP2N2/PP1P1PPP/RNBQR1K1 w - - 0 9",
+   "text": "Ataque Marshall: el negro sacrifica el peón de e5 a cambio de desarrollo y ataque al rey blanco.",
+   "highlights": [
+    "d5",
+    "e5"
+   ]
+  },
+  {
+   "type": "demo",
+   "fen": "r1bq1rk1/2p1bppp/p1n2n2/1p1pp3/4P3/1BP2N2/PP1P1PPP/RNBQR1K1 w - - 0 9",
+   "moves": [
+    "exd5",
+    "Nxd5",
+    "Nxe5",
+    "Nxe5",
+    "Rxe5",
+    "c6",
+    "d4",
+    "Bd6",
+    "Re1",
+    "Qh4",
+    "g3",
+    "Qh3",
+    "Be3",
+    "Bg4",
+    "Qd3",
+    "Rae8",
+    "Nd2"
+   ],
+   "text": "La defensa modelo del blanco.",
+   "notes": [
+    "Acepta.",
+    "",
+    "Gana el peón.",
+    "",
+    "",
+    "El negro desarrolla con tiempo.",
+    "d4 abre la diagonal del alfil de c1.",
+    "El alfil apunta a h2.",
+    "",
+    "La dama amenaza h2.",
+    "g3 cierra la diagonal.",
+    "La dama se instala en h3.",
+    "Desarrolla y cubre f2/d4.",
+    "",
+    "La dama ayuda a defender (f1, g3).",
+    "",
+    "El blanco completa el desarrollo: tiene un peón de más y debe aguantar."
+   ]
+  },
+  {
+   "type": "quiz",
+   "fen": "r1b2rk1/5ppp/p1pb4/1p1n4/3P3q/1BP5/PP3PPP/RNBQR1K1 w - - 3 14",
+   "text": "¿Cuál es la respuesta correcta a …Dh4?",
+   "options": [
+    "g3, cerrando el camino de la dama",
+    "h3, que permite …Axh3",
+    "Txe8",
+    "Cf3"
+   ],
+   "answer": 0,
+   "explanation": "g3 corta la diagonal del alfil de d6 y aleja la dama de h2. Después la dama negra va a h3 y el blanco debe defender con Ae3, Dd3 y Cd2."
+  },
+  {
+   "type": "quiz",
+   "fen": "r1bqkb1r/pppp1ppp/2n2n2/1B2p3/4P3/3P1N2/PPP2PPP/RNBQK2R b KQkq - 0 4",
+   "text": "¿Qué consigue el blanco con 4.d3 contra la Berlinesa?",
+   "options": [
+    "Gana un peón",
+    "Defiende e4 y evita el final berlinés: el juego se parece al Pianissimo",
+    "Fuerza el mate",
+    "Prepara enroque largo"
+   ],
+   "answer": 1,
+   "explanation": "Tras 4.O-O Cxe4 5.d4 se llega a un final muy sólido para el negro. Con 4.d3 el blanco mantiene las damas y un juego de maniobras."
+  }
+ ]
+}

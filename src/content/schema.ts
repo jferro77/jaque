@@ -5,7 +5,8 @@
  * Todo lo que sea ajedrez lo comprueba `npm run validate:content` (chess.js + Stockfish).
  */
 
-export type Pillar = 'TAC' | 'CAL' | 'FIN' | 'EST' | 'MED' | 'ANA'
+/** APE = aperturas: ideas, planes y trampas de los repertorios (no está en el temario de pilares). */
+export type Pillar = 'TAC' | 'CAL' | 'FIN' | 'EST' | 'MED' | 'ANA' | 'APE'
 
 export interface Lesson {
   /** Id estable del temario: N<nivel>-<PILAR>-<nn> */

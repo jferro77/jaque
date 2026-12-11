@@ -1,0 +1,70 @@
+{
+ "id": "n4-e4-caro",
+ "level": 4,
+ "slot": "vsE4",
+ "name": "Caro-Kann Clásica",
+ "eco": "B19",
+ "idea": "Continuidad con el nivel 3: la misma estructura, más variantes.",
+ "lines": [
+  {
+   "name": "Principal: Clásica",
+   "san": "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Nf3 Nd7 h5 Bh7 Bd3 Bxd3 Qxd3 e6 Bd2 Ngf6 O-O-O Be7",
+   "note": "El alfil sale antes de …e6. Contra h4–h5, …h6 y el alfil a h7; tras cambiarlo, …e6, …Cgf6 y …Ae7. Ruptura …c5 más tarde."
+  },
+  {
+   "name": "3.Cd2",
+   "san": "e4 c6 d4 d5 Nd2 dxe4 Nxe4 Bf5"
+  },
+  {
+   "name": "6.Cf3",
+   "san": "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 Nf3 Nd7 h4 h6 h5 Bh7 Bd3 Bxd3 Qxd3 e6"
+  },
+  {
+   "name": "6.Ac4",
+   "san": "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 Bc4 e6 N1e2 Nf6 Nf4 Bd6"
+  },
+  {
+   "name": "Avance: 4.Cf3",
+   "san": "e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 c5 Be3 Nd7 O-O Ne7",
+   "note": "Contra el Avance, el alfil sale a f5 y …c5 ataca la base de la cadena (d4)."
+  },
+  {
+   "name": "Avance: 4.Cc3",
+   "san": "e4 c6 d4 d5 e5 Bf5 Nc3 e6 g4 Bg6 Nge2 c5 h4 h5 Nf4 Bh7"
+  },
+  {
+   "name": "Avance: 4.h4",
+   "san": "e4 c6 d4 d5 e5 Bf5 h4 h5 c4 e6 Nc3 Ne7"
+  },
+  {
+   "name": "Cambio",
+   "san": "e4 c6 d4 d5 exd5 cxd5 Bd3 Nc6 c3 Nf6 Bf4 Bg4 Qb3 Qd7 Nd2 e6",
+   "note": "Carlsbad invertida: …Ag4 antes de …e6 y …Dd7 defiende b7. El negro puede hacer el ataque de minorías."
+  },
+  {
+   "name": "Panov-Botvinnik",
+   "san": "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 e6 Nf3 Be7 cxd5 Nxd5 Bd3 Nc6 O-O O-O",
+   "note": "El blanco queda con peón aislado en d4: bloquea d5 con una pieza y cambia piezas menores."
+  },
+  {
+   "name": "Dos Caballos",
+   "san": "e4 c6 Nc3 d5 Nf3 Bg4 h3 Bxf3 Qxf3 e6 d3 Nf6"
+  },
+  {
+   "name": "2.c4",
+   "san": "e4 c6 c4 d5 exd5 cxd5 cxd5 Nf6 Nc3 Nxd5 Nf3 Nc6"
+  },
+  {
+   "name": "2.d3",
+   "san": "e4 c6 d3 d5 Nd2 e5 Ngf3 Bd6 g3 Nf6 Bg2 O-O"
+  },
+  {
+   "name": "3.f3: Fantasía",
+   "san": "e4 c6 d4 d5 f3 e6 Nc3 Bb4"
+  }
+ ],
+ "lessons": [
+  "N3-APE-03",
+  "N3-APE-04"
+ ]
+}

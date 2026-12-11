@@ -1,0 +1,97 @@
+{
+ "id": "n2-w-pianissimo",
+ "level": 2,
+ "slot": "white",
+ "name": "Italiana: Giuoco Pianissimo",
+ "eco": "C50",
+ "idea": "c3, d3, h3 y Te1; maniobra Cbd2–f1–g3 y d4 cuando esté preparado.",
+ "lines": [
+  {
+   "name": "Principal",
+   "san": "e4 e5 Nf3 Nc6 Bc4 Bc5 d3 Nf6 c3 d6 O-O O-O Re1 a6 Bb3 Ba7 h3 h6 Nbd2",
+   "note": "Juego lento: c3, enroque, Te1, Ab3 y h3 (quita g4 al alfil y al caballo). Luego Cbd2–f1–g3 y, cuando todo esté listo, d4."
+  },
+  {
+   "name": "5…d5",
+   "san": "e4 e5 Nf3 Nc6 Bc4 Bc5 d3 Nf6 c3 d5 exd5 Nxd5 O-O O-O Re1",
+   "note": "Si el negro abre con …d5, cambia y presiona e5 con Te1."
+  },
+  {
+   "name": "5…a6",
+   "san": "e4 e5 Nf3 Nc6 Bc4 Bc5 d3 Nf6 c3 a6 O-O d6 a4",
+   "note": "a4 gana espacio y da casilla de retirada al alfil en a2."
+  },
+  {
+   "name": "3…Cf6: Dos Caballos",
+   "san": "e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Be7 O-O O-O Re1 d6 c3",
+   "note": "Con d3 defiendes e4 y evitas complicaciones; el plan es el mismo: c3, Te1 y d4 más tarde."
+  },
+  {
+   "name": "3…Ae7: Húngara",
+   "san": "e4 e5 Nf3 Nc6 Bc4 Be7 d4 d6 Nc3 Nf6 O-O O-O h3",
+   "note": "Si el negro juega pasivo, ocupa el centro con d4 enseguida."
+  },
+  {
+   "name": "3…Ae7 4…exd4",
+   "san": "e4 e5 Nf3 Nc6 Bc4 Be7 d4 exd4 Nxd4 Nf6 Nc3"
+  },
+  {
+   "name": "3…Cd4: Blackburne-Kostić",
+   "san": "e4 e5 Nf3 Nc6 Bc4 Nd4 Nxd4 exd4 O-O",
+   "note": "No comas en e5: 4.Cxe5? Dg5 es una trampa. Cambia en d4 y enroca con ventaja de desarrollo."
+  },
+  {
+   "name": "3…Cf6 4…Ac5",
+   "san": "e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Bc5 c3 d6 O-O"
+  },
+  {
+   "name": "2…d6: Philidor",
+   "san": "e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3 Be7 Bf4 O-O Qd2",
+   "note": "Contra la Philidor, d4 abre el centro: más espacio y desarrollo fácil; enroque largo posible."
+  },
+  {
+   "name": "2…Cf6: Petrov",
+   "san": "e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d4 d5 Bd3",
+   "note": "Ojo con el orden: primero 4.Cf3 y luego d4. Si comes en e4 con 3…Cxe4?? antes, De2 gana material."
+  },
+  {
+   "name": "1…c5: Alapin 2…d5",
+   "san": "e4 c5 c3 d5 exd5 Qxd5 d4 Nf6 Nf3",
+   "note": "c3 prepara d4 sin permitir el cambio de peones: centro clásico y poca teoría contra la Siciliana."
+  },
+  {
+   "name": "1…c5: Alapin 2…Cf6",
+   "san": "e4 c5 c3 Nf6 e5 Nd5 d4 cxd4 Nf3 Nc6 cxd4",
+   "note": "El caballo negro ya no tiene e4: empuja e5 y ocupa el centro con peones."
+  },
+  {
+   "name": "1…e6: Francesa, Cambio",
+   "san": "e4 e6 d4 d5 exd5 exd5 Bd3 Nf6 Nf3 Bd6 O-O",
+   "note": "El Cambio da una posición simétrica y abierta: desarrolla y enroca sin complicaciones."
+  },
+  {
+   "name": "1…c6: Caro-Kann, Cambio",
+   "san": "e4 c6 d4 d5 exd5 cxd5 Bd3 Nc6 c3 Nf6 Bf4",
+   "note": "Estructura de Carlsbad invertida: alfil activo en d3 y f4, ataque en el flanco de rey."
+  },
+  {
+   "name": "1…d5: Escandinava",
+   "san": "e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3",
+   "note": "Ganas tiempos atacando a la dama con Cc3."
+  },
+  {
+   "name": "1…d6: Pirc",
+   "san": "e4 d6 d4 Nf6 Nc3 g6 Nf3 Bg7 Be2 O-O O-O",
+   "note": "Contra la Pirc, centro grande y desarrollo clásico; el negro tendrá que romper con …c5 o …e5."
+  },
+  {
+   "name": "1…Cf6: Alekhine",
+   "san": "e4 Nf6 e5 Nd5 d4 d6 Nf3 Bg4 Be2 e6 O-O",
+   "note": "Variante moderna: centro sólido sin estirarse."
+  }
+ ],
+ "lessons": [
+  "N2-APE-01",
+  "N2-APE-05"
+ ]
+}

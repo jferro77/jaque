@@ -1,0 +1,187 @@
+{
+ "id": "n4-w-espanola",
+ "level": 4,
+ "slot": "white",
+ "name": "Española cerrada",
+ "eco": "C84",
+ "idea": "Cbd2–f1–g3, d4 y juego en los dos flancos; sabe defender el Marshall.",
+ "lines": [
+  {
+   "name": "Principal: 9…Ca5 (Chigorin)",
+   "san": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Na5 Bc2 c5 d4 Qc7 Nbd2",
+   "note": "Española cerrada: h3 prepara d4 sin permitir …Ag4. Tras …Ca5 el alfil se esconde en c2 y d4 consolida el centro; luego Cbd2–f1–g3."
+  },
+  {
+   "name": "9…Cb8 (Breyer)",
+   "san": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Nb8 d4 Nbd7 Nbd2 Bb7 Bc2 Re8 Nf1 Bf8 Ng3",
+   "note": "El caballo negro se reorganiza vía d7; el blanco completa Cbd2–f1–g3 y juega en los dos flancos."
+  },
+  {
+   "name": "9…Ab7 (Zaitsev)",
+   "san": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Bb7 d4 Re8 Nbd2 Bf8 a4",
+   "note": "a4 presiona b5 y abre la columna a; mantener el centro es la clave."
+  },
+  {
+   "name": "9…h6",
+   "san": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 h6 d4 Re8 Nbd2 Bf8 Nf1"
+  },
+  {
+   "name": "9…Ae6",
+   "san": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Be6 d4 Bxb3 axb3"
+  },
+  {
+   "name": "7…O-O 8…d6",
+   "san": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O c3 d6 h3"
+  },
+  {
+   "name": "Ataque Marshall",
+   "san": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O c3 d5 exd5 Nxd5 Nxe5 Nxe5 Rxe5 c6 d4 Bd6 Re1 Qh4 g3 Qh3 Be3 Bg4 Qd3 Rae8 Nd2",
+   "note": "El negro da un peón por el ataque. Defensa modelo: g3, Ae3, Dd3 y Cd2; luego devolver material si hace falta."
+  },
+  {
+   "name": "5…Cxe4: Abierta",
+   "san": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4 d4 b5 Bb3 d5 dxe5 Be6 c3 Bc5 Nbd2 O-O Bc2",
+   "note": "Contra la Abierta, el peón de e5 da espacio; Cbd2 y Ac2 atacan el caballo de e4."
+  },
+  {
+   "name": "5…b5 6…Ac5: Arcángel",
+   "san": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O b5 Bb3 Bc5 a4 Rb8 c3 d6 d4 Bb6 Na3"
+  },
+  {
+   "name": "5…Ac5: Møller",
+   "san": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Bc5 c3 b5 Bb3 d6 a4"
+  },
+  {
+   "name": "4…d6: Steinitz diferida",
+   "san": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 d6 c3 Bd7 d4 Nf6 O-O Be7 Re1 O-O Nbd2"
+  },
+  {
+   "name": "3…Cf6: Berlinesa",
+   "san": "e4 e5 Nf3 Nc6 Bb5 Nf6 d3 Bc5 c3 O-O O-O d6 h3 a6 Ba4 Ba7 Re1",
+   "note": "Con 4.d3 evitas el final berlinés y llevas la partida a un juego de maniobras parecido al Pianissimo."
+  },
+  {
+   "name": "3…Ac5: Clásica",
+   "san": "e4 e5 Nf3 Nc6 Bb5 Bc5 c3 Nf6 O-O O-O d4 Bb6 Bg5"
+  },
+  {
+   "name": "3…d6: Steinitz",
+   "san": "e4 e5 Nf3 Nc6 Bb5 d6 d4 Bd7 Nc3 Nf6 O-O Be7 Re1 exd4 Nxd4 O-O Bf1"
+  },
+  {
+   "name": "3…f5: Schliemann",
+   "san": "e4 e5 Nf3 Nc6 Bb5 f5 d3 fxe4 dxe4 Nf6 O-O d6 Nc3"
+  },
+  {
+   "name": "3…Cge7",
+   "san": "e4 e5 Nf3 Nc6 Bb5 Nge7 c3 d6 d4 Bd7 O-O"
+  },
+  {
+   "name": "3…g6",
+   "san": "e4 e5 Nf3 Nc6 Bb5 g6 c3 a6 Ba4 d6 d4 Bd7 O-O Bg7 dxe5"
+  },
+  {
+   "name": "2…Cf6: Petrov",
+   "san": "e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d4 d5 Bd3 Nc6 O-O Be7 c4 Nb4 Be2",
+   "note": "Línea principal: c4 ataca d5 y el blanco conserva una ligera iniciativa."
+  },
+  {
+   "name": "2…d6: Philidor",
+   "san": "e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3 Be7 Bf4 O-O Qd2"
+  },
+  {
+   "name": "1…e6: Francesa del Avance",
+   "san": "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 a3 c4 Nbd2 Na5 Rb1",
+   "note": "Con e5 ganas espacio en el flanco de rey; el negro ataca la base d4. a3 y b4 frenan su juego."
+  },
+  {
+   "name": "Francesa: 5…Ad7",
+   "san": "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Bd7 Be2 Nge7 Na3"
+  },
+  {
+   "name": "Francesa: 5…Db6 6…Ad7",
+   "san": "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 a3 Bd7 b4 cxd4 cxd4 Rc8 Bb2",
+   "note": "b4 gana espacio en el flanco de dama y asegura d4."
+  },
+  {
+   "name": "1…c6: Caro-Kann del Avance",
+   "san": "e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 c5 Be3 Nd7 O-O Ne7 c3",
+   "note": "Variante Short: desarrollo sencillo, enroque y presión sobre c5."
+  },
+  {
+   "name": "Caro-Kann: 3…c5",
+   "san": "e4 c6 d4 d5 e5 c5 dxc5 Nc6 Bb5 e6 Be3"
+  },
+  {
+   "name": "1…d5: Escandinava",
+   "san": "e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 c6 Bc4 Bf5 Bd2 e6 Nd5 Qd8 Nxf6+ Qxf6 Qe2",
+   "note": "Cd5 fuerza el cambio y el blanco queda con más desarrollo."
+  },
+  {
+   "name": "Escandinava 3…Dd6",
+   "san": "e4 d5 exd5 Qxd5 Nc3 Qd6 d4 Nf6 Nf3 a6 Be2"
+  },
+  {
+   "name": "Escandinava 2…Cf6",
+   "san": "e4 d5 exd5 Nf6 d4 Nxd5 Nf3 g6 Be2 Bg7 O-O O-O c4"
+  },
+  {
+   "name": "1…d6: Pirc",
+   "san": "e4 d6 d4 Nf6 Nc3 g6 Be3 Bg7 Qd2 c6 f3 b5 Nge2 Nbd7 Bh6",
+   "note": "Esquema Ae3–Dd2–f3: cambia el alfil de g7 con Ah6 y ataca en el flanco de rey."
+  },
+  {
+   "name": "1…g6: Moderna",
+   "san": "e4 g6 d4 Bg7 Nc3 d6 Be3 a6 Qd2 Nd7 f4"
+  },
+  {
+   "name": "1…Cf6: Alekhine",
+   "san": "e4 Nf6 e5 Nd5 d4 d6 Nf3 Bg4 Be2 e6 O-O Be7 c4 Nb6 Nbd2"
+  },
+  {
+   "name": "Alekhine 4…g6",
+   "san": "e4 Nf6 e5 Nd5 d4 d6 Nf3 g6 Bc4 Nb6 Bb3 Bg7 a4"
+  },
+  {
+   "name": "Alekhine 4…dxe5",
+   "san": "e4 Nf6 e5 Nd5 d4 d6 Nf3 dxe5 Nxe5 c6 Be2"
+  },
+  {
+   "name": "1…Cc6",
+   "san": "e4 Nc6 Nf3 d6 d4 Nf6 Nc3 Bg4 Be3"
+  },
+  {
+   "name": "1…b6",
+   "san": "e4 b6 d4 Bb7 Bd3 e6 Nf3 c5 c3"
+  },
+  {
+   "name": "1…c5: Alapin 2…d5",
+   "san": "e4 c5 c3 d5 exd5 Qxd5 d4 Nf6 Nf3 e6 Be2 Nc6 O-O cxd4 cxd4 Be7 Nc3",
+   "note": "Peón aislado en d4 a cambio de piezas activas: Cc3 gana tiempo sobre la dama."
+  },
+  {
+   "name": "1…c5: Alapin 2…Cf6",
+   "san": "e4 c5 c3 Nf6 e5 Nd5 d4 cxd4 Nf3 Nc6 cxd4 d6 Bc4"
+  },
+  {
+   "name": "1…c5: Alapin 2…e6",
+   "san": "e4 c5 c3 e6 d4 d5 e5 Nc6 Nf3"
+  },
+  {
+   "name": "1…c5: Alapin 2…Cc6",
+   "san": "e4 c5 c3 Nc6 d4 d5 exd5 Qxd5 Nf3"
+  },
+  {
+   "name": "1…c5: Alapin 2…d6",
+   "san": "e4 c5 c3 d6 d4 Nf6 Bd3"
+  },
+  {
+   "name": "1…c5: Alapin 2…g6",
+   "san": "e4 c5 c3 g6 d4 cxd4 cxd4 d5 e5"
+  }
+ ],
+ "lessons": [
+  "N4-APE-01",
+  "N4-APE-02"
+ ]
+}

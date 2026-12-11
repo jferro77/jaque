@@ -1,0 +1,83 @@
+{
+ "id": "N3-APE-05",
+ "title": "La Eslava: el alfil antes que …e6",
+ "level": 3,
+ "pillar": "APE",
+ "summary": "La defensa Eslava sostiene d5 con …c6 y saca el alfil de c8 antes de cerrar la diagonal.",
+ "objectives": [
+  "Conocer la idea de …c6",
+  "Saber cuándo tomar en c4",
+  "Conocer el plan contra a4"
+ ],
+ "steps": [
+  {
+   "type": "explain",
+   "fen": "rnbqkbnr/pp2pppp/2p5/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+   "text": "A diferencia del Gambito de Dama Rehusado, …c6 sostiene d5 sin encerrar el alfil de c8.",
+   "highlights": [
+    "c8"
+   ],
+   "orientation": "black"
+  },
+  {
+   "type": "demo",
+   "fen": "rnbqkb1r/pp2pppp/2p2n2/3p4/2PP4/2N2N2/PP2PPPP/R1BQKB1R b KQkq - 3 4",
+   "moves": [
+    "dxc4",
+    "a4",
+    "Bf5",
+    "e3",
+    "e6",
+    "Bxc4",
+    "Bb4",
+    "O-O",
+    "O-O",
+    "Qe2",
+    "Nbd7"
+   ],
+   "text": "Línea principal de tu repertorio.",
+   "notes": [
+    "Ahora sí toma en c4: el blanco tiene que dedicar tiempo a recuperarlo.",
+    "a4 impide …b5.",
+    "El alfil fuera antes de …e6.",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "Todo desarrollado; el negro prepara …c5 o …e5."
+   ],
+   "orientation": "black"
+  },
+  {
+   "type": "quiz",
+   "fen": "rnbqkb1r/pp2pppp/2p2n2/8/2pP4/2N2N2/PP2PPPP/R1BQKB1R w KQkq - 0 5",
+   "text": "¿Por qué el blanco suele jugar 5.a4?",
+   "options": [
+    "Para impedir …b5, que defendería el peón de c4",
+    "Para atacar al rey",
+    "Para sacar la torre por a3",
+    "Para nada concreto"
+   ],
+   "answer": 0,
+   "explanation": "Si el negro juega …b5 sostiene el peón de más. a4 lo evita, aunque deja la casilla b4 al alfil negro.",
+   "orientation": "black"
+  },
+  {
+   "type": "quiz",
+   "fen": "rn1qkb1r/pp3ppp/2p1pn2/3p1b2/2PP3N/2N1P3/PP3PPP/R1BQKB1R b KQkq - 1 6",
+   "text": "El caballo va a por el alfil de f5. ¿Qué haces?",
+   "options": [
+    "…Ag6, y si Cxg6, …hxg6 con la columna h abierta",
+    "…Ae4 perdiendo una pieza",
+    "Dejar que lo capture en f5 y retomar con el peón de e6",
+    "…Dc7"
+   ],
+   "answer": 0,
+   "explanation": "Pierdes la pareja de alfiles, pero la columna h abierta y una estructura sana compensan.",
+   "orientation": "black"
+  }
+ ]
+}

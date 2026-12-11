@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Chess } from 'chess.js'
+import { LESSONS } from '../../content/lessons'
 import { optionsFor, REPERTOIRES, SLOT_COLOR, SLOT_NAMES, type RepSlot } from '../../content/repertoires'
 import { sanLineToUci } from '../../lib/chess'
 import { db, getSetting, setSetting } from '../../lib/db'
@@ -36,17 +37,24 @@ export default function RepertoireChooser({ level: initialLevel, onDone }: { lev
       const prev = REPERTOIRES.find((o) => o.id === saved[slot])
       const next = REPERTOIRES.find((o) => o.id === choice[slot])
       const color = SLOT_COLOR[slot]
-      const idOf = (o: typeof prev) => (o ? lineId(color, sanLineToUci(new Chess().fen(), o.san.split(' '))) : '')
-      if (prev && prev.id !== next?.id) await db.repertoire.delete(idOf(prev))
+      const toUci = (san: string) => sanLineToUci(new Chess().fen(), san.split(' '))
+      if (prev && prev.id !== next?.id) {
+        // Quita las líneas de la opción anterior (y la línea suelta que guardaban versiones antiguas).
+        const old = await db.repertoire.filter((l) => l.repId === prev.id).primaryKeys()
+        await db.repertoire.bulkDelete([...old, lineId(color, toUci(prev.san))])
+      }
       if (next) {
-        const uci = sanLineToUci(new Chess().fen(), next.san.split(' '))
-        const id = lineId(color, uci)
-        if (!(await db.repertoire.get(id))) await db.repertoire.put({ id, name: next.name, eco: next.eco, color, uci, addedAt: now })
+        for (const [i, line] of next.lines.entries()) {
+          const uci = toUci(line.san)
+          const id = lineId(color, uci)
+          if (!(await db.repertoire.get(id)))
+            await db.repertoire.put({ id, name: `${next.name} — ${line.name}`, eco: next.eco, color, uci, addedAt: now + i, repId: next.id })
+        }
       }
     }
     await setSetting('repertoireChoice', choice)
     setSaved(choice)
-    setMsg('Repertorio guardado: ya lo tienes en Aperturas para aprenderlo y repasarlo.')
+    setMsg('Repertorio guardado: sus líneas ya están en Aperturas para aprenderlas y repasarlas, y sus lecciones en Lecciones › Aperturas.')
   }
 
   return (
@@ -74,6 +82,12 @@ export default function RepertoireChooser({ level: initialLevel, onDone }: { lev
                 <span className="font-semibold">{o.name}</span> <span className="text-xs text-gray-400">{o.eco}</span>
                 <p className="mt-1 font-mono text-xs text-gray-300">{pretty(o.san)}</p>
                 <p className="text-sm text-gray-300">{o.idea}</p>
+                <p className="mt-1 text-xs text-gray-400">
+                  {o.lines.length} líneas
+                  {o.lessons?.length
+                    ? ` · Lecciones: ${o.lessons.map((id) => LESSONS.find((l) => l.id === id)?.title ?? id).join(' · ')}`
+                    : ''}
+                </p>
               </label>
             ))}
           </div>

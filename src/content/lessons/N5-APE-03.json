@@ -1,0 +1,97 @@
+{
+ "id": "N5-APE-03",
+ "title": "Najdorf: …a6, …e5 y la casilla d5",
+ "level": 5,
+ "pillar": "APE",
+ "summary": "Por qué 5…a6, qué significa …e5 y cómo es la carrera de ataques del Ataque Inglés.",
+ "objectives": [
+  "Entender la jugada 5…a6",
+  "Conocer el control de d5 tras …e5",
+  "Jugar la carrera de ataques con enroques opuestos"
+ ],
+ "steps": [
+  {
+   "type": "explain",
+   "fen": "rnbqkb1r/1p2pppp/p2p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 6",
+   "text": "5…a6 parece lenta, pero quita b5 a caballos y alfiles blancos y prepara …e5 y …b5. El negro decide después su plan según lo que haga el blanco.",
+   "highlights": [
+    "b5"
+   ],
+   "orientation": "black"
+  },
+  {
+   "type": "demo",
+   "fen": "rnbqkb1r/1p2pppp/p2p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 6",
+   "moves": [
+    "Be3",
+    "e5",
+    "Nb3",
+    "Be6",
+    "f3",
+    "Be7",
+    "Qd2",
+    "O-O",
+    "O-O-O",
+    "Nbd7",
+    "g4",
+    "b5",
+    "g5",
+    "b4",
+    "Ne2",
+    "Ne8",
+    "f4",
+    "a5"
+   ],
+   "text": "Ataque Inglés.",
+   "notes": [
+    "",
+    "…e5 gana espacio y echa al caballo.",
+    "",
+    "…Ae6 controla d5.",
+    "",
+    "",
+    "",
+    "",
+    "Enroques opuestos.",
+    "",
+    "Los peones blancos avanzan.",
+    "Los negros también.",
+    "",
+    "",
+    "",
+    "El caballo se aparta y vigila d6/c7.",
+    "",
+    "…a5–a4: el negro va a por el rey blanco."
+   ],
+   "orientation": "black"
+  },
+  {
+   "type": "quiz",
+   "fen": "rn1qkb1r/1p3ppp/p2pbn2/4p3/4P3/1NN1B3/PPP2PPP/R2QKB1R w KQkq - 2 8",
+   "text": "¿Qué casilla es la clave estratégica tras …e5?",
+   "options": [
+    "d5",
+    "h5",
+    "a4",
+    "f6"
+   ],
+   "answer": 0,
+   "explanation": "Con …e5 el negro deja un hueco en d5. Si el blanco instala un caballo allí sin que pueda cambiarse, el negro sufre. Por eso …Ae6 y …Cbd7–f6 lo vigilan.",
+   "orientation": "black"
+  },
+  {
+   "type": "quiz",
+   "fen": "r1b1k2r/1pqnbppp/p2ppn2/6B1/3NPP2/2N2Q2/PPP3PP/2KR1B1R w kq - 5 10",
+   "text": "Contra 6.Ag5, ¿qué ruptura del negro hay que preparar?",
+   "options": [
+    "…b5 y …Cc5",
+    "…h5",
+    "…f5 enseguida",
+    "…d5 sin preparar"
+   ],
+   "answer": 0,
+   "explanation": "…b5–b4 echa al caballo de c3 y …Cc5 presiona e4. Con enroque largo blanco, el flanco de dama es el del negro.",
+   "orientation": "black"
+  }
+ ]
+}

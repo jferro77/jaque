@@ -1,0 +1,83 @@
+{
+ "id": "N4-APE-05",
+ "title": "Antisicilianas: Alapin y Smith-Morra",
+ "level": 4,
+ "pillar": "APE",
+ "summary": "Qué hacer contra 2.c3 y contra el gambito 2.d4 cxd4 3.c3.",
+ "objectives": [
+  "Responder a la Alapin con …d5",
+  "Conocer la compensación del Smith-Morra",
+  "Defender con …d6, …e6 y …e5"
+ ],
+ "steps": [
+  {
+   "type": "explain",
+   "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/2P5/PP1P1PPP/RNBQKBNR b KQkq - 0 2",
+   "text": "2.c3 prepara d4 para tener dos peones en el centro. El negro reacciona contra e4 antes de que llegue d4.",
+   "arrows": [
+    "c3d4"
+   ],
+   "orientation": "black"
+  },
+  {
+   "type": "quiz",
+   "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/2P5/PP1P1PPP/RNBQKBNR b KQkq - 0 2",
+   "text": "¿Cuál es la respuesta de tu repertorio?",
+   "options": [
+    "2…d5: tras exd5 Dxd5 la dama está bien porque c3 quita esa casilla al caballo",
+    "2…e5",
+    "2…f5",
+    "2…Cc6 y …Cxe4"
+   ],
+   "answer": 0,
+   "explanation": "Sin Cc3 posible, la dama negra en d5 no pierde tiempo. Después …Cf6, …e6 y …Cc6.",
+   "orientation": "black"
+  },
+  {
+   "type": "demo",
+   "fen": "rnbqkbnr/pp1ppppp/8/8/4P3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4",
+   "moves": [
+    "Nc6",
+    "Nf3",
+    "d6",
+    "Bc4",
+    "e6",
+    "O-O",
+    "Nf6",
+    "Qe2",
+    "Be7",
+    "Rd1",
+    "e5"
+   ],
+   "text": "Smith-Morra aceptado: el negro tiene un peón de más; el blanco, desarrollo y columnas abiertas.",
+   "notes": [
+    "",
+    "",
+    "…d6 frena e5.",
+    "El alfil apunta a e6 y f7.",
+    "…e6 cierra la diagonal.",
+    "",
+    "",
+    "",
+    "La torre a la columna d, contra d6.",
+    "",
+    "…e5 bloquea el centro y deja el peón de d6 defendido."
+   ],
+   "orientation": "black"
+  },
+  {
+   "type": "quiz",
+   "fen": "r1bqk2r/pp2bppp/2nppn2/8/2B1P3/2N2N2/PP2QPPP/R1BR2K1 b kq - 5 9",
+   "text": "Con negras, ¿qué peligro hay que vigilar?",
+   "options": [
+    "La ruptura e5 contra d6 y las torres en las columnas c y d",
+    "El mate del pasillo inmediato",
+    "Que el blanco cambie damas",
+    "Ninguno"
+   ],
+   "answer": 0,
+   "explanation": "El blanco busca abrir líneas con e5 o Cd5. Si el negro completa el desarrollo y frena e5, el peón de más acabará contando.",
+   "orientation": "black"
+  }
+ ]
+}

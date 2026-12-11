@@ -1,0 +1,80 @@
+{
+ "id": "N5-APE-05",
+ "title": "Berlinesa: el final y las maniobras",
+ "level": 5,
+ "pillar": "APE",
+ "summary": "El final berlinés sin damas y el juego de maniobras contra 4.d3.",
+ "objectives": [
+  "Entender la estructura del final berlinés",
+  "Conocer el plan …h5, …Ae6/…Ae7",
+  "Jugar contra 4.d3"
+ ],
+ "steps": [
+  {
+   "type": "demo",
+   "fen": "r1bqkb1r/pppp1ppp/2n2n2/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+   "moves": [
+    "O-O",
+    "Nxe4",
+    "d4",
+    "Nd6",
+    "Bxc6",
+    "dxc6",
+    "dxe5",
+    "Nf5",
+    "Qxd8+",
+    "Kxd8",
+    "Nc3",
+    "Ke8",
+    "h3",
+    "h5"
+   ],
+   "text": "El final berlinés.",
+   "notes": [
+    "",
+    "El negro toma e4.",
+    "",
+    "El caballo se retira atacando el alfil.",
+    "",
+    "Retoma hacia el centro: pareja de alfiles.",
+    "",
+    "",
+    "",
+    "El rey negro pierde el enroque, pero sin damas no corre peligro.",
+    "",
+    "El rey vuelve a e8 y conecta.",
+    "",
+    "…h5 frena g4 y puede activar la torre por h6."
+   ],
+   "orientation": "black"
+  },
+  {
+   "type": "quiz",
+   "fen": "r1bk1b1r/ppp2ppp/2p5/4Pn2/8/5N2/PPP2PPP/RNB2RK1 w - - 0 9",
+   "text": "¿Qué ventaja tiene el blanco en este final?",
+   "options": [
+    "Mayoría de peones sana en el flanco de rey (4 contra 3)",
+    "Un peón de más",
+    "Ataque al rey",
+    "Pareja de alfiles"
+   ],
+   "answer": 0,
+   "explanation": "El negro tiene peones doblados en c; su mayoría de dama no puede crear un peón pasado fácilmente. A cambio, tiene la pareja de alfiles y una posición sin debilidades.",
+   "orientation": "black"
+  },
+  {
+   "type": "quiz",
+   "fen": "r1bq1rk1/bpp2ppp/p1np1n2/4p3/B3P3/2PP1N1P/PP3PP1/RNBQR1K1 b - - 3 9",
+   "text": "Contra 4.d3, ¿qué maniobra de caballo es típica del negro?",
+   "options": [
+    "…Ce7–g6, para vigilar f4 y h4",
+    "…Cb8–d7–b6",
+    "…Cf6–h5–f4 enseguida",
+    "Ninguna"
+   ],
+   "answer": 0,
+   "explanation": "Como el blanco con Cbd2–f1–g3, el negro lleva el caballo de c6 por e7 a g6. La partida se decide en las maniobras.",
+   "orientation": "black"
+  }
+ ]
+}

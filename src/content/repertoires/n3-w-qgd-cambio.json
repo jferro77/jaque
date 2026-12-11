@@ -1,0 +1,87 @@
+{
+ "id": "n3-w-qgd-cambio",
+ "level": 3,
+ "slot": "white",
+ "name": "Gambito de Dama: variante del Cambio",
+ "eco": "D35",
+ "idea": "Estructura Carlsbad y ataque de minorías (b4–b5).",
+ "lines": [
+  {
+   "name": "Principal",
+   "san": "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 c6 Qc2 Be7 e3 Nbd7 Bd3 O-O Nf3 Re8 O-O Nf8 Rab1",
+   "note": "Tras cxd5, el blanco tiene dos peones contra tres en el flanco de dama: Tab1 prepara b4–b5 (ataque de minorías) para crear una debilidad en c6."
+  },
+  {
+   "name": "5…Ae7",
+   "san": "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 c6 Qc2 Nbd7 Bd3 O-O Nf3"
+  },
+  {
+   "name": "1…Cf6 2…e6 3…Ab4: Nimzoindia",
+   "san": "d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Bd3 d5 Nf3 c5 O-O",
+   "note": "Sistema Rubinstein: e3, Ad3 y Cf3; desarrollo sólido y enroque antes de decidir el centro."
+  },
+  {
+   "name": "1…Cf6 2…e6 3…d5",
+   "san": "d4 Nf6 c4 e6 Nc3 d5 cxd5 exd5 Bg5"
+  },
+  {
+   "name": "1…Cf6 2…e6 3…b6",
+   "san": "d4 Nf6 c4 e6 Nc3 b6 e4 Bb7 Bd3",
+   "note": "Sin …Ab4 no hay clavada: ocupa el centro con e4."
+  },
+  {
+   "name": "India de Rey",
+   "san": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5 Ne7 Ne1",
+   "note": "Variante clásica: cierra el centro con d5 y juega en el flanco de dama (Ce1–d3, c5)."
+  },
+  {
+   "name": "India de Rey 6…c5",
+   "san": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 c5 d5 e6 O-O exd5 exd5"
+  },
+  {
+   "name": "Grünfeld",
+   "san": "d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7 Nf3 c5 Rb1 O-O Be2",
+   "note": "Variante del Cambio: centro grande con e4 y Tb1 para molestar al alfil de c8 y al peón de b7."
+  },
+  {
+   "name": "Benoni",
+   "san": "d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6 e4 g6 Nf3 Bg7 Be2 O-O O-O",
+   "note": "Mayoría central blanca: prepara e5 con calma."
+  },
+  {
+   "name": "Holandesa",
+   "san": "d4 f5 Nf3 Nf6 g3 e6 Bg2 Be7 O-O O-O c4 d6 Nc3",
+   "note": "El fianchetto vigila e4, la casilla clave de la Holandesa."
+  },
+  {
+   "name": "1…d5 2…c6: Eslava, Cambio",
+   "san": "d4 d5 c4 c6 cxd5 cxd5 Nc3 Nf6 Bf4 Nc6 e3 Bf5 Nf3 e6 Qb3",
+   "note": "Estructura simétrica y sencilla; Db3 presiona b7."
+  },
+  {
+   "name": "1…d5 2…dxc4",
+   "san": "d4 d5 c4 dxc4 Nf3 Nf6 e3 e6 Bxc4 c5 O-O a6 a4",
+   "note": "Recupera el peón con Axc4: centro y desarrollo para el blanco."
+  },
+  {
+   "name": "1…d5 2…Cc6: Chigorin",
+   "san": "d4 d5 c4 Nc6 Nc3 dxc4 Nf3 Nf6 e4"
+  },
+  {
+   "name": "3…Ae7",
+   "san": "d4 d5 c4 e6 Nc3 Be7 cxd5 exd5 Bf4 Nf6 e3 O-O Bd3 c5 Nf3"
+  },
+  {
+   "name": "3…c5: Tarrasch",
+   "san": "d4 d5 c4 e6 Nc3 c5 cxd5 exd5 Nf3 Nc6 g3 Nf6 Bg2 Be7 O-O O-O Bg5",
+   "note": "Contra el peón aislado de d5, fianchetto y presión sobre d5; cambia piezas."
+  },
+  {
+   "name": "3…dxc4",
+   "san": "d4 d5 c4 e6 Nc3 dxc4 e3 c5 Bxc4 Nf6 Nf3"
+  }
+ ],
+ "lessons": [
+  "N3-APE-02"
+ ]
+}

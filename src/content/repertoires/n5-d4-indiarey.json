@@ -1,0 +1,96 @@
+{
+ "id": "n5-d4-indiarey",
+ "level": 5,
+ "slot": "vsD4",
+ "name": "India de Rey",
+ "eco": "E92",
+ "idea": "Cierra el centro y ataca en el flanco de rey.",
+ "lines": [
+  {
+   "name": "Principal: Mar del Plata",
+   "san": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5 Ne7 Ne1 Nd7 Be3 f5 f3 f4 Bf2 g5 Nd3 Ng6 c5 Nf6",
+   "note": "Centro cerrado: el blanco ataca en el flanco de dama (c5) y el negro en el de rey con …f5–f4 y …g5–g4. Carrera de ataques."
+  },
+  {
+   "name": "9.b4: Bayoneta",
+   "san": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5 Ne7 b4 Nh5 Re1 f5 Ng5 Nf6 Bf3 c6"
+  },
+  {
+   "name": "9.Cd2",
+   "san": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5 Ne7 Nd2 a5 a3 Nd7 Rb1 f5 b4 Kh8"
+  },
+  {
+   "name": "9.Ae3",
+   "san": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5 Ne7 Be3 Ng4 Bg5 f6 Bh4 Kh8"
+  },
+  {
+   "name": "7.d5: Petrosian",
+   "san": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 d5 a5 Bg5 h6 Bh4 Na6 Nd2 Qe8 O-O Nh7",
+   "note": "…a5 y …Ca6–c5 aseguran c5; …De8 rompe la clavada y prepara …f5."
+  },
+  {
+   "name": "7.dxe5: Cambio",
+   "san": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 dxe5 dxe5 Qxd8 Rxd8 Bg5 Re8 Nd5 Nxd5 cxd5 c6 Bc4 cxd5 Bxd5 Nd7",
+   "note": "Final sin damas: el negro iguala con …c6 y ocupa d4 más tarde."
+  },
+  {
+   "name": "7.Ae3: Gligoric",
+   "san": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 Be3 Ng4 Bg5 f6 Bh4 g5 Bg3 Nh6 dxe5 fxe5"
+  },
+  {
+   "name": "Sämisch",
+   "san": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 d5 Nh5 Qd2 f5 O-O-O Nd7",
+   "note": "Contra f3, …e5 y …Ch5 preparan …f5 rápido."
+  },
+  {
+   "name": "Cuatro Peones",
+   "san": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f4 O-O Nf3 c5 d5 e6 Be2 exd5 cxd5 Bg4 O-O Nbd7",
+   "note": "El centro blanco es grande pero frágil: …c5 y …e6 lo atacan."
+  },
+  {
+   "name": "Averbakh",
+   "san": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Be2 O-O Bg5 c5 d5 e6 Qd2 exd5 exd5 Re8 Nf3 Bg4"
+  },
+  {
+   "name": "5.h3",
+   "san": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 h3 O-O Be3 e5 d5 a5 g4 Na6"
+  },
+  {
+   "name": "Fianchetto",
+   "san": "d4 Nf6 c4 g6 Nf3 Bg7 g3 O-O Bg2 d6 O-O Nc6 Nc3 a6 d5 Na5 Nd2 c5 Qc2 Rb8",
+   "note": "Variante Panno: …a6, …Tb8 y …b5 contra el fianchetto."
+  },
+  {
+   "name": "3.Cf3 4.Cc3",
+   "san": "d4 Nf6 c4 g6 Nf3 Bg7 Nc3 O-O e4 d6 Be2 e5"
+  },
+  {
+   "name": "2.Cf3 3.g3",
+   "san": "d4 Nf6 Nf3 g6 g3 Bg7 Bg2 O-O O-O d6 c4 Nc6"
+  },
+  {
+   "name": "2.Cf3 3.Af4: Londres",
+   "san": "d4 Nf6 Nf3 g6 Bf4 Bg7 e3 O-O Be2 d6 h3 c5 O-O Nc6",
+   "note": "Contra el Londres, …c5 y …Cc6 presionan d4."
+  },
+  {
+   "name": "2.Cf3 3.Ag5: Torre",
+   "san": "d4 Nf6 Nf3 g6 Bg5 Bg7 Nbd2 O-O e3 d6 Be2 Nbd7 O-O e5"
+  },
+  {
+   "name": "2.Cf3 3.e3",
+   "san": "d4 Nf6 Nf3 g6 e3 Bg7 Bd3 O-O O-O d6 c4 Nbd7"
+  },
+  {
+   "name": "2.Ag5: Trompowsky",
+   "san": "d4 Nf6 Bg5 e6 e4 h6 Bxf6 Qxf6 Nc3 d6 Qd2 Nd7 O-O-O a6"
+  },
+  {
+   "name": "2.Cc3",
+   "san": "d4 Nf6 Nc3 d5 Bg5 Nbd7 Nf3 h6 Bh4 e6 e3 Be7"
+  }
+ ],
+ "lessons": [
+  "N5-APE-06"
+ ]
+}

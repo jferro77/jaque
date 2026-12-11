@@ -1,0 +1,75 @@
+{
+ "id": "N3-APE-04",
+ "title": "Caro-Kann: Avance, Cambio y Panov",
+ "level": 3,
+ "pillar": "APE",
+ "summary": "Tres estructuras distintas con la misma defensa: la cadena de peones, la Carlsbad invertida y el peón aislado.",
+ "objectives": [
+  "Saber atacar la cadena del Avance con …c5",
+  "Conocer el plan en el Cambio",
+  "Jugar contra el peón aislado de la Panov"
+ ],
+ "steps": [
+  {
+   "type": "explain",
+   "fen": "rn1qkbnr/pp2pppp/2p5/3pPb2/3P4/8/PPP2PPP/RNBQKBNR w KQkq - 1 4",
+   "text": "Avance: el blanco gana espacio con e5. El alfil sale fuera de la cadena antes de …e6, y luego …c5 ataca la base (d4).",
+   "arrows": [
+    "c5d4"
+   ],
+   "orientation": "black"
+  },
+  {
+   "type": "quiz",
+   "fen": "rn1qkbnr/pp3ppp/2p1p3/3pPb2/3P4/5N2/PPP1BPPP/RNBQK2R b KQkq - 1 5",
+   "text": "¿Cuál es la ruptura que pide la estructura?",
+   "options": [
+    "…f6 enseguida",
+    "…c5, contra la base de la cadena",
+    "…g5",
+    "…b5"
+   ],
+   "answer": 1,
+   "explanation": "Una cadena de peones se ataca por la base: d4. Con …c5 (y …Cc6, …Db6) el negro presiona ese punto.",
+   "orientation": "black"
+  },
+  {
+   "type": "explain",
+   "fen": "r1bq1rk1/pp2bppp/2n1p3/3n4/3P4/2NB1N2/PP3PPP/R1BQ1RK1 w - - 4 10",
+   "text": "Panov: el blanco queda con un peón aislado en d4. Le da actividad (columna e, casilla e5), pero en el final es una debilidad.",
+   "highlights": [
+    "d4",
+    "d5"
+   ],
+   "orientation": "black"
+  },
+  {
+   "type": "quiz",
+   "fen": "r1bq1rk1/pp2bppp/2n1p3/3n4/3P4/2NB1N2/PP3PPP/R1BQ1RK1 w - - 4 10",
+   "text": "Con negras, ¿qué plan sigues contra el peón aislado?",
+   "options": [
+    "Bloquear d5 con una pieza y cambiar piezas menores",
+    "Atacar al rey con peones",
+    "Avanzar …e5 cuanto antes",
+    "Enrocar largo"
+   ],
+   "answer": 0,
+   "explanation": "Una pieza en d5 frena el peón; cada cambio de piezas menores reduce el ataque blanco y acerca un final donde d4 se puede ganar.",
+   "orientation": "black"
+  },
+  {
+   "type": "quiz",
+   "fen": "r1bqkb1r/pp2pppp/2n2n2/3p4/3P1B2/2PB4/PP3PPP/RN1QK1NR b KQkq - 2 6",
+   "text": "En la variante del Cambio, ¿qué ventaja tiene el negro?",
+   "options": [
+    "Ninguna",
+    "Puede hacer él el ataque de minorías (…b5–b4)",
+    "Gana un peón",
+    "Su rey está más seguro siempre"
+   ],
+   "answer": 1,
+   "explanation": "Es la Carlsbad con colores invertidos: ahora el negro tiene la minoría en el flanco de dama y puede avanzar …b5–b4.",
+   "orientation": "black"
+  }
+ ]
+}

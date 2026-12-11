@@ -1,0 +1,58 @@
+{
+ "id": "n2-d4-qgd",
+ "level": 2,
+ "slot": "vsD4",
+ "name": "Gambito de Dama Rehusado",
+ "eco": "D31",
+ "idea": "…Ae7, …O-O y …Cbd7; esquema ortodoxo y liberación con …dxc4 y …e5.",
+ "lines": [
+  {
+   "name": "Principal: 4.Ag5 (Ortodoxa)",
+   "san": "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 Rc1 c6 Bd3 dxc4 Bxc4 Nd5 Bxe7 Qxe7 O-O Nxc3 Rxc3 e5",
+   "note": "Esquema ortodoxo: …Ae7, enroque y …Cbd7. Con …dxc4 y …Cd5 cambias piezas y luego liberas con …e5."
+  },
+  {
+   "name": "4.cxd5: Cambio",
+   "san": "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O Bd3 Nbd7 Nf3 Re8 O-O c6",
+   "note": "Estructura de Carlsbad: desarrollo normal; el alfil de c8 saldrá a f5 o g4 cuando pueda."
+  },
+  {
+   "name": "4.Cf3",
+   "san": "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 Bg5 O-O e3 Nbd7"
+  },
+  {
+   "name": "4.Af4",
+   "san": "d4 d5 c4 e6 Nc3 Nf6 Bf4 Be7 e3 O-O Nf3 c5",
+   "note": "Contra Af4, la ruptura …c5 es la más activa."
+  },
+  {
+   "name": "3.Cf3 4.g3: Catalana",
+   "san": "d4 d5 c4 e6 Nf3 Nf6 g3 Be7 Bg2 O-O O-O dxc4",
+   "note": "Toma en c4 y procura conservar el peón o devolverlo a cambio de desarrollo."
+  },
+  {
+   "name": "3.cxd5",
+   "san": "d4 d5 c4 e6 cxd5 exd5 Nc3 Nf6 Bg5 Be7"
+  },
+  {
+   "name": "2.Cf3",
+   "san": "d4 d5 Nf3 Nf6 c4 e6"
+  },
+  {
+   "name": "2.Cf3 3.Af4: Londres",
+   "san": "d4 d5 Nf3 Nf6 Bf4 e6 e3 c5 c3 Nc6 Nbd2 Bd6",
+   "note": "Contra el Londres, …c5 y …Ad6 para cambiar el alfil de f4; vigila la casilla e5."
+  },
+  {
+   "name": "2.Af4: Londres",
+   "san": "d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Nbd2 Bd6"
+  },
+  {
+   "name": "2.e3: Colle",
+   "san": "d4 d5 e3 Nf6 Nf3 e6 Bd3 c5 c3 Nc6 Nbd2 Bd6"
+  }
+ ],
+ "lessons": [
+  "N2-APE-04"
+ ]
+}

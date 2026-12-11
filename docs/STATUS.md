@@ -322,7 +322,53 @@ Decisiones:
 Pendiente:
 - Revisar las lecciones del nivel 5 en `npm run dev` (no se recorrieron en el navegador).
 - En los niveles 1–3 la respuesta correcta del quiz sigue siendo la primera opción (rotar o barajar en el visor).
-- Lagunas sin validar: trampas de aperturas (para 5f).
+- Lagunas sin validar: trampas de aperturas (para 5f; hechas en 5f).
 
-## Siguiente: Fase 5f — Repertorios de aperturas
-Ver `PLAN.md` § Fase 5 y `docs/curriculum.md` § Repertorios de aperturas.
+## Fase 5f — Repertorios de aperturas ✅ (2026-12-11)
+Hecho:
+- **30 repertorios** (los 2–3 por casilla y nivel de `docs/curriculum.md`), un fichero por opción en
+  `src/content/repertoires/<id>.json`: **541 líneas** con nombre y nota (idea) en español. Cada una trae la línea
+  principal y las respuestas a las desviaciones habituales, con profundidad creciente: nivel 1 ~6–8 jugadas,
+  nivel 2 ~8–10, nivel 3 ~10–12, niveles 4–5 hasta 15–17 (Marshall, Najdorf, Dragón, Grünfeld…).
+  Con blancas se cubren también las otras defensas (Siciliana, Francesa, Caro-Kann, Escandinava, Pirc, Alekhine…;
+  con 1.d4, India de Rey, Grünfeld, Benoni, Benko, Holandesa, Eslava, Tarrasch…); con negras, las alternativas del
+  blanco (Vienesa, Gambito de Rey, Escocesa, antisicilianas, Londres, Torre, Trompowsky, Catalana…).
+- **29 lecciones de aperturas** (pilar nuevo `APE`, ids `N<nivel>-APE-nn`): ideas y planes de cada apertura y las
+  trampas del temario, validadas con Stockfish: mate del pastor, Blackburne-Kostić, Fried Liver (4…d5 5.exd5 Ca5),
+  Légal, elefante (6…Cxd5 7.Axd8 Ab4+), Cd6# en la Caro-Kann, Evans, Marshall, Smith-Morra, peón aislado de la Panov.
+  Cada opción de repertorio enlaza sus lecciones (`lessons`).
+- **Validador ampliado** (`npm run validate:content`): tras las lecciones valida los repertorios. Comprobaciones puras
+  en `src/lib/repertoire.ts` (con tests): SAN legal y bien escrito, la casilla manda la primera jugada, cada línea
+  acaba en jugada del alumno, sin líneas repetidas ni prefijos, y **coherencia por posición** (aunque se llegue por
+  transposición, el alumno juega siempre lo mismo). Con Stockfish (prof. 12, MultiPV 2) cada jugada del alumno debe
+  perder ≤ 80 cp frente a la mejor y no dejarle peor de −150 cp; resultados en caché (`.cache/repertoire-eval.json`).
+  Opciones `--repertoires` (solo repertorios), `--no-repertoires`, `--fast` (sin motor), `--rep-depth`, `--rep-tolerance`.
+- **Selector** (`RepertoireChooser`): muestra nº de líneas y lecciones de cada opción; al guardar añade todas las líneas
+  de la opción al entrenador (`repId` en `RepertoireLine`) y quita las de la opción anterior (y la línea suelta antigua).
+- **Entrenador de aperturas**: agrupa las líneas por repertorio (orden del curso) y muestra la idea de la línea en modo
+  aprender y al terminar. Probado en `npm run dev`: guardar Pianissimo + Escandinava + GDR del nivel 2 carga 36 líneas,
+  y aprender una línea funciona con la flecha y la nota.
+- Validador: 242/242 lecciones y 30/30 repertorios sin errores (2 avisos de alternativas casi iguales en N1-CAL-06 y N1-MED-04, de la 5a, que salen o no según la ejecución del motor); `npm test` (85, incluye que cada línea se carga en el
+  entrenador), `npm run lint` (solo avisos previos) y `npm run build` pasan.
+
+Decisiones:
+- Formato: `RepOption { id, level, slot, name, eco, idea, lines: {name, san, note?}[], lessons? }`; `san` de la opción
+  (la que usaba la Fase 4) es ahora la primera línea. El id de la opción no cambió, así que las elecciones guardadas siguen
+  valiendo; el Pianissimo del nivel 2 pasó de 5.Cc3 a 5.c3 (el plan c3/Cbd2–f1–g3 del temario).
+- Las líneas se generaron con scripts de la carpeta temporal de la sesión (bloques compartidos de desviaciones);
+  el contenido vive solo en los JSON. Un fichero por repertorio y por lección.
+- Tolerancias del motor más amplias que en las lecciones (80 cp / −150 cp) porque en la apertura hay varias jugadas
+  teóricas casi iguales y el motor a poca profundidad fluctúa; las jugadas del rival no se juzgan (pueden ser errores
+  habituales, como en las trampas). Se quitó una "desviación" absurda del rival (6.Ad3?? en la Taimanov cuelga d4).
+- Las tarjetas FSRS siguen siendo por línea y jugada (`opening:<lineId>#<ply>`): los prefijos comunes se repasan en cada
+  línea. Las lecciones `APE` no están en `curriculum.json`, así que el plan diario no las propone (se ven en Lecciones).
+
+Pendiente / mejoras posibles:
+- Repasar el árbol de un repertorio sin repetir los prefijos comunes (tarjetas por posición en vez de por línea).
+- Que el plan diario proponga las lecciones `APE` del repertorio elegido.
+- Revisar en `npm run dev` las 29 lecciones de aperturas una a una (solo se validó el contenido y el entrenador).
+- Nombres de apertura del buscador libre siguen en inglés (vienen del dataset).
+- El navegador interno de la app quedó con un repertorio de nivel 2 guardado (borrable en Cuenta).
+
+## Siguiente: Fase 6 — Gamificación y notificaciones
+Ver `PLAN.md` § Fase 6.

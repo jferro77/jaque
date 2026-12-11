@@ -1,0 +1,88 @@
+{
+ "id": "n4-e4-taimanov",
+ "level": 4,
+ "slot": "vsE4",
+ "name": "Siciliana Taimanov",
+ "eco": "B46",
+ "idea": "Estructura flexible con …a6 y …Dc7; contraataque en el flanco de dama.",
+ "lines": [
+  {
+   "name": "Principal: 6.Ae2",
+   "san": "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6 Nc3 a6 Be2 Qc7 O-O Nf6 Be3 Bb4 Na4 Be7",
+   "note": "Estructura flexible: …a6 quita b5, …Dc7 vigila e5 y c-columna. El negro elige después entre …b5 y …d6."
+  },
+  {
+   "name": "6.Ae3",
+   "san": "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6 Nc3 a6 Be3 Qc7 Qd2 Nf6 O-O-O Bb4 f3 Ne5 Nb3 b5",
+   "note": "Contra el enroque largo, …Ab4 y …b5: contraataque rápido en el flanco de dama."
+  },
+  {
+   "name": "6.g3",
+   "san": "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6 Nc3 a6 g3 Qc7 Bg2 Nf6 O-O Nxd4 Qxd4 Bc5 Bf4 d6 Qd2 h6"
+  },
+  {
+   "name": "6.Cxc6",
+   "san": "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6 Nc3 a6 Nxc6 bxc6 Bd3 d5 O-O Nf6"
+  },
+  {
+   "name": "6.f4",
+   "san": "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6 Nc3 a6 f4 Qc7 Nxc6 bxc6 Bd3 d5 O-O Nf6"
+  },
+  {
+   "name": "5.Cb5",
+   "san": "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6 Nb5 d6 c4 Nf6 N1c3 a6 Na3 Be7 Be2 O-O O-O b6",
+   "note": "Contra Cb5 y c4 (Maroczy), estructura de erizo: …d6, …a6, …b6 y paciencia."
+  },
+  {
+   "name": "5.c4",
+   "san": "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6 c4 Nf6 Nc3 Bb4 Nxc6 bxc6 Bd3 e5"
+  },
+  {
+   "name": "5.Cxc6",
+   "san": "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6 Nxc6 bxc6 Bd3 d5 O-O Nf6"
+  },
+  {
+   "name": "2.c3: Alapin",
+   "san": "e4 c5 c3 d5 exd5 Qxd5 d4 Nf6 Nf3 e6 Be2 Nc6 O-O cxd4 cxd4 Be7",
+   "note": "Contra la Alapin, …d5 libera el juego y la dama está bien en d5 mientras no haya Cc3."
+  },
+  {
+   "name": "2.Cf3 3.c3",
+   "san": "e4 c5 Nf3 e6 c3 d5 exd5 Qxd5 d4 Nf6 Be2 Nc6 O-O cxd4 cxd4 Be7"
+  },
+  {
+   "name": "2.d4: Smith-Morra",
+   "san": "e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 d6 Bc4 e6 O-O Nf6 Qe2 Be7 Rd1 e5",
+   "note": "Acepta el peón: desarrollo prudente (…d6, …e6, …Ae7) y …e5 para frenar las columnas abiertas."
+  },
+  {
+   "name": "2.Cc3",
+   "san": "e4 c5 Nc3 e6 Nf3 Nc6 d4 cxd4 Nxd4 a6"
+  },
+  {
+   "name": "2.Cc3 3.g3",
+   "san": "e4 c5 Nc3 e6 g3 d5 exd5 exd5 Bg2 Nf6 d3 Be7 Nge2 O-O"
+  },
+  {
+   "name": "2.Cc3 3.f4",
+   "san": "e4 c5 Nc3 e6 f4 d5 Nf3 Nf6 e5 Nfd7"
+  },
+  {
+   "name": "3.Cc3",
+   "san": "e4 c5 Nf3 e6 Nc3 Nc6 d4 cxd4 Nxd4 a6"
+  },
+  {
+   "name": "3.d3",
+   "san": "e4 c5 Nf3 e6 d3 Nc6 g3 d5 Nbd2 Nf6 Bg2 Be7 O-O O-O",
+   "note": "Contra el Ataque Indio de Rey, centro con …d5 y enroque."
+  },
+  {
+   "name": "2.f4",
+   "san": "e4 c5 f4 d5 exd5 Nf6 Bb5+ Bd7 Bxd7+ Qxd7 c4 e6"
+  }
+ ],
+ "lessons": [
+  "N4-APE-04",
+  "N4-APE-05"
+ ]
+}

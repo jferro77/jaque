@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Chess } from 'chess.js'
 import Board from '../board/Board'
-import { playUci, type Color } from '../../lib/chess'
+import { playUci, sanLineToUci, type Color } from '../../lib/chess'
 import { db, gradeCard, type RepertoireLine } from '../../lib/db'
 import {
   formatLine,
@@ -16,6 +16,14 @@ import {
   type OpeningTuple,
 } from '../../lib/openings'
 import { gradeFromResult, Rating } from '../../lib/srs'
+import { REPERTOIRES } from '../../content/repertoires'
+
+/** Idea de una línea que viene de un repertorio del curso (la nota de src/content/repertoires/). */
+function lineNote(line: RepertoireLine): string | undefined {
+  const o = REPERTOIRES.find((r) => r.id === line.repId)
+  const start = new Chess().fen()
+  return o?.lines.find((l) => sanLineToUci(start, l.san.split(' ')).join(' ') === line.uci.join(' '))?.note
+}
 
 let openingsP: Promise<Opening[]> | null = null
 const loadOpenings = () =>
@@ -69,40 +77,68 @@ export default function OpeningTrainer() {
       <section>
         <h2 className="mb-2 text-xl font-semibold">Mi repertorio</h2>
         {lines.length === 0 && <p className="text-gray-400">Aún no has añadido ninguna línea.</p>}
-        <ul className="space-y-2">
-          {lines.map((l) => (
-            <li key={l.id} className="rounded bg-gray-800 p-3">
-              <p className="font-semibold">
-                {l.name} <span className="text-sm text-gray-400">({l.eco})</span>
-              </p>
-              <p className="text-sm text-gray-400">
-                Con {l.color === 'white' ? 'blancas' : 'negras'} · {formatLine(lineSteps(l.uci, l.color))}
-              </p>
-              <div className="mt-2 flex flex-wrap gap-2">
-                <button className="btn" onClick={() => setSession({ line: l, learn: true })}>
-                  Aprender
-                </button>
-                <button className="btn btn-primary" onClick={() => setSession({ line: l, learn: false })}>
-                  Repasar {l.due > 0 ? `(${l.due} pendientes)` : ''}
-                </button>
-                <button
-                  className="btn"
-                  onClick={async () => {
-                    await db.repertoire.delete(l.id)
-                    await db.cards.where('ref').equals(l.id).delete()
-                    reload()
-                  }}
-                >
-                  Quitar
-                </button>
-              </div>
-            </li>
+        <div className="space-y-3">
+          {groupLines(lines).map(([title, group], gi) => (
+            <details key={gi} open={lines.length <= 12} className="rounded bg-gray-900 p-2">
+              <summary className="cursor-pointer font-semibold">
+                {title}{' '}
+                <span className="text-sm text-gray-400">
+                  ({group.length} {group.length === 1 ? 'línea' : 'líneas'}
+                  {group.some((l) => l.due > 0) ? `, ${group.reduce((a, l) => a + l.due, 0)} pendientes` : ''})
+                </span>
+              </summary>
+              <ul className="mt-2 space-y-2">
+                {group.map((l) => (
+                  <li key={l.id} className="rounded bg-gray-800 p-3">
+                    <p className="font-semibold">
+                      {l.repId ? l.name.split(' — ').slice(1).join(' — ') || l.name : l.name}{' '}
+                      <span className="text-sm text-gray-400">({l.eco})</span>
+                    </p>
+                    <p className="text-sm text-gray-400">
+                      Con {l.color === 'white' ? 'blancas' : 'negras'} · {formatLine(lineSteps(l.uci, l.color))}
+                    </p>
+                    <div className="mt-2 flex flex-wrap gap-2">
+                      <button className="btn" onClick={() => setSession({ line: l, learn: true })}>
+                        Aprender
+                      </button>
+                      <button className="btn btn-primary" onClick={() => setSession({ line: l, learn: false })}>
+                        Repasar {l.due > 0 ? `(${l.due} pendientes)` : ''}
+                      </button>
+                      <button
+                        className="btn"
+                        onClick={async () => {
+                          await db.repertoire.delete(l.id)
+                          await db.cards.where('ref').equals(l.id).delete()
+                          reload()
+                        }}
+                      >
+                        Quitar
+                      </button>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </details>
           ))}
-        </ul>
+        </div>
       </section>
       <AddLine onAdded={reload} />
     </div>
   )
+}
+
+/** Agrupa las líneas por opción de repertorio del curso; las líneas sueltas, al final. */
+function groupLines(lines: LineWithDue[]): [string, LineWithDue[]][] {
+  const groups = new Map<number, LineWithDue[]>()
+  for (const l of [...lines].sort((x, y) => x.addedAt - y.addedAt)) {
+    const i = REPERTOIRES.findIndex((r) => r.id === l.repId)
+    // Orden del curso (nivel y casilla: blancas, 1.e4, 1.d4); las líneas sueltas, al final.
+    const k = i < 0 ? REPERTOIRES.length : i
+    groups.set(k, [...(groups.get(k) ?? []), l])
+  }
+  return [...groups]
+    .sort(([a], [b]) => a - b)
+    .map(([k, g]): [string, LineWithDue[]] => [REPERTOIRES[k]?.name ?? 'Otras líneas', g])
 }
 
 function AddLine({ onAdded }: { onAdded: () => void }) {
@@ -163,6 +199,7 @@ function AddLine({ onAdded }: { onAdded: () => void }) {
 
 function TrainSession({ line, learn, onExit }: { line: RepertoireLine; learn: boolean; onExit: () => void }) {
   const [steps] = useState<LineStep[]>(() => lineSteps(line.uci, line.color))
+  const [note] = useState(() => lineNote(line))
   const [ply, setPly] = useState(0)
   const [errors, setErrors] = useState<Set<number>>(new Set())
   const [showAnswer, setShowAnswer] = useState(false)
@@ -236,6 +273,7 @@ function TrainSession({ line, learn, onExit }: { line: RepertoireLine; learn: bo
           {learn ? 'Modo aprender: juega la jugada de la flecha.' : 'Modo repaso: recuerda tu jugada.'}
         </p>
         <p className="font-mono text-gray-200">{formatLine(steps, ply) || '—'}</p>
+        {note && (learn || done) && <p className="rounded bg-gray-800 p-3 text-sm text-gray-200">💡 {note}</p>}
         {message && <p className="text-red-300">{message}</p>}
         {done && (
           <div className="rounded bg-gray-800 p-3">

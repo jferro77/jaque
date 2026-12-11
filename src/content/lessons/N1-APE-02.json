@@ -1,0 +1,71 @@
+{
+ "id": "N1-APE-02",
+ "title": "La Escocesa: abrir el centro pronto",
+ "level": 1,
+ "pillar": "APE",
+ "summary": "Con 3.d4 el blanco abre el juego enseguida y sus piezas salen con facilidad.",
+ "objectives": [
+  "Conocer la idea de 3.d4",
+  "Saber qué hacer contra 4…Ac5 y 4…Cf6",
+  "Recapturar y desarrollar con tiempo"
+ ],
+ "steps": [
+  {
+   "type": "explain",
+   "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3",
+   "text": "En la Escocesa el blanco no espera: 3.d4 ataca e5 en la tercera jugada. Si el negro cambia, el caballo de d4 queda en el centro y las demás piezas salen con facilidad.",
+   "arrows": [
+    "d4e5"
+   ]
+  },
+  {
+   "type": "guess",
+   "fen": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+   "solution": [
+    "Nxd4"
+   ],
+   "text": "El negro ha cambiado en d4. ¿Cómo recuperas el peón?",
+   "success": "Bien: el caballo vuelve a tener un peón por un peón y se coloca en el centro.",
+   "exact": true,
+   "hint": "Una pieza que ya está desarrollada puede recapturar."
+  },
+  {
+   "type": "demo",
+   "fen": "r1bqkbnr/pppp1ppp/2n5/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4",
+   "moves": [
+    "Bc5",
+    "Be3",
+    "Qf6",
+    "c3",
+    "Nge7",
+    "Bc4",
+    "O-O",
+    "O-O"
+   ],
+   "text": "Contra 4…Ac5 el negro ataca el caballo de d4. Mira cómo lo defiende el blanco.",
+   "notes": [
+    "El alfil ataca el caballo de d4.",
+    "Ae3 lo defiende y se desarrolla.",
+    "La dama se suma al ataque sobre d4.",
+    "c3 añade otro defensor.",
+    "",
+    "Desarrollo con amenaza sobre f7.",
+    "",
+    "Ambos enrocan; el blanco tiene más espacio."
+   ]
+  },
+  {
+   "type": "quiz",
+   "fen": "r1bqkb1r/p1pp1ppp/2p2n2/8/4P3/8/PPP2PPP/RNBQKB1R w KQkq - 0 6",
+   "text": "Tras 4…Cf6 5.Cxc6 bxc6, el peón de e4 está atacado. ¿Cuál es la respuesta sencilla de tu repertorio?",
+   "options": [
+    "6.Ad3, que defiende e4 y desarrolla",
+    "6.f3, que debilita el rey",
+    "6.Dd4, que se expone",
+    "6.Cc3 Cxe4 sin pensar"
+   ],
+   "answer": 0,
+   "explanation": "6.Ad3 desarrolla y defiende el peón. Después vendrá el enroque; la posición es abierta y cómoda."
+  }
+ ]
+}

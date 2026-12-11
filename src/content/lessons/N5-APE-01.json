@@ -1,0 +1,83 @@
+{
+ "id": "N5-APE-01",
+ "title": "Española: Abierta y Zaitsev",
+ "level": 5,
+ "pillar": "APE",
+ "summary": "Dos formas en que el negro discute el centro: la Abierta con …Cxe4 y la Zaitsev con …Ab7 y …Te8.",
+ "objectives": [
+  "Jugar contra la Española Abierta",
+  "Conocer la presión de la Zaitsev sobre e4",
+  "Aplicar a4 contra b5"
+ ],
+ "steps": [
+  {
+   "type": "demo",
+   "fen": "r1bqkb1r/1ppp1ppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 3 5",
+   "moves": [
+    "Nxe4",
+    "d4",
+    "b5",
+    "Bb3",
+    "d5",
+    "dxe5",
+    "Be6",
+    "c3",
+    "Bc5",
+    "Nbd2",
+    "O-O",
+    "Bc2"
+   ],
+   "text": "La Abierta: el negro toma e4 y defiende el caballo con …d5.",
+   "notes": [
+    "El negro toma el peón.",
+    "d4 abre el centro.",
+    "",
+    "",
+    "…d5 sostiene el caballo.",
+    "El peón de e5 gana espacio.",
+    "",
+    "",
+    "",
+    "Cbd2 ataca el caballo de e4.",
+    "",
+    "El alfil apunta a h7 y al caballo."
+   ]
+  },
+  {
+   "type": "quiz",
+   "fen": "r2qkb1r/2p2ppp/p1n1b3/1p1pP3/4n3/1B3N2/PPP2PPP/RNBQ1RK1 w kq - 1 9",
+   "text": "¿Cuál es el punto fuerte del blanco en la Abierta?",
+   "options": [
+    "El peón de e5, que da espacio y la casilla d4",
+    "El peón de a2",
+    "La columna h",
+    "Ninguno"
+   ],
+   "answer": 0,
+   "explanation": "Con e5 el blanco controla d6 y f6 y puede usar d4 para un caballo. El negro tiene piezas activas y casillas en el flanco de dama."
+  },
+  {
+   "type": "explain",
+   "fen": "r2qrbk1/1bp2ppp/p1np1n2/1p2p3/P2PP3/1BP2N1P/1P1N1PP1/R1BQR1K1 b - - 0 12",
+   "text": "Zaitsev: alfil en b7, torre en e8 y alfil en f8 presionan e4. a4 contraataca el peón de b5 y abre la columna a.",
+   "arrows": [
+    "b7e4",
+    "e8e4",
+    "a4b5"
+   ]
+  },
+  {
+   "type": "quiz",
+   "fen": "r2qrbk1/1bp2ppp/p1np1n2/1p2p3/3PP3/1BP2N1P/PP1N1PP1/R1BQR1K1 w - - 3 12",
+   "text": "¿Qué jugada te propone el repertorio aquí?",
+   "options": [
+    "a4, presionando b5",
+    "Cg5, repitiendo",
+    "d5 enseguida",
+    "g4"
+   ],
+   "answer": 0,
+   "explanation": "a4 obliga al negro a decidir en el flanco de dama. Cg5 permite …Tf8 y repetición; d5 cierra demasiado pronto."
+  }
+ ]
+}

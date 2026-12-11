@@ -1,0 +1,79 @@
+{
+ "id": "N4-APE-06",
+ "title": "India de Dama: control de e4",
+ "level": 4,
+ "pillar": "APE",
+ "summary": "El fianchetto de dama vigila e4 y d5; …Aa6 contra c4 y la respuesta a 4.a3.",
+ "objectives": [
+  "Entender el control de las casillas centrales con piezas",
+  "Conocer la idea …Aa6",
+  "Responder a 4.a3 con …d5 y …c5"
+ ],
+ "steps": [
+  {
+   "type": "explain",
+   "fen": "rnbqkb1r/p1pp1ppp/1p2pn2/8/2PP4/5N2/PP2PPPP/RNBQKB1R w KQkq - 0 4",
+   "text": "Sin Cc3 no hay clavada posible: el negro controla e4 desde b7 o a6 con el alfil, sin peones en el centro todavía.",
+   "arrows": [
+    "c8a6"
+   ],
+   "orientation": "black"
+  },
+  {
+   "type": "demo",
+   "fen": "rnbqkb1r/p1pp1ppp/1p2pn2/8/2PP4/5NP1/PP2PP1P/RNBQKB1R b KQkq - 0 4",
+   "moves": [
+    "Ba6",
+    "b3",
+    "Bb4+",
+    "Bd2",
+    "Be7",
+    "Bg2",
+    "c6",
+    "Bc3",
+    "d5"
+   ],
+   "text": "Variante principal con 4.g3.",
+   "notes": [
+    "…Aa6 ataca c4.",
+    "b3 lo defiende.",
+    "Jaque intermedio: el alfil blanco de d2 estorba.",
+    "",
+    "El alfil vuelve; d2 ya no está libre para el caballo.",
+    "",
+    "…c6 prepara …d5 y protege el alfil.",
+    "",
+    "…d5: el negro ocupa el centro."
+   ],
+   "orientation": "black"
+  },
+  {
+   "type": "quiz",
+   "fen": "rnbqkb1r/p1pp1ppp/1p2pn2/8/2PP4/P4N2/1P2PPPP/RNBQKB1R b KQkq - 0 4",
+   "text": "¿Qué evita 4.a3?",
+   "options": [
+    "…Ab4+ (y …Ab4 tras Cc3)",
+    "…Aa6",
+    "…d5",
+    "…c5"
+   ],
+   "answer": 0,
+   "explanation": "a3 prepara Cc3 sin permitir la clavada. El negro responde con …Ab7, …d5 y …c5.",
+   "orientation": "black"
+  },
+  {
+   "type": "quiz",
+   "fen": "rn1qkb1r/p1pp1ppp/bp2pn2/8/2PP4/5NP1/PP2PP1P/RNBQKB1R w KQkq - 1 5",
+   "text": "¿Por qué …Aa6 es incómodo para el blanco?",
+   "options": [
+    "Ataca c4 y obliga a una concesión (b3, Da4, Cbd2 o Dc2)",
+    "Amenaza mate",
+    "Gana la dama",
+    "Prepara el enroque largo"
+   ],
+   "answer": 0,
+   "explanation": "Cada defensa tiene un pequeño inconveniente: b3 debilita c3 y la diagonal a1–h8, Cbd2 bloquea el alfil de c1…",
+   "orientation": "black"
+  }
+ ]
+}

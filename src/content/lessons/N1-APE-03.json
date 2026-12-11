@@ -1,0 +1,86 @@
+{
+ "id": "N1-APE-03",
+ "title": "Dos Caballos y el ataque Fried Liver",
+ "level": 1,
+ "pillar": "APE",
+ "summary": "Cómo contraatacar con 3…Cf6 y cómo defenderse de 4.Cg5.",
+ "objectives": [
+  "Entender el contraataque 3…Cf6",
+  "Conocer la amenaza Cxf7",
+  "Defender con 4…d5 5.exd5 Ca5"
+ ],
+ "steps": [
+  {
+   "type": "explain",
+   "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+   "text": "Con 3…Cf6 el negro no copia al blanco: ataca e4 enseguida. Es una defensa activa, pero deja f7 sin el apoyo del alfil.",
+   "arrows": [
+    "f6e4"
+   ],
+   "orientation": "black"
+  },
+  {
+   "type": "explain",
+   "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R b KQkq - 5 4",
+   "text": "4.Cg5 ataca f7 dos veces (caballo y alfil). Solo lo defiende el rey: hay que reaccionar.",
+   "arrows": [
+    "g5f7",
+    "c4f7"
+   ],
+   "highlights": [
+    "f7"
+   ],
+   "orientation": "black"
+  },
+  {
+   "type": "guess",
+   "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R b KQkq - 5 4",
+   "solution": [
+    "d5",
+    "exd5",
+    "Na5"
+   ],
+   "text": "Defiéndete como en tu repertorio: corta la diagonal del alfil y luego aparta el caballo con tiempo.",
+   "success": "4…d5 tapa la diagonal; tras 5.exd5, 5…Ca5 ataca el alfil. Das un peón a cambio de un desarrollo rápido.",
+   "exact": true,
+   "orientation": "black",
+   "hint": "Primero, un peón al centro que corte la diagonal c4–f7.",
+   "failure": "Tras 4.Cg5 la jugada es 4…d5, y tras 5.exd5 retira el caballo de c6 a a5 atacando el alfil."
+  },
+  {
+   "type": "demo",
+   "fen": "r1bqkb1r/ppp2ppp/2n2n2/3Pp1N1/2B5/8/PPPP1PPP/RNBQK2R b KQkq - 0 5",
+   "moves": [
+    "Nxd5",
+    "Nxf7",
+    "Kxf7",
+    "Qf3+",
+    "Ke6",
+    "Nc3"
+   ],
+   "text": "Esto es lo que NO debes hacer: 5…Cxd5? permite el Fried Liver.",
+   "notes": [
+    "Parece natural, pero el caballo de d5 queda clavado contra el rey.",
+    "¡Sacrificio en f7!",
+    "",
+    "Jaque y ataque al caballo de d5.",
+    "El rey tiene que defender el caballo y queda en el centro.",
+    "El blanco suma piezas al ataque; el negro sufrirá mucho."
+   ],
+   "orientation": "black"
+  },
+  {
+   "type": "quiz",
+   "fen": "r1bqkb1r/ppp2ppp/2n5/3np1N1/2B5/8/PPPP1PPP/RNBQK2R w KQkq - 0 6",
+   "text": "Con blancas, ¿qué sacrificio te ofrece esta posición?",
+   "options": [
+    "6.Cxf7, el Fried Liver",
+    "6.Axd5 Dxd5",
+    "6.Dh5 g6",
+    "Ninguno: hay que enrocar"
+   ],
+   "answer": 0,
+   "explanation": "6.Cxf7 Rxf7 7.Df3+ obliga al rey a salir. En la práctica es muy peligroso para el negro (6.d4 también es fuerte)."
+  }
+ ]
+}

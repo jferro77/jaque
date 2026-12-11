@@ -1,0 +1,118 @@
+{
+ "id": "n5-e4-berlinesa",
+ "level": 5,
+ "slot": "vsE4",
+ "name": "Española: Berlinesa",
+ "eco": "C65",
+ "idea": "Muy sólida; finales berlineses y juego de maniobras contra 4.d3.",
+ "lines": [
+  {
+   "name": "Principal: final berlinés",
+   "san": "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5 Qxd8+ Kxd8 Nc3 Ke8 h3 h5",
+   "note": "El negro pierde el enroque pero tiene la pareja de alfiles y una estructura sin debilidades. …h5 y …Ae6 o …Ae7: final muy sólido."
+  },
+  {
+   "name": "Final berlinés 9.h3",
+   "san": "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5 Qxd8+ Kxd8 h3 Ke8 Nc3 h5"
+  },
+  {
+   "name": "5.Te1",
+   "san": "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 Re1 Nd6 Nxe5 Be7 Bf1 Nxe5 Rxe5 O-O d4 Bf6 Re1 Re8 c3 Rxe1 Qxe1 Ne8",
+   "note": "Simplificación: posición simétrica y equilibrada."
+  },
+  {
+   "name": "5.De2",
+   "san": "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 Qe2 Nd6 Bxc6 dxc6"
+  },
+  {
+   "name": "4.d3",
+   "san": "e4 e5 Nf3 Nc6 Bb5 Nf6 d3 Bc5 c3 O-O O-O d6 h3 a6 Ba4 Ba7 Re1 Ne7 Nbd2 Ng6",
+   "note": "Contra 4.d3 (anti-berlinesa), …Ac5, enroque y maniobra …Ce7–g6: juego de maniobras."
+  },
+  {
+   "name": "4.d3 5.Axc6",
+   "san": "e4 e5 Nf3 Nc6 Bb5 Nf6 d3 Bc5 Bxc6 dxc6 Nbd2 Be6 O-O Nd7"
+  },
+  {
+   "name": "4.Cc3",
+   "san": "e4 e5 Nf3 Nc6 Bb5 Nf6 Nc3 Bb4 O-O O-O d3 d6 Bg5 Bxc3 bxc3 Qe7"
+  },
+  {
+   "name": "4.De2",
+   "san": "e4 e5 Nf3 Nc6 Bb5 Nf6 Qe2 Bc5 c3 O-O O-O d6"
+  },
+  {
+   "name": "4.d4",
+   "san": "e4 e5 Nf3 Nc6 Bb5 Nf6 d4 exd4 e5 Ne4 O-O a6 Ba4 Nc5 Bxc6 dxc6 Nxd4 Ne6"
+  },
+  {
+   "name": "4.Axc6",
+   "san": "e4 e5 Nf3 Nc6 Bb5 Nf6 Bxc6 dxc6 d3 Bd6"
+  },
+  {
+   "name": "3.Ac4: Dos Caballos 4.d3",
+   "san": "e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Bc5 c3 d6 O-O a6 a4 Ba7 Re1 O-O h3 h6 Nbd2 Re8",
+   "note": "Contra la Italiana lenta, …Ac5, …a6 (casilla a7 para el alfil) y …h6; plan …Ae6 o …Ce7–g6."
+  },
+  {
+   "name": "3.Ac4 4.Cg5",
+   "san": "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5 Bb5+ c6 dxc6 bxc6 Be2 h6 Nf3 e4 Ne5 Bd6 d4 exd3 Nxd3 Qc7"
+  },
+  {
+   "name": "3.Ac4 4.d4",
+   "san": "e4 e5 Nf3 Nc6 Bc4 Nf6 d4 exd4 e5 d5 Bb5 Ne4 Nxd4 Bd7"
+  },
+  {
+   "name": "3.Ac4 4.d4 5.O-O",
+   "san": "e4 e5 Nf3 Nc6 Bc4 Nf6 d4 exd4 O-O Nxe4 Re1 d5 Bxd5 Qxd5 Nc3 Qa5 Nxe4 Be6 Neg5 O-O-O"
+  },
+  {
+   "name": "3.Ac4 4.Cc3",
+   "san": "e4 e5 Nf3 Nc6 Bc4 Nf6 Nc3 Nxe4 Nxe4 d5"
+  },
+  {
+   "name": "3.d4: Escocesa",
+   "san": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2 Nd5 c4 Nb6"
+  },
+  {
+   "name": "3.Cc3 4.d4",
+   "san": "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bb4 Nxc6 bxc6 Bd3 d5 exd5 cxd5 O-O O-O Bg5 c6"
+  },
+  {
+   "name": "3.Cc3 4.Ab5",
+   "san": "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bb4"
+  },
+  {
+   "name": "3.c3: Ponziani",
+   "san": "e4 e5 Nf3 Nc6 c3 Nf6 d4 Nxe4 d5 Ne7 Nxe5 Ng6",
+   "note": "c3 quita la casilla al caballo blanco: aprovecha para atacar e4 de inmediato."
+  },
+  {
+   "name": "2.Cc3: Vienesa",
+   "san": "e4 e5 Nc3 Nf6 f4 d5 fxe5 Nxe4 Nf3 Be7",
+   "note": "Contra f4, el contragolpe …d5 abre el centro antes de que el blanco ataque."
+  },
+  {
+   "name": "2.Ac4",
+   "san": "e4 e5 Bc4 Nf6 d3 Bc5 Nf3 d6"
+  },
+  {
+   "name": "2.Dh5: el mate del pastor",
+   "san": "e4 e5 Qh5 Nc6 Bc4 g6 Qf3 Nf6",
+   "note": "Defiende f7: …g6 echa a la dama y …Cf6 tapa f3–f7. Luego desarrollo normal, ganando tiempos sobre la dama."
+  },
+  {
+   "name": "2.d4: Apertura del Centro",
+   "san": "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Nf6 Nc3 Bb4",
+   "note": "La dama blanca sale pronto: desarrolla con tiempo (…Cc6, …Ab4)."
+  },
+  {
+   "name": "2.f4: Gambito de Rey",
+   "san": "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6",
+   "note": "Acepta el peón y devuélvelo con …d5: desarrollo rápido y rey blanco expuesto."
+  }
+ ],
+ "lessons": [
+  "N5-APE-05"
+ ]
+}

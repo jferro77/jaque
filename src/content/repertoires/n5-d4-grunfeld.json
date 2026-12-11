@@ -1,0 +1,113 @@
+{
+ "id": "n5-d4-grunfeld",
+ "level": 5,
+ "slot": "vsD4",
+ "name": "Grünfeld",
+ "eco": "D80",
+ "idea": "Deja el centro al blanco para atacarlo con …c5 y el alfil de g7.",
+ "lines": [
+  {
+   "name": "Principal: Cambio 8.Tb1",
+   "san": "d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7 Nf3 c5 Rb1 O-O Be2 cxd4 cxd4 Qa5+ Bd2 Qxa2 O-O Bg4 Bg5 h6",
+   "note": "El negro deja al blanco un gran centro (c3–d4–e4) para atacarlo con …c5, …Ag7 y piezas. Contra Tb1, se puede tomar en a2."
+  },
+  {
+   "name": "Cambio 8.Tb1 13.Dd2",
+   "san": "d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7 Nf3 c5 Rb1 O-O Be2 cxd4 cxd4 Qa5+ Qd2 Qxd2+ Bxd2 e6"
+  },
+  {
+   "name": "Cambio 8.Ae2",
+   "san": "d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7 Nf3 c5 Be2 O-O O-O cxd4 cxd4 Nc6 Be3 Bg4"
+  },
+  {
+   "name": "Cambio 8.Ae3",
+   "san": "d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7 Nf3 c5 Be3 Qa5 Qd2 Nc6 Rc1 cxd4 cxd4 Qxd2+ Kxd2 O-O"
+  },
+  {
+   "name": "Cambio 7.Ac4",
+   "san": "d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7 Bc4 c5 Ne2 Nc6 Be3 O-O O-O Bg4 f3 Na5 Bd3 cxd4 cxd4 Be6",
+   "note": "Variante clásica: …Cc6, …Ag4 y …Ca5 presionan d4 y c4."
+  },
+  {
+   "name": "Cambio 7.Ae3",
+   "san": "d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7 Be3 c5 Qd2 Qa5 Rc1 cxd4 cxd4 Qxd2+ Kxd2 O-O"
+  },
+  {
+   "name": "Rusa",
+   "san": "d4 Nf6 c4 g6 Nc3 d5 Nf3 Bg7 Qb3 dxc4 Qxc4 O-O e4 Na6 Be2 c5 d5 e6 O-O exd5 exd5 Bf5",
+   "note": "Contra la dama en c4, …Ca6 y …c5 atacan el centro antes de que el blanco lo consolide."
+  },
+  {
+   "name": "4.Db3",
+   "san": "d4 Nf6 c4 g6 Nc3 d5 Qb3 dxc4 Qxc4 Bg7 e4 O-O"
+  },
+  {
+   "name": "4.Af4",
+   "san": "d4 Nf6 c4 g6 Nc3 d5 Bf4 Bg7 e3 c5 dxc5 Qa5 Rc1 dxc4 Bxc4 O-O Nf3 Qxc5"
+  },
+  {
+   "name": "4.Cf3 5.Af4",
+   "san": "d4 Nf6 c4 g6 Nc3 d5 Nf3 Bg7 Bf4 O-O e3 c5 dxc5 Qa5 Rc1 dxc4 Bxc4 Qxc5"
+  },
+  {
+   "name": "4.Ag5",
+   "san": "d4 Nf6 c4 g6 Nc3 d5 Bg5 Ne4 Bh4 Nxc3 bxc3 dxc4 e3 Be6"
+  },
+  {
+   "name": "4.Cf3 5.Ag5",
+   "san": "d4 Nf6 c4 g6 Nc3 d5 Nf3 Bg7 Bg5 Ne4 cxd5 Nxg5 Nxg5 e6 Nf3 exd5"
+  },
+  {
+   "name": "4.Cf3 5.e3",
+   "san": "d4 Nf6 c4 g6 Nc3 d5 Nf3 Bg7 e3 O-O Be2 c5 O-O cxd4 exd4 Nc6"
+  },
+  {
+   "name": "4.e3",
+   "san": "d4 Nf6 c4 g6 Nc3 d5 e3 Bg7 Nf3 O-O"
+  },
+  {
+   "name": "5.Ad2",
+   "san": "d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 Bd2 Bg7 e4 Nb6"
+  },
+  {
+   "name": "3.Cf3",
+   "san": "d4 Nf6 c4 g6 Nf3 Bg7 Nc3 d5"
+  },
+  {
+   "name": "3.g3",
+   "san": "d4 Nf6 c4 g6 g3 Bg7 Bg2 d5 cxd5 Nxd5 Nf3 O-O O-O Nb6 Nc3 Nc6 e3 Re8"
+  },
+  {
+   "name": "3.Cf3 4.g3",
+   "san": "d4 Nf6 c4 g6 Nf3 Bg7 g3 d5 cxd5 Nxd5 Bg2 O-O O-O Nb6"
+  },
+  {
+   "name": "3.f3",
+   "san": "d4 Nf6 c4 g6 f3 d5 cxd5 Nxd5 e4 Nb6 Nc3 Bg7 Be3 O-O"
+  },
+  {
+   "name": "2.Cf3 3.Af4: Londres",
+   "san": "d4 Nf6 Nf3 g6 Bf4 Bg7 e3 O-O Be2 d6 h3 c5 O-O Nc6",
+   "note": "Contra el Londres, …c5 y …Cc6 presionan d4."
+  },
+  {
+   "name": "2.Cf3 3.Ag5: Torre",
+   "san": "d4 Nf6 Nf3 g6 Bg5 Bg7 Nbd2 O-O e3 d6 Be2 Nbd7 O-O e5"
+  },
+  {
+   "name": "2.Cf3 3.e3",
+   "san": "d4 Nf6 Nf3 g6 e3 Bg7 Bd3 O-O O-O d6 c4 Nbd7"
+  },
+  {
+   "name": "2.Ag5: Trompowsky",
+   "san": "d4 Nf6 Bg5 e6 e4 h6 Bxf6 Qxf6 Nc3 d6 Qd2 Nd7 O-O-O a6"
+  },
+  {
+   "name": "2.Cc3",
+   "san": "d4 Nf6 Nc3 d5 Bg5 Nbd7 Nf3 h6 Bh4 e6 e3 Be7"
+  }
+ ],
+ "lessons": [
+  "N5-APE-07"
+ ]
+}

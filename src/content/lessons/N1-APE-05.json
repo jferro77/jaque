@@ -1,0 +1,94 @@
+{
+ "id": "N1-APE-05",
+ "title": "Trampas de 1.e4 e5: el pastor y Blackburne-Kostić",
+ "level": 1,
+ "pillar": "APE",
+ "summary": "Defiéndete del mate del pastor y aprende por qué no hay que comer en e5 contra 3…Cd4.",
+ "objectives": [
+  "Defender f7 contra Dh5 y Ac4",
+  "Conocer la trampa 3…Cd4 4.Cxe5?",
+  "No caer en la codicia"
+ ],
+ "steps": [
+  {
+   "type": "explain",
+   "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3",
+   "text": "Dama en h5 y alfil en c4 atacan f7: amenazan 4.Dxf7#. Es el mate del pastor.",
+   "arrows": [
+    "h5f7",
+    "c4f7"
+   ],
+   "highlights": [
+    "f7"
+   ],
+   "orientation": "black"
+  },
+  {
+   "type": "guess",
+   "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3",
+   "solution": [
+    "g6"
+   ],
+   "text": "Juega la defensa de tu repertorio: tapa el camino de la dama hacia f7.",
+   "success": "…g6 corta la diagonal de la dama. Si 4.Df3, 4…Cf6 tapa la otra y desarrolla.",
+   "orientation": "black",
+   "alsoAccept": [
+    "Qe7"
+   ],
+   "hint": "Un peón puede cortar el camino h5–f7."
+  },
+  {
+   "type": "demo",
+   "fen": "r1bqkbnr/pppp1p1p/2n3p1/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 0 4",
+   "moves": [
+    "Qf3",
+    "Nf6"
+   ],
+   "text": "La dama insiste en f7 desde f3; el caballo lo tapa y además se desarrolla.",
+   "notes": [
+    "Nueva amenaza: Dxf7#.",
+    "Defendido. El negro ganará tiempos atacando a la dama."
+   ],
+   "orientation": "black"
+  },
+  {
+   "type": "explain",
+   "fen": "r1bqkbnr/pppp1ppp/8/4p3/2BnP3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+   "text": "El gambito Blackburne-Kostić: 3…Cd4 deja e5 indefenso. Parece un regalo… y es una trampa.",
+   "highlights": [
+    "e5",
+    "d4"
+   ]
+  },
+  {
+   "type": "guess",
+   "fen": "r1bqkbnr/pppp1ppp/8/4N3/2BnP3/8/PPPP1PPP/RNBQK2R b KQkq - 0 4",
+   "solution": [
+    "Qg5",
+    "Nxf7",
+    "Qxg2",
+    "Rf1",
+    "Qxe4+",
+    "Be2",
+    "Nf3#"
+   ],
+   "text": "El blanco ha comido en e5. Castígalo con negras.",
+   "success": "…Dg5 ataca g2 y el caballo; tras 5.Cxf7 Dxg2 6.Tf1 Dxe4+ 7.Ae2 Cf3# es mate.",
+   "orientation": "black",
+   "hint": "La dama ataca dos cosas a la vez desde g5."
+  },
+  {
+   "type": "quiz",
+   "fen": "r1bqkbnr/pppp1ppp/8/4p3/2BnP3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+   "text": "Con blancas, ¿cuál es la respuesta sana a 3…Cd4?",
+   "options": [
+    "4.Cxe5, gana un peón",
+    "4.Cxd4 exd4 5.O-O, desarrollo con ventaja",
+    "4.Axf7+ Rxf7",
+    "4.Dh5"
+   ],
+   "answer": 1,
+   "explanation": "Cambia el caballo y enroca: el negro ha movido dos veces la misma pieza y tienes más desarrollo. Comer en e5 es exactamente lo que espera."
+  }
+ ]
+}

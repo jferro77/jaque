@@ -1,0 +1,53 @@
+{
+ "id": "n2-e4-escandinava",
+ "level": 2,
+ "slot": "vsE4",
+ "name": "Escandinava",
+ "eco": "B01",
+ "idea": "Poca teoría; …c6, …Af5 y …e6 preparan la Caro-Kann.",
+ "lines": [
+  {
+   "name": "Principal",
+   "san": "e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 c6 Bc4 Bf5 Bd2 e6 Qe2 Bb4",
+   "note": "Dama segura en a5, alfil fuera de la cadena antes de …e6 y …c6 para dar casilla a la dama. Esquema de la Caro-Kann."
+  },
+  {
+   "name": "6.Ad2",
+   "san": "e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 c6 Bd2 Bf5 Bc4 e6"
+  },
+  {
+   "name": "6.Ce5",
+   "san": "e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 c6 Ne5 Be6"
+  },
+  {
+   "name": "4.Ac4",
+   "san": "e4 d5 exd5 Qxd5 Nc3 Qa5 Bc4 Nf6 Nf3 c6 d4 Bf5"
+  },
+  {
+   "name": "4.Cf3",
+   "san": "e4 d5 exd5 Qxd5 Nc3 Qa5 Nf3 Nf6 d4 c6"
+  },
+  {
+   "name": "3.Cf3",
+   "san": "e4 d5 exd5 Qxd5 Nf3 Nf6 d4 c6 Be2 Bf5 O-O e6 c4 Qd8 Nc3 Nbd7",
+   "note": "Sin Cc3 no hay que mover la dama: desarrollo normal y …Dd8 cuando llegue c4."
+  },
+  {
+   "name": "3.d4",
+   "san": "e4 d5 exd5 Qxd5 d4 Nf6 Nf3 c6 c4 Qd8 Nc3 Bf5"
+  },
+  {
+   "name": "2.Cc3",
+   "san": "e4 d5 Nc3 d4 Nce2 e5 Ng3 Be6",
+   "note": "Si el blanco no cambia, …d4 gana espacio y echa al caballo."
+  },
+  {
+   "name": "2.e5",
+   "san": "e4 d5 e5 Bf5 d4 e6 Nf3 c5 c3 Nc6",
+   "note": "Como una Caro-Kann del Avance con el alfil ya fuera."
+  }
+ ],
+ "lessons": [
+  "N2-APE-03"
+ ]
+}

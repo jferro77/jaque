@@ -1,0 +1,83 @@
+{
+ "id": "N5-APE-06",
+ "title": "India de Rey: …f5 y el ataque al rey",
+ "level": 5,
+ "pillar": "APE",
+ "summary": "El centro cerrado de la Mar del Plata: quién ataca dónde y con qué peones.",
+ "objectives": [
+  "Entender el cierre del centro con d5",
+  "Ejecutar …f5–f4 y …g5–g4",
+  "Valorar la carrera de ataques"
+ ],
+ "steps": [
+  {
+   "type": "explain",
+   "fen": "r1bq1rk1/ppp1npbp/3p1np1/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQ1RK1 w - - 1 9",
+   "text": "Con d5 el centro se cierra. Las cadenas de peones apuntan a flancos distintos: el blanco ataca en el de dama (c5), el negro en el de rey (…f5).",
+   "arrows": [
+    "f7f5",
+    "c4c5"
+   ],
+   "orientation": "black"
+  },
+  {
+   "type": "demo",
+   "fen": "r1bq1rk1/ppp1npbp/3p1np1/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQ1RK1 w - - 1 9",
+   "moves": [
+    "Ne1",
+    "Nd7",
+    "Be3",
+    "f5",
+    "f3",
+    "f4",
+    "Bf2",
+    "g5",
+    "Nd3",
+    "Ng6",
+    "c5",
+    "Nf6"
+   ],
+   "text": "Mar del Plata.",
+   "notes": [
+    "",
+    "El caballo deja paso al peón de f.",
+    "",
+    "…f5: la ruptura del flanco de rey.",
+    "",
+    "…f4 gana espacio y encierra el alfil de e3.",
+    "",
+    "…g5–g4 es el siguiente paso.",
+    "",
+    "El caballo se suma al ataque.",
+    "c5: el blanco va a por c7.",
+    "…Cf6 prepara …g4."
+   ],
+   "orientation": "black"
+  },
+  {
+   "type": "guess",
+   "fen": "r1bq1rk1/pppnnpbp/3p2p1/3Pp3/2P1P3/2N1B3/PP2BPPP/R2QNRK1 b - - 4 10",
+   "solution": [
+    "f5"
+   ],
+   "text": "Juega la ruptura de tu repertorio.",
+   "success": "…f5: el negro discute e4 y prepara su ataque en el flanco de rey.",
+   "orientation": "black",
+   "exact": true
+  },
+  {
+   "type": "quiz",
+   "fen": "r1bq1rk1/pppnn1bp/3p4/3Pp1p1/2P1Pp2/2N2P2/PP2BBPP/R2QNRK1 w - - 0 13",
+   "text": "¿Por qué esta posición es una carrera?",
+   "options": [
+    "Porque el que abra antes líneas contra el rey o el flanco débil rival suele ganar",
+    "Porque hay mate en 2",
+    "Porque los dos reyes están en el centro",
+    "Porque es un final"
+   ],
+   "answer": 0,
+   "explanation": "Cada bando ataca en un flanco distinto y defender cuesta tiempo. Por eso cada tiempo cuenta.",
+   "orientation": "black"
+  }
+ ]
+}

@@ -1,0 +1,85 @@
+{
+ "id": "N5-APE-07",
+ "title": "Grünfeld: atacar el centro",
+ "level": 5,
+ "pillar": "APE",
+ "summary": "El negro deja que el blanco construya un centro grande para atacarlo con …c5, …Ag7 y las piezas.",
+ "objectives": [
+  "Entender la estrategia hipermoderna",
+  "Conocer la presión contra d4",
+  "Saber cuándo tomar en a2"
+ ],
+ "steps": [
+  {
+   "type": "explain",
+   "fen": "rnbqk2r/ppp1ppbp/6p1/8/3PP3/2P5/P4PPP/R1BQKBNR w KQkq - 1 7",
+   "text": "El blanco tiene c3–d4–e4. El negro no lo discute con peones sino con piezas: el alfil de g7 ya presiona d4 y llegarán …c5, …Cc6 y …Ag4.",
+   "arrows": [
+    "g7d4"
+   ],
+   "orientation": "black"
+  },
+  {
+   "type": "demo",
+   "fen": "rnbqk2r/ppp1ppbp/6p1/8/3PP3/2P5/P4PPP/R1BQKBNR w KQkq - 1 7",
+   "moves": [
+    "Nf3",
+    "c5",
+    "Rb1",
+    "O-O",
+    "Be2",
+    "cxd4",
+    "cxd4",
+    "Qa5+",
+    "Bd2",
+    "Qxa2",
+    "O-O",
+    "Bg4"
+   ],
+   "text": "Cambio con 8.Tb1.",
+   "notes": [
+    "",
+    "…c5 ataca d4.",
+    "Tb1 saca la torre de la diagonal y presiona b7.",
+    "",
+    "",
+    "",
+    "",
+    "Jaque que gana tiempo.",
+    "",
+    "El negro toma en a2: un peón por la iniciativa blanca.",
+    "",
+    "…Ag4 presiona d4 a través del caballo."
+   ],
+   "orientation": "black"
+  },
+  {
+   "type": "quiz",
+   "fen": "rnbqk2r/pp2ppbp/6p1/2p5/3PP3/2P2N2/P4PPP/R1BQKB1R w KQkq - 0 8",
+   "text": "¿Qué peón blanco es el objetivo principal del negro?",
+   "options": [
+    "d4",
+    "a2",
+    "h2",
+    "f2"
+   ],
+   "answer": 0,
+   "explanation": "Todas las piezas negras (Ag7, …c5, …Cc6, …Ag4, …Dd8) apuntan a d4. Si cae, el centro blanco se derrumba.",
+   "orientation": "black"
+  },
+  {
+   "type": "quiz",
+   "fen": "rnb2rk1/pp2ppbp/6p1/8/3PP3/5N2/q2BBPPP/1R1Q1RK1 b - - 1 12",
+   "text": "¿Qué compensación tiene el blanco por el peón?",
+   "options": [
+    "Centro y desarrollo; el peón pasado de d puede ser peligroso",
+    "Ninguna",
+    "Un ataque de mate inmediato",
+    "La pareja de alfiles"
+   ],
+   "answer": 0,
+   "explanation": "El blanco tiene centro y tiempo; el negro, un peón pasado en a. Son posiciones muy teóricas: hay que conocerlas bien.",
+   "orientation": "black"
+  }
+ ]
+}

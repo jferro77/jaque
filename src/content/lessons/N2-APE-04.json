@@ -1,0 +1,78 @@
+{
+ "id": "N2-APE-04",
+ "title": "Gambito de Dama Rehusado: liberarse y la trampa del elefante",
+ "level": 2,
+ "pillar": "APE",
+ "summary": "Cómo libera el negro su posición en la Ortodoxa y por qué 6.Cxd5?? pierde una pieza.",
+ "objectives": [
+  "Conocer la maniobra liberadora …dxc4, …Cd5",
+  "Saber cuándo llega …e5",
+  "Conocer la trampa del elefante"
+ ],
+ "steps": [
+  {
+   "type": "demo",
+   "fen": "r1bq1rk1/pp1nbppp/2p1pn2/3p2B1/2PP4/2NBPN2/PP3PPP/2RQK2R b K - 1 8",
+   "moves": [
+    "dxc4",
+    "Bxc4",
+    "Nd5",
+    "Bxe7",
+    "Qxe7",
+    "O-O",
+    "Nxc3",
+    "Rxc3",
+    "e5"
+   ],
+   "text": "La maniobra de Capablanca: cambiar piezas para que el alfil de c8 respire.",
+   "notes": [
+    "El negro espera a que el alfil de d3 se mueva para ganar un tiempo.",
+    "",
+    "…Cd5 ofrece cambiar el alfil de e7 y un caballo.",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "…e5: el centro se abre y el alfil de c8 sale por fin."
+   ],
+   "orientation": "black"
+  },
+  {
+   "type": "explain",
+   "fen": "r1bqkb1r/pppn1ppp/5n2/3p2B1/3P4/2N5/PP2PPPP/R2QKBNR w KQkq - 0 6",
+   "text": "Con …Cbd7 (en vez de …Ae7) el caballo de f6 parece colgar de la clavada y d5 parece ganarse con 6.Cxd5. Es la trampa del elefante.",
+   "highlights": [
+    "d5",
+    "f6"
+   ],
+   "orientation": "black"
+  },
+  {
+   "type": "guess",
+   "fen": "r1bqkb1r/pppn1ppp/5n2/3N2B1/3P4/8/PP2PPPP/R2QKBNR b KQkq - 0 6",
+   "solution": [
+    "Nxd5",
+    "Bxd8",
+    "Bb4+"
+   ],
+   "text": "El blanco ha comido en d5. ¡Castígalo!",
+   "success": "6…Cxd5! 7.Axd8 Ab4+: tras 8.Dd2 Axd2+ 9.Rxd2 Rxd8 el negro sale con una pieza de más.",
+   "orientation": "black",
+   "hint": "No te preocupes por tu dama: recupera la pieza primero."
+  },
+  {
+   "type": "quiz",
+   "fen": "r1bqkb1r/pppn1ppp/4pn2/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR w KQkq - 4 5",
+   "text": "Con blancas, ¿qué enseña la trampa del elefante?",
+   "options": [
+    "Que la clavada del alfil de g5 no es absoluta: el negro puede entregar la dama si recupera más",
+    "Que nunca hay que jugar Ag5",
+    "Que el negro siempre gana",
+    "Que d5 siempre está bien defendido"
+   ],
+   "answer": 0,
+   "explanation": "La dama no es el rey: si el negro puede responder con un jaque y recuperar material, la \"clavada\" desaparece. Antes de comer, revisa los jaques del rival."
+  }
+ ]
+}

@@ -1,0 +1,82 @@
+{
+ "id": "N4-APE-04",
+ "title": "Taimanov y Kan: la Siciliana flexible",
+ "level": 4,
+ "pillar": "APE",
+ "summary": "Con …e6 y …a6 el negro espera: …Dc7, …b5 y la columna c antes de decidir dónde van las piezas.",
+ "objectives": [
+  "Conocer el esquema …e6, …a6, …Dc7",
+  "Responder al enroque largo con …b5",
+  "Conocer la estructura erizo"
+ ],
+ "steps": [
+  {
+   "type": "explain",
+   "fen": "r1bqkbnr/1p1p1ppp/p1n1p3/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 6",
+   "text": "Taimanov: …a6 quita b5 a los caballos blancos y prepara …b5. Los peones de e6 y d7 dan flexibilidad: …d6 o …d5 según convenga.",
+   "highlights": [
+    "b5",
+    "d5"
+   ],
+   "orientation": "black"
+  },
+  {
+   "type": "demo",
+   "fen": "r1bqkbnr/1p1p1ppp/p1n1p3/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 6",
+   "moves": [
+    "Be3",
+    "Qc7",
+    "Qd2",
+    "Nf6",
+    "O-O-O",
+    "Bb4",
+    "f3",
+    "Ne5",
+    "Nb3",
+    "b5"
+   ],
+   "text": "Contra el enroque largo, contraataque rápido.",
+   "notes": [
+    "",
+    "…Dc7 vigila e5 y la columna c.",
+    "",
+    "",
+    "Enroque opuesto: carrera de ataques.",
+    "…Ab4 clava el caballo de c3.",
+    "",
+    "El caballo apunta a c4.",
+    "",
+    "…b5: los peones negros van contra el rey blanco."
+   ],
+   "orientation": "black"
+  },
+  {
+   "type": "quiz",
+   "fen": "rnb1k2r/1pq2pbp/p2ppnp1/8/2PNP3/2NB4/PP2QPPP/R1B2RK1 w kq - 2 10",
+   "text": "¿Cómo se llama esta formación negra y qué busca?",
+   "options": [
+    "Dragón; atacar en h",
+    "Erizo: peones en a6, d6, e6 y piezas detrás, esperando …b5 o …d5",
+    "Stonewall; atacar e4",
+    "Muro de Berlín"
+   ],
+   "answer": 1,
+   "explanation": "El erizo cede espacio pero no debilidades. Cuando el blanco se estira, el negro rompe con …b5 o …d5.",
+   "orientation": "black"
+  },
+  {
+   "type": "quiz",
+   "fen": "r1bqkbnr/1p1p1ppp/p1n1p3/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 6",
+   "text": "¿Qué jugada blanca impide …a6 en la Taimanov?",
+   "options": [
+    "Cb5",
+    "Ae2",
+    "f4",
+    "g3"
+   ],
+   "answer": 0,
+   "explanation": "Sin …a6 el caballo podría saltar a b5 y d6. Por eso el negro juega …a6 enseguida o prepara …d6.",
+   "orientation": "black"
+  }
+ ]
+}

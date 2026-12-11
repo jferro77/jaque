@@ -1,0 +1,90 @@
+{
+ "id": "N2-APE-02",
+ "title": "El Sistema Londres",
+ "level": 2,
+ "pillar": "APE",
+ "summary": "Un esquema que se juega casi igual contra todo: la pirámide c3–d4–e3 y el alfil en f4.",
+ "objectives": [
+  "Conocer el orden de jugadas del Londres",
+  "Saber defenderse de …c5 y …Db6",
+  "Conocer el plan con Ce5 y Ad3"
+ ],
+ "steps": [
+  {
+   "type": "demo",
+   "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "moves": [
+    "d4",
+    "d5",
+    "Nf3",
+    "Nf6",
+    "Bf4",
+    "c5",
+    "e3",
+    "Nc6",
+    "Nbd2",
+    "e6",
+    "c3",
+    "Bd6",
+    "Bg3",
+    "O-O",
+    "Bd3"
+   ],
+   "text": "El esquema completo. El alfil sale antes de e3 para no quedar encerrado.",
+   "notes": [
+    "",
+    "",
+    "",
+    "",
+    "El alfil sale ANTES de e3.",
+    "",
+    "e3 sostiene d4.",
+    "",
+    "",
+    "",
+    "Pirámide c3–d4–e3.",
+    "El negro quiere cambiar el alfil de f4.",
+    "Ag3 conserva el alfil: si cambia, se abre la columna h.",
+    "",
+    "Ad3 apunta al enroque negro."
+   ]
+  },
+  {
+   "type": "explain",
+   "fen": "rnb1kb1r/pp2pppp/1q3n2/2pp4/3P1B2/4PN2/PPP2PPP/RN1QKB1R w KQkq - 1 5",
+   "text": "…c5 y …Db6 atacan b2, que el alfil de c1 ya no defiende. Es la idea más molesta contra el Londres.",
+   "arrows": [
+    "b6b2"
+   ],
+   "highlights": [
+    "b2"
+   ]
+  },
+  {
+   "type": "quiz",
+   "fen": "rnb1kb1r/pp2pppp/1q3n2/2pp4/3P1B2/4PN2/PPP2PPP/RN1QKB1R w KQkq - 1 5",
+   "text": "¿Cuál es la respuesta sencilla de tu repertorio?",
+   "options": [
+    "5.Dc1, que defiende b2",
+    "5.b3, que debilita c3",
+    "5.Cc3, sin defender b2",
+    "5.Ab5+"
+   ],
+   "answer": 0,
+   "explanation": "5.Dc1 defiende b2 sin crear debilidades. Más tarde la dama puede volver a jugar desde c2 o d1."
+  },
+  {
+   "type": "quiz",
+   "fen": "r1bq1rk1/pp3ppp/2nbpn2/2pp4/3P4/2PBPNB1/PP1N1PPP/R2QK2R b KQ - 4 8",
+   "text": "¿Qué plan típico tiene el blanco aquí?",
+   "options": [
+    "Ce5, f4 y ataque en el flanco de rey",
+    "Enroque largo y g4 inmediato",
+    "Cambiar todas las piezas",
+    "a4–a5 y b4"
+   ],
+   "answer": 0,
+   "explanation": "El caballo salta a e5, f4 lo apoya y la dama y el alfil de d3 apuntan a h7. Es el plan de ataque clásico del Londres."
+  }
+ ]
+}

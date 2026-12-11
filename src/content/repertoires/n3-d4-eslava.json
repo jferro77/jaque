@@ -1,0 +1,59 @@
+{
+ "id": "n3-d4-eslava",
+ "level": 3,
+ "slot": "vsD4",
+ "name": "Eslava",
+ "eco": "D11",
+ "idea": "Como la Caro-Kann contra 1.d4: el alfil de c8 sale antes de cerrar con …e6.",
+ "lines": [
+  {
+   "name": "Principal",
+   "san": "d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5 e3 e6 Bxc4 Bb4 O-O O-O Qe2 Nbd7",
+   "note": "Como en la Caro-Kann: el alfil de c8 sale a f5 antes de …e6. …Ab4 y enroque; luego …c5 o …e5."
+  },
+  {
+   "name": "5.e3",
+   "san": "d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 e3 b5 a4 b4 Na2 e6 Bxc4 Be7"
+  },
+  {
+   "name": "4.e3",
+   "san": "d4 d5 c4 c6 Nf3 Nf6 e3 Bf5 Nc3 e6 Nh4 Bg6 Nxg6 hxg6",
+   "note": "Si el blanco cambia el alfil con Ch4, la columna h abierta compensa la pareja de alfiles."
+  },
+  {
+   "name": "4.cxd5",
+   "san": "d4 d5 c4 c6 Nf3 Nf6 cxd5 cxd5 Nc3 Nc6 Bf4 Bf5 e3 e6"
+  },
+  {
+   "name": "3.cxd5",
+   "san": "d4 d5 c4 c6 cxd5 cxd5 Nc3 Nf6 Bf4 Nc6 e3 Bf5"
+  },
+  {
+   "name": "3.Cc3",
+   "san": "d4 d5 c4 c6 Nc3 Nf6 e3 Bf5 Nf3 e6"
+  },
+  {
+   "name": "4.Dc2",
+   "san": "d4 d5 c4 c6 Nf3 Nf6 Qc2 dxc4 Qxc4 Bf5"
+  },
+  {
+   "name": "2.Cf3",
+   "san": "d4 d5 Nf3 Nf6 c4 c6"
+  },
+  {
+   "name": "2.Cf3 3.Af4: Londres",
+   "san": "d4 d5 Nf3 Nf6 Bf4 c5 e3 Nc6 c3 e6 Nbd2 Bd6"
+  },
+  {
+   "name": "2.Af4: Londres",
+   "san": "d4 d5 Bf4 Nf6 e3 c5 c3 Nc6 Nd2 e6 Ngf3 Bd6"
+  },
+  {
+   "name": "2.Cf3 3.e3",
+   "san": "d4 d5 Nf3 Nf6 e3 Bf5 Bd3 e6"
+  }
+ ],
+ "lessons": [
+  "N3-APE-05"
+ ]
+}

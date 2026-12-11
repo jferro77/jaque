@@ -32,6 +32,8 @@ export interface RepertoireLine {
   color: Color
   uci: string[]
   addedAt: number
+  /** Opción de repertorio del curso de la que viene (src/content/repertoires/), si viene de una. */
+  repId?: string
 }
 
 export interface LessonProgress {

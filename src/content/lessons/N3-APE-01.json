@@ -1,0 +1,73 @@
+{
+ "id": "N3-APE-01",
+ "title": "El Gambito Evans",
+ "level": 3,
+ "pillar": "APE",
+ "summary": "Un peón por tiempo y centro: cómo se juega con blancas y cómo se defiende con negras.",
+ "objectives": [
+  "Entender qué compra el blanco con 4.b4",
+  "Conocer la defensa con …Aa5 y …d6",
+  "Valorar desarrollo frente a material"
+ ],
+ "steps": [
+  {
+   "type": "explain",
+   "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/1PB1P3/5N2/P1PP1PPP/RNBQK2R b KQkq - 0 4",
+   "text": "4.b4 ofrece un peón. Si el negro lo toma, el blanco gana tiempos con c3 y d4 atacando el alfil y levanta un centro grande.",
+   "arrows": [
+    "b4c5"
+   ]
+  },
+  {
+   "type": "demo",
+   "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/1PB1P3/5N2/P1PP1PPP/RNBQK2R b KQkq - 0 4",
+   "moves": [
+    "Bxb4",
+    "c3",
+    "Ba5",
+    "d4",
+    "d6",
+    "Qb3",
+    "Qd7"
+   ],
+   "text": "La línea de tu repertorio con negras.",
+   "notes": [
+    "El peón se acepta.",
+    "c3 echa al alfil y prepara d4.",
+    "a5: el alfil se queda vigilando c3.",
+    "El centro blanco crece.",
+    "…d6 sostiene e5.",
+    "Doble ataque contra f7 y b7.",
+    "…Dd7 defiende f7; el peón de más compensa la incomodidad."
+   ],
+   "orientation": "black"
+  },
+  {
+   "type": "quiz",
+   "fen": "r1bqk1nr/pppp1ppp/2n5/b3p3/2BPP3/2P2N2/P4PPP/RNBQK2R b KQkq - 0 6",
+   "text": "Con blancas, ¿qué has conseguido a cambio del peón?",
+   "options": [
+    "Nada",
+    "Centro con c3–d4 y tiempos de desarrollo",
+    "Un final mejor",
+    "El enroque largo"
+   ],
+   "answer": 1,
+   "explanation": "Cada jugada blanca ha atacado algo: el negro ha gastado tiempos con el alfil. Si el blanco no aprovecha la iniciativa rápido, el peón de menos se notará en el final."
+  },
+  {
+   "type": "quiz",
+   "fen": "r1bqk1nr/ppp2ppp/2np4/b3p3/2BPP3/1QP2N2/P4PPP/RNB1K2R b KQkq - 1 7",
+   "text": "¿Qué ataca 7.Db3?",
+   "options": [
+    "Solo f7",
+    "f7 (con el alfil) y b7",
+    "El alfil de a5",
+    "El caballo de c6"
+   ],
+   "answer": 1,
+   "explanation": "La dama y el alfil de c4 apuntan a f7, y la dama también mira b7. …Dd7 cubre f7 y deja b7 defendido por el alfil de c8.",
+   "orientation": "black"
+  }
+ ]
+}

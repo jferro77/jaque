@@ -1,0 +1,58 @@
+{
+  "id": "N5-ANA-02",
+  "title": "Plan de entrenamiento por debilidades",
+  "level": 5,
+  "pillar": "ANA",
+  "summary": "El diagnóstico (informe de debilidades, precisión por fase, errores por tema) solo sirve si se convierte en un plan. Un plan semanal eficaz dedica la mayor parte del tiempo a la debilidad principal, mantiene un poco de cada pilar para no perder lo aprendido y se revisa cada pocas semanas con datos nuevos.",
+  "objectives": [
+    "Convertir el informe de debilidades en un plan semanal.",
+    "Repartir el tiempo entre la debilidad principal y el mantenimiento.",
+    "Revisar el plan con datos nuevos."
+  ],
+  "steps": [
+    {
+      "type": "quiz",
+      "text": "Tu informe muestra que pierdes muchos puntos en los finales. ¿Cómo repartes el tiempo semanal?",
+      "options": [
+        "Todo a táctica, porque es lo más divertido.",
+        "La mayor parte a finales (teoría y práctica), con algo de táctica y apertura para mantener el nivel.",
+        "Todo a aperturas."
+      ],
+      "answer": 1,
+      "explanation": "Concentrarse en la debilidad principal da el mayor progreso, pero abandonar del todo los demás pilares hace que se oxiden."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Cada cuánto conviene revisar el plan?",
+      "options": [
+        "Cada pocas semanas, con nuevas partidas analizadas, para ver si la debilidad ha mejorado.",
+        "Nunca: el plan es fijo.",
+        "Cada día."
+      ],
+      "answer": 0,
+      "explanation": "El diagnóstico cambia a medida que mejoras. Revisarlo con datos evita entrenar algo que ya no es tu problema."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Qué hace que un plan de entrenamiento sea realista?",
+      "options": [
+        "Que tenga muchas horas aunque no puedas cumplirlas.",
+        "Que solo incluya partidas rápidas.",
+        "Que encaje en el tiempo que de verdad tienes y que incluya repasos periódicos de lo aprendido."
+      ],
+      "answer": 2,
+      "explanation": "Un plan modesto que se cumple vale más que uno ambicioso que se abandona. El plan diario de la app sigue esa idea."
+    },
+    {
+      "type": "quiz",
+      "text": "El informe dice que tu precisión cae mucho con poco tiempo en el reloj. ¿Qué incluyes en el plan?",
+      "options": [
+        "Nada: el reloj no se entrena.",
+        "Gestión del tiempo: decidir antes en jugadas fáciles y practicar con incremento, además de problemas rápidos.",
+        "Solo más aperturas."
+      ],
+      "answer": 1,
+      "explanation": "Los apuros de tiempo son una debilidad entrenable: se trabajan con disciplina en la apertura y en el medio juego para llegar con tiempo al final."
+    }
+  ]
+}

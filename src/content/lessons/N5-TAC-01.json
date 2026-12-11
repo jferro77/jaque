@@ -1,0 +1,82 @@
+{
+  "id": "N5-TAC-01",
+  "title": "Táctica de partidas de maestros",
+  "level": 5,
+  "pillar": "TAC",
+  "summary": "En las partidas de maestros la combinación rara vez se anuncia: no hay una dama colgando ni un mate en una jugada. Aparece como una pequeña ventaja de coordinación —una clavada, una pieza sobrecargada, un jaque intermedio— que hay que convertir con precisión. Aquí resuelves sin pista posiciones reales de partidas entre jugadores titulados.",
+  "objectives": [
+    "Resolver sin pista posiciones de partidas reales.",
+    "Detectar la idea concreta (clavada, sobrecarga, intermedia) antes de calcular.",
+    "Comprobar la mejor defensa del rival en cada línea."
+  ],
+  "puzzleThemes": [
+    "master",
+    "superGM"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "rq4k1/p1b2rpp/2p1Q3/4p1B1/4p2N/8/PPP2PPP/3R2K1 w - - 4 19",
+      "text": "Antes de buscar jugadas, haz inventario. La torre de f7 está clavada: detrás tiene al rey de g8 en la diagonal de la dama de e6. Una pieza clavada no defiende y no se mueve: es un objetivo. ¿Cuántas veces puedes atacarla y cuántas veces la defienden?",
+      "highlights": [
+        "f7",
+        "e6",
+        "g8"
+      ],
+      "arrows": [
+        "e6g8"
+      ]
+    },
+    {
+      "type": "guess",
+      "fen": "rq4k1/p1b2rpp/2p1Q3/4p1B1/4p2N/8/PPP2PPP/3R2K1 w - - 4 19",
+      "text": "Juegas con blancas. Aprovecha la clavada de f7.",
+      "solution": [
+        "Rd7",
+        "Qe8",
+        "Re7"
+      ],
+      "hint": "La columna d está libre y lleva a la séptima fila.",
+      "success": "¡Exacto! Td7 ataca por segunda vez la torre clavada. Las negras la defienden con ...De8, pero Te7 golpea a la dama defensora: la dama no puede a la vez quedarse en e8 y escapar. La torre de f7 cae.",
+      "failure": "Td7: la torre llega a la séptima y suma un atacante sobre f7; después Te7 desaloja a la defensora."
+    },
+    {
+      "type": "guess",
+      "fen": "6k1/5p2/4n1B1/p2p3p/1q6/1P3PP1/P3QKP1/8 b - - 0 34",
+      "text": "Juegas con negras. El alfil de g6 está atacado por el peón de f7, pero si lo comes ya, Dxe6+ se lleva el caballo con jaque. ¿Qué haces?",
+      "solution": [
+        "Qb6+",
+        "Kf1",
+        "fxg6"
+      ],
+      "hint": "Antes de comer, un jaque que además defienda e6.",
+      "success": "¡Muy bien! ...Db6+ es una intermedia con doble función: da jaque y coloca la dama en la sexta fila, defendiendo el caballo de e6. Después ...fxg6 gana la pieza sin riesgo.",
+      "failure": "...Db6+ primero: la dama protege e6 desde b6 y luego ...fxg6 gana el alfil.",
+      "orientation": "black"
+    },
+    {
+      "type": "guess",
+      "fen": "5rk1/3r1pb1/pq4b1/1p1BP2p/6pP/6B1/1P1Q1PP1/2R1R1K1 w - - 1 29",
+      "text": "Juegas con blancas. Tus piezas apuntan al flanco de rey; abre líneas con el peón.",
+      "solution": [
+        "e6",
+        "fxe6",
+        "Rxe6"
+      ],
+      "hint": "El peón de e5 ataca a la vez la torre de d7 y el peón de f7.",
+      "success": "¡Bien! e6 ataca la torre de d7; tras ...fxe6, Txe6 entra con tempo: ataca a la vez la dama de b6 y el alfil de g6, y las negras no pueden cubrir las dos cosas.",
+      "failure": "e6: ruptura con ataque doble. Tras ...fxe6, Txe6 golpea la dama y el alfil de g6."
+    },
+    {
+      "type": "quiz",
+      "text": "En las posiciones de maestros, ¿qué suele delatar que hay una combinación?",
+      "options": [
+        "Una desarmonía concreta: una pieza clavada, sobrecargada o sin defensa, o el rey con pocas casillas.",
+        "Que el rival tenga más material.",
+        "Que la posición sea abierta."
+      ],
+      "answer": 0,
+      "explanation": "Las combinaciones no surgen de la nada: nacen de debilidades concretas. Hacer inventario de piezas sin defensa, clavadas y del rey enemigo te dice dónde buscar."
+    }
+  ]
+}

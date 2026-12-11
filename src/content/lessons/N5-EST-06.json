@@ -1,0 +1,73 @@
+{
+  "id": "N5-EST-06",
+  "title": "Sacrificio de calidad posicional",
+  "level": 5,
+  "pillar": "EST",
+  "summary": "Entregar una torre por un caballo o un alfil (la calidad) no siempre es un error: a cambio se puede obtener una estructura rota del rival, una pieza menor dominante, el control de casillas de un color o la desaparición de una pieza atacante clave. El ejemplo más conocido es …Txc3 en la Siciliana, que destroza los peones del enroque largo blanco.",
+  "objectives": [
+    "Conocer las compensaciones típicas por la calidad.",
+    "Reconocer el …Txc3 de la Siciliana.",
+    "Valorar cuándo una pieza menor vale tanto como una torre."
+  ],
+  "puzzleThemes": [
+    "sacrifice"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "5rk1/ppqbppbp/3p1np1/8/2rNP1PP/2N1BP2/PPPQ4/1K1R3R b - - 0 15",
+      "text": "Dragón Yugoslavo. El blanco ha enrocado largo y avanza g4–h4 hacia el rey negro. El caballo de c3 es una pieza clave: defiende e4 y d5. Las negras pueden eliminarlo con ...Txc3: a cambio de la calidad, los peones del enroque blanco quedan rotos (c3 doblado) y el alfil de g7 gana fuerza.",
+      "highlights": [
+        "c3",
+        "c4"
+      ],
+      "arrows": [
+        "c4c3"
+      ],
+      "orientation": "black"
+    },
+    {
+      "type": "guess",
+      "fen": "5rk1/ppqbppbp/3p1np1/8/2rNP1PP/2N1BP2/PPPQ4/1K1R3R b - - 0 15",
+      "text": "Juegas con negras. Entrega la calidad para romper el enroque blanco.",
+      "solution": [
+        "Rxc3"
+      ],
+      "hint": "La torre de c4 come el caballo de c3.",
+      "success": "¡Correcto! ...Txc3: tras bxc3 (o Dxc3), el rey blanco queda con peones doblados y la diagonal del alfil de g7 se abre. El motor lo valora tan bien como las jugadas tranquilas.",
+      "failure": "...Txc3: el sacrificio de calidad típico de la Siciliana.",
+      "orientation": "black",
+      "exact": true
+    },
+    {
+      "type": "demo",
+      "fen": "5rk1/ppqbppbp/3p1np1/8/2rNP1PP/2N1BP2/PPPQ4/1K1R3R b - - 0 15",
+      "text": "Una continuación posible: el blanco cambia damas para frenar el ataque, pero su estructura queda dañada.",
+      "moves": [
+        "Rxc3",
+        "Qxc3",
+        "Qxc3",
+        "bxc3"
+      ],
+      "notes": [
+        "La torre se entrega por el caballo.",
+        "El blanco recaptura con la dama.",
+        "Cambio de damas.",
+        "Peones doblados en c2 y c3: el peón e4 pierde un defensor y el alfil de g7 apunta a c3."
+      ],
+      "orientation": "black"
+    },
+    {
+      "type": "quiz",
+      "text": "¿Cuál de estas NO es una compensación típica por la calidad?",
+      "options": [
+        "Un peón de más y el control de las casillas de un color.",
+        "Que la torre del rival quede en una columna abierta.",
+        "Una estructura de peones rota en el enroque rival.",
+        "Un caballo inexpugnable en una casilla central."
+      ],
+      "answer": 1,
+      "explanation": "Una torre activa en una columna abierta es justo lo que el sacrificio de calidad quiere evitar: funciona en posiciones cerradas, donde las torres tienen poca actividad."
+    }
+  ]
+}

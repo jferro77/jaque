@@ -1,0 +1,67 @@
+{
+  "id": "N5-FIN-06",
+  "title": "Los principios del maestro",
+  "level": 5,
+  "pillar": "FIN",
+  "summary": "Tres principios guían la técnica de los finales a nivel de maestro. El de las dos debilidades: una sola debilidad se defiende; hay que crear una segunda en el otro flanco para estirar la defensa. \"No te precipites\": sin contrajuego rival, mejora tus piezas al máximo antes de forzar. Y la activación del rey: en el final el rey es una pieza fuerte y debe ir al centro o hacia los peones.",
+  "objectives": [
+    "Crear una segunda debilidad en el flanco contrario.",
+    "Mejorar las piezas sin prisa cuando el rival no tiene contrajuego.",
+    "Activar el rey en cuanto desaparecen las damas."
+  ],
+  "puzzleThemes": [
+    "endgame",
+    "pawnEndgame"
+  ],
+  "steps": [
+    {
+      "type": "guess",
+      "fen": "8/8/p4p1p/2K2k1P/8/P5P1/8/8 b - - 2 51",
+      "text": "Juegas con negras. El rey blanco está en el flanco de dama. Activa el tuyo.",
+      "solution": [
+        "Kg4",
+        "Kd5",
+        "Kxh5"
+      ],
+      "hint": "Tu rey va hacia los peones blancos del flanco de rey.",
+      "success": "¡Bien! ...Rg4 ataca g3 y h5. Tras Rd5, ...Rxh5: el rey activo gana el peón y crea un pasado.",
+      "failure": "...Rg4: el rey activo decide.",
+      "orientation": "black"
+    },
+    {
+      "type": "guess",
+      "fen": "8/8/p4p2/3kp1pp/PPp4P/6P1/1P2KP2/8 w - - 0 37",
+      "text": "Juegas con blancas. Las negras tienen ventaja en el flanco de dama. Busca contrajuego en el otro flanco.",
+      "solution": [
+        "g4",
+        "gxh4",
+        "gxh5"
+      ],
+      "hint": "Una ruptura de peones en el flanco de rey.",
+      "success": "¡Exacto! g4: tras ...gxh4, gxh5 crea un peón pasado en el flanco de rey. Es la \"segunda debilidad\" (para el rival, un segundo frente que vigilar).",
+      "failure": "g4: la ruptura crea un pasado lejos del rey negro."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Qué dice el principio de las dos debilidades?",
+      "options": [
+        "Que nunca hay que tener dos debilidades propias.",
+        "Una debilidad se puede defender; hay que crear otra lejos de la primera para que la defensa no llegue a las dos.",
+        "Que hay que tener dos peones de ventaja para ganar."
+      ],
+      "answer": 1,
+      "explanation": "Los defensores se concentran en la primera debilidad. Al abrir un segundo frente, el rey y las piezas defensoras no pueden estar en dos sitios."
+    },
+    {
+      "type": "quiz",
+      "text": "Tienes ventaja clara y el rival no tiene contrajuego. ¿Qué aconseja \"no te precipites\"?",
+      "options": [
+        "Mejorar todas tus piezas (rey incluido) y solo entonces forzar la posición.",
+        "Cambiar piezas cuanto antes, aunque se pierda la ventaja.",
+        "Romper de inmediato con un sacrificio."
+      ],
+      "answer": 0,
+      "explanation": "Sin contrajuego rival, cada jugada de mejora es gratis. Forzar demasiado pronto da al defensor oportunidades que no tendría."
+    }
+  ]
+}

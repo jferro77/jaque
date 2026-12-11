@@ -1,0 +1,75 @@
+{
+  "id": "N5-FIN-07",
+  "title": "Posiciones esenciales: selección para expertos",
+  "level": 5,
+  "pillar": "FIN",
+  "summary": "Los manuales de finales para jugadores fuertes separan un núcleo de posiciones esenciales que hay que saber jugar de memoria (Lucena, Philidor, Vančura, la oposición, el zugzwang mutuo, dama contra peón en séptima) del material avanzado. Esta lección repasa algunas de esas posiciones clave con ejercicios.",
+  "objectives": [
+    "Repasar las posiciones teóricas imprescindibles.",
+    "Conocer el zugzwang mutuo (trébuchet).",
+    "Saber cuándo dama contra peón en séptima es tablas."
+  ],
+  "puzzleThemes": [
+    "rookEndgame",
+    "pawnEndgame",
+    "queenEndgame"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "8/8/8/3Kp3/4Pk2/8/8/8 b - - 0 1",
+      "text": "El trébuchet (zugzwang mutuo): cada rey ataca el peón rival y defiende el suyo. Quien tenga que mover pierde su peón. Aquí juegan las negras: el rey debe dejar de defender e5 y las blancas ganan.",
+      "orientation": "black",
+      "highlights": [
+        "e4",
+        "e5"
+      ]
+    },
+    {
+      "type": "quiz",
+      "text": "En el trébuchet, si en la misma posición jugaran las blancas, ¿qué pasaría?",
+      "options": [
+        "Sería tablas por ahogado.",
+        "Las blancas perderían su peón de e4: el zugzwang es mutuo.",
+        "Ganarían igual."
+      ],
+      "answer": 1,
+      "explanation": "En un zugzwang mutuo, el resultado depende solo de quién tiene el turno. Por eso los tiempos de reserva (una jugada de peón libre) valen oro."
+    },
+    {
+      "type": "explain",
+      "fen": "6Q1/8/8/8/8/8/1kp5/7K w - - 0 1",
+      "text": "Dama contra peón de alfil en séptima con el rey blanco lejos: tablas. Cuando la dama da jaques, el rey negro va a a1 y, si la dama come el peón, es ahogado. Con peones centrales o de caballo, la dama gana acercando su rey.",
+      "highlights": [
+        "c2",
+        "a1"
+      ]
+    },
+    {
+      "type": "guess",
+      "fen": "R7/6k1/P7/8/2K5/8/8/5r2 b - - 0 1",
+      "text": "Repaso: Vančura. Juegas con negras y el peón de a6 está apoyado por la torre. Lleva tu torre a la posición defensiva.",
+      "solution": [
+        "Rf6"
+      ],
+      "hint": "La torre ataca el peón de a6 desde el lado.",
+      "success": "¡Correcto! ...Tf6 (o primero el jaque ...Tf4+ y luego ...Tf6): la torre ataca a6 lateralmente y, si el rey blanco se acerca, da jaques desde el lado. Es la defensa Vančura.",
+      "failure": "...Tf6: ataque lateral al peón; las demás jugadas permiten que el rey blanco apoye el peón.",
+      "orientation": "black",
+      "alsoAccept": [
+        "Rf4+"
+      ]
+    },
+    {
+      "type": "quiz",
+      "text": "¿Qué técnica gana la posición de Lucena?",
+      "options": [
+        "Ofrecer el cambio de torres en la primera fila.",
+        "Construir un puente con la torre (llevarla a la cuarta fila) para cortar los jaques laterales.",
+        "Dar jaques desde lejos con la torre defensora."
+      ],
+      "answer": 1,
+      "explanation": "En la Lucena, el rey atacante sale de delante del peón y la torre se interpone en la cuarta fila para frenar los jaques: el famoso puente."
+    }
+  ]
+}

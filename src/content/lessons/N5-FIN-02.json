@@ -1,0 +1,63 @@
+{
+  "id": "N5-FIN-02",
+  "title": "Torres: tres contra cuatro en el mismo flanco",
+  "level": 5,
+  "pillar": "FIN",
+  "summary": "Con torres y todos los peones en el mismo flanco, cuatro contra tres suele ser tablas con buena defensa. El bando fuerte intenta crear un peón pasado (normalmente con e4–e5 y f4–f5), activar el rey y la torre y provocar debilidades. El defensor busca una estructura sólida (f7–g6–h5 o f7–g7–h6), mantiene la torre activa y evita cambios que lleven a un final de peones perdido.",
+  "objectives": [
+    "Conocer las estructuras defensivas sólidas.",
+    "Saber cómo crea el atacante un peón pasado.",
+    "Valorar con cálculo el paso a un final de peones."
+  ],
+  "puzzleThemes": [
+    "rookEndgame"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "8/5pk1/6p1/4p2p/7P/6P1/r4PK1/4R3 w - - 0 1",
+      "text": "Cuatro contra tres en el flanco de rey. Las negras tienen el peón extra en e5. El plan habitual es ...f6, ...Rf7, ...g5 para crear un pasado en la columna e o f. Las blancas, con la estructura f2–g3–h4, no tienen debilidades y su torre debe quedarse activa (por ejemplo detrás o al lado de los peones).",
+      "highlights": [
+        "e5",
+        "f2",
+        "g3",
+        "h4"
+      ]
+    },
+    {
+      "type": "quiz",
+      "text": "¿Qué estructura defensiva se considera más sólida para el bando con tres peones (blancas)?",
+      "options": [
+        "f2–g3–h4: deja pocas casillas de entrada y frena el avance g5/h5 del rival.",
+        "f3–g4–h5 avanzados todo lo posible.",
+        "Peones doblados en la columna g."
+      ],
+      "answer": 0,
+      "explanation": "Los peones avanzados se convierten en objetivos. La estructura f2–g3–h4 (o su simétrica con peones negros) es la recomendada por la teoría de finales de torres."
+    },
+    {
+      "type": "guess",
+      "fen": "8/4kp2/R2r2pp/7P/6P1/4KP2/8/8 w - - 1 44",
+      "text": "Juegas con blancas. Tres contra tres en el mismo flanco y te ofrecen cambiar torres. Calcula el final de peones.",
+      "solution": [
+        "Rxd6",
+        "Kxd6",
+        "g5"
+      ],
+      "hint": "Tras el cambio, una ruptura en el flanco de rey.",
+      "success": "¡Bien! Txd6 Rxd6 y g5: la ruptura crea un peón pasado (o deja peones débiles) y tu rey está más cerca. El final de peones es ganador.",
+      "failure": "Txd6 y g5: el final de peones gana gracias a la ruptura."
+    },
+    {
+      "type": "quiz",
+      "text": "Defiendes con la torre y tres peones contra cuatro. ¿Qué cambio debes evitar casi siempre?",
+      "options": [
+        "Ninguno: todos los cambios ayudan al que defiende.",
+        "El de torres, porque el final de peones con un peón menos suele estar perdido.",
+        "El de peones, porque cada cambio te acerca a la derrota."
+      ],
+      "answer": 1,
+      "explanation": "Cambiar peones ayuda al defensor (menos material para ganar); cambiar torres, no: el final de peones con un peón menos casi siempre se pierde."
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "id": "N5-EST-05",
+  "title": "Transformar ventajas",
+  "level": 5,
+  "pillar": "EST",
+  "summary": "Una ventaja no siempre se gana tal como se tiene: a menudo hay que transformarla. La iniciativa se convierte en una debilidad rival, la debilidad en un peón, el peón en un final ganado. El arte consiste en elegir el momento: cambiar una ventaja por otra más fácil de explotar, aunque parezca menor.",
+  "objectives": [
+    "Reconocer cuándo conviene transformar una ventaja.",
+    "Pasar a un final favorable en el momento justo.",
+    "No aferrarse a una ventaja que ya no crece."
+  ],
+  "puzzleThemes": [
+    "advantage",
+    "pawnEndgame"
+  ],
+  "steps": [
+    {
+      "type": "guess",
+      "fen": "8/7p/3k2p1/p1p2p2/1PP1pP2/P1K3P1/7P/8 b - - 0 38",
+      "text": "Juegas con negras: final de peones. Transforma tu mayoría en un peón pasado lejano.",
+      "solution": [
+        "cxb4+",
+        "axb4",
+        "a4"
+      ],
+      "hint": "Cambia en b4 y avanza el peón de a.",
+      "success": "¡Bien! ...cxb4+ axb4 y ...a4: el peón de a queda pasado y lejano. El rey blanco tendrá que ir a por él y el negro entrará en el centro.",
+      "failure": "...cxb4+ y ...a4: un peón pasado lejano es la ventaja más fácil de convertir en finales de peones.",
+      "orientation": "black"
+    },
+    {
+      "type": "guess",
+      "fen": "6k1/3q1p2/2rN1Qpp/8/r1p5/8/1P3PPP/4R1K1 w - - 1 28",
+      "text": "Juegas con blancas. Tienes una posición muy activa. Transforma la presión en un final ganado.",
+      "solution": [
+        "Ne8",
+        "Rxf6",
+        "Nxf6+",
+        "Kg7",
+        "Nxd7"
+      ],
+      "hint": "El caballo ataca a la vez la dama y amenaza mate.",
+      "success": "¡Exacto! Ce8 amenaza Dg7#. Las negras eliminan tu dama con ...Txf6, pero Cxf6+ es una horquilla al rey y a la dama: tras Cxd7 has ganado una torre limpia.",
+      "failure": "Ce8: amenaza mate en g7; las negras tienen que entregar la dama."
+    },
+    {
+      "type": "quiz",
+      "text": "Tienes un ataque que ya no puede dar mate, pero el rival ha debilitado sus peones. ¿Qué haces?",
+      "options": [
+        "Seguir atacando aunque no haya mate.",
+        "Retirar todas las piezas.",
+        "Cambiar las piezas de ataque por un final en el que sus peones débiles caigan."
+      ],
+      "answer": 2,
+      "explanation": "Es la transformación típica: iniciativa → debilidades → final favorable. La ventaja cambia de forma, pero no desaparece."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Por qué transformar una ventaja en otra \"más pequeña\" puede ser lo correcto?",
+      "options": [
+        "Nunca es correcto.",
+        "Porque una ventaja más pequeña pero fácil de ganar es más valiosa que una grande que el rival puede neutralizar.",
+        "Porque las ventajas pequeñas son más divertidas."
+      ],
+      "answer": 1,
+      "explanation": "Un final con un peón sano de más suele ganarse solo; una iniciativa grande puede esfumarse. Lo que cuenta es el resultado final."
+    }
+  ]
+}

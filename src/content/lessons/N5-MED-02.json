@@ -1,0 +1,64 @@
+{
+  "id": "N5-MED-02",
+  "title": "India de Rey: ataque frente a flanco de dama",
+  "level": 5,
+  "pillar": "MED",
+  "summary": "En la Mar del Plata de la India de Rey, la estructura está cerrada con d5 y e5, y cada bando ataca donde apuntan sus peones: el blanco en el flanco de dama con c4–c5, el negro en el de rey con …f5–f4, …g5–g4. Es una carrera en la que el negro juega por el mate y el blanco por la penetración en c7.",
+  "objectives": [
+    "Conocer los planes de ambos bandos en la estructura cerrada.",
+    "Saber por qué el negro ataca en el flanco de rey.",
+    "Medir la velocidad de los dos ataques."
+  ],
+  "puzzleThemes": [
+    "kingsideAttack"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "r1bq1rk1/ppp1n1bp/3p1n2/2PPp1p1/4Pp2/2NN1P2/PP1BB1PP/R2Q1RK1 w - - 0 14",
+      "text": "Mar del Plata. El negro ha jugado ...f5–f4 y ...g5: prepara ...g4 para abrir la columna g. El blanco ha llegado a c5 y busca cxd6 para abrir la columna c y entrar en c7. El negro arriesga más: si el ataque falla, su flanco de dama queda indefenso; si funciona, el blanco recibe mate.",
+      "arrows": [
+        "g5g4",
+        "c5d6"
+      ],
+      "highlights": [
+        "d5",
+        "e5"
+      ]
+    },
+    {
+      "type": "quiz",
+      "text": "¿Por qué el negro ataca en el flanco de rey en esta estructura?",
+      "options": [
+        "Porque su rey está en el flanco de dama.",
+        "Porque el blanco no tiene piezas en ese flanco.",
+        "Porque sus peones (e5, f4) apuntan hacia ese flanco y le dan espacio allí."
+      ],
+      "answer": 2,
+      "explanation": "Regla clásica: ataca en el flanco hacia el que apunta tu cadena de peones. La cadena d6–e5–f4 apunta al rey blanco.",
+      "fen": "r1bq1rk1/ppp1n1bp/3p1n2/2PPp1p1/4Pp2/2NN1P2/PP1BB1PP/R2Q1RK1 w - - 0 14"
+    },
+    {
+      "type": "quiz",
+      "text": "¿Qué busca el blanco con c5 y cxd6?",
+      "options": [
+        "Defender el rey blanco.",
+        "Abrir la columna c para que sus torres entren en c7 y atacar el flanco de dama negro.",
+        "Cambiar damas."
+      ],
+      "answer": 1,
+      "explanation": "El blanco no puede detener el ataque negro con piezas; debe ser más rápido en el otro flanco."
+    },
+    {
+      "type": "quiz",
+      "text": "En esta carrera, ¿qué pieza blanca es clave para defender el enroque?",
+      "options": [
+        "El alfil de casillas claras (o el caballo de f2), que controla g4 y frena …g4.",
+        "La torre de a1.",
+        "El caballo de c3."
+      ],
+      "answer": 0,
+      "explanation": "Las piezas que vigilan g4 y h3 retrasan la apertura de la columna g. Cambiarlas o desviarlas es el objetivo negro."
+    }
+  ]
+}

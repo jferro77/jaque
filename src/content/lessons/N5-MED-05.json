@@ -1,0 +1,67 @@
+{
+  "id": "N5-MED-05",
+  "title": "Convertir posiciones mejores",
+  "level": 5,
+  "pillar": "MED",
+  "summary": "Tener una posición mejor no es tenerla ganada. La técnica de conversión consiste en quitarle al rival todo el contrajuego antes de forzar: asegurar el rey, eliminar sus piezas activas, impedir rupturas y solo entonces avanzar. Cuando aparece una solución concreta, hay que verla: a veces la forma más sencilla de ganar es devolver material para pasar a un final limpio.",
+  "objectives": [
+    "Restringir al rival antes de forzar.",
+    "Buscar la simplificación a un final ganado.",
+    "No ignorar las soluciones tácticas concretas."
+  ],
+  "puzzleThemes": [
+    "advantage",
+    "crushing"
+  ],
+  "steps": [
+    {
+      "type": "guess",
+      "fen": "8/3R4/kppN4/8/P1KP1r2/8/8/6b1 w - - 0 44",
+      "text": "Juegas con blancas. Tienes la iniciativa contra el rey negro en a6. Busca la jugada que corta toda resistencia.",
+      "solution": [
+        "Nb5",
+        "Rxd4+",
+        "Nxd4"
+      ],
+      "hint": "El caballo cierra la red y amenaza mate.",
+      "success": "¡Bien! Cb5 amenaza Ta7#. Las negras solo pueden entregar material con ...Txd4+; tras Cxd4, el resto es técnica.",
+      "failure": "Cb5: amenaza Ta7# y el negro tiene que devolver la torre."
+    },
+    {
+      "type": "guess",
+      "fen": "8/8/p1k5/3pP3/3P4/1p5P/q4PP1/2Q4K b - - 2 68",
+      "text": "Juegas con negras. Estás mejor gracias al peón de b3. Elige la conversión más limpia.",
+      "solution": [
+        "Qc2",
+        "Qa1",
+        "Kb5"
+      ],
+      "hint": "Ofrece el cambio de damas: el final de peones es ganador.",
+      "success": "¡Exacto! ...Dc2 ofrece cambiar damas y quita los jaques al blanco. Si evita el cambio con Da1, ...Rb5 y el peón b avanza.",
+      "failure": "...Dc2: la simplificación es el camino más seguro.",
+      "orientation": "black"
+    },
+    {
+      "type": "quiz",
+      "text": "Tienes una posición mucho mejor y el rival tiene un solo recurso activo (una torre que da jaques). ¿Qué haces primero?",
+      "options": [
+        "Ofrecer tablas.",
+        "Neutralizar ese recurso (cambiar o cortar la torre) antes de avanzar con tu plan.",
+        "Avanzar los peones sin mirar."
+      ],
+      "answer": 1,
+      "explanation": "Restringir antes de forzar: sin contrajuego, el rival no puede hacer nada mientras ejecutas el plan."
+    },
+    {
+      "type": "quiz",
+      "text": "Estás ganando y ves una línea que gana material, pero deja tu rey expuesto a jaques perpetuos. ¿Qué es mejor?",
+      "options": [
+        "Buscar una forma de ganar más sencilla, aunque sea más lenta, que no dé contrajuego.",
+        "Ganar el material sin pensar.",
+        "Ofrecer tablas para no arriesgar."
+      ],
+      "answer": 0,
+      "explanation": "En posiciones ganadas, la seguridad pesa más que la velocidad. Muchas partidas ganadas se tiran por un jaque perpetuo."
+    }
+  ]
+}

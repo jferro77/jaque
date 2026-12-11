@@ -1,0 +1,58 @@
+{
+  "id": "N5-ANA-04",
+  "title": "Preparar al rival",
+  "level": 5,
+  "pillar": "ANA",
+  "summary": "Antes de una partida de torneo, los jugadores fuertes estudian las partidas del rival: qué aperturas juega, con qué ritmo se siente cómodo y en qué tipo de posiciones se equivoca. La preparación combina esa información con tu propio repertorio: buscas líneas que lleven a posiciones que tú conoces bien y que a él le incomodan.",
+  "objectives": [
+    "Buscar patrones en las partidas del rival (aperturas, tipos de posición, errores).",
+    "Elegir líneas que te favorecen a ti, no solo al motor.",
+    "Repasar la preparación con tiempo, sin memorizar en el último momento."
+  ],
+  "steps": [
+    {
+      "type": "quiz",
+      "text": "¿Qué es lo más útil de las partidas del rival al prepararte?",
+      "options": [
+        "Saber su rating exacto.",
+        "Saber cuántas partidas ha jugado.",
+        "Saber qué aperturas juega y en qué tipo de posiciones suele equivocarse."
+      ],
+      "answer": 2,
+      "explanation": "La información útil es la que cambia tu elección de apertura y tu plan de partida."
+    },
+    {
+      "type": "quiz",
+      "text": "El motor dice que dos líneas son igual de buenas. Una lleva a posiciones tácticas, la otra a finales técnicos. Tu rival suele fallar en los finales. ¿Cuál eliges?",
+      "options": [
+        "Cualquiera: da igual.",
+        "La que lleva a finales técnicos, si tú los juegas bien.",
+        "La táctica, porque es más divertida."
+      ],
+      "answer": 1,
+      "explanation": "Con evaluaciones iguales, la elección práctica decide: llevar al rival a su terreno débil y al tuyo fuerte."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Qué error de preparación es más común?",
+      "options": [
+        "Memorizar líneas largas en el último momento sin entender las ideas.",
+        "Repasar las ideas principales con tiempo.",
+        "Conocer los planes típicos."
+      ],
+      "answer": 0,
+      "explanation": "Las líneas sin ideas se olvidan a la primera desviación. Prepara planes y estructuras, no solo jugadas."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Cómo ayuda tu propio historial de partidas a preparar la apertura?",
+      "options": [
+        "No sirve para nada.",
+        "Solo sirve para ver tu rating.",
+        "Muestra en qué líneas de tu repertorio obtienes peores resultados y dónde te desvías de tu preparación."
+      ],
+      "answer": 2,
+      "explanation": "El árbol de tu repertorio real con resultados (en el informe de la app) señala qué líneas necesitan repaso antes de enfrentarte a un rival que las juegue."
+    }
+  ]
+}

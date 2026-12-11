@@ -1,0 +1,85 @@
+{
+  "id": "N5-CAL-02",
+  "title": "Trampas al calcular",
+  "level": 5,
+  "pillar": "CAL",
+  "summary": "Los errores de cálculo de los jugadores fuertes se repiten: dar por hecha una recaptura (y olvidar la intermedia), dejar de calcular justo antes de la jugada decisiva del rival, valorar mal la posición final o \"ver\" una pieza en la casilla donde estaba antes. Conocer tus trampas habituales es la mitad de la solución.",
+  "objectives": [
+    "Revisar las intermedias de ambos bandos.",
+    "Comprobar la posición final de cada variante (¿qué piezas cuelgan?).",
+    "Evitar el \"fantasma\": piezas que ya no están donde las imaginas."
+  ],
+  "puzzleThemes": [
+    "intermezzo",
+    "defensiveMove"
+  ],
+  "steps": [
+    {
+      "type": "guess",
+      "fen": "r1bq1rk1/pppp1pBp/2n5/8/2B1n3/2N5/PPP2PPP/R2QK2R b KQ - 0 9",
+      "text": "Juegas con negras. El alfil de g7 acaba de comerte un peón y parece obligatorio recapturar. ¿Hay algo antes?",
+      "solution": [
+        "Re8",
+        "O-O",
+        "Kxg7"
+      ],
+      "hint": "El rey blanco aún está en la columna e.",
+      "success": "¡Bien! ...Te8 antes de recapturar: la torre se coloca detrás de tu caballo, en la columna del rey blanco, y amenaza ...Cxc3+ a la descubierta, que ganaría la dama de d1. Tras O-O, ...Rxg7 recupera la pieza.",
+      "failure": "...Te8: amenaza un jaque a la descubierta; la recaptura en g7 puede esperar.",
+      "orientation": "black"
+    },
+    {
+      "type": "guess",
+      "fen": "r1b1rbk1/1pqn1ppp/2p5/p3p1B1/P3P3/1BN4P/1PP1QPP1/R2R2K1 w - - 0 15",
+      "text": "Juegas con blancas. Las negras creen que f7 está bien defendido. Calcula hasta el final.",
+      "solution": [
+        "Bxf7+",
+        "Kxf7",
+        "Qh5+",
+        "Kg8",
+        "Qxe8"
+      ],
+      "hint": "Un sacrificio que atrae al rey y luego un jaque doble.",
+      "success": "¡Exacto! Axf7+ Rxf7 y Dh5+: la dama da jaque y ataca la torre de e8. Tras ...Rg8, Dxe8 gana material.",
+      "failure": "Axf7+ Rxf7 Dh5+: jaque y ataque a la torre de e8 a la vez."
+    },
+    {
+      "type": "guess",
+      "fen": "Q4bk1/5p2/1p1rp3/8/p1P2Ppq/1P6/PB5P/3RR1K1 b - - 0 28",
+      "text": "Juegas con negras. Las blancas creen tener la primera fila cubierta. Busca el fallo en su cálculo.",
+      "solution": [
+        "Rd2",
+        "Rxd2",
+        "Qxe1+",
+        "Kg2",
+        "Qxd2+"
+      ],
+      "hint": "Una de las torres blancas está sobrecargada.",
+      "success": "¡Muy bien! ...Td2 ataca el alfil de b2 y desvía a la torre de d1: si Txd2, ...Dxe1+ y ...Dxd2+ ganan material.",
+      "failure": "...Td2: si la torre de d1 la come, la de e1 queda sin defensa.",
+      "orientation": "black"
+    },
+    {
+      "type": "quiz",
+      "text": "Calculas: \"yo cambio en d5, él recaptura, yo juego Cf6+\". ¿Qué comprobación olvidas a menudo?",
+      "options": [
+        "Si el rival tiene más tiempo en el reloj.",
+        "Si en lugar de recapturar el rival tiene una jugada intermedia (jaque o captura).",
+        "Si mi caballo es blanco o negro."
+      ],
+      "answer": 1,
+      "explanation": "Dar por hecha la recaptura es el error número uno de cálculo. Antes de seguir la línea, pregúntate: ¿está obligado a recapturar?"
+    },
+    {
+      "type": "quiz",
+      "text": "Al final de una variante de seis jugadas evalúas \"gano una pieza\". ¿Qué debes revisar antes de jugar?",
+      "options": [
+        "La posición final completa: si alguna pieza mía queda colgando o si el rival tiene un jaque o mate.",
+        "Nada, si gano material está bien.",
+        "Solo el material."
+      ],
+      "answer": 0,
+      "explanation": "Muchas variantes \"ganadoras\" terminan con una pieza propia indefensa o con un contragolpe del rival. La evaluación final es parte del cálculo."
+    }
+  ]
+}

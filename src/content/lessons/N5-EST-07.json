@@ -1,0 +1,58 @@
+{
+  "id": "N5-EST-07",
+  "title": "Decidir los cambios",
+  "level": 5,
+  "pillar": "EST",
+  "summary": "En posiciones equilibradas, la pregunta \"¿qué pieza cambio?\" decide muchas partidas. Reglas útiles: cambia tus piezas malas por las buenas del rival; cambia las piezas que defienden sus debilidades; no cambies las que defienden las tuyas; con ventaja de material, cambia piezas (no peones); con desventaja, cambia peones. Y antes de cambiar, mira qué estructura queda.",
+  "objectives": [
+    "Cambiar las piezas malas propias por las buenas del rival.",
+    "Eliminar a los defensores de las debilidades rivales.",
+    "Aplicar las reglas de cambio según el material."
+  ],
+  "steps": [
+    {
+      "type": "quiz",
+      "text": "Tienes un peón de más. ¿Qué cambios te convienen?",
+      "options": [
+        "Cambiar peones, no piezas.",
+        "Ningún cambio.",
+        "Cambiar piezas, no peones: cuanto menos material, más pesa el peón extra."
+      ],
+      "answer": 2,
+      "explanation": "Con menos piezas, el rival tiene menos contrajuego. En cambio, cada cambio de peones acerca al defensor a las tablas."
+    },
+    {
+      "type": "quiz",
+      "text": "Tu alfil está bloqueado detrás de tus peones y el caballo rival domina una casilla central. ¿Qué cambio buscas?",
+      "options": [
+        "Cambiar damas.",
+        "Cambiar mi alfil malo por su caballo fuerte.",
+        "Cambiar mi mejor pieza."
+      ],
+      "answer": 1,
+      "explanation": "Es la regla básica: deshazte de tu peor pieza y elimina la mejor del rival."
+    },
+    {
+      "type": "quiz",
+      "text": "El rival tiene un peón débil en d5 que solo defiende su caballo de f6. ¿Qué cambio te conviene?",
+      "options": [
+        "Cambiar el caballo de f6 (por ejemplo con un alfil): el peón queda sin defensor.",
+        "Cambiar damas.",
+        "Cambiar torres."
+      ],
+      "answer": 0,
+      "explanation": "Cambiar a los defensores de las debilidades rivales es la forma más directa de atacarlas."
+    },
+    {
+      "type": "quiz",
+      "text": "Estás atacando al rey rival y te ofrecen cambiar damas. Normalmente…",
+      "options": [
+        "…lo acepto siempre.",
+        "…cambio también todas las torres.",
+        "…lo evito, porque la dama es la pieza clave del ataque."
+      ],
+      "answer": 2,
+      "explanation": "El defensor quiere cambiar piezas para aliviar la presión; el atacante, conservarlas. Solo se acepta si el final resultante es claramente mejor."
+    }
+  ]
+}

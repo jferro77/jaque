@@ -1,0 +1,77 @@
+{
+  "id": "N5-CAL-04",
+  "title": "Variantes largas a ciegas",
+  "level": 5,
+  "pillar": "CAL",
+  "summary": "Calcular siete u ocho medias jugadas exige ver la posición sin mover las piezas. Se entrena siguiendo variantes largas desde un diagrama y respondiendo preguntas sobre la posición final, y resolviendo problemas de solución larga sin tocar el tablero hasta tenerla completa.",
+  "objectives": [
+    "Seguir variantes de siete o más medias jugadas sin mover las piezas.",
+    "Mantener la imagen de la posición final.",
+    "Resolver problemas largos de una vez."
+  ],
+  "puzzleThemes": [
+    "long",
+    "veryLong"
+  ],
+  "steps": [
+    {
+      "type": "guess",
+      "fen": "r6k/5R1p/p2p3B/3P3r/2P5/3q1pQ1/5P2/b5K1 w - - 0 36",
+      "text": "Juegas con blancas. Calcula toda la secuencia antes de mover: son cuatro jugadas tuyas.",
+      "solution": [
+        "Bg7+",
+        "Kg8",
+        "Bf6+",
+        "Qg6",
+        "Rg7+",
+        "Kh8",
+        "Rxg6+"
+      ],
+      "hint": "Jaques con el alfil que abren la columna g para tu dama.",
+      "success": "¡Muy bien calculado! Ag7+ da jaque y Af6+ es jaque a la descubierta de la dama de g3. ...Dg6 es obligada y Tg7+ seguido de Txg6+ gana la dama.",
+      "failure": "Ag7+ Rg8 Af6+: el alfil se aparta y la dama de g3 da jaque por la columna g."
+    },
+    {
+      "type": "guess",
+      "fen": "3n4/6K1/8/8/7P/8/3k4/8 w - - 3 63",
+      "text": "Juegas con blancas: peón contra caballo. Calcula la carrera hasta el final antes de mover.",
+      "solution": [
+        "Kf6",
+        "Nb7",
+        "h5",
+        "Nc5",
+        "h6"
+      ],
+      "hint": "El rey blanco debe quitarle al caballo las casillas desde las que frenaría el peón.",
+      "success": "¡Exacto! Rf6 controla e6, e7 y f7: el caballo no puede acercarse. Tras ...Cb7, h5 y ...Cc5, h6: el peón corre sin que el caballo llegue.",
+      "failure": "Rf6: el rey corta las casillas del caballo; después el peón avanza solo."
+    },
+    {
+      "type": "guess",
+      "fen": "2R5/5Bbk/p2p2pp/1p2n3/3qPQ2/P6P/5PP1/6K1 b - - 0 29",
+      "text": "Juegas con negras. Calcula la combinación completa: jaque, horquilla y descubierta.",
+      "solution": [
+        "Qd1+",
+        "Kh2",
+        "Nf3+",
+        "Qxf3",
+        "Be5+"
+      ],
+      "hint": "Primero lleva al rey a h2; luego el caballo se entrega.",
+      "success": "¡Bien! ...Dd1+ Rh2 y ...Cf3+: el caballo se entrega para atraer a la dama blanca. Tras Dxf3, la casilla f4 queda libre y ...Ae5+ da jaque por la diagonal e5–h2; después, ...Dxf3 se lleva la dama.",
+      "failure": "...Dd1+ Rh2 Cf3+: el caballo deja libre e5 y atrae a la dama blanca a f3, donde la ataca tu dama.",
+      "orientation": "black"
+    },
+    {
+      "type": "quiz",
+      "text": "¿Cuál es un buen ejercicio para entrenar la visualización?",
+      "options": [
+        "Jugar partidas de un minuto.",
+        "Mirar muchas posiciones sin pensar.",
+        "Leer una partida comentada sin tablero durante varias jugadas y luego comprobar la posición."
+      ],
+      "answer": 2,
+      "explanation": "Seguir partidas \"de memoria\" obliga a mantener la imagen del tablero. Empieza con pocas jugadas y aumenta poco a poco."
+    }
+  ]
+}

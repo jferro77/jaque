@@ -1,0 +1,69 @@
+{
+  "id": "N5-MED-06",
+  "title": "Defender posiciones inferiores",
+  "level": 5,
+  "pillar": "MED",
+  "summary": "Defender bien una posición peor es una habilidad de experto. Las ideas clave: crear dificultades prácticas (no rendirse a la pasividad total), buscar fortalezas y finales de tablas conocidos (alfiles de distinto color, torre contra torre con pocos peones), cambiar las piezas atacantes y no perder la calma. El rival también se equivoca, sobre todo cuando tiene que pensar.",
+  "objectives": [
+    "Buscar finales de tablas conocidos.",
+    "Crear complicaciones cuando la defensa pasiva no basta.",
+    "Cambiar las piezas más peligrosas del rival."
+  ],
+  "puzzleThemes": [
+    "defensiveMove",
+    "equality"
+  ],
+  "steps": [
+    {
+      "type": "guess",
+      "fen": "7k/8/7r/PP6/8/2P2P1p/5K2/8 w - - 2 55",
+      "text": "Juegas con blancas. El peón de h3 es la única amenaza negra. Defiende sin perder tus peones del flanco de dama.",
+      "solution": [
+        "Kg1",
+        "h2+",
+        "Kh1",
+        "Rh5",
+        "c4"
+      ],
+      "hint": "Coloca el rey delante del peón.",
+      "success": "¡Bien! Rg1 y Rh1: el rey bloquea el peón de h. La torre negra queda atada a su defensa y tus peones del flanco de dama avanzan.",
+      "failure": "Rg1: el rey frena el peón y la torre negra queda pasiva."
+    },
+    {
+      "type": "guess",
+      "fen": "8/8/8/p1K4p/8/1k1N3P/2p5/8 b - - 1 48",
+      "text": "Juegas con negras. Parece que el caballo frena tu peón. Crea dificultades.",
+      "solution": [
+        "a4",
+        "Nc1+",
+        "Kb2"
+      ],
+      "hint": "Un segundo peón pasado obliga al caballo a hacer dos cosas.",
+      "success": "¡Muy bien! ...a4 y, tras Cc1+, ...Rb2: el caballo no puede frenar los dos peones.",
+      "failure": "...a4: con un segundo pasado, la defensa blanca se rompe.",
+      "orientation": "black"
+    },
+    {
+      "type": "quiz",
+      "text": "Estás peor en un final de torres. ¿Qué cambios te convienen normalmente?",
+      "options": [
+        "Cambiar peones, porque con pocos peones los finales de torres tienden a tablas.",
+        "Cambiar torres, para llegar a un final de peones.",
+        "Ninguno."
+      ],
+      "answer": 0,
+      "explanation": "El defensor quiere reducir el material del atacante. En finales de torres, cada peón cambiado acerca las tablas."
+    },
+    {
+      "type": "quiz",
+      "text": "Tu posición es pasiva y el rival mejora sin prisa. ¿Qué idea práctica tiene sentido?",
+      "options": [
+        "Esperar sin hacer nada.",
+        "Rendirse.",
+        "Buscar una ruptura o un sacrificio que complique la partida antes de que el rival complete su plan."
+      ],
+      "answer": 2,
+      "explanation": "Cuando la defensa pasiva acabaría perdiendo, la mejor oportunidad práctica es la complicación: obligar al rival a calcular y tomar decisiones."
+    }
+  ]
+}

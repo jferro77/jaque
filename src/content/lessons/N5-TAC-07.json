@@ -1,0 +1,90 @@
+{
+  "id": "N5-TAC-07",
+  "title": "Ciclo Woodpecker de maestría",
+  "level": 5,
+  "pillar": "TAC",
+  "summary": "El método del pájaro carpintero consiste en resolver el mismo conjunto de problemas varias veces, cada ciclo en menos tiempo: la primera vuelta despacio y con rigor, las siguientes cada vez más rápidas hasta que los patrones se ven sin calcular. En nivel experto el conjunto es más difícil, pero el principio es el mismo.",
+  "objectives": [
+    "Organizar ciclos de repetición con tiempo objetivo.",
+    "Reconocer patrones al instante en la segunda y tercera vuelta.",
+    "Usar los repasos FSRS de la app como ciclo."
+  ],
+  "puzzleThemes": [
+    "mateIn2",
+    "short"
+  ],
+  "steps": [
+    {
+      "type": "quiz",
+      "text": "¿Cómo se organiza un ciclo Woodpecker?",
+      "options": [
+        "Un único problema muy difícil al día.",
+        "Un conjunto fijo de problemas; primera vuelta en varias semanas y cada vuelta siguiente en la mitad de tiempo aproximadamente.",
+        "Problemas nuevos cada día sin repetir."
+      ],
+      "answer": 1,
+      "explanation": "La repetición con tiempo decreciente convierte el cálculo en reconocimiento. Por eso el conjunto debe ser fijo."
+    },
+    {
+      "type": "guess",
+      "fen": "r4r2/8/6Bq/pp1p1Q2/2pP4/2P1kN2/PP5P/5K2 w - - 5 35",
+      "text": "Ronda rápida (intenta resolverlo en menos de un minuto). Juegas con blancas: mate en dos.",
+      "solution": [
+        "Qe5+",
+        "Kxf3",
+        "Qg3#"
+      ],
+      "hint": "Jaque que deje al rey solo una casilla.",
+      "success": "¡Rápido! De5+ obliga a ...Rxf3 y Dg3# es mate."
+    },
+    {
+      "type": "guess",
+      "fen": "6R1/1pk5/p1b1Q3/4Pn2/3p1N2/7r/1qPK1P2/8 w - - 3 35",
+      "text": "Ronda rápida. Juegas con blancas: mate en dos.",
+      "solution": [
+        "Nd5+",
+        "Bxd5",
+        "Rc8#"
+      ],
+      "hint": "Un caballo que se entrega para despejar la octava.",
+      "success": "¡Bien! Cd5+ desvía el alfil de c6 y Tc8# es mate: la dama de e6 cubre las casillas de huida."
+    },
+    {
+      "type": "guess",
+      "fen": "7k/p5pp/1p6/8/3Pp3/2Q1Nq2/PP3rRP/7K b - - 3 34",
+      "text": "Ronda rápida. Juegas con negras: mate en dos.",
+      "solution": [
+        "Qxg2+",
+        "Nxg2",
+        "Rf1#"
+      ],
+      "hint": "Elimina la torre que defiende la primera fila.",
+      "success": "¡Exacto! ...Dxg2+ Cxg2 y ...Tf1#: mate del pasillo.",
+      "orientation": "black"
+    },
+    {
+      "type": "guess",
+      "fen": "6k1/p4p1p/1p2qp1B/1Pp5/P2p3P/4nQ2/3KP2N/R5r1 b - - 15 36",
+      "text": "Ronda rápida. Juegas con negras: mate en dos.",
+      "solution": [
+        "Qa2+",
+        "Rxa2",
+        "Rd1#"
+      ],
+      "hint": "La dama se entrega para desviar la torre de a1.",
+      "success": "¡Bien! ...Da2+ Txa2 y ...Td1#: el caballo de e3 cubre las casillas de huida.",
+      "orientation": "black"
+    },
+    {
+      "type": "quiz",
+      "text": "En la tercera vuelta del ciclo fallas un problema que en la primera resolviste bien. ¿Qué haces?",
+      "options": [
+        "Lo quito del conjunto.",
+        "Empiezo el ciclo de cero.",
+        "Lo marco y lo repaso aparte: es un patrón que no se ha fijado."
+      ],
+      "answer": 2,
+      "explanation": "Los fallos de las vueltas rápidas son la información más valiosa del método: señalan los patrones que aún dependen del cálculo. En la app, las tarjetas FSRS cumplen esa función."
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "id": "N5-MED-01",
+  "title": "Ataques en la Najdorf y el Dragón",
+  "level": 5,
+  "pillar": "MED",
+  "summary": "En el Ataque Inglés contra la Najdorf y en el Yugoslavo contra el Dragón, el blanco enroca largo y lanza los peones g y h contra el enroque negro; el negro responde con …b5–b4 o con la presión en la columna c. Es una carrera: cada tiempo cuenta, y las jugadas defensivas solo se juegan si son imprescindibles.",
+  "objectives": [
+    "Conocer los planes de ambos bandos en los enroques opuestos.",
+    "Contar tiempos en la carrera de ataques.",
+    "Saber qué pieza defensora conviene eliminar."
+  ],
+  "puzzleThemes": [
+    "attackingF2F7",
+    "kingsideAttack",
+    "queensideAttack"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "r2q1rk1/3nbppp/p2pbn2/1p2p3/4P1P1/1NN1BP2/PPPQ3P/2KR1B1R w - - 0 12",
+      "text": "Ataque Inglés contra la Najdorf. El blanco ha enrocado largo y ya juega g4; el negro ha respondido con ...b5. Las dos avalanchas de peones van hacia los reyes. El blanco quiere g5 para echar al caballo de f6 (defensor de h7 y d5); el negro, ...b4 para echar al caballo de c3.",
+      "arrows": [
+        "g4g5",
+        "b5b4"
+      ]
+    },
+    {
+      "type": "guess",
+      "fen": "r2q1rk1/3nbppp/p2pbn2/1p2p3/4P1P1/1NN1BP2/PPPQ3P/2KR1B1R w - - 0 12",
+      "text": "Juegas con blancas. Continúa la avalancha: echa al defensor del enroque negro.",
+      "solution": [
+        "g5"
+      ],
+      "hint": "El peón de g ataca al caballo de f6.",
+      "success": "¡Bien! g5 expulsa al caballo de f6: pierde el control de d5 y de h7, y el ataque blanco gana tiempo.",
+      "failure": "g5: en la carrera, cada jugada debe ganar tiempo.",
+      "exact": true
+    },
+    {
+      "type": "guess",
+      "fen": "3q1rk1/pp1bppbp/3p1np1/8/2rNP3/2N1BP2/PPPQ2PP/1K1R3R w - - 0 14",
+      "text": "Yugoslavo contra el Dragón. Juegas con blancas: las negras presionan en la columna c. Lanza tu ataque.",
+      "solution": [
+        "g4"
+      ],
+      "hint": "Prepara h4–h5 para abrir la columna h.",
+      "success": "¡Correcto! g4 apoya h4–h5 y amenaza g5 para echar al caballo de f6. En el Dragón, abrir la columna h contra el rey de g8 es el plan clave.",
+      "failure": "g4: la avalancha de peones contra el enroque es la idea principal.",
+      "exact": true
+    },
+    {
+      "type": "quiz",
+      "text": "En una carrera de ataques con enroques opuestos, ¿cuándo conviene una jugada defensiva?",
+      "options": [
+        "Nunca.",
+        "Solo cuando es imprescindible para no recibir mate antes que el rival; si no, cada tiempo va al ataque.",
+        "Siempre, por si acaso."
+      ],
+      "answer": 1,
+      "explanation": "Una jugada defensiva innecesaria regala un tiempo al rival. Cuenta: ¿quién llega antes? Si es el rival, defiende; si eres tú, ataca."
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "id": "N5-TAC-06",
+  "title": "Sacrificios posicionales",
+  "level": 5,
+  "pillar": "TAC",
+  "summary": "No todos los sacrificios buscan el mate. Un sacrificio posicional entrega material (casi siempre un peón o la calidad) a cambio de algo duradero: columnas abiertas, desarrollo, casillas débiles, un rey enemigo inseguro o la iniciativa. No se calcula hasta el final: se valora la compensación.",
+  "objectives": [
+    "Distinguir un sacrificio de cálculo de uno de valoración.",
+    "Enumerar la compensación (tiempo, espacio, estructura, actividad).",
+    "Saber cuándo la compensación es duradera y cuándo se agota."
+  ],
+  "puzzleThemes": [
+    "sacrifice",
+    "advantage"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "rnbqkb1r/pp1ppppp/5n2/2pP4/2P5/8/PP2PPPP/RNBQKBNR b KQkq - 0 3",
+      "text": "Tras 1.d4 Cf6 2.c4 c5 3.d5, las negras pueden entregar un peón con ...b5 (el gambito Volga o Benko). No hay ninguna combinación detrás: el peón se da para abrir las columnas a y b, donde las torres negras presionarán durante toda la partida, y el alfil de g7 trabajará en la gran diagonal.",
+      "orientation": "black",
+      "arrows": [
+        "b7b5"
+      ]
+    },
+    {
+      "type": "guess",
+      "fen": "rnbqkb1r/pp1ppppp/5n2/2pP4/2P5/8/PP2PPPP/RNBQKBNR b KQkq - 0 3",
+      "text": "Juegas con negras. Entrega un peón del flanco de dama para conseguir columnas abiertas.",
+      "solution": [
+        "b5"
+      ],
+      "hint": "El peón de b sale dos casillas y ataca c4.",
+      "success": "Correcto: ...b5. Tras cxb5 a6 bxa6, las negras tienen dos columnas semiabiertas y una presión que dura hasta el final. El motor considera esta entrega tan buena como las jugadas tranquilas.",
+      "failure": "...b5: es la ruptura típica del gambito.",
+      "orientation": "black",
+      "exact": true
+    },
+    {
+      "type": "quiz",
+      "text": "¿Qué diferencia un sacrificio posicional de uno táctico?",
+      "options": [
+        "El táctico recupera el material (o da mate) en una línea forzada; el posicional se apoya en una compensación duradera sin línea forzada.",
+        "El posicional siempre es de dama.",
+        "No hay diferencia."
+      ],
+      "answer": 0,
+      "explanation": "En el posicional no puedes \"probar\" con cálculo que recuperarás el material: valoras que tus factores (actividad, estructura, rey enemigo) pesan más que el peón o la calidad."
+    },
+    {
+      "type": "quiz",
+      "text": "Has sacrificado un peón por la iniciativa. Diez jugadas después, el rival ha completado su desarrollo y tu presión desaparece. ¿Qué indica?",
+      "options": [
+        "Que el sacrificio fue un éxito.",
+        "Que hay que sacrificar más material para mantener la iniciativa.",
+        "Que la compensación era temporal (dinámica) y se ha agotado: ahora solo queda el peón de menos."
+      ],
+      "answer": 2,
+      "explanation": "La compensación dinámica se gasta con el tiempo; la estática (estructura, casillas, alfil malo del rival) dura. Antes de sacrificar, pregúntate de qué tipo es la tuya."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Cuál de estas es una compensación duradera por un peón?",
+      "options": [
+        "Ganar un tiempo de desarrollo.",
+        "Un puesto fijo para el caballo que el rival no puede atacar con peones.",
+        "Una amenaza de mate en uno que el rival puede tapar."
+      ],
+      "answer": 1,
+      "explanation": "Las casillas fuertes, las columnas abiertas y los peones débiles del rival no desaparecen solos: son compensaciones estáticas."
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "id": "N5-EST-04",
+  "title": "Factores estáticos y dinámicos",
+  "level": 5,
+  "pillar": "EST",
+  "summary": "Los factores estáticos son duraderos: estructura de peones, material, casillas fuertes, alfil bueno o malo. Los dinámicos son temporales: ventaja de desarrollo, iniciativa, actividad de las piezas, el rey rival en el centro. Quien tiene ventaja dinámica debe actuar ya, antes de que se agote; quien tiene ventaja estática puede esperar y debe evitar la complicación.",
+  "objectives": [
+    "Clasificar ventajas en estáticas y dinámicas.",
+    "Actuar con rapidez cuando la ventaja es dinámica.",
+    "Neutralizar la dinámica rival cuando la ventaja propia es estática."
+  ],
+  "steps": [
+    {
+      "type": "quiz",
+      "text": "¿Cuál de estas ventajas es dinámica?",
+      "options": [
+        "Un alfil bueno frente a un alfil malo.",
+        "Una casilla fuerte para el caballo.",
+        "Tener tres piezas más desarrolladas que el rival.",
+        "Un peón de más."
+      ],
+      "answer": 2,
+      "explanation": "El desarrollo se iguala en pocas jugadas: es una ventaja temporal que hay que usar antes de que desaparezca."
+    },
+    {
+      "type": "quiz",
+      "text": "Tienes un peón de más y el rival tiene iniciativa. ¿Qué plan general aplica?",
+      "options": [
+        "Abrir el juego para complicar.",
+        "Neutralizar la iniciativa (cambiar piezas activas, consolidar) y luego hacer valer el peón.",
+        "Devolver el peón y atacar."
+      ],
+      "answer": 1,
+      "explanation": "La ventaja estática (el peón) seguirá ahí mañana; la iniciativa del rival, no, si la frenas. El tiempo juega a tu favor."
+    },
+    {
+      "type": "quiz",
+      "text": "Tienes ventaja de desarrollo y el rey rival está en el centro. ¿Qué debes hacer?",
+      "options": [
+        "Abrir el juego cuanto antes, incluso a costa de un peón, antes de que el rival enroque.",
+        "Esperar y mejorar lentamente.",
+        "Cambiar damas."
+      ],
+      "answer": 0,
+      "explanation": "La ventaja dinámica se usa o se pierde. Abrir líneas hacia el rey central convierte la ventaja temporal en algo concreto."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Qué hace un buen jugador con una ventaja dinámica que no puede mantener?",
+      "options": [
+        "Esperar a que crezca sola.",
+        "Ignorarla.",
+        "Convertirla en una ventaja estática (por ejemplo, forzar una debilidad en la estructura rival)."
+      ],
+      "answer": 2,
+      "explanation": "La iniciativa que no se convierte en algo duradero se esfuma. El objetivo es transformarla en material, estructura o casillas."
+    }
+  ]
+}

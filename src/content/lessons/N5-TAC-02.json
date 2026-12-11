@@ -1,0 +1,99 @@
+{
+  "id": "N5-TAC-02",
+  "title": "Mates largos",
+  "level": 5,
+  "pillar": "TAC",
+  "summary": "Un mate en cinco no se calcula jugada a jugada como una lista: se construye desde la imagen final. Pregúntate qué casillas controla ya tu ejército alrededor del rey enemigo y qué pieza falta para cerrar la red. Las jugadas forzadas (jaques y capturas) reducen el árbol y permiten llegar lejos.",
+  "objectives": [
+    "Imaginar la posición final de mate antes de calcular la secuencia.",
+    "Usar jaques y capturas para que el rival no tenga opciones.",
+    "Contar con los jaques desesperados del rival."
+  ],
+  "puzzleThemes": [
+    "mateIn5",
+    "veryLong"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "5rk1/p3R1pp/7b/1pp5/8/5Q1P/1P3PK1/q7 w - - 6 31",
+      "text": "Fíjate en la octava fila negra: solo la torre de f8 la defiende. Y la séptima está ocupada por tu torre. Si la torre de f8 se distrae, Te8 sería mate. La pregunta es cómo obligarla a moverse.",
+      "highlights": [
+        "f8",
+        "e8"
+      ],
+      "arrows": [
+        "e7e8"
+      ]
+    },
+    {
+      "type": "guess",
+      "fen": "5rk1/p3R1pp/7b/1pp5/8/5Q1P/1P3PK1/q7 w - - 6 31",
+      "text": "Juegas con blancas: mate en cinco.",
+      "solution": [
+        "Qd5+",
+        "Kh8",
+        "Qf7",
+        "Qg1+",
+        "Kxg1",
+        "Rxf7",
+        "Re8+",
+        "Rf8",
+        "Rxf8#"
+      ],
+      "hint": "Primero un jaque que acerque la dama a f7.",
+      "success": "¡Mate en cinco! Dd5+ y Df7 ofrecen la dama en f7: si la torre la come, se abre la octava. El jaque desesperado ...Dg1+ no cambia nada: tras Rxg1 Txf7, Te8+ y Txf8#.",
+      "failure": "Dd5+ Rh8 Df7: la dama ataca f8 y se ofrece; la torre negra no puede a la vez comerla y defender la octava."
+    },
+    {
+      "type": "guess",
+      "fen": "2R5/7k/pp1q2p1/3P1pQ1/1P2r3/P5Pp/5P2/6K1 b - - 1 37",
+      "text": "Juegas con negras: mate en cinco. El peón de h3 es tu mejor pieza.",
+      "solution": [
+        "Re1+",
+        "Kh2",
+        "Rh1+",
+        "Kxh1",
+        "Qxd5+",
+        "f3",
+        "Qxf3+",
+        "Kg1",
+        "Qg2#"
+      ],
+      "hint": "La torre se sacrifica para atraer al rey a h1.",
+      "success": "¡Excelente! ...Te1+ y ...Th1+ atraen al rey a la esquina; ...Dxd5+ entra con jaque en la gran diagonal y, apoyada por el peón de h3, la dama da mate en g2.",
+      "failure": "...Te1+ Rh2 Th1+: sacrificio de atracción. Luego la dama entra por la diagonal d5–h1.",
+      "orientation": "black"
+    },
+    {
+      "type": "guess",
+      "fen": "r4rk1/pp3ppp/2ppb3/4qN2/2B1P3/3P4/PPP3Q1/2K1n2R w - - 0 22",
+      "text": "Juegas con blancas: mate en cinco. Piensa en la columna h.",
+      "solution": [
+        "Ne7+",
+        "Kh8",
+        "Rxh7+",
+        "Kxh7",
+        "Qh1+",
+        "Bh3",
+        "Qxh3+",
+        "Qh5",
+        "Qxh5#"
+      ],
+      "hint": "El caballo da jaque y quita casillas; luego la torre se entrega en h7.",
+      "success": "¡Mate de Anastasia! Ce7+ encierra al rey en h8; Txh7+ lo saca a h7 y la dama sigue por la columna h. Las interposiciones solo retrasan el mate.",
+      "failure": "Ce7+ Rh8 Txh7+: el caballo de e7 controla g8 y g6, y la dama llega por h1."
+    },
+    {
+      "type": "quiz",
+      "text": "Calculas un mate largo y en la cuarta jugada el rival tiene un jaque. ¿Qué haces?",
+      "options": [
+        "Lo ignoro: si es mate, sus jaques no importan.",
+        "Abandono la idea: un jaque siempre la refuta.",
+        "Lo incluyo en el cálculo: los jaques del rival son jugadas forzadas para él y pueden romper la secuencia."
+      ],
+      "answer": 2,
+      "explanation": "En las líneas largas, los jaques \"desesperados\" del defensor son la fuente de errores más común. A veces no cambian nada (como ...Dg1+ en el primer ejercicio) y a veces lo arruinan todo: hay que verlos."
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "id": "N5-FIN-01",
+  "title": "Casillas correspondientes",
+  "level": 5,
+  "pillar": "FIN",
+  "summary": "La oposición es el caso más simple de una idea general: las casillas correspondientes. Cuando los reyes maniobran ante peones bloqueados, a cada casilla del rey atacante le corresponde una casilla del defensor desde la que este aguanta. Quien no puede ocupar su casilla correspondiente pierde. En la práctica, se usa para encontrar el zugzwang: dejar al rival sin buenas jugadas de rey ni de peón.",
+  "objectives": [
+    "Entender la oposición como caso particular de las casillas correspondientes.",
+    "Contar las jugadas de peón disponibles (tiempos de reserva).",
+    "Crear zugzwang en finales de peones bloqueados."
+  ],
+  "puzzleThemes": [
+    "pawnEndgame",
+    "zugzwang"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "8/8/4k3/8/4K3/8/4P3/8 w - - 0 1",
+      "text": "Rey y peón contra rey. Los reyes están enfrentados y te toca mover: el rival tiene la oposición. Pero el peón de e2 da una jugada de reserva: si en algún momento te toca mover en una posición mutua, e2–e3 cambia el turno. Contar los tiempos de reserva es la base de las casillas correspondientes.",
+      "highlights": [
+        "e4",
+        "e6",
+        "e2"
+      ]
+    },
+    {
+      "type": "guess",
+      "fen": "8/1k6/p3p1p1/K4p1p/3PPP1P/6P1/8/8 w - - 0 39",
+      "text": "Juegas con blancas. El rey negro defiende a6. Déjalo sin jugadas útiles.",
+      "solution": [
+        "e5",
+        "Kc6",
+        "Kxa6"
+      ],
+      "hint": "Bloquea el centro: las negras no tendrán jugadas de peón.",
+      "success": "¡Zugzwang! e5 fija los peones negros: ...e6, ...f5 y ...h5 están bloqueados. El rey negro tiene que moverse y suelta a6.",
+      "failure": "e5: después las negras solo pueden mover el rey y pierden a6."
+    },
+    {
+      "type": "guess",
+      "fen": "8/5ppp/1pK1p3/kP2P3/6P1/7P/5P2/8 b - - 1 35",
+      "text": "Juegas con negras. El rey blanco defiende b5 desde c6. ¿Cómo agotar sus recursos?",
+      "solution": [
+        "g5",
+        "Kd7",
+        "Kxb5"
+      ],
+      "hint": "Fija el flanco de rey para quitarle tiempos de reserva al blanco.",
+      "success": "¡Bien! ...g5 fija el flanco de rey y conserva tiempos de reserva para las negras. El rey blanco no puede sostener b5: tras Rd7, ...Rxb5 decide.",
+      "failure": "...g5: fija los peones del flanco de rey; luego el rey blanco tiene que moverse.",
+      "orientation": "black"
+    },
+    {
+      "type": "guess",
+      "fen": "8/5p2/6p1/7p/5P1P/3k1KP1/8/8 b - - 3 44",
+      "text": "Juegas con negras. Los reyes se vigilan; gana un tiempo con un peón.",
+      "solution": [
+        "f5",
+        "Kf2",
+        "Kd2"
+      ],
+      "hint": "Un tiempo de peón que deja al rey blanco en zugzwang.",
+      "success": "¡Exacto! ...f5 es la jugada de reserva: ahora el rey blanco tiene que retroceder y el negro entra con ...Rd2 hacia los peones blancos.",
+      "failure": "...f5: cambia el turno a favor de las negras.",
+      "orientation": "black"
+    },
+    {
+      "type": "quiz",
+      "text": "¿Qué son las casillas correspondientes?",
+      "options": [
+        "Las casillas del mismo color que el alfil.",
+        "Pares de casillas: si el rey atacante está en una, el defensor debe estar en la que le corresponde para aguantar.",
+        "Las casillas de coronación de cada peón."
+      ],
+      "answer": 1,
+      "explanation": "La oposición directa es el caso en que la casilla correspondiente está justo enfrente. En posiciones con peones bloqueados, la correspondencia puede ser menos evidente y se calcula desde las casillas clave hacia atrás."
+    }
+  ]
+}

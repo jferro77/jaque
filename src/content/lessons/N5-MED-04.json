@@ -1,0 +1,92 @@
+{
+  "id": "N5-MED-04",
+  "title": "Maniobras en posiciones cerradas y el Ataque Marshall",
+  "level": 5,
+  "pillar": "MED",
+  "summary": "En la Española cerrada, el centro bloqueado obliga a maniobrar: el caballo de b1 viaja por d2–f1–g3 hacia el flanco de rey y las piezas se reagrupan sin prisa. El Ataque Marshall es la alternativa opuesta: el negro sacrifica un peón con …d5 para conseguir un ataque inmediato contra el enroque blanco. La primera partida conocida con esa idea fue Capablanca – Marshall, Nueva York 1918, que ganó Capablanca defendiendo con precisión.",
+  "objectives": [
+    "Conocer la maniobra Cbd2–f1–g3 en la Española cerrada.",
+    "Entender el gambito Marshall y su compensación.",
+    "Saber defender contra la iniciativa sin devolver material de más."
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "r1b2rk1/2q1bppp/p2p1n2/npp1p3/3PP3/2P2N1P/PPBN1PP1/R1BQR1K1 b - - 2 12",
+      "text": "Española cerrada (Chigorin). El centro está cerrado y no hay contacto directo. La maniobra típica es Cbd2–f1–g3 (o e3): el caballo llega al flanco de rey, donde apoya f5 o h5. El negro reorganiza sus piezas en el flanco de dama con ...Cc6 o ...Ad7 y ...Tac8.",
+      "orientation": "black",
+      "arrows": [
+        "d2f1",
+        "f1g3"
+      ]
+    },
+    {
+      "type": "quiz",
+      "text": "¿Por qué el blanco tarda tantas jugadas en llevar el caballo de b1 a g3?",
+      "options": [
+        "Porque en posiciones cerradas el tiempo importa menos que la colocación óptima de las piezas.",
+        "Porque no hay otras jugadas legales.",
+        "Porque el caballo está atacado."
+      ],
+      "answer": 0,
+      "explanation": "Con el centro cerrado, ningún bando puede castigar unas pocas jugadas lentas. Lo que cuenta es dónde acaban las piezas.",
+      "orientation": "black",
+      "fen": "r1b2rk1/2q1bppp/p2p1n2/npp1p3/3PP3/2P2N1P/PPBN1PP1/R1BQR1K1 b - - 2 12"
+    },
+    {
+      "type": "demo",
+      "fen": "r1bq1rk1/2ppbppp/p1n2n2/1p2p3/4P3/1BP2N2/PP1P1PPP/RNBQR1K1 b - - 0 8",
+      "text": "Las primeras jugadas del Ataque Marshall tal como se jugaron en Capablanca – Marshall, Nueva York 1918. El negro entrega un peón para atacar.",
+      "moves": [
+        "d5",
+        "exd5",
+        "Nxd5",
+        "Nxe5",
+        "Nxe5",
+        "Rxe5",
+        "Nf6",
+        "Re1",
+        "Bd6",
+        "h3",
+        "Ng4"
+      ],
+      "notes": [
+        "El sacrificio de peón: ...d5.",
+        "",
+        "",
+        "El caballo blanco come el peón de e5.",
+        "",
+        "La torre recaptura: el blanco tiene un peón de más.",
+        "Marshall retiró el caballo a f6 (hoy se juega más ...c6).",
+        "",
+        "El alfil apunta a h2: piezas negras contra el rey blanco.",
+        "",
+        "...Cg4: el caballo se une al ataque contra f2 y h2."
+      ],
+      "orientation": "black"
+    },
+    {
+      "type": "quiz",
+      "text": "En esta posición Capablanca jugó Df3, defendiendo f2 y desarrollando. ¿Qué idea defensiva muestra?",
+      "options": [
+        "Llevar el rey al flanco de dama.",
+        "Proteger los puntos atacados con piezas activas que, además, contraatacan.",
+        "Devolver todo el material cuanto antes."
+      ],
+      "answer": 1,
+      "explanation": "Df3 cubre f2 y ataca la torre de a8 por la gran diagonal. El motor la considera una de las mejores jugadas. Defender con jugadas útiles, no solo pasivas, es la clave frente a la iniciativa.",
+      "fen": "r1bq1rk1/2p2ppp/p2b4/1p6/6n1/1BP4P/PP1P1PP1/RNBQR1K1 w - - 1 14"
+    },
+    {
+      "type": "quiz",
+      "text": "¿Qué compensación busca el negro en el Ataque Marshall por el peón entregado?",
+      "options": [
+        "Desarrollo rápido y ataque contra el enroque blanco, mientras el flanco de dama blanco sigue sin desarrollar.",
+        "Un final con mejor estructura.",
+        "Ganar la dama blanca a la fuerza."
+      ],
+      "answer": 0,
+      "explanation": "Es compensación dinámica: si el blanco consolida, el peón de más acaba contando. Por eso el blanco suele devolver algo de material para terminar el desarrollo."
+    }
+  ]
+}

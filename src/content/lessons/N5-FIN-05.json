@@ -1,0 +1,60 @@
+{
+  "id": "N5-FIN-05",
+  "title": "Fortalezas",
+  "level": 5,
+  "pillar": "FIN",
+  "summary": "Una fortaleza es una posición en la que el bando inferior no puede perder aunque tenga menos material, porque el rival no consigue entrar. Ejemplos clásicos: alfil y peón de torre con el alfil \"equivocado\" (el que no controla la casilla de coronación), alfiles de distinto color con peones bloqueados y dama contra torre y peón con la torre protegida. Construirla exige llegar a tiempo; romperla, encontrar un plan para entrar o provocar zugzwang.",
+  "objectives": [
+    "Reconocer las fortalezas clásicas.",
+    "Llegar a tiempo a la casilla clave.",
+    "Saber cuándo intentar romper una fortaleza."
+  ],
+  "puzzleThemes": [
+    "defensiveMove"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "7k/8/7P/5K2/8/3B4/8/8 w - - 0 1",
+      "text": "Alfil de casillas claras y peón de h: la casilla de coronación h8 es oscura. Si el rey negro llega a h8 (o g8), es tablas: el alfil nunca podrá echarlo de la esquina. Es el \"alfil equivocado\". El motor muestra ventaja numérica, pero la posición es tablas teóricas.",
+      "highlights": [
+        "h8",
+        "g8"
+      ]
+    },
+    {
+      "type": "guess",
+      "fen": "8/5k2/7P/4K3/8/3B4/8/8 b - - 0 1",
+      "text": "Juegas con negras. Solo una jugada salva la partida: construye la fortaleza.",
+      "solution": [
+        "Kg8"
+      ],
+      "hint": "El rey debe llegar a la esquina de coronación.",
+      "success": "¡Tablas! ...Rg8 y el rey alcanza h8. Las demás jugadas permiten que el rey blanco corte el camino y el peón corone.",
+      "failure": "...Rg8: cualquier otra casilla aleja al rey de h8 y pierde.",
+      "orientation": "black"
+    },
+    {
+      "type": "quiz",
+      "text": "Con alfiles de distinto color y un peón de más, ¿qué suele construir el defensor?",
+      "options": [
+        "Un ataque al rey.",
+        "Una carrera de peones.",
+        "Un bloqueo en casillas del color de su alfil, delante de los peones rivales."
+      ],
+      "answer": 2,
+      "explanation": "El alfil defensor controla casillas que el otro alfil no puede disputar. Si el rey bloquea delante de los peones, a menudo ni dos peones de ventaja bastan."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Cómo se intenta romper una fortaleza?",
+      "options": [
+        "Cambiando todas las piezas.",
+        "Creando una segunda debilidad, provocando zugzwang o con una ruptura de peones que abra una vía de entrada.",
+        "Repitiendo jugadas hasta que el rival se equivoque."
+      ],
+      "answer": 1,
+      "explanation": "Si la fortaleza es real, no se rompe; pero muchas \"fortalezas\" tienen un punto débil: una entrada por el otro flanco o un zugzwang que obligue al defensor a moverse."
+    }
+  ]
+}

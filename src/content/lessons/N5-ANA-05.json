@@ -1,0 +1,58 @@
+{
+  "id": "N5-ANA-05",
+  "title": "Base de posiciones críticas",
+  "level": 5,
+  "pillar": "ANA",
+  "summary": "Las posiciones en las que te equivocaste son el mejor material de entrenamiento: son tuyas, reales y vuelven a aparecer. La app ya crea tarjetas de tus errores graves; a nivel experto conviene ampliar esa base con posiciones críticas elegidas a mano (decisiones de plan, finales técnicos, momentos en los que dudaste) y repasarlas con repetición espaciada.",
+  "objectives": [
+    "Elegir las posiciones críticas que merecen una tarjeta.",
+    "Formular cada tarjeta como una pregunta clara.",
+    "Repasar con repetición espaciada (FSRS)."
+  ],
+  "steps": [
+    {
+      "type": "quiz",
+      "text": "¿Qué posición merece una tarjeta en tu base?",
+      "options": [
+        "Las posiciones en las que todo salió bien.",
+        "Una en la que tomaste una decisión importante equivocada (o dudaste mucho) y cuya idea se puede reutilizar.",
+        "Cualquier posición de la apertura."
+      ],
+      "answer": 1,
+      "explanation": "La base debe ser pequeña y útil: posiciones que enseñan un patrón o un criterio que volverá a aparecer."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Cómo se formula bien una tarjeta de posición crítica?",
+      "options": [
+        "Con la posición y una pregunta concreta (\"¿cuál es el plan?\", \"¿cambio damas?\") y la respuesta explicada.",
+        "Solo con la jugada correcta, sin explicación.",
+        "Con toda la partida completa."
+      ],
+      "answer": 0,
+      "explanation": "Una pregunta clara hace que el repaso entrene la decisión, no solo la memoria de una jugada."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Por qué usar repetición espaciada (FSRS) en lugar de repasar todo cada semana?",
+      "options": [
+        "Porque es más divertido.",
+        "Porque no hay otra opción.",
+        "Porque repasa cada posición justo antes de que la olvides, con mucho menos tiempo total."
+      ],
+      "answer": 2,
+      "explanation": "FSRS ajusta el intervalo de cada tarjeta a tu memoria: las fáciles vuelven pocas veces y las difíciles, más."
+    },
+    {
+      "type": "quiz",
+      "text": "Al repasar tu base, una tarjeta te sale siempre bien desde hace meses. ¿Qué haces?",
+      "options": [
+        "La repaso a diario.",
+        "La dejo: FSRS la mostrará cada vez menos sin que tenga que borrarla.",
+        "La borro inmediatamente."
+      ],
+      "answer": 1,
+      "explanation": "La repetición espaciada se encarga sola de espaciar lo que ya sabes. Solo merece la pena borrar tarjetas mal formuladas."
+    }
+  ]
+}

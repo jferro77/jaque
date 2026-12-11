@@ -1,0 +1,63 @@
+{
+  "id": "N5-EST-02",
+  "title": "Estructuras Benoni",
+  "level": 5,
+  "pillar": "EST",
+  "summary": "En la Benoni Moderna las negras aceptan un peón retrasado en d6 a cambio de una mayoría en el flanco de dama (c5, b7, a7) y del alfil de g7 en la gran diagonal. Las blancas tienen mayoría central y buscan e4–e5 o f4 con ataque. Es una lucha de mayorías: quien consiga avanzar la suya con más fuerza suele llevar la iniciativa.",
+  "objectives": [
+    "Entender la lucha de mayorías (central blanca contra flanco de dama negro).",
+    "Conocer las rupturas …b5 y e5.",
+    "Saber por qué la casilla c4 y el peón d6 son claves."
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "r1bqr1k1/pp3pbp/n2p1np1/2pP4/4P3/2N5/PP1NBPPP/R1BQ1RK1 w - - 8 11",
+      "text": "Benoni Moderna. Las blancas tienen peones en d5 y e4 (mayoría central) y las negras en c5, b7 y a7 (mayoría en el flanco de dama). El caballo de d2 va a c4 para presionar d6. Las negras buscan ...b5 y ...c4 para movilizar su mayoría.",
+      "highlights": [
+        "d5",
+        "e4",
+        "c5",
+        "d6"
+      ],
+      "arrows": [
+        "d2c4",
+        "b7b5"
+      ]
+    },
+    {
+      "type": "quiz",
+      "text": "¿Cuál es el plan principal de las negras en la Benoni?",
+      "options": [
+        "Movilizar la mayoría del flanco de dama con …a6, …b5 y …c4, apoyada por el alfil de g7.",
+        "Atacar el enroque blanco con …h5–h4.",
+        "Cambiar todas las piezas y buscar tablas."
+      ],
+      "answer": 0,
+      "explanation": "La mayoría del flanco de dama es la compensación negra por el peón débil de d6. Si no avanza, las negras quedan pasivas.",
+      "fen": "r1bqr1k1/pp3pbp/n2p1np1/2pP4/4P3/2N5/PP1NBPPP/R1BQ1RK1 w - - 8 11"
+    },
+    {
+      "type": "quiz",
+      "text": "¿Qué ruptura temen más las negras en la Benoni?",
+      "options": [
+        "a2–a4.",
+        "h2–h3.",
+        "e4–e5, que abre el centro y ataca d6 cuando el rey negro o sus piezas no están preparados."
+      ],
+      "answer": 2,
+      "explanation": "e5 activa la mayoría central blanca, deja a las piezas blancas con casillas centrales y puede dejar un peón pasado en d5."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Para qué juega el blanco a4 en muchas líneas de la Benoni?",
+      "options": [
+        "Para preparar un enroque largo.",
+        "Para frenar …b5 y asegurar la casilla c4 para el caballo.",
+        "Para atacar al rey negro."
+      ],
+      "answer": 1,
+      "explanation": "Con a4 el blanco impide la expansión de la mayoría negra y fija una casilla fuerte en c4 desde la que el caballo presiona d6."
+    }
+  ]
+}

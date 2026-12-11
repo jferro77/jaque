@@ -1,0 +1,65 @@
+{
+  "id": "N5-EST-01",
+  "title": "El erizo",
+  "level": 5,
+  "pillar": "EST",
+  "summary": "En el erizo, las negras colocan los peones en a6, b6, d6 y e6 y ceden espacio a cambio de una posición sin debilidades. Las piezas esperan detrás (alfil en b7, dama en c7, torres en c8 y d8) y todo el plan gira en torno a las rupturas ...b5 y ...d5: cuando una de ellas llega en el momento justo, la posición negra se abre de golpe y sus piezas se activan.",
+  "objectives": [
+    "Conocer la colocación típica de piezas y peones del erizo.",
+    "Preparar las rupturas …b5 y …d5.",
+    "Saber qué busca el blanco: evitar las rupturas y ganar espacio."
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "r4rk1/1bqnbppp/pp1ppn2/8/2PQP3/1PN2NP1/PB3PBP/R2R2K1 w - - 3 13",
+      "text": "Erizo típico tras una Inglesa. Las negras tienen peones en a6, b6, d6 y e6: no avanzan, pero controlan todas las casillas de la quinta fila. Las blancas tienen más espacio (c4–e4) y buscan e5 o f4–f5. Las negras esperan con ...Tfe8, ...Tac8, ...Af8 y preparan ...d5 o ...b5.",
+      "highlights": [
+        "a6",
+        "b6",
+        "d6",
+        "e6"
+      ],
+      "arrows": [
+        "d6d5",
+        "b6b5"
+      ],
+      "orientation": "black"
+    },
+    {
+      "type": "quiz",
+      "text": "¿Cuáles son las rupturas típicas de las negras en el erizo?",
+      "options": [
+        "…a5 y …h5.",
+        "…b5 y …d5.",
+        "…f5 y …g5."
+      ],
+      "answer": 1,
+      "explanation": "Ambas atacan el centro blanco (c4 y e4). Cuando las piezas negras están listas, una de las dos abre la posición.",
+      "fen": "r4rk1/1bqnbppp/pp1ppn2/8/2PQP3/1PN2NP1/PB3PBP/R2R2K1 w - - 3 13",
+      "orientation": "black"
+    },
+    {
+      "type": "quiz",
+      "text": "¿Qué debe evitar el blanco en el erizo?",
+      "options": [
+        "Que las negras rompan con …d5 o …b5 en buenas condiciones; por eso refuerza c4 y e4 y vigila esas casillas.",
+        "Enrocar.",
+        "Desarrollar los alfiles."
+      ],
+      "answer": 0,
+      "explanation": "Si las rupturas quedan bloqueadas, las negras se quedan sin plan y el espacio blanco pesa. Si llegan con las piezas preparadas, las negras toman la iniciativa."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Por qué se dice que el erizo es una defensa \"elástica\"?",
+      "options": [
+        "Porque las negras atacan desde la primera jugada.",
+        "Porque los peones avanzan muy rápido.",
+        "Porque cede espacio pero no tiene debilidades, y las negras pueden contraatacar en cuanto el blanco se sobreextiende."
+      ],
+      "answer": 2,
+      "explanation": "Como un muelle comprimido: la posición parece pasiva, pero almacena energía. El blanco que ataca sin preparación suele encontrarse con …d5 o …b5 en el peor momento."
+    }
+  ]
+}

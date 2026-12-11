@@ -1,0 +1,69 @@
+{
+  "id": "N5-CAL-01",
+  "title": "Imaginación al calcular",
+  "level": 5,
+  "pillar": "CAL",
+  "summary": "Los jugadores fuertes no calculan más rápido: consideran más candidatas. Las jugadas que más se pasan por alto son las \"imposibles\": retrocesos, jugadas tranquilas en medio de un ataque, interposiciones y piezas que se ofrecen. Una regla práctica: antes de descartar una jugada por fea, compruébala.",
+  "objectives": [
+    "Incluir retrocesos y jugadas tranquilas entre las candidatas.",
+    "Buscar interposiciones que cortan líneas.",
+    "No descartar una jugada solo por su aspecto."
+  ],
+  "puzzleThemes": [
+    "quietMove"
+  ],
+  "steps": [
+    {
+      "type": "guess",
+      "fen": "8/5ppk/5b1p/8/5BP1/1P1r3q/2Q2P2/5RK1 w - - 0 35",
+      "text": "Juegas con blancas. La dama negra amenaza tu rey y la torre de d3 está defendida por ella. Encuentra la jugada tranquila.",
+      "solution": [
+        "Bg3",
+        "Kg8",
+        "Qxd3"
+      ],
+      "hint": "Una interposición en la tercera fila.",
+      "success": "¡Imaginativo! Ag3 tapa la tercera fila: protege tu rey y corta la defensa de la torre de d3. Tras ...Rg8, Dxd3 gana la torre.",
+      "failure": "Ag3: el alfil se interpone entre la dama de h3 y la torre de d3."
+    },
+    {
+      "type": "guess",
+      "fen": "8/8/7k/6pp/8/R5P1/R6K/5q2 w - - 0 52",
+      "text": "Juegas con blancas: dos torres contra dama. No hay jaques útiles. ¿Qué jugada tranquila prepara la combinación?",
+      "solution": [
+        "Ra7",
+        "g4",
+        "R2a6+",
+        "Qxa6",
+        "Rxa6+"
+      ],
+      "hint": "Las torres trabajan mejor en filas contiguas.",
+      "success": "¡Bien! Ta7 (sin jaque) prepara la red: amenaza jaques en la sexta y la séptima. Tras ...g4, T2a6+ obliga a la dama a entregarse en a6.",
+      "failure": "Ta7: una jugada tranquila que coordina las torres."
+    },
+    {
+      "type": "guess",
+      "fen": "1r6/7R/1p3k2/3r1p2/4pK2/7P/1P1p2R1/8 w - - 0 38",
+      "text": "Juegas con blancas. El peón de d2 está a punto de coronar. ¿Lo paras... o das mate antes?",
+      "solution": [
+        "Rhg7",
+        "e3",
+        "R2g6#"
+      ],
+      "hint": "Dos torres en la columna g; no hace falta dar jaque ahora.",
+      "success": "¡Muy bien! Thg7 (jugada tranquila) amenaza T2g6#. Contra eso no hay defensa: el peón de d2 llega tarde.",
+      "failure": "Thg7: la amenaza de mate es más rápida que la coronación."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Qué tipo de jugada se pasa por alto con más frecuencia al calcular?",
+      "options": [
+        "Los jaques.",
+        "Las capturas.",
+        "Las jugadas tranquilas y los retrocesos, sobre todo en medio de un ataque."
+      ],
+      "answer": 2,
+      "explanation": "Jaques y capturas saltan a la vista. Una jugada de retroceso o una interposición sin jaque no \"parece\" ataque, y por eso queda fuera de la lista de candidatas."
+    }
+  ]
+}

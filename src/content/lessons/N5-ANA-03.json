@@ -1,0 +1,58 @@
+{
+  "id": "N5-ANA-03",
+  "title": "Posiciones ganadas que se perdieron",
+  "level": 5,
+  "pillar": "ANA",
+  "summary": "Las partidas en las que tenías una posición ganada y no ganaste esconden la información más valiosa: dónde falla tu técnica. El ejercicio consiste en volver a jugar esas posiciones contra el motor (con la opción \"Practicar desde aquí\") hasta convertirlas, y anotar qué tipo de error se repite: precipitarse, relajarse, apuros de tiempo o no ver el contrajuego.",
+  "objectives": [
+    "Localizar las partidas ganadas que no se ganaron.",
+    "Volver a jugar la posición contra el motor hasta convertirla.",
+    "Clasificar el tipo de error que se repite."
+  ],
+  "steps": [
+    {
+      "type": "quiz",
+      "text": "¿Desde qué punto conviene rejugar una partida ganada que perdiste?",
+      "options": [
+        "Desde la posición en que la ventaja era clara, antes del primer error grave.",
+        "Desde la posición inicial.",
+        "Desde la posición final."
+      ],
+      "answer": 0,
+      "explanation": "Lo que se entrena es la conversión: empezar desde la posición ganada aísla esa habilidad."
+    },
+    {
+      "type": "quiz",
+      "text": "Al rejugar varias de estas posiciones, siempre fallas por permitir un contraataque. ¿Qué conclusión sacas?",
+      "options": [
+        "Que el motor juega mejor.",
+        "Que esas posiciones no eran ganadas.",
+        "Que debes revisar las amenazas del rival antes de cada jugada en posiciones ganadas (profilaxis)."
+      ],
+      "answer": 2,
+      "explanation": "Clasificar los errores convierte casos sueltos en un patrón entrenable."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Qué tipo de error es más común al convertir una ventaja?",
+      "options": [
+        "Cambiar piezas cuando se tiene ventaja.",
+        "Relajarse o precipitarse y dejar contrajuego al rival.",
+        "Jugar demasiado despacio con mucho tiempo en el reloj."
+      ],
+      "answer": 1,
+      "explanation": "La psicología pesa: tras conseguir una ventaja es fácil bajar la guardia o querer terminar rápido. La técnica de conversión consiste en evitar ambas cosas."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Cuándo das por \"superada\" una posición de este tipo?",
+      "options": [
+        "Cuando la conviertes contra el motor (con habilidad ajustada) varias veces sin errores graves.",
+        "La primera vez que la ves.",
+        "Cuando la has leído."
+      ],
+      "answer": 0,
+      "explanation": "Como en los ciclos de táctica, la repetición fija la técnica."
+    }
+  ]
+}

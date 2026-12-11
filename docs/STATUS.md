@@ -296,5 +296,33 @@ Pendiente / para 5e:
   barajarlas en el visor.
 - Lagunas sin validar: trampas de aperturas (para 5f).
 
-## Siguiente: Fase 5e — Nivel 5 (Experto)
-Ver `PLAN.md` § Fase 5 y `docs/curriculum.md` § Nivel 5.
+## Fase 5e — Lecciones del nivel 5 (Experto) ✅ (2026-12-11)
+Hecho:
+- **38 lecciones** del nivel 5 en `src/content/lessons/` (todas las de `docs/curriculum.md`: TAC 01–07, CAL 01–06,
+  FIN 01–07, EST 01–07, MED 01–06, ANA 01–05), en español y con texto propio. Cada una tiene explicación y ejercicios;
+  TAC, CAL y FIN tienen siempre `guess` (salvo FIN-03, de quiz y posiciones explicadas).
+- Táctica, cálculo y finales usan sobre todo puzzles CC0 de Lichess de las franjas 2000–2400 (master, mates raros,
+  mateIn5, defensiveMove, underPromotion, zugzwang, finales de peones/torres/damas) con explicación propia.
+- Validadas con el motor las posiciones construidas: fortaleza de alfil equivocado (...Rg8 es la única que no pierde),
+  torre contra caballo (junto al rey: tablas; atrapado en a1: pierde), torre contra alfil en la esquina buena (tablas),
+  Benko 3...b5 y ...Txc3 en el Dragón Yugoslavo (tan buenas como la mejor, con `exact`), g5 en el Ataque Inglés y g4 en
+  el Yugoslavo, Capablanca – Marshall 1918 hasta 13...Cg4 (legal; 14.Df3, la jugada de la partida, es la primera del motor).
+- Opciones de los quiz rotadas de forma determinista (como en el nivel 4).
+- Validador: 213/213 sin errores ni avisos; `npm test` (77), `npm run lint` (solo avisos previos) y `npm run build` pasan.
+
+Decisiones:
+- Sin partidas posteriores a 1950 (Kasparov – Topalov se dejó fuera); el Marshall se muestra solo hasta la jugada 13.
+- Casillas correspondientes (FIN-01): no se buscó un estudio clásico; se enseña con la oposición y tiempos de reserva
+  y tres puzzles de zugzwang verificados. Selección de Dvoretsky (FIN-07): trébuchet, dama contra peón de alfil en
+  séptima, Vančura (acepta ...Tf6 y ...Tf4+) y Lucena; la lista "esencial" exacta sigue sin confirmar (laguna).
+- Los sacrificios posicionales (TAC-06, EST-06) usan posiciones de apertura donde el motor confirma la entrega; los
+  puzzles de Lichess son tácticos y casi nunca sirven para eso.
+- Pasos estratégicos y todo ANA, con `quiz`; los ficheros se generaron con un script de la carpeta temporal de la sesión.
+
+Pendiente:
+- Revisar las lecciones del nivel 5 en `npm run dev` (no se recorrieron en el navegador).
+- En los niveles 1–3 la respuesta correcta del quiz sigue siendo la primera opción (rotar o barajar en el visor).
+- Lagunas sin validar: trampas de aperturas (para 5f).
+
+## Siguiente: Fase 5f — Repertorios de aperturas
+Ver `PLAN.md` § Fase 5 y `docs/curriculum.md` § Repertorios de aperturas.

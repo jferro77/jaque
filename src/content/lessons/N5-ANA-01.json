@@ -1,0 +1,58 @@
+{
+  "id": "N5-ANA-01",
+  "title": "Anotación profunda",
+  "level": 5,
+  "pillar": "ANA",
+  "summary": "Analizar una partida propia a nivel experto no es mirar la evaluación del motor: es anotar cada posición crítica con tus variantes, tu evaluación verbal (por qué estás mejor o peor) y lo que pensabas durante la partida. Primero sin motor, luego con él, comparando tus ideas con las suyas.",
+  "objectives": [
+    "Identificar las posiciones críticas de la partida.",
+    "Escribir variantes y evaluaciones verbales propias.",
+    "Contrastar con el motor después, no antes."
+  ],
+  "steps": [
+    {
+      "type": "quiz",
+      "text": "¿En qué orden se analiza una partida propia de forma profunda?",
+      "options": [
+        "Primero con el motor y luego se copian sus jugadas.",
+        "Solo con el motor.",
+        "Primero sin motor (anotando ideas y variantes), después con el motor para contrastar."
+      ],
+      "answer": 2,
+      "explanation": "Si miras el motor primero, aprendes sus jugadas pero no descubres tus errores de razonamiento. El análisis propio es el que entrena."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Qué es una \"evaluación verbal\"?",
+      "options": [
+        "Copiar el número del motor.",
+        "Explicar con palabras por qué una posición es mejor para un bando (estructura, actividad, rey…), no solo con un número.",
+        "Leer en voz alta las jugadas."
+      ],
+      "answer": 1,
+      "explanation": "Un +1,2 no enseña nada si no sabes por qué. La explicación verbal es lo que podrás reutilizar en otras partidas."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Qué posiciones de una partida merecen más análisis?",
+      "options": [
+        "Las críticas: decisiones de plan, cambios importantes, sacrificios, el paso a un final y los momentos en los que dudaste.",
+        "Las primeras jugadas de apertura.",
+        "Todas por igual."
+      ],
+      "answer": 0,
+      "explanation": "La revisión de la app marca los momentos clave; tú añades aquellos en los que dudaste aunque el motor no viera nada especial."
+    },
+    {
+      "type": "quiz",
+      "text": "Durante la partida pensaste que una jugada perdía, pero el motor dice que era la mejor. ¿Qué anotas?",
+      "options": [
+        "Nada: no importa.",
+        "Que el motor se equivoca.",
+        "Por qué creía que perdía: qué jugada del rival temía y qué no vi. Ese error de evaluación es lo que hay que corregir."
+      ],
+      "answer": 2,
+      "explanation": "Los \"miedos\" falsos son tan importantes como los errores: indican qué patrones evalúas mal."
+    }
+  ]
+}

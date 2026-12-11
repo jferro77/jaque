@@ -1,0 +1,91 @@
+{
+  "id": "N5-CAL-05",
+  "title": "Pruebas cronometradas",
+  "level": 5,
+  "pillar": "CAL",
+  "summary": "Las pruebas con tiempo miden lo que de verdad usas en partida: cuántos problemas resuelves bien con un límite. Un esquema práctico es dar más tiempo cuanto más difícil es el problema y menos cuanto más alto es tu rating. Aquí tienes una pequeña prueba: intenta resolver cada posición en unos tres minutos, sin mover piezas hasta tener la solución.",
+  "objectives": [
+    "Resolver con límite de tiempo sin mover piezas.",
+    "Medir el acierto, no solo la velocidad.",
+    "Repetir la prueba para ver el progreso."
+  ],
+  "puzzleThemes": [
+    "crushing",
+    "sacrifice"
+  ],
+  "steps": [
+    {
+      "type": "quiz",
+      "text": "¿Qué indica una prueba en la que resuelves muy rápido pero fallas a menudo?",
+      "options": [
+        "Que la prueba es demasiado fácil.",
+        "Que juegas por intuición sin comprobar: debes dedicar el tiempo disponible a verificar la defensa del rival.",
+        "Que tu nivel es muy alto."
+      ],
+      "answer": 1,
+      "explanation": "El objetivo es el acierto dentro del tiempo. Si te sobra tiempo y fallas, usa ese tiempo para buscar la mejor respuesta del rival."
+    },
+    {
+      "type": "guess",
+      "fen": "7k/1pr1q1rp/4Bp2/3Pn3/p6Q/6R1/7P/4R2K w - - 0 38",
+      "text": "Prueba 1 (≈3 min). Juegas con blancas: mate en cuatro.",
+      "solution": [
+        "Qxh7+",
+        "Kxh7",
+        "Rh3+",
+        "Kg6",
+        "Rg1+",
+        "Ng4",
+        "Rxg4#"
+      ],
+      "hint": "Sacrifica en h7 y caza al rey con las torres.",
+      "success": "¡Mate! Dxh7+ Rxh7, Th3+ Rg6, Tg1+ Cg4 y Txg4#: el alfil de e6 y el peón de d5 controlan las casillas de huida."
+    },
+    {
+      "type": "guess",
+      "fen": "4r2r/1p5p/2pR1pkb/6p1/2Q5/6Bq/PPP2P2/1K5R w - - 7 26",
+      "text": "Prueba 2 (≈3 min). Juegas con blancas. La dama negra de h3 está en la columna de tu torre, pero antes de comerla hay algo más fuerte.",
+      "solution": [
+        "Rxf6+",
+        "Kxf6",
+        "Qc3+",
+        "Kf7",
+        "Rxh3"
+      ],
+      "hint": "Un sacrificio con jaque que atrae al rey a la gran diagonal.",
+      "success": "¡Bien! Txf6+ Rxf6 y Dc3+: dos jaques seguidos en los que la dama negra no puede moverse. Tras ...Rf7, Txh3: has ganado la dama y además el peón de f6, con el rey negro al descubierto.",
+      "failure": "Txf6+ primero: con jaques, la dama de h3 no se escapa."
+    },
+    {
+      "type": "guess",
+      "fen": "r2q1r1k/ppp3p1/2b4p/8/2QPPp1b/2P5/PP3PPP/R1B1RNK1 b - - 0 17",
+      "text": "Prueba 3 (≈3 min). Juegas con negras.",
+      "solution": [
+        "Bxf2+",
+        "Kxf2",
+        "Qh4+",
+        "Ke2",
+        "Bxe4"
+      ],
+      "hint": "El alfil se entrega en f2 para sacar al rey.",
+      "success": "¡Correcto! ...Axf2+ Rxf2 Dh4+ y, tras Re2, ...Axe4: el rey blanco está en el centro y las amenazas no terminan.",
+      "failure": "...Axf2+ Rxf2 Dh4+: atracción y jaque; luego el alfil de c6 entra en e4.",
+      "orientation": "black"
+    },
+    {
+      "type": "guess",
+      "fen": "rq2k2r/2pnbpp1/pp2p2p/4P3/2P5/2NBPR2/PPQ3PP/3R2K1 w kq - 1 15",
+      "text": "Prueba 4 (≈3 min). Juegas con blancas. El rey negro no ha enrocado.",
+      "solution": [
+        "Rxf7",
+        "Kxf7",
+        "Bg6+",
+        "Kg8",
+        "Rxd7"
+      ],
+      "hint": "Sacrificio en f7 y jaque a la descubierta.",
+      "success": "¡Bien! Txf7 Rxf7 y Ag6+: el jaque descubre la torre de d1 sobre d7. Tras ...Rg8, Txd7 recupera el material con ataque.",
+      "failure": "Txf7 Rxf7 Ag6+: el alfil da jaque y la torre de d1 queda apuntando a d7."
+    }
+  ]
+}

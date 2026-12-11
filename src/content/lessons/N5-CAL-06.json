@@ -1,0 +1,72 @@
+{
+  "id": "N5-CAL-06",
+  "title": "Intuición frente a cálculo",
+  "level": 5,
+  "pillar": "CAL",
+  "summary": "Calcularlo todo es imposible con reloj. Los jugadores fuertes reparten el tiempo: juegan rápido las jugadas que la intuición y el conocimiento resuelven (recapturas, planes conocidos, posiciones tranquilas) y reservan el cálculo para los momentos críticos: cambios que transforman la posición, sacrificios y finales con carreras de peones.",
+  "objectives": [
+    "Reconocer los momentos críticos de la partida.",
+    "Jugar rápido las jugadas naturales.",
+    "Usar la intuición para elegir candidatas y el cálculo para comprobarlas."
+  ],
+  "puzzleThemes": [
+    "quietMove",
+    "endgame"
+  ],
+  "steps": [
+    {
+      "type": "quiz",
+      "text": "¿Cuál de estos momentos merece más tiempo de reloj?",
+      "options": [
+        "Decidir si cambiar damas y pasar a un final de peones.",
+        "Recapturar una pieza que el rival acaba de cambiar sin otra opción.",
+        "Jugar una jugada de apertura conocida."
+      ],
+      "answer": 0,
+      "explanation": "Pasar a un final de peones es irreversible: después no hay piezas para corregir. Es el ejemplo típico de momento crítico que exige cálculo concreto."
+    },
+    {
+      "type": "guess",
+      "fen": "5k2/1p6/p5P1/2p5/2P1pQ2/6P1/P6K/5q2 b - - 1 34",
+      "text": "Juegas con negras. Momento crítico: puedes cambiar damas. Calcula el final de peones antes de decidir.",
+      "solution": [
+        "Qxf4",
+        "gxf4",
+        "b5",
+        "Kg3",
+        "b4"
+      ],
+      "hint": "Tras el cambio, ¿qué peón pasado es más peligroso?",
+      "success": "¡Bien calculado! ...Dxf4 gxf4 y ...b5: el peón de e4 y la ruptura en el flanco de dama crean un pasado lejano. El rey blanco no puede vigilar los dos flancos.",
+      "failure": "...Dxf4: el final de peones es ganador por los peones pasados negros.",
+      "orientation": "black"
+    },
+    {
+      "type": "guess",
+      "fen": "8/5pkp/3Q2p1/3Pp3/8/7P/p4PPK/r7 b - - 0 37",
+      "text": "Juegas con negras. Tu peón de a2 está a punto de coronar, pero la casilla a1 está ocupada por tu propia torre.",
+      "solution": [
+        "Re1",
+        "Qa6",
+        "a1=Q",
+        "Qxa1",
+        "Rxa1"
+      ],
+      "hint": "La torre debe despejar a1 sin perder el control de la columna.",
+      "success": "¡Exacto! ...Te1 despeja a1 y mantiene la torre en la primera fila. Tras Da6, ...a1=D Dxa1 Txa1: torre de ventaja.",
+      "failure": "...Te1: despejar la casilla de coronación con la torre aún defendiéndola.",
+      "orientation": "black"
+    },
+    {
+      "type": "quiz",
+      "text": "Tu intuición dice que una jugada es buena, pero no has podido calcularla del todo. ¿Qué hacer?",
+      "options": [
+        "Comprobar al menos que no pierde por fuerza (jaques, capturas y amenazas del rival) y, si es así, confiar en la intuición.",
+        "No jugarla nunca sin cálculo completo.",
+        "Jugarla sin mirar nada."
+      ],
+      "answer": 0,
+      "explanation": "La intuición propone y el cálculo vigila. Basta con descartar la refutación concreta; el resto lo pone la experiencia."
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "id": "N5-TAC-05",
+  "title": "Combinaciones en el final",
+  "level": 5,
+  "pillar": "TAC",
+  "summary": "En el final hay menos piezas, pero las combinaciones no desaparecen: cambian de forma. Las más típicas son la coronación con subpromoción (cuando la dama no da jaque o ahoga), la ruptura de peones y el zugzwang, en el que el rival pierde porque tiene que mover.",
+  "objectives": [
+    "Considerar la subpromoción a caballo o torre.",
+    "Usar el zugzwang como arma.",
+    "Calcular carreras de peones con precisión."
+  ],
+  "puzzleThemes": [
+    "endgame",
+    "underPromotion",
+    "zugzwang"
+  ],
+  "steps": [
+    {
+      "type": "guess",
+      "fen": "5r2/3qPRrk/p6p/4P3/4p3/7P/PP4P1/7K w - - 0 36",
+      "text": "Juegas con blancas. El peón de e7 puede coronar comiendo en f8. ¿En qué pieza?",
+      "solution": [
+        "exf8=N+",
+        "Kg8",
+        "Rxd7"
+      ],
+      "hint": "La dama no da jaque desde f8... pero otra pieza sí, y además ataca algo.",
+      "success": "¡Subpromoción! exf8=C+ da jaque y ataca la dama de d7 (horquilla). Tras ...Rg8, Txd7 gana la dama.",
+      "failure": "exf8=C+: el caballo da jaque al rey de h7 y ataca a la vez la dama de d7."
+    },
+    {
+      "type": "guess",
+      "fen": "6k1/1p6/2n1N1bp/3p4/5QP1/2P2P1P/1r2pqBK/5RR1 b - - 0 41",
+      "text": "Juegas con negras. Tu peón de e2 puede coronar comiendo en f1. ¿En qué pieza?",
+      "solution": [
+        "exf1=N+",
+        "Kh1",
+        "Ng3+"
+      ],
+      "hint": "Corona en la pieza que da jaque al rey de h2.",
+      "success": "¡Subpromoción! ...exf1=C+ corona con jaque (una dama en f1 no lo daría y la torre de g1 la comería). Tras Rh1, ...Cg3+ sigue con jaque y las blancas pierden material decisivo.",
+      "failure": "...exf1=C+: el caballo de f1 da jaque al rey de h2.",
+      "orientation": "black"
+    },
+    {
+      "type": "guess",
+      "fen": "8/6p1/2p4p/1p5P/1P1bPk2/3K4/8/8 w - - 0 37",
+      "text": "Juegas con blancas. Cuenta tiempos: tu rey tiene que llegar al flanco de dama.",
+      "solution": [
+        "Kxd4",
+        "Kg5",
+        "Kc5"
+      ],
+      "hint": "Come el alfil y sigue hacia los peones negros.",
+      "success": "¡Exacto! Rxd4 y Rc5: mientras el rey negro va a por h5, el blanco ataca c6 y b5, que están más cerca; además su peón de e es un pasado central.",
+      "failure": "Rxd4 y luego Rc5: el rey blanco llega primero."
+    },
+    {
+      "type": "guess",
+      "fen": "8/8/1k6/1pp2p1p/P4P1P/1PK5/8/8 b - - 0 36",
+      "text": "Juegas con negras. Busca la jugada de rey que deja al blanco sin buenas opciones.",
+      "solution": [
+        "Ka5",
+        "axb5",
+        "Kxb5"
+      ],
+      "hint": "El rey se acerca a los peones blancos del flanco de dama.",
+      "success": "¡Bien! ...Ra5 presiona a4: si axb5, ...Rxb5 y el rey negro entra en el flanco de dama. El blanco tiene sus peones de rey bloqueados y no puede ganar tiempos.",
+      "failure": "...Ra5: el rey activo decide los finales de peones.",
+      "orientation": "black"
+    },
+    {
+      "type": "quiz",
+      "text": "¿Cuándo tiene sentido coronar en caballo?",
+      "options": [
+        "Nunca: la dama siempre es mejor.",
+        "Solo en la columna a.",
+        "Cuando el caballo da jaque o una horquilla decisiva, o cuando la dama ahogaría al rival."
+      ],
+      "answer": 2,
+      "explanation": "La subpromoción es rara pero real: el caballo controla casillas que la dama no alcanza desde la misma casilla, y una torre o alfil evita ahogados."
+    }
+  ]
+}

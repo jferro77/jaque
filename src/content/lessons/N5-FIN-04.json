@@ -1,0 +1,71 @@
+{
+  "id": "N5-FIN-04",
+  "title": "Dama y peón contra dama",
+  "level": 5,
+  "pillar": "FIN",
+  "summary": "Dama y peón contra dama es uno de los finales más largos y técnicos. Ganar depende de esconder el rey de los jaques (a menudo delante o al lado de su peón) y de usar la dama para cortar los jaques con un jaque cruzado o una interposición con jaque. El defensor da jaques desde lejos y busca que el rey rival no encuentre refugio.",
+  "objectives": [
+    "Esconder el rey de los jaques con la ayuda del peón.",
+    "Usar interposiciones con jaque (jaque cruzado).",
+    "Saber que los peones centrales y de alfil son los más fáciles de ganar."
+  ],
+  "puzzleThemes": [
+    "queenEndgame",
+    "advancedPawn"
+  ],
+  "steps": [
+    {
+      "type": "guess",
+      "fen": "8/P3ppkp/2Q3p1/8/8/6PP/2p1qP1K/8 w - - 2 34",
+      "text": "Juegas con blancas. Los dos bandos tienen peón en séptima. ¿Coronas ya?",
+      "solution": [
+        "Qc3+",
+        "Kh6",
+        "a8=Q"
+      ],
+      "hint": "Primero un jaque que además frene el peón de c2.",
+      "success": "¡Bien! Dc3+ da jaque y controla c1: tras ...Rh6, a8=D corona y el peón negro queda frenado.",
+      "failure": "Dc3+: con tempo, la dama vigila c1; luego a8=D."
+    },
+    {
+      "type": "guess",
+      "fen": "8/8/8/2P2Q2/K2p1P2/P7/4q2k/8 b - - 0 57",
+      "text": "Juegas con negras. Carrera de peones con damas en el tablero.",
+      "solution": [
+        "d3",
+        "c6",
+        "d2"
+      ],
+      "hint": "Avanza el peón: tu dama controla la casilla de coronación.",
+      "success": "¡Exacto! ...d3 y ...d2: el peón negro está más avanzado y la dama de e2 apoya la coronación.",
+      "failure": "...d3: tu peón es más rápido y está apoyado por la dama.",
+      "orientation": "black"
+    },
+    {
+      "type": "guess",
+      "fen": "8/4pk1p/1q3pp1/p2P4/2Q1P3/5P1P/6P1/7K w - - 0 40",
+      "text": "Juegas con blancas. Avanza el peón pasado con jaque.",
+      "solution": [
+        "d6+",
+        "Kg7",
+        "d7",
+        "Qb1+",
+        "Kh2"
+      ],
+      "hint": "El avance descubre un jaque de la dama.",
+      "success": "¡Muy bien! d6+ es jaque a la descubierta (la dama de c4 ve f7). Tras ...Rg7, d7 y el rey blanco se esconde en h2 de los jaques: el peón corona.",
+      "failure": "d6+: jaque a la descubierta y el peón gana un tiempo."
+    },
+    {
+      "type": "quiz",
+      "text": "En dama y peón contra dama, ¿dónde suele esconderse el rey del bando fuerte?",
+      "options": [
+        "Lo más lejos posible del peón.",
+        "En la esquina opuesta al peón.",
+        "Cerca de su peón o de la dama rival, donde los jaques se acaban o permiten una interposición con jaque."
+      ],
+      "answer": 2,
+      "explanation": "El rey busca casillas desde las que cada jaque se pueda tapar con la dama dando jaque a su vez. Las posiciones de rey cerca del peón suelen ser las más seguras."
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "id": "N5-EST-03",
+  "title": "Profilaxis avanzada",
+  "level": 5,
+  "pillar": "EST",
+  "summary": "La profilaxis es preguntarse antes de cada jugada: \"¿qué quiere hacer mi rival?\" y, si su plan es peligroso, impedirlo antes de seguir con el tuyo. A nivel experto no se trata de evitar amenazas evidentes, sino de anticipar planes: una ruptura, una maniobra de caballo o la activación de una torre. A menudo la mejor jugada es la que deja al rival sin ideas.",
+  "objectives": [
+    "Preguntar sistemáticamente qué quiere el rival.",
+    "Impedir rupturas y maniobras antes de que ocurran.",
+    "Combinar profilaxis con mejora de piezas propias."
+  ],
+  "steps": [
+    {
+      "type": "quiz",
+      "text": "Antes de jugar tu plan, ¿qué pregunta define la profilaxis?",
+      "options": [
+        "¿Qué haría mi rival si le tocara mover ahora?",
+        "¿Cuál es la jugada más agresiva?",
+        "¿Qué piezas puedo cambiar?"
+      ],
+      "answer": 0,
+      "explanation": "Imaginar que el rival tiene dos jugadas seguidas revela sus planes. Si alguno es peligroso, la profilaxis lo previene antes de que empiece."
+    },
+    {
+      "type": "quiz",
+      "text": "Tu rival prepara una ruptura de peones que abriría su torre. ¿Qué tipo de jugada profiláctica es más eficaz?",
+      "options": [
+        "Una que ataque en el otro flanco sin mirar.",
+        "Cambiar damas, sea cual sea el final.",
+        "Una que controle la casilla de la ruptura (con un peón o una pieza) mientras mejora tu posición."
+      ],
+      "answer": 2,
+      "explanation": "La mejor profilaxis no es pasiva: impide el plan rival y, a la vez, mejora una pieza propia."
+    },
+    {
+      "type": "quiz",
+      "text": "¿En qué se diferencia la profilaxis de la pasividad?",
+      "options": [
+        "La profilaxis solo se usa en los finales.",
+        "La profilaxis previene un plan concreto del rival; la pasividad espera sin saber qué evita.",
+        "No hay diferencia."
+      ],
+      "answer": 1,
+      "explanation": "Una jugada profiláctica tiene un objetivo claro: quitar al rival su mejor plan. Una jugada pasiva no tiene objetivo."
+    },
+    {
+      "type": "quiz",
+      "text": "El rival tiene un solo plan activo y tú puedes impedirlo con una jugada. Después, su posición no tiene ideas. ¿Qué suele ocurrir?",
+      "options": [
+        "El rival empieza a hacer jugadas sin plan y crea debilidades.",
+        "El rival gana automáticamente.",
+        "La posición queda tablas sin remedio."
+      ],
+      "answer": 0,
+      "explanation": "Sin plan, los jugadores tienden a \"hacer algo\": un avance de peón innecesario o una maniobra que debilita. La profilaxis prepara esos errores."
+    }
+  ]
+}

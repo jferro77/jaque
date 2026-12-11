@@ -1,0 +1,64 @@
+{
+  "id": "N5-FIN-03",
+  "title": "Torre contra alfil y torre contra caballo",
+  "level": 5,
+  "pillar": "FIN",
+  "summary": "Sin peones, torre contra pieza menor suele ser tablas, pero hay que saber defenderlo. Contra el alfil, el rey defensor debe ir a la esquina que NO es del color de su alfil: allí no hay mate ni ahogado peligroso. Contra el caballo, el caballo debe quedarse junto a su rey: un caballo separado del rey se queda atrapado o cae.",
+  "objectives": [
+    "Conocer la esquina buena en torre contra alfil.",
+    "Mantener el caballo pegado al rey en torre contra caballo.",
+    "Saber que una pieza menor alejada del rey suele perderse."
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "6bk/R7/6K1/8/8/8/8/8 b - - 0 1",
+      "text": "Torre contra alfil de casillas blancas. El rey negro está en h8, esquina negra: es la esquina \"buena\" porque el alfil de casillas blancas puede interponerse en g8 contra los jaques sin que haya mate. El motor confirma que es tablas.",
+      "orientation": "black",
+      "highlights": [
+        "h8",
+        "g8"
+      ]
+    },
+    {
+      "type": "quiz",
+      "text": "Tienes alfil de casillas oscuras contra torre. ¿A qué esquina debe ir tu rey?",
+      "options": [
+        "A una esquina oscura (a1 o h8).",
+        "Al centro del tablero siempre.",
+        "A una esquina de casilla clara (a8 o h1), de distinto color que el alfil."
+      ],
+      "answer": 2,
+      "explanation": "En la esquina del color contrario a tu alfil, el alfil puede tapar los jaques en la casilla vecina. En la esquina de su color, el rey queda expuesto a mates."
+    },
+    {
+      "type": "explain",
+      "fen": "8/8/8/8/8/4nk2/8/4K2R w - - 0 1",
+      "text": "Torre contra caballo con el caballo junto a su rey: tablas. El rey y el caballo se protegen mutuamente y la torre no consigue separarlos.",
+      "highlights": [
+        "e3",
+        "f3"
+      ]
+    },
+    {
+      "type": "explain",
+      "fen": "8/8/8/8/3k4/8/8/n1K4R w - - 0 1",
+      "text": "En cambio, aquí el caballo está atrapado en a1, lejos de su rey: el rey blanco lo ataca y cae. El motor da una ventaja decisiva a las blancas.",
+      "highlights": [
+        "a1",
+        "d4"
+      ]
+    },
+    {
+      "type": "quiz",
+      "text": "¿Cuál es la regla principal para defender torre contra caballo?",
+      "options": [
+        "Llevar el caballo lo más lejos posible para dar jaques.",
+        "Cambiar el caballo por un peón.",
+        "Mantener el caballo cerca del rey y lejos de las esquinas."
+      ],
+      "answer": 2,
+      "explanation": "El caballo separado del rey es presa fácil: la torre lo corta y el rey lo captura. Junto al rey, se defienden mutuamente."
+    }
+  ]
+}

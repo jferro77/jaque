@@ -1,0 +1,109 @@
+{
+  "id": "N5-TAC-03",
+  "title": "Patrones de mate raros",
+  "level": 5,
+  "pillar": "TAC",
+  "summary": "Más allá del mate del pasillo o del ahogado existe un catálogo de redes menos frecuentes, cada una con nombre propio: Vuković (torre apoyada por caballo), la caja (torre y dama), el triángulo, la ballesta (alfil con la dama vigilando), el \"cerdo ciego\" (dos torres en séptima), la cola de golondrina y el mate de los dos alfiles. Reconocer la geometría ahorra cálculo.",
+  "objectives": [
+    "Reconocer la geometría de los mates poco comunes.",
+    "Saber qué pieza da el mate y cuál cubre las casillas de huida.",
+    "Encontrar la jugada preparatoria (a veces tranquila)."
+  ],
+  "puzzleThemes": [
+    "vukovicMate",
+    "killBoxMate",
+    "triangleMate",
+    "balestraMate",
+    "blindSwineMate",
+    "swallowstailMate",
+    "pillsburysMate",
+    "cornerMate",
+    "doubleBishopMate"
+  ],
+  "steps": [
+    {
+      "type": "guess",
+      "fen": "3rk3/pp5R/2pp4/3Np3/4P2p/1B1P1Pq1/PPP1K3/8 w - - 0 28",
+      "text": "Juegas con blancas: mate en dos (patrón de Vuković).",
+      "solution": [
+        "Nf6+",
+        "Kf8",
+        "Rf7#"
+      ],
+      "hint": "El caballo da jaque y, al irse de d5, abre una diagonal.",
+      "success": "¡Bien! Cf6+ deja libre la diagonal b3–g8. Tras ...Rf8, Tf7# es mate: el alfil protege la torre y el caballo cubre las casillas que quedan."
+    },
+    {
+      "type": "guess",
+      "fen": "5k2/1p2r2Q/p1p2pp1/8/2PPq3/6P1/PP3R1K/8 w - - 11 40",
+      "text": "Juegas con blancas: mate en dos (la \"caja\": dama y torre).",
+      "solution": [
+        "Qh8+",
+        "Kf7",
+        "Rxf6#"
+      ],
+      "hint": "Un jaque en la octava empuja al rey hacia f7.",
+      "success": "¡Correcto! Dh8+ obliga a ...Rf7 y Txf6# cierra la caja: la torre da jaque y la dama controla las casillas de alrededor."
+    },
+    {
+      "type": "guess",
+      "fen": "r3Rn2/pp3kpQ/1q3b2/3p4/6b1/3B4/PP3PPP/R5K1 w - - 1 22",
+      "text": "Juegas con blancas: mate en dos (el triángulo).",
+      "solution": [
+        "Bg6+",
+        "Nxg6",
+        "Qg8#"
+      ],
+      "hint": "Desvía al caballo que vigila g8.",
+      "success": "¡Muy bien! Ag6+ obliga a ...Cxg6 y Dg8# forma el triángulo con la torre de e8: dama y torre se apoyan y el rey no tiene casillas."
+    },
+    {
+      "type": "guess",
+      "fen": "5Q2/p1q4p/3p2p1/3Bn3/7k/8/P5PK/8 w - - 2 40",
+      "text": "Juegas con blancas: mate en dos (la ballesta).",
+      "solution": [
+        "Qh6+",
+        "Kg4",
+        "Be6#"
+      ],
+      "hint": "La dama da jaque y se queda vigilando las casillas de huida.",
+      "success": "¡Exacto! Dh6+ obliga a ...Rg4 y Ae6# da mate con el alfil: la dama de h6 cubre g5, h5 y h4."
+    },
+    {
+      "type": "guess",
+      "fen": "8/6rk/5Kpp/8/2RPr3/2P1P1R1/8/8 b - - 0 48",
+      "text": "Juegas con negras: mate en dos con las torres (el \"cerdo ciego\"). No hay jaque en la primera jugada.",
+      "solution": [
+        "Ree7",
+        "e4",
+        "Rgf7#"
+      ],
+      "hint": "Dobla las torres en la séptima: el rey blanco no tiene casillas.",
+      "success": "¡Muy bien! ...Tee7 (jugada tranquila) cierra la séptima. Contra la amenaza ...Tgf7# no hay defensa.",
+      "orientation": "black"
+    },
+    {
+      "type": "guess",
+      "fen": "r1b2r1k/pp1nQ2p/2pp1bp1/4p3/2B1P2B/2NPq3/PPP1N1PP/R4n1K w - - 4 17",
+      "text": "Juegas con blancas: mate en dos con los dos alfiles.",
+      "solution": [
+        "Qxf8+",
+        "Nxf8",
+        "Bxf6#"
+      ],
+      "hint": "Elimina la torre que defiende la octava.",
+      "success": "¡Precioso! Dxf8+ Cxf8 y Axf6#: el alfil de c4 controla g8 y el de h4 da jaque por la gran diagonal."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Qué tienen en común casi todos estos mates?",
+      "options": [
+        "Siempre los da la dama.",
+        "Solo ocurren con el rey enemigo en el centro.",
+        "Una pieza da jaque y otra cubre las casillas de huida; muchas veces la combinación empieza eliminando o desviando un defensor."
+      ],
+      "answer": 2,
+      "explanation": "El nombre del patrón es lo de menos: lo que se aprende es la geometría (quién da jaque, quién tapa) y la jugada previa que la hace posible."
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "id": "N5-CAL-03",
+  "title": "Posiciones difíciles",
+  "level": 5,
+  "pillar": "CAL",
+  "summary": "En muchas posiciones ninguna variante es concluyente: todas acaban en \"posición poco clara\". Ahí el cálculo no decide solo; hay que combinarlo con la valoración. Un método útil: elegir la jugada que deja más opciones propias y menos riesgos, comparar las posiciones finales con criterios (rey, material, actividad) y descartar las líneas en las que el rival tiene jugadas fáciles.",
+  "objectives": [
+    "Comparar posiciones finales con criterios estables.",
+    "Preferir jugadas que mantienen opciones y crean problemas al rival.",
+    "Decidir en un tiempo razonable aunque no haya certeza."
+  ],
+  "puzzleThemes": [
+    "advantage",
+    "long"
+  ],
+  "steps": [
+    {
+      "type": "guess",
+      "fen": "r5k1/3n1p1p/p2Nb1p1/8/1p1Q1P2/7P/2p1N1PK/1qR5 w - - 6 33",
+      "text": "Juegas con blancas. La posición es tensa: peón negro en c2, damas enfrentadas. Busca la jugada que resuelve los problemas.",
+      "solution": [
+        "Qe4",
+        "Rb8",
+        "Rxb1",
+        "cxb1=R",
+        "Qxb1"
+      ],
+      "hint": "Una jugada de dama que ataca algo y ofrece cambios.",
+      "success": "¡Bien! De4 ataca la torre de a8 por la diagonal y ofrece el cambio de damas. Tras ...Tb8, Txb1 cxb1=T Dxb1: el peón peligroso desaparece y te quedas con dama contra torre.",
+      "failure": "De4: con tempo sobre a8; luego cambias en b1 y eliminas el peón de c2."
+    },
+    {
+      "type": "quiz",
+      "text": "Has calculado tres candidatas y las tres terminan en \"posición poco clara\". ¿Qué haces?",
+      "options": [
+        "Sigo calculando más profundo hasta encontrar certeza, aunque gaste media hora.",
+        "Juego la primera que calculé.",
+        "Comparo las posiciones finales con criterios concretos (seguridad del rey, material, actividad, estructura) y elijo la que deja al rival las decisiones más difíciles."
+      ],
+      "answer": 2,
+      "explanation": "Cuando el cálculo no decide, decide la valoración. Gastar todo el reloj buscando una certeza que no existe es un error práctico tan grave como uno táctico."
+    },
+    {
+      "type": "quiz",
+      "text": "Entre dos jugadas de valor parecido, una lleva a una posición forzada que conoces mal y otra mantiene la tensión con un plan claro. ¿Qué criterio práctico aplica?",
+      "options": [
+        "Siempre la más pasiva.",
+        "Prefiero la que me deja un plan claro y obliga al rival a encontrar jugadas precisas.",
+        "Siempre la más forzada."
+      ],
+      "answer": 1,
+      "explanation": "En posiciones difíciles, lo práctico es buscar posiciones en las que tú sabes qué hacer y el rival no. No es cobardía: es gestión del riesgo."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Qué es el \"método de eliminación\" en posiciones difíciles?",
+      "options": [
+        "Descartar las candidatas que tienen una refutación clara y elegir entre las que sobreviven, aunque no se pueda demostrar que sean buenas.",
+        "Cambiar todas las piezas posibles.",
+        "Jugar siempre la jugada del motor."
+      ],
+      "answer": 0,
+      "explanation": "A menudo es más fácil demostrar que una jugada es mala que demostrar que otra es buena. Si solo una sobrevive, esa es la jugada."
+    }
+  ]
+}

@@ -12,7 +12,7 @@ const config: CapacitorConfig = {
     SplashScreen: {
       launchAutoHide: false, // lo oculta `initNative()` cuando la app ya ha arrancado
       launchShowDuration: 3000,
-      backgroundColor: '#2f43d0',
+      backgroundColor: '#e8790f',
       androidScaleType: 'CENTER_CROP',
       showSpinner: false,
     },

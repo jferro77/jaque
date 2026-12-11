@@ -599,3 +599,9 @@ Pendiente:
 - Caballo simpático con el bocadillo «!!» de jugada brillante, degradado cobalto con casillas y destellos
   (`src/ui/logoArt.ts`, único origen). `Logo.tsx`, favicon, iconos PWA, iconos adaptativos y splash de Android y el
   icono de notificación se regeneran con `node scripts/make-icons.ts && npx capacitor-assets generate --android`.
+
+## Icono definitivo (2026-12-11)
+- Ilustración elegida por el usuario (lupa, alfil/caballo/torre, peón, flecha turquesa, «!!», rey y reina) sobre naranja.
+  Las imágenes maestras están en `assets/logo/` (icono, versión con margen para maskable/adaptativo y splash).
+  `node scripts/make-icons.ts && npx capacitor-assets generate --android` genera favicon, PWA, logo de la app
+  (`src/ui/logo.png`), iconos y splash de Android y el icono de notificación (lupa con flecha, en blanco).

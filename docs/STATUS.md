@@ -524,6 +524,27 @@ Hecho:
 Pendiente:
 - No probado con sesión iniciada: el diálogo de cerrar sesión y el borrado de la suscripción push. Botón atrás de Android
   sin probar en un móvil.
-- Resto de la revisión: dividir el JS (1,5 MB; lecciones con `eager`), fuentes solo latinas, cabeceras de seguridad
-  (CSP, X-Frame-Options), límite de tamaño en `sync_records.data`, `updatedAt` en `mistakes`, `supabase/.temp` fuera de
-  Git, licencia GPL-3.0 (Chessground y Stockfish) antes de Google Play.
+
+## Revisión crítica — resto de arreglos (2026-12-11)
+Hecho:
+- **Licencias**: sección «Acerca de y licencias» en Cuenta (Stockfish y Chessground GPL-3.0, resto de dependencias y datos
+  CC0). `SOURCE_URL` en `AccountPage.tsx` está en null porque el repositorio es privado.
+- **JS dividido**: índice ligero de lecciones (`virtual:lesson-index`, plugin en `vite.config.ts`) y cada lección se
+  carga al abrirla (`loadLesson`); Análisis, Mis partidas, Errores, Jugar contra el motor, Aperturas, Progreso y Test de
+  colocación con `React.lazy`. JS inicial 1 510 → 977 KB (449 → 287 KB gzip).
+- **Cabeceras de seguridad** en `public/_headers` y `vercel.json`: CSP (scripts propios + `wasm-unsafe-eval`; connect-src
+  Supabase, lichess.org, api.chess.com), `X-Frame-Options: DENY`, `Permissions-Policy`, HSTS. Probado sirviendo `dist/`
+  con esas cabeceras: lección, Stockfish, puzzles, Lichess y Cuenta sin violaciones; un host no permitido queda bloqueado.
+  Si cambia el proyecto de Supabase o se añade otra API, actualizar `connect-src` en los dos ficheros.
+- **Límites en Supabase**: `supabase/migrations/0003_limits.sql` (≤ 64 KB por fila de `sync_records`, tamaños en
+  `push_subscriptions`, ≤ 50 000 registros por usuario). **Falta aplicarla** en el proyecto (`npx supabase db push` o
+  SQL Editor).
+- Fuente vietnamita fuera del precache. `supabase/.temp` fuera de Git (en `.gitignore`).
+- Lint: 10 avisos (antes 12); quedan `set-state-in-effect` de cargas al montar y reinicios por cambio de props, sin fallos.
+- `mistakes` no necesita `updatedAt`: los errores se crean una vez y no se editan (el repaso va en `cards`).
+- 112 tests; build OK.
+
+Pendiente:
+- Decidir la licencia del código propio (GPL-3.0 por Chessground/Stockfish) y publicar el repositorio antes de Google
+  Play; luego rellenar `SOURCE_URL`.
+- El JS principal sigue en ~977 KB (Supabase, Chessground, chess.js, repertorios); se puede seguir dividiendo.

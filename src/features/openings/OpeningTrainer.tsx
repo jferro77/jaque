@@ -232,7 +232,8 @@ function TrainSession({ line, learn, onExit }: { line: RepertoireLine; learn: bo
   const [message, setMessage] = useState('')
   const [done, setDone] = useState(false)
   const [, setTick] = useState(0)
-  const plyStart = useRef(Date.now())
+  // Lo fija el efecto de abajo al llegar cada jugada del usuario.
+  const plyStart = useRef(0)
   const times = useRef<Record<number, number>>({})
 
   // Avanza automáticamente las jugadas del rival.
@@ -246,6 +247,9 @@ function TrainSession({ line, learn, onExit }: { line: RepertoireLine; learn: bo
       return () => clearTimeout(t)
     }
     plyStart.current = Date.now()
+    // Solo depende de la jugada: `steps` no cambia (useState) y `finish` se toma de este mismo render, con los
+    // errores ya al día. Añadir `finish` reiniciaría el temporizador del rival en cada render.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ply])
 
   async function finish() {

@@ -28,3 +28,6 @@ dist-ssr
 
 # Stockfish copiado desde node_modules (scripts/copy-engine.ts)
 public/engine
+
+# Estado local de la CLI de Supabase (ids del proyecto y la organización)
+supabase/.temp

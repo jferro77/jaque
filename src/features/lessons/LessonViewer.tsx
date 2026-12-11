@@ -5,12 +5,12 @@ import { moveToUci, type Color } from '../../lib/chess'
 import { db } from '../../lib/db'
 import { sanToSpanish } from '../../lib/openings'
 import { themeName } from '../../lib/puzzles'
-import { LESSONS } from '../../content/lessons'
+import { LESSONS, loadLesson } from '../../content/lessons'
 import { LEVELS } from '../../lib/levels'
 import Icon from '../../ui/Icon'
 import { XP } from '../../lib/xp'
 import { award } from '../gamification/store'
-import type { DemoStep, GuessStep, LessonStep, QuizStep } from '../../content/schema'
+import type { DemoStep, GuessStep, Lesson, LessonStep, QuizStep } from '../../content/schema'
 
 
 const PILLAR_NAMES: Record<string, string> = {
@@ -108,16 +108,30 @@ export function LessonList({ onOpen, level }: { onOpen: (id: string) => void; le
 
 const sideOf = (fen: string): Color => (fen.split(' ')[1] === 'w' ? 'white' : 'black')
 
-export default function LessonViewer({
-  lessonId,
-  onExit,
-  onPractice,
-}: {
-  lessonId: string
+interface ViewerProps {
   onExit: () => void
   onPractice: (theme: string) => void
-}) {
-  const lesson = LESSONS.find((l) => l.id === lessonId)
+}
+
+/** Carga la lección (cada una es un fichero aparte) y la muestra. */
+export default function LessonViewer({ lessonId, ...props }: ViewerProps & { lessonId: string }) {
+  const [state, setState] = useState<{ id: string; lesson: Lesson | null } | null>(null)
+  useEffect(() => {
+    let live = true
+    loadLesson(lessonId).then(
+      (lesson) => live && setState({ id: lessonId, lesson }),
+      () => live && setState({ id: lessonId, lesson: null }),
+    )
+    return () => {
+      live = false
+    }
+  }, [lessonId])
+  if (!state || state.id !== lessonId) return <p className="text-gray-400">Cargando lección…</p>
+  if (!state.lesson) return <p>Lección no encontrada.</p>
+  return <LessonPlayer key={lessonId} lesson={state.lesson} {...props} />
+}
+
+function LessonPlayer({ lesson, onExit, onPractice }: ViewerProps & { lesson: Lesson }) {
   const [i, setI] = useState(0)
   const [stepDone, setStepDone] = useState(false)
   const finished = lesson ? i >= lesson.steps.length : false

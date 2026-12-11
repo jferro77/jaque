@@ -6,3 +6,8 @@ interface ImportMetaEnv {
   readonly VITE_SUPABASE_PUBLISHABLE_KEY?: string
   readonly VITE_SUPABASE_ANON_KEY?: string
 }
+
+declare module 'virtual:lesson-index' {
+  const index: import('./content/lessons').LessonMeta[]
+  export default index
+}

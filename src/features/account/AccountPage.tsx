@@ -40,6 +40,7 @@ export default function AccountPage() {
       <AppearanceBox />
       <LinksBox />
       <DataBox />
+      <AboutBox />
     </div>
   )
 }
@@ -440,6 +441,57 @@ function DataBox() {
         )}
       </div>
       {msg && <p className="text-sm text-gray-300">{msg}</p>}
+    </section>
+  )
+}
+
+/**
+ * Dirección pública del código fuente. Chessground y Stockfish son GPL-3.0: al distribuir la app hay que
+ * ofrecer su código. Mientras el repositorio sea privado se deja en null y no se muestra el enlace.
+ */
+const SOURCE_URL: string | null = null
+
+const CREDITS: { name: string; what: string; license: string; url: string }[] = [
+  { name: 'Stockfish', what: 'motor de análisis', license: 'GPL-3.0', url: 'https://github.com/official-stockfish/Stockfish' },
+  { name: 'Chessground', what: 'tablero', license: 'GPL-3.0', url: 'https://github.com/lichess-org/chessground' },
+  { name: 'chess.js', what: 'reglas del ajedrez', license: 'BSD-2-Clause', url: 'https://github.com/jhlywa/chess.js' },
+  { name: 'ts-fsrs', what: 'repaso espaciado', license: 'MIT', url: 'https://github.com/open-spaced-repetition/ts-fsrs' },
+  { name: 'Dexie', what: 'base de datos local', license: 'Apache-2.0', url: 'https://github.com/dexie/Dexie.js' },
+  { name: 'React, Supabase JS, Capacitor', what: 'interfaz, cuenta y app', license: 'MIT', url: 'https://github.com/facebook/react' },
+  { name: 'Archivo', what: 'tipografía', license: 'OFL-1.1', url: 'https://github.com/Omnibus-Type/Archivo' },
+  { name: 'Puzzles de Lichess', what: 'base de puzzles', license: 'CC0', url: 'https://database.lichess.org/#puzzles' },
+  { name: 'lichess-org/chess-openings', what: 'nombres de aperturas', license: 'CC0', url: 'https://github.com/lichess-org/chess-openings' },
+]
+
+function AboutBox() {
+  return (
+    <section className={box}>
+      <h2 className="text-lg">Acerca de y licencias</h2>
+      <p className="text-sm text-gray-300">
+        Jaque usa software libre y datos abiertos. Stockfish y Chessground se distribuyen bajo la licencia GNU GPL v3,
+        que te da derecho a obtener, estudiar y modificar su código.
+        {SOURCE_URL && (
+          <>
+            {' '}
+            <a className="underline" href={SOURCE_URL} target="_blank" rel="noreferrer">
+              Código fuente de Jaque
+            </a>
+            .
+          </>
+        )}
+      </p>
+      <ul className="space-y-1 text-sm">
+        {CREDITS.map((c) => (
+          <li key={c.name}>
+            <a className="underline" href={c.url} target="_blank" rel="noreferrer">
+              {c.name}
+            </a>{' '}
+            <span className="text-gray-400">
+              — {c.what} · {c.license}
+            </span>
+          </li>
+        ))}
+      </ul>
     </section>
   )
 }

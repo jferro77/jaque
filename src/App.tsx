@@ -1,21 +1,13 @@
-import { useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import AccountPage, { isLichessCallback } from './features/account/AccountPage'
 import { startSync, useSyncState } from './features/account/syncStore'
-import AnalysisPage from './features/engine/AnalysisPage'
 import LessonViewer, { LessonList } from './features/lessons/LessonViewer'
-import OpeningTrainer from './features/openings/OpeningTrainer'
 import PuzzleTrainer from './features/puzzles/PuzzleTrainer'
 import DailyPlan from './features/plan/DailyPlan'
 import { currentLevel } from './features/plan/level'
-import PlacementTest from './features/plan/PlacementTest'
 import RepertoireChooser from './features/plan/RepertoireChooser'
-import GameReviewView from './features/review/GameReviewView'
-import MistakeTrainer from './features/review/MistakeTrainer'
-import PlayVsEngine from './features/review/PlayVsEngine'
-import ReviewPage from './features/review/ReviewPage'
 import DailyPuzzle from './features/gamification/DailyPuzzle'
 import { GO_EVENT, startReminders } from './features/gamification/notify'
-import ProgressPage from './features/gamification/ProgressPage'
 import PuzzleRun from './features/gamification/PuzzleRun'
 import Toasts from './features/gamification/Toasts'
 import TodayCard, { HeaderBadge } from './features/gamification/TodayCard'
@@ -26,6 +18,16 @@ import Icon, { type IconName } from './ui/Icon'
 import Logo from './ui/Logo'
 import Onboarding from './features/onboarding/Onboarding'
 import { isOnboarded } from './features/onboarding/state'
+
+// Pantallas menos usadas o pesadas (motor, informes): se descargan al abrirlas.
+const AnalysisPage = lazy(() => import('./features/engine/AnalysisPage'))
+const OpeningTrainer = lazy(() => import('./features/openings/OpeningTrainer'))
+const PlacementTest = lazy(() => import('./features/plan/PlacementTest'))
+const GameReviewView = lazy(() => import('./features/review/GameReviewView'))
+const MistakeTrainer = lazy(() => import('./features/review/MistakeTrainer'))
+const PlayVsEngine = lazy(() => import('./features/review/PlayVsEngine'))
+const ReviewPage = lazy(() => import('./features/review/ReviewPage'))
+const ProgressPage = lazy(() => import('./features/gamification/ProgressPage'))
 
 const TABS: { name: View['name']; label: string; icon: IconName; primary?: boolean }[] = [
   { name: 'home', label: 'Inicio', icon: 'home', primary: true },
@@ -247,6 +249,7 @@ export default function App() {
         </header>
         <main id="main" ref={mainRef} tabIndex={-1} className="mx-auto max-w-6xl px-4 pb-28 pt-4 outline-none sm:px-6 lg:px-10 lg:pb-12 lg:pt-8">
           <div key={current} className="view-enter">
+          <Suspense fallback={<p className="text-gray-400">Cargando…</p>}>
         {view.name === 'home' && (
           <div className="mb-4">
             <TodayCard
@@ -339,6 +342,7 @@ export default function App() {
           ) : (
             <LessonList key={level} level={level} onOpen={(lessonId) => setView({ name: 'lessons', lessonId })} />
           ))}
+          </Suspense>
           </div>
         </main>
       </div>

@@ -1,0 +1,64 @@
+{
+  "id": "N4-TAC-10",
+  "title": "Combinaciones largas",
+  "level": 4,
+  "pillar": "TAC",
+  "summary": "Una combinación larga encadena varias jugadas forzantes: cada una reduce las respuestas del rival hasta llegar al final previsto. Para calcularlas hay que ver la posición final con claridad antes de empezar y comprobar en cada paso que no hay escapatoria.",
+  "objectives": [
+    "Encadenar jaques y sacrificios de forma forzada.",
+    "Visualizar la posición final antes de empezar.",
+    "Comprobar en cada jugada todas las respuestas del rival."
+  ],
+  "puzzleThemes": [
+    "veryLong",
+    "mateIn4",
+    "sacrifice"
+  ],
+  "steps": [
+    {
+      "type": "guess",
+      "fen": "r4rk1/5ppp/2ppb3/3N2P1/3p4/P7/1P3PP1/2KR3R w - - 0 19",
+      "text": "Juegas con blancas. Mate en cuatro. Empieza con un jaque de caballo.",
+      "solution": [
+        "Ne7+",
+        "Kh8",
+        "Rxh7+",
+        "Kxh7",
+        "Rh1+",
+        "Bh3",
+        "Rxh3#"
+      ],
+      "hint": "Tras Ce7+ y ...Rh8, la columna h está abierta y tienes dos torres.",
+      "success": "¡Mate de Anastasia! Ce7+ lleva al rey a h8; Txh7+ Rxh7 y Th1+: el alfil se interpone, pero Txh3#. El caballo de e7 cubre g8 y g6.",
+      "failure": "Ce7+ Rh8 Txh7+ Rxh7 Th1+ Ah3 Txh3#."
+    },
+    {
+      "type": "guess",
+      "fen": "4R3/p1N5/3p1kp1/7p/7R/8/r5rP/3n3K w - - 5 35",
+      "text": "Juegas con blancas. Tu rey está en apuros, pero tú das jaque primero. Mate en cuatro.",
+      "solution": [
+        "Rf4+",
+        "Kg7",
+        "Ne6+",
+        "Kh7",
+        "Rf7+",
+        "Kh6",
+        "Rh8#"
+      ],
+      "hint": "Jaque con la torre de h4 por la columna f; después el caballo y la otra torre.",
+      "success": "¡Bien! Tf4+ Rg7, Ce6+ Rh7, Tf7+ Rh6 y Th8#: el caballo de e6 cubre g5 y las torres cierran la jaula.",
+      "failure": "Tf4+ Rg7 Ce6+ Rh7 Tf7+ Rh6 Th8#."
+    },
+    {
+      "type": "quiz",
+      "text": "Has empezado una combinación larga y a mitad del cálculo ves que el rival tiene una respuesta que no esperabas. ¿Qué haces?",
+      "options": [
+        "Volver al principio y comprobar si esa respuesta refuta la combinación; si no estás seguro, busca otra jugada.",
+        "Jugar igualmente: ya está calculada casi entera.",
+        "Ignorarla: el rival seguramente no la verá."
+      ],
+      "answer": 0,
+      "explanation": "Una combinación vale lo que su peor rama. Si una sola defensa la refuta, no es una combinación, es una apuesta."
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "id": "N4-MED-02",
+  "title": "Enroques opuestos: carrera de ataques",
+  "level": 4,
+  "pillar": "MED",
+  "summary": "Con enroques en flancos opuestos, los dos bandos lanzan sus peones contra el rey rival sin miedo a debilitar el propio. Es una carrera: cuenta los tiempos de cada ataque y abre líneas lo antes posible, aunque cueste un peón o una pieza. La defensa pasiva casi nunca funciona; un contraataque más rápido sí.",
+  "objectives": [
+    "Lanzar los peones contra el enroque rival.",
+    "Contar los tiempos de los dos ataques.",
+    "Abrir líneas con sacrificios cuando el ataque va primero."
+  ],
+  "puzzleThemes": [
+    "kingsideAttack",
+    "queensideAttack"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "r1bq1rk1/pp2ppbp/2np1np1/8/3NP3/2N1BP2/PPPQ2PP/2KR1B1R b - - 4 9",
+      "text": "Ataque yugoslavo del Dragón: blancas enrocadas en largo, negras en corto. Las blancas buscan h4–h5, Ah6 y abrir la columna h; las negras, la columna c, ...b5 y la gran diagonal. Cada tiempo cuenta.",
+      "highlights": [
+        "c1",
+        "g8",
+        "h2",
+        "b7"
+      ]
+    },
+    {
+      "type": "guess",
+      "fen": "1r2n2k/4bpr1/p1q2Np1/4PpPp/3p1P1Q/2pP3R/P1P4P/R1B3K1 w - h6 0 29",
+      "text": "Juegas con blancas. Tu dama y tu torre apuntan a la columna h. Abre el rey negro: mate en tres.",
+      "solution": [
+        "Qxh5+",
+        "gxh5",
+        "Rxh5+",
+        "Rh7",
+        "Rxh7#"
+      ],
+      "hint": "Sacrifica la dama en h5 para abrir la columna.",
+      "success": "¡Mate! Dxh5+ gxh5 Txh5+ Th7 Txh7#. El caballo de f6 cubre g8 y h7: la columna abierta decide la carrera.",
+      "failure": "Dxh5+ gxh5 Txh5+ Th7 Txh7#."
+    },
+    {
+      "type": "guess",
+      "fen": "2r3k1/5p1p/p1q1p1p1/4P1B1/3Q2P1/b7/P2R3P/1K1R4 b - - 8 36",
+      "text": "Juegas con negras. El rey blanco está en b1 con pocas defensas. Mate en dos.",
+      "solution": [
+        "Qc1+",
+        "Rxc1",
+        "Rxc1#"
+      ],
+      "orientation": "black",
+      "hint": "La columna c y la casilla c1.",
+      "success": "¡Mate! ...Dc1+ Txc1 Txc1#: el alfil de a3 cubre b2 y el rey no tiene escapatoria.",
+      "failure": "...Dc1+ y ...Txc1#."
+    },
+    {
+      "type": "quiz",
+      "text": "Enroques opuestos. Tu rival ataca tu rey y tú el suyo. ¿Qué suele ser lo correcto?",
+      "options": [
+        "Acelerar tu propio ataque y solo defender cuando su amenaza llegue antes que la tuya.",
+        "Defender pasivamente con todas las piezas.",
+        "Cambiar damas siempre."
+      ],
+      "answer": 0,
+      "explanation": "En las carreras, un tiempo de defensa innecesario es un tiempo menos de ataque. Cuenta cuántas jugadas necesita cada uno para abrir líneas."
+    }
+  ]
+}

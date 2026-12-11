@@ -1,0 +1,71 @@
+{
+  "id": "N4-TAC-02",
+  "title": "Despeje de líneas y casillas",
+  "level": 4,
+  "pillar": "TAC",
+  "summary": "A veces la pieza que estorba es tuya: un peón que tapa la diagonal de tu dama o una pieza que ocupa la casilla que necesita otra. El despeje la quita de en medio, a ser posible con ganancia de tiempo (jaque, captura o amenaza), para que la línea o la casilla queden libres.",
+  "objectives": [
+    "Detectar cuándo una pieza propia bloquea una línea o una casilla útil.",
+    "Apartarla con una jugada forzante para no dar tiempo al rival.",
+    "Aprovechar la línea despejada en la jugada siguiente."
+  ],
+  "puzzleThemes": [
+    "clearance"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "r6r/2q2k2/p4pp1/1p1P2b1/3p2P1/P2P1Q2/1PP3PP/3RR1K1 w - - 1 21",
+      "text": "La dama de f3 apunta a la gran diagonal, hacia b7 y a8, pero su propio peón de d5 la tapa. Si ese peón desaparece con tempo, la dama llega a b7 con jaque al rey de f7 (por la séptima) y ataque a la torre de a8.",
+      "highlights": [
+        "d5",
+        "b7",
+        "a8"
+      ],
+      "arrows": [
+        "f3a8"
+      ]
+    },
+    {
+      "type": "guess",
+      "fen": "r6r/2q2k2/p4pp1/1p1P2b1/3p2P1/P2P1Q2/1PP3PP/3RR1K1 w - - 1 21",
+      "text": "Juegas con blancas. Despeja la diagonal de tu dama sin perder tiempo.",
+      "solution": [
+        "d6",
+        "Qxd6",
+        "Qb7+",
+        "Kf8",
+        "Qxa8+"
+      ],
+      "hint": "El peón de d5 puede avanzar atacando a la dama negra.",
+      "success": "¡Despeje con tempo! d6 ataca la dama de c7; tras ...Dxd6, la diagonal está libre y Db7+ da jaque y ataca a8. Dxa8+ gana una torre.",
+      "failure": "d6: el peón se va con amenaza y deja libre la diagonal f3–a8. Luego Db7+ y Dxa8+."
+    },
+    {
+      "type": "guess",
+      "fen": "k7/pppNn1p1/2n1Q1p1/3p2r1/3P3q/2P5/PP3PB1/4RK2 w - - 4 25",
+      "text": "Juegas con blancas. Tu dama de e6 tapa la columna e a la torre de e1. Despéjala de la forma más contundente.",
+      "solution": [
+        "Qg8+",
+        "Nxg8",
+        "Re8+",
+        "Nb8",
+        "Rxb8#"
+      ],
+      "hint": "Un jaque de dama que el rival tiene que aceptar deja la columna e libre.",
+      "success": "¡Mate! Dg8+ obliga a ...Cxg8 (el caballo de e7 es el único que cubre g8); con la columna e despejada, Te8+ y Txb8#. El caballo de d7 controla b8, así que el rey no tiene escapatoria.",
+      "failure": "Dg8+: la dama se sacrifica para abrir la columna e. Después Te8+ y Txb8#."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Qué hace que un despeje sea eficaz?",
+      "options": [
+        "Que sea un peón: con las piezas no funciona.",
+        "Que la pieza que se aparta lo haga con amenaza (jaque, captura o ataque), para que el rival no tenga tiempo de tapar la línea que se abre.",
+        "Que la pieza que se aparta vaya siempre a la casilla más lejana."
+      ],
+      "answer": 1,
+      "explanation": "Si apartas la pieza con una jugada tranquila, el rival reacciona y cierra la línea. El tempo es lo que convierte el despeje en táctica."
+    }
+  ]
+}

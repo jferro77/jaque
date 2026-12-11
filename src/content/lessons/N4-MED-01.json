@@ -1,0 +1,64 @@
+{
+  "id": "N4-MED-01",
+  "title": "Ataque de minorías completo",
+  "level": 4,
+  "pillar": "MED",
+  "summary": "En la estructura Carlsbad, las blancas avanzan b4 y b5 con dos peones contra tres para dejar al negro un peón débil. El plan completo tiene tres fases: preparar (Tb1, a3 o a4, b4), golpear (b5 y cambio en c6) y explotar (presión con torres y dama sobre c6 o la casilla c5, y entrada de las piezas).",
+  "objectives": [
+    "Preparar b4–b5 con torre en b1 y apoyo del peón a.",
+    "Golpear con b5 en el momento en que el cambio deje una debilidad.",
+    "Atacar el peón débil de c6 (o la casilla c5) con piezas pesadas."
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "r1bqr1k1/1p3ppp/p1pb1nn1/3p2B1/PP1P4/2NBPN2/2Q2PPP/1R3RK1 w - - 1 14",
+      "text": "Las blancas ya han jugado Tab1, b4 y a4. El peón negro de c6 está a punto de ser atacado. Si b5 y luego bxc6, las negras recapturan con el peón b (y c6 queda débil en una columna semiabierta) o dejan que la estructura se abra en su contra.",
+      "highlights": [
+        "b4",
+        "b5",
+        "c6"
+      ]
+    },
+    {
+      "type": "guess",
+      "fen": "r1bqr1k1/1p3ppp/p1pb1nn1/3p2B1/PP1P4/2NBPN2/2Q2PPP/1R3RK1 w - - 1 14",
+      "text": "Juegas con blancas. Da el golpe del ataque de minorías.",
+      "solution": [
+        "b5"
+      ],
+      "exact": true,
+      "hint": "El peón de b4 avanza contra c6.",
+      "success": "¡Eso es! b5 culmina el plan. Tras ...axb5 axb5, la columna a se abre para tus torres y c6 queda bajo presión; si las negras cambian en b5 o permiten bxc6, aparece el peón débil.",
+      "failure": "b5: el golpe que crea la debilidad. Si esperas, las negras pueden reorganizarse con ...b5 o ...a5."
+    },
+    {
+      "type": "demo",
+      "fen": "r1bqr1k1/1p3ppp/p1pb1nn1/3p2B1/PP1P4/2NBPN2/2Q2PPP/1R3RK1 w - - 1 14",
+      "text": "Una continuación típica: tras el cambio, la columna a queda abierta.",
+      "moves": [
+        "b5",
+        "axb5",
+        "axb5",
+        "Ra3"
+      ],
+      "notes": [
+        "",
+        "",
+        "La columna a se abre.",
+        "Las negras pelean por la columna; las blancas seguirán con bxc6 y presión sobre c6/c5."
+      ]
+    },
+    {
+      "type": "quiz",
+      "text": "Tras bxc6 bxc6, ¿cuál es el objetivo de las blancas?",
+      "options": [
+        "El peón de h7.",
+        "El peón retrasado de c6 en la columna c semiabierta, y la casilla c5 para un caballo.",
+        "El rey negro."
+      ],
+      "answer": 1,
+      "explanation": "Torres en la columna c, dama en a4 o c2 y un caballo hacia c5: el peón de c6 no puede avanzar sin quedar aislado y se convierte en un blanco permanente."
+    }
+  ]
+}

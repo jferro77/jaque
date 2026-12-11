@@ -1,0 +1,64 @@
+{
+  "id": "N4-FIN-03",
+  "title": "Alfil contra caballo con peones",
+  "level": 4,
+  "pillar": "FIN",
+  "summary": "Ninguna pieza es mejor siempre: depende de la estructura. El alfil prefiere posiciones abiertas, peones en los dos flancos y peones rivales fijos en casillas de su color. El caballo prefiere posiciones cerradas, todos los peones en un flanco y casillas fuertes donde instalarse.",
+  "objectives": [
+    "Evaluar alfil contra caballo según la estructura de peones.",
+    "Atacar con el alfil los peones fijos de su color.",
+    "Saber cuándo el caballo es mejor."
+  ],
+  "puzzleThemes": [
+    "bishopEndgame",
+    "knightEndgame"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "8/5kp1/2p1p3/1bPpP3/3PpPPp/2N1K2P/8/8 b - - 6 55",
+      "text": "Las negras tienen alfil de casillas claras contra caballo. Los peones blancos de g4 y h3 están en casillas claras y no pueden moverse: son blancos fijos para el alfil. El caballo de c3 está lejos.",
+      "orientation": "black",
+      "highlights": [
+        "g4",
+        "h3"
+      ]
+    },
+    {
+      "type": "guess",
+      "fen": "8/5kp1/2p1p3/1bPpP3/3PpPPp/2N1K2P/8/8 b - - 6 55",
+      "text": "Juegas con negras. Ataca los peones fijos del flanco de rey.",
+      "solution": [
+        "Bf1",
+        "Kf2",
+        "Bxh3"
+      ],
+      "orientation": "black",
+      "hint": "El alfil puede llegar a la diagonal f1–h3 en una jugada.",
+      "success": "¡Bien! ...Af1 ataca h3. Si Rf2 (atacando el alfil), ...Axh3 gana el peón y después irá a por g4. El caballo no puede defender ni perseguir al alfil a distancia.",
+      "failure": "...Af1: el alfil ataca h3 desde lejos; el caballo no puede defenderlo a tiempo."
+    },
+    {
+      "type": "quiz",
+      "text": "Todos los peones están en un solo flanco y la posición está cerrada. ¿Qué pieza suele preferirse?",
+      "options": [
+        "El caballo: puede atacar casillas de los dos colores y la falta de diagonales abiertas limita al alfil.",
+        "El alfil, siempre.",
+        "Da igual."
+      ],
+      "answer": 0,
+      "explanation": "El alcance del alfil no sirve si no hay diagonales. El caballo, en cambio, llega a todas las casillas, aunque despacio."
+    },
+    {
+      "type": "quiz",
+      "text": "Peones en los dos flancos y posición abierta. ¿Qué pieza suele ser mejor?",
+      "options": [
+        "El caballo: es más rápido.",
+        "Ninguna.",
+        "El alfil: cubre los dos flancos a la vez desde lejos."
+      ],
+      "answer": 2,
+      "explanation": "El caballo tarda varias jugadas en cruzar el tablero. El alfil puede vigilar un peón en un flanco y atacar en el otro."
+    }
+  ]
+}

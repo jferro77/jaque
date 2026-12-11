@@ -1,0 +1,58 @@
+{
+  "id": "N4-EST-10",
+  "title": "Cambiar la estructura",
+  "level": 4,
+  "pillar": "EST",
+  "summary": "Las estructuras no son fijas: una ruptura o un cambio transforman una estructura en otra. Decidir cuándo hacerlo es una de las tareas más difíciles. Cambiar la estructura conviene si la nueva favorece tus piezas o tus planes, o si la actual se está volviendo peor para ti. Ejemplos: cerrar el centro para atacar en un flanco, cambiar un peón para crear un aislado rival, o abrir columnas para tus torres.",
+  "objectives": [
+    "Reconocer cuándo una ruptura transforma la estructura.",
+    "Evaluar si la estructura nueva favorece tus piezas.",
+    "Saber que las decisiones de estructura son difíciles de deshacer."
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "r1b2rk1/2q1bppp/p2p1n2/npp1p3/3PP3/2P2N1P/PPB2PP1/RNBQR1K1 w - - 1 12",
+      "text": "Española cerrada. El centro está tenso: d4 contra e5. Las blancas pueden mantener la tensión, cambiar en c5 o e5, o cerrar con d5. Cada opción crea una estructura distinta con planes distintos.",
+      "highlights": [
+        "d4",
+        "e5",
+        "d5"
+      ]
+    },
+    {
+      "type": "guess",
+      "fen": "r1b2rk1/2q1bppp/p2p1n2/npp1p3/3PP3/2P2N1P/PPB2PP1/RNBQR1K1 w - - 1 12",
+      "text": "Juegas con blancas. Cierra el centro con un avance de peón para ganar espacio y fijar la estructura.",
+      "solution": [
+        "d5"
+      ],
+      "exact": true,
+      "hint": "El peón de d4 puede avanzar.",
+      "success": "¡Bien! d5 cierra el centro: ahora la estructura es fija y los planes van por los flancos (a4 y b3 en el flanco de dama, Cbd2–f1–g3 y el flanco de rey). El caballo negro de a5 queda algo apartado.",
+      "failure": "d5: con el centro cerrado, cada bando juega en los flancos y el espacio blanco pesa."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Cuándo conviene cambiar la estructura con una ruptura?",
+      "options": [
+        "Cuando la nueva estructura favorece tus piezas y planes, o cuando mantener la actual te perjudica.",
+        "Siempre que sea posible, para complicar.",
+        "Nunca: la estructura de la apertura es la mejor."
+      ],
+      "answer": 0,
+      "explanation": "Antes de cambiar, compara las dos estructuras: qué casillas se debilitan, qué columnas se abren y qué piezas mejoran o empeoran."
+    },
+    {
+      "type": "quiz",
+      "text": "Cambias en d5 y el rival recaptura con un peón, quedando con un peón aislado. ¿Qué has hecho?",
+      "options": [
+        "Regalar un peón.",
+        "Transformar la estructura: ahora puedes jugar contra el aislado (bloqueo y cambios).",
+        "Nada importante."
+      ],
+      "answer": 1,
+      "explanation": "Muchas aperturas giran alrededor de estos cambios: quien decide la estructura decide también el tipo de partida."
+    }
+  ]
+}

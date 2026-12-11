@@ -1,0 +1,72 @@
+{
+  "id": "N4-FIN-09",
+  "title": "Mate con alfil y caballo",
+  "level": 4,
+  "pillar": "FIN",
+  "summary": "El mate de alfil y caballo es el más difícil de los mates básicos: hay que dar mate en una esquina del color del alfil, en un máximo de 50 jugadas. El plan: llevar al rey rival al borde, después a la esquina \"buena\" (la del color del alfil), y allí coordinar las tres piezas.",
+  "objectives": [
+    "Saber en qué esquina se puede dar mate (la del color del alfil).",
+    "Empujar al rey rival de la esquina mala a la buena.",
+    "Coordinar rey, alfil y caballo en el mate final."
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "7k/8/5K2/8/4N3/8/8/2B5 w - - 0 1",
+      "text": "Alfil de casillas oscuras (c1): el mate se da en una esquina oscura, a1 o h8. El rey negro ya está en h8, la esquina buena. El rey blanco en f6 cierra la salida; faltan el caballo y el alfil.",
+      "highlights": [
+        "h8",
+        "a1"
+      ]
+    },
+    {
+      "type": "demo",
+      "fen": "7k/8/5K2/8/4N3/8/8/2B5 w - - 0 1",
+      "text": "Mate en cinco: el rey blanco encierra, el caballo controla h7 y el alfil da el golpe final por la gran diagonal.",
+      "moves": [
+        "Kf7",
+        "Kh7",
+        "Nc5",
+        "Kh8",
+        "Ne6",
+        "Kh7",
+        "Nf8+",
+        "Kh8",
+        "Bb2#"
+      ],
+      "notes": [
+        "El rey controla g7 y g8.",
+        "",
+        "El caballo va hacia f8 pasando por e6.",
+        "",
+        "",
+        "",
+        "Jaque de caballo: el rey vuelve a h8.",
+        "",
+        "¡Mate! El alfil da jaque desde b2; g7 y g8 las controla el rey blanco y h7 el caballo."
+      ]
+    },
+    {
+      "type": "guess",
+      "fen": "7k/4N3/6K1/8/8/8/8/2B5 w - - 0 1",
+      "text": "Juegas con blancas. Mate en una.",
+      "solution": [
+        "Bb2#"
+      ],
+      "hint": "El alfil tiene que llegar a la gran diagonal a1–h8.",
+      "success": "¡Mate! Ab2#: el caballo de e7 cubre g8 y el rey de g6 cubre g7 y h7.",
+      "failure": "Ab2#: el alfil de c1 llega a la gran diagonal en una jugada."
+    },
+    {
+      "type": "quiz",
+      "text": "Tienes alfil de casillas claras. ¿En qué esquina puedes dar mate?",
+      "options": [
+        "En cualquiera.",
+        "En a8 o h1, que son claras.",
+        "En a1 o h8."
+      ],
+      "answer": 1,
+      "explanation": "El alfil tiene que dar jaque en la esquina, así que esta debe ser de su color. Si el rey rival se refugia en una esquina del otro color, hay que sacarlo hacia la buena."
+    }
+  ]
+}

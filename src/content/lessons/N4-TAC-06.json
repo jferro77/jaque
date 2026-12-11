@@ -1,0 +1,94 @@
+{
+  "id": "N4-TAC-06",
+  "title": "Coronación menor",
+  "level": 4,
+  "pillar": "TAC",
+  "summary": "Casi siempre se corona dama, pero no siempre. Si la dama provoca un ahogado o no da el jaque que hace falta, coronar torre o caballo puede ser lo único que gana. El caballo, además, corona dando jaques dobles que ninguna otra pieza da.",
+  "objectives": [
+    "Comprobar si la dama nueva ahoga al rey rival.",
+    "Coronar caballo cuando el jaque de caballo gana material.",
+    "Conocer el estudio de Saavedra."
+  ],
+  "puzzleThemes": [
+    "underPromotion"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "8/8/1KP5/3r4/8/8/8/k7 w - - 0 1",
+      "text": "Posición de Saavedra (1895). El peón de c6 está a dos pasos de coronar, pero la torre negra persigue al rey blanco con jaques. Es una de las posiciones más célebres del ajedrez.",
+      "highlights": [
+        "c6",
+        "c8"
+      ]
+    },
+    {
+      "type": "guess",
+      "fen": "8/8/1KP5/3r4/8/8/8/k7 w - - 0 1",
+      "text": "Juegas con blancas. ¿Cuál es la única jugada que gana?",
+      "solution": [
+        "c7"
+      ],
+      "hint": "El peón tiene que avanzar ya; los jaques vendrán después.",
+      "success": "¡Correcto! c7 es la única que gana. Las negras darán jaques hasta que el rey blanco se acerque a la torre y luego ...Td4!, preparando un truco.",
+      "failure": "c7: con cualquier otra jugada la torre negra se coloca detrás del peón o lo captura."
+    },
+    {
+      "type": "demo",
+      "fen": "8/8/1KP5/3r4/8/8/8/k7 w - - 0 1",
+      "text": "Así sigue la lucha: el rey blanco baja escalón a escalón hasta que la torre ya no puede dar jaque.",
+      "moves": [
+        "c7",
+        "Rd6+",
+        "Kb5",
+        "Rd5+",
+        "Kb4",
+        "Rd4+",
+        "Kb3",
+        "Rd3+",
+        "Kc2",
+        "Rd4"
+      ],
+      "notes": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Ahora el rey ataca la torre: se acabaron los jaques.",
+        "¡Truco! Si 6.c8=D, ...Tc4+ 7.Dxc4 y el rey negro está ahogado: tablas."
+      ]
+    },
+    {
+      "type": "guess",
+      "fen": "8/2P5/8/8/3r4/8/2K5/k7 w - - 9 6",
+      "text": "Juegas con blancas. Coronar dama solo hace tablas por ahogado. ¿Qué coronas?",
+      "solution": [
+        "c8=R",
+        "Ra4",
+        "Kb3"
+      ],
+      "hint": "Una pieza que no ahogue al rey de a1, pero que amenace mate por la columna o la fila.",
+      "success": "¡Torre! c8=T amenaza Ta8# y ya no hay ahogado. Las negras solo pueden ...Ta4, y Rb3 ataca la torre y amenaza Tc1#: gana.",
+      "failure": "c8=T: amenaza el mate en la primera fila; tras ...Ta4, Rb3 gana (doble amenaza: Tc1# y Rxa4)."
+    },
+    {
+      "type": "guess",
+      "fen": "8/2q1Pkr1/3p2p1/p7/1pP5/1P6/P5PP/Q6K w - - 0 32",
+      "text": "Juegas con blancas. Tienes un peón en e7. Prepara la coronación correcta.",
+      "solution": [
+        "Qxg7+",
+        "Kxg7",
+        "e8=N+",
+        "Kf8",
+        "Nxc7"
+      ],
+      "hint": "Atrae al rey a g7 y piensa qué pieza coronada daría jaque y atacaría la dama de c7 a la vez.",
+      "success": "¡Coronación de caballo! Dxg7+ atrae al rey; e8=C+ es jaque doble al rey y a la dama de c7, y Cxc7 deja a las blancas con una pieza de ventaja.",
+      "failure": "Dxg7+ Rxg7 y e8=C+: el caballo ataca g7 y c7 a la vez."
+    }
+  ]
+}

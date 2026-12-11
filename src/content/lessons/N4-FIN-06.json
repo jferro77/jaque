@@ -1,0 +1,62 @@
+{
+  "id": "N4-FIN-06",
+  "title": "Defensa desde el lado corto",
+  "level": 4,
+  "pillar": "FIN",
+  "summary": "Cuando el peón atacante está a punto de llegar a la sexta o séptima fila, el defensor debe repartir bien sus piezas. Regla clásica (asociada a Tarrasch): el rey defensor se coloca en el lado corto (el flanco con menos columnas entre el peón y el borde) y la torre en el lado largo, lejos, para dar jaques laterales con distancia.",
+  "objectives": [
+    "Distinguir el lado corto y el lado largo respecto al peón.",
+    "Colocar el rey en el lado corto y la torre en el largo.",
+    "Dar jaques laterales desde al menos tres columnas de distancia."
+  ],
+  "puzzleThemes": [
+    "rookEndgame"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "5k2/8/4PK2/8/8/8/R7/7r b - - 0 1",
+      "text": "Peón blanco en e6 con su rey en f6. El rey negro está en f8, en el lado corto (de e a h hay pocas columnas). La torre negra tiene que dar jaques desde lejos: desde el lado largo (columnas a–c) tiene sitio de sobra; desde el corto no.",
+      "orientation": "black",
+      "highlights": [
+        "e6",
+        "f8"
+      ]
+    },
+    {
+      "type": "quiz",
+      "fen": "5k2/8/4PK2/8/8/8/R7/7r b - - 0 1",
+      "text": "Juegan las negras. ¿Qué jugada PIERDE?",
+      "options": [
+        "...Rg8: el rey se aleja del peón y Ta8+ seguido de e7 gana.",
+        "...Tf1+: jaque desde atrás.",
+        "...Th6+: jaque lateral."
+      ],
+      "answer": 0,
+      "explanation": "Las dos jugadas de torre hacen tablas según el motor. ...Rg8? deja que Ta8+ y e7 lleguen a tiempo: el rey ya no controla e8/e7.",
+      "orientation": "black"
+    },
+    {
+      "type": "quiz",
+      "text": "¿Por qué la torre defensora debe estar en el lado largo?",
+      "options": [
+        "Porque desde cerca el rey atacante se acerca a la torre y los jaques se acaban; desde lejos puede dar jaques sin que el rey la alcance.",
+        "Porque en el lado largo hay más peones.",
+        "Porque así defiende mejor a su rey."
+      ],
+      "answer": 0,
+      "explanation": "Necesitas al menos tres columnas entre la torre y el peón. Si la torre está en el lado corto, el rey atacante esquiva los jaques acercándose a ella."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Dónde debe ir el rey defensor?",
+      "options": [
+        "Al lado corto, frente al peón o junto a él, dejando el lado largo libre para la torre.",
+        "Al lado largo, junto a su torre.",
+        "Lejos del peón."
+      ],
+      "answer": 0,
+      "explanation": "Rey en el lado corto y torre en el largo: cada pieza en su flanco, sin estorbarse."
+    }
+  ]
+}

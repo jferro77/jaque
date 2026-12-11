@@ -1,0 +1,59 @@
+{
+  "id": "N4-TAC-08",
+  "title": "Zugzwang táctico",
+  "level": 4,
+  "pillar": "TAC",
+  "summary": "En zugzwang, cualquier jugada empeora la posición del que mueve. En táctica aparece cuando una jugada tranquila deja al rival sin jugadas útiles: sus piezas están atadas a una defensa y lo único que puede mover rompe algo.",
+  "objectives": [
+    "Reconocer posiciones en las que el rival no tiene jugadas útiles.",
+    "Ceder el turno con una jugada de espera o tranquila.",
+    "Conocer la posición de trébuchet (zugzwang mutuo)."
+  ],
+  "puzzleThemes": [
+    "zugzwang"
+  ],
+  "steps": [
+    {
+      "type": "guess",
+      "fen": "1B6/1r6/1P6/6p1/3Pk3/5p1P/5K2/8 w - - 2 50",
+      "text": "Juegas con blancas. La torre negra está atada al peón de b6. Encuentra la jugada tranquila que deja a las negras sin buenas jugadas.",
+      "solution": [
+        "Bc7",
+        "g4",
+        "hxg4",
+        "Kxd4",
+        "Kxf3"
+      ],
+      "hint": "El alfil puede defender b6 y vigilar b8 a la vez.",
+      "success": "¡Zugzwang! Ac7 defiende b6 y controla b8: la torre no puede moverse sin dejar coronar el peón. Las negras solo pueden mover peones o el rey, y cada jugada cede algo: ...g4 hxg4, ...Rxd4 y Rxf3 limpia el flanco de rey.",
+      "failure": "Ac7: protege b6, cubre b8 y espera. Las negras se quedan sin jugadas buenas."
+    },
+    {
+      "type": "guess",
+      "fen": "8/8/1p2p1p1/2k2p1p/p1P2P1P/PK2P1P1/8/8 w - - 0 38",
+      "text": "Juegas con blancas. Las negras acaban de dar jaque con ...a4+. ¿Dónde va el rey?",
+      "solution": [
+        "Kc3",
+        "b5",
+        "cxb5",
+        "Kxb5",
+        "Kd4"
+      ],
+      "hint": "El rey debe quedarse a la vez cerca de a4 y del centro.",
+      "success": "¡Bien! Rc3 deja al negro en zugzwang: si el rey se aparta de c5, Rb4 gana el peón de a4. Sus peones del flanco de rey están bloqueados, así que tiene que jugar ...b5. Tras cxb5 Rxb5, Rd4 y el rey blanco entra por e5.",
+      "failure": "Rc3: el rey negro no puede moverse sin perder a4 y las negras se quedan sin jugadas de espera."
+    },
+    {
+      "type": "quiz",
+      "fen": "8/8/8/2pK4/1kP5/8/8/8 w - - 0 1",
+      "text": "Peones en c4 (blanco) y c5 (negro), rey blanco en d5 y rey negro en b4. ¿Quién gana?",
+      "options": [
+        "Pierde el que mueve: si mueve el rey blanco, pierde c4; si mueve el negro, pierde c5. Es un zugzwang mutuo (trébuchet).",
+        "Siempre ganan las blancas.",
+        "Siempre es tablas."
+      ],
+      "answer": 0,
+      "explanation": "Cada rey ataca el peón del otro y defiende el suyo. Quien tenga que mover abandona su peón. Esta posición se llama trébuchet."
+    }
+  ]
+}

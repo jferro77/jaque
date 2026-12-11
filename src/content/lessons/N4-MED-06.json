@@ -1,0 +1,52 @@
+{
+  "id": "N4-MED-06",
+  "title": "Pasar al final correcto",
+  "level": 4,
+  "pillar": "MED",
+  "summary": "Uno de los momentos más importantes del medio juego es decidir qué piezas cambiar. Al simplificar debes saber a qué final llegas: un alfil bueno contra uno malo, un final de peones ganado, una torre activa contra una pasiva. Cambiar la pieza equivocada puede regalar media partida.",
+  "objectives": [
+    "Calcular el final de peones antes de cambiar la última pieza.",
+    "Cambiar para quedarte con el alfil bueno contra el malo.",
+    "Evitar cambios que dejan al rival la pieza mejor."
+  ],
+  "steps": [
+    {
+      "type": "guess",
+      "fen": "8/5k2/3p1p2/p1pP1Pb1/1pP1P3/1P1p1K2/P2B4/8 w - - 5 42",
+      "text": "Juegas con blancas. Alfiles del mismo color y un peón negro avanzado en d3. ¿Cambias alfiles?",
+      "solution": [
+        "Bxg5",
+        "fxg5",
+        "Ke3"
+      ],
+      "hint": "Calcula el final de peones: ¿puede tu rey comerse d3?",
+      "success": "¡Bien! Axg5 fxg5 y Re3: el rey blanco captura d3 y las negras no tienen jugadas útiles con los peones bloqueados. El final de peones está ganado.",
+      "failure": "Axg5 fxg5 Re3: el final de peones está ganado porque el rey blanco llega a d3 y el negro no puede crear contrajuego."
+    },
+    {
+      "type": "guess",
+      "fen": "8/8/2b5/pN2k3/P5p1/3K2P1/8/8 b - - 3 43",
+      "text": "Juegas con negras. ¿Te quedas con alfil contra caballo o pasas a un final de peones?",
+      "solution": [
+        "Bxb5+",
+        "axb5",
+        "Kd5"
+      ],
+      "orientation": "black",
+      "hint": "Cambia la pieza y calcula la carrera del rey hacia b5.",
+      "success": "¡Bien! ...Axb5+ axb5 Rd5: el rey negro llega a b5 antes que el blanco y tu peón de a5 se convierte en pasado. El de g4 fija el de g3.",
+      "failure": "...Axb5+ axb5 Rd5: el final de peones gana porque tu rey es más activo."
+    },
+    {
+      "type": "quiz",
+      "text": "Antes de cambiar la última pieza y pasar a un final de peones, ¿qué debes hacer?",
+      "options": [
+        "Contar solo el número de peones.",
+        "Calcularlo hasta el final: en los finales de peones no hay margen para corregir.",
+        "Cambiar sin pensar: los finales de peones son tablas."
+      ],
+      "answer": 1,
+      "explanation": "Un tiempo de rey decide. Calcula la oposición, las carreras y los peones pasados antes de entrar."
+    }
+  ]
+}

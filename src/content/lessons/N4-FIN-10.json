@@ -1,0 +1,56 @@
+{
+  "id": "N4-FIN-10",
+  "title": "Casillas minadas y casillas correspondientes",
+  "level": 4,
+  "pillar": "FIN",
+  "summary": "En los finales de peones bloqueados, algunas casillas son \"minadas\": el rey que entra en ellas pierde, porque deja al rival en una posición ganadora. Las casillas correspondientes son parejas: si tu rey está en una, el rey rival debe estar en su pareja para mantener el equilibrio. La oposición es el caso más simple de casillas correspondientes.",
+  "objectives": [
+    "Reconocer el zugzwang mutuo (trébuchet).",
+    "Tomar la oposición o la casilla correspondiente con el rey.",
+    "Evitar entrar en casillas minadas."
+  ],
+  "puzzleThemes": [
+    "pawnEndgame",
+    "zugzwang"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "8/8/8/2pK4/1kP5/8/8/8 w - - 0 1",
+      "text": "Trébuchet: cada rey ataca el peón rival y defiende el suyo. Quien mueva tiene que abandonar su peón y pierde. Las casillas d5 y b4 son \"minadas\" para el rey que debe moverse: es el ejemplo más extremo de casillas correspondientes.",
+      "highlights": [
+        "d5",
+        "b4",
+        "c4",
+        "c5"
+      ]
+    },
+    {
+      "type": "guess",
+      "fen": "8/8/p4k2/1p5p/1P2K1pP/P5P1/8/8 w - - 1 40",
+      "text": "Juegas con blancas. El rey negro defiende h5 desde f6. Toma la oposición.",
+      "solution": [
+        "Kf4",
+        "Ke6",
+        "Kg5",
+        "Kd5",
+        "Kxh5"
+      ],
+      "hint": "Ponte frente al rey negro, con una fila de por medio.",
+      "success": "¡Oposición! Rf4 deja al rey negro sin buenas casillas: si se aparta, Rg5 entra y gana h5. Tras ...Re6 Rg5 Rd5 Rxh5, el peón de h pasará.",
+      "failure": "Rf4: el rey blanco se coloca enfrente del negro. Como al negro le toca mover, tiene que ceder el paso."
+    },
+    {
+      "type": "quiz",
+      "fen": "8/8/8/2pK4/1kP5/8/8/8 w - - 0 1",
+      "text": "¿Qué son las casillas correspondientes?",
+      "options": [
+        "Casillas del mismo color.",
+        "Las casillas a las que puede ir un caballo.",
+        "Parejas de casillas para los dos reyes: si tu rey está en una, el rey rival debe ocupar su pareja para no perder."
+      ],
+      "answer": 2,
+      "explanation": "La oposición es un caso particular: cuando los reyes están enfrentados con una fila entre ellos, el que no tiene que mover mantiene la pareja."
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "id": "N4-EST-01",
+  "title": "El peón aislado de dama a fondo",
+  "level": 4,
+  "pillar": "EST",
+  "summary": "El peón aislado de dama (en d4 o d5, sin peones propios en las columnas c ni e) es la estructura más estudiada. Da espacio, casillas centrales (e5 y c5 para las blancas) y juego activo de piezas; a cambio, no puede ser defendido por peones y la casilla de delante (d5) es un puesto ideal para una pieza rival. Con muchas piezas suele favorecer al dueño; en el final, al rival.",
+  "objectives": [
+    "Conocer las ventajas (espacio, casillas e5/c5, columnas abiertas) y desventajas (debilidad, casilla de bloqueo).",
+    "Saber que la ruptura d4–d5 libera el juego del bando con el aislado.",
+    "Saber que el bando contrario busca bloquear en d5 y cambiar piezas."
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "r1bq1rk1/pp2bppp/2n1p3/3n4/3P4/2NB1N2/PP3PPP/R1BQR1K1 b - - 5 10",
+      "text": "Estructura de peón aislado tras una Caro-Kann, ataque Panov. El peón blanco de d4 no tiene vecinos en c ni en e. Las blancas tienen e5 para un caballo y columnas abiertas; las negras tienen d5, una casilla que ningún peón blanco puede atacar, donde su caballo está perfectamente instalado.",
+      "highlights": [
+        "d4",
+        "d5",
+        "e5"
+      ]
+    },
+    {
+      "type": "quiz",
+      "fen": "r1bq1rk1/pp2bppp/2n1p3/3n4/3P4/2NB1N2/PP3PPP/R1BQR1K1 b - - 5 10",
+      "text": "¿Qué ruptura busca normalmente el bando que tiene el peón aislado en d4?",
+      "options": [
+        "g2–g4 sin preparación.",
+        "d4–d5: abre el centro, cambia la debilidad y activa todas las piezas.",
+        "c4–c5."
+      ],
+      "answer": 1,
+      "explanation": "Cuando d5 funciona tácticamente, el aislado desaparece y las piezas que estaban detrás cobran vida. Por eso el defensor vigila d5 con piezas."
+    },
+    {
+      "type": "quiz",
+      "text": "Juegas contra el aislado. ¿Qué plan general te conviene?",
+      "options": [
+        "Abrir tu propio enroque para atacar.",
+        "Dejar que el peón avance para ganarlo más adelante.",
+        "Bloquear en d5 con una pieza (idealmente un caballo), cambiar piezas menores y llevar la partida hacia un final."
+      ],
+      "answer": 2,
+      "explanation": "Cada cambio reduce el potencial de ataque del bando con el aislado y hace más evidente su debilidad estática."
+    },
+    {
+      "type": "quiz",
+      "fen": "r1bq1rk1/pp2bppp/2n1p3/3n4/3P4/2NB1N2/PP3PPP/R1BQR1K1 b - - 5 10",
+      "text": "¿Qué casillas ganan las blancas gracias a su peón de d4?",
+      "options": [
+        "d5 y d6.",
+        "Ninguna.",
+        "e5 y c5: puestos avanzados para sus piezas, porque ningún peón negro puede atacarlas."
+      ],
+      "answer": 2,
+      "explanation": "El aislado controla e5 y c5. Un caballo en e5 es el pilar del ataque típico contra el enroque."
+    }
+  ]
+}

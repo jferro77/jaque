@@ -1,0 +1,52 @@
+{
+  "id": "N4-ANA-05",
+  "title": "Apuros de tiempo",
+  "level": 4,
+  "pillar": "ANA",
+  "summary": "Muchas partidas no se pierden por falta de ideas sino por falta de reloj. Mide cuánto tiempo gastas por jugada: ¿dónde se te va? Lo habitual es sobrepensar en la apertura o en posiciones sencillas y llegar sin tiempo a las críticas. El informe de la app muestra tus apuros de reloj y las derrotas por tiempo.",
+  "objectives": [
+    "Medir el tiempo gastado por jugada y por fase.",
+    "Detectar los momentos en que sobrepiensas.",
+    "Repartir el tiempo: rápido en lo simple, despacio en lo crítico."
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "text": "Al revisar una partida con reloj, marca las jugadas en las que gastaste más del 10 % de tu tiempo total. ¿Eran posiciones críticas (tácticas, decisiones de estructura) o sencillas (recapturas, jugadas de teoría)? Si son sencillas, has encontrado tu fuga de tiempo."
+    },
+    {
+      "type": "quiz",
+      "text": "Gastas 10 minutos en la jugada 8, todavía en tu teoría. ¿Qué indica?",
+      "options": [
+        "Que no dominas bien tu repertorio o que dudas de más: conviene repasar esa línea para jugarla rápido.",
+        "Que estás jugando con mucha calidad.",
+        "Nada."
+      ],
+      "answer": 0,
+      "explanation": "El tiempo de la apertura debería ser el más barato. Si se te va ahí, faltará en el medio juego."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Cuándo merece la pena pensar mucho?",
+      "options": [
+        "En todas las jugadas por igual.",
+        "En las posiciones críticas: cuando hay tácticas, decisiones que cambian la estructura o cambios hacia un final.",
+        "En las recapturas obligadas."
+      ],
+      "answer": 1,
+      "explanation": "Reconocer los momentos críticos es parte de la gestión del tiempo: ahí sí conviene invertir minutos."
+    },
+    {
+      "type": "quiz",
+      "text": "Sueles quedarte con poco tiempo en posiciones ganadas y acabas en tablas. ¿Qué puedes hacer?",
+      "options": [
+        "Simplificar: buscar jugadas seguras y cambios que reduzcan el riesgo, en vez de la jugada más brillante.",
+        "Buscar siempre la jugada más fuerte del motor.",
+        "Jugar más rápido en la apertura sin pensar."
+      ],
+      "answer": 0,
+      "explanation": "Con poco tiempo, la mejor jugada práctica es la que mantiene la ventaja con menos cálculo."
+    }
+  ]
+}

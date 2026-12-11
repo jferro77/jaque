@@ -1,0 +1,52 @@
+{
+  "id": "N4-ANA-01",
+  "title": "Patrones en 10–20 partidas",
+  "level": 4,
+  "pillar": "ANA",
+  "summary": "Una partida aislada dice poco; diez o veinte juntas muestran patrones. Revisa un bloque de partidas recientes y anota en qué fase cometes los errores graves, qué tipo de error es (táctico, de plan, de tiempo) y en qué aperturas o estructuras aparecen. La pestaña Mis partidas y el informe de debilidades de la app hacen buena parte del recuento.",
+  "objectives": [
+    "Analizar un bloque de 10–20 partidas en lugar de una sola.",
+    "Clasificar los errores por fase, tipo y apertura.",
+    "Elegir uno o dos patrones para entrenar."
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "text": "Método: elige tus últimas 10–20 partidas a un mismo ritmo. Para cada error grave anota la fase (apertura, medio juego, final), el tipo (táctica no vista, mal plan, apuro de tiempo) y la apertura. Al final, cuenta: los patrones aparecen solos."
+    },
+    {
+      "type": "quiz",
+      "text": "En 15 partidas, 9 de tus errores graves fueron en finales de torres. ¿Qué conclusión sacas?",
+      "options": [
+        "Que fue mala suerte.",
+        "Que debes evitar cambiar piezas siempre.",
+        "Que los finales de torres son una prioridad de entrenamiento, por encima de lo que no se repite."
+      ],
+      "answer": 2,
+      "explanation": "Un patrón repetido vale más que un error espectacular aislado. Entrena lo que más se repite."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Por qué conviene analizar partidas del mismo ritmo?",
+      "options": [
+        "No importa el ritmo.",
+        "Porque los errores en bala o blitz suelen ser de tiempo y prisa; mezclar ritmos confunde los patrones.",
+        "Porque así hay menos partidas."
+      ],
+      "answer": 1,
+      "explanation": "Un error en una partida de 3 minutos no significa lo mismo que en una de 30. Compara lo comparable."
+    },
+    {
+      "type": "quiz",
+      "text": "Has encontrado tu patrón principal. ¿Qué haces después?",
+      "options": [
+        "Seguir jugando igual.",
+        "Analizar las mismas partidas otra vez.",
+        "Entrenarlo de forma concreta (lecciones, puzzles del tema) y volver a medir dentro de unas semanas."
+      ],
+      "answer": 2,
+      "explanation": "Diagnóstico, entrenamiento y nueva medida: un ciclo cerrado es lo que convierte el análisis en mejora."
+    }
+  ]
+}

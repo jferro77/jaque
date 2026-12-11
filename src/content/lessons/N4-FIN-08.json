@@ -1,0 +1,64 @@
+{
+  "id": "N4-FIN-08",
+  "title": "Dama contra torre",
+  "level": 4,
+  "pillar": "FIN",
+  "summary": "Dama contra torre se gana casi siempre, pero no es fácil. El defensor mantiene la torre cerca del rey para que no le den ataques dobles. La técnica consiste en llegar a una posición de zugzwang (Philidor la estudió en el siglo XVIII) en la que la torre tiene que separarse del rey y cae por un ataque doble o un mate.",
+  "objectives": [
+    "Empujar al rey defensor hacia el borde.",
+    "Crear el zugzwang en el que la torre tiene que alejarse.",
+    "Ganar la torre con un ataque doble (jaque y ataque a la torre)."
+  ],
+  "puzzleThemes": [
+    "queenEndgame"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "1k6/1r6/K7/8/8/8/8/4Q3 b - - 0 1",
+      "text": "Juegan las negras y están en zugzwang. Su torre de b7 protege al rey y el rey la protege a ella. Pero tiene que moverse algo: si la torre se aleja, la dama blanca da jaque y la ataca a la vez; si se queda cerca, cae en una clavada o un mate.",
+      "orientation": "black",
+      "highlights": [
+        "b7",
+        "b8"
+      ]
+    },
+    {
+      "type": "guess",
+      "fen": "1k6/7r/K7/8/8/8/8/4Q3 w - - 0 1",
+      "text": "Las negras jugaron ...Th7, lejos del rey. Juegas con blancas: busca el jaque que prepara el ataque doble.",
+      "solution": [
+        "Qe5+"
+      ],
+      "alsoAccept": [
+        "Qg3+",
+        "Qb1+"
+      ],
+      "hint": "Un jaque de dama que después permita atacar h7.",
+      "success": "¡Bien! De5+ y tras ...Rc8, Df5+ (o similar) ataca rey y torre a la vez: Dxh7. La torre alejada del rey cae.",
+      "failure": "De5+, Dg3+ o Db1+: cualquier jaque que prepare atacar la torre de h7 con otro jaque."
+    },
+    {
+      "type": "guess",
+      "fen": "1k6/2r5/K7/8/8/8/8/4Q3 w - - 0 1",
+      "text": "Las negras jugaron ...Tc7, junto al rey. Juegas con blancas: hay un mate en tres.",
+      "solution": [
+        "Qe5"
+      ],
+      "hint": "Una jugada tranquila que clava la torre contra el rey.",
+      "success": "¡Bien! De5 clava la torre de c7 contra el rey de b8: no puede moverse. Al rey solo le queda la esquina, y el mate llega enseguida: ...Ra8 De8+ Tc8 Dxc8#.",
+      "failure": "De5: la torre clavada no puede moverse; el rey va a a8 y De8+ seguido de Dxc8# da mate."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Por qué el defensor intenta mantener la torre junto al rey?",
+      "options": [
+        "Porque la torre no puede dar jaques.",
+        "Porque si se separa, la dama puede dar jaque y atacar la torre a la vez (ataque doble).",
+        "Porque la torre defiende mejor desde lejos."
+      ],
+      "answer": 1,
+      "explanation": "La torre pegada al rey se defiende con él. Lejos, cualquier jaque con ataque doble la gana."
+    }
+  ]
+}

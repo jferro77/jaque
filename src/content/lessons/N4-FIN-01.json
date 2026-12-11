@@ -1,0 +1,64 @@
+{
+  "id": "N4-FIN-01",
+  "title": "Alfiles de distinto color: bloqueo y fortaleza",
+  "level": 4,
+  "pillar": "FIN",
+  "summary": "Con alfiles de distinto color, el bando que defiende puede hacer tablas incluso con dos peones de menos. Su alfil controla casillas que el alfil rival nunca podrá disputar, y su rey bloquea delante de los peones. Para ganar hacen falta peones muy separados o una segunda debilidad.",
+  "objectives": [
+    "Reconocer la fortaleza: rey delante de un peón y alfil frenando el otro.",
+    "Saber que con peones unidos bloqueados suele ser tablas.",
+    "Saber que con peones muy separados las opciones de ganar crecen."
+  ],
+  "puzzleThemes": [
+    "bishopEndgame"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "8/6b1/3k4/3P4/2B1P3/5K2/8/8 w - - 0 1",
+      "text": "Las blancas tienen dos peones de ventaja, pero esto es tablas. El rey negro está en d6, justo delante del peón de d5. El alfil negro, desde g7, controla e5: el peón de e4 no puede avanzar sin perderse. Y el alfil blanco de casillas claras nunca podrá disputar e5, que es oscura.",
+      "highlights": [
+        "d6",
+        "e5",
+        "g7"
+      ],
+      "arrows": [
+        "g7e5"
+      ]
+    },
+    {
+      "type": "quiz",
+      "fen": "8/6b1/3k4/3P4/2B1P3/5K2/8/8 w - - 0 1",
+      "text": "En la posición, ¿por qué no pueden ganar las blancas?",
+      "options": [
+        "Porque el rey blanco está demasiado lejos.",
+        "Porque e5 es una casilla oscura que solo controla el alfil negro, y d6 la ocupa el rey: los peones no avanzan y el alfil blanco no puede ayudar.",
+        "Porque las blancas tienen pocas piezas."
+      ],
+      "answer": 1,
+      "explanation": "El motor da igualdad aunque haya dos peones de diferencia. El rey blanco puede intentar llegar a e5 o c5, pero el negro siempre mantiene el bloqueo."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Qué estructura da más opciones de ganar al bando fuerte con alfiles de distinto color?",
+      "options": [
+        "Dos peones pasados muy separados (por ejemplo en las columnas b y g): el rey defensor no puede bloquear los dos.",
+        "Dos peones unidos bloqueados en casillas del color del alfil rival.",
+        "Dos peones doblados."
+      ],
+      "answer": 0,
+      "explanation": "Con peones lejanos, el rey defensor bloquea uno y el alfil debe frenar el otro solo. El atacante usa su rey para apoyar al peón que solo vigila el alfil."
+    },
+    {
+      "type": "quiz",
+      "text": "Vas perdiendo un peón en un final con alfiles de distinto color. ¿Qué te conviene?",
+      "options": [
+        "Cambiar las demás piezas (torres, caballos) para quedarte en un final de alfiles de distinto color puro.",
+        "Mantener todas las piezas en el tablero.",
+        "Cambiar tu alfil por un caballo."
+      ],
+      "answer": 0,
+      "explanation": "En el final puro las tablas son muy probables. Con más piezas, los alfiles de distinto color favorecen al atacante, porque el defensor no puede cubrir las casillas del color del alfil rival."
+    }
+  ]
+}

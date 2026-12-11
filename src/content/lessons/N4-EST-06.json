@@ -1,0 +1,58 @@
+{
+  "id": "N4-EST-06",
+  "title": "Estructuras sicilianas: Scheveningen y Dragón",
+  "level": 4,
+  "pillar": "EST",
+  "summary": "En la Siciliana abierta las negras tienen mayoría central (d6 y e6 contra el e4 blanco) y la columna c semiabierta. En la Scheveningen (peones e6 y d6) la estructura es compacta y el negro espera la ruptura ...d5 o ...e5 y juega en el flanco de dama. En el Dragón (peones g6 y d6) el alfil de g7 domina la gran diagonal y la ruptura ...d5 libera el juego cuando las blancas enrocan largo.",
+  "objectives": [
+    "Usar la columna c semiabierta para el contrajuego.",
+    "Preparar la ruptura central …d5.",
+    "Conocer la idea del Dragón: diagonal larga y …d5 contra el enroque largo."
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "rnb2rk1/1pq1bppp/p2ppn2/8/3NPP2/2N1B3/PPP1B1PP/R2Q1RK1 w - - 3 10",
+      "text": "Scheveningen: peones negros en d6 y e6, compactos. Las negras completan el desarrollo y preparan ...b5, ...Ab7 y la presión en la columna c. Las blancas suelen buscar f4 con e5 o g4–g5.",
+      "highlights": [
+        "d6",
+        "e6",
+        "c8"
+      ]
+    },
+    {
+      "type": "explain",
+      "fen": "r1bq1rk1/pp2ppbp/2np1np1/8/3NP3/2N1BP2/PPPQ2PP/2KR1B1R b - - 4 9",
+      "text": "Dragón, ataque yugoslavo: las blancas han enrocado largo y lanzarán h4–h5 contra el alfil de g7 y el enroque negro. La respuesta más directa es golpear el centro inmediatamente.",
+      "orientation": "black",
+      "highlights": [
+        "g7",
+        "d5",
+        "c1"
+      ]
+    },
+    {
+      "type": "guess",
+      "fen": "r1bq1rk1/pp2ppbp/2np1np1/8/3NP3/2N1BP2/PPPQ2PP/2KR1B1R b - - 4 9",
+      "text": "Juegas con negras. Las blancas enrocaron largo. Golpea el centro.",
+      "solution": [
+        "d5"
+      ],
+      "exact": true,
+      "hint": "El peón de d6 puede avanzar para abrir el juego.",
+      "success": "¡Bien! ...d5 abre el centro: si exd5, ...Cxd5 y el alfil de g7 mira por la gran diagonal hacia b2, junto al rey blanco de c1. Es la reacción típica contra el ataque yugoslavo.",
+      "failure": "...d5: la ruptura central abre líneas hacia el enroque blanco antes de que el ataque de flanco llegue."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Por qué la ruptura ...d5 es tan importante para el negro en la Siciliana?",
+      "options": [
+        "Porque libera su posición y cambia el peón e4 blanco: el negro pasa a tener mayoría central y piezas activas.",
+        "Porque gana un peón siempre.",
+        "Porque impide el enroque blanco."
+      ],
+      "answer": 0,
+      "explanation": "Si ...d5 se puede jugar sin perder material, el negro suele igualar o más. Muchas líneas blancas buscan impedirla."
+    }
+  ]
+}

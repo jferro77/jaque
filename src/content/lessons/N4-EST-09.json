@@ -1,0 +1,57 @@
+{
+  "id": "N4-EST-09",
+  "title": "El principio de las dos debilidades",
+  "level": 4,
+  "pillar": "EST",
+  "summary": "Una sola debilidad casi siempre se puede defender: el defensor concentra sus piezas en ella. Para ganar hay que crear una segunda debilidad lejos de la primera. El defensor no puede cubrir las dos a la vez y, cuando sus piezas cambian de flanco, una de las dos cae. Es el método básico para convertir una ventaja pequeña.",
+  "objectives": [
+    "Fijar la primera debilidad y atar las piezas rivales a ella.",
+    "Crear una segunda debilidad en el otro flanco.",
+    "Alternar los ataques entre las dos para desbordar al defensor."
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "1r4k1/5ppp/8/1p6/1P6/8/5PPP/2R3K1 w - - 0 1",
+      "text": "Ejemplo esquemático: el peón negro de b5 es fijo y débil, pero la torre de b8 puede defenderlo. Si además las blancas consiguen una debilidad en el flanco de rey (avanzando sus peones para fijar o cambiar los negros), la defensa tendrá que repartirse.",
+      "highlights": [
+        "b5",
+        "g7",
+        "h7"
+      ]
+    },
+    {
+      "type": "quiz",
+      "text": "¿Por qué no basta con atacar una sola debilidad?",
+      "options": [
+        "Sí basta siempre.",
+        "Porque el defensor puede proteger un único punto con tantas piezas como el atacante lo ataca.",
+        "Porque las debilidades no se pueden ganar."
+      ],
+      "answer": 1,
+      "explanation": "Una contra una, la defensa suele aguantar. Con dos objetivos alejados, el atacante cambia de flanco más rápido de lo que el defensor puede seguirle."
+    },
+    {
+      "type": "quiz",
+      "text": "Tienes un final de torres con presión sobre un peón débil en b5. ¿Qué haces?",
+      "options": [
+        "Mantener la presión y crear otra debilidad en el flanco de rey, por ejemplo avanzando tus peones de ese flanco.",
+        "Atacar b5 una y otra vez con la torre, aunque esté bien defendido.",
+        "Cambiar las torres sin calcular."
+      ],
+      "answer": 0,
+      "explanation": "Fijar la primera debilidad ata al defensor; la segunda decide."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Qué papel juega el rey en este plan, sobre todo en los finales?",
+      "options": [
+        "Es una pieza más de ataque: se acerca a la debilidad que el rival no puede defender a tiempo.",
+        "Debe quedarse en el enroque.",
+        "Ninguno."
+      ],
+      "answer": 0,
+      "explanation": "En los finales el rey activo es a menudo la pieza que inclina la balanza entre las dos debilidades."
+    }
+  ]
+}

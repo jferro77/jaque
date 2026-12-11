@@ -1,0 +1,83 @@
+{
+  "id": "N4-TAC-01",
+  "title": "Interferencia",
+  "level": 4,
+  "pillar": "TAC",
+  "summary": "Dos piezas que se defienden a distancia dependen de que la línea entre ellas siga libre. La interferencia coloca una pieza (a menudo sacrificándola) justo en esa línea: la defensa se corta y algo queda colgando.",
+  "objectives": [
+    "Localizar las defensas a distancia (filas, columnas y diagonales) del rival.",
+    "Encontrar la casilla de corte en la que interponer una pieza propia.",
+    "Combinar el corte con una amenaza para que el rival no tenga tiempo de reparar la línea."
+  ],
+  "puzzleThemes": [
+    "interference"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "1r6/1b3qk1/p1P3p1/3Npn1p/5p2/1Q6/PP3P1P/2R3K1 w - - 2 27",
+      "text": "Mira el alfil de b7. Lo defienden dos piezas a distancia: la torre de b8 por la columna y la dama de f7 por la séptima fila. La dama blanca de b3 ya lo ataca. Si una de esas defensas desaparece, el alfil cae. La casilla c7 está justo en medio de la línea f7–b7.",
+      "highlights": [
+        "b7",
+        "c7",
+        "f7",
+        "b8"
+      ],
+      "arrows": [
+        "f7b7",
+        "b8b7"
+      ]
+    },
+    {
+      "type": "guess",
+      "fen": "1r6/1b3qk1/p1P3p1/3Npn1p/5p2/1Q6/PP3P1P/2R3K1 w - - 2 27",
+      "text": "Juegas con blancas. Corta una de las defensas del alfil de b7 y, a la vez, crea una amenaza.",
+      "solution": [
+        "c7",
+        "Re8",
+        "Qxb7"
+      ],
+      "hint": "El peón de c6 puede avanzar a una casilla que está en la línea de la dama negra.",
+      "success": "¡Interferencia! c7 tapa la séptima fila (la dama de f7 ya no ve b7) y además ataca la torre de b8. La torre se aparta y Dxb7 gana el alfil; el peón de c7 sigue amenazando coronar.",
+      "failure": "c7: el peón se interpone entre la dama de f7 y el alfil de b7 y ataca la torre. Después, Dxb7."
+    },
+    {
+      "type": "guess",
+      "fen": "r4r2/pp2pb1k/2p4p/3q1p2/3P1B1P/2PQP3/P4P2/2KR2R1 w - - 0 25",
+      "text": "Juegas con blancas. El peón de f5 solo lo defiende la dama negra por la quinta fila. Córtala.",
+      "solution": [
+        "Be5",
+        "Rg8",
+        "Qxf5+"
+      ],
+      "hint": "Un alfil puede colocarse entre d5 y f5.",
+      "success": "¡Bien! Ae5 se interpone en la quinta fila: la dama de d5 deja de defender f5. Además el alfil apunta a g7. Tras ...Tg8, Dxf5+ gana el peón con jaque y el ataque continúa.",
+      "failure": "Ae5 corta la línea d5–f5. El peón de f5 queda sin defensa y Dxf5+ entra con jaque."
+    },
+    {
+      "type": "guess",
+      "fen": "8/pp4p1/2p3k1/3nqr2/5pP1/3Q4/P4PK1/R6R b - - 0 28",
+      "text": "Juegas con negras. Las torres blancas de a1 y h1 se defienden por la primera fila. Haz que una pieza blanca se meta en medio.",
+      "solution": [
+        "f3+",
+        "Kg1",
+        "Qxa1+"
+      ],
+      "orientation": "black",
+      "hint": "Un jaque de peón obliga al rey a elegir casilla. ¿Y si elige la primera fila?",
+      "success": "¡Interferencia forzada! f3+ obliga al rey a moverse (no puede comer f3: lo defiende la torre de f5). En g1 el rey se interpone entre las dos torres y Dxa1+ gana una torre. Si el rey sube a la tercera fila, queda expuesto a los jaques de la dama y la torre negras.",
+      "failure": "f3+: tras Rg1 el propio rey corta la primera fila y la torre de a1 cae con jaque."
+    },
+    {
+      "type": "quiz",
+      "text": "¿En qué se diferencian la interferencia y la clavada?",
+      "options": [
+        "En la clavada atacas una pieza que no puede moverse; en la interferencia pones una pieza tuya en la línea entre dos piezas rivales para cortar su conexión.",
+        "Son lo mismo: en las dos hay una pieza en medio de una línea.",
+        "La interferencia solo se hace con peones."
+      ],
+      "answer": 0,
+      "explanation": "Las dos hablan de líneas, pero la interferencia es activa: tú colocas el obstáculo. Funciona mejor cuando la pieza que interpones también amenaza algo (como c7 atacando b8), porque el rival no puede ocuparse de todo."
+    }
+  ]
+}

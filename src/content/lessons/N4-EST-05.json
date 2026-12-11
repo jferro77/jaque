@@ -1,0 +1,65 @@
+{
+  "id": "N4-EST-05",
+  "title": "Cadena francesa",
+  "level": 4,
+  "pillar": "EST",
+  "summary": "En la Francesa con e5, las blancas tienen una cadena de peones d4–e5 y las negras d5–e6. Una cadena se ataca por la base: la base blanca es d4, que las negras atacan con ...c5 y ...Cc6/...Db6. El segundo golpe es ...f6, que ataca la cabeza (e5). Las blancas, a su vez, apoyan d4 con c3 y Cf3 y buscan f4–f5.",
+  "objectives": [
+    "Atacar la base de la cadena (d4) con …c5.",
+    "Atacar la cabeza (e5) con …f6 en el momento adecuado.",
+    "Entender los planes blancos: apoyar d4 y atacar en el flanco de rey."
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "r1b1kbnr/pp3ppp/1qn1p3/2ppP3/3P4/P1P2N2/1P3PPP/RNBQKB1R b KQkq - 0 6",
+      "text": "Variante del avance: las negras presionan d4 con ...c5, ...Cc6 y ...Db6. Las blancas lo defienden con c3 y Cf3. a3 prepara b4 para ganar espacio en el flanco de dama.",
+      "orientation": "black",
+      "highlights": [
+        "d4",
+        "e5",
+        "c5"
+      ],
+      "arrows": [
+        "b6d4",
+        "c6d4",
+        "c5d4"
+      ]
+    },
+    {
+      "type": "quiz",
+      "fen": "r1b1kbnr/pp3ppp/1qn1p3/2ppP3/3P4/P1P2N2/1P3PPP/RNBQKB1R b KQkq - 0 6",
+      "text": "¿Dónde se ataca una cadena de peones según la regla clásica (Nimzowitsch)?",
+      "options": [
+        "Por la base: el peón que sostiene a los demás (aquí d4).",
+        "Por la cabeza: el peón más avanzado (aquí e5), siempre primero.",
+        "Por el centro de la cadena."
+      ],
+      "answer": 0,
+      "explanation": "Si la base cae, la cadena entera se tambalea. La cabeza se ataca después (...f6), cuando la base está bajo presión.",
+      "orientation": "black"
+    },
+    {
+      "type": "quiz",
+      "text": "¿Qué riesgo tiene ...f6 en la Francesa?",
+      "options": [
+        "Encierra al alfil de f8 para siempre.",
+        "Debilita e6 y la diagonal del rey negro; si las blancas abren la columna f, el peón de e6 puede volverse débil.",
+        "Ninguno: siempre es buena."
+      ],
+      "answer": 1,
+      "explanation": "Tras ...f6 exf6, el peón de e6 queda retrasado en una columna semiabierta. Se compensa con piezas activas y presión sobre d4."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Qué plan buscan las blancas en el flanco de rey con la cadena d4–e5?",
+      "options": [
+        "Ganar espacio con f4–f5 (o atacar con piezas como Ad3, Dg4) aprovechando que e5 quita f6 al caballo negro.",
+        "Jugar c4 inmediatamente siempre.",
+        "Cambiar el peón de e5 cuanto antes."
+      ],
+      "answer": 0,
+      "explanation": "El peón de e5 es una cuña en el campo negro: sin un caballo en f6, el enroque negro tiene menos defensores."
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "id": "N4-CAL-07",
+  "title": "Ejercicios con reloj",
+  "level": 4,
+  "pillar": "CAL",
+  "summary": "Para entrenar el cálculo de verdad, resuelve posiciones difíciles con un tiempo fijo (20–30 minutos) y escribe las variantes antes de mirar la solución. Escribir obliga a ser concreto: cada rama tiene que terminar en una evaluación. Después compara con la solución y anota qué se te escapó.",
+  "objectives": [
+    "Resolver con un tiempo fijo, sin mover las piezas.",
+    "Escribir las variantes con su evaluación final.",
+    "Revisar los fallos: candidatas no vistas, defensas olvidadas, evaluaciones erróneas."
+  ],
+  "puzzleThemes": [
+    "veryLong"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "2r3k1/p5pp/8/5p2/3Rp3/PrBnP3/RP3PPP/5K2 b - - 5 28",
+      "text": "Ejercicio con reloj: tómate unos minutos y escribe la variante antes de jugar. Fíjate en el alfil de c3 (lo atacan dos torres), en la torre blanca de a2 y en tu caballo de d3, cerca del rey.",
+      "orientation": "black",
+      "highlights": [
+        "c3",
+        "a2",
+        "d3"
+      ]
+    },
+    {
+      "type": "guess",
+      "fen": "2r3k1/p5pp/8/5p2/3Rp3/PrBnP3/RP3PPP/5K2 b - - 5 28",
+      "text": "Juegas con negras. Calcula la combinación completa.",
+      "solution": [
+        "Rcxc3",
+        "bxc3",
+        "Rb1+",
+        "Ke2",
+        "Nc1+",
+        "Kd1",
+        "Nxa2+"
+      ],
+      "orientation": "black",
+      "hint": "Elimina el alfil, entra con la torre en la primera fila y busca un jaque descubierto.",
+      "success": "¡Bien! ...Tcxc3 bxc3 Tb1+ Re2 Cc1+ Rd1 y ...Cxa2+ es jaque descubierto de la torre de b1: ganas la torre de a2. Al final tienes una pieza de más.",
+      "failure": "...Tcxc3 bxc3 Tb1+ Re2 Cc1+ Rd1 Cxa2+."
+    },
+    {
+      "type": "guess",
+      "fen": "2k5/ppp2pp1/2n3r1/6rp/2PB4/1P2QPq1/P5P1/3R1RK1 w - - 1 24",
+      "text": "Juegas con blancas. Tu rey está amenazado. Calcula un mate forzado empezando con un jaque.",
+      "solution": [
+        "Qe8+",
+        "Nd8",
+        "Qxd8+",
+        "Kxd8",
+        "Bf6+",
+        "Ke8",
+        "Rd8#"
+      ],
+      "hint": "Jaque en e8 y después sacrifica la dama para abrir la columna d.",
+      "success": "¡Mate! De8+ Cd8 Dxd8+ Rxd8 Af6+ (jaque doble de alfil y torre) Re8 Td8#.",
+      "failure": "De8+ Cd8 Dxd8+ Rxd8 Af6+ Re8 Td8#."
+    },
+    {
+      "type": "quiz",
+      "text": "Has resuelto un ejercicio con reloj y fallaste. ¿Qué es lo más útil?",
+      "options": [
+        "Clasificar el error: ¿no viste la candidata, olvidaste una defensa o evaluaste mal el final?",
+        "Pasar al siguiente ejercicio sin mirar la solución.",
+        "Repetir el mismo ejercicio hasta memorizarlo."
+      ],
+      "answer": 0,
+      "explanation": "Saber qué tipo de error cometes dice qué entrenar: más visión, más rigor con las defensas o mejor evaluación."
+    }
+  ]
+}

@@ -265,5 +265,36 @@ Pendiente / para 5d–5e:
 - Revisar las lecciones del nivel 3 en `npm run dev` (no se recorrieron en el navegador).
 - Lagunas de niveles altos sin validar: FEN de Saavedra y Vančura; trampas de aperturas.
 
-## Siguiente: Fase 5d — Nivel 4 (Avanzado)
-Ver `PLAN.md` § Fase 5 y `docs/curriculum.md` § Nivel 4.
+## Fase 5d — Lecciones del nivel 4 (Avanzado) ✅ (2026-12-11)
+Hecho:
+- **51 lecciones** del nivel 4 en `src/content/lessons/` (todas las de `docs/curriculum.md`: TAC 01–10, CAL 01–08,
+  FIN 01–10, EST 01–10, MED 01–08, ANA 01–05), en español y con texto propio. Cada una tiene explicación y ejercicios
+  (`guess` y/o `quiz`); táctica y cálculo tienen siempre `guess`; en finales, FIN-01/04/06/07 son sobre todo de quiz.
+- Validadas con el motor las referencias del nivel 4: Saavedra (FEN del temario; c7 es la única que gana y c8=T tras
+  ...Td4), Vančura (FEN del temario: tablas; ...Tf6/...Tf4+ hacen tablas y ...Ta1 pierde), Torre – Lasker 1925 (molino;
+  Txg7+ la mejor), Botvinnik – Capablanca 1938 (Aa3 la mejor; el ejercicio acaba en Dxf6+ porque luego Df7+ vale tanto como e7) y Botvinnik – Vidmar 1936 (Cxf7 y Axf6 igual de buenas).
+- Opciones de los `quiz` del nivel 4 rotadas de forma determinista: la correcta ya no está siempre la primera.
+- Validador: 175/175 sin errores ni avisos; `npm test` (77), `npm run lint` (solo avisos previos) y `npm run build` pasan.
+
+Decisiones:
+- Muchas posiciones de táctica, cálculo y finales son puzzles CC0 de Lichess (franjas 1600–2000) con explicación propia;
+  el resto, construidas a mano o de partidas anteriores a 1950, comprobadas con el motor.
+- Pasos estratégicos con `guess` + `exact` solo donde la jugada temática es la primera o casi del motor: …d5 en el
+  Dragón yugoslavo, b4 en la India de Rey, a4 profiláctica en la Scheveningen, d5 y Cbd2 en la Española Chigorin, b5 del
+  ataque de minorías y …f6 en la Francesa Tarrasch. El resto de EST/MED y todo ANA usan `quiz`.
+- Sin ejemplos posteriores a 1950: ataque de minorías y peones colgantes van con posiciones de apertura construidas.
+  Dama contra torre usa un zugzwang verificado (rey y torre negros en b8/b7, rey blanco en a6) sin afirmar que sea el
+  diagrama exacto de Philidor.
+- La etiqueta `equality` existe en el dataset pero casi no tiene puzzles en el muestreo; TAC-09 y MED-07 la llevan junto
+  a `defensiveMove`.
+- Los ficheros se generaron con scripts de la carpeta temporal de la sesión (ayudantes `ex/gs/qz/demo`); el contenido
+  vive solo en los JSON.
+
+Pendiente / para 5e:
+- Revisar las lecciones del nivel 4 en `npm run dev` (no se recorrieron en el navegador).
+- En los niveles 1–3 la respuesta correcta del quiz es siempre la primera opción: rotarlas como en el nivel 4 o
+  barajarlas en el visor.
+- Lagunas sin validar: trampas de aperturas (para 5f).
+
+## Siguiente: Fase 5e — Nivel 5 (Experto)
+Ver `PLAN.md` § Fase 5 y `docs/curriculum.md` § Nivel 5.

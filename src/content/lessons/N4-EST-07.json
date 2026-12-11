@@ -1,0 +1,59 @@
+{
+  "id": "N4-EST-07",
+  "title": "Maroczy, India de Rey y Stonewall",
+  "level": 4,
+  "pillar": "EST",
+  "summary": "Tres estructuras de espacio contra ruptura. Maroczy: peones blancos en c4 y e4 contra la Siciliana; las blancas tienen espacio y el negro busca ...b5 o ...f5. India de Rey: centro cerrado (d5 contra e5) y carrera de flancos: las blancas atacan con c4–c5 y b4, las negras con ...f5. Stonewall: peones en c6, d5, e6 y f5 (o al revés); controla e4, pero deja la casilla e5 débil.",
+  "objectives": [
+    "Entender la lucha espacio contra ruptura.",
+    "Conocer los planes de flanco en la India de Rey cerrada.",
+    "Saber qué casilla debilita el Stonewall."
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "r2q1rk1/pp1bppbp/2np1np1/8/2PNP3/2N1B3/PP2BPPP/R2Q1RK1 w - - 2 10",
+      "text": "Maroczy: c4 y e4 controlan d5 y dan espacio. El negro tiene una posición sólida pero estrecha: busca ...a6 y ...b5 o ...f5 cuando sea posible. Las blancas mantienen el control y juegan en el flanco de dama.",
+      "highlights": [
+        "c4",
+        "e4",
+        "d5"
+      ]
+    },
+    {
+      "type": "explain",
+      "fen": "r1bq1rk1/ppp1npbp/3p1np1/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQ1RK1 w - - 1 9",
+      "text": "India de Rey, centro cerrado tras d5. Cada bando ataca por el flanco hacia el que apuntan sus peones: las blancas por el de dama (c4–c5, b4), las negras por el de rey (...Cd7/...Ce8 y ...f5).",
+      "highlights": [
+        "d5",
+        "e5",
+        "c4",
+        "f7"
+      ]
+    },
+    {
+      "type": "guess",
+      "fen": "r1bq1rk1/ppp1npbp/3p1np1/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQ1RK1 w - - 1 9",
+      "text": "Juegas con blancas. Empieza tu ataque en el flanco de dama.",
+      "solution": [
+        "b4"
+      ],
+      "exact": true,
+      "hint": "Un peón prepara c5.",
+      "success": "¡Bien! b4 gana espacio y prepara c5 para abrir la columna c. Es el ataque de bayoneta: rápido y directo.",
+      "failure": "b4: el plan blanco está en el flanco de dama, hacia donde apuntan sus peones."
+    },
+    {
+      "type": "quiz",
+      "fen": "rnbqk2r/pp4pp/2pbpn2/3p1p2/2PP4/5NP1/PP2PPBP/RNBQ1RK1 w kq - 2 7",
+      "text": "En el Stonewall (peones negros c6, d5, e6, f5), ¿qué casilla queda débil?",
+      "options": [
+        "e5: ningún peón negro puede controlarla y es ideal para un caballo blanco.",
+        "e4.",
+        "h7."
+      ],
+      "answer": 0,
+      "explanation": "El Stonewall controla e4 con firmeza, pero e5 es un agujero permanente. Las blancas buscan instalar un caballo allí."
+    }
+  ]
+}

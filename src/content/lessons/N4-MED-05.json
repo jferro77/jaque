@@ -1,0 +1,59 @@
+{
+  "id": "N4-MED-05",
+  "title": "Jugar contra el aislado",
+  "level": 4,
+  "pillar": "MED",
+  "summary": "Contra el peón aislado el plan es claro: bloquearlo (una pieza en la casilla de delante, idealmente un caballo), cambiar piezas para reducir su potencial de ataque y, en el final, atacarlo con torres y rey. Lo que hay que evitar es la ruptura d4–d5 en el momento en que el rival tiene las piezas listas.",
+  "objectives": [
+    "Bloquear la casilla delante del aislado.",
+    "Cambiar piezas, sobre todo las menores que atacan el enroque.",
+    "Atacar el aislado en el final con torres y rey."
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "r1bq1rk1/pp2bppp/2n1p3/3n4/3P4/2NB1N2/PP3PPP/R1BQR1K1 b - - 5 10",
+      "text": "Juegas con negras contra el aislado de d4. Tu caballo en d5 es el bloqueador perfecto: no lo atacan peones y frena d4–d5. El alfil de e7 defiende el flanco de rey y puedes cambiar piezas con ...Cxc3 o ...Cb4 en el momento adecuado.",
+      "orientation": "black",
+      "highlights": [
+        "d5",
+        "d4"
+      ]
+    },
+    {
+      "type": "quiz",
+      "fen": "r1bq1rk1/pp2bppp/2n1p3/3n4/3P4/2NB1N2/PP3PPP/R1BQR1K1 b - - 5 10",
+      "text": "¿Por qué el caballo es la pieza ideal para bloquear el aislado?",
+      "options": [
+        "Porque desde la casilla de bloqueo sigue activo (controla casillas importantes) y no puede ser echado por peones.",
+        "Porque es la pieza más valiosa.",
+        "Porque no puede ser capturado."
+      ],
+      "answer": 0,
+      "explanation": "Un alfil o una torre también pueden bloquear, pero pierden alcance. El caballo en d5 es activo y estable.",
+      "orientation": "black"
+    },
+    {
+      "type": "quiz",
+      "text": "¿Qué cambios favorecen al bando que juega contra el aislado?",
+      "options": [
+        "Ninguno: conviene mantener todas las piezas.",
+        "Solo cambiar peones.",
+        "Los de piezas menores y damas, que reducen el ataque rival y acercan el final, donde el aislado es solo una debilidad."
+      ],
+      "answer": 2,
+      "explanation": "Con menos piezas, la ventaja dinámica del aislado desaparece y su debilidad estática queda."
+    },
+    {
+      "type": "quiz",
+      "text": "El bando con el aislado prepara d4–d5. ¿Qué haces?",
+      "options": [
+        "Ignorarlo.",
+        "Atacar en el flanco opuesto.",
+        "Aumentar el control de d5 con piezas (caballo, alfil, dama, torre) para que la ruptura no funcione."
+      ],
+      "answer": 2,
+      "explanation": "Si d5 funciona, el aislado desaparece y las piezas rivales se activan. Controlar d5 es la prioridad."
+    }
+  ]
+}

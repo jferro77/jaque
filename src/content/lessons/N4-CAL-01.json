@@ -1,0 +1,68 @@
+{
+  "id": "N4-CAL-01",
+  "title": "Comparar posiciones finales",
+  "level": 4,
+  "pillar": "CAL",
+  "summary": "Cuando tienes dos candidatas, no basta con calcularlas: hay que comparar dónde termina cada una. Lleva cada variante hasta una posición tranquila, cuenta el material y mira quién está mejor; luego elige la que acaba mejor para ti. Comparar dos finales es más fácil que evaluar cada uno en abstracto.",
+  "objectives": [
+    "Llevar cada candidata hasta una posición estable.",
+    "Comparar material, seguridad del rey y actividad al final de cada rama.",
+    "Elegir la candidata cuyo final es mejor, aunque empiece de forma menos natural."
+  ],
+  "puzzleThemes": [
+    "intermezzo"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "3r1rk1/2p3p1/pp2pBQp/2q5/P4P2/1P1BN3/6PP/3R2K1 b - - 0 28",
+      "text": "Las blancas acaban de comer un caballo en f6. Candidata A: recapturar ya con ...Txf6. Candidata B: ...Dxe3+ primero y luego ...Txf6. En A el material queda igual; en B, ¿qué pasa? Compara las dos posiciones finales antes de decidir.",
+      "orientation": "black",
+      "highlights": [
+        "f6",
+        "e3"
+      ]
+    },
+    {
+      "type": "guess",
+      "fen": "3r1rk1/2p3p1/pp2pBQp/2q5/P4P2/1P1BN3/6PP/3R2K1 b - - 0 28",
+      "text": "Juegas con negras. Elige la candidata cuyo final es mejor.",
+      "solution": [
+        "Qxe3+",
+        "Kh1",
+        "Rxf6"
+      ],
+      "hint": "El caballo de e3 está sin defensa y tu dama lo ataca.",
+      "success": "¡Bien comparado! Con ...Dxe3+ Rh1 Txf6 recuperas la pieza y además te quedas con el caballo de e3: una pieza de ventaja. Con ...Txf6 directamente solo habrías igualado.",
+      "failure": "...Dxe3+ primero: tras Rh1 el alfil de f6 sigue colgando y ...Txf6 lo recupera. Final de la rama: una pieza de más."
+    },
+    {
+      "type": "guess",
+      "fen": "1k3b1r/ppp2pp1/2n1q2p/r7/Q7/P3BN2/1P3PPP/3R1RK1 w - - 2 16",
+      "text": "Juegas con blancas. La torre de a5 ataca tu dama. Retirarla es lo natural, pero compara con la otra opción: Dxa5. Lleva la variante hasta el final.",
+      "solution": [
+        "Qxa5",
+        "Nxa5",
+        "Rd8+",
+        "Qc8",
+        "Bxa7+",
+        "Kxa7",
+        "Rxc8"
+      ],
+      "hint": "Tras Dxa5 Cxa5 tienes un jaque en d8 que atrae a la dama negra.",
+      "success": "¡Bien calculado! Dxa5 Cxa5 Td8+ Dc8 Axa7+ Rxa7 Txc8. Cuenta: diste dama y alfil y recibiste torre, dama y peón. Al final de la rama tienes la calidad y un peón de ventaja; retirando la dama solo habrías conservado la igualdad.",
+      "failure": "Dxa5 Cxa5 Td8+ Dc8 Axa7+ Rxa7 Txc8: la posición final es mucho mejor que tras retirar la dama."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Cuándo das por terminada una variante para compararla con otra?",
+      "options": [
+        "En cuanto ganas algo de material, aunque el rival pueda recuperarlo.",
+        "Cuando llegas a una posición tranquila: sin capturas pendientes ni amenazas inmediatas, de forma que el recuento de material y la evaluación son fiables.",
+        "Siempre después de tres jugadas exactas."
+      ],
+      "answer": 1,
+      "explanation": "Si cortas la variante en medio de un cambio, comparas posiciones falsas. Aagaard insiste en evaluar la posición final de cada rama, no la intermedia."
+    }
+  ]
+}

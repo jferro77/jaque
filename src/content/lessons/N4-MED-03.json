@@ -1,0 +1,67 @@
+{
+  "id": "N4-MED-03",
+  "title": "Romper la cadena francesa",
+  "level": 4,
+  "pillar": "MED",
+  "summary": "Ver la ruptura en acción: en la Francesa Tarrasch las negras golpean la cabeza de la cadena con ...f6 cuando la base (d4) ya está presionada. Tras exf6, las negras liberan sus piezas, abren la columna f para su torre y presionan d4 y e4. A cambio, el peón de e6 puede quedar débil.",
+  "objectives": [
+    "Jugar …f6 cuando la base de la cadena ya está presionada.",
+    "Usar la columna f y el centro tras el cambio.",
+    "Vigilar la debilidad de e6."
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "r1bqkb1r/pp1n1ppp/2n1p3/3pP3/3P4/3B4/PP1NNPPP/R1BQK2R b KQkq - 0 8",
+      "text": "Francesa Tarrasch tras el cambio en d4. Los peones blancos d4–e5 forman la cadena; las negras ya han cambiado su peón c. Ahora la cabeza de la cadena, e5, es el objetivo.",
+      "orientation": "black",
+      "highlights": [
+        "e5",
+        "d4",
+        "f6"
+      ]
+    },
+    {
+      "type": "guess",
+      "fen": "r1bqkb1r/pp1n1ppp/2n1p3/3pP3/3P4/3B4/PP1NNPPP/R1BQK2R b KQkq - 0 8",
+      "text": "Juegas con negras. Ataca la cabeza de la cadena.",
+      "solution": [
+        "f6"
+      ],
+      "exact": true,
+      "hint": "El peón de f7 contra e5.",
+      "success": "¡Bien! ...f6 ataca e5. Tras exf6 Cxf6 las negras tienen piezas activas, la columna f semiabierta y presión sobre d4; el precio es el peón de e6, que habrá que vigilar.",
+      "failure": "...f6: con la base (d4) aislada del resto de peones, la cabeza (e5) cae o se cambia."
+    },
+    {
+      "type": "demo",
+      "fen": "r1bqkb1r/pp1n1ppp/2n1p3/3pP3/3P4/3B4/PP1NNPPP/R1BQK2R b KQkq - 0 8",
+      "text": "Una continuación típica: el negro desarrolla con rapidez y apunta al centro.",
+      "moves": [
+        "f6",
+        "exf6",
+        "Nxf6",
+        "Nf3",
+        "Bd6"
+      ],
+      "notes": [
+        "",
+        "",
+        "El caballo vuelve a f6 y controla e4.",
+        "",
+        "Todas las piezas negras salen; el enroque y ...Dc7 o ...e5 vendrán después."
+      ]
+    },
+    {
+      "type": "quiz",
+      "text": "Tras ...f6 exf6 Cxf6, ¿qué debilidad tiene el negro?",
+      "options": [
+        "El rey en g8.",
+        "Ninguna.",
+        "El peón de e6, retrasado en una columna semiabierta, y la casilla e5."
+      ],
+      "answer": 2,
+      "explanation": "El negro lo compensa con actividad. Si sus piezas se vuelven pasivas, e6 y e5 pueden convertirse en un problema serio."
+    }
+  ]
+}

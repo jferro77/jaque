@@ -1,0 +1,66 @@
+{
+  "id": "N4-CAL-05",
+  "title": "La mejor defensa del rival",
+  "level": 4,
+  "pillar": "CAL",
+  "summary": "Un error común al calcular es esperar respuestas cómodas: suponer que el rival recapturará de la forma que nos conviene. En cada rama hay que buscar su mejor defensa, incluidas las que devuelven material, tapan jaques o contraatacan.",
+  "objectives": [
+    "Buscar en cada rama la respuesta más incómoda del rival.",
+    "Comprobar las distintas formas de recapturar.",
+    "No dar por buena una variante hasta refutar la mejor defensa."
+  ],
+  "puzzleThemes": [
+    "defensiveMove"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "2k5/pp1rq1pp/4Qb2/1P1p4/P1nP4/2P3BP/5PPK/4R3 w - - 3 24",
+      "text": "Las damas están frente a frente en la columna e y tu torre de e1 respalda a la tuya. Con Dxe7, ...Axe7 o ...Txe7 y no ganas nada. Pero hay un jaque en g8. Antes de jugarlo, piensa en todas las defensas negras.",
+      "highlights": [
+        "e6",
+        "e7",
+        "g8"
+      ]
+    },
+    {
+      "type": "guess",
+      "fen": "2k5/pp1rq1pp/4Qb2/1P1p4/P1nP4/2P3BP/5PPK/4R3 w - - 3 24",
+      "text": "Juegas con blancas. Calcula Dg8+ teniendo en cuenta las mejores respuestas.",
+      "solution": [
+        "Qg8+",
+        "Rd8",
+        "Rxe7",
+        "Rxg8",
+        "Rc7+",
+        "Kd8",
+        "Rxb7"
+      ],
+      "hint": "Dg8+ obliga a tapar en d8 y deja la dama negra atacada por tu torre.",
+      "success": "¡Bien! Dg8+ Td8 Txe7. Si ...Axe7, Dxh7 y tu dama se come los peones del flanco de rey: ventaja decisiva. Por eso la mejor defensa es ...Txg8; entonces Tc7+ Rd8 Txb7 y la torre domina la séptima, va a por a7 y tus peones de más deciden.",
+      "failure": "Dg8+ Td8 Txe7 Txg8 Tc7+ Rd8 Txb7."
+    },
+    {
+      "type": "quiz",
+      "text": "Calculas un ataque y la variante gana si el rival recaptura con la torre. ¿Qué debes comprobar?",
+      "options": [
+        "Si la torre está bien colocada.",
+        "Qué pasa si recaptura con otra pieza o no recaptura y contraataca.",
+        "Nada más: ya está calculado."
+      ],
+      "answer": 1,
+      "explanation": "Las variantes esperanzadas fallan en la rama que no se miró. Comprueba todas las respuestas razonables, empezando por la que más te molesta."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Cuál de estas defensas suele olvidarse al calcular?",
+      "options": [
+        "Devolver el material ganado para frenar el ataque o ganar tiempo.",
+        "Recapturar la pieza que se acaba de capturar.",
+        "Mover el rey cuando recibe jaque."
+      ],
+      "answer": 0,
+      "explanation": "Un defensor fuerte devuelve material si con eso apaga el ataque. Si tu variante solo funciona cuando el rival se aferra a todo, revisa esa posibilidad."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "id": "N4-ANA-02",
+  "title": "Seis áreas de diagnóstico",
+  "level": 4,
+  "pillar": "ANA",
+  "summary": "Para saber qué entrenar, puntúate en seis áreas: táctica, finales, convertir ventajas, recursos en posiciones malas, gestión del tiempo y apertura. El radar del informe de la app usa estas mismas áreas. Compararte con jugadores de tu rating te dice dónde está tu punto más débil relativo, que suele ser el que más puntos de rating da al mejorarlo.",
+  "objectives": [
+    "Conocer las seis áreas de diagnóstico.",
+    "Detectar en cuál estás más bajo respecto a tu nivel.",
+    "Elegir el área de entrenamiento según el diagnóstico."
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "text": "Las seis áreas: 1) táctica (ver y ejecutar golpes), 2) finales (técnica y teoría), 3) convertir ventajas (ganar las posiciones ganadas), 4) recursos defensivos (salvar posiciones malas), 5) gestión del tiempo, 6) apertura (salir con una posición jugable)."
+    },
+    {
+      "type": "quiz",
+      "text": "Ganas muchas posiciones con ventaja clara, pero pierdes casi todas las que te van mal. ¿Qué área está más baja?",
+      "options": [
+        "Recursos defensivos: saber resistir y buscar contrajuego en posiciones malas.",
+        "Convertir ventajas.",
+        "Apertura."
+      ],
+      "answer": 0,
+      "explanation": "Si conviertes bien pero no te defiendes, entrena defensa activa y tácticas defensivas (perpetuo, fortalezas, contraataque)."
+    },
+    {
+      "type": "quiz",
+      "text": "Llegas bien a la mitad de la partida, pero pierdes muchas por tiempo. ¿Qué área revisas?",
+      "options": [
+        "Gestión del tiempo: dónde gastas los minutos y en qué tipo de posiciones sobrepiensas.",
+        "Finales.",
+        "Táctica."
+      ],
+      "answer": 0,
+      "explanation": "La gestión del tiempo es una habilidad entrenable: repartir el reloj, decidir rápido en posiciones simples y pensar en las críticas."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Por qué compararte con jugadores de tu mismo rating?",
+      "options": [
+        "No sirve de nada.",
+        "Porque así sabes qué área está por debajo de lo normal para tu nivel, que es donde más puedes ganar.",
+        "Porque así te sientes mejor."
+      ],
+      "answer": 1,
+      "explanation": "Todos fallamos tácticas; lo importante es si fallas más que los demás de tu nivel."
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "id": "N4-TAC-07",
+  "title": "Ruptura y carrera de peones",
+  "level": 4,
+  "pillar": "TAC",
+  "summary": "En los finales de peones, a veces un sacrificio de peón abre camino a otro. La ruptura clásica rompe una cadena rival para que uno de tus peones pase y corone antes de que el rey contrario llegue. Antes de jugarla, hay que contar tiempos: quién corona primero y si el rey rival entra en el cuadrado.",
+  "objectives": [
+    "Conocer la ruptura con tres peones contra tres.",
+    "Contar los tiempos de una carrera de peones.",
+    "Usar la regla del cuadrado para saber si el rey alcanza al peón."
+  ],
+  "puzzleThemes": [
+    "pawnEndgame",
+    "advancedPawn"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "7k/ppp5/8/PPP5/8/8/8/7K w - - 0 1",
+      "text": "Tres peones contra tres, frente a frente, y los dos reyes lejos. Parece que nadie puede avanzar sin perder un peón. Pero las blancas tienen sus peones en la quinta fila, más cerca de coronar.",
+      "highlights": [
+        "a5",
+        "b5",
+        "c5"
+      ]
+    },
+    {
+      "type": "guess",
+      "fen": "7k/ppp5/8/PPP5/8/8/8/7K w - - 0 1",
+      "text": "Juegas con blancas. Rompe la cadena negra para coronar un peón.",
+      "solution": [
+        "b6"
+      ],
+      "hint": "Sacrifica el peón central del trío.",
+      "success": "¡La ruptura! Si ...cxb6, a6! bxa6 c6 y el peón corona; si ...axb6, c6! bxc6 a6. Dos sacrificios abren paso al tercer peón, y el rey negro está demasiado lejos.",
+      "failure": "b6: sacrificas el peón de b para que, después de otro sacrificio, uno de los peones de a o c pase."
+    },
+    {
+      "type": "guess",
+      "fen": "8/8/2p3p1/p1Np1p1p/P7/1P6/2k4K/8 w - - 0 53",
+      "text": "Juegas con blancas. El rey negro está en c2 y amenaza tus peones. Crea un peón pasado que corra solo.",
+      "solution": [
+        "b4",
+        "axb4",
+        "a5"
+      ],
+      "hint": "Ofrece el peón de b para que el de a quede libre.",
+      "success": "¡Bien! b4 desvía el peón de a5: tras ...axb4, a5 y el peón corre hacia a8. El caballo de c5 cubre a6 y b7, y el rey negro está lejos.",
+      "failure": "b4 y luego a5: el peón de a se vuelve pasado y el rey negro no llega a tiempo."
+    },
+    {
+      "type": "quiz",
+      "fen": "8/8/4k3/P7/8/8/8/7K b - - 0 1",
+      "text": "Peón blanco en a5 que avanza; rey negro en e6; juegan las negras. ¿Llega el rey?",
+      "options": [
+        "No, nunca llega.",
+        "Depende de si hay alfiles.",
+        "Sí: el cuadrado del peón va de a5 a d8 (a5–d5–d8–a8) y el rey, con su jugada, entra en d6/d7."
+      ],
+      "answer": 2,
+      "explanation": "Regla del cuadrado: traza un cuadrado desde el peón hasta la fila de coronación. Si el rey puede entrar en él con su jugada, alcanza al peón. Si juegan las negras, ...Rd6 entra en el cuadrado a5–d5–d8–a8.",
+      "orientation": "black"
+    }
+  ]
+}

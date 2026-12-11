@@ -1,0 +1,61 @@
+{
+  "id": "N4-TAC-04",
+  "title": "Jugadas tranquilas en combinaciones",
+  "level": 4,
+  "pillar": "TAC",
+  "summary": "Las combinaciones no están hechas solo de jaques y capturas. A veces la jugada decisiva es tranquila: no da jaque ni come, pero crea una amenaza imparable o encierra una pieza. Son difíciles de ver porque no forzamos al rival; hay que comprobar que ninguna defensa sirve.",
+  "objectives": [
+    "Buscar también jugadas sin jaque ni captura cuando las forzantes no bastan.",
+    "Ver la amenaza que crea la jugada tranquila.",
+    "Comprobar todas las defensas del rival."
+  ],
+  "puzzleThemes": [
+    "quietMove"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "8/5kp1/5pN1/4pPpR/P2p1b2/r2P4/1p2K3/8 w - - 0 43",
+      "text": "El rey negro de f7 tiene poco aire: el caballo de g6 controla e7 y f8, y el peón de f5 controla e6. Solo le quedan e8 y g8, las dos en la octava fila. No hay ningún jaque bueno, pero una torre en la octava cambia la situación.",
+      "highlights": [
+        "f8",
+        "h8"
+      ]
+    },
+    {
+      "type": "guess",
+      "fen": "8/5kp1/5pN1/4pPpR/P2p1b2/r2P4/1p2K3/8 w - - 0 43",
+      "text": "Juegas con blancas. Ningún jaque funciona. Encuentra la jugada tranquila que amenaza mate.",
+      "solution": [
+        "Rh8",
+        "e4",
+        "Rf8#"
+      ],
+      "hint": "La torre quiere llegar a la octava fila para dar jaque en f8.",
+      "success": "¡Jugada tranquila! Th8 amenaza Tf8#: el caballo de g6 cubre e7 y la torre en f8 estará defendida por él. Las negras no pueden impedirlo y Tf8# llega igualmente.",
+      "failure": "Th8: sin jaque, pero la amenaza Tf8# no tiene defensa."
+    },
+    {
+      "type": "guess",
+      "fen": "r5k1/ppp2pp1/7p/4r2P/6P1/P2B4/bPP5/2K3RR w - - 0 20",
+      "text": "Juegas con blancas. Se han cambiado las damas. El alfil negro de a2 está metido en tu campo. Enciérralo.",
+      "solution": [
+        "b3"
+      ],
+      "hint": "Una jugada de peón que corta la retirada del alfil.",
+      "success": "¡Atrapado! b3 cierra la diagonal de vuelta (a2–b3) y el alfil no tiene casillas. Si ...Axb3, cxb3 y has ganado una pieza por un peón.",
+      "failure": "b3: el alfil de a2 se queda sin salida; el rey de c1 y el peón de c2 controlan b1 y b3."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Por qué cuesta tanto ver las jugadas tranquilas?",
+      "options": [
+        "Porque solo existen en los finales.",
+        "Porque no obligan al rival a una respuesta concreta: hay que imaginar todas sus defensas y ver que ninguna funciona.",
+        "Porque son siempre malas jugadas."
+      ],
+      "answer": 1,
+      "explanation": "Con un jaque el árbol se estrecha; con una jugada tranquila se abre. Por eso el método es: buscar primero lo forzante y, si no basta, preguntarse qué amenaza imparable podría crear."
+    }
+  ]
+}

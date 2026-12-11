@@ -1,0 +1,73 @@
+{
+  "id": "N4-FIN-07",
+  "title": "Dama contra peón: teoría completa",
+  "level": 4,
+  "pillar": "FIN",
+  "summary": "Dama contra peón en séptima apoyado por su rey: la dama gana contra peones centrales y de caballo con una técnica de jaques que obligan al rey defensor a ponerse delante de su peón, lo que da tiempo al rey atacante para acercarse. Contra peones de alfil y de torre el defensor tiene un recurso de ahogado y, si el rey atacante está lejos, son tablas.",
+  "objectives": [
+    "Aplicar la técnica de jaques y clavadas contra un peón central.",
+    "Conocer el truco de ahogado con peón de alfil y de torre.",
+    "Saber cuándo el rey atacante está lo bastante cerca para ganar igualmente."
+  ],
+  "puzzleThemes": [
+    "queenEndgame"
+  ],
+  "steps": [
+    {
+      "type": "demo",
+      "fen": "K7/8/8/8/8/8/3pk3/7Q w - - 0 1",
+      "text": "La técnica contra un peón central: jaques que obligan al rey negro a bloquear su propio peón. Cada vez que lo consigue, el rey blanco da un paso.",
+      "moves": [
+        "Qe4+",
+        "Kf1",
+        "Qd3+",
+        "Ke1",
+        "Qe3+",
+        "Kd1",
+        "Ka7"
+      ],
+      "notes": [
+        "",
+        "",
+        "Clava el peón y da jaque.",
+        "",
+        "",
+        "El rey negro tiene que ponerse delante del peón.",
+        "Ahora hay tiempo: el rey blanco se acerca. El ciclo se repite hasta que llegue."
+      ]
+    },
+    {
+      "type": "quiz",
+      "text": "Peón negro en c2 apoyado por el rey en b2; dama blanca y rey blanco lejos. ¿Por qué suele ser tablas?",
+      "options": [
+        "Porque el peón de alfil corona más rápido.",
+        "Porque cuando la dama ataca, el rey negro puede ir a a1: si la dama come el peón, es ahogado; y si no lo come, el peón corona.",
+        "Porque la dama no puede dar jaques."
+      ],
+      "answer": 1,
+      "explanation": "Con el peón de alfil, el rey defensor se refugia en la esquina; capturar el peón ahoga. Solo gana si el rey atacante está ya cerca."
+    },
+    {
+      "type": "quiz",
+      "text": "Peón negro en a2, rey negro en b1. ¿Qué ocurre?",
+      "options": [
+        "La dama gana fácilmente.",
+        "Gana el peón.",
+        "Suele ser tablas: el rey negro se mete en a1 y la dama no puede forzarlo a salir sin dar ahogado."
+      ],
+      "answer": 2,
+      "explanation": "El peón de torre, como el de alfil, tiene la defensa del ahogado."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Qué hace la dama para ganar contra un peón central en séptima?",
+      "options": [
+        "Ir directamente a capturar el peón.",
+        "Esperar a que el peón corone y luego dar mate.",
+        "Dar jaques y clavadas hasta que el rey defensor tenga que ponerse delante de su peón; entonces acerca su rey una casilla."
+      ],
+      "answer": 2,
+      "explanation": "Cada vez que el rey bloquea su peón, el atacante gana un tiempo. Repitiendo el ciclo, el rey llega y el peón cae."
+    }
+  ]
+}

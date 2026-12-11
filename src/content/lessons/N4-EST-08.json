@@ -1,0 +1,57 @@
+{
+  "id": "N4-EST-08",
+  "title": "Profilaxis y sobreprotección",
+  "level": 4,
+  "pillar": "EST",
+  "summary": "Profilaxis es impedir el plan del rival antes de que se ejecute. Sobreprotección (otra idea de Nimzowitsch, en la segunda parte de \"Mi sistema\") es defender de más un punto fuerte, sobre todo un peón central o una casilla clave: las piezas que lo protegen quedan bien colocadas para todo lo demás.",
+  "objectives": [
+    "Identificar el plan del rival y frenarlo con una jugada.",
+    "Sobreproteger los puntos fuertes de tu posición.",
+    "Combinar la profilaxis con tus propios planes."
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "rnb2rk1/1pq1bppp/p2ppn2/8/3NPP2/2N1B3/PPP1B1PP/R2Q1RK1 w - - 3 10",
+      "text": "Scheveningen. El plan negro más natural es ...b5 seguido de ...Ab7 y ...b4, atacando el caballo de c3 y el peón de e4. Antes de seguir con tu ataque, piensa cómo impedirlo.",
+      "highlights": [
+        "b7",
+        "b5"
+      ]
+    },
+    {
+      "type": "guess",
+      "fen": "rnb2rk1/1pq1bppp/p2ppn2/8/3NPP2/2N1B3/PPP1B1PP/R2Q1RK1 w - - 3 10",
+      "text": "Juegas con blancas. Juega la jugada profiláctica contra ...b5.",
+      "solution": [
+        "a4"
+      ],
+      "exact": true,
+      "hint": "Un peón que controle b5.",
+      "success": "¡Profilaxis! a4 impide ...b5. Sin esa expansión, las negras tienen menos contrajuego en el flanco de dama y tus planes en el centro y el flanco de rey ganan tiempo.",
+      "failure": "a4: frena la expansión del negro en una sola jugada."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Qué es la sobreprotección?",
+      "options": [
+        "Defender un punto fuerte con más piezas de las necesarias, porque esas piezas quedan bien situadas para cualquier plan.",
+        "Defender todos los peones con piezas.",
+        "Poner el rey detrás de muchos peones."
+      ],
+      "answer": 0,
+      "explanation": "Nimzowitsch decía que las piezas que sobreprotegen un punto fuerte (como un peón en e5) obtienen fuerza de él."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Cuál es la diferencia entre profilaxis y defensa pasiva?",
+      "options": [
+        "Ninguna.",
+        "La profilaxis solo se hace con el rey.",
+        "La profilaxis frena el plan rival con una jugada útil y deja tus piezas listas; la pasividad solo reacciona y cede la iniciativa."
+      ],
+      "answer": 2,
+      "explanation": "Una buena jugada profiláctica cuesta poco y quita mucho al rival."
+    }
+  ]
+}

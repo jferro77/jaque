@@ -1,0 +1,55 @@
+{
+  "id": "N4-FIN-05",
+  "title": "Posición de Vančura",
+  "level": 4,
+  "pillar": "FIN",
+  "summary": "Torre y peón de torre en sexta contra torre: la defensa de Vančura (1924) coloca la torre al lado del peón, en su misma fila, atacándolo desde el flanco. Así la torre atacante queda atada a su defensa delante del peón, el rey blanco no puede acercarse sin recibir jaques laterales y el rey defensor espera en g7/h7.",
+  "objectives": [
+    "Colocar la torre en la fila del peón, atacándolo de lado.",
+    "Dar jaques laterales cuando el rey atacante se acerca.",
+    "Mantener el rey en g7/h7, sin ir hacia el peón."
+  ],
+  "puzzleThemes": [
+    "rookEndgame"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "R7/6k1/P4r2/8/2K5/8/8/8 b - - 0 1",
+      "text": "Posición de Vančura. La torre negra de f6 ataca el peón de a6 desde el lado. La torre blanca de a8 tiene que quedarse delante de su peón para defenderlo. Si el rey blanco se acerca (b5, b6), recibe jaques desde la columna f; si se esconde en b7, la torre negra ataca el peón y lo gana o da tablas.",
+      "orientation": "black",
+      "highlights": [
+        "f6",
+        "a6"
+      ],
+      "arrows": [
+        "f6a6"
+      ]
+    },
+    {
+      "type": "guess",
+      "fen": "R7/6k1/P7/8/2K5/8/8/5r2 b - - 0 1",
+      "text": "Juegas con negras. Coloca la torre en la posición de Vančura.",
+      "solution": [
+        "Rf6"
+      ],
+      "alsoAccept": [
+        "Rf4+"
+      ],
+      "hint": "Ataca el peón de a6 desde el lado, por la sexta fila.",
+      "success": "¡Vančura! ...Tf6 ataca a6 de lado: la torre blanca queda atada y el rey blanco recibirá jaques laterales si se acerca. Tablas.",
+      "failure": "...Tf6. Si la torre se queda en la primera fila (por ejemplo ...Ta1), el rey blanco escolta el peón y Ta7/Tb8 ganan."
+    },
+    {
+      "type": "quiz",
+      "text": "En la posición de Vančura, ¿por qué no conviene llevar el rey negro hacia el peón?",
+      "options": [
+        "Sí conviene: el rey debe ir a b7.",
+        "Porque el rey se metería en la trayectoria de los jaques de la torre blanca o permitiría a7 con la amenaza de Th8; el rey debe quedarse en g7/h7.",
+        "Porque el rey negro debe estar siempre en el centro."
+      ],
+      "answer": 1,
+      "explanation": "Con el rey en g7 o h7, la amenaza clásica (a7 seguido de Th8 ganando la torre si va a a1) no funciona, y la torre lateral hace todo el trabajo."
+    }
+  ]
+}

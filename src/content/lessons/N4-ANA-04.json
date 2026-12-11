@@ -1,0 +1,52 @@
+{
+  "id": "N4-ANA-04",
+  "title": "Mi fichero de finales",
+  "level": 4,
+  "pillar": "ANA",
+  "summary": "Guarda los finales que juegas y compáralos con la teoría de tu nivel: ¿era una posición de Lucena, de Philidor, de Vančura? ¿Sabías el plan? Con el tiempo verás qué finales te salen a menudo y cuáles no dominas. Es la forma más directa de conectar la teoría con tus partidas.",
+  "objectives": [
+    "Guardar las posiciones de final de tus partidas.",
+    "Identificar el final teórico más cercano.",
+    "Repasar la teoría de los finales que más se repiten."
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "R7/6k1/P4r2/8/2K5/8/8/8 b - - 0 1",
+      "text": "Ejemplo de entrada: \"Final de torres con peón de a. Mi rival defendió con la torre lateral (Vančura) y no pude ganar. Teoría: con el rey negro en g7 y la torre en la sexta, es tablas.\" Una posición, un nombre y una lección."
+    },
+    {
+      "type": "quiz",
+      "text": "En tu fichero aparecen muchos finales de torres con un peón de más que acabaron en tablas. ¿Qué repasas?",
+      "options": [
+        "Las aperturas.",
+        "La técnica de ganar finales de torres (Lucena, cortar al rey, torre detrás del peón pasado) y las defensas típicas para saber evitarlas.",
+        "Los finales de dama contra torre."
+      ],
+      "answer": 1,
+      "explanation": "Los finales de torres son los más frecuentes. Saber ganar los ganados y salvar los perdidos da muchos puntos."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Qué ganas al comparar tu final con la teoría?",
+      "options": [
+        "Saber si la posición era ganada, tablas o perdida, y si el error fue de conocimiento o de cálculo.",
+        "Nada: cada final es distinto.",
+        "Solo saber el resultado."
+      ],
+      "answer": 0,
+      "explanation": "Si el error fue no conocer la teoría, la solución es estudiarla; si fue de cálculo, la solución es practicar ese tipo de posición."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Con qué frecuencia conviene repasar el fichero?",
+      "options": [
+        "Nunca: basta con guardarlos.",
+        "Solo antes de un torneo importante, y entero.",
+        "De forma periódica (por ejemplo, cada mes), centrándote en los finales que más se repiten."
+      ],
+      "answer": 2,
+      "explanation": "Un repaso breve y regular fija mejor que un atracón ocasional."
+    }
+  ]
+}

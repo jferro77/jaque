@@ -1,0 +1,55 @@
+{
+  "id": "N4-TAC-09",
+  "title": "Salvar la partida: tácticas defensivas",
+  "level": 4,
+  "pillar": "TAC",
+  "summary": "La táctica también sirve para defenderse. Cuando el rival ataca, busca la jugada que elimina al atacante, tapa el jaque ganando tiempo o acepta un sacrificio porque has calculado que tu rey escapa. Y si estás perdido, recuerda los recursos de tablas: jaque perpetuo, ahogado y fortalezas.",
+  "objectives": [
+    "Eliminar la pieza atacante en vez de huir.",
+    "Aceptar un sacrificio tras comprobar que el rey sobrevive.",
+    "Conocer los recursos de tablas: perpetuo, ahogado y fortaleza."
+  ],
+  "puzzleThemes": [
+    "defensiveMove",
+    "equality"
+  ],
+  "steps": [
+    {
+      "type": "guess",
+      "fen": "2kr3r/pbpp1ppp/2p5/4R1n1/1q6/1P1B1Q2/2P1KPPP/3NR3 w - - 10 24",
+      "text": "Juegas con blancas. El caballo de g5 ataca tu dama y la torre de h8 vigila el rey de e2. Defiéndete sin perder material.",
+      "solution": [
+        "Rxg5",
+        "Rhe8+",
+        "Ne3"
+      ],
+      "hint": "En vez de mover la dama, elimina la pieza que la ataca. Prepara la respuesta al jaque.",
+      "success": "¡Bien! Txg5 elimina al atacante. Si ...The8+, Ce3 tapa el jaque y además defiende: las blancas quedan con una pieza de más.",
+      "failure": "Txg5 y, tras el jaque, Ce3. Mover la dama habría dejado al rey expuesto sin ganar nada."
+    },
+    {
+      "type": "guess",
+      "fen": "rnb2rk1/pp4pp/2p1p3/8/3PB2q/2P3b1/PPQ4P/RNB1K2R w KQ - 0 13",
+      "text": "Juegas con blancas. Las negras sacrificaron el alfil en g3 con jaque. ¿Lo aceptas?",
+      "solution": [
+        "hxg3",
+        "Qxg3+",
+        "Kd1"
+      ],
+      "hint": "Come el alfil y lleva el rey hacia el flanco de dama, donde no llegan los jaques.",
+      "success": "¡Bien calculado! hxg3 Dxg3+ y Rd1: el rey se va al flanco de dama y las negras no tienen más jaques útiles. Tienes una pieza de más.",
+      "failure": "hxg3 y, tras el jaque, Rd1: el rey escapa hacia c2 y el sacrificio no compensa."
+    },
+    {
+      "type": "quiz",
+      "text": "Estás perdido en material, pero tu dama puede dar jaques al rey rival, que no tiene escondite. ¿Qué buscas?",
+      "options": [
+        "Abandonar.",
+        "Un jaque perpetuo: repetir jaques sin que el rey pueda escapar, para forzar tablas.",
+        "Cambiar damas cuanto antes."
+      ],
+      "answer": 1,
+      "explanation": "El perpetuo es el recurso defensivo más común. Antes de rendirte, comprueba si el rey rival tiene refugio. Otros recursos: el ahogado (rey sin jugadas legales y sin estar en jaque) y las fortalezas."
+    }
+  ]
+}

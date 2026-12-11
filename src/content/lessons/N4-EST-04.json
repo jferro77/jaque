@@ -1,0 +1,60 @@
+{
+  "id": "N4-EST-04",
+  "title": "Estructura Caro-Eslava",
+  "level": 4,
+  "pillar": "EST",
+  "summary": "En la Caro-Kann y la Eslava, las negras apoyan d5 con ...c6 y suelen sacar el alfil de casillas claras antes de jugar ...e6. Su estructura es sólida (c6, d5/e6) pero algo pasiva. El plan clave es liberar el juego con una ruptura: ...c5 o ...e5, según dónde estén las piezas blancas.",
+  "objectives": [
+    "Sacar el alfil de casillas claras antes de cerrar con …e6.",
+    "Preparar las rupturas …c5 y …e5.",
+    "Saber qué ruptura conviene según la posición."
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "r2qk2r/pp1n1ppp/2p1pn2/5b2/PbBP4/2N1PN2/1P2QPPP/R1B2RK1 b kq - 4 9",
+      "text": "Eslava: el alfil negro ya está fuera, en f5, antes de ...e6. El peón de c6 y el de e6 forman una base sólida. Para no quedarse pasivas, las negras preparan ...e5 (con ...Cbd7 y ...De7/...Dc7) o ...c5.",
+      "orientation": "black",
+      "highlights": [
+        "f5",
+        "c6",
+        "e6"
+      ]
+    },
+    {
+      "type": "quiz",
+      "fen": "r2qk2r/pp1n1ppp/2p1pn2/5b2/PbBP4/2N1PN2/1P2QPPP/R1B2RK1 b kq - 4 9",
+      "text": "¿Por qué las negras sacan el alfil de casillas claras antes de ...e6?",
+      "options": [
+        "Porque así enrocan antes.",
+        "Porque el alfil de casillas claras no sirve en esta apertura.",
+        "Porque después de ...e6 ese alfil quedaría encerrado detrás de sus peones."
+      ],
+      "answer": 2,
+      "explanation": "Es la diferencia con el Gambito de Dama Ortodoxo, donde el alfil de c8 sufre durante muchas jugadas.",
+      "orientation": "black"
+    },
+    {
+      "type": "quiz",
+      "text": "Las blancas han jugado e4 y tienen peones en d4 y e4. ¿Qué ruptura suele usar el negro?",
+      "options": [
+        "Ninguna: esperar.",
+        "...c5 o ...e5 para atacar el centro blanco antes de que avance y quede asfixiante.",
+        "...g5."
+      ],
+      "answer": 1,
+      "explanation": "Sin rupturas, la estructura c6/e6 es pasiva. Atacar el centro con peones es lo que da contrajuego."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Qué debilidad aparece a menudo en el negro tras ...c5 si el centro se abre?",
+      "options": [
+        "Un peón doblado en la columna h.",
+        "Ninguna nunca.",
+        "Un peón aislado o casillas débiles en d5/d6, según el tipo de cambio."
+      ],
+      "answer": 2,
+      "explanation": "Toda ruptura cambia la estructura. Antes de jugarla, comprueba qué peones quedarán y qué casillas se debilitan."
+    }
+  ]
+}

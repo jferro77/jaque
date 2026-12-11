@@ -1,0 +1,64 @@
+{
+  "id": "N4-CAL-04",
+  "title": "Profilaxis: ¿qué quiere el rival?",
+  "level": 4,
+  "pillar": "CAL",
+  "summary": "Antes de elegir tu jugada, pregúntate qué haría el rival si le tocara mover a él. Esa pregunta (la idea de profilaxis que desarrollaron Nimzowitsch y Dvoretsky) descubre amenazas escondidas y planes que conviene frenar antes de que nazcan.",
+  "objectives": [
+    "Preguntar en cada jugada: ¿qué quiere hacer el rival?",
+    "Detectar amenazas indirectas como jaques descubiertos o rupturas.",
+    "Elegir una jugada que haga lo tuyo y a la vez frene lo suyo."
+  ],
+  "puzzleThemes": [
+    "defensiveMove"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "r1b1k2r/3p1ppp/p7/2qPN3/1p1n4/2B5/PPP2PPP/R2Q1RK1 b kq - 0 15",
+      "text": "Las blancas acaban de comerse un peón con Cxe5. Puedes ganar el alfil de c3 con ...bxc3. Pero piensa como las blancas: tu rey sigue en e8, en la columna e, y el caballo de e5 está delante.",
+      "orientation": "black",
+      "highlights": [
+        "e8",
+        "e5",
+        "c3"
+      ]
+    },
+    {
+      "type": "guess",
+      "fen": "r1b1k2r/3p1ppp/p7/2qPN3/1p1n4/2B5/PPP2PPP/R2Q1RK1 b kq - 0 15",
+      "text": "Juegas con negras. Come el alfil y después responde a la amenaza blanca.",
+      "solution": [
+        "bxc3",
+        "Re1",
+        "O-O"
+      ],
+      "orientation": "black",
+      "hint": "Tras ...bxc3 Te1, ¿qué jaque descubierto prepara el caballo de e5?",
+      "success": "¡Bien! ...bxc3 gana la pieza. Te1 amenaza Cxd7+ (jaque descubierto de la torre) con ataque a la dama. El enroque saca al rey de la columna y deja a las blancas sin descubierta.",
+      "failure": "Tras Te1, el caballo amenaza moverse con jaque descubierto. ...0-0 lo evita."
+    },
+    {
+      "type": "quiz",
+      "text": "Tienes una buena jugada de ataque. ¿Qué haces antes de jugarla?",
+      "options": [
+        "Jugarla rápido para no perder la idea.",
+        "Buscar otra jugada de ataque aún mejor sin mirar al rival.",
+        "Preguntarme qué haría el rival si fuera su turno y comprobar que mi jugada no le deja hacerlo con ventaja."
+      ],
+      "answer": 2,
+      "explanation": "La profilaxis no es jugar a la defensiva: es no olvidar que el rival también tiene planes."
+    },
+    {
+      "type": "quiz",
+      "text": "Las negras preparan la ruptura ...b5 para ganar espacio en el flanco de dama. ¿Qué es una jugada profiláctica?",
+      "options": [
+        "a4, que impide ...b5 antes de que se juegue.",
+        "Atacar en el otro flanco sin mirar.",
+        "Cambiar damas."
+      ],
+      "answer": 0,
+      "explanation": "Un peón en a4 controla b5: la ruptura deja de ser posible sin preparación. Frenar el plan del rival suele costar una sola jugada."
+    }
+  ]
+}

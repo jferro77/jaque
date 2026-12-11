@@ -1,0 +1,60 @@
+{
+  "id": "N4-MED-07",
+  "title": "Defensa activa",
+  "level": 4,
+  "pillar": "MED",
+  "summary": "Cuando estás peor, la defensa pasiva (esperar con todas las piezas detrás) suele perder lentamente. La defensa activa busca contrajuego: activar la torre, crear amenazas, cambiar las piezas atacantes o devolver material para liberar la posición. El objetivo es que el rival tenga que pensar en algo más que su plan.",
+  "objectives": [
+    "Buscar contrajuego en vez de esperar.",
+    "Activar la torre y el rey en los finales.",
+    "Devolver material si eso libera la posición."
+  ],
+  "puzzleThemes": [
+    "defensiveMove",
+    "equality"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "R7/6k1/P4r2/8/2K5/8/8/8 b - - 0 1",
+      "text": "Un ejemplo de final: la torre negra está activa, atacando el peón desde el lado y lista para dar jaques. Una torre pasiva, metida delante del peón, perdería. En los finales de torres la actividad vale a menudo más que un peón.",
+      "orientation": "black",
+      "highlights": [
+        "f6"
+      ]
+    },
+    {
+      "type": "quiz",
+      "text": "Estás un peón abajo en un final de torres. ¿Qué es mejor en general?",
+      "options": [
+        "Activar la torre (atacando peones o dando jaques) aunque cueste otro peón, en vez de defender pasivamente.",
+        "Defender el peón débil con la torre desde atrás, sin moverse.",
+        "Cambiar torres."
+      ],
+      "answer": 0,
+      "explanation": "Una torre activa crea problemas al rival; una pasiva lo deja jugar con calma. Cambiar torres suele llevar a un final de peones perdido."
+    },
+    {
+      "type": "quiz",
+      "text": "Tu rival ataca tu rey con varias piezas. ¿Qué es defensa activa?",
+      "options": [
+        "Cambiar las piezas atacantes más peligrosas o crear un contraataque que obligue al rival a defenderse.",
+        "Poner todas las piezas alrededor del rey y esperar.",
+        "Mover el rey al centro."
+      ],
+      "answer": 0,
+      "explanation": "Cada pieza atacante cambiada reduce el ataque. Un contraataque serio obliga al rival a dividir sus fuerzas."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Cuándo tiene sentido devolver material para defenderte?",
+      "options": [
+        "Nunca.",
+        "Siempre que el rival ataque.",
+        "Cuando el material ganado deja tus piezas atadas y devolverlo las libera o apaga el ataque rival."
+      ],
+      "answer": 2,
+      "explanation": "Un peón de más que inmoviliza tu posición vale menos que piezas activas. Los buenos defensores devuelven material en el momento justo."
+    }
+  ]
+}

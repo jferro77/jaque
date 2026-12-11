@@ -1,0 +1,102 @@
+{
+  "id": "N4-TAC-05",
+  "title": "El molino",
+  "level": 4,
+  "pillar": "TAC",
+  "summary": "El molino es una cadena de jaques descubiertos: una pieza da jaque, la otra se aparta capturando algo y vuelve a destapar el jaque. Mientras el rey no pueda escapar, la pieza que gira se come todo lo que encuentra.",
+  "objectives": [
+    "Reconocer la batería pieza delante + pieza detrás que crea el jaque descubierto.",
+    "Hacer girar la pieza delantera para capturar con jaque.",
+    "Elegir el momento de salir del molino con la ganancia asegurada."
+  ],
+  "puzzleThemes": [
+    "discoveredCheck"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "r3rnk1/pb3pp1/3ppB1p/7q/1P1P4/4N1R1/P4PPP/4R1K1 w - - 0 26",
+      "text": "Torre – Lasker, Moscú 1925. Las negras acaban de comerse la dama blanca (...Dxh5). Pero el alfil de f6 y la torre de g3 atacan g7 a la vez: Txg7+ es jaque. Y con la torre en g7 y el rey en h8, cada vez que la torre se mueva por la séptima fila el alfil de f6 dará jaque descubierto.",
+      "highlights": [
+        "f6",
+        "g3",
+        "g7",
+        "g8"
+      ]
+    },
+    {
+      "type": "guess",
+      "fen": "r3rnk1/pb3pp1/3ppB1p/7q/1P1P4/4N1R1/P4PPP/4R1K1 w - - 0 26",
+      "text": "Juegas con blancas: Torre encontró aquí un molino. ¿Cómo empieza?",
+      "solution": [
+        "Rxg7+"
+      ],
+      "hint": "La torre y el alfil atacan g7.",
+      "success": "¡Eso es! Txg7+ obliga a ...Rh8 y el molino ya está montado. Míralo girar en el paso siguiente.",
+      "failure": "Txg7+: con la torre en g7 y el rey en h8, cada jugada de la torre por la séptima será jaque descubierto."
+    },
+    {
+      "type": "demo",
+      "fen": "r3rnk1/pb3pp1/3ppB1p/7q/1P1P4/4N1R1/P4PPP/4R1K1 w - - 0 26",
+      "text": "La partida siguió así. Fíjate en cómo la torre alterna entre capturar y volver a g7.",
+      "moves": [
+        "Rxg7+",
+        "Kh8",
+        "Rxf7+",
+        "Kg8",
+        "Rg7+",
+        "Kh8",
+        "Rxb7+",
+        "Kg8",
+        "Rg7+",
+        "Kh8",
+        "Rg5+",
+        "Kh7",
+        "Rxh5"
+      ],
+      "notes": [
+        "",
+        "El rey no tiene otra casilla.",
+        "Jaque descubierto del alfil de f6; de paso, la torre se lleva el peón de f7.",
+        "",
+        "Vuelve a g7 con jaque de torre.",
+        "",
+        "Otro descubierto: cae el alfil de b7.",
+        "",
+        "",
+        "",
+        "Por fin sale del molino con jaque descubierto...",
+        "",
+        "...y recupera la dama. Las blancas tienen material de sobra."
+      ]
+    },
+    {
+      "type": "guess",
+      "fen": "r1bqr1k1/2p2p2/p1p2b1Q/8/4B3/2N5/PPP2PPP/R5K1 w - - 4 22",
+      "text": "Juegas con blancas. La dama de h6 y el alfil forman una batería sobre la columna h. Haz girar el alfil.",
+      "solution": [
+        "Bh7+",
+        "Kh8",
+        "Bg6+",
+        "Kg8",
+        "Qh7+",
+        "Kf8",
+        "Qxf7#"
+      ],
+      "hint": "Primero el alfil da jaque en h7; después se aparta de la columna h y la dama da jaque.",
+      "success": "¡Bien! Ah7+ Rh8 y Ag6+ es jaque descubierto de la dama. Con el alfil en g6, Dh7+ y Dxf7# (el alfil defiende f7).",
+      "failure": "Ah7+, Ag6+ (descubierto), Dh7+ y Dxf7#."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Qué hace falta para que funcione un molino?",
+      "options": [
+        "Una batería (pieza delantera y pieza trasera alineadas con el rey) y que el rey no pueda escapar de la línea de jaque entre giro y giro.",
+        "Tener dos damas.",
+        "Que el rival no tenga torres."
+      ],
+      "answer": 0,
+      "explanation": "Si el rey puede salir de la línea o interponer algo, el molino se detiene. Por eso suele combinarse con una clavada o un rey encerrado, como en Torre – Lasker, donde el rey negro solo podía oscilar entre g8 y h8."
+    }
+  ]
+}

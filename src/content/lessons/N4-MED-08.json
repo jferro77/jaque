@@ -1,0 +1,76 @@
+{
+  "id": "N4-MED-08",
+  "title": "Maniobras de la Española cerrada",
+  "level": 4,
+  "pillar": "MED",
+  "summary": "En la Española cerrada las blancas tienen una maniobra típica: el caballo de b1 va a d2, f1 y g3 (o e3), para apoyar el centro y apuntar al flanco de rey. Mientras tanto mantienen el centro con c3–d4 y eligen el momento de cerrar con d5 o cambiar. El juego se reparte entre los dos flancos.",
+  "objectives": [
+    "Ejecutar la maniobra Cbd2–f1–g3.",
+    "Mantener la tensión central con c3 y d4.",
+    "Decidir entre cerrar el centro (d5) o cambiar."
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "r1b2rk1/2q1bppp/p2p1n2/npp1p3/3PP3/2P2N1P/PPB2PP1/RNBQR1K1 w - - 1 12",
+      "text": "Española cerrada, variante Chigorin. El alfil de c2 apunta al flanco de rey y el peón de c3 apoya d4. El caballo de b1 todavía no ha salido: su camino natural es d2, f1 y g3 (o e3), ya que c3 está ocupado por un peón.",
+      "highlights": [
+        "b1",
+        "d2",
+        "f1",
+        "g3"
+      ],
+      "arrows": [
+        "b1d2",
+        "d2f1",
+        "f1g3"
+      ]
+    },
+    {
+      "type": "guess",
+      "fen": "r1b2rk1/2q1bppp/p2p1n2/npp1p3/3PP3/2P2N1P/PPB2PP1/RNBQR1K1 w - - 1 12",
+      "text": "Juegas con blancas. Empieza la maniobra típica del caballo de dama.",
+      "solution": [
+        "Nbd2"
+      ],
+      "exact": true,
+      "hint": "La casilla c3 está ocupada: el caballo sale por d2.",
+      "success": "¡Bien! Cbd2 inicia el viaje: luego Cf1 y Cg3 o Ce3. El caballo apoya e4 y d5 y se une al flanco de rey.",
+      "failure": "Cbd2: el único camino del caballo de b1 es por d2 y después f1."
+    },
+    {
+      "type": "demo",
+      "fen": "r1b2rk1/2q1bppp/p2p1n2/npp1p3/3PP3/2P2N1P/PPB2PP1/RNBQR1K1 w - - 1 12",
+      "text": "Una continuación posible: el caballo completa su viaje y llega a e3, desde donde controla d5 y f5.",
+      "moves": [
+        "Nbd2",
+        "cxd4",
+        "cxd4",
+        "Bd7",
+        "Nf1",
+        "Rac8",
+        "Ne3"
+      ],
+      "notes": [
+        "",
+        "Las negras cambian en d4 y abren la columna c.",
+        "",
+        "",
+        "Segunda etapa del viaje.",
+        "Las negras se apoderan de la columna c.",
+        "El caballo llega a e3: vigila d5 y f5."
+      ]
+    },
+    {
+      "type": "quiz",
+      "text": "¿Por qué es tan lenta la maniobra Cbd2–f1–g3?",
+      "options": [
+        "No es lenta.",
+        "Porque la estructura es cerrada: no hay prisa y el caballo llega a una casilla mejor que cualquier otra disponible.",
+        "Porque el caballo es una pieza lenta y no hay más remedio."
+      ],
+      "answer": 1,
+      "explanation": "En posiciones cerradas los tiempos importan menos que la calidad de las casillas. El caballo en g3 apoya f5 y h5, y en e3 vigila d5 y f5."
+    }
+  ]
+}

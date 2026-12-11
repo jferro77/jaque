@@ -1,0 +1,66 @@
+{
+  "id": "N4-CAL-03",
+  "title": "Intermedias dentro del cálculo",
+  "level": 4,
+  "pillar": "CAL",
+  "summary": "Al calcular una variante, en cada rama pregúntate: ¿tiene alguno de los dos una jugada intermedia? La tuya puede ganar material; la del rival puede arruinar tu cálculo. Las intermedias más peligrosas son las capturas de una pieza que tú dabas por segura.",
+  "objectives": [
+    "Revisar en cada rama si el rival tiene un jaque o captura intermedia.",
+    "Usar tus propias intermedias para mejorar los cambios.",
+    "Detectar piezas propias atacadas que se te olvidan durante el cálculo."
+  ],
+  "puzzleThemes": [
+    "intermezzo"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "2r2r2/4ppkp/2b3p1/p1p2P2/1pN1Q1P1/5RqP/PPP3B1/5R1K b - - 0 26",
+      "text": "Las blancas acaban de jugar Dxe4. Tu alfil de c6 ataca la dama blanca. Parece fácil: ...Axe4 y ...Axe4. Pero antes de jugar, mira qué hace la torre de f3: ataca tu dama de g3. Si juegas ...Axe4, las blancas responden con la intermedia Txg3.",
+      "orientation": "black",
+      "highlights": [
+        "e4",
+        "g3",
+        "f3"
+      ]
+    },
+    {
+      "type": "guess",
+      "fen": "2r2r2/4ppkp/2b3p1/p1p2P2/1pN1Q1P1/5RqP/PPP3B1/5R1K b - - 0 26",
+      "text": "Juegas con negras. Tu dama está atacada y tú atacas la suya. ¿Qué jugada intermedia lo resuelve?",
+      "solution": [
+        "Qxg2+",
+        "Kxg2",
+        "Bxe4"
+      ],
+      "orientation": "black",
+      "hint": "Tu dama puede llevarse algo con jaque antes de que la capturen.",
+      "success": "¡Bien! ...Dxg2+ come el alfil que defendía e4, con jaque. Tras Rxg2, ...Axe4 se lleva la dama y clava la torre de f3 contra el rey. Has ganado una pieza.",
+      "failure": "...Dxg2+: tu dama desaparece, pero se lleva el alfil con jaque y después ...Axe4 gana la dama blanca."
+    },
+    {
+      "type": "guess",
+      "fen": "r1r3k1/1p2p1bp/6p1/1N1p4/1q6/P3P2P/Q4PP1/3R2K1 w - - 0 29",
+      "text": "Juegas con blancas. La dama negra acaba de comer en b4 y la amenazas con a3xb4. ¿Hay algo mejor que recapturar ya?",
+      "solution": [
+        "Qxd5+",
+        "Kh8",
+        "axb4"
+      ],
+      "hint": "Tu dama tiene un jaque que además se lleva un peón.",
+      "success": "¡Intermedia! Dxd5+ gana el peón con jaque y solo después axb4 recupera la dama. Un peón más que con la recaptura inmediata.",
+      "failure": "Dxd5+ primero: la dama negra de b4 sigue atacada por el peón de a3."
+    },
+    {
+      "type": "quiz",
+      "text": "Calculas: \"yo cambio en e5, él recaptura y quedo bien\". ¿Qué pregunta te falta?",
+      "options": [
+        "¿Recapturará con el peón o con la pieza?",
+        "¿Puede el rival, en vez de recapturar, dar un jaque o comer otra pieza primero?",
+        "¿Cuántas jugadas dura la partida?"
+      ],
+      "answer": 1,
+      "explanation": "La última pregunta también importa, pero la que más errores evita es la primera: la intermedia del rival."
+    }
+  ]
+}

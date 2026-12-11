@@ -1,0 +1,95 @@
+{
+  "id": "N4-CAL-06",
+  "title": "Cálculo largo en un final",
+  "level": 4,
+  "pillar": "CAL",
+  "summary": "Cuando quedan pocas piezas, las variantes suelen ser más forzadas y se pueden calcular muy lejos. Botvinnik – Capablanca (AVRO 1938) es un modelo: un sacrificio de alfil y otro de caballo llevan a un final de damas en el que el peón de e coronará. Hay que ver diez o más medias jugadas, incluidos los jaques del rival.",
+  "objectives": [
+    "Seguir una variante forzada de diez o más medias jugadas.",
+    "Incluir en el cálculo los jaques del rival.",
+    "Evaluar el final de la variante: ¿corona el peón?"
+  ],
+  "puzzleThemes": [
+    "veryLong"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "8/p3q1kp/1p2Pnp1/3pQ3/2pP4/1nP3N1/1B4PP/6K1 w - - 5 30",
+      "text": "Botvinnik – Capablanca, AVRO 1938. El peón de e6 es muy fuerte y la dama de e5 lo apoya. La dama negra de e7 lo bloquea. Si la dama negra se desvía, el peón avanza. Busca cómo atraerla.",
+      "highlights": [
+        "e6",
+        "e7"
+      ]
+    },
+    {
+      "type": "guess",
+      "fen": "8/p3q1kp/1p2Pnp1/3pQ3/2pP4/1nP3N1/1B4PP/6K1 w - - 5 30",
+      "text": "Juegas con blancas (Botvinnik). Desvía la dama negra y calcula hasta el final.",
+      "solution": [
+        "Ba3",
+        "Qxa3",
+        "Nh5+",
+        "gxh5",
+        "Qg5+",
+        "Kf8",
+        "Qxf6+"
+      ],
+      "hint": "El alfil se ofrece en a3, en la diagonal de la dama negra.",
+      "success": "¡Genial! Aa3 desvía la dama de e7. Tras ...Dxa3, Ch5+ abre el rey; ...gxh5 Dg5+ Rf8 Dxf6+: tras ...Rg8 llega e7 y el peón coronará. Las negras solo tienen jaques.",
+      "failure": "Aa3 Dxa3 Ch5+ gxh5 Dg5+ Rf8 Dxf6+, y después e7."
+    },
+    {
+      "type": "demo",
+      "fen": "5k2/p6p/1p2PQ2/3p3p/2pP4/qnP5/6PP/6K1 b - - 0 33",
+      "text": "Botvinnik también tuvo que calcular los jaques negros. El rey blanco escapa hacia h5 y Capablanca abandonó.",
+      "moves": [
+        "Kg8",
+        "e7",
+        "Qc1+",
+        "Kf2",
+        "Qc2+",
+        "Kg3",
+        "Qd3+",
+        "Kh4",
+        "Qe4+",
+        "Kxh5",
+        "Qe2+",
+        "Kh4",
+        "Qe4+",
+        "g4",
+        "Qe1+",
+        "Kh5"
+      ],
+      "notes": [
+        "",
+        "El peón avanza: amenaza e8=D.",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "El rey se esconde en h5.",
+        "",
+        "",
+        "",
+        "El peón tapa y deja al rey sin más jaques peligrosos.",
+        "",
+        "Ya no hay más jaques útiles: e8=D llegará."
+      ]
+    },
+    {
+      "type": "quiz",
+      "text": "En una variante larga, tu peón va a coronar pero la dama rival tiene jaques. ¿Qué tienes que comprobar?",
+      "options": [
+        "Que tu rey encuentra refugio de los jaques (o que puedes taparlos con ganancia) antes de que el rival dé perpetuo.",
+        "Nada: un peón en séptima siempre gana.",
+        "Que la dama rival tiene muchos jaques."
+      ],
+      "answer": 0,
+      "explanation": "En los finales de damas, el jaque perpetuo es el gran recurso defensivo. Botvinnik calculó que su rey llegaba a h5 y que g4 cortaba los jaques."
+    }
+  ]
+}

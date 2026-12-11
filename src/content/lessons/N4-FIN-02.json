@@ -1,0 +1,64 @@
+{
+  "id": "N4-FIN-02",
+  "title": "Alfiles del mismo color con peón",
+  "level": 4,
+  "pillar": "FIN",
+  "summary": "Con alfiles del mismo color y un peón de ventaja, el alfil defensor intenta controlar la casilla de coronación desde una diagonal. La técnica ganadora consiste en interponer tu alfil en esa diagonal (cortarla) o en echar al alfil rival de ella, para que el peón avance.",
+  "objectives": [
+    "Identificar la diagonal desde la que el alfil defensor controla la casilla de coronación.",
+    "Cortar esa diagonal con tu alfil.",
+    "Desviar al alfil rival cuando tiene dos diagonales posibles."
+  ],
+  "puzzleThemes": [
+    "bishopEndgame"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "3B4/1P6/2K5/7k/8/6b1/8/8 w - - 0 1",
+      "text": "El peón de b7 quiere coronar en b8. El alfil negro de g3 controla b8 desde la diagonal h2–b8. La otra diagonal que pasa por b8 es a7–b8, muy corta. El rey negro está lejos.",
+      "highlights": [
+        "b8",
+        "g3",
+        "c7"
+      ],
+      "arrows": [
+        "g3b8"
+      ]
+    },
+    {
+      "type": "guess",
+      "fen": "3B4/1P6/2K5/7k/8/6b1/8/8 w - - 0 1",
+      "text": "Juegas con blancas. Corta la diagonal del alfil negro.",
+      "solution": [
+        "Bc7"
+      ],
+      "exact": true,
+      "hint": "Tu alfil puede situarse en la diagonal h2–b8, entre el alfil negro y b8.",
+      "success": "¡Bien! Ac7 corta la diagonal. Si ...Axc7, Rxc7 y el peón corona. Si el alfil busca a7 (por ejemplo ...Af2), b8=D llega antes.",
+      "failure": "Ac7: el alfil se interpone en la diagonal del alfil negro y b8 queda libre."
+    },
+    {
+      "type": "quiz",
+      "text": "El alfil defensor tiene dos diagonales para controlar la casilla de coronación. ¿Cómo se gana?",
+      "options": [
+        "Con la dama.",
+        "No se puede ganar nunca.",
+        "Se corta una diagonal con el alfil y, si el defensor pasa a la otra, se corta también o se le echa con el rey."
+      ],
+      "answer": 2,
+      "explanation": "Cuanto más corta es una de las diagonales, más fácil es dominarla. Por eso los peones de caballo y de alfil suelen ganarse con esta técnica."
+    },
+    {
+      "type": "quiz",
+      "text": "Peón y alfiles del mismo color. ¿Qué es lo que salva a menudo al defensor?",
+      "options": [
+        "Que tenga el alfil de más valor.",
+        "Que su alfil sea de casillas claras.",
+        "Que su rey llegue delante del peón, a una casilla que el alfil atacante no pueda atacar."
+      ],
+      "answer": 2,
+      "explanation": "Si el rey defensor se planta delante del peón, el alfil atacante no puede echarlo de las casillas del otro color: suele ser tablas."
+    }
+  ]
+}

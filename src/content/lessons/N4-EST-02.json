@@ -1,0 +1,59 @@
+{
+  "id": "N4-EST-02",
+  "title": "Peones colgantes",
+  "level": 4,
+  "pillar": "EST",
+  "summary": "Los peones colgantes son dos peones vecinos, normalmente en c5 y d5 (o c4 y d4), sin peones propios en las columnas de al lado. Mientras están en línea controlan mucho centro y amenazan avanzar. Pero si los presionan de frente y hay que defenderlos con piezas, se vuelven un blanco; y si uno avanza, el otro queda aislado o retrasado.",
+  "objectives": [
+    "Reconocer los peones colgantes.",
+    "Saber cuándo son fuertes: piezas activas y avance posible.",
+    "Saber cómo atacarlos: presión frontal en las columnas c y d y provocar su avance."
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "r1r3k1/p2nqpp1/4b2p/2pp4/8/Q3PN2/PP2BPPP/2R2RK1 b - - 1 16",
+      "text": "Gambito de dama, línea Tartakower: tras cambios en d5 y c5 las negras tienen peones colgantes en c5 y d5. Controlan b4, c4, d4 y e4. Las blancas presionarán con la torre en c1, la dama y las torres en la columna d.",
+      "orientation": "black",
+      "highlights": [
+        "c5",
+        "d5"
+      ]
+    },
+    {
+      "type": "quiz",
+      "fen": "r1r3k1/p2nqpp1/4b2p/2pp4/8/Q3PN2/PP2BPPP/2R2RK1 b - - 1 16",
+      "text": "¿Cuándo son fuertes los peones colgantes?",
+      "options": [
+        "Solo en los finales.",
+        "Cuando las piezas que los apoyan están activas y uno de ellos puede avanzar con fuerza (por ejemplo ...d4) en el momento justo.",
+        "Siempre que están en la cuarta o quinta fila, pase lo que pase."
+      ],
+      "answer": 1,
+      "explanation": "Su fuerza es dinámica: espacio y amenaza de avance. Si las piezas quedan reducidas a defenderlos, la balanza cambia.",
+      "orientation": "black"
+    },
+    {
+      "type": "quiz",
+      "text": "¿Cuál es la forma típica de atacarlos?",
+      "options": [
+        "Atacar el rey contrario e ignorarlos.",
+        "Cambiar todas las torres.",
+        "Presionarlos de frente con torres y dama en las columnas c y d, y obligar a uno a avanzar para que el otro quede débil."
+      ],
+      "answer": 2,
+      "explanation": "Si ...c4 o ...d4 se juegan a destiempo, aparecen un peón retrasado o uno aislado y casillas libres delante de ellos."
+    },
+    {
+      "type": "quiz",
+      "text": "Los peones colgantes en c5/d5 avanzan a d4. ¿Qué cambia?",
+      "options": [
+        "Los peones pasan a estar doblados.",
+        "La estructura se fija: c5 protege a d4, pero c4 y e4 quedan libres para las piezas blancas.",
+        "Nada."
+      ],
+      "answer": 1,
+      "explanation": "Tras ...d4 la estructura se fija: c5 protege a d4, pero las casillas c4 y e4 quedan libres para las piezas rivales y el bloqueo se hace más fácil. Hay que avanzar solo si gana algo concreto."
+    }
+  ]
+}

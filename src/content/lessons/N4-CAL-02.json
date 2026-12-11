@@ -1,0 +1,72 @@
+{
+  "id": "N4-CAL-02",
+  "title": "Eliminación",
+  "level": 4,
+  "pillar": "CAL",
+  "summary": "En posiciones complicadas no hace falta calcular a fondo todas las candidatas. Muchas se descartan con una sola razón: dejan un mate, pierden material sin compensación o no resuelven la amenaza del rival. Si al eliminar solo queda una, juégala; y si queda alguna con un problema concreto, comprueba solo ese problema.",
+  "objectives": [
+    "Hacer la lista de candidatas forzantes.",
+    "Descartar cada una con una razón concreta y breve.",
+    "Calcular a fondo solo la que sobrevive."
+  ],
+  "puzzleThemes": [
+    "mateIn4"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "2k4r/p2r1ppp/2p1p3/q1b3B1/8/1Rn5/2P1BPPP/1R4K1 w - - 0 23",
+      "text": "Las blancas tienen dos torres en la columna b abierta y el rey negro en c8. Pero las negras también amenazan, por ejemplo con ...Ce2+ o ...Axf2+. No hay tiempo para jugadas lentas: elimina todo lo que no sea forzante. Quedan los jaques: Tb8+, y poco más.",
+      "highlights": [
+        "b8",
+        "c8"
+      ]
+    },
+    {
+      "type": "guess",
+      "fen": "2k4r/p2r1ppp/2p1p3/q1b3B1/8/1Rn5/2P1BPPP/1R4K1 w - - 0 23",
+      "text": "Juegas con blancas. Mate en cuatro. Elimina candidatas y quédate con la que fuerza todo.",
+      "solution": [
+        "Rb8+",
+        "Kc7",
+        "Bf4+",
+        "e5",
+        "Bxe5+",
+        "Bd6",
+        "R1b7#"
+      ],
+      "hint": "Jaque con la torre y después el alfil de g5 se une con jaques por la diagonal h2–b8.",
+      "success": "¡Mate! Tb8+ Rc7, Af4+ (el peón tapa) e5, Axe5+ (el alfil tapa) Ad6 y T1b7#. Cada jugada blanca fue jaque: el rival nunca tuvo tiempo de usar sus amenazas.",
+      "failure": "Tb8+ Rc7 Af4+ e5 Axe5+ Ad6 T1b7#. Las jugadas lentas se eliminaban porque las negras tienen amenazas propias."
+    },
+    {
+      "type": "guess",
+      "fen": "6r1/p2k1r1p/2p1p3/2p2n2/2PbQ3/3P4/PP1B3P/5R1K b - - 7 25",
+      "text": "Juegas con negras. Quieres usar la columna f, pero tu caballo de f5 la tapa. Repasa las jugadas del caballo y elimina las que no fuerzan.",
+      "solution": [
+        "Ng3+",
+        "hxg3",
+        "Rxf1+",
+        "Kh2",
+        "Rf2+",
+        "Kh3",
+        "Rxd2"
+      ],
+      "orientation": "black",
+      "hint": "Solo una jugada del caballo da jaque. ¿Qué abre al irse?",
+      "success": "¡Bien! ...Cg3+ es la única jugada del caballo con jaque: obliga a hxg3 y abre la columna f. ...Txf1+ Rh2 Tf2+ (ataca rey y alfil por la segunda fila) Rh3 Txd2: ganas una torre limpia.",
+      "failure": "...Cg3+: las demás jugadas del caballo dan tiempo a las blancas. Después ...Txf1+, ...Tf2+ y ...Txd2."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Qué es un buen motivo para eliminar una candidata sin calcularla a fondo?",
+      "options": [
+        "Que la jugó un rival en otra partida.",
+        "Que deja sin respuesta una amenaza concreta del rival, como un mate o una pieza colgando.",
+        "Que es una jugada poco habitual."
+      ],
+      "answer": 1,
+      "explanation": "La eliminación funciona con razones concretas. \"No me gusta\" no es una razón; \"permite ...Dxa2 con mate\" sí lo es."
+    }
+  ]
+}

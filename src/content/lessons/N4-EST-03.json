@@ -1,0 +1,66 @@
+{
+  "id": "N4-EST-03",
+  "title": "Estructura Carlsbad",
+  "level": 4,
+  "pillar": "EST",
+  "summary": "La estructura Carlsbad nace del cambio en d5 en el Gambito de Dama: peones blancos en d4 y e3, negros en d5 y c6, y el peón c blanco ya cambiado. Las blancas eligen entre dos planes: el ataque de minorías (b4–b5 para crear un peón débil en c6) o el juego central con f3 y e4. Las negras suelen buscar el ataque en el flanco de rey o la casilla e4.",
+  "objectives": [
+    "Reconocer la estructura Carlsbad.",
+    "Elegir entre el ataque de minorías y la ruptura e3–e4.",
+    "Conocer los planes de las negras (flanco de rey, …Ce4)."
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "r1bqrnk1/pp2bppp/2p2n2/3p2B1/3P4/2NBPN2/PPQ2PPP/1R3RK1 b - - 9 11",
+      "text": "Plan 1, ataque de minorías: las blancas han jugado Tab1 y preparan b4 y b5. Dos peones (a y b) contra tres (a, b y c): la minoría ataca a la mayoría para dejarle un peón débil.",
+      "highlights": [
+        "b2",
+        "b4",
+        "b5",
+        "c6"
+      ],
+      "arrows": [
+        "b2b4",
+        "b4b5"
+      ]
+    },
+    {
+      "type": "explain",
+      "fen": "r1bqrnk1/pp2bppp/2p2n2/3p2B1/3P4/2NBPP2/PPQ1N1PP/R4RK1 b - - 0 11",
+      "text": "Plan 2, juego central: aquí el caballo fue a e2 y las blancas jugaron f3. Preparan e4 para ganar espacio en el centro y atacar en el flanco de rey. Es el plan de las partidas con enroques en el mismo lado y piezas en el centro.",
+      "highlights": [
+        "f3",
+        "e3",
+        "e4"
+      ],
+      "arrows": [
+        "e3e4"
+      ]
+    },
+    {
+      "type": "quiz",
+      "fen": "r1bqrnk1/pp2bppp/2p2n2/3p2B1/3P4/2NBPN2/PPQ2PPP/1R3RK1 b - - 9 11",
+      "text": "¿Qué busca el ataque de minorías?",
+      "options": [
+        "Ganar el peón de d5 enseguida.",
+        "Provocar un peón débil en c6 (o una casilla débil en c5/c4) tras b4–b5 y el cambio en c6.",
+        "Dar mate en el flanco de dama."
+      ],
+      "answer": 1,
+      "explanation": "Tras b5 y bxc6, las negras recapturan con el peón b y quedan con c6 retrasado en una columna semiabierta, o dejan que b5 cambie y aparecen otras debilidades."
+    },
+    {
+      "type": "quiz",
+      "fen": "r1bqrnk1/pp2bppp/2p2n2/3p2B1/3P4/2NBPP2/PPQ1N1PP/R4RK1 b - - 0 11",
+      "text": "¿Por qué f3 antes de e4 en el plan 2?",
+      "options": [
+        "Para que e4 pueda jugarse sin que el caballo negro se instale en e4 y para apoyar el centro con peones.",
+        "Para abrir la diagonal del alfil de rey.",
+        "Para enrocar."
+      ],
+      "answer": 0,
+      "explanation": "f3 controla e4 y prepara el avance. El precio es debilitar algo e3 y la diagonal g1–a7, por eso hay que medir bien el momento."
+    }
+  ]
+}

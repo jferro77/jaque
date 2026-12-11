@@ -1,0 +1,52 @@
+{
+  "id": "N4-ANA-03",
+  "title": "Mi fichero de aperturas",
+  "level": 4,
+  "pillar": "ANA",
+  "summary": "Un fichero de aperturas recoge, después de cada partida, dónde se desvió el rival de tu repertorio, qué respondiste y qué deberías haber jugado. Con el tiempo aparecen las desviaciones más frecuentes en tu nivel, y prepararlas da puntos rápidos. El entrenador de aperturas de la app vuelve a poner en repaso las jugadas en las que te sales de tu línea.",
+  "objectives": [
+    "Anotar tras cada partida la primera desviación del repertorio (tuya o del rival).",
+    "Buscar la mejor respuesta y añadirla al repertorio.",
+    "Priorizar las desviaciones que más se repiten."
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "text": "Una entrada del fichero: apertura, jugada en la que el rival (o tú) salió de la línea, lo que jugaste, lo que recomienda el análisis y una idea en una frase (\"contra ...Cc6 temprano, d4 inmediato\"). Pocas líneas, pero de todas las partidas."
+    },
+    {
+      "type": "quiz",
+      "text": "Tres rivales distintos se desviaron en la misma jugada de tu Española. ¿Qué haces?",
+      "options": [
+        "Nada: fue casualidad.",
+        "Cambiar de apertura.",
+        "Preparar esa desviación con prioridad: análisis, una línea en el repertorio y repaso."
+      ],
+      "answer": 2,
+      "explanation": "Las desviaciones frecuentes en tu nivel son las que más partidas deciden. Prepararlas es la inversión más rentable."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Qué información es más útil anotar en el fichero?",
+      "options": [
+        "La jugada concreta de la desviación, tu respuesta, la recomendada y la idea principal.",
+        "Solo el resultado de la partida.",
+        "Todas las jugadas de la partida."
+      ],
+      "answer": 0,
+      "explanation": "El resultado depende de muchas cosas. Lo útil es el punto exacto donde la apertura se te fue de las manos."
+    },
+    {
+      "type": "quiz",
+      "text": "Te desvías tú de tu repertorio porque no recordabas la línea. ¿Qué haces?",
+      "options": [
+        "Marcar esa jugada para repasarla con repetición espaciada.",
+        "Quitar la línea del repertorio.",
+        "Ignorarlo."
+      ],
+      "answer": 0,
+      "explanation": "Olvidar una jugada es normal. La repetición espaciada (como en el entrenador de aperturas) la fija sin tener que memorizar todo de golpe."
+    }
+  ]
+}

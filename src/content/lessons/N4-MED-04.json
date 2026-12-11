@@ -1,0 +1,56 @@
+{
+  "id": "N4-MED-04",
+  "title": "Atacar con el aislado",
+  "level": 4,
+  "pillar": "MED",
+  "summary": "El peón aislado da espacio y casillas (e5 y c5) que las piezas usan para atacar el enroque. Botvinnik – Vidmar (Nottingham 1936) es un modelo: caballo en e5, alfiles apuntando al rey, avance f4–f5 para abrir líneas y una combinación final.",
+  "objectives": [
+    "Instalar un caballo en e5 apoyado por el aislado.",
+    "Abrir líneas en el flanco de rey con f4–f5.",
+    "Terminar el ataque con sacrificios en f7 o g6."
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "2r2rk1/pp2bppp/3q1n2/3nNRB1/3P4/1B5Q/PP4PP/3R2K1 w - - 1 20",
+      "text": "Botvinnik – Vidmar, Nottingham 1936. El caballo de e5, apoyado por d4, la torre de f5 y los alfiles de b3 y g5 apuntan al flanco de rey. El punto f7 está atacado por el caballo, el alfil de b3 y la torre. Las negras acaban de jugar ...Dd6.",
+      "highlights": [
+        "e5",
+        "f7",
+        "b3",
+        "g5"
+      ]
+    },
+    {
+      "type": "guess",
+      "fen": "2r2rk1/pp2bppp/3q1n2/3nNRB1/3P4/1B5Q/PP4PP/3R2K1 w - - 1 20",
+      "text": "Juegas con blancas (Botvinnik). Rompe en f7 con el caballo y sigue el ataque hasta el final.",
+      "solution": [
+        "Nxf7",
+        "Rxf7",
+        "Bxf6",
+        "Bxf6",
+        "Rxd5",
+        "Qc6",
+        "Rd6",
+        "Qe8",
+        "Rd7"
+      ],
+      "exact": true,
+      "hint": "Cxf7 y luego elimina los defensores: el caballo de f6 y el de d5.",
+      "success": "¡Así ganó Botvinnik! Cxf7 Txf7, Axf6 Axf6 y Txd5 ataca la dama. Tras ...Dc6, Td6 la vuelve a atacar y destapa el alfil de b3: la torre de f7 queda clavada contra el rey. ...De8 Td7 y las negras abandonaron: la torre clavada cae.",
+      "failure": "Cxf7 Txf7 Axf6 Axf6 Txd5 Dc6 Td6 De8 Td7."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Qué papel tiene el peón aislado en este ataque?",
+      "options": [
+        "Sostiene el caballo de e5 y da espacio a las piezas para concentrarse contra el rey.",
+        "Ninguno: el ataque se haría igual sin él.",
+        "Es el peón que da mate."
+      ],
+      "answer": 0,
+      "explanation": "El aislado es débil en el final pero fuerte en el medio juego: el bando que lo tiene debe usar la iniciativa antes de que los cambios lo dejen expuesto."
+    }
+  ]
+}

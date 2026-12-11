@@ -1,0 +1,64 @@
+{
+  "id": "N4-FIN-04",
+  "title": "Torre y dos peones contra torre",
+  "level": 4,
+  "pillar": "FIN",
+  "summary": "Con dos peones de ventaja en un final de torres, la victoria suele ser sencilla si los peones están unidos: se apoyan entre sí y el rey los escolta. Con peones separados también se gana casi siempre, aunque hay excepciones (como los peones de f y h con el rey defensor delante). La clave es la colaboración entre los peones, la torre y el rey.",
+  "objectives": [
+    "Avanzar los peones unidos con el apoyo del rey.",
+    "Usar un peón para desviar la torre rival y coronar el otro.",
+    "Conocer las excepciones de tablas más habituales."
+  ],
+  "puzzleThemes": [
+    "rookEndgame"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "8/p1R2P2/1p6/6K1/1P4P1/P2k4/2p2r2/8 b - - 0 51",
+      "text": "Final de torres con peones avanzados. Las blancas amenazan coronar en f8; las negras tienen un peón en c2 a un paso de c1. ¿Quién llega antes? Fíjate en que la torre blanca de c7 controla c1 a lo largo de la columna.",
+      "orientation": "black",
+      "highlights": [
+        "f7",
+        "c2",
+        "c1"
+      ]
+    },
+    {
+      "type": "guess",
+      "fen": "8/p1R2P2/1p6/6K1/1P4P1/P2k4/2p2r2/8 b - - 0 51",
+      "text": "Juegas con negras. Usa tu torre para desviar la torre blanca de la columna c.",
+      "solution": [
+        "Rxf7",
+        "Rxf7",
+        "c1=Q+"
+      ],
+      "orientation": "black",
+      "hint": "Si la torre blanca captura en f7, ya no vigila c1.",
+      "success": "¡Desviación! ...Txf7 elimina el peón peligroso y, si Txf7, ...c1=D+ corona con jaque. Las negras quedan con dama contra torre.",
+      "failure": "...Txf7: la torre blanca tiene que elegir entre f7 y la columna c. Tras Txf7, c1=D+."
+    },
+    {
+      "type": "quiz",
+      "text": "Torre y dos peones unidos contra torre, con tu rey cerca de los peones. ¿Cuál es el plan?",
+      "options": [
+        "Avanzar los peones juntos, protegidos por el rey, y usar la torre para cortar al rey rival.",
+        "Dejar los peones en su sitio y atacar con la torre sola.",
+        "Cambiar las torres cuanto antes, sin calcular."
+      ],
+      "answer": 0,
+      "explanation": "Los peones unidos se protegen entre sí. Con el rey delante y la torre cortando al rey rival, la torre defensora sola no puede detenerlos."
+    },
+    {
+      "type": "quiz",
+      "text": "¿Cuál de estas parejas de peones da más opciones de tablas al defensor en un final de torres?",
+      "options": [
+        "Peones unidos en f y g.",
+        "Peones en f y h, con el rey defensor delante de ellos.",
+        "Peones unidos en d y e."
+      ],
+      "answer": 1,
+      "explanation": "Con f y h el atacante tiene problemas para crear un peón pasado sin exponer su rey. Es la excepción clásica; las demás parejas suelen ganar."
+    }
+  ]
+}

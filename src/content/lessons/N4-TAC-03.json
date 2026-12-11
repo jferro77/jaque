@@ -1,0 +1,67 @@
+{
+  "id": "N4-TAC-03",
+  "title": "La jugada intermedia",
+  "level": 4,
+  "pillar": "TAC",
+  "summary": "Cuando el rival captura, el reflejo es recapturar. Antes, pregúntate si hay una jugada más fuerte que la recaptura: un jaque, una captura o una amenaza que el rival deba atender. Esa jugada intermedia (en alemán, Zwischenzug) cambia el resultado de los cambios.",
+  "objectives": [
+    "No recapturar de forma automática.",
+    "Buscar jaques y capturas antes de la recaptura obligada.",
+    "Comprobar que la recaptura sigue disponible después de la intermedia."
+  ],
+  "puzzleThemes": [
+    "intermezzo"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "4r1k1/5ppp/p2b1n2/2p3B1/Q7/2N4P/Pq3PP1/1R4K1 w - - 0 21",
+      "text": "Las negras acaban de jugar ...Dxb2 y atacan la torre de b1. La respuesta obvia es Txb2. Pero mira la octava fila: la torre de e8 solo la defiende el caballo de f6, y la dama blanca de a4 llega a e8 con jaque.",
+      "highlights": [
+        "b2",
+        "e8"
+      ],
+      "arrows": [
+        "a4e8",
+        "b1b2"
+      ]
+    },
+    {
+      "type": "guess",
+      "fen": "4r1k1/5ppp/p2b1n2/2p3B1/Q7/2N4P/Pq3PP1/1R4K1 w - - 0 21",
+      "text": "Juegas con blancas. Antes de recuperar la dama, ¿hay algo mejor?",
+      "solution": [
+        "Qxe8+",
+        "Nxe8",
+        "Rxb2"
+      ],
+      "hint": "Un jaque que además gana material.",
+      "success": "¡Intermedia! Dxe8+ cambia damas ganando una torre; tras ...Cxe8, Txb2 recupera la dama. Resultado: una torre de ventaja.",
+      "failure": "Dxe8+ primero: la dama negra de b2 no se escapa y la torre de e8 cae con jaque."
+    },
+    {
+      "type": "guess",
+      "fen": "r2q1rk1/p4pB1/1p1p2p1/2pp4/8/2PP1N1b/PP4PP/R2Q2K1 w - - 0 19",
+      "text": "Juegas con blancas. El alfil negro acaba de comer en h3 y tu alfil de g7 está atacado por el rey. ¿Recapturas ya?",
+      "solution": [
+        "Bxf8",
+        "Kxf8",
+        "gxh3"
+      ],
+      "hint": "Tu alfil va a perderse de todas formas: que se lleve algo antes.",
+      "success": "¡Bien! Axf8 usa el alfil atacado para llevarse una torre; tras ...Rxf8, gxh3 recupera la pieza. Ganas la calidad.",
+      "failure": "Axf8: antes de recapturar en h3, el alfil de g7 se cobra la torre de f8."
+    },
+    {
+      "type": "quiz",
+      "text": "Has calculado un cambio: \"él come, yo como\". ¿Qué debes revisar antes de jugar?",
+      "options": [
+        "Nada: los cambios siempre son forzados.",
+        "Si alguno de los dos puede insertar una jugada intermedia (jaque, captura o amenaza) en lugar de recapturar.",
+        "Solo el valor de las piezas que se cambian."
+      ],
+      "answer": 1,
+      "explanation": "La intermedia vale para los dos bandos. Muchos errores de cálculo vienen de suponer que el rival recapturará y no comprobar si tiene algo mejor."
+    }
+  ]
+}

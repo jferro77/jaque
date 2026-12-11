@@ -1,0 +1,63 @@
+{
+  "id": "N4-CAL-08",
+  "title": "Ciclo Woodpecker II",
+  "level": 4,
+  "pillar": "CAL",
+  "summary": "El método Woodpecker consiste en resolver un conjunto fijo de ejercicios, y luego repetirlo en ciclos cada vez más cortos. En el nivel avanzado el conjunto es más difícil: no basta con reconocer el patrón, hay que calcular. La repetición fija el patrón y deja la energía para el cálculo.",
+  "objectives": [
+    "Repetir un conjunto de ejercicios en ciclos cada vez más rápidos.",
+    "Distinguir entre reconocer el patrón y calcularlo hasta el final.",
+    "Revisar los fallos de cada ciclo."
+  ],
+  "puzzleThemes": [
+    "veryLong",
+    "sacrifice"
+  ],
+  "steps": [
+    {
+      "type": "guess",
+      "fen": "1kr5/3Q1PNp/p2p4/8/1P1q2n1/8/P5PP/5R1K b - - 6 32",
+      "text": "Juegas con negras. El peón de f7 está a punto de coronar. Fuerza el mate.",
+      "solution": [
+        "Nf2+",
+        "Kg1",
+        "Nh3+",
+        "Kh1",
+        "Qg1+",
+        "Rxg1",
+        "Nf2#"
+      ],
+      "orientation": "black",
+      "hint": "Jaques de caballo con la dama detrás en la diagonal: un patrón clásico.",
+      "success": "¡El mate de la coz! ...Cf2+ Rg1 Ch3+ (jaque doble) Rh1 Dg1+ Txg1 Cf2#: el rey se ahoga entre sus propias piezas.",
+      "failure": "...Cf2+ Rg1 Ch3+ Rh1 Dg1+ Txg1 Cf2#."
+    },
+    {
+      "type": "guess",
+      "fen": "r6r/5p2/p1b2Nk1/8/2P2P2/8/PB2n1PP/R3R2K b - - 12 33",
+      "text": "Juegas con negras. Tienes las dos torres y el rey blanco está en h1. Mate en tres.",
+      "solution": [
+        "Rxh2+",
+        "Kxh2",
+        "Rh8+",
+        "Nh5",
+        "Rxh5#"
+      ],
+      "orientation": "black",
+      "hint": "Abre la columna h con un sacrificio.",
+      "success": "¡Mate! ...Txh2+ Rxh2 Th8+ Ch5 Txh5#. El caballo negro de e2 controla g1 y g3.",
+      "failure": "...Txh2+ Rxh2 Th8+ Ch5 Txh5#."
+    },
+    {
+      "type": "quiz",
+      "text": "En el segundo ciclo resuelves los ejercicios más rápido. ¿Qué debes evitar?",
+      "options": [
+        "Jugar la primera jugada de memoria sin comprobar la variante completa.",
+        "Ir más rápido que en el primer ciclo.",
+        "Repetir ejercicios."
+      ],
+      "answer": 0,
+      "explanation": "La velocidad viene del reconocimiento, pero cada ejercicio debe terminar con la variante comprobada. Si solo recuerdas la jugada, no entrenas el cálculo."
+    }
+  ]
+}

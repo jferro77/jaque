@@ -2,3 +2,10 @@
 name = "jaque"
 pages_build_output_dir = "dist"
 compatibility_date = "2026-12-01"
+
+# Variables de build (Cloudflare usa este fichero e ignora las del panel). Son públicas: acaban en la web.
+# Nunca poner aquí claves secretas (VAPID_PRIVATE_KEY, CRON_SECRET, service_role).
+[vars]
+VITE_SUPABASE_URL = "https://jurkabmnpmhcmglmtutp.supabase.co"
+VITE_SUPABASE_PUBLISHABLE_KEY = "sb_publishable_wRH2WW5rxd_U5rq8G1SYmw_nMQLn6Sw"
+VITE_VAPID_PUBLIC_KEY = "BGxBgHH9qnqIB4ss5y95NiNDKnfB7pUsI_qO8CIf3vgdvz-7VtyEGJYe1Q_btkQDgxXhJRCXlR2M_0x06HjzJqo"

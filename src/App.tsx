@@ -17,6 +17,10 @@ import { exitApp, onBackButton } from './lib/native'
 import Icon, { type IconName } from './ui/Icon'
 import Logo from './ui/Logo'
 import Onboarding from './features/onboarding/Onboarding'
+import { startGamesRefresh } from './features/account/links'
+import LevelCard from './features/home/LevelCard'
+import RecentGames from './features/home/RecentGames'
+import SuccessDialog from './ui/SuccessDialog'
 import { isOnboarded } from './features/onboarding/state'
 
 // Pantallas menos usadas o pesadas (motor, informes): se descargan al abrirlas.
@@ -29,15 +33,15 @@ const PlayVsEngine = lazy(() => import('./features/review/PlayVsEngine'))
 const ReviewPage = lazy(() => import('./features/review/ReviewPage'))
 const ProgressPage = lazy(() => import('./features/gamification/ProgressPage'))
 
-const TABS: { name: View['name']; label: string; icon: IconName; primary?: boolean }[] = [
-  { name: 'home', label: 'Inicio', icon: 'home', primary: true },
-  { name: 'lessons', label: 'Lecciones', icon: 'lessons', primary: true },
-  { name: 'puzzles', label: 'Puzzles', icon: 'puzzles', primary: true },
-  { name: 'openings', label: 'Aperturas', icon: 'openings', primary: true },
-  { name: 'review', label: 'Mis partidas', icon: 'games' },
-  { name: 'analysis', label: 'Análisis', icon: 'analysis' },
-  { name: 'progress', label: 'Progreso', icon: 'progress' },
-  { name: 'account', label: 'Cuenta', icon: 'account' },
+const TABS: { name: View['name']; label: string; icon: IconName; primary?: boolean; hint: string }[] = [
+  { name: 'home', label: 'Inicio', icon: 'home', primary: true, hint: 'Tu día y tus partidas' },
+  { name: 'review', label: 'Partidas', icon: 'games', primary: true, hint: 'Tus partidas analizadas' },
+  { name: 'puzzles', label: 'Puzzles', icon: 'puzzles', primary: true, hint: 'Táctica a tu nivel' },
+  { name: 'lessons', label: 'Lecciones', icon: 'lessons', primary: true, hint: 'El curso por niveles' },
+  { name: 'openings', label: 'Aperturas', icon: 'openings', hint: 'Tu repertorio' },
+  { name: 'analysis', label: 'Análisis', icon: 'analysis', hint: 'Tablero con Stockfish' },
+  { name: 'progress', label: 'Progreso', icon: 'progress', hint: 'Racha, XP y logros' },
+  { name: 'account', label: 'Cuenta', icon: 'account', hint: 'Sesión, cuentas y ajustes' },
 ]
 
 /** Pestaña a la que pertenece cada vista (para marcarla como actual). */
@@ -50,6 +54,7 @@ function tabOf(v: View['name']): View['name'] {
 
 startSync()
 startReminders()
+startGamesRefresh()
 
 /** Pantalla pedida al abrir desde una notificación (`?go=`). */
 function viewFor(go: string | null): View | null {
@@ -196,6 +201,7 @@ export default function App() {
           }}
         />
         <Toasts />
+        <SuccessDialog onNavigate={(v) => go(v)} />
       </>
     )
 
@@ -212,7 +218,14 @@ export default function App() {
         <span className={variant === 'bottom' && active ? 'rounded-full bg-brand-soft px-4 py-1' : variant === 'bottom' ? 'px-4 py-1' : ''}>
           <Icon name={t.icon} size={variant === 'side' ? 20 : 22} />
         </span>
-        {t.label}
+        {variant === 'sheet' ? (
+          <span>
+            <span className="block">{t.label}</span>
+            <span className="block text-xs font-normal text-gray-400">{t.hint}</span>
+          </span>
+        ) : (
+          t.label
+        )}
       </button>
     )
   }
@@ -251,7 +264,8 @@ export default function App() {
           <div key={current} className="view-enter">
           <Suspense fallback={<p className="text-gray-400">Cargando…</p>}>
         {view.name === 'home' && (
-          <div className="mb-4">
+          <div className="space-y-5">
+            <h1 className="sr-only">Inicio</h1>
             <TodayCard
               nav={{
                 onDaily: () => go({ name: 'daily' }),
@@ -259,6 +273,22 @@ export default function App() {
                 onProgress: () => go({ name: 'progress' }),
               }}
             />
+            <div className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start">
+              <RecentGames onOpen={(id) => openGame(id)} onAll={() => go({ name: 'review' })} />
+              <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:sticky lg:top-8">
+                <LevelCard onPlacement={() => go({ name: 'placement' })} />
+              </div>
+              <DailyPlan
+                onLevelChange={() => setLevelVersion((v) => v + 1)}
+                nav={{
+                  onTask,
+                  onLesson: openLesson,
+                  onPractice: practice,
+                  onPlacement: () => go({ name: 'placement' }),
+                  onRepertoire: () => go({ name: 'repertoire' }),
+                }}
+              />
+            </div>
           </div>
         )}
         {puzzleArea && (
@@ -273,18 +303,6 @@ export default function App() {
         {view.name === 'daily' && <DailyPuzzle />}
         {view.name === 'run' && <PuzzleRun key={view.mode ?? ''} initialMode={view.mode} />}
         {view.name === 'progress' && <ProgressPage />}
-        {view.name === 'home' && (
-          <DailyPlan
-            onLevelChange={() => setLevelVersion((v) => v + 1)}
-            nav={{
-              onTask,
-              onLesson: openLesson,
-              onPractice: practice,
-              onPlacement: () => go({ name: 'placement' }),
-              onRepertoire: () => go({ name: 'repertoire' }),
-            }}
-          />
-        )}
         {view.name === 'puzzles' && (
           <PuzzleTrainer key={`${view.theme ?? ''}:${view.review ? 'r' : ''}`} initialTheme={view.theme} initialMode={view.review ? 'review' : 'rated'} />
         )}
@@ -379,6 +397,7 @@ export default function App() {
         </div>
       )}
       <Toasts />
+      <SuccessDialog onNavigate={(v) => go(v)} />
     </div>
   )
 }

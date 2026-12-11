@@ -8,6 +8,9 @@ import type { Remote, RemoteRow } from './sync'
 const url = import.meta.env.VITE_SUPABASE_URL as string | undefined
 const key = (import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY ?? import.meta.env.VITE_SUPABASE_ANON_KEY) as string | undefined
 
+/** La página se abrió volviendo de iniciar sesión (Google o enlace mágico): se mira antes de que Supabase limpie la URL. */
+export const openedFromAuthRedirect = typeof location !== 'undefined' && /access_token=|[?&]code=/.test(location.hash + location.search) && !location.search.includes('lichess=callback')
+
 export const supabase: SupabaseClient | null =
   url && key
     ? createClient(url, key, {

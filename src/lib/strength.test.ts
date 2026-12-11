@@ -1,0 +1,50 @@
+import { describe, expect, it } from 'vitest'
+import type { LinkedAccount } from './db'
+import { DEFAULT_GLICKO } from './glicko'
+import { estimateStrength, trimmedMean } from './strength'
+
+const chesscom = (rating: number, games: number): LinkedAccount => ({ id: 'chesscom', username: 'yo', ratings: { rapid: { rating, games } }, updatedAt: 0 })
+const lichess = (rating: number, games: number): LinkedAccount => ({ id: 'lichess', username: 'yo', ratings: { blitz: { rating, games } }, updatedAt: 0 })
+const games = (perfs: number[]) => perfs.map((performance, i) => ({ performance, playedAt: 1000 - i }))
+
+describe('estimateStrength', () => {
+  it('sin datos (o solo puzzles provisionales) no estima nada', () => {
+    expect(estimateStrength({ links: [], games: [] })).toBeNull()
+    expect(estimateStrength({ links: [], games: [], puzzle: DEFAULT_GLICKO })).toBeNull()
+  })
+
+  it('una cuenta: su rating en la escala de la app (Lichess −300)', () => {
+    const s = estimateStrength({ links: [lichess(1700, 50)], games: [] })!
+    expect(s.rating).toBe(1400)
+    expect(s.level.id).toBe(3)
+    expect(s.fromGames).toBe(true)
+    expect(s.parts[0].detail).toContain('1700')
+  })
+
+  it('combina cuenta y partidas analizadas según su peso', () => {
+    // Cuenta peso 3 (≥ 30 partidas) a 1200; 20 partidas (peso 3) a 1600 → 1400.
+    const s = estimateStrength({ links: [chesscom(1200, 40)], games: games(Array(20).fill(1600)) })!
+    expect(s.rating).toBe(1400)
+    expect(s.confidence).toBe('alta')
+  })
+
+  it('pocas partidas pesan poco; el puzzle solo cuenta si es fiable', () => {
+    const s = estimateStrength({ links: [], games: games([1000, 1000]), puzzle: { rating: 1600, rd: 60, vol: 0.06 } })!
+    // partidas: peso 0,3 a 1000; puzzles: peso 1 a 1600 → ≈ 1460
+    expect(s.rating).toBe(1460)
+    expect(s.confidence).toBe('baja')
+  })
+
+  it('tendencia: últimas partidas frente a las anteriores', () => {
+    const s = estimateStrength({ links: [], games: games([...Array(5).fill(1500), ...Array(5).fill(1300)]) })!
+    expect(s.trend).toBe(200)
+    expect(estimateStrength({ links: [], games: games([1500]) })!.trend).toBeNull()
+  })
+})
+
+describe('trimmedMean', () => {
+  it('quita los extremos con 5 o más valores', () => {
+    expect(trimmedMean([1, 2, 3])).toBe(2)
+    expect(trimmedMean([0, 10, 10, 10, 10, 10, 10, 10, 10, 1000])).toBe(10)
+  })
+})

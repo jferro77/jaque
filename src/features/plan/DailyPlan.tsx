@@ -108,20 +108,22 @@ export default function DailyPlan({ nav, onLevelChange }: { nav: PlanNav; onLeve
     <div className="space-y-4">
       <div className="flex flex-wrap items-end gap-3">
         <div>
-          <h1 className="page-title">Tu plan de hoy</h1>
-          <p className="mt-1 text-gray-400">
-            Nivel {level.id}: {level.name} ({SOURCE_TEXT[source]}) · {plan.minutes} min
+          <h2 className="text-2xl">Tu plan de hoy</h2>
+          <p className="mt-1 text-sm text-gray-400">
+            {plan.minutes} minutos · nivel {level.id}, {level.name} ({SOURCE_TEXT[source]})
           </p>
         </div>
-        <div className="ml-auto flex flex-wrap gap-2">
-          <button className="btn" onClick={nav.onPlacement}>Test de colocación</button>
-          <button className="btn" onClick={nav.onRepertoire}>Repertorio</button>
-          <button className={`btn ${showSettings ? 'btn-active' : ''}`} onClick={() => setShowSettings(!showSettings)}>Ajustes</button>
-        </div>
+        <button className={`btn ml-auto ${showSettings ? 'btn-active' : 'btn-ghost'}`} aria-expanded={showSettings} onClick={() => setShowSettings(!showSettings)}>
+          Ajustar plan
+        </button>
       </div>
 
       {showSettings && (
         <div className="card grid gap-4 md:grid-cols-3">
+          <div className="flex flex-wrap gap-2 md:col-span-3">
+            <button className="btn" onClick={nav.onPlacement}>Hacer el test de colocación</button>
+            <button className="btn" onClick={nav.onRepertoire}>Elegir repertorio</button>
+          </div>
           <label className="text-sm">
             <span className="block text-gray-400">Sesión diaria</span>
             <select className="input w-full" value={settings.minutes} onChange={(e) => saveSettings({ ...settings, minutes: Number(e.target.value) as PlanSettings['minutes'] })}>

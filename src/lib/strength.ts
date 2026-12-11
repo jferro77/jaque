@@ -1,0 +1,115 @@
+import { accountRating } from './external.ts'
+import { isProvisional, type Glicko } from './glicko.ts'
+import { levelForRating } from './levels.ts'
+import type { LinkedAccount } from './db.ts'
+
+/**
+ * Fuerza estimada del jugador (escala de la app, ≈ Elo de club) combinando todo lo que sabemos:
+ * el rating de sus cuentas de Lichess/Chess.com, el rendimiento de sus partidas analizadas y,
+ * si ya es fiable, su rating de puzzles.
+ */
+
+export interface StrengthPart {
+  kind: 'lichess' | 'chesscom' | 'games' | 'puzzles'
+  label: string
+  rating: number
+  /** Peso en la media (más partidas o más datos → más peso). */
+  weight: number
+  detail: string
+}
+
+export interface Strength {
+  rating: number
+  level: ReturnType<typeof levelForRating>
+  confidence: 'baja' | 'media' | 'alta'
+  parts: StrengthPart[]
+  /** Diferencia de rendimiento entre las últimas partidas analizadas y las anteriores (si hay bastantes). */
+  trend: number | null
+  /** Hay datos de partidas reales (cuentas o partidas analizadas), no solo puzzles. */
+  fromGames: boolean
+}
+
+export interface GamePerformance {
+  performance: number
+  playedAt: number
+}
+
+const RATE_NAMES: Record<string, string> = {
+  rapid: 'rápidas',
+  classical: 'clásicas',
+  blitz: 'blitz',
+  daily: 'diarias',
+  correspondence: 'correspondencia',
+  bullet: 'bullet',
+}
+
+/** Partidas analizadas que cuentan (las más recientes). */
+export const GAMES_WINDOW = 20
+
+/** Media recortada: con 5 o más valores quita el 10 % de cada extremo (partidas raras, abandonos). */
+export function trimmedMean(xs: number[]): number {
+  const s = [...xs].sort((a, b) => a - b)
+  const cut = s.length >= 5 ? Math.floor(s.length * 0.1) : 0
+  const kept = s.slice(cut, s.length - cut)
+  return kept.reduce((a, b) => a + b, 0) / kept.length
+}
+
+const round10 = (x: number) => Math.round(x / 10) * 10
+
+export function estimateStrength(input: { links: LinkedAccount[]; games: GamePerformance[]; puzzle?: Glicko }): Strength | null {
+  const parts: StrengthPart[] = []
+
+  for (const l of input.links) {
+    const r = accountRating(l)
+    if (!r) continue
+    const name = l.id === 'lichess' ? 'Lichess' : 'Chess.com'
+    parts.push({
+      kind: l.id,
+      label: `${name} · ${RATE_NAMES[r.key] ?? r.key}`,
+      rating: r.rating,
+      // Una cuenta con muchas partidas en ese ritmo es la mejor señal.
+      weight: r.games >= 30 ? 3 : r.games >= 10 ? 2 : 1,
+      detail: `${r.original} en ${name}${r.games ? ` (${r.games} partidas)` : ''}`,
+    })
+  }
+
+  const recent = [...input.games].sort((a, b) => b.playedAt - a.playedAt).slice(0, GAMES_WINDOW)
+  if (recent.length) {
+    parts.push({
+      kind: 'games',
+      label: 'Tus partidas analizadas',
+      rating: round10(trimmedMean(recent.map((g) => g.performance))),
+      weight: (3 * recent.length) / GAMES_WINDOW,
+      detail: `rendimiento medio en ${recent.length} ${recent.length === 1 ? 'partida' : 'partidas'}`,
+    })
+  }
+
+  if (input.puzzle && !isProvisional(input.puzzle)) {
+    parts.push({
+      kind: 'puzzles',
+      label: 'Puzzles en Jaque',
+      rating: Math.round(input.puzzle.rating),
+      weight: 1,
+      detail: 'tu rating de puzzles',
+    })
+  }
+
+  if (!parts.length) return null
+  const total = parts.reduce((a, p) => a + p.weight, 0)
+  const rating = round10(parts.reduce((a, p) => a + p.rating * p.weight, 0) / total)
+
+  let trend: number | null = null
+  if (recent.length >= 10) {
+    const half = Math.floor(recent.length / 2)
+    trend = round10(trimmedMean(recent.slice(0, half).map((g) => g.performance)) - trimmedMean(recent.slice(half).map((g) => g.performance)))
+  }
+
+  return {
+    rating,
+    level: levelForRating(rating),
+    confidence: total >= 4 ? 'alta' : total >= 2 ? 'media' : 'baja',
+    parts,
+    trend,
+    fromGames: parts.some((p) => p.kind !== 'puzzles'),
+  }
+}

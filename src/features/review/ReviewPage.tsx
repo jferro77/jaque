@@ -9,7 +9,11 @@ import { buildTree, type TreeNode } from '../../lib/tree'
 import { cancelAnalysis, DEFAULT_ANALYSIS, pendingGames, REVIEWS_EVENT, runAnalysis, useQueue, type AnalysisSettings } from './analysisQueue'
 import { Progress } from './GameReviewView'
 import InsightsView, { type InsightsNav } from './InsightsView'
-import MoveBadge from './MoveBadge'
+import GameRow from './GameRow'
+import Highlights from './Highlights'
+import ConnectAccounts from '../home/ConnectAccounts'
+import { GAMES_EVENT, refreshLinkedGames } from '../account/links'
+import Icon from '../../ui/Icon'
 
 import type { ReviewTab } from '../../lib/route'
 export type { ReviewTab }
@@ -42,8 +46,15 @@ export default function ReviewPage({
     }
     load()
     window.addEventListener(REVIEWS_EVENT, load)
-    return () => window.removeEventListener(REVIEWS_EVENT, load)
+    window.addEventListener(GAMES_EVENT, load)
+    return () => {
+      window.removeEventListener(REVIEWS_EVENT, load)
+      window.removeEventListener(GAMES_EVENT, load)
+    }
   }, [])
+  const [refreshing, setRefreshing] = useState(false)
+  const [showSettings, setShowSettings] = useState(false)
+  const items = useMemo(() => games.map((game) => ({ game, review: reviews.get(game.id) })), [games, reviews])
 
   const report = useMemo(
     () => buildReport(games.filter((g) => reviews.has(g.id)).map((g) => ({ game: g, review: reviews.get(g.id)! }))),
@@ -58,20 +69,41 @@ export default function ReviewPage({
 
   const tabs: [ReviewTab, string][] = [
     ['games', 'Partidas'],
-    ['report', 'Informe'],
-    ['tree', 'Árbol de aperturas'],
+    ['report', 'Tus puntos débiles'],
+    ['tree', 'Tus aperturas'],
   ]
 
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="page-title">Mis partidas</h1>
-          <p className="mt-1 text-gray-400">Revisa tus partidas jugada a jugada y entrena tus propios errores.</p>
+          <h1 className="page-title">Partidas</h1>
+          <p className="mt-1 text-gray-400">Tus partidas de Lichess y Chess.com, analizadas jugada a jugada.</p>
         </div>
-        <button className="btn btn-primary" onClick={nav.onRetry}>
-          Reintentar errores
-        </button>
+        <div className="flex gap-2">
+          {games.length > 0 && (
+            <button
+              className="btn"
+              disabled={refreshing}
+              onClick={async () => {
+                setRefreshing(true)
+                try {
+                  await refreshLinkedGames(true)
+                } finally {
+                  setRefreshing(false)
+                }
+              }}
+            >
+              <span className={refreshing ? 'animate-spin' : ''}>
+                <Icon name="refresh" size={18} />
+              </span>
+              {refreshing ? 'Buscando…' : 'Buscar nuevas'}
+            </button>
+          )}
+          <button className="btn btn-primary" onClick={nav.onRetry}>
+            Entrenar mis errores
+          </button>
+        </div>
       </div>
       <div className="-mx-4 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:px-0" role="tablist" aria-label="Secciones">
         {tabs.map(([t, label]) => (
@@ -82,115 +114,119 @@ export default function ReviewPage({
       </div>
 
       {games.length === 0 ? (
-        <div className="card">
-          <p>No hay partidas importadas en este dispositivo.</p>
-          <button className="btn btn-primary mt-2" onClick={nav.onAccount}>
-            Conectar Lichess o Chess.com
-          </button>
+        <div className="card border-2 border-dashed border-brand/40">
+          <ConnectAccounts />
         </div>
       ) : (
-        <div className="card">
-          <div className="flex flex-wrap items-end gap-3">
-            <label className="text-sm">
-              <span className="block text-gray-400">Partidas a analizar</span>
-              <select className="input" value={settings.limit} disabled={queue.running} onChange={(e) => save({ ...settings, limit: Number(e.target.value) })}>
-                {[10, 20, 50, 100, 200].map((n) => (
-                  <option key={n} value={n}>
-                    Últimas {n}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label className="text-sm">
-              <span className="block text-gray-400">Profundidad</span>
-              <select className="input" value={settings.depth} disabled={queue.running} onChange={(e) => save({ ...settings, depth: Number(e.target.value) })}>
-                {[
-                  [10, 'Rápida (10)'],
-                  [12, 'Normal (12)'],
-                  [14, 'Precisa (14)'],
-                  [16, 'Muy precisa (16)'],
-                ].map(([d, l]) => (
-                  <option key={d} value={d}>
-                    {l}
-                  </option>
-                ))}
-              </select>
-            </label>
+        <div className="card space-y-3">
+          <div className="flex flex-wrap items-center gap-3">
+            <p className="flex-1 text-sm">
+              <span className="font-semibold">
+                {reviews.size} de {games.length} analizadas
+              </span>
+              <span className="block text-gray-400">
+                {queue.running ? 'Analizando con Stockfish en tu dispositivo…' : pending ? `${pending} recientes sin analizar` : 'Tus partidas recientes están analizadas'}
+              </span>
+            </p>
             {queue.running ? (
               <button className="btn" onClick={cancelAnalysis}>
                 Detener
               </button>
             ) : (
-              <button className="btn btn-primary" disabled={!pending} onClick={() => runAnalysis()}>
-                {pending ? `Analizar ${pending} pendientes` : 'Todo analizado'}
-              </button>
+              pending > 0 && (
+                <button className="btn btn-primary" onClick={() => runAnalysis()}>
+                  Analizar {pending}
+                </button>
+              )
             )}
-            <span className="text-sm text-gray-400">
-              {reviews.size} de {games.length} analizadas · el análisis se guarda y no se repite
-            </span>
+            <button className={`btn btn-ghost px-2 ${showSettings ? 'btn-active' : ''}`} aria-expanded={showSettings} onClick={() => setShowSettings(!showSettings)} aria-label="Ajustes del análisis">
+              ⚙
+            </button>
           </div>
+          {showSettings && (
+            <div className="flex flex-wrap items-end gap-3 border-t border-gray-700 pt-3">
+              <label className="text-sm">
+                <span className="block text-gray-400">Partidas a analizar</span>
+                <select className="input" value={settings.limit} disabled={queue.running} onChange={(e) => save({ ...settings, limit: Number(e.target.value) })}>
+                  {[10, 20, 50, 100, 200].map((n) => (
+                    <option key={n} value={n}>
+                      Últimas {n}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="text-sm">
+                <span className="block text-gray-400">Profundidad</span>
+                <select className="input" value={settings.depth} disabled={queue.running} onChange={(e) => save({ ...settings, depth: Number(e.target.value) })}>
+                  {[
+                    [10, 'Rápida (10)'],
+                    [12, 'Normal (12)'],
+                    [14, 'Precisa (14)'],
+                    [16, 'Muy precisa (16)'],
+                  ].map(([d, l]) => (
+                    <option key={d} value={d}>
+                      {l}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <p className="text-xs text-gray-400">El análisis se guarda y no se repite.</p>
+            </div>
+          )}
           {queue.running && (
             <Progress
               value={(queue.done + queue.partial) / Math.max(1, queue.total)}
               label={`Analizando partida ${queue.done + 1} de ${queue.total}…`}
             />
           )}
-          {queue.error && <p className="mt-2 text-sm text-red-300">Error: {queue.error}</p>}
+          {queue.error && <p className="text-sm text-red-300">Error: {queue.error}</p>}
         </div>
       )}
 
-      {tab === 'games' && <GameList games={games} reviews={reviews} onOpen={(id) => nav.onOpenGame(id)} />}
+      {tab === 'games' && games.length > 0 && (
+        <>
+          <Highlights items={items} onOpen={(id) => nav.onOpenGame(id)} />
+          <section className="space-y-2" aria-labelledby="all-title">
+            <h2 id="all-title" className="text-xl">
+              Todas tus partidas
+            </h2>
+            <GameList games={games} reviews={reviews} current={queue.running ? queue.current : undefined} onOpen={(id) => nav.onOpenGame(id)} />
+          </section>
+        </>
+      )}
       {tab === 'report' && <InsightsView report={report} level={level} nav={nav} />}
       {tab === 'tree' && <OpeningTree games={games} />}
     </div>
   )
 }
 
-function GameList({ games, reviews, onOpen }: { games: ImportedGame[]; reviews: Map<string, GameReview>; onOpen: (id: string) => void }) {
+function GameList({
+  games,
+  reviews,
+  current,
+  onOpen,
+}: {
+  games: ImportedGame[]
+  reviews: Map<string, GameReview>
+  current?: string
+  onOpen: (id: string) => void
+}) {
+  const [shown, setShown] = useState(30)
   return (
-    <ul className="divide-y divide-gray-700 rounded-[14px] bg-gray-800">
-      {games.slice(0, 200).map((g) => {
-        const r = reviews.get(g.id)
-        const s = r && (g.userColor === 'white' ? r.white : r.black)
-        const won = (g.result === '1-0') === (g.userColor === 'white') && g.result !== '1/2-1/2'
-        const res = g.result === '1/2-1/2' ? '½' : won ? 'Victoria' : 'Derrota'
-        const opp = g.userColor === 'white' ? g.black : g.white
-        return (
+    <>
+      <ul className="divide-y divide-gray-700 overflow-hidden rounded-[14px] bg-gray-800">
+        {games.slice(0, shown).map((g) => (
           <li key={g.id}>
-            <button className="flex w-full flex-wrap items-center gap-x-3 gap-y-1 p-2 text-left hover:bg-gray-700" onClick={() => onOpen(g.id)}>
-              <span className={`w-16 text-sm font-semibold ${g.result === '1/2-1/2' ? 'text-gray-300' : won ? 'text-green-400' : 'text-red-400'}`}>{res}</span>
-              <span className="text-sm">
-                {g.userColor === 'white' ? '♔' : '♚'} vs {opp}
-              </span>
-              <span className="truncate text-xs text-gray-400">
-                {new Date(g.playedAt).toLocaleDateString('es')} · {g.speed} · {g.opening ?? ''}
-              </span>
-              <span className="ml-auto flex items-center gap-2 text-sm">
-                {s ? (
-                  <>
-                    {s.counts.brilliant > 0 && (
-                      <span className="flex items-center gap-1">
-                        <MoveBadge cls="brilliant" size={14} />
-                        {s.counts.brilliant}
-                      </span>
-                    )}
-                    {s.counts.blunder > 0 && (
-                      <span className="flex items-center gap-1">
-                        <MoveBadge cls="blunder" size={14} />
-                        {s.counts.blunder}
-                      </span>
-                    )}
-                    <span className="font-semibold">{s.accuracy.toFixed(1)} %</span>
-                  </>
-                ) : (
-                  <span className="text-gray-500">sin analizar</span>
-                )}
-              </span>
-            </button>
+            <GameRow game={g} review={reviews.get(g.id)} analyzing={current === g.id} onOpen={() => onOpen(g.id)} />
           </li>
-        )
-      })}
-    </ul>
+        ))}
+      </ul>
+      {games.length > shown && (
+        <button className="btn w-full" onClick={() => setShown(shown + 50)}>
+          Ver más ({games.length - shown})
+        </button>
+      )}
+    </>
   )
 }
 

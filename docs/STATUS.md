@@ -548,3 +548,28 @@ Pendiente:
 - Decidir la licencia del código propio (GPL-3.0 por Chessground/Stockfish) y publicar el repositorio antes de Google
   Play; luego rellenar `SOURCE_URL`.
 - El JS principal sigue en ~977 KB (Supabase, Chessground, chess.js, repertorios); se puede seguir dividiendo.
+
+## Inicio con tus partidas, nivel por partidas y destacadas (2026-12-11)
+Hecho:
+- **Inicio** rehecho: racha/XP, «Tus últimas partidas» (5 últimas de Lichess/Chess.com con resultado, rival, ritmo,
+  cuándo y precisión), «Tu nivel estimado» y el plan del día (Test/Repertorio dentro de «Ajustar plan»). Sin cuentas,
+  Inicio y Partidas muestran «Trae tus partidas» para conectar en un paso (`features/home/ConnectAccounts.tsx`).
+- **Partidas nuevas solas** (`features/account/links.ts`): al abrir la app y al volver a ella (como mucho cada 30 min) se
+  traen partidas y ratings nuevos (`lichessPublicAccount` sin token) y se analizan solas las 5 más recientes. Botón
+  «Buscar nuevas» en Inicio y Partidas.
+- **Ventana de éxito** (`ui/SuccessDialog.tsx`, `celebrate()`): al conectar Lichess/Chess.com (usuario, rating, partidas
+  importadas, nivel estimado) y al iniciar sesión con correo o Google (marca `jaque-login-pending` o vuelta con token en la
+  URL). La de inicio de sesión no se ha podido probar con una cuenta real; las ventanas sí, simulando el evento.
+- **Nivel por partidas** (`lib/strength.ts`, con tests): media ponderada de las cuentas (Lichess −300), el rendimiento de
+  las últimas 20 partidas analizadas (media recortada) y los puzzles si ya no son provisionales; confianza y tendencia.
+  `currentLevel`: elegido → partidas → test → puzzles.
+- **Partidas**: «Tus mejores partidas» con periodo Semana/Mes/Año/Siempre (`lib/highlights.ts`, con tests): partidas,
+  % de victorias, precisión media, mejor racha, mejor precisión, más brillantes, mejor partida (rendimiento) y mejor
+  victoria. Análisis en una barra con ajustes plegados; lista nueva (`GameRow`) con «Ver más».
+- **Navegación**: abajo Inicio · Partidas · Puzzles · Lecciones · Más (Aperturas, Análisis, Progreso, Cuenta con una
+  línea de ayuda). «Mis partidas» pasa a «Partidas»; pestañas «Tus puntos débiles» y «Tus aperturas».
+- 124 tests; lint sin avisos nuevos; build OK. Probado en el navegador (escritorio y móvil 375 px) con 27 partidas.
+
+Pendiente:
+- Probar la ventana de inicio de sesión con una cuenta real y conectar Lichess desde Inicio en la web publicada.
+- Calibrar la escala de Lichess (−300) y del rendimiento por precisión con datos reales.

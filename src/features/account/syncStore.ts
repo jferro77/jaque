@@ -4,6 +4,8 @@ import { clearLocalData } from '../../lib/backup'
 import { db } from '../../lib/db'
 import { supabase, supabaseRemote } from '../../lib/supabase'
 import { claimDevice, sync } from '../../lib/sync'
+import { celebrate } from '../../ui/celebrate'
+import { openedFromAuthRedirect } from '../../lib/supabase'
 
 /** Estado de cuenta y sincronización compartido por toda la app. */
 export interface SyncState {
@@ -79,7 +81,10 @@ export function startSync() {
   supabase.auth.onAuthStateChange((event, session) => {
     const prev = state.user?.id
     set({ user: session?.user ?? null })
-    if (event === 'SIGNED_IN' && session?.user.id !== prev) syncNow()
+    if (event === 'SIGNED_IN' && session?.user.id !== prev) {
+      if (consumeLoginPending()) welcome(session!.user)
+      syncNow()
+    }
   })
   setInterval(() => document.visibilityState === 'visible' && syncNow(), INTERVAL_MS)
   document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && syncNow())
@@ -91,6 +96,38 @@ export function startSync() {
  * Cierra la sesión tras subir lo pendiente. Con `clearDevice`, borra además el progreso de este
  * dispositivo (ordenador compartido); si no, se queda aquí y solo esta cuenta podrá sincronizarlo.
  */
+const LOGIN_KEY = 'jaque-login-pending'
+
+/** Se llama al pedir el enlace mágico o ir a Google: al volver con sesión se muestra la bienvenida. */
+export function markLoginPending(method: 'email' | 'google') {
+  localStorage.setItem(LOGIN_KEY, JSON.stringify({ method, at: Date.now() }))
+}
+
+function consumeLoginPending(): boolean {
+  const raw = localStorage.getItem(LOGIN_KEY)
+  localStorage.removeItem(LOGIN_KEY)
+  const p = raw ? (JSON.parse(raw) as { at: number }) : null
+  // El enlace del correo puede tardar en abrirse; vale durante un día.
+  return (p !== null && Date.now() - p.at < 86_400_000) || openedFromAuthRedirect
+}
+
+async function welcome(user: User) {
+  const provider = user.app_metadata?.provider === 'google' ? 'Google' : 'Enlace por correo'
+  const links = await db.links.count()
+  celebrate({
+    title: 'Sesión iniciada',
+    subtitle: 'Tu progreso ya está a salvo en la nube.',
+    icon: 'cloud',
+    details: [
+      { label: 'Cuenta', value: user.email ?? '—' },
+      { label: 'Método', value: provider },
+      { label: 'Sincronización', value: 'Activada' },
+    ],
+    unlocks: ['Copia de seguridad automática de tu progreso', 'El mismo progreso en el móvil y en el ordenador', 'Racha y XP en todos tus dispositivos'],
+    action: links ? undefined : { label: 'Conectar Lichess o Chess.com', view: { name: 'home' } },
+  })
+}
+
 export async function signOut({ clearDevice = false }: { clearDevice?: boolean } = {}) {
   await syncNow()
   await supabase?.auth.signOut()

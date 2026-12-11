@@ -71,6 +71,14 @@ export function lichessRatings(perfs: Record<string, { rating?: number; games?: 
   return out
 }
 
+/** Cuenta pública de Lichess (sin token): sirve para refrescar los ratings de una cuenta ya conectada. */
+export async function lichessPublicAccount(username: string, now = Date.now()): Promise<LinkedAccount> {
+  const res = await fetch(`${LICHESS}/api/user/${encodeURIComponent(username)}`)
+  if (!res.ok) throw new Error(`No se pudo leer la cuenta de Lichess (${res.status}).`)
+  const acc = await res.json()
+  return { id: 'lichess', username: acc.username ?? username, ratings: lichessRatings(acc.perfs ?? {}), updatedAt: now }
+}
+
 interface LichessGameJson {
   id: string
   variant?: string
@@ -243,15 +251,26 @@ const MIN_GAMES = 10
  * Calibrar con datos reales.
  */
 export function estimateRating(links: LinkedAccount[]): number | null {
-  const estimates: number[] = []
-  for (const l of links) {
-    const key = PREFERRED.find((k) => (l.ratings[k]?.games ?? 0) >= MIN_GAMES) ?? PREFERRED.find((k) => l.ratings[k])
-    if (!key) continue
-    const r = l.ratings[key].rating
-    estimates.push(l.id === 'lichess' ? Math.max(0, r - 300) : r)
-  }
+  const estimates = links.map(accountRating).filter((r): r is AccountRating => r !== null)
   if (!estimates.length) return null
-  return Math.round(estimates.reduce((a, b) => a + b, 0) / estimates.length)
+  return Math.round(estimates.reduce((a, b) => a + b.rating, 0) / estimates.length)
+}
+
+export interface AccountRating {
+  /** En la escala de la app. */
+  rating: number
+  /** Ritmo usado (rapid, blitz…) y su rating original en la plataforma. */
+  key: string
+  original: number
+  games: number
+}
+
+/** Rating de una cuenta en la escala de la app, con el ritmo más representativo (o null si no tiene). */
+export function accountRating(l: LinkedAccount): AccountRating | null {
+  const key = PREFERRED.find((k) => (l.ratings[k]?.games ?? 0) >= MIN_GAMES) ?? PREFERRED.find((k) => l.ratings[k])
+  if (!key) return null
+  const r = l.ratings[key]
+  return { rating: l.id === 'lichess' ? Math.max(0, r.rating - 300) : r.rating, key, original: r.rating, games: r.games }
 }
 
 export function suggestedLevel(links: LinkedAccount[]) {

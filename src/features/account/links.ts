@@ -1,0 +1,152 @@
+import { db, getSetting, setSetting, type ImportedGame, type LinkedAccount } from '../../lib/db'
+import {
+  accountRating,
+  chesscomAccount,
+  chesscomGames,
+  lichessAccount,
+  lichessAuthUrl,
+  lichessExchangeCode,
+  lichessGames,
+  lichessPublicAccount,
+  pkceChallenge,
+  randomToken,
+} from '../../lib/external'
+import { authReturnUrl } from '../../lib/native'
+import { celebrate } from '../../ui/celebrate'
+import { loadStrength } from '../plan/level'
+import { pendingGames, REVIEWS_EVENT, runAnalysis } from '../review/analysisQueue'
+import { syncNow } from './syncStore'
+
+/**
+ * Cuentas de Lichess y Chess.com: conectar, importar partidas y mantenerlas al día.
+ * Lo usan Inicio (conectar en un paso) y Cuenta.
+ */
+
+export const OAUTH_KEY = 'jaque-lichess-oauth'
+export const lichessRedirectUri = () => `${authReturnUrl()}?lichess=callback`
+export const isLichessCallback = () => new URLSearchParams(location.search).get('lichess') === 'callback'
+
+/** Se emite cuando cambian las partidas importadas (Inicio y Partidas recargan). */
+export const GAMES_EVENT = 'jaque:games'
+
+const SITE: Record<LinkedAccount['id'], string> = { lichess: 'Lichess', chesscom: 'Chess.com' }
+const RATE_NAMES: Record<string, string> = { rapid: 'Rápidas', classical: 'Clásicas', blitz: 'Blitz', bullet: 'Bullet', daily: 'Diarias', correspondence: 'Correspondencia' }
+/** Partidas recientes que se analizan solas tras importar (el resto, cuando el usuario quiera). */
+export const AUTO_ANALYZE = 5
+
+/** Va a Lichess a autorizar (vuelve con `?lichess=callback`, que procesa Cuenta). */
+export async function startLichessConnect() {
+  const verifier = randomToken(48)
+  const state = randomToken(16)
+  sessionStorage.setItem(OAUTH_KEY, JSON.stringify({ verifier, state }))
+  location.href = lichessAuthUrl({ redirectUri: lichessRedirectUri(), challenge: await pkceChallenge(verifier), state })
+}
+
+/** Termina la conexión con Lichess tras volver de autorizar. */
+export async function finishLichessConnect(code: string, verifier: string) {
+  const token = await lichessExchangeCode(code, verifier, lichessRedirectUri())
+  await linkAccount(await lichessAccount(token))
+}
+
+export async function connectChesscom(username: string) {
+  await linkAccount(await chesscomAccount(username))
+}
+
+/** Guarda la cuenta, importa sus partidas, analiza las últimas y lo celebra con un resumen. */
+async function linkAccount(acc: LinkedAccount) {
+  await db.links.put(acc)
+  const games = await fetchGames(acc)
+  await db.games.bulkPut(games)
+  await setSetting('gamesRefreshedAt', Date.now())
+  window.dispatchEvent(new Event(GAMES_EVENT))
+  syncNow()
+  autoAnalyze()
+
+  const r = accountRating(acc)
+  const strength = await loadStrength()
+  celebrate({
+    title: `${SITE[acc.id]} conectado`,
+    subtitle: `Hola, ${acc.username}. Ya tenemos tus partidas.`,
+    icon: 'link',
+    details: [
+      { label: 'Usuario', value: acc.username },
+      ...(r ? [{ label: `Rating (${RATE_NAMES[r.key] ?? r.key})`, value: String(r.original) }] : []),
+      { label: 'Partidas importadas', value: String(games.length) },
+      ...(strength ? [{ label: 'Tu nivel estimado', value: `≈ ${strength.rating} · ${strength.level.name}` }] : []),
+    ],
+    unlocks: [
+      'Tus últimas partidas aparecen en Inicio',
+      `Analizamos solas tus ${AUTO_ANALYZE} partidas más recientes`,
+      'Tu plan diario se adapta a tus errores reales',
+    ],
+    action: { label: 'Ver mis partidas', view: { name: 'review' } },
+  })
+}
+
+function fetchGames(acc: LinkedAccount): Promise<ImportedGame[]> {
+  return acc.id === 'lichess' ? lichessGames(acc.username) : chesscomGames(acc.username)
+}
+
+export async function unlinkAccount(id: LinkedAccount['id']) {
+  await db.links.delete(id)
+  await db.games.where('source').equals(id).delete()
+  window.dispatchEvent(new Event(GAMES_EVENT))
+  syncNow()
+}
+
+/** Analiza en segundo plano las partidas más recientes sin analizar (si no hay ya un análisis en marcha). */
+export async function autoAnalyze() {
+  const pending = await pendingGames(AUTO_ANALYZE)
+  if (pending.length) runAnalysis(pending.map((g) => g.id))
+}
+
+let started = false
+/** Al abrir la app y al volver a ella: busca partidas nuevas (con el límite de 30 min). */
+export function startGamesRefresh() {
+  if (started) return
+  started = true
+  refreshLinkedGames()
+  document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && refreshLinkedGames())
+  window.addEventListener('online', () => refreshLinkedGames())
+}
+
+const REFRESH_MS = 30 * 60_000
+let refreshing: Promise<number> | null = null
+
+/**
+ * Trae las partidas nuevas y los ratings de las cuentas conectadas (como mucho cada 30 min, salvo `force`)
+ * y analiza las más recientes. Devuelve cuántas partidas nuevas hay.
+ */
+export function refreshLinkedGames(force = false): Promise<number> {
+  refreshing ??= doRefresh(force).finally(() => (refreshing = null))
+  return refreshing
+}
+
+async function doRefresh(force: boolean): Promise<number> {
+  const links = await db.links.toArray()
+  if (!links.length || !navigator.onLine) return 0
+  const last = await getSetting<number>('gamesRefreshedAt', 0)
+  if (!force && Date.now() - last < REFRESH_MS) return 0
+  let added = 0
+  for (const l of links) {
+    try {
+      const fresh = l.id === 'lichess' ? await lichessPublicAccount(l.username) : await chesscomAccount(l.username)
+      await db.links.put({ ...l, ratings: fresh.ratings, updatedAt: Date.now() })
+    } catch {
+      /* sin conexión o la API falla: se queda el rating anterior */
+    }
+    try {
+      const games = await fetchGames(l)
+      const known = new Set(await db.games.where('source').equals(l.id).primaryKeys())
+      added += games.filter((g) => !known.has(g.id)).length
+      await db.games.bulkPut(games)
+    } catch {
+      /* se reintenta en el próximo refresco */
+    }
+  }
+  await setSetting('gamesRefreshedAt', Date.now())
+  window.dispatchEvent(new Event(GAMES_EVENT))
+  window.dispatchEvent(new Event(REVIEWS_EVENT))
+  autoAnalyze()
+  return added
+}

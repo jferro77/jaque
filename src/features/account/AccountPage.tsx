@@ -2,35 +2,24 @@ import { authReturnUrl } from '../../lib/native'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { clearLocalData, exportData, importData } from '../../lib/backup'
 import { db, type LinkedAccount } from '../../lib/db'
-import {
-  chesscomAccount,
-  chesscomGames,
-  lichessAccount,
-  lichessAuthUrl,
-  lichessExchangeCode,
-  lichessGames,
-  pkceChallenge,
-  randomToken,
-  suggestedLevel,
-} from '../../lib/external'
+import { suggestedLevel } from '../../lib/external'
+import { connectChesscom, finishLichessConnect, GAMES_EVENT, isLichessCallback, OAUTH_KEY, refreshLinkedGames, startLichessConnect, unlinkAccount } from './links'
 import { replaceRoute } from '../../lib/route'
 import { supabase } from '../../lib/supabase'
 import { removePushSubscription } from '../gamification/notify'
 import { KEY as ONBOARDING_KEY } from '../onboarding/state'
 import Icon, { type IconName } from '../../ui/Icon'
 import { setThemePref, useThemePref, type ThemePref } from '../../ui/theme'
-import { deleteAccount, replaceLocalWithAccount, signOut, SYNCED_EVENT, syncNow, useSyncState } from './syncStore'
+import { deleteAccount, markLoginPending, replaceLocalWithAccount, signOut, SYNCED_EVENT, syncNow, useSyncState } from './syncStore'
 
 const box = 'card space-y-3'
 const btn = 'btn'
 const primary = 'btn btn-primary'
 const input = 'input'
 
-const OAUTH_KEY = 'jaque-lichess-oauth'
-const redirectUri = () => `${authReturnUrl()}?lichess=callback`
 
 /** ¿La URL actual es la vuelta del OAuth de Lichess? */
-export const isLichessCallback = () => new URLSearchParams(location.search).get('lichess') === 'callback'
+export { isLichessCallback }
 
 export default function AccountPage() {
   return (
@@ -109,6 +98,7 @@ function AccountBox() {
   if (!s.user) {
     const sendLink = async () => {
       setMsg(null)
+      markLoginPending('email')
       const { error } = await supabase!.auth.signInWithOtp({
         email,
         options: { emailRedirectTo: authReturnUrl() },
@@ -134,9 +124,10 @@ function AccountBox() {
         </form>
         <button
           className={btn}
-          onClick={() =>
+          onClick={() => {
+            markLoginPending('google')
             supabase!.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: authReturnUrl() } })
-          }
+          }}
         >
           Entrar con Google
         </button>
@@ -217,7 +208,11 @@ export function LinksBox() {
   useEffect(() => {
     load()
     window.addEventListener(SYNCED_EVENT, load)
-    return () => window.removeEventListener(SYNCED_EVENT, load)
+    window.addEventListener(GAMES_EVENT, load)
+    return () => {
+      window.removeEventListener(SYNCED_EVENT, load)
+      window.removeEventListener(GAMES_EVENT, load)
+    }
   }, [load])
 
   const run = async (label: string, fn: () => Promise<void>) => {
@@ -235,8 +230,7 @@ export function LinksBox() {
 
   const importGames = (l: LinkedAccount) =>
     run(`games-${l.id}`, async () => {
-      const gs = l.id === 'lichess' ? await lichessGames(l.username) : await chesscomGames(l.username)
-      await db.games.bulkPut(gs)
+      await refreshLinkedGames(true)
     })
 
   // Vuelta del OAuth de Lichess.
@@ -252,38 +246,19 @@ export function LinksBox() {
       setError(params.get('error') === 'access_denied' ? 'Has cancelado la conexión con Lichess.' : 'La conexión con Lichess no se pudo completar.')
       return
     }
-    run('lichess', async () => {
-      const token = await lichessExchangeCode(code, saved.verifier, redirectUri())
-      const acc = await lichessAccount(token)
-      await db.links.put(acc)
-      await db.games.bulkPut(await lichessGames(acc.username))
-      syncNow()
-    })
+    run('lichess', () => finishLichessConnect(code, saved.verifier))
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  const connectLichess = async () => {
-    const verifier = randomToken(48)
-    const state = randomToken(16)
-    sessionStorage.setItem(OAUTH_KEY, JSON.stringify({ verifier, state }))
-    location.href = lichessAuthUrl({ redirectUri: redirectUri(), challenge: await pkceChallenge(verifier), state })
-  }
+  const connectLichess = startLichessConnect
 
-  const connectChesscom = () =>
+  const connectCc = () =>
     run('chesscom', async () => {
-      const acc = await chesscomAccount(ccUser)
-      await db.links.put(acc)
-      await db.games.bulkPut(await chesscomGames(acc.username))
+      await connectChesscom(ccUser)
       setCcUser('')
-      syncNow()
     })
 
-  const unlink = (l: LinkedAccount) =>
-    run('unlink', async () => {
-      await db.links.delete(l.id)
-      await db.games.where('source').equals(l.id).delete()
-      syncNow()
-    })
+  const unlink = (l: LinkedAccount) => run('unlink', () => unlinkAccount(l.id))
 
   const lichess = links.find((l) => l.id === 'lichess')
   const chesscom = links.find((l) => l.id === 'chesscom')
@@ -337,7 +312,7 @@ export function LinksBox() {
           className="flex flex-wrap gap-2"
           onSubmit={(e) => {
             e.preventDefault()
-            connectChesscom()
+            connectCc()
           }}
         >
           <input className={`${input} flex-1`} required placeholder="Usuario de Chess.com" value={ccUser} onChange={(e) => setCcUser(e.target.value)} />

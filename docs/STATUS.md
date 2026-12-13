@@ -948,3 +948,13 @@ Pendiente (tuyo), lista consolidada:
 - `npm audit`: los 9 avisos de herramientas de build de arriba, al actualizar Capacitor o vite-plugin-pwa.
 - Los `why` de los quiz solo están en el nivel 1.
 - `docs/iconos/final.png` sigue sin seguimiento (no se ha añadido ni borrado).
+
+## Despliegue tras la auditoría (2026-12-13)
+- Web: push de las fases 1–5 a `main`; Cloudflare publicó la versión nueva. Comprobado: `/data/puzzles/r9999.json` da 404
+  y `/?v=…` sigue abriendo la app.
+- Supabase: **0005 y 0006 aplicadas en producción** (`npx supabase db query --remote=<ref> --yes --file …`; pg_cron ya
+  estaba). Comprobado: existe `client_errors` (anon solo inserta columnas, no lee), cron `jaque-client-errors-30d`
+  (03:17 UTC) junto a `jaque-reminders`, y `reminders_due(timestamptz)` solo para `service_role`.
+- `send-reminders` redesplegada: sin secreto → 401; con `CRON_SECRET` → 200 `{"sent":0}`.
+- Android: APK debug 1.0.0 compilado (JDK 21) e instalado con `adb install -r` en el móvil (Xiaomi M2012K11AG), datos
+  conservados.

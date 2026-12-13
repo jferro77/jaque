@@ -633,3 +633,13 @@ Petición del usuario: menos texto, más visual y con pinta de juego (aprender d
 Pendiente:
 - Recompilar el APK para tener la vibración y el icono nuevo en el móvil (plugin nativo nuevo: Haptics).
 - Ver la animación y la vibración en un móvil real.
+
+## Estilo menos serio: letra redondeada, botones de juego y mascota (2026-12-13)
+- Tipografía Nunito (redondeada) en lugar de Archivo; títulos 900.
+- Botones «gorditos» con canto inferior que se hunde al pulsar (`.btn`, `--btn-shade`), tarjetas con borde y
+  canto (radio 20), chips con canto; el activo en azul suave.
+- Mascota: caballito de ajedrez que parpadea (`ui/Mascot.tsx`, ánimos `happy`/`wow`/`calm`). Saluda en Inicio con
+  un mensaje según la racha, el XP y la hora (`home/CoachGreeting.tsx`) y habla en los bocadillos de las lecciones.
+- Icono: `scripts/recolor-icon.ts` cambia el degradado del fondo sin tocar el dibujo. Propuestas en
+  `docs/iconos/variantes-fondo.png` (actual, melocotón, crema, azul noche, menta). **Pendiente que el usuario elija**;
+  luego recolorear `assets/logo/*.png` y regenerar (`node scripts/make-icons.ts && npx capacitor-assets generate --android`).

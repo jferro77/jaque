@@ -1,11 +1,11 @@
 /* Sistema de diseño de Jaque
-   IDEA   la planilla de torneo y el reloj: tinta, cuadrícula fina y un azul cobalto de bolígrafo
+   IDEA   un juego para aprender: letra redondeada, botones gorditos que se hunden al pulsar, colores vivos
    COLOR  claro: papel blanco y tinta grafito; oscuro: grafito nocturno. Cobalto domina, coral para la racha y el jaque
-   TIPO   Archivo (ancho 112–125, 800) para títulos y cifras; Archivo normal para texto
-   ESPACIO escala de 4 px; tarjetas 16–20 px de relleno, radios 10/14/20
+   TIPO   Nunito (redondeada): 800–900 para títulos y cifras, 500–700 para texto
+   ESPACIO escala de 4 px; tarjetas 16–20 px de relleno, radios 14/20/24
    NAVEGACIÓN barra lateral en PC (≥1024), barra inferior de 5 en móvil */
 @import 'tailwindcss';
-@import '@fontsource-variable/archivo/wdth.css';
+@import '@fontsource-variable/nunito/wght.css';
 @import 'chessground/assets/chessground.base.css';
 @import 'chessground/assets/chessground.cburnett.css';
 @import './styles/ramps.css';
@@ -14,8 +14,8 @@
 
 /* Neutros: la interfaz se escribió sobre fondo gray-900 y texto gray-100; en claro la rampa se invierte. */
 @theme {
-  --font-sans: 'Archivo Variable', ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif;
-  --font-display: 'Archivo Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Nunito Variable', ui-rounded, ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Nunito Variable', ui-rounded, ui-sans-serif, system-ui, sans-serif;
 
   --color-gray-50: light-dark(#0e1019, #f5f6fa);
   --color-gray-100: light-dark(#161927, #e9ebf2);
@@ -34,14 +34,15 @@
   --color-brand-strong: light-dark(#2335b3, #aab4ff);
   --color-brand-soft: light-dark(#e6e9ff, #262c5c);
   --color-brand-field: light-dark(#2f43d0, #1d2459);
+  --color-brand-shade: light-dark(#1d2a8f, #5a68c9);
   --color-on-brand: light-dark(#ffffff, #0f1330);
   --color-coral: light-dark(#d93a22, #ff7a5c);
   --color-coral-soft: light-dark(#ffe9e3, #44201a);
   --color-ok: light-dark(#14804a, #4fd58c);
   --color-ok-soft: light-dark(#e2f6ea, #173826);
 
-  --radius-card: 14px;
-  --shadow-card: 0 1px 0 light-dark(#e3e5ee, transparent), 0 1px 2px light-dark(rgb(20 24 40 / 0.06), rgb(0 0 0 / 0.3));
+  --radius-card: 20px;
+  --shadow-card: 0 4px 0 light-dark(#dfe2ec, #0c0e15);
 
   --animate-rise: rise 260ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
   --animate-fade: fade 500ms ease-out both;
@@ -98,16 +99,18 @@
   h1,
   h2 {
     font-family: var(--font-display);
-    font-stretch: 112%;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.01em;
     line-height: 1.15;
     text-wrap: balance;
   }
   h1 {
-    font-weight: 800;
+    font-weight: 900;
   }
   h2 {
-    font-weight: 750;
+    font-weight: 850;
+  }
+  body {
+    font-weight: 550;
   }
   :focus-visible {
     outline: 2.5px solid var(--color-brand);
@@ -130,44 +133,56 @@
 }
 
 @layer components {
+  /* Botón gordito: un canto inferior que se hunde al pulsar */
   .btn {
-    @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-[10px] bg-gray-700 px-4 py-2 text-sm font-semibold text-gray-100 transition-[background-color,transform] duration-150 hover:bg-gray-600 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-40;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-[14px] bg-gray-700 px-4 py-2 text-[15px] font-extrabold text-gray-100 transition-[background-color,transform,box-shadow] duration-100 hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-40;
+    box-shadow: 0 4px 0 var(--btn-shade, light-dark(#c9cdd9, #1c1f2b));
+  }
+  .btn:active:not(:disabled) {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 var(--btn-shade, light-dark(#c9cdd9, #1c1f2b));
   }
   .btn-primary {
-    @apply bg-brand text-on-brand hover:bg-brand-strong;
+    @apply bg-brand text-on-brand;
+    --btn-shade: var(--color-brand-shade);
   }
   .btn-active {
     @apply bg-gray-100 text-gray-900 hover:bg-gray-200;
   }
   .btn-ghost {
     @apply bg-transparent hover:bg-gray-700;
+    box-shadow: none !important;
+  }
+  .btn-ghost:active:not(:disabled) {
+    transform: scale(0.96);
   }
   .input {
     @apply min-h-10 rounded-[10px] border border-gray-600 bg-gray-800 px-3 py-2 text-gray-100 outline-none focus:border-brand;
   }
   .card {
-    @apply rounded-[14px] bg-gray-800 p-4 sm:p-5;
+    @apply rounded-[20px] border-2 border-gray-700 bg-gray-800 p-4 sm:p-5;
     box-shadow: var(--shadow-card);
   }
   .eyebrow {
-    @apply text-sm font-medium text-gray-400;
+    @apply text-sm font-bold text-gray-400;
   }
   .page-title {
     @apply text-[28px] leading-tight sm:text-[34px];
   }
   .figure {
     font-family: var(--font-display);
-    font-stretch: 125%;
-    font-weight: 800;
+    font-weight: 900;
     font-variant-numeric: tabular-nums;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.01em;
   }
   .chip {
-    @apply inline-flex min-h-9 items-center gap-1.5 rounded-full border border-gray-600 px-3.5 py-1.5 text-sm font-medium text-gray-200 transition-colors hover:bg-gray-700;
+    @apply inline-flex min-h-9 items-center gap-1.5 rounded-full border-2 border-gray-700 bg-gray-800 px-3.5 py-1.5 text-sm font-bold text-gray-200 transition-colors hover:bg-gray-700;
+    box-shadow: 0 2px 0 var(--color-gray-700);
   }
   .chip[aria-pressed='true'],
   .chip[aria-current='page'] {
-    @apply border-transparent bg-gray-100 text-gray-900;
+    @apply border-brand bg-brand-soft text-brand-strong;
+    box-shadow: 0 2px 0 var(--color-brand);
   }
 }
 
@@ -397,4 +412,21 @@ cg-board square.current-premove {
   width: 12.5%;
   height: 12.5%;
   background-size: cover;
+}
+
+/* Mascota: parpadea de vez en cuando */
+.mascot-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink 4.5s infinite;
+}
+@keyframes blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.1);
+  }
 }

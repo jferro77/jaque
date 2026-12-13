@@ -433,7 +433,7 @@ const CREDITS: { name: string; what: string; license: string; url: string }[] = 
   { name: 'ts-fsrs', what: 'repaso espaciado', license: 'MIT', url: 'https://github.com/open-spaced-repetition/ts-fsrs' },
   { name: 'Dexie', what: 'base de datos local', license: 'Apache-2.0', url: 'https://github.com/dexie/Dexie.js' },
   { name: 'React, Supabase JS, Capacitor', what: 'interfaz, cuenta y app', license: 'MIT', url: 'https://github.com/facebook/react' },
-  { name: 'Archivo', what: 'tipografía', license: 'OFL-1.1', url: 'https://github.com/Omnibus-Type/Archivo' },
+  { name: 'Nunito', what: 'tipografía', license: 'OFL-1.1', url: 'https://github.com/googlefonts/nunito' },
   { name: 'Puzzles de Lichess', what: 'base de puzzles', license: 'CC0', url: 'https://database.lichess.org/#puzzles' },
   { name: 'lichess-org/chess-openings', what: 'nombres de aperturas', license: 'CC0', url: 'https://github.com/lichess-org/chess-openings' },
 ]

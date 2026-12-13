@@ -1,5 +1,6 @@
 import { Fragment, useEffect, useState } from 'react'
 import Icon from '../../ui/Icon'
+import Mascot from '../../ui/Mascot'
 import { chunkText, PILLAR_LOOK } from './look'
 
 export function PillarTile({ pillar, size = 48 }: { pillar: string; size?: number }) {
@@ -47,9 +48,7 @@ export function CoachText({ text, onAllShown, tone = 'normal' }: { text: string;
   }, [all])
   return (
     <div className="flex items-start gap-3">
-      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand text-on-brand shadow" aria-hidden="true">
-        <Icon name="knight" size={24} />
-      </span>
+      <Mascot size={46} mood={tone === 'question' ? 'calm' : 'happy'} />
       <div className="min-w-0 flex-1 space-y-2">
         {chunks.slice(0, n).map((c, i) => (
           <p

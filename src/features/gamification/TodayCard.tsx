@@ -1,4 +1,3 @@
-import { MAX_FREEZES } from '../../lib/streak'
 import { useGami } from './store'
 import { useIgnite } from './useIgnite'
 import Icon from '../../ui/Icon'
@@ -106,10 +105,6 @@ export default function TodayCard({ nav }: { nav: GamiNav }) {
           Sin fallos
         </button>
       </div>
-      <p className="text-sm text-white/80 sm:col-span-2">
-        {s.activeToday ? 'Racha de hoy hecha.' : s.current > 0 ? 'Practica hoy para no perder la racha.' : 'Resuelve un puzzle para empezar tu racha.'}{' '}
-        Congeladores: {s.freezes}/{MAX_FREEZES}.
-      </p>
     </section>
   )
 }

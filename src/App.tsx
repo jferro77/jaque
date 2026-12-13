@@ -20,6 +20,7 @@ import Onboarding from './features/onboarding/Onboarding'
 import { startGamesRefresh } from './features/account/links'
 import LevelCard from './features/home/LevelCard'
 import RecentGames from './features/home/RecentGames'
+import CoachGreeting from './features/home/CoachGreeting'
 import SuccessDialog from './ui/SuccessDialog'
 import AnalyzedToast from './features/review/AnalyzedToast'
 import { isOnboarded } from './features/onboarding/state'
@@ -271,6 +272,7 @@ export default function App() {
         {view.name === 'home' && (
           <div className="space-y-5">
             <h1 className="sr-only">Inicio</h1>
+            <CoachGreeting />
             <TodayCard
               nav={{
                 onDaily: () => go({ name: 'daily' }),

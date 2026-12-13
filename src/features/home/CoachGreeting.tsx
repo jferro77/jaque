@@ -1,0 +1,31 @@
+import { useGami } from '../gamification/store'
+import Mascot from '../../ui/Mascot'
+
+/** Lo que dice la mascota según cómo va el día (racha, XP y hora). */
+function message(g: NonNullable<ReturnType<typeof useGami>>): { text: string; mood: 'happy' | 'wow' | 'calm' } {
+  const h = new Date().getHours()
+  const hola = h < 6 ? '¡Vaya horas! 🌙' : h < 13 ? '¡Buenos días!' : h < 21 ? '¡Buenas tardes!' : '¡Buenas noches!'
+  const s = g.streak
+  const left = g.goal - g.xp.today
+  if (g.xp.goalMet) return { text: '¡Objetivo de hoy cumplido! Eres una máquina 💪 Si te apetece, otro puzzle no hace daño.', mood: 'wow' }
+  if (s.activeToday) return { text: `¡Racha a salvo! 🔥 Te faltan ${left} XP para el objetivo de hoy.`, mood: 'happy' }
+  if (s.current >= 3) return { text: `${hola} Llevas ${s.current} días seguidos 🔥 ¡No dejes que se apague la llama!`, mood: 'wow' }
+  if (s.current > 0) return { text: `${hola} Un puzzle rapidito y la racha sigue viva 😉`, mood: 'happy' }
+  return { text: `${hola} ¿Empezamos con el puzzle del día? 🧩`, mood: 'calm' }
+}
+
+/** Inicio: la mascota saluda con un mensaje según tu día. */
+export default function CoachGreeting() {
+  const g = useGami()
+  if (!g) return null
+  const m = message(g)
+  return (
+    <div className="flex items-center gap-3">
+      <Mascot size={56} mood={m.mood} className="animate-pop" />
+      <p className="relative animate-rise rounded-[18px] border-2 border-gray-700 bg-gray-800 px-4 py-2.5 font-bold leading-snug shadow-[var(--shadow-card)]">
+        <span className="absolute -left-[9px] top-1/2 h-4 w-4 -translate-y-1/2 rotate-45 border-b-2 border-l-2 border-gray-700 bg-gray-800" aria-hidden="true" />
+        <span className="relative">{m.text}</span>
+      </p>
+    </div>
+  )
+}

@@ -1,12 +1,14 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Chess } from 'chess.js'
 import Board from '../board/Board'
-import { uciLineToSan } from '../../lib/chess'
 import { db, type ImportedGame } from '../../lib/db'
 import { sanToSpanish } from '../../lib/openings'
+import { openingNameEs } from '../../lib/openingNames'
 import { themeName, THEME_NAMES } from '../../lib/puzzles'
-import { CLASS_INFO, CLASS_ORDER, ERROR_CLASSES, type GameReview } from '../../lib/review'
-import { formatEval } from '../../lib/uci'
+import { CLASS_INFO, CLASS_ORDER, ERROR_CLASSES, evalFor, explain, numberedLine, promoteExact, type GameReview } from '../../lib/review'
+import { percent, speedName } from '../../lib/format'
+import { outcomeOf } from '../../lib/highlights'
+import { RESULT } from './result'
 import { summarizeGame, type GameSummary, type MomentKind } from '../../lib/gameSummary'
 import Icon, { type IconName } from '../../ui/Icon'
 import EvalGraph from './EvalGraph'
@@ -14,7 +16,6 @@ import MoveBadge from './MoveBadge'
 import { REVIEWS_EVENT, runAnalysis, useQueue } from './analysisQueue'
 import { buzz } from '../../lib/haptics'
 import type { MoveClass } from '../../lib/review'
-import { openingNameEs } from '../../lib/openingNames'
 
 export interface ReviewNav {
   onBack: () => void
@@ -47,7 +48,8 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
   useEffect(() => {
     const load = async () => {
       setGame(await db.games.get(gameId))
-      setReview((await db.reviews.get(gameId)) ?? null)
+      const stored = await db.reviews.get(gameId)
+      setReview(stored ? promoteExact(stored) : null)
       setMistakes(await db.mistakes.where('gameId').equals(gameId).count())
     }
     load()
@@ -109,7 +111,7 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
   const best = m?.bestUci && m.bestUci !== m.uci ? m.bestUci : undefined
   const fen = showBest && m ? m.fenBefore : fens[ply + 1]
   const lastMove = showBest ? undefined : ply >= 0 ? m?.uci ?? undefined : undefined
-  const bestLine = m && m.bestPv.length ? safeLine(m.fenBefore, m.bestPv) : ''
+  const bestLine = m && m.bestPv.length ? numberedLine(m.fenBefore, m.bestPv, 6) : ''
   const go = (p: number) => {
     setShowBest(false)
     setPlaying(false)
@@ -119,185 +121,190 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
 
   const pairs: number[] = []
   for (let i = 0; i < total; i += 2) pairs.push(i)
+  const rival = userIsWhite ? game.black : game.white
+  const verdict = m ? evalFor(m.evalAfter, game.userColor) : undefined
 
   return (
-    <div className="grid gap-4 lg:grid-cols-[minmax(0,520px)_1fr]">
-      <div className="space-y-2">
-        <PlayerLine name={userIsWhite ? game.black : game.white} rating={userIsWhite ? game.blackRating : game.whiteRating} />
-        <Board
-          fen={fen}
-          orientation={game.userColor}
-          lastMove={lastMove}
-          arrows={best && (showBest || ERROR_CLASSES.includes(m!.cls)) ? [best] : undefined}
-          badge={m && !showBest ? { square: m.uci.slice(2, 4), node: <MoveBadge cls={m.cls} size="fill" /> } : undefined}
-        />
-        <PlayerLine name={userIsWhite ? game.white : game.black} rating={userIsWhite ? game.whiteRating : game.blackRating} />
-        <div className="flex gap-2">
-          <button className="btn flex-1" onClick={() => go(-1)} aria-label="Inicio">⏮</button>
-          <button className="btn flex-1" onClick={() => go(ply - 1)} aria-label="Anterior">◀</button>
-          {review && (
-            <button
-              className={`btn flex-[1.6] ${playing ? '' : 'btn-primary'}`}
-              onClick={() => {
-                if (!playing && ply >= total - 1) setPly(-1)
-                setShowBest(false)
-                setStoppedAt(null)
-                setPlaying(!playing)
-              }}
-              aria-label={playing ? 'Pausar' : 'Reproducir la partida'}
-            >
-              {playing ? '⏸ Pausa' : '▶ Play'}
-            </button>
-          )}
-          <button className="btn flex-1" onClick={() => go(ply + 1)} aria-label="Siguiente">▷</button>
-          <button className="btn flex-1" onClick={() => go(total - 1)} aria-label="Final">⏭</button>
-        </div>
-        {review && (
-          <div className="card min-h-24 p-3 sm:p-4" aria-live="polite">
-            {m ? (
-              <>
-                {stoppedAt === ply && !playing && (
-                  <p className="mb-2 flex animate-pop items-center gap-2 rounded-[10px] bg-[#ffd25c]/15 px-3 py-1.5 text-sm font-bold text-gray-100">
-                    ⏸ Momento importante: léelo y dale a ▶ Play para seguir
-                  </p>
-                )}
-                <div className="flex items-center gap-2.5">
-                  <MoveBadge cls={m.cls} size={30} />
-                  <p className="min-w-0 flex-1 text-[17px] font-extrabold leading-tight" style={{ color: CLASS_INFO[m.cls].color }}>
-                    <span className="text-gray-100">
-                      {Math.floor(m.ply / 2) + 1}
-                      {m.color === 'w' ? '.' : '…'} {sanToSpanish(m.san)}
-                    </span>{' '}
-                    {CLASS_INFO[m.cls].name.toLowerCase()}
-                  </p>
-                  <span className="rounded-[8px] bg-gray-900 px-2 py-1 font-mono text-sm font-bold text-gray-200">{formatEval(m.evalAfter)}</span>
-                </div>
-                <p className="mt-2 leading-snug text-gray-200">{m.explanation}</p>
-                <p className="mt-1 text-xs text-gray-400">
-                  Precisión {Math.round(m.accuracy)} %{m.clock !== undefined && ` · reloj ${fmtClock(m.clock)}${m.timeTrouble ? ' (apuros)' : ''}`}
-                </p>
-                <div className="mt-2.5 flex flex-wrap gap-2">
-                  {best && (
-                    <button className={`btn min-h-10 ${showBest ? '' : 'btn-primary'}`} onClick={() => setShowBest(!showBest)}>
-                      {showBest ? 'Volver a la partida' : 'Ver la mejor'}
-                    </button>
-                  )}
-                  <button
-                    className="btn min-h-10"
-                    // Siempre con tu color: si la jugada es del rival, se practica desde la posición resultante.
-                    onClick={() => nav.onPlay((m.color === 'w') === userIsWhite ? m.fenBefore : fens[ply + 1], game.userColor, ply)}
-                  >
-                    Practicar desde aquí
-                  </button>
-                  {practiceTheme && ERROR_CLASSES.includes(m.cls) && (
-                    <button className="btn min-h-10" onClick={() => nav.onPractice(practiceTheme)}>
-                      Puzzles: {themeName(practiceTheme).toLowerCase()}
-                    </button>
-                  )}
-                </div>
-                {showBest && bestLine && <p className="mt-2 font-mono text-sm font-bold text-ok">{bestLine}</p>}
-              </>
-            ) : (
-              <p className="text-gray-300">
-                Dale a <b>▶ Play</b> y la partida avanzará sola: se parará en los momentos importantes para explicártelos. También
-                puedes ir jugada a jugada con ◀ ▷.
-              </p>
-            )}
-          </div>
-        )}
+    <div className="space-y-3">
+      <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+        <button className="btn min-h-10" onClick={nav.onBack}>← Partidas</button>
+        <button className="btn btn-ghost min-h-10" onClick={() => nav.onScout(rival, game.source)}>
+          Estudiar a {rival}
+        </button>
+        <span className="min-w-0 text-sm text-gray-400">
+          <b className={RESULT[outcomeOf(game)].text}>{RESULT[outcomeOf(game)].label}</b> · {speedName(game.speed)} ·{' '}
+          {new Date(game.playedAt).toLocaleDateString('es', { day: 'numeric', month: 'short', year: 'numeric' })}
+          {game.opening ? ` · ${openingNameEs(game.opening)}` : ''}
+        </span>
       </div>
 
-      <div className="space-y-3">
-        <div className="flex flex-wrap items-center gap-2">
-          <button className="btn" onClick={nav.onBack}>← Partidas</button>
-          <button className="btn btn-ghost" onClick={() => nav.onScout(userIsWhite ? game.black : game.white, game.source)}>
-            Estudiar a {userIsWhite ? game.black : game.white}
-          </button>
-          <span className="text-sm text-gray-400">
-            {new Date(game.playedAt).toLocaleDateString('es')} · {game.speed} · {game.opening ? openingNameEs(game.opening) : 'Apertura desconocida'} · {game.result}
-          </span>
-        </div>
-
-        {!review && (
-          <div className="card">
-            <p>Esta partida aún no está analizada.</p>
-            {analysing ? (
-              <Progress value={queue.partial} label="Analizando con Stockfish…" />
-            ) : (
-              <button className="btn btn-primary mt-2" disabled={queue.running} onClick={() => runAnalysis([gameId])}>
-                {queue.running ? 'Hay otro análisis en marcha…' : 'Analizar ahora'}
+      {/* En PC y tableta: tablero a la izquierda (a la altura de la ventana) y la ficha de la jugada al lado. */}
+      <div className="grid gap-4 md:grid-cols-[auto_minmax(0,1fr)] md:items-start">
+        <div className="space-y-2 md:sticky md:top-16 md:w-[clamp(280px,calc(100dvh-235px),min(480px,52vw))] lg:top-3">
+          <PlayerLine name={rival} rating={userIsWhite ? game.blackRating : game.whiteRating} />
+          <Board
+            fen={fen}
+            orientation={game.userColor}
+            lastMove={lastMove}
+            arrows={best && (showBest || ERROR_CLASSES.includes(m!.cls)) ? [best] : undefined}
+            badge={m && !showBest ? { square: m.uci.slice(2, 4), node: <MoveBadge cls={m.cls} size="fill" /> } : undefined}
+          />
+          <PlayerLine name={userIsWhite ? game.white : game.black} rating={userIsWhite ? game.whiteRating : game.blackRating} />
+          <div className="flex gap-2">
+            <button className="btn flex-1 px-1" onClick={() => go(-1)} aria-label="Inicio de la partida"><Icon name="first" size={20} /></button>
+            <button className="btn flex-1 px-1" onClick={() => go(ply - 1)} aria-label="Jugada anterior"><Icon name="prev" size={20} /></button>
+            {review && (
+              <button
+                className={`btn flex-[1.8] px-2 ${playing ? '' : 'btn-primary'}`}
+                onClick={() => {
+                  if (!playing && ply >= total - 1) setPly(-1)
+                  setShowBest(false)
+                  setStoppedAt(null)
+                  setPlaying(!playing)
+                }}
+                aria-label={playing ? 'Pausar' : 'Reproducir la partida'}
+              >
+                <Icon name={playing ? 'pause' : 'play'} size={18} /> {playing ? 'Pausa' : 'Play'}
               </button>
             )}
+            <button className="btn flex-1 px-1" onClick={() => go(ply + 1)} aria-label="Jugada siguiente"><Icon name="next" size={20} /></button>
+            <button className="btn flex-1 px-1" onClick={() => go(total - 1)} aria-label="Final de la partida"><Icon name="last" size={20} /></button>
           </div>
-        )}
+        </div>
 
-        {review && (
-          <>
-            <CoachCard summary={summarizeGame(game, review, sanToSpanish)} current={ply} onGo={go} />
-            <Summary review={review} game={game} />
-            <EvalGraph moves={review.moves} current={ply} onSelect={go} />
-
-            <div className="flex flex-wrap gap-2">
-              {mistakes > 0 && (
-                <button className="btn btn-primary" onClick={() => nav.onRetry(gameId)}>
-                  Reintentar errores ({mistakes})
+        <div className="min-w-0 space-y-3">
+          {!review && (
+            <div className="card">
+              <p>Esta partida aún no está analizada.</p>
+              {analysing ? (
+                <Progress value={queue.partial} label="Analizando con Stockfish…" />
+              ) : (
+                <button className="btn btn-primary mt-2" disabled={queue.running} onClick={() => runAnalysis([gameId])}>
+                  {queue.running ? 'Hay otro análisis en marcha…' : 'Analizar ahora'}
                 </button>
               )}
-              {review.keyMoments.map((i) => (
-                <button key={i} className="btn" onClick={() => go(i)} title="Momento clave">
-                  <span className="inline-flex items-center gap-1">
-                    <MoveBadge cls={review.moves[i].cls} size={14} />
-                    {Math.floor(i / 2) + 1}
-                    {i % 2 ? '…' : '.'}
-                    {sanToSpanish(review.moves[i].san)}
-                  </span>
-                </button>
-              ))}
             </div>
-          </>
-        )}
+          )}
 
-        <ol className="grid max-h-72 grid-cols-[auto_1fr_1fr] gap-x-2 overflow-y-auto rounded-[12px] bg-gray-800 p-2 text-sm">
-          {pairs.map((i) => (
-            <li key={i} className="contents">
-              <span className="text-gray-500">{i / 2 + 1}.</span>
-              {[i, i + 1].map((j) =>
-                j < total ? (
-                  <button
-                    key={j}
-                    onClick={() => go(j)}
-                    className={`flex items-center gap-1 rounded-lg px-1 text-left ${j === ply ? 'bg-gray-600' : 'hover:bg-gray-700'}`}
-                  >
-                    {review?.moves[j] && <MoveBadge cls={review.moves[j].cls} size={14} />}
-                    {sanToSpanish(game.moves[j])}
-                  </button>
-                ) : (
-                  <span key={j} />
-                ),
+          {review && (
+            <div className="card min-h-24 p-3 sm:p-4" aria-live="polite">
+              {m && verdict ? (
+                <>
+                  {stoppedAt === ply && !playing && (
+                    <p className="mb-2 flex animate-pop items-center gap-2 rounded-[10px] bg-[#ffd25c]/15 px-3 py-1.5 text-sm font-bold text-gray-100">
+                      <Icon name="pause" size={16} /> Momento importante: dale a Play para seguir
+                    </p>
+                  )}
+                  <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                    <MoveBadge cls={m.cls} size={30} />
+                    <p className="min-w-0 flex-1 text-[17px] font-extrabold leading-tight" style={{ color: CLASS_INFO[m.cls].color }}>
+                      <span className="text-gray-100">
+                        {Math.floor(m.ply / 2) + 1}
+                        {m.color === 'w' ? '.' : '…'} {sanToSpanish(m.san)}
+                      </span>{' '}
+                      {CLASS_INFO[m.cls].name.toLowerCase()}
+                    </p>
+                    <span
+                      className={`whitespace-nowrap rounded-[8px] px-2 py-1 text-sm font-bold tabular-nums ${verdict.side === 'you' ? 'bg-ok-soft text-ok' : verdict.side === 'rival' ? 'bg-coral-soft text-coral' : 'bg-gray-900 text-gray-200'}`}
+                      title="Quién va mejor después de la jugada"
+                    >
+                      {verdict.text}
+                    </span>
+                  </div>
+                  <p className="mt-2 leading-snug text-gray-200">{explain(m, game.opening, (m.color === 'w') === userIsWhite)}</p>
+                  <p className="mt-1 text-xs text-gray-400">
+                    Precisión {percent(m.accuracy, 0)}{m.clock !== undefined && ` · reloj ${fmtClock(m.clock)}${m.timeTrouble ? ' (apuros)' : ''}`}
+                  </p>
+                  <div className="mt-2.5 flex flex-wrap gap-2">
+                    {best && (
+                      <button className={`btn min-h-10 ${showBest ? '' : 'btn-primary'}`} onClick={() => setShowBest(!showBest)}>
+                        {showBest ? 'Volver a la partida' : 'Ver la mejor'}
+                      </button>
+                    )}
+                    <button
+                      className="btn min-h-10"
+                      // Siempre con tu color: si la jugada es del rival, se practica desde la posición resultante.
+                      onClick={() => nav.onPlay((m.color === 'w') === userIsWhite ? m.fenBefore : fens[ply + 1], game.userColor, ply)}
+                    >
+                      Practicar desde aquí
+                    </button>
+                    {practiceTheme && ERROR_CLASSES.includes(m.cls) && (
+                      <button className="btn min-h-10" onClick={() => nav.onPractice(practiceTheme)}>
+                        Puzzles: {themeName(practiceTheme).toLowerCase()}
+                      </button>
+                    )}
+                  </div>
+                  {showBest && bestLine && <p className="mt-2 font-mono text-sm font-bold text-ok">{bestLine}</p>}
+                </>
+              ) : (
+                <p className="text-gray-300">
+                  Dale a <b>Play</b>: la partida avanza sola y se para en los momentos importantes. O ve jugada a jugada con las
+                  flechas.
+                </p>
               )}
-            </li>
-          ))}
-        </ol>
+            </div>
+          )}
+
+          <ol className="grid max-h-44 grid-cols-[auto_1fr_1fr] gap-x-2 overflow-y-auto rounded-[12px] bg-gray-800 p-2 text-sm" aria-label="Jugadas">
+            {pairs.map((i) => (
+              <li key={i} className="contents">
+                <span className="text-gray-500">{i / 2 + 1}.</span>
+                {[i, i + 1].map((j) =>
+                  j < total ? (
+                    <button
+                      key={j}
+                      ref={j === ply ? keepInView : undefined}
+                      onClick={() => go(j)}
+                      aria-current={j === ply ? 'step' : undefined}
+                      className={`flex items-center gap-1 rounded-lg px-1 text-left ${j === ply ? 'bg-gray-600' : 'hover:bg-gray-700'}`}
+                    >
+                      {review?.moves[j] && <MoveBadge cls={review.moves[j].cls} size={14} />}
+                      {sanToSpanish(game.moves[j])}
+                    </button>
+                  ) : (
+                    <span key={j} />
+                  ),
+                )}
+              </li>
+            ))}
+          </ol>
+
+          {review && (
+            <>
+              <div className="flex flex-wrap gap-2">
+                {mistakes > 0 && (
+                  <button className="btn btn-primary" onClick={() => nav.onRetry(gameId)}>
+                    Reintentar errores ({mistakes})
+                  </button>
+                )}
+                {review.keyMoments.map((i) => (
+                  <button key={i} className="btn min-h-10" onClick={() => go(i)} title="Momento clave">
+                    <span className="inline-flex items-center gap-1">
+                      <MoveBadge cls={review.moves[i].cls} size={14} />
+                      {Math.floor(i / 2) + 1}
+                      {i % 2 ? '…' : '.'}
+                      {sanToSpanish(review.moves[i].san)}
+                    </span>
+                  </button>
+                ))}
+              </div>
+              <EvalGraph moves={review.moves} current={ply} onSelect={go} />
+              <CoachCard summary={summarizeGame(game, review, sanToSpanish)} current={ply} onGo={go} />
+              <Summary review={review} game={game} />
+            </>
+          )}
+        </div>
       </div>
     </div>
   )
 }
 
-function safeLine(fen: string, pv: string[]) {
-  try {
-    const sans = uciLineToSan(fen, pv.slice(0, 6))
-    const n = Number(fen.split(' ')[5])
-    const black = fen.split(' ')[1] === 'b'
-    return sans
-      .map((s, i) => {
-        const idx = i + (black ? 1 : 0)
-        const num = idx % 2 === 0 ? `${n + idx / 2}. ` : i === 0 ? `${n}… ` : ''
-        return num + sanToSpanish(s)
-      })
-      .join(' ')
-  } catch {
-    return ''
-  }
+/** La jugada actual siempre visible en la lista (sin desplazar la página). */
+function keepInView(el: HTMLElement | null) {
+  const list = el?.closest('ol')
+  if (!el || !list) return
+  const top = el.offsetTop - list.offsetTop
+  if (top < list.scrollTop || top + el.offsetHeight > list.scrollTop + list.clientHeight) list.scrollTop = top - list.clientHeight / 2
 }
 
 function PlayerLine({ name, rating }: { name: string; rating?: number }) {
@@ -324,6 +331,7 @@ function Summary({ review, game }: { review: GameReview; game: ImportedGame }) {
     { name: game.white, s: review.white, me: game.userColor === 'white' },
     { name: game.black, s: review.black, me: game.userColor === 'black' },
   ]
+  const [mine, theirs] = game.userColor === 'white' ? [review.white, review.black] : [review.black, review.white]
   return (
     <div className="card">
       <div className="grid grid-cols-[1fr_auto_1fr] items-end gap-2 text-center">
@@ -344,9 +352,10 @@ function Summary({ review, game }: { review: GameReview; game: ImportedGame }) {
           ))}
         </tbody>
       </table>
-      <p className="mt-2 text-center text-xs text-gray-400">
-        Rendimiento estimado: {review.white.performance} – {review.black.performance} · Stockfish prof. {review.depth}
+      <p className="mt-2 text-center text-sm text-gray-300">
+        En esta partida jugaste como alguien de <b>≈{mine.performance}</b> y tu rival como alguien de <b>≈{theirs.performance}</b>.
       </p>
+      <p className="mt-1 text-center text-xs text-gray-400">Estimado por la precisión · Stockfish prof. {review.depth}</p>
     </div>
   )
 }
@@ -355,7 +364,7 @@ function Acc({ name, s, me }: { name: string; s: GameReview['white']; me: boolea
   return (
     <div>
       <p className={`truncate text-sm ${me ? 'font-semibold' : 'text-gray-300'}`}>{name}</p>
-      <p className="text-3xl font-bold">{s.accuracy.toFixed(1)}</p>
+      <p className="text-3xl font-bold">{percent(s.accuracy)}</p>
     </div>
   )
 }

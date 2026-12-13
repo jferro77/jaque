@@ -6,6 +6,9 @@ import Flame from '../../ui/Flame'
 const WEEKDAYS = ['L', 'M', 'X', 'J', 'V', 'S', 'D']
 const MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
 const dow = (d: string) => (new Date(`${d}T12:00`).getDay() + 6) % 7
+/** «lunes, 7 de diciembre» (para lectores de pantalla y al pasar el ratón). */
+const longDay = (d: string) => new Date(`${d}T12:00`).toLocaleDateString('es', { weekday: 'long', day: 'numeric', month: 'long' })
+const dayLabel = (d: string, on: boolean, ice: boolean) => `${longDay(d)}${on ? ': practicaste' : ice ? ': congelador' : ''}`
 
 /** Esta semana como fila de llamas (encendidas los días con práctica). */
 export function WeekFlames({ today, active, frozen }: { today: string; active: Set<string>; frozen: Set<string> }) {
@@ -21,7 +24,9 @@ export function WeekFlames({ today, active, frozen }: { today: string; active: S
             <span className={`text-xs font-bold ${d === today ? 'text-gray-100' : 'text-gray-500'}`}>{w}</span>
             <span
               className={`grid h-10 w-10 place-items-center rounded-full ${on ? 'bg-[#ff7a2e]/15' : ice ? 'bg-sky-400/20 text-sky-400' : d > today ? 'bg-gray-900/50' : 'bg-gray-900'} ${d === today ? 'ring-2 ring-[#ff7a2e]/70' : ''}`}
-              title={on ? `${d}: practicaste` : ice ? `${d}: congelador` : d}
+              title={dayLabel(d, on, ice)}
+              role="img"
+              aria-label={dayLabel(d, on, ice)}
             >
               {ice ? <Icon name="snow" size={18} /> : <Flame size={24} lit={on} className={on || d === today ? '' : 'opacity-40'} />}
             </span>
@@ -80,7 +85,9 @@ export default function StreakCalendar({ today, active, frozen }: { today: strin
               {joinL && <span className={`absolute inset-y-1 left-0 right-1/2 ${band}`} />}
               {joinR && <span className={`absolute inset-y-1 left-1/2 right-0 ${band}`} />}
               <span
-                title={on ? `${d}: practicaste` : ice ? `${d}: congelador` : d}
+                title={dayLabel(d, on, ice)}
+                role="img"
+                aria-label={dayLabel(d, on, ice)}
                 className={`relative grid h-8 w-8 place-items-center rounded-full ${
                   on
                     ? 'bg-gradient-to-b from-[#ffb02e] to-[#ff4d1f] text-white shadow-[0_0_8px_rgb(255_120_40/0.45)]'
@@ -91,7 +98,7 @@ export default function StreakCalendar({ today, active, frozen }: { today: strin
                         : 'text-gray-400'
                 } ${d === today ? 'ring-2 ring-gray-100 ring-offset-2 ring-offset-gray-800' : ''}`}
               >
-                {ice && !on ? <Icon name="snow" size={14} label="Congelador" /> : Number(d.slice(8))}
+                {ice && !on ? <Icon name="snow" size={14} /> : Number(d.slice(8))}
               </span>
             </span>
           )

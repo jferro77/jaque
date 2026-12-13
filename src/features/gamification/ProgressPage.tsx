@@ -97,15 +97,15 @@ export default function ProgressPage({ onAchievements }: { onAchievements: () =>
             <h2 className="flex items-center gap-2 text-lg">
               <span className="text-brand"><Icon name="target" size={20} /></span> Experiencia
             </h2>
-            <div className="mt-2 grid grid-cols-3 gap-2 text-center">
-              <Stat label="Hoy" value={`${g.xp.today}/${g.goal}`} />
-              <Stat label="7 días" value={g.xp.week} />
-              <Stat label="Total" value={g.xp.total} />
+            {/* La XP de hoy ya se ve en la cabecera y en Inicio: aquí, la semana y el total. */}
+            <div className="mt-2 grid grid-cols-2 gap-2 text-center">
+              <Stat label="XP en 7 días" value={g.xp.week} />
+              <Stat label="XP en total" value={g.xp.total} />
             </div>
             <p className="mt-4 text-sm text-gray-400">Objetivo diario</p>
-            <div className="mt-1.5 flex flex-wrap gap-2" role="radiogroup" aria-label="Objetivo diario">
+            <div className="mt-1.5 grid grid-cols-2 gap-2" role="radiogroup" aria-label="Objetivo diario">
               {GOALS.map((x) => (
-                <button key={x.xp} role="radio" aria-checked={g.goal === x.xp} className="chip" aria-pressed={g.goal === x.xp} onClick={() => setGoal(x.xp)}>
+                <button key={x.xp} role="radio" aria-checked={g.goal === x.xp} className="chip justify-center" aria-pressed={g.goal === x.xp} onClick={() => setGoal(x.xp)}>
                   {x.name} · {x.xp} XP
                 </button>
               ))}

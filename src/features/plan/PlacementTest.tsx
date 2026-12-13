@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import PuzzleSolver from '../puzzles/PuzzleSolver'
+import PlacementSolver from './PlacementSolver'
 import { bandsByDistance, loadBand } from '../puzzles/data'
 import { setSetting } from '../../lib/db'
 import { answer, isFinished, nextTarget, placementResult, PLACEMENT_QUESTIONS, startPlacement, type PlacementState } from '../../lib/placement'
@@ -8,11 +8,26 @@ import type { PlacementResult } from './level'
 import { XP } from '../../lib/xp'
 import { award } from '../gamification/store'
 
-/** Test de colocación: 12 puzzles que se adaptan a tus respuestas y estiman tu nivel. */
+/** Respuestas a medias: se puede salir y retomar la prueba donde estaba. */
+const PROGRESS_KEY = 'jaque:placement'
+
+function savedProgress(): PlacementState | null {
+  try {
+    const s = JSON.parse(localStorage.getItem(PROGRESS_KEY) ?? 'null') as PlacementState | null
+    return s && s.answers.length > 0 && !isFinished(s) ? s : null
+  } catch {
+    return null
+  }
+}
+
+/** Prueba de nivel: 12 puzzles que se adaptan a tus respuestas y estiman tu nivel. */
 export default function PlacementTest({ onFinish }: { onFinish: () => void }) {
-  const [state, setState] = useState<PlacementState>(startPlacement)
+  const [resume] = useState(savedProgress)
+  const [state, setState] = useState<PlacementState>(() => resume ?? startPlacement())
   const [puzzle, setPuzzle] = useState<Puzzle | null>(null)
-  const [feedback, setFeedback] = useState<boolean | null>(null)
+  const [feedback, setFeedback] = useState<{ solved: boolean; correct?: string } | null>(null)
+  /** El rival ya ha movido: te toca. */
+  const [ready, setReady] = useState(false)
   const [started, setStarted] = useState(false)
 
   useEffect(() => {
@@ -40,6 +55,7 @@ export default function PlacementTest({ onFinish }: { onFinish: () => void }) {
   const awarded = useRef(false)
   useEffect(() => {
     if (!finished) return
+    localStorage.removeItem(PROGRESS_KEY)
     const r = placementResult(state)
     const res: PlacementResult = { rating: r.rating, level: r.level.id, at: Date.now() }
     setSetting('placement', res)
@@ -52,15 +68,26 @@ export default function PlacementTest({ onFinish }: { onFinish: () => void }) {
   if (!started)
     return (
       <div className="max-w-2xl space-y-4">
-        <h1 className="page-title">Test de colocación</h1>
+        <h1 className="page-title">Prueba de nivel</h1>
         <p className="text-lg text-gray-300">
-          Resuelve {PLACEMENT_QUESTIONS} puzzles. Cada respuesta ajusta la dificultad del siguiente; al final te proponemos un nivel.
-          No cuenta para tu rating de puzzles. Si fallas una jugada, pasamos al siguiente.
+          {PLACEMENT_QUESTIONS} puzzles que se adaptan a ti. No cuentan para tu rating y puedes dejarla a medias.
         </p>
         <div className="flex flex-wrap gap-2">
           <button className="btn btn-primary min-h-12 px-6 text-base" onClick={() => setStarted(true)}>
-            Empezar el test
+            {resume ? `Continuar (puzzle ${state.answers.length + 1} de ${PLACEMENT_QUESTIONS})` : 'Empezar la prueba'}
           </button>
+          {resume && (
+            <button
+              className="btn min-h-12"
+              onClick={() => {
+                localStorage.removeItem(PROGRESS_KEY)
+                setState(startPlacement())
+                setStarted(true)
+              }}
+            >
+              Empezar de nuevo
+            </button>
+          )}
           <button className="btn min-h-12" onClick={onFinish}>
             Ahora no
           </button>
@@ -86,19 +113,27 @@ export default function PlacementTest({ onFinish }: { onFinish: () => void }) {
     )
   }
 
+  const next = (solved: boolean) => {
+    if (!puzzle) return
+    const s = answer(state, puzzle, solved)
+    localStorage.setItem(PROGRESS_KEY, JSON.stringify(s))
+    setFeedback(null)
+    setPuzzle(null)
+    setReady(false)
+    setState(s)
+  }
+
   return (
-    <div className="grid gap-4 md:grid-cols-[minmax(0,520px)_1fr]">
+    <div className="grid gap-4 md:grid-cols-[minmax(0,min(520px,calc(100dvh-130px)))_1fr]">
       {puzzle ? (
-        <PuzzleSolver
+        <PlacementSolver
           key={puzzle.id}
           puzzle={puzzle}
-          onDone={(solved) => {
-            setFeedback(solved)
-            window.setTimeout(() => {
-              setFeedback(null)
-              setPuzzle(null)
-              setState((s) => answer(s, puzzle, solved))
-            }, 900)
+          onReady={() => setReady(true)}
+          onDone={(solved, correct) => {
+            setFeedback({ solved, correct })
+            // Al acertar pasa solo; al fallar espera para que se vea la jugada correcta.
+            if (solved) window.setTimeout(() => next(true), 900)
           }}
         />
       ) : (
@@ -117,12 +152,25 @@ export default function PlacementTest({ onFinish }: { onFinish: () => void }) {
           ))}
         </div>
         <p className="text-gray-300">
-          {puzzle ? `Juegan las ${puzzleStart(puzzle).userColor === 'white' ? 'blancas' : 'negras'}. ` : ''}Encuentra la mejor jugada.
+          {puzzle && ready
+            ? `Juegan las ${puzzleStart(puzzle).userColor === 'white' ? 'blancas' : 'negras'}. Encuentra la mejor jugada.`
+            : 'Mira la jugada del rival…'}
         </p>
-        {feedback !== null && <p role="status" className={`font-semibold ${feedback ? 'text-ok' : 'text-coral'}`}>{feedback ? '¡Correcto!' : 'No era esa.'}</p>}
-        <button className="btn" onClick={onFinish}>
-          Salir
-        </button>
+        {feedback && (
+          <p role="status" className={`font-semibold ${feedback.solved ? 'text-ok' : 'text-coral'}`}>
+            {feedback.solved ? '¡Correcto!' : `No es la jugada. Era ${feedback.correct}.`}
+          </p>
+        )}
+        <div className="flex flex-wrap gap-2">
+          {feedback && !feedback.solved && (
+            <button className="btn btn-primary" onClick={() => next(false)}>
+              Continuar
+            </button>
+          )}
+          <button className="btn" onClick={onFinish} title="Puedes retomarla después">
+            Salir y seguir luego
+          </button>
+        </div>
       </div>
     </div>
   )

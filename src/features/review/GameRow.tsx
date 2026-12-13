@@ -47,6 +47,8 @@ export default function GameRow({
       <span className="flex shrink-0 items-center gap-2 text-sm">
         {me ? (
           <>
+            {/* En móvil van uno sobre otro: así los errores graves también se ven. */}
+            <span className="flex flex-col items-end gap-0.5 sm:flex-row sm:items-center sm:gap-2">
             {me.counts.brilliant > 0 && (
               <span className="flex items-center gap-1" title="Brillantes">
                 <MoveBadge cls="brilliant" size={14} />
@@ -54,11 +56,12 @@ export default function GameRow({
               </span>
             )}
             {me.counts.blunder > 0 && (
-              <span className="hidden items-center gap-1 sm:flex" title="Errores graves">
+              <span className="flex items-center gap-1" title="Errores graves">
                 <MoveBadge cls="blunder" size={14} />
                 {me.counts.blunder}
               </span>
             )}
+            </span>
             <AccuracyRing value={me.accuracy} />
           </>
         ) : analyzing ? (

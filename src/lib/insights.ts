@@ -349,7 +349,7 @@ export function findWeaknesses(r: Report): Weakness[] {
     out.push({
       id: 'hangingPiece',
       label: 'Piezas colgadas',
-      detail: `Piezas dejadas sin defensa: ${hang.allowed}. Capturas gratis no vistas: ${hang.missed} (en ${r.games} partidas).`,
+      detail: 'Antes de mover, mira qué pieza tuya (o del rival) no está defendida.',
       severity: Math.min(1, perGame(hang.allowed + hang.missed) / 1.5),
       themes: ['hangingPiece'],
       pillar: 'TAC',
@@ -360,7 +360,7 @@ export function findWeaknesses(r: Report): Weakness[] {
     out.push({
       id: 'fork',
       label: 'Ataques dobles',
-      detail: `Ataques dobles permitidos: ${fork.allowed}. No aprovechados: ${fork.missed}.`,
+      detail: 'Vigila cuándo una sola pieza puede atacar dos a la vez, las tuyas y las del rival.',
       severity: Math.min(1, perGame(fork.allowed + fork.missed) / 1),
       themes: ['fork'],
       pillar: 'TAC',
@@ -392,7 +392,7 @@ export function findWeaknesses(r: Report): Weakness[] {
     out.push({
       id: 'combinations',
       label: 'Combinaciones',
-      detail: `Combinaciones ganadoras no vistas: ${mat.missed}. Sufridas: ${mat.allowed}.`,
+      detail: 'Se te escapan jugadas que ganan material: mira primero jaques, capturas y amenazas.',
       severity: Math.min(1, perGame(mat.allowed + mat.missed) / 1.5),
       themes: ['discoveredAttack', 'pin', 'skewer', 'deflection'],
       pillar: 'CAL',

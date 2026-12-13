@@ -135,7 +135,18 @@ export function dailyPlan(input: PlanInput): DailyPlan {
   if (!input.hasRepertoire) {
     take({ kind: 'repertoire', title: 'Elige tu repertorio de aperturas', reason: 'Opciones sanas para tu nivel.', minutes: 2 })
   }
-  const next = courseOrder(input, 1)[0]
+  // La lección del día acompaña al foco: primero una de sus temas, luego una de su pilar.
+  const ordered = courseOrder(input, Infinity)
+  const onTheme = (c: CurriculumItem) => !!focus && c.themes.some((t) => focus.themes.includes(t))
+  let next: CourseItem | undefined = ordered.find((c) => onTheme(c.item))
+  // Si tu nivel no tiene ninguna de ese tema, se repasa la base: una lección de un nivel anterior.
+  if (!next && focus) {
+    const base = input.curriculum
+      .filter((c) => c.level < input.level && onTheme(c) && !input.done.has(c.id) && input.available.has(c.id))
+      .sort((a, b) => b.level - a.level)[0]
+    if (base) next = { item: base, score: 0, reason: `Repaso de base para ${focus.label.toLowerCase()}.` }
+  }
+  next ??= ordered.find((c) => c.item.pillar === focus?.pillar) ?? ordered[0]
   if (next) {
     const lessonMin = M >= 10 ? 5 : 3
     if (input.available.has(next.item.id)) {
@@ -176,7 +187,7 @@ export function dailyPlan(input: PlanInput): DailyPlan {
     take({
       kind: 'puzzles',
       title: `${n} ${n === 1 ? 'puzzle' : 'puzzles'} ${theme ? `de ${themeName(theme).toLowerCase()}` : 'a tu nivel'}`,
-      reason: focus ? `Tu punto débil: ${focus.label.toLowerCase()}. ${focus.detail}` : 'Táctica variada a tu nivel.',
+      reason: focus ? `Tu punto débil: ${focus.label.toLowerCase()}.` : 'Táctica variada a tu nivel.',
       minutes: n,
       count: n,
       theme,

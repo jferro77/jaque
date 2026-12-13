@@ -47,7 +47,7 @@ export default function LevelChart({ points }: { points: StrengthPoint[] }) {
   return (
     <figure className="space-y-1">
       <figcaption className="flex items-baseline justify-between gap-2 text-xs text-gray-400">
-        <span>Tu nivel en partidas (media de las últimas 10)</span>
+        <span title="Cada punto es la media de 10 partidas analizadas. El número grande de arriba cuenta además tus ratings.">Solo tus partidas analizadas</span>
         <span className="tabular-nums text-gray-200">
           {fmtDay(hp.at)} · ≈{hp.rating}
         </span>
@@ -57,7 +57,7 @@ export default function LevelChart({ points }: { points: StrengthPoint[] }) {
         viewBox={`0 0 ${W} ${H}`}
         className="block w-full touch-none select-none"
         role="img"
-        aria-label={`Evolución de tu nivel en partidas: de ≈${points[0].rating} el ${fmtDay(points[0].at)} a ≈${points[last].rating} el ${fmtDay(points[last].at)}`}
+        aria-label={`Evolución de tu rendimiento en partidas analizadas: de ≈${points[0].rating} el ${fmtDay(points[0].at)} a ≈${points[last].rating} el ${fmtDay(points[last].at)}`}
         onPointerMove={(e) => pick(e.clientX)}
         onPointerDown={(e) => pick(e.clientX)}
         onPointerLeave={() => setHover(null)}

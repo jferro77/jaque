@@ -6,14 +6,14 @@
   "summary": "Rehaz tu partida desde cada error e intenta encontrar tú la jugada buena antes de mirar la del motor. La app guarda esas posiciones y te las repite más adelante para que no se olviden.",
   "objectives": [
     "Buscar la mejor jugada en cada posición donde fallaste, antes de ver la solución.",
-    "Usar \"Reintentar errores\" en Mis partidas.",
+    "Usar \"Reintentar errores\" en Partidas.",
     "Entender por qué la repetición espaciada fija lo aprendido."
   ],
   "steps": [
     {
       "type": "explain",
       "fen": "8/p7/2N1k2p/8/3rpP2/1P6/P3b1K1/8 w - - 0 1",
-      "text": "Ver la jugada del motor y asentir enseguida enseña poco. Mejor: vuelve a la posición del error, tápate la solución y busca tú la jugada durante uno o dos minutos. Después compara. En la pestaña Mis partidas, \"Reintentar errores\" hace justo eso, y cada error se convierte en una tarjeta de repaso que volverá en unos días, y más espaciada cada vez que aciertes."
+      "text": "Ver la jugada del motor y asentir enseguida enseña poco. Mejor: vuelve a la posición del error, tápate la solución y busca tú la jugada durante uno o dos minutos. Después compara. En la pestaña Partidas, \"Reintentar errores\" hace justo eso, y cada error se convierte en una tarjeta de repaso que volverá en unos días, y más espaciada cada vez que aciertes."
     },
     {
       "type": "guess",

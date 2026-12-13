@@ -1,4 +1,5 @@
 import Icon from '../../ui/Icon'
+import { PillarTile } from '../lessons/visual'
 import { useEffect, useState } from 'react'
 import curriculum from '../../content/curriculum.json'
 import { LESSONS } from '../../content/lessons'
@@ -110,7 +111,7 @@ export default function DailyPlan({ nav, onLevelChange }: { nav: PlanNav; onLeve
         <div>
           <h2 className="text-2xl">Tu plan de hoy</h2>
           <p className="mt-1 text-sm text-gray-400">
-            {plan.minutes} minutos · nivel {level.id}, {level.name} ({SOURCE_TEXT[source]})
+            {plan.minutes} minutos · nivel {level.id}, {level.name} ({source === 'test' ? 'según tu prueba de nivel' : SOURCE_TEXT[source]})
           </p>
         </div>
         <button className={`btn ml-auto ${showSettings ? 'btn-active' : 'btn-ghost'}`} aria-expanded={showSettings} onClick={() => setShowSettings(!showSettings)}>
@@ -121,7 +122,7 @@ export default function DailyPlan({ nav, onLevelChange }: { nav: PlanNav; onLeve
       {showSettings && (
         <div className="card grid gap-4 md:grid-cols-3">
           <div className="flex flex-wrap gap-2 md:col-span-3">
-            <button className="btn" onClick={nav.onPlacement}>Hacer el test de colocación</button>
+            <button className="btn" onClick={nav.onPlacement}>Hacer la prueba de nivel</button>
             <button className="btn" onClick={nav.onRepertoire}>Elegir repertorio</button>
           </div>
           <label className="text-sm">
@@ -164,9 +165,14 @@ export default function DailyPlan({ nav, onLevelChange }: { nav: PlanNav; onLeve
       )}
 
       {plan.focus && (
-        <div className="rounded-[14px] border-l-4 border-coral bg-coral-soft p-4">
-          <p className="font-semibold">Foco de hoy: {plan.focus.label.toLowerCase()}</p>
-          <p className="text-sm text-gray-300">{plan.focus.detail}</p>
+        <div className="flex items-center gap-3 rounded-[16px] bg-brand-soft p-4">
+          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand text-on-brand">
+            <Icon name="target" size={22} />
+          </span>
+          <div className="min-w-0">
+            <p className="font-display text-lg font-bold">Hoy entrenamos: {plan.focus.label.toLowerCase()}</p>
+            <p className="text-sm text-gray-300">{plan.focus.detail}</p>
+          </div>
         </div>
       )}
 
@@ -188,14 +194,20 @@ export default function DailyPlan({ nav, onLevelChange }: { nav: PlanNav; onLeve
 
       <section className="card">
         <h2 className="mb-1 text-xl">Tu curso, adaptado</h2>
-        <p className="mb-2 text-sm text-gray-400">El temario de tu nivel es el mismo para todos; el orden se adapta a tus partidas y a tus ajustes.</p>
+        <p className="mb-2 text-sm text-gray-400">
+          El orden se adapta a tus partidas. <span className="font-bold text-coral">Refuerzo</span>: donde más fallas.
+        </p>
         <ul>
           {course.map((c) => (
             <li key={c.item.id} className="flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-gray-700 py-2.5 text-sm first:border-0">
-              <span className="font-mono text-xs text-gray-500">{c.item.id}</span>
-              <span className="font-semibold">{c.item.title}</span>
-              <span className="text-gray-400">— {c.reason}</span>
-              <span className="ml-auto">
+              <PillarTile pillar={c.item.pillar} size={32} />
+              <span className="min-w-0 flex-1 font-semibold">{c.item.title}</span>
+              {!c.reason.startsWith('Siguiente') && (
+                <span className="rounded-full bg-coral-soft px-2 py-0.5 text-xs font-bold text-coral" title={c.reason}>
+                  Refuerzo
+                </span>
+              )}
+              <span>
                 {available.has(c.item.id) ? (
                   <button className="btn text-xs" onClick={() => nav.onLesson(c.item.id)}>Abrir</button>
                 ) : c.item.themes[0] ? (

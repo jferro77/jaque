@@ -9,9 +9,9 @@ import { loadGamePerformances, loadStrength } from '../plan/level'
 import { REVIEWS_EVENT } from '../review/analysisQueue'
 
 const CONFIDENCE: Record<Strength['confidence'], string> = {
-  baja: 'Estimación inicial: mejora con más partidas',
-  media: 'Estimación razonable',
-  alta: 'Estimación fiable',
+  baja: 'Orientativo: afina con más partidas',
+  media: 'Bastante fiable',
+  alta: 'Muy fiable',
 }
 
 /** Inicio: tu nivel estimado a partir de tus partidas, cuentas y puzzles, con el detalle de cada fuente. */
@@ -41,9 +41,9 @@ export default function LevelCard({ onPlacement }: { onPlacement: () => void }) 
       <section className="card space-y-2">
         <p className="eyebrow">Tu nivel</p>
         <p className="text-lg font-semibold">Aún no sabemos cómo juegas</p>
-        <p className="text-sm text-gray-400">Conecta tu cuenta o haz el test de colocación (10 puzzles, 3 minutos).</p>
+        <p className="text-sm text-gray-400">Conecta tu cuenta o haz la prueba de nivel (12 puzzles, 5 minutos).</p>
         <button className="btn w-full" onClick={onPlacement}>
-          Hacer el test
+          Hacer la prueba de nivel
         </button>
       </section>
     )

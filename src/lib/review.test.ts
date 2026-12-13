@@ -56,7 +56,7 @@ describe('revisión de partida', () => {
     const bl = r.moves[5]
     expect(bl.allowed).toContain('mate')
     expect(bl.allowed).toContain('mateIn1')
-    expect(bl.explanation).toMatch(/Permites mate en 1/)
+    expect(bl.explanation).toMatch(/mate en 1/)
     expect(bl.explanation).toMatch(/g6/)
     expect(r.white.accuracy).toBeGreaterThan(r.black.accuracy)
     expect(r.keyMoments).toContain(5)
@@ -71,7 +71,7 @@ describe('revisión de partida', () => {
     })
     expect(r2.moves[1].cls).toBe('blunder')
     expect(r2.moves[2].cls).toBe('miss')
-    expect(r2.moves[2].explanation).toMatch(/Oportunidad perdida/)
+    expect(r2.moves[2].explanation).toMatch(/acababa de fallar/)
   })
 
   it('reconoce un sacrificio correcto como brillante', () => {

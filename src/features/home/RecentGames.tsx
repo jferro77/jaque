@@ -82,10 +82,11 @@ export default function RecentGames({ onOpen, onAll }: { onOpen: (gameId: string
       </div>
       {data.games.length > 0 && (
         <div className="flex items-center gap-1.5 px-4 pb-3 sm:px-5" aria-label="Resultados recientes">
-          {[...data.games].reverse().map((g, i, all) => {
+          {/* Mismo orden que la lista: la más reciente, primero. */}
+          {data.games.map((g, i) => {
             const r = RESULT[outcomeOf(g)]
             return (
-              <span key={g.id} title={i === all.length - 1 ? `${r.label} (la más reciente)` : r.label} className={`grid h-7 min-w-7 place-items-center rounded-full px-1.5 text-xs font-black animate-pop ${r.badge} ${i === all.length - 1 ? 'ring-2 ring-gray-100 ring-offset-2 ring-offset-gray-800' : ''}`} style={{ animationDelay: `${i * 60}ms` }}>
+              <span key={g.id} title={i === 0 ? `${r.label} (la más reciente)` : r.label} className={`grid h-7 min-w-7 place-items-center rounded-full px-1.5 text-xs font-black animate-pop ${r.badge} ${i === 0 ? 'ring-2 ring-gray-100 ring-offset-2 ring-offset-gray-800' : ''}`} style={{ animationDelay: `${i * 60}ms` }}>
                 {r.label[0]}
               </span>
             )

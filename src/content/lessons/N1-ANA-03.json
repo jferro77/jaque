@@ -13,7 +13,7 @@
     {
       "type": "explain",
       "fen": "rnbqk1nr/pppp1ppp/8/2b1p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3",
-      "text": "Cuando la app analiza tus partidas (pestaña 'Mis partidas'), cada error grave y cada oportunidad perdida se guarda como un PUZZLE de tu mazo personal: la posición justo antes de tu jugada, con la mejor respuesta como solución. Aparecen en tu plan diario y con el botón 'Reintentar errores'."
+      "text": "Cuando la app analiza tus partidas (pestaña 'Partidas'), cada error grave y cada oportunidad perdida se guarda como un PUZZLE de tu mazo personal: la posición justo antes de tu jugada, con la mejor respuesta como solución. Aparecen en tu plan diario y con el botón 'Reintentar errores'."
     },
     {
       "type": "quiz",
@@ -51,7 +51,7 @@
     {
       "type": "explain",
       "fen": "rnbqk1nr/pppp1ppp/8/2b1p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3",
-      "text": "Rutina recomendada: después de cada sesión de partidas, analízalas en 'Mis partidas', repasa con las dos preguntas de la lección anterior y deja que tus errores entren en el repaso diario. Unos minutos al día bastan."
+      "text": "Rutina recomendada: después de cada sesión de partidas, analízalas en 'Partidas', repasa con las dos preguntas de la lección anterior y deja que tus errores entren en el repaso diario. Unos minutos al día bastan."
     }
   ]
 }

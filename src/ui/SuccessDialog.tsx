@@ -3,11 +3,15 @@ import type { View } from '../lib/route'
 import { CELEBRATE_EVENT, type Celebration } from './celebrate'
 import Icon from './Icon'
 
-/** Ventana modal de éxito. Se cierra con «Seguir», Escape o tocando fuera. */
-export default function SuccessDialog({ onNavigate }: { onNavigate: (v: View) => void }) {
+/**
+ * Ventana modal de éxito. Se cierra con «Continuar», Escape o tocando fuera.
+ * Sin `onNavigate` (en la introducción) no ofrece ir a otra pantalla: se quedaría a medias.
+ */
+export default function SuccessDialog({ onNavigate }: { onNavigate?: (v: View) => void }) {
   const [queue, setQueue] = useState<Celebration[]>([])
   const primary = useRef<HTMLButtonElement>(null)
   const c = queue[0]
+  const action = onNavigate ? c?.action : undefined
 
   useEffect(() => {
     const on = (e: Event) => setQueue((q) => [...q, (e as CustomEvent<Celebration>).detail])
@@ -32,7 +36,7 @@ export default function SuccessDialog({ onNavigate }: { onNavigate: (v: View) =>
         role="dialog"
         aria-modal="true"
         aria-labelledby="success-title"
-        className="relative w-full max-w-sm overflow-hidden rounded-[22px] bg-gray-800 text-center shadow-2xl animate-pop"
+        className="relative max-h-[calc(100dvh-2rem)] w-full max-w-sm overflow-y-auto rounded-[22px] bg-gray-800 text-center shadow-2xl animate-pop"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="relative bg-brand-field px-6 pb-6 pt-8 text-white">
@@ -69,20 +73,20 @@ export default function SuccessDialog({ onNavigate }: { onNavigate: (v: View) =>
             </ul>
           )}
           <div className="flex flex-col gap-2">
-            {c.action && (
+            {action && (
               <button
                 ref={primary}
                 className="btn btn-primary min-h-12 w-full text-base"
                 onClick={() => {
-                  onNavigate(c.action!.view)
+                  onNavigate!(action.view)
                   close()
                 }}
               >
-                {c.action.label}
+                {action.label}
               </button>
             )}
-            <button ref={c.action ? undefined : primary} className={`btn min-h-12 w-full text-base ${c.action ? 'btn-ghost' : 'btn-primary'}`} onClick={close}>
-              Seguir
+            <button ref={action ? undefined : primary} className={`btn min-h-12 w-full text-base ${action ? 'btn-ghost' : 'btn-primary'}`} onClick={close}>
+              Continuar
             </button>
           </div>
         </div>

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { timeAgo } from '../../lib/format'
+import { percent, timeAgo } from '../../lib/format'
 import { opponentOf, PERIOD_NAMES, periodSummary, type GameItem, type Highlight, type Period } from '../../lib/highlights'
 import Icon, { type IconName } from '../../ui/Icon'
 import MoveBadge from './MoveBadge'
@@ -10,7 +10,7 @@ export default function Highlights({ items, onOpen }: { items: GameItem[]; onOpe
   const s = useMemo(() => periodSummary(items, period), [items, period])
 
   const cards: { icon: IconName | 'brilliant'; title: string; h?: Highlight; value: (h: Highlight) => string }[] = [
-    { icon: 'target', title: 'Mejor precisión', h: s.bestAccuracy, value: (h) => `${h.value.toFixed(1)} %` },
+    { icon: 'target', title: 'Mejor precisión', h: s.bestAccuracy, value: (h) => percent(h.value) },
     { icon: 'brilliant', title: 'Más brillantes', h: s.mostBrilliants, value: (h) => `${h.value} ${h.value === 1 ? 'brillante' : 'brillantes'}` },
     { icon: 'star', title: 'Mejor partida', h: s.bestPerformance, value: (h) => `jugaste a nivel ≈${h.value}` },
     { icon: 'trophy', title: 'Mejor victoria', h: s.bestWin, value: (h) => `contra ${h.value}` },
@@ -39,7 +39,7 @@ export default function Highlights({ items, onOpen }: { items: GameItem[]; onOpe
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
         <Stat label="Partidas" value={String(s.games)} />
         <Stat label="Victorias" value={s.games ? `${Math.round((s.wins / s.games) * 100)} %` : '—'} sub={`${s.wins}V · ${s.draws}T · ${s.losses}D`} />
-        <Stat label="Precisión media" value={s.accuracy !== null ? `${s.accuracy.toFixed(1)} %` : '—'} sub={`${s.analyzed} analizadas`} />
+        <Stat label="Precisión media" value={s.accuracy !== null ? percent(s.accuracy) : '—'} sub={`${s.analyzed} analizadas`} />
         <Stat label="Mejor racha" value={s.winStreak ? `${s.winStreak} ${s.winStreak === 1 ? 'victoria' : 'victorias'}` : '—'} />
       </div>
 

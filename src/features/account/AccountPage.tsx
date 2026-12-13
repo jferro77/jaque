@@ -2,14 +2,18 @@ import { authReturnUrl } from '../../lib/native'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { clearLocalData, exportData, importData } from '../../lib/backup'
 import { db, type LinkedAccount } from '../../lib/db'
-import { suggestedLevel } from '../../lib/external'
-import { connectChesscom, finishLichessConnect, GAMES_EVENT, isLichessCallback, OAUTH_KEY, refreshLinkedGames, startLichessConnect, unlinkAccount } from './links'
+import { connectChesscom, connectLichessUser, finishLichessConnect, GAMES_EVENT, isLichessCallback, OAUTH_KEY, refreshLinkedGames, startLichessConnect, unlinkAccount } from './links'
 import { replaceRoute } from '../../lib/route'
+import type { Strength } from '../../lib/strength'
+import { loadStrength } from '../plan/level'
+import { REVIEWS_EVENT } from '../review/analysisQueue'
 import { supabase } from '../../lib/supabase'
 import { removePushSubscription } from '../gamification/notify'
 import { KEY as ONBOARDING_KEY } from '../onboarding/state'
 import Icon, { type IconName } from '../../ui/Icon'
-import { setThemePref, useThemePref, type ThemePref } from '../../ui/theme'
+import { getBoardTheme, setBoardTheme, setThemePref, useThemePref, type BoardTheme, type ThemePref } from '../../ui/theme'
+import { moveSound, setSoundEnabled, soundEnabled } from '../../ui/sound'
+import MiniBoard from '../board/MiniBoard'
 import { deleteAccount, markLoginPending, replaceLocalWithAccount, signOut, SYNCED_EVENT, syncNow, useSyncState } from './syncStore'
 
 const box = 'card space-y-3'
@@ -40,8 +44,16 @@ const THEMES: { id: ThemePref; label: string; icon: IconName }[] = [
   { id: 'dark', label: 'Oscuro', icon: 'moon' },
 ]
 
+const BOARDS: { id: BoardTheme; label: string; light: string; dark: string }[] = [
+  { id: 'slate', label: 'Pizarra', light: '#e9eaf1', dark: '#8796c4' },
+  { id: 'wood', label: 'Madera', light: '#edd6b0', dark: '#a97a52' },
+  { id: 'sea', label: 'Mar', light: '#e3f0ee', dark: '#5f9ea0' },
+]
+
 function AppearanceBox() {
   const pref = useThemePref()
+  const [board, setBoard] = useState(getBoardTheme)
+  const [sound, setSound] = useState(soundEnabled)
   return (
     <section className={box}>
       <h2 className="text-lg">Apariencia</h2>
@@ -53,6 +65,39 @@ function AppearanceBox() {
           </button>
         ))}
       </div>
+      <h3 className="font-semibold">Tablero</h3>
+      <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Colores del tablero">
+        {BOARDS.map((b) => (
+          <button
+            key={b.id}
+            role="radio"
+            aria-checked={board === b.id}
+            className={`flex flex-col items-center gap-1 rounded-[14px] border-2 p-2 text-sm font-bold ${board === b.id ? 'border-brand bg-brand-soft' : 'border-gray-700'}`}
+            onClick={() => {
+              setBoardTheme(b.id)
+              setBoard(b.id)
+            }}
+          >
+            <span style={{ '--board-light': b.light, '--board-dark': b.dark } as React.CSSProperties}>
+              <MiniBoard fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w" size={80} />
+            </span>
+            {b.label}
+          </button>
+        ))}
+      </div>
+      <label className="flex items-center gap-2 font-semibold">
+        <input
+          type="checkbox"
+          className="h-5 w-5 accent-[var(--color-brand)]"
+          checked={sound}
+          onChange={(e) => {
+            setSoundEnabled(e.target.checked)
+            setSound(e.target.checked)
+            moveSound()
+          }}
+        />
+        Sonido de las jugadas
+      </label>
       <button
         className="block text-left text-sm font-semibold text-brand underline-offset-4 hover:underline"
         onClick={() => {
@@ -63,6 +108,17 @@ function AppearanceBox() {
         Repetir la introducción (nivel, cuentas, repertorio y objetivo)
       </button>
     </section>
+  )
+}
+
+function GoogleLogo() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
+      <path fill="#4285F4" d="M45 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8a10 10 0 0 1-4.4 6.6v5.5h7.1C42.7 36.8 45 31.2 45 24.5z" />
+      <path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.3l-7.1-5.5c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.6-3.9-12.3-9.1H4.3v5.7A22 22 0 0 0 24 46z" />
+      <path fill="#FBBC05" d="M11.7 28.2a13.2 13.2 0 0 1 0-8.4v-5.7H4.3a22 22 0 0 0 0 19.8z" />
+      <path fill="#EA4335" d="M24 10.7c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3A22 22 0 0 0 4.3 14.1l7.4 5.7c1.7-5.2 6.6-9.1 12.3-9.1z" />
+    </svg>
   )
 }
 
@@ -129,6 +185,7 @@ function AccountBox() {
             supabase!.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: authReturnUrl() } })
           }}
         >
+          <GoogleLogo />
           Entrar con Google
         </button>
         {msg && <p className="text-sm text-gray-300">{msg}</p>}
@@ -198,20 +255,26 @@ export function LinksBox() {
   const [busy, setBusy] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [ccUser, setCcUser] = useState('')
+  const [liUser, setLiUser] = useState('')
+  const [strength, setStrength] = useState<Strength | null>(null)
   const handled = useRef(false)
 
   const load = useCallback(async () => {
     setLinks(await db.links.toArray())
     setGames(await db.games.count())
+    // La misma estimación que en Inicio.
+    setStrength(await loadStrength())
   }, [])
 
   useEffect(() => {
     load()
     window.addEventListener(SYNCED_EVENT, load)
     window.addEventListener(GAMES_EVENT, load)
+    window.addEventListener(REVIEWS_EVENT, load)
     return () => {
       window.removeEventListener(SYNCED_EVENT, load)
       window.removeEventListener(GAMES_EVENT, load)
+      window.removeEventListener(REVIEWS_EVENT, load)
     }
   }, [load])
 
@@ -250,7 +313,11 @@ export function LinksBox() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  const connectLichess = startLichessConnect
+  const connectLi = () =>
+    run('lichess', async () => {
+      await connectLichessUser(liUser)
+      setLiUser('')
+    })
 
   const connectCc = () =>
     run('chesscom', async () => {
@@ -262,19 +329,16 @@ export function LinksBox() {
 
   const lichess = links.find((l) => l.id === 'lichess')
   const chesscom = links.find((l) => l.id === 'chesscom')
-  const suggestion = suggestedLevel(links)
 
   return (
     <section className={box}>
       <h2 className="text-lg">Lichess y Chess.com</h2>
       <p className="text-sm text-gray-300">
-        Conecta tus cuentas para importar tu rating y tus partidas. Así te sugerimos un nivel y, más adelante,
-        personalizamos los ejercicios según tus partidas.
+        Con tu usuario importamos tu rating y tus partidas.
       </p>
-      {suggestion && (
+      {strength?.fromGames && (
         <p className="rounded-lg bg-gray-900 p-3">
-          Nivel sugerido: <strong>{suggestion.level.name}</strong>{' '}
-          <span className="text-sm text-gray-400">(≈ {suggestion.rating} en la escala de la app)</span>
+          Nivel estimado: <strong>{strength.level.name}</strong> <span className="text-sm text-gray-400">(≈{strength.rating})</span>
         </p>
       )}
 
@@ -303,9 +367,23 @@ export function LinksBox() {
       )}
 
       {!lichess && (
-        <button className={btn} disabled={!!busy} onClick={connectLichess}>
-          {busy === 'lichess' ? 'Conectando con Lichess…' : 'Conectar Lichess'}
-        </button>
+        <div className="space-y-1.5">
+          <form
+            className="flex flex-wrap gap-2"
+            onSubmit={(e) => {
+              e.preventDefault()
+              connectLi()
+            }}
+          >
+            <input className={`${input} flex-1`} required placeholder="Usuario de Lichess" aria-label="Usuario de Lichess" autoCapitalize="none" autoComplete="off" value={liUser} onChange={(e) => setLiUser(e.target.value)} />
+            <button className={btn} disabled={!!busy}>
+              {busy === 'lichess' ? 'Conectando…' : 'Conectar Lichess'}
+            </button>
+          </form>
+          <button className="text-sm font-semibold text-brand underline-offset-4 hover:underline" onClick={() => startLichessConnect()}>
+            O entrar con tu cuenta de Lichess
+          </button>
+        </div>
       )}
       {!chesscom && (
         <form
@@ -315,7 +393,7 @@ export function LinksBox() {
             connectCc()
           }}
         >
-          <input className={`${input} flex-1`} required placeholder="Usuario de Chess.com" value={ccUser} onChange={(e) => setCcUser(e.target.value)} />
+          <input className={`${input} flex-1`} required placeholder="Usuario de Chess.com" aria-label="Usuario de Chess.com" value={ccUser} onChange={(e) => setCcUser(e.target.value)} />
           <button className={btn} disabled={!!busy}>
             {busy === 'chesscom' ? 'Conectando…' : 'Conectar Chess.com'}
           </button>

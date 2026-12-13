@@ -3,10 +3,11 @@ import { Chess } from 'chess.js'
 import { uciLineToSan } from '../../lib/chess'
 import { sanToSpanish } from '../../lib/openings'
 import { formatEval, whitePov, type EngineInfo } from '../../lib/uci'
+import type { Score } from '../../lib/review'
 import { getEngine } from './engine'
 
 /** Evaluación de Stockfish de la posición (punto de vista de las blancas) y mejor línea. */
-export default function EvalPanel({ fen, depth = 18 }: { fen: string; depth?: number }) {
+export default function EvalPanel({ fen, depth = 18, onScore }: { fen: string; depth?: number; onScore?: (score: Score | null) => void }) {
   const [info, setInfo] = useState<EngineInfo | null>(null)
   const [done, setDone] = useState(false)
 
@@ -30,6 +31,13 @@ export default function EvalPanel({ fen, depth = 18 }: { fen: string; depth?: nu
       engine.stop()
     }
   }, [fen, depth])
+
+  // La evaluación (desde las blancas) para la barra que acompaña al tablero.
+  useEffect(() => {
+    onScore?.(info ? whitePov(info, fen.split(' ')[1] as 'w' | 'b') : null)
+    // Solo al llegar datos nuevos: al cambiar de posición `info` se vacía antes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [info])
 
   const chess = new Chess(fen)
   if (chess.isCheckmate()) return <p className="text-sm text-gray-300">Jaque mate.</p>

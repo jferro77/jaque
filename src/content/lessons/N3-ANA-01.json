@@ -13,7 +13,7 @@
     {
       "type": "explain",
       "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
-      "text": "Rutina recomendada tras cada partida lenta: 1) Sin motor, repasa la partida y marca 3–5 momentos en los que dudaste o cambió la evaluación. 2) En cada uno, escribe qué pensabas: plan, candidatas, qué temías. 3) Apunta el reloj: ¿pensaste mucho o poco? 4) Solo entonces abre el análisis de la app («Mis partidas») y compara."
+      "text": "Rutina recomendada tras cada partida lenta: 1) Sin motor, repasa la partida y marca 3–5 momentos en los que dudaste o cambió la evaluación. 2) En cada uno, escribe qué pensabas: plan, candidatas, qué temías. 3) Apunta el reloj: ¿pensaste mucho o poco? 4) Solo entonces abre el análisis de la app («Partidas») y compara."
     },
     {
       "type": "quiz",

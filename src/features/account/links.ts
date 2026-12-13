@@ -48,6 +48,11 @@ export async function finishLichessConnect(code: string, verifier: string) {
   await linkAccount(await lichessAccount(token))
 }
 
+/** Conecta Lichess solo con el usuario (las partidas son públicas): no hace falta iniciar sesión allí. */
+export async function connectLichessUser(username: string) {
+  await linkAccount(await lichessPublicAccount(username.trim()))
+}
+
 export async function connectChesscom(username: string) {
   await linkAccount(await chesscomAccount(username))
 }
@@ -72,11 +77,11 @@ async function linkAccount(acc: LinkedAccount) {
       { label: 'Usuario', value: acc.username },
       ...(r ? [{ label: `Rating (${RATE_NAMES[r.key] ?? r.key})`, value: String(r.original) }] : []),
       { label: 'Partidas importadas', value: String(games.length) },
-      ...(strength ? [{ label: 'Tu nivel estimado', value: `≈ ${strength.rating} · ${strength.level.name}` }] : []),
+      ...(strength ? [{ label: 'Nivel estimado (de momento)', value: `≈${strength.rating} · ${strength.level.name}` }] : []),
     ],
     unlocks: [
       'Tus últimas partidas aparecen en Inicio',
-      `Analizamos solas tus ${AUTO_ANALYZE} partidas más recientes`,
+      'Estamos analizando las más recientes: el nivel se afinará con ellas',
       'Tu plan diario se adapta a tus errores reales',
     ],
     action: { label: 'Ver mis partidas', view: { name: 'review' } },

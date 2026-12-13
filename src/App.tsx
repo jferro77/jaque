@@ -52,7 +52,7 @@ const TABS: { name: View['name']; label: string; icon: IconName; primary?: boole
 function tabOf(v: View['name']): View['name'] {
   if (v === 'daily' || v === 'run') return 'puzzles'
   if (v === 'mistakes' || v === 'play') return 'review'
-  if (v === 'placement' || v === 'repertoire') return 'home'
+  if (v === 'repertoire') return 'home'
   return v
 }
 
@@ -199,7 +199,6 @@ export default function App() {
     return (
       <>
         <Onboarding
-          level={level}
           onDone={(next) => {
             setOnboarded(true)
             setLevelVersion((v) => v + 1)
@@ -207,7 +206,7 @@ export default function App() {
           }}
         />
         <Toasts />
-        <SuccessDialog onNavigate={(v) => go(v)} />
+        <SuccessDialog />
       </>
     )
 

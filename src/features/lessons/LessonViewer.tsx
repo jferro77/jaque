@@ -48,9 +48,9 @@ export function LessonList({ onOpen, level }: { onOpen: (id: string) => void; le
         </div>
         <div className="min-w-[220px] flex-1 sm:max-w-xs">
           <div className="flex justify-between text-sm">
-            <span className="text-gray-300">Nivel {lv} completado</span>
+            <span className="text-gray-300">Tu avance en el nivel {lv}</span>
             <span className="font-semibold tabular-nums">
-              {doneCount}/{ofLevel.length}
+              {doneCount} de {ofLevel.length}
             </span>
           </div>
           <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-gray-700" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Lecciones completadas del nivel">
@@ -101,33 +101,47 @@ export function LessonList({ onOpen, level }: { onOpen: (id: string) => void; le
           </span>
         </button>
       )}
-      <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-        {shown.map((l) => {
-          const isDone = done.has(l.id)
+      {pillars
+        .filter((p) => !pillar || p === pillar)
+        .map((p) => {
+          const list = shown.filter((l) => l.pillar === p)
+          const look = PILLAR_LOOK[p] ?? PILLAR_LOOK.TAC
           return (
-            <li key={l.id}>
-              <button
-                className={`card group relative flex h-full w-full items-center gap-3.5 text-left transition-[background-color,transform] hover:bg-gray-700 active:scale-[0.98] ${l.id === nextUp?.id ? 'ring-2 ring-brand' : ''}`}
-                onClick={() => onOpen(l.id)}
-              >
-                <span className="relative">
-                  <PillarTile pillar={l.pillar} size={52} />
-                  {isDone && (
-                    <span className="absolute -bottom-1 -right-1 grid h-6 w-6 place-items-center rounded-full bg-ok text-gray-900 ring-2 ring-gray-800" aria-label="Completada">
-                      <Icon name="check" size={14} />
-                    </span>
-                  )}
+            <section key={p} aria-labelledby={`pillar-${p}`} className="space-y-2">
+              <div className="flex items-center gap-2.5">
+                <PillarTile pillar={p} size={36} />
+                <h2 id={`pillar-${p}`} className="text-lg">
+                  {PILLAR_NAMES[p]}
+                </h2>
+                <span className="ml-auto text-sm text-gray-400 tabular-nums">
+                  {list.filter((l) => done.has(l.id)).length} de {list.length}
                 </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block text-xs font-bold uppercase tracking-wide text-gray-400">{PILLAR_NAMES[l.pillar]}</span>
-                  <span className="block font-semibold leading-snug">{l.title}</span>
-                  <span className="mt-0.5 line-clamp-2 block text-sm text-gray-400">{l.summary}</span>
-                </span>
-              </button>
-            </li>
+              </div>
+              <ul className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
+                {list.map((l, k) => {
+                  const isDone = done.has(l.id)
+                  return (
+                    <li key={l.id}>
+                      <button
+                        className={`card flex h-full w-full items-center gap-3 p-3 text-left transition-[background-color,transform] hover:bg-gray-700 active:scale-[0.98] sm:p-3 ${l.id === nextUp?.id ? 'ring-2 ring-brand' : ''}`}
+                        onClick={() => onOpen(l.id)}
+                      >
+                        <span
+                          className={`grid h-10 w-10 shrink-0 place-items-center rounded-full font-black tabular-nums ${isDone ? 'bg-ok text-gray-900' : `bg-gradient-to-br ${look.grad} text-white`}`}
+                          aria-label={isDone ? 'Completada' : undefined}
+                          role={isDone ? 'img' : undefined}
+                        >
+                          {isDone ? <Icon name="check" size={18} /> : k + 1}
+                        </span>
+                        <span className="min-w-0 flex-1 font-semibold leading-snug">{l.title}</span>
+                      </button>
+                    </li>
+                  )
+                })}
+              </ul>
+            </section>
           )
         })}
-      </ul>
     </div>
   )
 }
@@ -161,6 +175,7 @@ function LessonPlayer({ lesson, onExit, onPractice }: ViewerProps & { lesson: Le
   const [i, setI] = useState(0)
   const [started, setStarted] = useState(false)
   const [stepDone, setStepDone] = useState(false)
+  const [leaving, setLeaving] = useState(false)
   const finished = lesson ? i >= lesson.steps.length : false
   const awarded = useRef(new Set<string>())
 
@@ -195,7 +210,11 @@ function LessonPlayer({ lesson, onExit, onPractice }: ViewerProps & { lesson: Le
   return (
     <div className="space-y-4">
       <div className="flex items-start gap-3">
-        <button className="btn btn-ghost -ml-2 px-2" onClick={onExit} aria-label="Volver a Lecciones">
+        <button
+          className="btn btn-ghost -ml-2 px-2"
+          onClick={() => (started && !finished && (i > 0 || stepDone) ? setLeaving(true) : onExit())}
+          aria-label="Volver a Lecciones"
+        >
           <Icon name="back" />
         </button>
         <div className="min-w-0 flex-1">
@@ -204,10 +223,25 @@ function LessonPlayer({ lesson, onExit, onPractice }: ViewerProps & { lesson: Le
           </p>
           <h1 className="text-2xl sm:text-[28px]">{lesson.title}</h1>
         </div>
-        <span className="mt-1 whitespace-nowrap text-sm font-semibold text-gray-400 tabular-nums">
-          {Math.min(i + 1, lesson.steps.length)}/{lesson.steps.length}
-        </span>
+        {started && !finished && (
+          <span className="mt-1 whitespace-nowrap text-sm font-semibold text-gray-400 tabular-nums">
+            {i + 1}/{lesson.steps.length}
+          </span>
+        )}
       </div>
+      {leaving && (
+        <div className="card animate-pop flex flex-wrap items-center gap-3" role="alertdialog" aria-labelledby="leave-text">
+          <p id="leave-text" className="mr-auto font-semibold">
+            ¿Lo dejas aquí? Guardamos por qué paso vas.
+          </p>
+          <button className="btn" onClick={onExit}>
+            Salir
+          </button>
+          <button className="btn btn-primary" autoFocus onClick={() => setLeaving(false)}>
+            Seguir con la lección
+          </button>
+        </div>
+      )}
       <div className="flex gap-1" role="progressbar" aria-label="Progreso de la lección" aria-valuemin={0} aria-valuemax={lesson.steps.length} aria-valuenow={Math.min(i, lesson.steps.length)}>
         {lesson.steps.map((_, k) => (
           <span key={k} className={`h-2.5 flex-1 rounded-full transition-colors duration-500 ${k < i ? 'bg-ok' : k === i && started ? 'bg-brand' : 'bg-gray-700'}`} />
@@ -223,7 +257,7 @@ function LessonPlayer({ lesson, onExit, onPractice }: ViewerProps & { lesson: Le
             <p className="text-gray-300">{lesson.summary}</p>
           </div>
           <div className="flex justify-center gap-3 text-sm font-semibold">
-            <span className="rounded-full bg-gray-900 px-3 py-1.5">♟ {lesson.steps.length} pasos</span>
+            <span className="flex items-center gap-1.5 rounded-full bg-gray-900 px-3 py-1.5"><Icon name="lessons" size={16} /> {lesson.steps.length} pasos</span>
             <span className="rounded-full bg-gray-900 px-3 py-1.5">⭐ +{XP.lesson} XP</span>
           </div>
           <button className="btn btn-primary min-h-13 w-full max-w-md rounded-full text-lg" onClick={() => setStarted(true)}>
@@ -232,7 +266,7 @@ function LessonPlayer({ lesson, onExit, onPractice }: ViewerProps & { lesson: Le
           <p className="pt-1 text-sm font-bold uppercase tracking-wide text-gray-400">Lo que aprenderás</p>
           <ul className="mx-auto grid max-w-md gap-2 text-left">
             {lesson.objectives.map((o) => (
-              <li key={o} className={`flex items-start gap-3 rounded-[14px] p-2.5 text-sm ${(PILLAR_LOOK[lesson.pillar] ?? PILLAR_LOOK.TAC).soft}`}>
+              <li key={o} className="flex items-start gap-3 rounded-[14px] bg-gray-900 p-2.5 text-sm">
                 <span className="mt-0.5 text-brand">
                   <Icon name="target" size={18} />
                 </span>

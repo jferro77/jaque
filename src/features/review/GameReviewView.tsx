@@ -97,6 +97,7 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
           orientation={game.userColor}
           lastMove={lastMove}
           arrows={best && (showBest || ERROR_CLASSES.includes(m!.cls)) ? [best] : undefined}
+          badge={m && !showBest ? { square: m.uci.slice(2, 4), node: <MoveBadge cls={m.cls} size="fill" /> } : undefined}
         />
         <PlayerLine name={userIsWhite ? game.white : game.black} rating={userIsWhite ? game.whiteRating : game.blackRating} />
         <div className="flex gap-2">
@@ -105,6 +106,51 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
           <button className="btn flex-1" onClick={() => go(ply + 1)} aria-label="Siguiente">▶</button>
           <button className="btn flex-1" onClick={() => go(total - 1)} aria-label="Final">⏭</button>
         </div>
+        {review && (
+          <div className="card min-h-24 p-3 sm:p-4" aria-live="polite">
+            {m ? (
+              <>
+                <div className="flex items-center gap-2.5">
+                  <MoveBadge cls={m.cls} size={30} />
+                  <p className="min-w-0 flex-1 text-[17px] font-extrabold leading-tight" style={{ color: CLASS_INFO[m.cls].color }}>
+                    <span className="text-gray-100">
+                      {Math.floor(m.ply / 2) + 1}
+                      {m.color === 'w' ? '.' : '…'} {sanToSpanish(m.san)}
+                    </span>{' '}
+                    {CLASS_INFO[m.cls].name.toLowerCase()}
+                  </p>
+                  <span className="rounded-[8px] bg-gray-900 px-2 py-1 font-mono text-sm font-bold text-gray-200">{formatEval(m.evalAfter)}</span>
+                </div>
+                <p className="mt-2 leading-snug text-gray-200">{m.explanation}</p>
+                <p className="mt-1 text-xs text-gray-400">
+                  Precisión {Math.round(m.accuracy)} %{m.clock !== undefined && ` · reloj ${fmtClock(m.clock)}${m.timeTrouble ? ' (apuros)' : ''}`}
+                </p>
+                <div className="mt-2.5 flex flex-wrap gap-2">
+                  {best && (
+                    <button className={`btn min-h-10 ${showBest ? '' : 'btn-primary'}`} onClick={() => setShowBest(!showBest)}>
+                      {showBest ? 'Volver a la partida' : 'Ver la mejor'}
+                    </button>
+                  )}
+                  <button
+                    className="btn min-h-10"
+                    // Siempre con tu color: si la jugada es del rival, se practica desde la posición resultante.
+                    onClick={() => nav.onPlay((m.color === 'w') === userIsWhite ? m.fenBefore : fens[ply + 1], game.userColor, ply)}
+                  >
+                    Practicar desde aquí
+                  </button>
+                  {practiceTheme && ERROR_CLASSES.includes(m.cls) && (
+                    <button className="btn min-h-10" onClick={() => nav.onPractice(practiceTheme)}>
+                      Puzzles: {themeName(practiceTheme).toLowerCase()}
+                    </button>
+                  )}
+                </div>
+                {showBest && bestLine && <p className="mt-2 font-mono text-sm font-bold text-ok">{bestLine}</p>}
+              </>
+            ) : (
+              <p className="text-gray-300">Pulsa ▶ para ir jugada a jugada: aquí verás qué tal fue cada una y por qué.</p>
+            )}
+          </div>
+        )}
       </div>
 
       <div className="space-y-3">
@@ -136,47 +182,6 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
             <CoachCard summary={summarizeGame(game, review, sanToSpanish)} current={ply} onGo={go} />
             <Summary review={review} game={game} />
             <EvalGraph moves={review.moves} current={ply} onSelect={go} />
-
-            <div className="min-h-28 card">
-              {m ? (
-                <>
-                  <div className="flex items-center gap-2">
-                    <MoveBadge cls={m.cls} size={24} />
-                    <p className="font-semibold">
-                      {Math.floor(m.ply / 2) + 1}
-                      {m.color === 'w' ? '.' : '…'} {sanToSpanish(m.san)}: {CLASS_INFO[m.cls].name.toLowerCase()}
-                    </p>
-                    <span className="ml-auto font-mono text-sm text-gray-300">{formatEval(m.evalAfter)}</span>
-                  </div>
-                  <p className="mt-1 text-gray-200">{m.explanation}</p>
-                  <p className="mt-1 text-xs text-gray-400">
-                    Precisión {Math.round(m.accuracy)} %{m.clock !== undefined && ` · reloj ${fmtClock(m.clock)}${m.timeTrouble ? ' (apuros)' : ''}`}
-                  </p>
-                  <div className="mt-2 flex flex-wrap gap-2">
-                    {best && (
-                      <button className="btn" onClick={() => setShowBest(!showBest)}>
-                        {showBest ? 'Volver a la partida' : 'Ver la mejor'}
-                      </button>
-                    )}
-                    <button
-                      className="btn"
-                      // Siempre con tu color: si la jugada es del rival, se practica desde la posición resultante.
-                      onClick={() => nav.onPlay((m.color === 'w') === userIsWhite ? m.fenBefore : fens[ply + 1], game.userColor, ply)}
-                    >
-                      Practicar desde aquí
-                    </button>
-                    {practiceTheme && ERROR_CLASSES.includes(m.cls) && (
-                      <button className="btn" onClick={() => nav.onPractice(practiceTheme)}>
-                        Puzzles: {themeName(practiceTheme).toLowerCase()}
-                      </button>
-                    )}
-                  </div>
-                  {showBest && bestLine && <p className="mt-2 font-mono text-sm text-green-300">{bestLine}</p>}
-                </>
-              ) : (
-                <p className="text-gray-300">Usa las flechas o haz clic en una jugada o en el gráfico.</p>
-              )}
-            </div>
 
             <div className="flex flex-wrap gap-2">
               {mistakes > 0 && (

@@ -18,6 +18,8 @@ export interface BoardProps {
   /** Flechas en rojo (p. ej. jugada correcta tras un error). */
   redArrows?: string[]
   onMove?: (uci: string) => void
+  /** Insignia en la esquina superior derecha de una casilla (p. ej. la clasificación de la última jugada). */
+  badge?: { square: string; node: React.ReactNode }
 }
 
 const PROMO = [
@@ -86,6 +88,7 @@ export default function Board(props: BoardProps) {
   return (
     <div className="relative w-full aspect-square">
       <div ref={el} className="cg-wrap w-full h-full" />
+      {props.badge && <SquareBadge square={props.badge.square} orientation={orientation}>{props.badge.node}</SquareBadge>}
       {promo && (
         <div className="absolute inset-0 z-10 flex items-center justify-center bg-black/60">
           <div className="flex gap-2 rounded-lg bg-gray-800 p-3">
@@ -108,5 +111,25 @@ export default function Board(props: BoardProps) {
         </div>
       )}
     </div>
+  )
+}
+
+/** Coloca su contenido sobre la esquina superior derecha de la casilla, sin salirse del tablero. */
+function SquareBadge({ square, orientation, children }: { square: string; orientation: Color; children: React.ReactNode }) {
+  const f = square.charCodeAt(0) - 97
+  const r = Number(square[1]) - 1
+  const col = orientation === 'white' ? f : 7 - f
+  const row = orientation === 'white' ? 7 - r : r
+  const SIZE = 5.6 // % del tablero
+  const left = Math.min((col + 1) * 12.5 - SIZE * 0.62, 100 - SIZE)
+  const top = Math.max(row * 12.5 - SIZE * 0.38, 0)
+  return (
+    <span
+      key={square}
+      className="pointer-events-none absolute z-10 animate-pop"
+      style={{ left: `${left}%`, top: `${top}%`, width: `${SIZE}%`, height: `${SIZE}%`, minWidth: 18, minHeight: 18 }}
+    >
+      {children}
+    </span>
   )
 }

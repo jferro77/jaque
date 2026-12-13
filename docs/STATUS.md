@@ -644,3 +644,14 @@ Pendiente:
   `docs/iconos/variantes-fondo.png` (actual, melocotón, crema, azul noche, menta). Elegido **melocotón** (#f3c79a → #dd9a63): recoloreadas
   `assets/logo/*.png` (las naranjas quedan en `assets/logo/original-naranja/`) y regenerados favicon, PWA, logo,
   iconos y splash de Android. Hay que recompilar el APK para verlo en el móvil.
+
+## Análisis tipo chess.com y coordenadas del tablero (2026-12-13)
+- Iconos de clasificación nuevos en SVG (`review/MoveBadge.tsx`): signos (!!, !, ?!, ?, ??) en letra 900 centrados;
+  mejor = estrella, excelente = pulgar arriba, buena = tic (mismo color), teoría = libro, oportunidad perdida = X.
+- Insignia de la clasificación sobre la esquina superior derecha de la casilla de destino de la jugada
+  (`Board` acepta `badge`; se ajusta para no salirse del tablero).
+- La ficha de la jugada actual (clase en su color, evaluación, explicación y botones) va justo bajo el tablero y los
+  botones ⏮◀▶⏭: en el móvil ya no hay que bajar para leer por qué es un error.
+- Coordenadas: chessground las colocaba desplazadas una casilla (la «b» en la columna a, la h sin letra) y pegadas
+  al borde. Ahora van dentro de las casillas del borde (letras abajo a la derecha, números arriba a la izquierda),
+  más grandes y con el color contrario a la casilla, en blancas y negras (`index.css`).

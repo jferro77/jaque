@@ -242,22 +242,56 @@ cg-board square.premove-dest,
 cg-board square.current-premove {
   background-color: rgb(28 38 110 / 0.3);
 }
+/* Coordenadas dentro de las casillas del borde: letras abajo a la derecha de cada casilla de la primera fila y
+   números arriba a la izquierda de la primera columna, con el color de la casilla contraria (como en chess.com).
+   Los estilos de chessground las desplazan fuera del tablero (pensados para Lichess): aquí se recolocan. */
 .cg-wrap coords {
   font-family: var(--font-sans);
-  font-weight: 700;
-  font-size: 11px;
+  font-weight: 800;
+  font-size: clamp(10px, 3.3cqw, 15px);
+  line-height: 1;
   opacity: 1;
+  z-index: 3;
 }
-.orientation-white .ranks :nth-child(odd),
-.orientation-white .files :nth-child(even),
-.orientation-black .ranks :nth-child(even),
-.orientation-black .files :nth-child(odd) {
+.cg-wrap {
+  container-type: inline-size;
+}
+.cg-wrap coords.ranks {
+  left: 0;
+  top: 0;
+  width: 12.5%;
+  height: 100%;
+}
+.cg-wrap coords.ranks coord {
+  flex: 1 1 0;
+  transform: none;
+  padding: 0.35em 0 0 0.3em;
+  text-align: left;
+}
+.cg-wrap coords.files {
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 12.5%;
+  align-items: flex-end;
+  text-transform: lowercase;
+}
+.cg-wrap coords.files coord {
+  flex: 1 1 0;
+  padding: 0 0.3em 0.25em 0;
+  text-align: right;
+}
+/* Casillas oscuras: a1, a3… (filas impares en la columna a) y a1, c1… (columnas impares en la fila 1). */
+.orientation-white .ranks coord:nth-child(odd),
+.orientation-white .files coord:nth-child(odd),
+.orientation-black .ranks coord:nth-child(even),
+.orientation-black .files coord:nth-child(even) {
   color: var(--board-light);
 }
-.orientation-white .ranks :nth-child(even),
-.orientation-white .files :nth-child(odd),
-.orientation-black .ranks :nth-child(odd),
-.orientation-black .files :nth-child(even) {
+.orientation-white .ranks coord:nth-child(even),
+.orientation-white .files coord:nth-child(even),
+.orientation-black .ranks coord:nth-child(odd),
+.orientation-black .files coord:nth-child(odd) {
   color: var(--board-dark);
 }
 

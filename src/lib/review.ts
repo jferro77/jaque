@@ -43,12 +43,12 @@ export const CLASS_INFO: Record<MoveClass, { name: string; symbol: string; color
   brilliant: { name: 'Brillante', symbol: '!!', color: '#22c3c9' },
   great: { name: 'Gran jugada', symbol: '!', color: '#5b8def' },
   best: { name: 'Mejor', symbol: '★', color: '#4caf50' },
-  excellent: { name: 'Excelente', symbol: '✓', color: '#8bc34a' },
-  good: { name: 'Buena', symbol: '·', color: '#9aa88a' },
-  book: { name: 'Teoría', symbol: '≡', color: '#b08d57' },
+  excellent: { name: 'Excelente', symbol: '👍', color: '#8bc34a' },
+  good: { name: 'Buena', symbol: '✓', color: '#9aa88a' },
+  book: { name: 'Teoría', symbol: '📖', color: '#b08d57' },
   inaccuracy: { name: 'Imprecisión', symbol: '?!', color: '#e6c229' },
   mistake: { name: 'Error', symbol: '?', color: '#f08a24' },
-  miss: { name: 'Oportunidad perdida', symbol: '⊘', color: '#e2557b' },
+  miss: { name: 'Oportunidad perdida', symbol: '✕', color: '#e2557b' },
   blunder: { name: 'Error grave', symbol: '??', color: '#e53935' },
 }
 

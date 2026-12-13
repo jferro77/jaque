@@ -7,6 +7,7 @@ import { claimDevice, sync, syncErrorMessage } from '../../lib/sync'
 import { celebrate } from '../../ui/celebrate'
 import { friendlyError } from '../../lib/format'
 import { openedFromAuthRedirect } from '../../lib/supabase'
+import { readJson } from '../../lib/storage'
 
 /** Estado de cuenta y sincronización compartido por toda la app. */
 export interface SyncState {
@@ -116,11 +117,10 @@ export function markLoginPending(method: 'email' | 'google') {
 }
 
 function consumeLoginPending(): boolean {
-  const raw = localStorage.getItem(LOGIN_KEY)
+  const p = readJson<{ at: number }>(localStorage, LOGIN_KEY)
   localStorage.removeItem(LOGIN_KEY)
-  const p = raw ? (JSON.parse(raw) as { at: number }) : null
   // El enlace del correo puede tardar en abrirse; vale durante un día.
-  return (p !== null && Date.now() - p.at < 86_400_000) || openedFromAuthRedirect
+  return (typeof p?.at === 'number' && Date.now() - p.at < 86_400_000) || openedFromAuthRedirect
 }
 
 async function welcome(user: User) {

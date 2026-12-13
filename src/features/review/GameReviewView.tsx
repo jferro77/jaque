@@ -16,6 +16,7 @@ import EvalGraph from './EvalGraph'
 import MoveBadge from './MoveBadge'
 import { REVIEWS_EVENT, runAnalysis, useQueue } from './analysisQueue'
 import { buzz } from '../../lib/haptics'
+import { navArrow } from '../../lib/keys'
 import type { MoveClass } from '../../lib/review'
 
 export interface ReviewNav {
@@ -94,12 +95,11 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'ArrowLeft') setPly((p) => Math.max(-1, p - 1))
-      if (e.key === 'ArrowRight') setPly((p) => Math.min(total - 1, p + 1))
-      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
-        setShowBest(false)
-        setPlaying(false)
-      }
+      const d = navArrow(e)
+      if (!d) return
+      setPly((p) => Math.max(-1, Math.min(total - 1, p + d)))
+      setShowBest(false)
+      setPlaying(false)
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)

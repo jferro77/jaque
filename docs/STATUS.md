@@ -899,3 +899,52 @@ Pendiente (tú):
   `scripts/a11y-audit.js` con tus datos. Los textos sobre degradados (tarjetas de lección y logros) no se pueden medir
   así y se revisaron a ojo.
 - El inicio de sesión real (enlace mágico y Google) con Supabase diferido no se pudo probar desde aquí.
+
+## Auditoría — Fase 5 (2026-12-13) · versión 1.0.0
+Hecho:
+- **B-07 · Flechas ← →**: `lib/keys.ts` (`navArrow`, `isEditableTarget`, con test). Análisis y Revisión de partida
+  ignoran las flechas con el foco en input, select, textarea o contenteditable (también «Escribe tu jugada») y con Ctrl,
+  Alt o Meta. Comprobado en el navegador: ← en el campo y Ctrl+← no mueven; ← fuera sí.
+- **B-11 · `readJson(storage, key)`** (`lib/storage.ts`, con test): null si no hay, si el JSON está corrupto o si el
+  almacenamiento lanza. Usado en los tres `JSON.parse` sobre storage que había: vuelta del OAuth de Lichess
+  (`LinksSection`), `syncStore` (login pendiente; además valida que `at` sea número) y progreso de la prueba de nivel.
+- **B-12 · Seguridad**: `npm audit fix` no puede arreglar nada sin cambios mayores. Quedan 9 avisos (8 moderados,
+  1 alto), todos de herramientas de build que no van en la app: `tar` (alto) por `@capacitor/cli` (pide tar 8, el CLI
+  fija 7), `glob`/`minimatch` por `rimraf` (CLI de Capacitor) y `workbox-build` (solo con `--force`: vite-plugin-pwa
+  1.x, retroceso), `css-what` por `@capacitor/assets` (sin arreglo). Revisar cuando Capacitor/workbox actualicen.
+  Android: `allowBackup="false"`, `fullBackupContent="false"` y `res/xml/data_extraction_rules.xml` (Android 12+: nada
+  a la nube ni a transferencia entre dispositivos). **Consecuencia**: al reinstalar o cambiar de móvil la app empieza
+  vacía; el progreso vuelve iniciando sesión (sincronización) o importando una copia exportada en Cuenta. El token de
+  sesión de Supabase ya no va a las copias de Google.
+- **E-04 · Lint a cero avisos** sin silenciar la regla: `PuzzleSolver` se reinicia con `key={puzzle.id}` (envoltorio
+  interno; el efecto solo programa la jugada del rival); `PuzzleTrainer` elige el puzzle con `pickPuzzle()` (fuera del
+  componente) en un efecto que depende de modo, tema y `round`, y el reinicio del tablero se hace desde los botones
+  (`next`, `changeMode`, `changeTheme`; elegir el modo o tema que ya está no hace nada); `MistakeTrainer` carga con
+  `loadMistakes()` en un efecto con `attempt` para «Reintentar».
+- «Test de colocación» → «prueba de nivel» en la interfaz (`plan/level.ts`) y comentarios.
+- **Versión 1.0.0** (package.json, lock y `versionName` de Android). Cuenta › Acerca de muestra «Jaque 1.0.0 ·
+  compilada el AAAA-MM-DD» con el mismo `__APP_VERSION__` que envía el registro de errores.
+- `CHANGELOG.md` con las fases 1–5.
+- **Foco de los campos**: `.input` tenía `outline-none` y solo cambiaba el borde de 1 px; ahora lleva anillo
+  (`focus:ring-2 ring-brand/45`). 620 focos con Tab en 8 vistas, claro y oscuro: todos visibles.
+- **Revisión final** (Playwright contra el dev server, perfil con introducción hecha, racha de 9 días, 6 logros y 3
+  partidas analizadas con Stockfish): 23 vistas/variantes (incluidas las pestañas de Partidas, una partida, Jugar
+  desde FEN, errores de una partida, repaso de puzzles, una lección) × 375×812, 768×1024 y 1280×800 × claro y oscuro =
+  138 cargas: **0 errores o avisos de consola, 0 desbordamientos horizontales, 0 textos con contraste bajo y 0 de
+  menos de 12 px** (`scripts/a11y-audit.js`). Los textos sobre degradados (44 en Lecciones, 10 en Logros) no se miden
+  así. El navegador interno no tenía datos (0 partidas): se sembraron unos de prueba y luego se borraron; con tu
+  cuenta de verdad conectada, mira Inicio y Partidas una vez más.
+- Nota: una cuenta de Lichess que no existe hace que el navegador anote 404 en consola al refrescar partidas (es del
+  navegador, no de la app; la app muestra su aviso).
+- 208 tests; lint 0 avisos; build OK (precache 70 entradas / 1.046 KiB); `npm run e2e` 31/31; `npx cap sync android` OK.
+
+Pendiente (tuyo), lista consolidada:
+- **Supabase**: aplicar `0005_client_errors.sql` (activa antes pg_cron) y `0006_reminders_due.sql`, y **redesplegar
+  `send-reminders`** (`npx supabase functions deploy send-reminders --no-verify-jwt`; sin 0006 da 500).
+- **Cloudflare**: tras publicar, comprobar el 404 (`/data/puzzles/r9999.json` → 404; `/?v=…` sigue abriendo la app) y
+  poner `VITE_SOURCE_URL` cuando el repositorio sea público.
+- **Probar en real**: inicio de sesión (enlace mágico y Google), sincronización entre dos dispositivos, push real,
+  el APK en el móvil (incluido que tras reinstalar se recupera todo iniciando sesión) y Firefox y Safari.
+- `npm audit`: los 9 avisos de herramientas de build de arriba, al actualizar Capacitor o vite-plugin-pwa.
+- Los `why` de los quiz solo están en el nivel 1.
+- `docs/iconos/final.png` sigue sin seguimiento (no se ha añadido ni borrado).

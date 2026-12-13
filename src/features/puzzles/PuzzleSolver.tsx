@@ -9,12 +9,7 @@ import { checkPuzzleMove, puzzleStart, type Puzzle } from '../../lib/puzzles'
  * Resuelve un único puzzle de Lichess y avisa del resultado (sin rating ni repaso: lo decide el padre).
  * Lo usan el puzzle del día, la racha de puzzles y la prueba de nivel (`revealOnFail` + `onReady`).
  */
-export default function PuzzleSolver({
-  puzzle,
-  onDone,
-  onReady,
-  revealOnFail = false,
-}: {
+type Props = {
   puzzle: Puzzle
   /** `correct`: la jugada que había que hacer (en español), si se falló. */
   onDone: (solved: boolean, correct?: string) => void
@@ -22,7 +17,18 @@ export default function PuzzleSolver({
   onReady?: () => void
   /** Al fallar, enseña en el tablero la jugada correcta. */
   revealOnFail?: boolean
-}) {
+}
+
+export default function PuzzleSolver(props: Props) {
+  return <Solver key={props.puzzle.id} {...props} />
+}
+
+function Solver({
+  puzzle,
+  onDone,
+  onReady,
+  revealOnFail = false,
+}: Props) {
   const start = puzzleStart(puzzle)
   const [fen, setFen] = useState(puzzle.fen)
   const [last, setLast] = useState<string>()
@@ -36,14 +42,8 @@ export default function PuzzleSolver({
     onReadyRef.current = onReady
   })
 
+  // El estado empieza limpio con cada puzzle: el envoltorio de abajo le da `key={puzzle.id}`.
   useEffect(() => {
-    done.current = false
-    setFen(puzzle.fen)
-    setPly(0)
-    setLast(undefined)
-    setOver(false)
-    setArrow(undefined)
-    setAnnounce('')
     const t = window.setTimeout(() => {
       setFen(start.fen)
       setLast(start.lastMove)

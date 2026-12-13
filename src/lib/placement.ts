@@ -2,7 +2,7 @@ import { updateGlicko, type Glicko } from './glicko.ts'
 import { levelForRating } from './levels.ts'
 
 /**
- * Test de colocación: puzzles adaptativos. Cada respuesta actualiza un Glicko-2 provisional y el
+ * Prueba de nivel: puzzles adaptativos. Cada respuesta actualiza un Glicko-2 provisional y el
  * siguiente puzzle se elige cerca del rating estimado. El rating de puzzles de Lichess va por encima
  * del rating de partida: se resta PUZZLE_OFFSET para el nivel (aproximado, calibrar con datos reales).
  */

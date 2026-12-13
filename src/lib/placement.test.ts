@@ -4,7 +4,7 @@ import { findDeviation } from './deviations'
 import { REPERTOIRES } from '../content/repertoireData'
 import { Chess } from 'chess.js'
 
-describe('test de colocación', () => {
+describe('prueba de nivel', () => {
   it('sube con aciertos y baja con fallos', () => {
     let up = startPlacement()
     let down = startPlacement()

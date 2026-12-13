@@ -7,15 +7,16 @@ import { answer, isFinished, nextTarget, placementResult, PLACEMENT_QUESTIONS, s
 import { puzzleStart, selectPuzzle, type Puzzle } from '../../lib/puzzles'
 import type { PlacementResult } from './level'
 import { XP } from '../../lib/xp'
+import { readJson } from '../../lib/storage'
 import { award } from '../gamification/store'
 
 /** Respuestas a medias: se puede salir y retomar la prueba donde estaba. */
 const PROGRESS_KEY = 'jaque:placement'
 
 function savedProgress(): PlacementState | null {
+  const s = readJson<PlacementState>(localStorage, PROGRESS_KEY)
   try {
-    const s = JSON.parse(localStorage.getItem(PROGRESS_KEY) ?? 'null') as PlacementState | null
-    return s && s.answers.length > 0 && !isFinished(s) ? s : null
+    return s && Array.isArray(s.answers) && s.answers.length > 0 && !isFinished(s) ? s : null
   } catch {
     return null
   }

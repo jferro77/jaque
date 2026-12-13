@@ -25,6 +25,42 @@ interface Run {
   userColor: 'white' | 'black'
 }
 
+type Pick = { kind: 'puzzle'; puzzle: Puzzle } | { kind: 'empty' } | { kind: 'error' } | { kind: 'unknownTheme' }
+
+async function loadStats() {
+  await seedPuzzleRatingIfNew()
+  const p = await getProfile()
+  return { rating: { rating: p.puzzle.rating, rd: p.puzzle.rd }, due: (await dueCards('puzzle')).length }
+}
+
+/** Elige el siguiente puzzle: uno de repaso vencido o uno nuevo cerca de tu rating (y del tema, si hay). */
+async function pickPuzzle(mode: Mode, theme: string): Promise<Pick> {
+  let puzzle: Puzzle | undefined
+  try {
+    await seedPuzzleRatingIfNew()
+    const prof = await getProfile()
+    if (mode === 'review') {
+      const due = await dueCards('puzzle')
+      if (due.length) {
+        const c = due[Math.floor(Math.random() * due.length)]
+        const att = await db.puzzleAttempts.where('puzzleId').equals(c.ref).first()
+        puzzle = await findPuzzle(c.ref, att?.puzzleRating ?? prof.puzzle.rating)
+      }
+    } else {
+      if (theme && !(await loadPuzzleIndex()).themes[theme]) return { kind: 'unknownTheme' }
+      const seen = await seenPuzzleIds()
+      for (const b of await bandsByDistance(prof.puzzle.rating)) {
+        puzzle = selectPuzzle(await loadBand(b.file), { rating: prof.puzzle.rating, theme: theme || undefined, exclude: seen })
+        if (puzzle) break
+      }
+    }
+  } catch (e) {
+    console.error('[jaque] Puzzles:', e)
+    return { kind: 'error' }
+  }
+  return puzzle ? { kind: 'puzzle', puzzle } : { kind: 'empty' }
+}
+
 export default function PuzzleTrainer({ initialTheme = '', initialMode = 'rated' }: { initialTheme?: string; initialMode?: Mode }) {
   const [themes, setThemes] = useState<[string, number][]>([])
   const [theme, setTheme] = useState(initialTheme)
@@ -51,14 +87,18 @@ export default function PuzzleTrainer({ initialTheme = '', initialMode = 'rated'
   }
   const later = (fn: () => void, ms: number) => timers.current.push(window.setTimeout(fn, ms))
 
-  const refreshStats = useCallback(async () => {
-    await seedPuzzleRatingIfNew()
-    const p = await getProfile()
-    setRating({ rating: p.puzzle.rating, rd: p.puzzle.rd })
-    setDueCount((await dueCards('puzzle')).length)
+  const refreshStats = useCallback(() => {
+    void loadStats().then((s) => {
+      setRating(s.rating)
+      setDueCount(s.due)
+    })
   }, [])
 
-  const next = useCallback(async () => {
+  /** Puzzle que toca: cambia con el modo, el tema o al pedir el siguiente (`round`). */
+  const [round, setRound] = useState(0)
+
+  /** Deja el tablero listo para cargar otro puzzle. Se llama desde los botones, no desde un efecto. */
+  function resetRound() {
     clearTimers()
     setStatus('loading')
     setFailed(false)
@@ -67,54 +107,21 @@ export default function PuzzleTrainer({ initialTheme = '', initialMode = 'rated'
     setMessage('')
     setDelta(null)
     setAnalyse(false)
-    let puzzle: Puzzle | undefined
-    try {
-      await seedPuzzleRatingIfNew()
-      const prof = await getProfile()
-      if (mode === 'review') {
-        const due = await dueCards('puzzle')
-        if (due.length) {
-          const c = due[Math.floor(Math.random() * due.length)]
-          const att = await db.puzzleAttempts.where('puzzleId').equals(c.ref).first()
-          puzzle = await findPuzzle(c.ref, att?.puzzleRating ?? prof.puzzle.rating)
-        }
-      } else {
-        // Un tema que no existe (enlace viejo o mal escrito) vuelve a Mezcla en vez de decir que no quedan.
-        if (theme && !(await loadPuzzleIndex()).themes[theme]) {
-          setUnknownTheme(theme)
-          setTheme('')
-          return
-        }
-        const seen = await seenPuzzleIds()
-        for (const b of await bandsByDistance(prof.puzzle.rating)) {
-          puzzle = selectPuzzle(await loadBand(b.file), {
-            rating: prof.puzzle.rating,
-            theme: theme || undefined,
-            exclude: seen,
-          })
-          if (puzzle) break
-        }
-      }
-    } catch (e) {
-      console.error('[jaque] Puzzles:', e)
-      setRun(null)
-      setStatus('error')
-      return
-    }
-    if (!puzzle) {
-      setRun(null)
-      setStatus('empty')
-      return
-    }
-    const s = puzzleStart(puzzle)
-    // Se muestra la posición previa y se anima la jugada del rival.
-    setRun({ puzzle, fen: puzzle.fen, ply: 0, userColor: s.userColor })
-    later(() => {
-      setRun({ puzzle: puzzle!, fen: s.fen, ply: 1, lastMove: s.lastMove, userColor: s.userColor })
-      setStatus('play')
-      startedAt.current = Date.now()
-    }, 500)
-  }, [mode, theme])
+  }
+  function next() {
+    resetRound()
+    setRound((r) => r + 1)
+  }
+  function changeMode(m: Mode) {
+    if (m === mode) return
+    resetRound()
+    setMode(m)
+  }
+  function changeTheme(t: string) {
+    if (t === theme) return
+    resetRound()
+    setTheme(t)
+  }
 
   const loadThemes = useCallback(() => {
     loadPuzzleIndex().then(
@@ -128,9 +135,35 @@ export default function PuzzleTrainer({ initialTheme = '', initialMode = 'rated'
   }, [loadThemes, refreshStats])
 
   useEffect(() => {
-    next()
-    return clearTimers
-  }, [next])
+    let live = true
+    void pickPuzzle(mode, theme).then((r) => {
+      if (!live) return
+      if (r.kind === 'unknownTheme') {
+        // Un tema que no existe (enlace viejo o mal escrito) vuelve a Mezcla en vez de decir que no quedan.
+        setUnknownTheme(theme)
+        setTheme('')
+        return
+      }
+      if (r.kind !== 'puzzle') {
+        setRun(null)
+        setStatus(r.kind)
+        return
+      }
+      const { puzzle } = r
+      const s = puzzleStart(puzzle)
+      // Se muestra la posición previa y se anima la jugada del rival.
+      setRun({ puzzle, fen: puzzle.fen, ply: 0, userColor: s.userColor })
+      later(() => {
+        setRun({ puzzle, fen: s.fen, ply: 1, lastMove: s.lastMove, userColor: s.userColor })
+        setStatus('play')
+        startedAt.current = Date.now()
+      }, 500)
+    })
+    return () => {
+      live = false
+      clearTimers()
+    }
+  }, [mode, theme, round])
 
   /** `gaveUp`: ver la solución sin haber jugado nada; cuenta como fallo pero no da XP ni racha. */
   async function finish(solved: boolean, gaveUp = false) {
@@ -299,7 +332,7 @@ export default function PuzzleTrainer({ initialTheme = '', initialMode = 'rated'
             </>
           )}
           {status === 'empty' && (
-            <button className="btn" onClick={() => setMode('rated')}>
+            <button className="btn" onClick={() => changeMode('rated')}>
               Volver a entrenar
             </button>
           )}
@@ -326,10 +359,10 @@ export default function PuzzleTrainer({ initialTheme = '', initialMode = 'rated'
         </div>
 
         <div className="flex flex-wrap gap-2" role="group" aria-label="Modo">
-          <button className="chip" aria-pressed={mode === 'rated'} onClick={() => setMode('rated')}>
+          <button className="chip" aria-pressed={mode === 'rated'} onClick={() => changeMode('rated')}>
             Con rating
           </button>
-          <button className="chip" aria-pressed={mode === 'review'} onClick={() => setMode('review')}>
+          <button className="chip" aria-pressed={mode === 'review'} onClick={() => changeMode('review')}>
             Repaso ({dueCount})
           </button>
         </div>
@@ -337,7 +370,7 @@ export default function PuzzleTrainer({ initialTheme = '', initialMode = 'rated'
         {mode === 'rated' && (
           <label className="block text-sm">
             <span className="text-gray-400">Tema</span>
-            <select className="input mt-1 w-full" value={theme} onChange={(e) => setTheme(e.target.value)}>
+            <select className="input mt-1 w-full" value={theme} onChange={(e) => changeTheme(e.target.value)}>
               <option value="">Mezcla</option>
               {themes.map(([t, n]) => (
                 <option key={t} value={t}>

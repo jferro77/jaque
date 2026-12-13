@@ -30,7 +30,7 @@ export async function loadStrength(): Promise<Strength | null> {
 
 /**
  * Nivel actual: el elegido por el usuario; si no, el que sale de sus partidas reales (cuentas de
- * Lichess/Chess.com y partidas analizadas); si no, el del test de colocación; si no, el del rating de
+ * Lichess/Chess.com y partidas analizadas); si no, el de la prueba de nivel; si no, el del rating de
  * puzzles (Iniciación mientras sea provisional).
  */
 export async function currentLevel(): Promise<{ level: (typeof LEVELS)[number]; source: LevelSource; strength: Strength | null }> {
@@ -46,7 +46,7 @@ export async function currentLevel(): Promise<{ level: (typeof LEVELS)[number]; 
 export const SOURCE_TEXT: Record<LevelSource, string> = {
   elegido: 'elegido por ti',
   partidas: 'según tus partidas',
-  test: 'según tu test de colocación',
+  test: 'según tu prueba de nivel',
   puzzles: 'según tu rating de puzzles',
 }
 

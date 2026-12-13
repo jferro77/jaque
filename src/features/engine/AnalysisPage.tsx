@@ -5,6 +5,7 @@ import EvalPanel from './EvalPanel'
 import Icon from '../../ui/Icon'
 import { moveToUci, playUci } from '../../lib/chess'
 import { decimal } from '../../lib/format'
+import { navArrow } from '../../lib/keys'
 import { sanToSpanish } from '../../lib/openings'
 import { winProb, type Score } from '../../lib/review'
 
@@ -69,9 +70,8 @@ export default function AnalysisPage() {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.target instanceof HTMLTextAreaElement || e.target instanceof HTMLInputElement) return
-      if (e.key === 'ArrowLeft') setAt((n) => Math.max(0, n - 1))
-      if (e.key === 'ArrowRight') setAt((n) => Math.min(history.length - 1, n + 1))
+      const d = navArrow(e)
+      if (d) setAt((n) => Math.max(0, Math.min(history.length - 1, n + d)))
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)

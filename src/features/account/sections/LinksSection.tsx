@@ -6,6 +6,7 @@ import type { Strength } from '../../../lib/strength'
 import { loadStrength } from '../../plan/level'
 import { REVIEWS_EVENT } from '../../review/analysisQueue'
 import { friendlyError } from '../../../lib/format'
+import { readJson } from '../../../lib/storage'
 import UsernameForm from '../UsernameForm'
 import { SYNCED_EVENT } from '../syncStore'
 import { box, btn } from './styles'
@@ -70,7 +71,7 @@ export default function LinksSection() {
     handled.current = true
     const params = new URLSearchParams(location.search)
     replaceRoute({ name: 'account' })
-    const saved = JSON.parse(sessionStorage.getItem(OAUTH_KEY) ?? 'null') as { state: string; verifier: string } | null
+    const saved = readJson<{ state: string; verifier: string }>(sessionStorage, OAUTH_KEY)
     sessionStorage.removeItem(OAUTH_KEY)
     const code = params.get('code')
     void Promise.resolve().then(() =>

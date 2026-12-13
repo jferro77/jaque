@@ -23,6 +23,9 @@ export function PrivacyLink({ onClick, label = 'Política de privacidad' }: { on
   )
 }
 
+/** «1.0.0+2026-12-13» (vite.config.ts): la misma que llevan los informes de errores. */
+const [VERSION, BUILT] = __APP_VERSION__.split('+')
+
 const CREDITS: { name: string; what: string; license: string; url: string }[] = [
   { name: 'Stockfish', what: 'motor de análisis', license: 'GPL-3.0', url: 'https://github.com/official-stockfish/Stockfish' },
   { name: 'Chessground', what: 'tablero', license: 'GPL-3.0', url: 'https://github.com/lichess-org/chessground' },
@@ -75,6 +78,10 @@ export default function AboutSection({ onPrivacy }: { onPrivacy: () => void }) {
           </li>
         ))}
       </ul>
+      <p className="text-xs text-gray-400">
+        Jaque {VERSION}
+        {BUILT && ` · compilada el ${BUILT}`}
+      </p>
     </section>
   )
 }

@@ -16,6 +16,14 @@ type Status = 'loading' | 'play' | 'checking' | 'solved' | 'failed' | 'empty' | 
 
 const neg = (s: Score): Score => ({ cp: s.cp !== undefined ? -s.cp : undefined, mate: s.mate !== undefined ? -s.mate : undefined })
 
+/** Errores de una partida (en orden) o los que tocan repasar; null si la partida ya no está. */
+async function loadMistakes(gameId: string | undefined): Promise<MistakePuzzle[] | null> {
+  if (gameId && !(await db.games.get(gameId))) return null
+  if (gameId) return db.mistakes.where('gameId').equals(gameId).sortBy('ply')
+  const due = await dueCards('mistake')
+  return (await db.mistakes.bulkGet(due.map((c) => c.ref))).filter((x): x is MistakePuzzle => !!x)
+}
+
 /**
  * "Reintentar errores": tus errores graves y oportunidades perdidas como puzzles con repaso FSRS.
  * Vale la mejor jugada o cualquier otra que el motor considere casi igual de buena.
@@ -39,18 +47,6 @@ export default function MistakeTrainer({
   const [started, setStarted] = useState(0)
   const [, setTick] = useState(0)
 
-  const load = useCallback(async () => {
-    let list: MistakePuzzle[]
-    if (gameId && !(await db.games.get(gameId))) return null
-    if (gameId) list = await db.mistakes.where('gameId').equals(gameId).sortBy('ply')
-    else {
-      const due = await dueCards('mistake')
-      list = (await db.mistakes.bulkGet(due.map((c) => c.ref))).filter((x): x is MistakePuzzle => !!x)
-    }
-    setQueue(list)
-    return list
-  }, [gameId])
-
   const start = useCallback((x: MistakePuzzle | undefined) => {
     setHint(false)
     setMsg('')
@@ -66,17 +62,30 @@ export default function MistakeTrainer({
     setStarted(Date.now())
   }, [])
 
-  const reload = useCallback(() => {
+  /** Sube al pulsar «Reintentar»: vuelve a cargar la lista. */
+  const [attempt, setAttempt] = useState(0)
+  function reload() {
     setStatus('loading')
-    load().then(
-      (l) => (l ? start(l[0]) : setStatus('missing')),
+    setAttempt((n) => n + 1)
+  }
+  useEffect(() => {
+    let live = true
+    loadMistakes(gameId).then(
+      (list) => {
+        if (!live) return
+        if (!list) return setStatus('missing')
+        setQueue(list)
+        start(list[0])
+      },
       (e) => {
         console.error('[jaque] No se pudieron cargar los errores', e)
-        setStatus('error')
+        if (live) setStatus('error')
       },
     )
-  }, [load, start])
-  useEffect(reload, [reload])
+    return () => {
+      live = false
+    }
+  }, [gameId, attempt, start])
 
   /** `gaveUp`: ver la solución sin intentarlo; va al repaso pero no da XP ni racha. */
   async function finish(correct: boolean, gaveUp = false) {

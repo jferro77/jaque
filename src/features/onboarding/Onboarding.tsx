@@ -238,6 +238,8 @@ function OptionCard(p: { selected: boolean; onSelect: () => void; title: string;
     <button
       role="radio"
       aria-checked={p.selected}
+      aria-label={`${p.title}, ${p.meta}`}
+      aria-description={p.text}
       onClick={p.onSelect}
       className={`flex w-full items-start gap-3 rounded-[14px] border-2 p-4 text-left transition-colors ${p.selected ? 'border-brand bg-brand-soft' : 'border-gray-700 bg-gray-800 hover:border-gray-600'}`}
     >

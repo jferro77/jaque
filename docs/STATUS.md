@@ -683,3 +683,28 @@ No hecho o pendiente:
 - `plan/PlacementSolver.tsx` duplica `PuzzleSolver` (`puzzles/` no se podía tocar): unificar al fusionar.
 - Sin comprobar en navegador: respuestas dentro de la prueba de nivel (fallo, reanudar), aviso al salir de una lección a medias, Inicio a 800 px tras los últimos cambios, inicio de sesión OAuth de Lichess y botón de Google.
 - Posibles conflictos al fusionar en `LessonViewer.tsx` y `lib/review.ts`.
+
+## Revisión crítica — fallos pequeños y de dibujo (2026-12-13)
+Hecho:
+- **Mascota** redibujada: caballo de ajedrez azul marino con peana sobre melocotón, sonrisa en `happy` (`ui/Mascot.tsx`).
+- **Icono pequeño** (`assets/logo/icon-small.svg`, solo el caballo): logo de la interfaz y favicon; `make-icons.ts` lo genera.
+  Los iconos de la PWA y de Android no cambian.
+- Icono de **Aperturas** = árbol de jugadas. **Menú «Más»** con fichas de color, tirador, botón de cerrar y «Más» marcado.
+- Móvil: pestañas de Partidas en rejilla 2×2; en Puzzles «Contrarreloj y más» pasa a «Retos» y caben. Botones de una línea
+  («Puzzle del día», «Buscar nuevas», Play de la revisión; este último desde `index.css`, por `aria-label`).
+- Puzzles: ficha con rey en «Juegan las…» (`ui/KingChip.tsx`), etiqueta «provisional» en el rating y texto de la pista.
+- **Avisos** de XP/logros en cola, de uno en uno, arriba y por encima de las ventanas (4,5 s por logro; tocar pasa al siguiente).
+- Radios de nivel y objetivo con nombre accesible (sin `aria-pressed`; el estilo usa `aria-checked`).
+- **JS inicial** (con las claves de Supabase) 1 023 → 983 KB: Introducción, Lecciones, Cuenta y Retos con `React.lazy`.
+- **Lint**: quedan 4 avisos, todos en los tres ficheros de puzzles/errores que cambiaba otra sesión.
+- 135 tests; build OK. Probado en el navegador (móvil 375 px y 1280 px, claro y oscuro).
+
+«An unknown error occurred when fetching the script» (sin cambios de código):
+- Con `vite preview` el service worker se registra y activa sin errores. En la web publicada, dentro del navegador interno
+  de Claude, falla el registro de cualquier script (también de uno inexistente), así que parece cosa de ese navegador.
+  Falta confirmarlo en Chrome normal.
+
+Pendiente:
+- Supabase es lo que más pesa del JS inicial (~220 KB); cargarlo perezoso toca el arranque de la sesión y la vuelta del
+  enlace mágico, que no se pueden probar aquí.
+- La tarjeta «Trae tus partidas» se sale unos píxeles por la derecha a 375 px (`ConnectAccounts.tsx`).

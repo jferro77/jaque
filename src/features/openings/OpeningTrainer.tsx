@@ -62,7 +62,7 @@ export default function OpeningTrainer({ onChooseRepertoire }: { onChooseReperto
   }
 
   useEffect(() => {
-    reload()
+    void Promise.resolve().then(reload)
   }, [])
 
   if (session)

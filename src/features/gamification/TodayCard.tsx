@@ -92,15 +92,15 @@ export default function TodayCard({ nav }: { nav: GamiNav }) {
         </button>
       </div>
       <div className="grid grid-cols-3 gap-2 xl:flex xl:justify-end">
-        <button className="btn min-h-11 flex-col px-2 text-[13px] sm:flex-row sm:px-4 sm:text-sm bg-white text-[#1d2459] hover:bg-white/90" onClick={nav.onDaily}>
+        <button className="btn min-h-11 flex-col whitespace-nowrap px-1 text-xs min-[400px]:text-[13px] sm:flex-row sm:px-4 sm:text-sm bg-white text-[#1d2459] hover:bg-white/90" onClick={nav.onDaily}>
           {g.dailyDone ? <Icon name="check" size={18} /> : <Icon name="puzzles" size={18} />}
           Puzzle del día
         </button>
-        <button className="btn min-h-11 flex-col px-2 text-[13px] sm:flex-row sm:px-4 sm:text-sm bg-white/14 text-white hover:bg-white/22" onClick={() => nav.onRun('rush3')}>
+        <button className="btn min-h-11 flex-col whitespace-nowrap px-1 text-xs min-[400px]:text-[13px] sm:flex-row sm:px-4 sm:text-sm bg-white/14 text-white hover:bg-white/22" onClick={() => nav.onRun('rush3')}>
           <Icon name="clock" size={18} />
           Contrarreloj
         </button>
-        <button className="btn min-h-11 flex-col px-2 text-[13px] sm:flex-row sm:px-4 sm:text-sm bg-white/14 text-white hover:bg-white/22" onClick={() => nav.onRun('streak')}>
+        <button className="btn min-h-11 flex-col whitespace-nowrap px-1 text-xs min-[400px]:text-[13px] sm:flex-row sm:px-4 sm:text-sm bg-white/14 text-white hover:bg-white/22" onClick={() => nav.onRun('streak')}>
           <Icon name="diamond" size={18} />
           Sin fallos
         </button>

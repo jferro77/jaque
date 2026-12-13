@@ -1,42 +1,50 @@
-/** Mascota de Jaque: un caballito de ajedrez simpático que parpadea. `mood` cambia la boca. */
+import { useId } from 'react'
+
+/** Silueta del caballo (cabeza y cuello), mirando a la izquierda. */
+const HORSE =
+  'M19 49C19 43.500 22 40 27 36.500C24.500 36.500 22 37.500 19.500 39.500C16 42 11.500 41 10 37C8.800 33.800 10 31 12.500 28.500C15.500 25 18 20.500 22 17L23.500 7.500L29.500 12.500L34 6.500L37 13.500C45.500 17 49.500 25 49 33C48.600 40 45.500 43 45 49Z'
+
+/** Mascota de Jaque: el caballo de ajedrez del icono, con su peana. Parpadea y `mood` cambia la boca. */
 export default function Mascot({ size = 48, mood = 'happy', className = '' }: { size?: number; mood?: 'happy' | 'wow' | 'calm'; className?: string }) {
+  const bg = useId()
   return (
     <svg viewBox="0 0 64 64" width={size} height={size} className={`shrink-0 ${className}`} aria-hidden="true">
       <defs>
-        <radialGradient id="mascot-shine" cx="0.3" cy="0.25" r="0.8">
-          <stop offset="0" stopColor="#fff" stopOpacity="0.35" />
-          <stop offset="0.6" stopColor="#fff" stopOpacity="0" />
-        </radialGradient>
-        <clipPath id="mascot-clip">
-          <circle cx="32" cy="32" r="31" />
-        </clipPath>
+        <linearGradient id={bg} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#f6d0aa" />
+          <stop offset="1" stopColor="#e3a46d" />
+        </linearGradient>
       </defs>
-      <circle cx="32" cy="32" r="31" fill="var(--color-brand)" />
-      <circle cx="32" cy="32" r="31" fill="url(#mascot-shine)" />
-      <g clipPath="url(#mascot-clip)">
-        {/* Cabeza y cuello */}
-        <path d="M22 64C21 52 22 45 25 40C20 41 15 40 12 38C9 36 8 32 10 29C13 23 17 18 22 15L25 6L30 12C37 12 44 17 46 26C48 34 48 48 48 64Z" fill="#fff8ef" />
-        {/* Hocico */}
-        <path d="M10 29C8 32 9 36 12 38C15 40 19 41 25 40C22 38 17 37 14 34C12 32 11 30 10 29Z" fill="#f1d9bf" />
-        {/* Crin */}
-        <path d="M30 11C36 9 43 13 46 19C50 21 50 27 48 30C52 34 51 40 49 43C52 47 51 52 48 56C50 58 50 62 48 64H46C46 50 46 34 44 26C42 19 37 14 30 13Z" fill="#ff8a3d" />
-        <path d="M27 9C29 7 32 7 34 9L31 13Z" fill="#ffb347" />
+      <circle cx="32" cy="32" r="31" fill={`url(#${bg})`} />
+      <g stroke="#0f1a2e" strokeWidth="2" strokeLinejoin="round">
+        <path d={HORSE} fill="#22375f" />
+        {/* Peana */}
+        <rect x="17" y="47.500" width="30" height="5.500" rx="2.500" fill="#2c4673" />
+        <rect x="13.500" y="53" width="37" height="6" rx="3" fill="#22375f" />
       </g>
-      {/* Ollar */}
-      <ellipse cx="12.3" cy="31.5" rx="1.2" ry="1.5" fill="#5a3a2a" />
+      {/* Crin y brillos */}
+      <g fill="none" strokeLinecap="round">
+        <path d="M37 16.500C43 20 45.800 26 45.500 33C45.200 38 43 41 42.200 45" stroke="#2fd6c8" strokeWidth="2.800" />
+        <path d="M18 55.500h20" stroke="#6f8fc4" strokeWidth="1.400" />
+      </g>
       {/* Ojo */}
       <g className="mascot-eye">
-        <ellipse cx="27" cy="22.5" rx="3.6" ry="4.2" fill="#1b1f33" />
-        <circle cx="28.3" cy="21" r="1.4" fill="#fff" />
+        <ellipse cx="27" cy="22.500" rx="4.300" ry="4.800" fill="#fff" />
+        <circle cx="26.200" cy="23.200" r="2.600" fill="#0f1a2e" />
+        <circle cx="27.200" cy="22" r="1" fill="#fff" />
       </g>
+      {/* Ollar */}
+      <circle cx="13.800" cy="31.500" r="1.200" fill="#0f1a2e" />
       {/* Boca */}
       {mood === 'wow' ? (
-        <ellipse cx="16.5" cy="37" rx="1.8" ry="2" fill="#5a3a2a" />
+        <ellipse cx="17" cy="36" rx="2.800" ry="3" fill="#fff" />
+      ) : mood === 'happy' ? (
+        <path d="M12 34.500C15 39.500 20.500 38.500 23 33.500C19.500 35.500 15.500 36 12 34.500Z" fill="#fff" />
       ) : (
-        <path d={mood === 'happy' ? 'M13 36.2c1.8 1.6 4.2 1.9 6.4 0.9' : 'M13.5 36.8h5'} stroke="#5a3a2a" strokeWidth="1.6" fill="none" strokeLinecap="round" />
+        <path d="M13 36c3 1.800 6.500 1.300 9-1" stroke="#fff" strokeWidth="1.700" fill="none" strokeLinecap="round" />
       )}
       {/* Mejilla */}
-      <ellipse cx="24.5" cy="30.5" rx="2.8" ry="1.8" fill="#ff9a8a" opacity="0.65" />
+      <ellipse cx="29.500" cy="31" rx="3.200" ry="2" fill="#ff8f80" opacity="0.8" />
     </svg>
   )
 }

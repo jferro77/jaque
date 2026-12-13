@@ -1,14 +1,12 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
-import AccountPage, { isLichessCallback } from './features/account/AccountPage'
+import { isLichessCallback, startGamesRefresh } from './features/account/links'
 import { startSync, useSyncState } from './features/account/syncStore'
-import LessonViewer, { LessonList } from './features/lessons/LessonViewer'
 import PuzzleTrainer from './features/puzzles/PuzzleTrainer'
 import DailyPlan from './features/plan/DailyPlan'
 import { currentLevel } from './features/plan/level'
 import RepertoireChooser from './features/plan/RepertoireChooser'
 import DailyPuzzle from './features/gamification/DailyPuzzle'
 import { GO_EVENT, startReminders } from './features/gamification/notify'
-import PuzzleRun from './features/gamification/PuzzleRun'
 import Toasts from './features/gamification/Toasts'
 import TodayCard, { HeaderBadge } from './features/gamification/TodayCard'
 import type { PlanTask } from './lib/plan'
@@ -16,8 +14,6 @@ import { isRouteState, replaceRoute, urlFor, viewFromSearch, type RouteState, ty
 import { exitApp, onBackButton } from './lib/native'
 import Icon, { type IconName } from './ui/Icon'
 import Logo from './ui/Logo'
-import Onboarding from './features/onboarding/Onboarding'
-import { startGamesRefresh } from './features/account/links'
 import LevelCard from './features/home/LevelCard'
 import RecentGames from './features/home/RecentGames'
 import CoachGreeting from './features/home/CoachGreeting'
@@ -35,6 +31,11 @@ const PlayVsEngine = lazy(() => import('./features/review/PlayVsEngine'))
 const ReviewPage = lazy(() => import('./features/review/ReviewPage'))
 const ProgressPage = lazy(() => import('./features/gamification/ProgressPage'))
 const AchievementsPage = lazy(() => import('./features/gamification/AchievementsPage'))
+const AccountPage = lazy(() => import('./features/account/AccountPage'))
+const LessonViewer = lazy(() => import('./features/lessons/LessonViewer'))
+const LessonList = lazy(() => import('./features/lessons/LessonViewer').then((m) => ({ default: m.LessonList })))
+const PuzzleRun = lazy(() => import('./features/gamification/PuzzleRun'))
+const Onboarding = lazy(() => import('./features/onboarding/Onboarding'))
 
 const TABS: { name: View['name']; label: string; icon: IconName; primary?: boolean; hint: string }[] = [
   { name: 'home', label: 'Inicio', icon: 'home', primary: true, hint: 'Tu día y tus partidas' },
@@ -47,6 +48,15 @@ const TABS: { name: View['name']; label: string; icon: IconName; primary?: boole
   { name: 'achievements', label: 'Logros', icon: 'trophy', hint: 'Tu colección de medallas' },
   { name: 'account', label: 'Cuenta', icon: 'account', hint: 'Sesión, cuentas y ajustes' },
 ]
+
+/** Color de la ficha de cada sección en el menú «Más» del móvil. */
+const SHEET_COLORS: Partial<Record<View['name'], string>> = {
+  openings: 'bg-[#1f9d63]',
+  analysis: 'bg-[#7b4fd6]',
+  progress: 'bg-[#f2691d]',
+  achievements: 'bg-[#d99a06]',
+  account: 'bg-[#2f7fd6]',
+}
 
 /** Pestaña a la que pertenece cada vista (para marcarla como actual). */
 function tabOf(v: View['name']): View['name'] {
@@ -91,7 +101,7 @@ const routeIdx = () => (isRouteState(history.state) ? history.state.idx : 0)
 const PUZZLE_MODES: { label: string; view: View }[] = [
   { label: 'Entrenar', view: { name: 'puzzles' } },
   { label: 'Puzzle del día', view: { name: 'daily' } },
-  { label: 'Contrarreloj y más', view: { name: 'run' } },
+  { label: 'Retos', view: { name: 'run' } },
 ]
 
 function SyncStatus() {
@@ -198,30 +208,41 @@ export default function App() {
   if (!onboarded)
     return (
       <>
-        <Onboarding
-          onDone={(next) => {
-            setOnboarded(true)
-            setLevelVersion((v) => v + 1)
-            go(next === 'placement' ? { name: 'placement' } : { name: 'home' })
-          }}
-        />
+        <Suspense fallback={null}>
+          <Onboarding
+            onDone={(next) => {
+              setOnboarded(true)
+              setLevelVersion((v) => v + 1)
+              go(next === 'placement' ? { name: 'placement' } : { name: 'home' })
+            }}
+          />
+        </Suspense>
         <Toasts />
         <SuccessDialog />
       </>
     )
 
   const navButton = (t: (typeof TABS)[number], variant: 'side' | 'bottom' | 'sheet') => {
-    const active = current === t.name
+    // Con «Más» abierto, la barra inferior marca solo «Más».
+    const active = current === t.name && !(variant === 'bottom' && moreOpen)
     const cls =
       variant === 'side'
         ? `flex w-full items-center gap-3 rounded-[10px] px-3 py-2.5 text-[15px] font-medium transition-colors ${active ? 'bg-brand-soft text-brand-strong' : 'text-gray-300 hover:bg-gray-700 hover:text-gray-100'}`
         : variant === 'bottom'
           ? `flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 text-[11px] font-semibold ${active ? 'text-brand' : 'text-gray-400'}`
-          : `flex items-center gap-3 rounded-[12px] bg-gray-900 p-4 text-left font-semibold ${active ? 'ring-2 ring-brand' : ''}`
+          : `flex items-center gap-3 rounded-[14px] border-2 bg-gray-900 p-3 text-left font-extrabold ${active ? 'border-brand' : 'border-gray-700'}`
     return (
       <button key={t.name} className={cls} aria-current={active ? 'page' : undefined} onClick={() => go({ name: t.name } as View)}>
-        <span className={variant === 'bottom' && active ? 'rounded-full bg-brand-soft px-4 py-1' : variant === 'bottom' ? 'px-4 py-1' : ''}>
-          <Icon name={t.icon} size={variant === 'side' ? 20 : 22} />
+        <span
+          className={
+            variant === 'bottom'
+              ? `px-4 py-1 ${active ? 'rounded-full bg-brand-soft' : ''}`
+              : variant === 'sheet'
+                ? `grid h-11 w-11 shrink-0 place-items-center rounded-[12px] text-white ${SHEET_COLORS[t.name]}`
+                : ''
+          }
+        >
+          <Icon name={t.icon} size={variant === 'side' ? 20 : variant === 'sheet' ? 24 : 22} />
         </span>
         {variant === 'sheet' ? (
           <span>
@@ -234,7 +255,7 @@ export default function App() {
       </button>
     )
   }
-  const secondaryActive = TABS.some((t) => !t.primary && t.name === current)
+  const moreActive = moreOpen || TABS.some((t) => !t.primary && t.name === current)
 
   return (
     <div className="min-h-dvh lg:grid lg:grid-cols-[248px_minmax(0,1fr)]">
@@ -298,9 +319,9 @@ export default function App() {
           </div>
         )}
         {puzzleArea && (
-          <div className="-mx-4 mb-4 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:px-0" role="group" aria-label="Modos de puzzles">
+          <div className="mb-4 flex flex-wrap gap-2" role="group" aria-label="Modos de puzzles">
             {PUZZLE_MODES.map((m) => (
-              <button key={m.label} className="chip shrink-0" aria-pressed={m.view.name === view.name} onClick={() => go(m.view)}>
+              <button key={m.label} className="chip" aria-pressed={m.view.name === view.name} onClick={() => go(m.view)}>
                 {m.label}
               </button>
             ))}
@@ -381,12 +402,12 @@ export default function App() {
       >
         {TABS.filter((t) => t.primary).map((t) => navButton(t, 'bottom'))}
         <button
-          className={`flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 text-[11px] font-semibold ${secondaryActive ? 'text-brand' : 'text-gray-400'}`}
+          className={`flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 text-[11px] font-semibold ${moreActive ? 'text-brand' : 'text-gray-400'}`}
           aria-expanded={moreOpen}
           aria-controls="more-sheet"
           onClick={() => setMoreOpen(!moreOpen)}
         >
-          <span className={`px-4 py-1 ${secondaryActive ? 'rounded-full bg-brand-soft' : ''}`}>
+          <span className={`px-4 py-1 ${moreActive ? 'rounded-full bg-brand-soft' : ''}`}>
             <Icon name="more" size={22} />
           </span>
           Más
@@ -399,9 +420,20 @@ export default function App() {
             id="more-sheet"
             role="dialog"
             aria-label="Más secciones"
-            className="absolute inset-x-0 bottom-0 grid grid-cols-2 gap-2 rounded-t-[20px] bg-gray-800 p-4 pb-[calc(5rem+env(safe-area-inset-bottom))] animate-rise"
+            className="absolute inset-x-0 bottom-0 grid grid-cols-2 gap-2 rounded-t-[20px] bg-gray-800 px-4 pt-2 pb-[calc(5rem+env(safe-area-inset-bottom))] animate-rise"
             onClick={(e) => e.stopPropagation()}
           >
+            <div className="relative col-span-2 flex min-h-10 items-center justify-center">
+              <span className="absolute top-0 h-1.5 w-11 rounded-full bg-gray-600" aria-hidden="true" />
+              <span className="mr-auto pt-2 text-lg font-black">Más</span>
+              <button
+                className="mt-2 grid h-9 w-9 place-items-center rounded-full bg-gray-700"
+                onClick={() => setMoreOpen(false)}
+                aria-label="Cerrar"
+              >
+                <Icon name="close" size={18} />
+              </button>
+            </div>
             {TABS.filter((t) => !t.primary).map((t) => navButton(t, 'sheet'))}
           </div>
         </div>

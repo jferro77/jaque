@@ -38,7 +38,7 @@ export default function ScoutView({ rival, site, onOpenGame }: { rival?: string;
 
   // Si llega un rival desde una partida, se busca directamente.
   useEffect(() => {
-    if (rival) search(rival, site ?? 'lichess')
+    if (rival) void Promise.resolve().then(() => search(rival, site ?? 'lichess'))
   }, [rival, site, search])
 
   const r = data?.report

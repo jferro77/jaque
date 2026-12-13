@@ -51,7 +51,7 @@ export default function TodayCard({ nav }: { nav: GamiNav }) {
   return (
     <section
       aria-label="Hoy"
-      className="grid gap-5 overflow-hidden rounded-[20px] bg-brand-field p-5 text-white sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:p-6"
+      className="grid gap-5 overflow-hidden rounded-[20px] bg-brand-field p-5 text-white sm:p-6 xl:grid-cols-[minmax(0,1fr)_auto] xl:items-center"
     >
       <div className="flex items-center justify-between gap-3 sm:justify-start sm:gap-5">
         <button className="flex items-center gap-3 rounded-[12px] text-left" onClick={nav.onProgress} aria-label={`Racha: ${s.current} ${s.current === 1 ? 'día' : 'días'}. Ver progreso`}>
@@ -91,7 +91,7 @@ export default function TodayCard({ nav }: { nav: GamiNav }) {
           </span>
         </button>
       </div>
-      <div className="grid grid-cols-3 gap-2 sm:flex sm:flex-wrap sm:justify-end lg:flex-nowrap">
+      <div className="grid grid-cols-3 gap-2 xl:flex xl:justify-end">
         <button className="btn min-h-11 flex-col px-2 text-[13px] sm:flex-row sm:px-4 sm:text-sm bg-white text-[#1d2459] hover:bg-white/90" onClick={nav.onDaily}>
           {g.dailyDone ? <Icon name="check" size={18} /> : <Icon name="puzzles" size={18} />}
           Puzzle del día

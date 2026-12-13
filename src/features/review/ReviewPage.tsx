@@ -19,7 +19,7 @@ import Icon from '../../ui/Icon'
 import type { ReviewTab } from '../../lib/route'
 export type { ReviewTab }
 
-/** Pestaña "Mis partidas": lista y análisis por lotes, informe y árbol de aperturas. */
+/** Pestaña "Partidas": lista y análisis por lotes, informe y árbol de aperturas. */
 export default function ReviewPage({
   tab,
   setTab,

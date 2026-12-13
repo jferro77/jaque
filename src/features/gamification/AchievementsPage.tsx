@@ -20,8 +20,17 @@ const FAMILY: Record<string, string> = {
   accuracy: 'Precisión',
   brilliant: 'Brillantes',
   upset: 'Gigantes',
-  freeze: 'Congelador',
 }
+
+/** Familias que salen de tus partidas importadas. */
+const FROM_GAMES = new Set(['games', 'accuracy', 'brilliant', 'upset'])
+
+/** Logros de una sola partida (una hazaña): se consiguen o no, sin «porcentaje». */
+const isFeat = (a: Achievement) => a.stat === 'bestUpset' || a.stat === 'bestGameAccuracy'
+const ratio = (a: Achievement, stats: Parameters<typeof progress>[1]) => (isFeat(a) && stats[a.stat] < a.goal ? 0 : progress(a, stats))
+
+/** Lo que distingue a cada medalla de su familia (7 días, 30 días…). */
+const shortGoal = (a: Achievement) => (a.goal >= 1000 ? `${a.goal / 1000}k` : String(a.goal))
 
 /** Bronce, plata, oro, platino y diamante según el escalón del logro. */
 const TIER = [
@@ -32,7 +41,8 @@ const TIER = [
   'from-[#e6c8ff] to-[#8a4fe0]',
 ]
 
-const familyOf = (a: Achievement) => a.id.replace(/-\d+$/, '')
+/** El congelador va con la racha: solo tendría una medalla suelta. */
+const familyOf = (a: Achievement) => (a.id.startsWith('freeze') ? 'streak' : a.id.replace(/-\d+$/, ''))
 const tierOf = (a: Achievement) => Number(a.id.match(/-(\d+)$/)?.[1] ?? 1) - 1
 
 function Medal({ a, at, p, size = 64 }: { a: Achievement; at?: number; p: number; size?: number }) {
@@ -47,10 +57,12 @@ function Medal({ a, at, p, size = 64 }: { a: Achievement; at?: number; p: number
         </svg>
       )}
       <span
-        className={`grid place-items-center rounded-full ${at ? `bg-gradient-to-br ${TIER[tierOf(a)] ?? TIER[0]} shadow-[inset_0_-3px_0_rgb(0_0_0/0.2),0_3px_8px_rgb(0_0_0/0.25)]` : 'bg-gray-900'}`}
+        className={`relative grid place-items-center rounded-full ${at ? `bg-gradient-to-br ${TIER[tierOf(a)] ?? TIER[0]} shadow-[inset_0_-3px_0_rgb(0_0_0/0.2),0_3px_8px_rgb(0_0_0/0.25)]` : 'bg-gray-900'}`}
         style={{ width: size * 0.78, height: size * 0.78, fontSize: size * 0.36 }}
       >
-        <span className={at ? 'drop-shadow' : 'opacity-40 grayscale'} aria-hidden="true">
+        {/* Bloqueada: se intuye el metal que tendrá, para distinguir unas de otras. */}
+        {!at && <span className={`absolute inset-0 rounded-full bg-gradient-to-br opacity-35 ${TIER[tierOf(a)] ?? TIER[0]}`} />}
+        <span className={`relative ${at ? 'drop-shadow' : 'opacity-80 grayscale-[0.6]'}`} aria-hidden="true">
           {a.icon}
         </span>
       </span>
@@ -72,7 +84,7 @@ export default function AchievementsPage() {
   const families = [...new Set(ACHIEVEMENTS.map(familyOf))]
   const recent = [...got].sort((a, b) => (g.unlocked.get(b.id) ?? 0) - (g.unlocked.get(a.id) ?? 0)).slice(0, 3)
   const next = ACHIEVEMENTS.filter((a) => !g.unlocked.has(a.id))
-    .map((a) => ({ a, p: progress(a, g.stats) }))
+    .map((a) => ({ a, p: ratio(a, g.stats) }))
     .sort((x, y) => y.p - x.p)
     .slice(0, 3)
   const shown = sel ?? next[0]?.a ?? recent[0]
@@ -100,7 +112,7 @@ export default function AchievementsPage() {
                 <button key={a.id} className="flex flex-col items-center gap-1.5 rounded-[14px] bg-white/10 p-2.5 text-center hover:bg-white/15" onClick={() => setSel(a)}>
                   <Medal a={a} p={p} size={52} />
                   <span className="line-clamp-2 text-xs font-semibold leading-tight">{a.name}</span>
-                  <span className="text-[11px] text-white/70 tabular-nums">{Math.round(p * 100)} %</span>
+                  <span className="text-[11px] text-white/70 tabular-nums">{isFeat(a) ? 'Aún no' : `${Math.round(p * 100)} %`}</span>
                 </button>
               ))}
             </div>
@@ -110,15 +122,20 @@ export default function AchievementsPage() {
 
       {shown && (
         <div className="card flex items-center gap-4 animate-rise" aria-live="polite" key={shown.id}>
-          <Medal a={shown} at={g.unlocked.get(shown.id)} p={progress(shown, g.stats)} size={72} />
+          <Medal a={shown} at={g.unlocked.get(shown.id)} p={ratio(shown, g.stats)} size={72} />
           <div className="min-w-0">
             <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">{FAMILY[familyOf(shown)]}</p>
             <p className="font-display text-xl font-bold">{shown.name}</p>
             <p className="text-gray-300">{shown.description}</p>
+            {FROM_GAMES.has(familyOf(shown)) && <p className="text-xs text-gray-500">Cuentan todas tus partidas importadas, también las anteriores a Jaque.</p>}
             <p className="mt-1 text-sm text-gray-400">
               {g.unlocked.get(shown.id)
                 ? `Conseguido el ${new Date(g.unlocked.get(shown.id)!).toLocaleDateString('es-ES')}`
-                : `${Math.min(g.stats[shown.stat], shown.goal).toLocaleString('es-ES')} / ${shown.goal.toLocaleString('es-ES')}`}
+                : isFeat(shown)
+                  ? g.stats[shown.stat] > 0
+                    ? `Aún no. Tu récord: ${shown.stat === 'bestUpset' ? `+${g.stats[shown.stat]} puntos` : `${g.stats[shown.stat]} %`}`
+                    : 'Aún no'
+                  : `${Math.min(g.stats[shown.stat], shown.goal).toLocaleString('es-ES')} / ${shown.goal.toLocaleString('es-ES')}`}
             </p>
           </div>
         </div>
@@ -136,18 +153,21 @@ export default function AchievementsPage() {
                   {have}/{list.length}
                 </span>
               </div>
-              <div className="flex flex-wrap gap-3">
+              <div className="flex flex-wrap items-start gap-3">
                 {list.map((a) => (
                   <button
                     key={a.id}
-                    className={`rounded-full transition-transform active:scale-95 ${shown?.id === a.id ? 'ring-2 ring-brand ring-offset-2 ring-offset-gray-800' : ''}`}
+                    className={`rounded-[16px] p-0.5 transition-transform active:scale-95 ${shown?.id === a.id ? 'ring-2 ring-brand' : ''}`}
                     onClick={() => {
                       setSel(a)
                       window.scrollTo({ top: 0, behavior: 'smooth' })
                     }}
                     aria-label={`${a.name}${g.unlocked.has(a.id) ? ' (conseguido)' : ''}`}
                   >
-                    <Medal a={a} at={g.unlocked.get(a.id)} p={progress(a, g.stats)} size={56} />
+                    <Medal a={a} at={g.unlocked.get(a.id)} p={ratio(a, g.stats)} size={56} />
+                    <span className="block text-center text-[11px] font-bold text-gray-400 tabular-nums" aria-hidden="true">
+                      {a.stat === 'freezesUsed' ? 'hielo' : shortGoal(a)}
+                    </span>
                   </button>
                 ))}
               </div>

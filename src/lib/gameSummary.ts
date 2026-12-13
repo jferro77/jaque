@@ -1,3 +1,4 @@
+import { percent } from './format.ts'
 import { outcomeOf } from './highlights.ts'
 import { PHASE_NAMES, type GameReview, type MoveReview, type Phase } from './review.ts'
 import type { ImportedGame } from './types.ts'
@@ -47,7 +48,7 @@ export function summarizeGame(game: ImportedGame, review: GameReview, toSpanish:
       return { p, n: ms.length, acc: ms.length ? ms.reduce((a, m) => a + m.accuracy, 0) / ms.length : 0 }
     })
     .filter((x) => x.n >= 3)
-  const sentences: string[] = [`Jugaste con un ${acc.toFixed(1)} % de precisión.`]
+  const sentences: string[] = [`Jugaste con un ${percent(acc)} de precisión.`]
   if (phases.length >= 2) {
     const sorted = [...phases].sort((a, b) => b.acc - a.acc)
     const top = sorted[0]

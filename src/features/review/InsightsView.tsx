@@ -2,6 +2,7 @@ import Board from '../board/Board'
 import curriculum from '../../content/curriculum.json'
 import { LESSONS } from '../../content/lessons'
 import { PILLAR_NAMES, SKILL_NAMES, THEME_LABELS, type Bucket, type Report, type SkillId } from '../../lib/insights'
+import { decimal, percent } from '../../lib/format'
 import { sanToSpanish } from '../../lib/openings'
 import { themeName } from '../../lib/puzzles'
 import { PHASE_NAMES } from '../../lib/review'
@@ -26,7 +27,7 @@ export default function InsightsView({ report: r, level, nav }: { report: Report
         <Card title="Tus habilidades">
           <Radar skills={r.skills} />
           <p className="mt-1 text-center text-xs text-gray-400">
-            {r.games} partidas · precisión media {r.accuracy.toFixed(1)} % · {pct(r.score)} de los puntos
+            {r.games} partidas · precisión media {percent(r.accuracy)} · {pct(r.score)} de los puntos
           </p>
         </Card>
         <Card title="En qué fallas">
@@ -88,7 +89,7 @@ export default function InsightsView({ report: r, level, nav }: { report: Report
                   <td className="text-left">{PHASE_NAMES[p.phase]}</td>
                   <td>{p.moves}</td>
                   <td>{p.moves ? `${Math.round(p.accuracy)} %` : '—'}</td>
-                  <td>{p.moves ? p.errorRate.toFixed(1) : '—'}</td>
+                  <td>{p.moves ? decimal(p.errorRate) : '—'}</td>
                 </tr>
               ))}
             </tbody>
@@ -159,7 +160,7 @@ export default function InsightsView({ report: r, level, nav }: { report: Report
         <Card title="Récords">
           <ul className="space-y-1 text-sm">
             {r.records.bestAccuracy && (
-              <Rec label="Tu mejor partida (precisión)" value={`${r.records.bestAccuracy.accuracy.toFixed(1)} %`} onClick={() => nav.onOpenGame(r.records.bestAccuracy!.gameId)} />
+              <Rec label="Tu mejor partida (precisión)" value={percent(r.records.bestAccuracy.accuracy)} onClick={() => nav.onOpenGame(r.records.bestAccuracy!.gameId)} />
             )}
             {r.records.mostBrilliants && (
               <Rec label="Más brillantes en una partida" value={String(r.records.mostBrilliants.count)} onClick={() => nav.onOpenGame(r.records.mostBrilliants!.gameId)} />

@@ -30,6 +30,7 @@ export function setThemePref(pref: ThemePref) {
 
 export function initTheme() {
   applyTheme()
+  document.documentElement.dataset.board = getBoardTheme()
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => applyTheme())
 }
 
@@ -41,4 +42,19 @@ export function useThemePref(): ThemePref {
     return () => window.removeEventListener(EVENT, on)
   }, [])
   return pref
+}
+
+// ---------- Colores del tablero ----------
+
+export type BoardTheme = 'slate' | 'wood' | 'sea'
+const BOARD_KEY = 'jaque:board'
+
+export function getBoardTheme(): BoardTheme {
+  const v = localStorage.getItem(BOARD_KEY)
+  return v === 'wood' || v === 'sea' ? v : 'slate'
+}
+
+export function setBoardTheme(t: BoardTheme) {
+  localStorage.setItem(BOARD_KEY, t)
+  document.documentElement.dataset.board = t
 }

@@ -74,6 +74,7 @@ export function lichessRatings(perfs: Record<string, { rating?: number; games?: 
 /** Cuenta pública de Lichess (sin token): sirve para refrescar los ratings de una cuenta ya conectada. */
 export async function lichessPublicAccount(username: string, now = Date.now()): Promise<LinkedAccount> {
   const res = await fetch(`${LICHESS}/api/user/${encodeURIComponent(username)}`)
+  if (res.status === 404) throw new Error('Ese usuario no existe en Lichess.')
   if (!res.ok) throw new Error(`No se pudo leer la cuenta de Lichess (${res.status}).`)
   const acc = await res.json()
   return { id: 'lichess', username: acc.username ?? username, ratings: lichessRatings(acc.perfs ?? {}), updatedAt: now }

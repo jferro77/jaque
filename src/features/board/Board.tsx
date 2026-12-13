@@ -5,6 +5,7 @@ import type { Api } from 'chessground/api'
 import type { DrawShape } from 'chessground/draw'
 import type { Key } from 'chessground/types'
 import { isPromotion, legalDests, turnColor, type Color } from '../../lib/chess'
+import { moveSound } from '../../ui/sound'
 
 export interface BoardProps {
   fen: string
@@ -83,6 +84,15 @@ export default function Board(props: BoardProps) {
       drawable: { autoShapes: shapes },
     })
   })
+
+  // Suena cada jugada nueva (no al abrir la posición).
+  const previous = useRef(fen)
+  useEffect(() => {
+    const before = previous.current
+    previous.current = fen
+    const pieces = (f: string) => f.split(' ')[0].replace(/[^a-z]/gi, '').length
+    if (before !== fen && lastMove) moveSound(pieces(fen) < pieces(before))
+  }, [fen, lastMove])
 
   const color = fen.split(' ')[1] === 'w' ? 'w' : 'b'
   return (

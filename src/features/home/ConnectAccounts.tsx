@@ -1,19 +1,25 @@
 import { useState } from 'react'
 import Icon from '../../ui/Icon'
-import { connectChesscom, startLichessConnect } from '../account/links'
+import { connectChesscom, connectLichessUser, startLichessConnect } from '../account/links'
 
 /** Conectar Lichess o Chess.com en un paso, desde Inicio. */
 export default function ConnectAccounts({ compact = false }: { compact?: boolean }) {
   const [user, setUser] = useState('')
+  const [liUser, setLiUser] = useState('')
   const [busy, setBusy] = useState<'lichess' | 'chesscom' | null>(null)
   const [error, setError] = useState<string | null>(null)
 
-  const cc = async () => {
-    setBusy('chesscom')
+  const connect = async (site: 'lichess' | 'chesscom') => {
+    setBusy(site)
     setError(null)
     try {
-      await connectChesscom(user)
-      setUser('')
+      if (site === 'chesscom') {
+        await connectChesscom(user)
+        setUser('')
+      } else {
+        await connectLichessUser(liUser)
+        setLiUser('')
+      }
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e))
     } finally {
@@ -31,12 +37,12 @@ export default function ConnectAccounts({ compact = false }: { compact?: boolean
           </p>
         </div>
       )}
-      <div className="grid gap-2 sm:grid-cols-2">
+      <div className="grid gap-2 xl:grid-cols-2">
         <form
           className="flex gap-2"
           onSubmit={(e) => {
             e.preventDefault()
-            cc()
+            connect('chesscom')
           }}
         >
           <input
@@ -53,18 +59,31 @@ export default function ConnectAccounts({ compact = false }: { compact?: boolean
             {busy === 'chesscom' ? 'Conectando…' : 'Conectar'}
           </button>
         </form>
-        <button
-          className="btn w-full"
-          disabled={!!busy}
-          onClick={() => {
-            setBusy('lichess')
-            startLichessConnect()
+        <form
+          className="flex gap-2"
+          onSubmit={(e) => {
+            e.preventDefault()
+            connect('lichess')
           }}
         >
-          <Icon name="link" size={18} />
-          {busy === 'lichess' ? 'Abriendo Lichess…' : 'Conectar con Lichess'}
-        </button>
+          <input
+            className="input min-w-0 flex-1"
+            required
+            placeholder="Usuario de Lichess"
+            aria-label="Usuario de Lichess"
+            autoComplete="off"
+            autoCapitalize="none"
+            value={liUser}
+            onChange={(e) => setLiUser(e.target.value)}
+          />
+          <button className="btn btn-primary shrink-0" disabled={!!busy}>
+            {busy === 'lichess' ? 'Conectando…' : 'Conectar'}
+          </button>
+        </form>
       </div>
+      <button className="flex items-center gap-1.5 text-sm font-semibold text-brand underline-offset-4 hover:underline" onClick={() => startLichessConnect()}>
+        <Icon name="link" size={16} /> O entrar con tu cuenta de Lichess
+      </button>
       {error && <p className="text-sm text-coral">{error}</p>}
     </div>
   )

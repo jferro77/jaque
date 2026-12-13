@@ -5,6 +5,11 @@ import { DEFAULT_GOAL, GOALS } from '../../lib/xp'
 import { LinksBox } from '../account/AccountPage'
 import { getGoal, setGoal } from '../gamification/store'
 import RepertoireChooser from '../plan/RepertoireChooser'
+import { currentLevel, loadStrength } from '../plan/level'
+import { GAMES_EVENT } from '../account/links'
+import { REVIEWS_EVENT } from '../review/analysisQueue'
+import type { Strength } from '../../lib/strength'
+import Footer from './Footer'
 import Board from '../board/Board'
 import Icon from '../../ui/Icon'
 import Logo from '../../ui/Logo'
@@ -34,7 +39,7 @@ const GOAL_TEXT: Record<number, string> = {
 }
 
 /** Primer arranque: nivel (o test), cuentas de Lichess/Chess.com, repertorio y objetivo diario. */
-export default function Onboarding({ level, onDone }: { level: number; onDone: (next: 'home' | 'placement') => void }) {
+export default function Onboarding({ onDone }: { onDone: (next: 'home' | 'placement') => void }) {
   const [step, setStepState] = useState<Step>(savedStep)
   const [chosenLevel, setChosenLevelState] = useState<number | 'test' | null>(() => (localStorage.getItem(TEST_KEY) ? 'test' : null))
   const setChosenLevel = (l: number | 'test') => {
@@ -43,6 +48,9 @@ export default function Onboarding({ level, onDone }: { level: number; onDone: (
     setChosenLevelState(l)
   }
   const [goal, setGoalState] = useState(DEFAULT_GOAL)
+  const [strength, setStrength] = useState<Strength | null>(null)
+  /** Nivel con el que abre el repertorio: el elegido o, si no, el de las partidas conectadas. */
+  const [repLevel, setRepLevel] = useState<number | null>(null)
   const heading = useRef<HTMLHeadingElement>(null)
   const index = STEPS.indexOf(step)
 
@@ -56,13 +64,26 @@ export default function Onboarding({ level, onDone }: { level: number; onDone: (
   }, [])
   useEffect(() => {
     if (step !== 'welcome') heading.current?.focus()
+    if (step === 'repertoire') currentLevel().then((l) => setRepLevel(l.level.id))
   }, [step])
+  useEffect(() => {
+    const load = () => loadStrength().then(setStrength)
+    load()
+    window.addEventListener(GAMES_EVENT, load)
+    window.addEventListener(REVIEWS_EVENT, load)
+    return () => {
+      window.removeEventListener(GAMES_EVENT, load)
+      window.removeEventListener(REVIEWS_EVENT, load)
+    }
+  }, [])
+  /** Sin partidas que digan el nivel, la prueba es el siguiente paso; con ellas, es opcional. */
+  const needsTest = chosenLevel === 'test' && !strength?.fromGames
 
-  const finish = async () => {
+  const finish = async (next: 'home' | 'placement') => {
     await setGoal(goal)
     localStorage.setItem(KEY, 'done')
     localStorage.removeItem(TEST_KEY)
-    onDone(chosenLevel === 'test' ? 'placement' : 'home')
+    onDone(next)
   }
   const skipAll = () => {
     localStorage.setItem(KEY, 'done')
@@ -152,15 +173,15 @@ export default function Onboarding({ level, onDone }: { level: number; onDone: (
               <OptionCard
                 selected={chosenLevel === 'test'}
                 onSelect={() => setChosenLevel('test')}
-                title="No lo sé: hacer el test"
+                title="No lo sé: hacer una prueba"
                 meta="12 puzzles · 5 min"
-                text="Puzzles que se adaptan a tus respuestas y estiman tu nivel. Lo haces al terminar esta introducción."
+                text="La prueba de nivel se adapta a tus respuestas. Se hace al terminar."
               />
             </div>
             <Footer
               disabled={chosenLevel === null}
               onNext={async () => {
-                if (typeof chosenLevel === 'number') await setSetting('level', chosenLevel)
+                await setSetting('level', typeof chosenLevel === 'number' ? chosenLevel : null)
                 setStep('connect')
               }}
             />
@@ -171,17 +192,17 @@ export default function Onboarding({ level, onDone }: { level: number; onDone: (
           <>
             {title(
               'Conecta tus partidas',
-              'Opcional. Con tu usuario de Lichess o Chess.com importamos tu rating y tus partidas para sugerirte nivel y entrenar tus errores reales.',
+              'Opcional: así tu nivel y tus ejercicios salen de tus partidas reales.',
             )}
             <LinksBox />
-            <Footer onNext={() => setStep('repertoire')} nextLabel="Continuar" />
+            <Footer onNext={() => setStep('repertoire')} />
           </>
         )}
 
         {step === 'repertoire' && (
           <>
-            {title('Elige tu repertorio', 'Una apertura con blancas y una defensa contra 1.e4 y otra contra 1.d4. Todas son sanas para tu nivel.')}
-            <RepertoireChooser level={typeof chosenLevel === 'number' ? chosenLevel : level} onboarding onDone={() => setStep('goal')} />
+            {title('Elige tu repertorio', 'Una apertura con blancas y dos defensas con negras. Ya hay una marcada en cada una.')}
+            {repLevel !== null && <RepertoireChooser key={repLevel} level={repLevel} onboarding onDone={() => setStep('goal')} />}
           </>
         )}
 
@@ -200,7 +221,11 @@ export default function Onboarding({ level, onDone }: { level: number; onDone: (
                 />
               ))}
             </div>
-            <Footer onNext={finish} nextLabel={chosenLevel === 'test' ? 'Ir al test' : 'Empezar a entrenar'} />
+            <Footer
+              onNext={() => finish(needsTest ? 'placement' : 'home')}
+              label={needsTest ? 'Hacer la prueba de nivel' : 'Empezar a entrenar'}
+              secondary={chosenLevel === 'test' && !needsTest ? { label: 'Hacer la prueba de nivel (opcional)', onClick: () => finish('placement') } : undefined}
+            />
           </>
         )}
       </div>
@@ -231,15 +256,3 @@ function OptionCard(p: { selected: boolean; onSelect: () => void; title: string;
     </button>
   )
 }
-
-function Footer({ onNext, disabled, nextLabel = 'Siguiente' }: { onNext: () => void; disabled?: boolean; nextLabel?: string }) {
-  return (
-    <div className="sticky bottom-0 -mx-4 mt-6 flex justify-end border-t border-gray-700 bg-gray-900/95 px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur sm:static sm:mx-0 sm:border-0 sm:bg-transparent sm:px-0">
-      <button className="btn btn-primary min-h-12 w-full px-6 text-base sm:w-auto" disabled={disabled} onClick={onNext}>
-        {nextLabel}
-        <Icon name="arrow" size={20} />
-      </button>
-    </div>
-  )
-}
-

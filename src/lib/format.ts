@@ -29,3 +29,9 @@ export const SPEED_NAMES: Record<string, string> = {
 }
 
 export const speedName = (s: string) => SPEED_NAMES[s] ?? (s ? s[0].toUpperCase() + s.slice(1) : '')
+
+/** Número con coma decimal española: `84.55` → «84,6». */
+export const decimal = (n: number, digits = 1) => n.toFixed(digits).replace('.', ',')
+
+/** Porcentaje (el valor ya va de 0 a 100): «84,6 %». */
+export const percent = (n: number, digits = 1) => `${decimal(n, digits)} %`

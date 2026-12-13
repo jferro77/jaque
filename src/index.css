@@ -86,9 +86,21 @@
   }
 }
 
+/* Otros colores de tablero (Cuenta › Apariencia). */
+:root[data-board='wood'] {
+  --board-light: #edd6b0;
+  --board-dark: #a97a52;
+}
+:root[data-board='sea'] {
+  --board-light: #e3f0ee;
+  --board-dark: #5f9ea0;
+}
+
 @layer base {
   html {
     -webkit-tap-highlight-color: transparent;
+    /* Sin saltos de contenido cuando aparece la barra de desplazamiento. */
+    scrollbar-gutter: stable;
   }
   body {
     @apply bg-gray-900 font-sans text-gray-100 antialiased;
@@ -208,7 +220,10 @@
   display: block;
   border-radius: 6px;
   overflow: hidden;
-  box-shadow: 0 0 0 1px light-dark(rgb(20 24 40 / 0.08), rgb(255 255 255 / 0.06));
+  /* Marco y sombra: en claro las casillas claras se confundían con el fondo. */
+  box-shadow:
+    0 0 0 2px light-dark(#a9b0ca, rgb(255 255 255 / 0.1)),
+    0 6px 18px light-dark(rgb(20 24 40 / 0.16), rgb(0 0 0 / 0.35));
 }
 cg-board {
   background-color: var(--board-light);
@@ -242,13 +257,13 @@ cg-board square.premove-dest,
 cg-board square.current-premove {
   background-color: rgb(28 38 110 / 0.3);
 }
-/* Coordenadas dentro de las casillas del borde: letras abajo a la derecha de cada casilla de la primera fila y
-   números arriba a la izquierda de la primera columna, con el color de la casilla contraria (como en chess.com).
+/* Coordenadas pequeñas, pegadas a la esquina de las casillas del borde para no chocar con las piezas: letras abajo
+   a la derecha de la primera fila y números arriba a la izquierda de la primera columna.
    Los estilos de chessground las desplazan fuera del tablero (pensados para Lichess): aquí se recolocan. */
 .cg-wrap coords {
   font-family: var(--font-sans);
   font-weight: 800;
-  font-size: clamp(10px, 3.3cqw, 15px);
+  font-size: clamp(8px, 2.3cqw, 12px);
   line-height: 1;
   opacity: 1;
   z-index: 3;
@@ -265,7 +280,7 @@ cg-board square.current-premove {
 .cg-wrap coords.ranks coord {
   flex: 1 1 0;
   transform: none;
-  padding: 0.35em 0 0 0.3em;
+  padding: 1px 0 0 2px;
   text-align: left;
 }
 .cg-wrap coords.files {
@@ -278,7 +293,7 @@ cg-board square.current-premove {
 }
 .cg-wrap coords.files coord {
   flex: 1 1 0;
-  padding: 0 0.3em 0.25em 0;
+  padding: 0 2px 1px 0;
   text-align: right;
 }
 /* Casillas oscuras: a1, a3… (filas impares en la columna a) y a1, c1… (columnas impares en la fila 1). */
@@ -286,13 +301,14 @@ cg-board square.current-premove {
 .orientation-white .files coord:nth-child(odd),
 .orientation-black .ranks coord:nth-child(even),
 .orientation-black .files coord:nth-child(even) {
-  color: var(--board-light);
+  color: #fff;
+  text-shadow: 0 0 2px rgb(20 28 70 / 0.7);
 }
 .orientation-white .ranks coord:nth-child(even),
 .orientation-white .files coord:nth-child(even),
 .orientation-black .ranks coord:nth-child(odd),
 .orientation-black .files coord:nth-child(odd) {
-  color: var(--board-dark);
+  color: #2c3045;
 }
 
 /* ——— Ventana de éxito ——— */

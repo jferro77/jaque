@@ -1,11 +1,13 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Chess } from 'chess.js'
-import { LESSONS } from '../../content/lessons'
 import { optionsFor, REPERTOIRES, SLOT_COLOR, SLOT_NAMES, type RepSlot } from '../../content/repertoires'
 import { sanLineToUci } from '../../lib/chess'
 import { db, getSetting, setSetting } from '../../lib/db'
 import { LEVELS } from '../../lib/levels'
 import { lineId, sanToSpanish } from '../../lib/openings'
+import MiniBoard from '../board/MiniBoard'
+import Footer from '../onboarding/Footer'
+import Icon from '../../ui/Icon'
 
 type Choice = Partial<Record<RepSlot, string>>
 const SLOTS: RepSlot[] = ['white', 'vsE4', 'vsD4']
@@ -13,8 +15,16 @@ const SLOTS: RepSlot[] = ['white', 'vsE4', 'vsD4']
 function pretty(san: string) {
   return san
     .split(' ')
+    .slice(0, 6)
     .map((m, i) => (i % 2 === 0 ? `${i / 2 + 1}.${sanToSpanish(m)}` : sanToSpanish(m)))
     .join(' ')
+}
+
+/** Posición tras las primeras jugadas de la línea principal, para la miniatura. */
+function preview(san: string) {
+  const chess = new Chess()
+  for (const m of san.split(' ').slice(0, 8)) chess.move(m)
+  return chess.fen()
 }
 
 /** Elección de repertorio dentro de las opciones del nivel: añade las líneas al entrenador de aperturas. */
@@ -23,19 +33,32 @@ export default function RepertoireChooser({ level: initialLevel, onDone, onboard
   const [choice, setChoice] = useState<Choice>({})
   const [saved, setSaved] = useState<Choice>({})
   const [msg, setMsg] = useState('')
+  const [loaded, setLoaded] = useState(false)
 
   useEffect(() => {
     getSetting<Choice>('repertoireChoice', {}).then((c) => {
       setChoice(c)
       setSaved(c)
+      setLoaded(true)
     })
   }, [])
+
+  /** Sin elegir nada, queda marcada la primera opción de cada casilla (no se guarda un repertorio vacío). */
+  const picked = useMemo(() => {
+    const out: Choice = { ...choice }
+    for (const slot of SLOTS) {
+      const options = optionsFor(level, slot)
+      const keep = options.some((o) => o.id === choice[slot]) || (choice[slot] !== undefined && choice[slot] === saved[slot])
+      if (!keep || (onboarding && !options.some((o) => o.id === choice[slot]))) out[slot] = options[0]?.id
+    }
+    return out
+  }, [choice, saved, level, onboarding])
 
   async function save() {
     const now = Date.now()
     for (const slot of SLOTS) {
       const prev = REPERTOIRES.find((o) => o.id === saved[slot])
-      const next = REPERTOIRES.find((o) => o.id === choice[slot])
+      const next = REPERTOIRES.find((o) => o.id === picked[slot])
       const color = SLOT_COLOR[slot]
       const toUci = (san: string) => sanLineToUci(new Chess().fen(), san.split(' '))
       if (prev && prev.id !== next?.id) {
@@ -52,8 +75,9 @@ export default function RepertoireChooser({ level: initialLevel, onDone, onboard
         }
       }
     }
-    await setSetting('repertoireChoice', choice)
-    setSaved(choice)
+    await setSetting('repertoireChoice', picked)
+    setChoice(picked)
+    setSaved(picked)
     if (onboarding) return onDone()
     setMsg('Repertorio guardado: sus líneas ya están en Aperturas para aprenderlas y repasarlas, y sus lecciones en Lecciones › Aperturas.')
   }
@@ -62,7 +86,7 @@ export default function RepertoireChooser({ level: initialLevel, onDone, onboard
     <div className="space-y-4">
       <div className="flex flex-wrap items-center gap-3">
         {!onboarding && <h1 className="page-title">Tu repertorio</h1>}
-        <select className="input" value={level} onChange={(e) => setLevel(Number(e.target.value))}>
+        <select className="input" aria-label="Nivel de las opciones" value={level} onChange={(e) => setLevel(Number(e.target.value))}>
           {LEVELS.map((l) => (
             <option key={l.id} value={l.id}>
               Opciones de nivel {l.id}: {l.name}
@@ -70,39 +94,49 @@ export default function RepertoireChooser({ level: initialLevel, onDone, onboard
           ))}
         </select>
       </div>
-      <p className="text-sm text-gray-400">
-        Elige una apertura por casilla. Todas son sanas para este nivel; lo que cambia es cuál estudias, no la calidad del curso.
-      </p>
-      {SLOTS.map((slot) => (
-        <fieldset key={slot} className="card min-w-0">
-          <legend className="mb-3 font-display text-lg font-bold">{SLOT_NAMES[slot]}</legend>
-          <div className="grid gap-2 md:grid-cols-2">
-            {optionsFor(level, slot).map((o) => (
-              <label key={o.id} className={`block cursor-pointer rounded-[12px] border-2 p-3 transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-brand ${choice[slot] === o.id ? 'border-brand bg-brand-soft' : 'border-gray-700 hover:border-gray-600'}`}>
-                <input type="radio" className="mr-2 accent-[var(--color-brand)]" name={slot} checked={choice[slot] === o.id} onChange={() => setChoice({ ...choice, [slot]: o.id })} />
-                <span className="font-semibold">{o.name}</span> <span className="text-xs text-gray-400">{o.eco}</span>
-                <p className="mt-1 font-mono text-xs text-gray-300">{pretty(o.san)}</p>
-                <p className="text-sm text-gray-300">{o.idea}</p>
-                <p className="mt-1 text-xs text-gray-400">
-                  {o.lines.length} líneas
-                  {o.lessons?.length
-                    ? ` · Lecciones: ${o.lessons.map((id) => LESSONS.find((l) => l.id === id)?.title ?? id).join(' · ')}`
-                    : ''}
-                </p>
-              </label>
-            ))}
-          </div>
-        </fieldset>
-      ))}
-      <div className="flex flex-wrap gap-2">
-        <button className="btn btn-primary" onClick={save}>
-          {onboarding ? 'Guardar y seguir' : 'Guardar repertorio'}
-        </button>
-        <button className="btn" onClick={onDone}>
-          {onboarding ? 'Elegir más tarde' : 'Volver'}
-        </button>
-      </div>
-      {msg && <p className="text-green-400">{msg}</p>}
+      {loaded &&
+        SLOTS.map((slot) => (
+          <section key={slot} className="card min-w-0">
+            <h2 className="mb-3 text-lg">{SLOT_NAMES[slot]}</h2>
+            <div className="grid gap-2 md:grid-cols-2" role="radiogroup" aria-label={SLOT_NAMES[slot]}>
+              {optionsFor(level, slot).map((o) => {
+                const on = picked[slot] === o.id
+                return (
+                  <button
+                    key={o.id}
+                    role="radio"
+                    aria-checked={on}
+                    onClick={() => setChoice({ ...choice, [slot]: o.id })}
+                    className={`relative flex items-center gap-3 rounded-[14px] border-2 p-3 text-left transition-colors ${on ? 'border-brand bg-brand-soft' : 'border-gray-700 hover:border-gray-600'}`}
+                  >
+                    <MiniBoard fen={preview(o.san)} orientation={SLOT_COLOR[slot]} size={104} />
+                    <span className="min-w-0 flex-1">
+                      <span className="block pr-7 font-display font-bold leading-tight">{o.name}</span>
+                      <span className="mt-1 block font-mono text-xs text-gray-300">{pretty(o.san)}</span>
+                      <span className="mt-1 line-clamp-2 block text-sm text-gray-400">{o.idea}</span>
+                    </span>
+                    <span className={`absolute right-2 top-2 grid h-6 w-6 place-items-center rounded-full border-2 ${on ? 'border-brand bg-brand text-on-brand' : 'border-gray-500'}`} aria-hidden="true">
+                      {on && <Icon name="check" size={14} />}
+                    </span>
+                  </button>
+                )
+              })}
+            </div>
+          </section>
+        ))}
+      {onboarding ? (
+        <Footer onNext={save} disabled={!loaded} secondary={{ label: 'Elegir más tarde', onClick: onDone }} />
+      ) : (
+        <div className="flex flex-wrap gap-2">
+          <button className="btn btn-primary" onClick={save} disabled={!loaded}>
+            Guardar repertorio
+          </button>
+          <button className="btn" onClick={onDone}>
+            Volver
+          </button>
+        </div>
+      )}
+      {msg && <p className="text-ok" role="status">{msg}</p>}
     </div>
   )
 }

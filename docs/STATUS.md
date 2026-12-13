@@ -658,3 +658,15 @@ Pendiente:
 - **Play en la revisión**: botón «▶ Play» que avanza la partida sola (1,3 s por jugada) y se para en las jugadas
   brillantes, grandes, errores, oportunidades perdidas, errores graves y momentos clave, con vibración corta y el
   aviso «Momento importante» en la ficha; Play otra vez sigue. Cualquier navegación manual lo pausa.
+
+## Arreglos «importantes» de interfaz (rama claude/fallos-importantes-36be8e)
+
+Hecho: introducción (nivel real, repertorio preseleccionado con tableros, Lichess por usuario, prueba opcional, botón fijo), prueba de nivel (reanudar, muestra la jugada correcta), Inicio, revisión de partida (cabe sin desplazar, explicaciones con motivo), tableros (coordenadas, borde, temas de color, sonido), coma decimal, Lecciones, Análisis (barra, lista de jugadas, PGN/FEN), Progreso, Logros y Cuenta.
+
+No hecho o pendiente:
+- Juegos de piezas: faltan los recursos gráficos.
+- `SOURCE_TEXT` de `plan/level.ts` aún dice «test de colocación» (archivo de otra sesión; se sustituye en `DailyPlan`).
+- Logros: se siguen contando las partidas anteriores a Jaque y se explica en pantalla.
+- `plan/PlacementSolver.tsx` duplica `PuzzleSolver` (`puzzles/` no se podía tocar): unificar al fusionar.
+- Sin comprobar en navegador: respuestas dentro de la prueba de nivel (fallo, reanudar), aviso al salir de una lección a medias, Inicio a 800 px tras los últimos cambios, inicio de sesión OAuth de Lichess y botón de Google.
+- Posibles conflictos al fusionar en `LessonViewer.tsx` y `lib/review.ts`.

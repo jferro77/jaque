@@ -70,3 +70,14 @@ describe('plan diario', () => {
     expect(p.tasks.some((t) => t.kind === 'puzzles' && t.theme === 'hangingPiece')).toBe(true)
   })
 })
+
+describe('lección del día y foco', () => {
+  it('la lección propuesta tiene que ver con el foco', () => {
+    // Aunque otro pilar pese el doble, la lección sigue a la debilidad principal.
+    const settings = { ...DEFAULT_PLAN_SETTINGS, weights: { ...DEFAULT_PLAN_SETTINGS.weights, EST: 2 } }
+    const available = new Set(curriculum.map((c) => c.id))
+    const p = dailyPlan(base({ weaknesses: [hanging], settings, available }))
+    const id = p.tasks.find((t) => t.kind === 'lesson')?.lessonId
+    expect(curriculum.find((c) => c.id === id)?.themes).toContain('hangingPiece')
+  })
+})

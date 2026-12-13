@@ -39,7 +39,7 @@
     {
       "type": "explain",
       "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
-      "text": "Si juegas online, no hace falta anotar: en la pestaña Cuenta puedes conectar tu usuario de Lichess o de Chess.com y tus partidas aparecerán en 'Mis partidas'. Allí puedes recorrerlas con las flechas ← y →, ver la evaluación del motor y los momentos clave. Si juegas en un club, anota en la planilla y luego copia las jugadas."
+      "text": "Si juegas online, no hace falta anotar: en la pestaña Cuenta puedes conectar tu usuario de Lichess o de Chess.com y tus partidas aparecerán en 'Partidas'. Allí puedes recorrerlas con las flechas ← y →, ver la evaluación del motor y los momentos clave. Si juegas en un club, anota en la planilla y luego copia las jugadas."
     },
     {
       "type": "demo",

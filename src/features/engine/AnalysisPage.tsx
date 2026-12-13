@@ -1,75 +1,165 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Chess } from 'chess.js'
 import Board from '../board/Board'
 import EvalPanel from './EvalPanel'
-import { isValidFen, playUci } from '../../lib/chess'
+import Icon from '../../ui/Icon'
+import { moveToUci, playUci } from '../../lib/chess'
+import { decimal } from '../../lib/format'
 import { sanToSpanish } from '../../lib/openings'
+import { winProb, type Score } from '../../lib/review'
 
 const START = new Chess().fen()
 
-/** Tablero libre con jugadas legales y análisis de Stockfish. */
+interface Position {
+  fen: string
+  uci?: string
+  san?: string
+}
+
+/** Lee un FEN o un PGN pegado; devuelve las posiciones o null si no se entiende. */
+function parsePosition(text: string): Position[] | null {
+  const input = text.trim()
+  if (!input) return null
+  try {
+    return [{ fen: new Chess(input).fen() }]
+  } catch {
+    // No es un FEN: se prueba como PGN.
+  }
+  try {
+    const game = new Chess()
+    game.loadPgn(input)
+    const moves = game.history({ verbose: true })
+    if (!moves.length) return null
+    return [{ fen: moves[0].before }, ...moves.map((m) => ({ fen: m.after, uci: moveToUci(m), san: m.san }))]
+  } catch {
+    return null
+  }
+}
+
+/** Barra vertical: cuánto del tablero es de las blancas según el motor. */
+function EvalBar({ score, flip }: { score: Score | null; flip: boolean }) {
+  const white = score ? (score.mate === 0 ? 0.5 : winProb(score)) : 0.5
+  const text = !score ? '…' : score.mate !== undefined ? `M${Math.abs(score.mate)}` : decimal(Math.abs((score.cp ?? 0) / 100))
+  const whiteAhead = white >= 0.5
+  return (
+    <div
+      className={`relative flex w-6 shrink-0 overflow-hidden rounded-lg bg-[#2b2e3b] ring-1 ring-gray-600 ${flip ? 'flex-col' : 'flex-col-reverse'}`}
+      role="img"
+      aria-label={score ? `Ventaja de las ${whiteAhead ? 'blancas' : 'negras'}: ${text}` : 'Sin evaluación'}
+    >
+      <div className="bg-[#f5f6fa] transition-[height] duration-500" style={{ height: `${white * 100}%` }} />
+      <span className={`absolute inset-x-0 text-center text-[10px] font-bold tabular-nums ${whiteAhead !== flip ? 'bottom-1' : 'top-1'} ${whiteAhead ? 'text-[#161927]' : 'text-[#f5f6fa]'}`}>
+        {text}
+      </span>
+    </div>
+  )
+}
+
+/** Tablero libre con jugadas legales, análisis de Stockfish, lista de jugadas y carga de FEN o PGN. */
 export default function AnalysisPage() {
-  const [history, setHistory] = useState<{ fen: string; uci?: string; san?: string }[]>([{ fen: START }])
+  const [history, setHistory] = useState<Position[]>([{ fen: START }])
+  const [at, setAt] = useState(0)
   const [flip, setFlip] = useState(false)
-  const [fenInput, setFenInput] = useState('')
+  const [input, setInput] = useState('')
+  const [error, setError] = useState(false)
   const [engineOn, setEngineOn] = useState(true)
-  const cur = history[history.length - 1]
+  const [score, setScore] = useState<Score | null>(null)
+  const cur = history[at]
+  const go = (n: number) => setAt(Math.max(0, Math.min(history.length - 1, n)))
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.target instanceof HTMLTextAreaElement || e.target instanceof HTMLInputElement) return
+      if (e.key === 'ArrowLeft') setAt((n) => Math.max(0, n - 1))
+      if (e.key === 'ArrowRight') setAt((n) => Math.min(history.length - 1, n + 1))
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [history.length])
 
   function onMove(uci: string) {
     const chess = new Chess(cur.fen)
     const m = playUci(chess, uci)
-    if (m) setHistory([...history, { fen: chess.fen(), uci, san: m.san }])
+    if (!m) return
+    // Jugar desde el medio empieza una línea nueva a partir de ahí.
+    setHistory([...history.slice(0, at + 1), { fen: chess.fen(), uci, san: m.san }])
+    setAt(at + 1)
+  }
+
+  // Numeración según quién empieza (un FEN o PGN puede empezar con las negras).
+  const [, turn, , , , full] = history[0].fen.split(' ')
+  const number = (i: number) => {
+    const ply = i - 1 + (turn === 'b' ? 1 : 0)
+    const n = Number(full) + Math.floor(ply / 2)
+    return ply % 2 === 0 ? `${n}.` : i === 1 ? `${n}…` : ''
   }
 
   return (
-    <div className="grid gap-4 md:grid-cols-[minmax(0,560px)_1fr]">
-      <Board
-        fen={cur.fen}
-        orientation={flip ? 'black' : 'white'}
-        movable="both"
-        lastMove={cur.uci}
-        onMove={onMove}
-      />
-      <div className="space-y-3">
-        <div className="flex flex-wrap gap-2">
-          <button className="btn" onClick={() => history.length > 1 && setHistory(history.slice(0, -1))}>
-            Deshacer
-          </button>
-          <button className="btn" onClick={() => setHistory([{ fen: START }])}>
-            Reiniciar
-          </button>
-          <button className="btn" onClick={() => setFlip(!flip)}>
-            Girar
-          </button>
-          <button className="btn" onClick={() => setEngineOn(!engineOn)}>
-            {engineOn ? 'Apagar motor' : 'Encender motor'}
-          </button>
+    <div className="space-y-3">
+      <h1 className="page-title">Análisis</h1>
+      <div className="grid gap-4 md:grid-cols-[auto_minmax(0,1fr)] md:items-start">
+        <div className="space-y-2 md:w-[clamp(300px,calc(100dvh-245px),min(560px,55vw))]">
+          <div className="flex gap-2">
+            {engineOn && <EvalBar score={score} flip={flip} />}
+            <div className="min-w-0 flex-1">
+              <Board fen={cur.fen} orientation={flip ? 'black' : 'white'} movable="both" lastMove={cur.uci} onMove={onMove} />
+            </div>
+          </div>
+          <div className="flex gap-2">
+            <button className="btn flex-1 px-1" onClick={() => go(0)} disabled={at === 0} aria-label="Primera posición"><Icon name="first" size={20} /></button>
+            <button className="btn flex-1 px-1" onClick={() => go(at - 1)} disabled={at === 0} aria-label="Jugada anterior"><Icon name="prev" size={20} /></button>
+            <button className="btn flex-1 px-1" onClick={() => go(at + 1)} disabled={at === history.length - 1} aria-label="Jugada siguiente"><Icon name="next" size={20} /></button>
+            <button className="btn flex-1 px-1" onClick={() => go(history.length - 1)} disabled={at === history.length - 1} aria-label="Última posición"><Icon name="last" size={20} /></button>
+            <button className="btn flex-1 px-1" onClick={() => setFlip(!flip)} aria-label="Girar el tablero"><Icon name="refresh" size={20} /></button>
+          </div>
         </div>
-        {engineOn && <EvalPanel fen={cur.fen} />}
-        <p className="font-mono text-sm text-gray-300">
-          {history
-            .slice(1)
-            .map((h, i) => (i % 2 === 0 ? `${i / 2 + 1}. ` : '') + sanToSpanish(h.san!))
-            .join(' ')}
-        </p>
-        <form
-          className="flex gap-2"
-          onSubmit={(e) => {
-            e.preventDefault()
-            if (isValidFen(fenInput.trim())) {
-              setHistory([{ fen: new Chess(fenInput.trim()).fen() }])
-              setFenInput('')
-            }
-          }}
-        >
-          <input
-            className="input flex-1"
-            placeholder="Pegar FEN…"
-            value={fenInput}
-            onChange={(e) => setFenInput(e.target.value)}
-          />
-          <button className="btn">Cargar</button>
-        </form>
+
+        <div className="min-w-0 space-y-3">
+          <div className="flex flex-wrap gap-2">
+            <button
+              className="btn"
+              onClick={() => {
+                setHistory([{ fen: START }])
+                setAt(0)
+              }}
+            >
+              Reiniciar
+            </button>
+            <button className="btn" aria-pressed={engineOn} onClick={() => setEngineOn(!engineOn)}>
+              {engineOn ? 'Apagar motor' : 'Encender motor'}
+            </button>
+          </div>
+          {engineOn && <EvalPanel fen={cur.fen} onScore={setScore} />}
+          <ol className="flex max-h-44 flex-wrap content-start items-center gap-x-1 gap-y-0.5 overflow-y-auto rounded-[12px] bg-gray-800 p-2 text-sm" aria-label="Jugadas">
+            {history.length === 1 && <li className="px-1 text-gray-400">Mueve una pieza para empezar.</li>}
+            {history.slice(1).map((h, k) => (
+              <li key={k} className="flex items-center gap-1">
+                {number(k + 1) && <span className="text-gray-500">{number(k + 1)}</span>}
+                <button className={`rounded-lg px-1.5 py-0.5 font-semibold ${at === k + 1 ? 'bg-gray-600' : 'hover:bg-gray-700'}`} aria-current={at === k + 1 ? 'step' : undefined} onClick={() => go(k + 1)}>
+                  {sanToSpanish(h.san!)}
+                </button>
+              </li>
+            ))}
+          </ol>
+          <form
+            className="space-y-2"
+            onSubmit={(e) => {
+              e.preventDefault()
+              const positions = parsePosition(input)
+              setError(!positions)
+              if (!positions) return
+              setHistory(positions)
+              setAt(positions.length - 1)
+              setInput('')
+            }}
+          >
+            <textarea className="input w-full font-mono text-sm" rows={3} aria-label="Pegar PGN o FEN" placeholder="Pega aquí un PGN o un FEN…" value={input} onChange={(e) => setInput(e.target.value)} />
+            <button className="btn" disabled={!input.trim()}>
+              Cargar
+            </button>
+            {error && <p className="text-sm text-coral" role="alert">No se ha podido leer: revisa que sea un PGN o un FEN válido.</p>}
+          </form>
+        </div>
       </div>
     </div>
   )

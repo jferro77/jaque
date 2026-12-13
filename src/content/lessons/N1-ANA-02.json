@@ -51,7 +51,8 @@
         "Solo el resultado."
       ],
       "answer": 1,
-      "explanation": "El número de jugada y la idea que se te escapó. Con unas pocas partidas verás que tus errores se repiten, y sabrás qué entrenar."
+      "explanation": "El número de jugada y la idea que se te escapó. Con unas pocas partidas verás que tus errores se repiten, y sabrás qué entrenar.",
+      "why": ["Olvidarla es perder justo la lección que te ha costado la partida.", "", "El resultado no dice qué falló ni cómo evitarlo la próxima vez."]
     }
   ]
 }

@@ -1,3 +1,4 @@
+import { friendlyError } from '../../lib/format'
 import { Chess } from 'chess.js'
 import { useSyncExternalStore } from 'react'
 import { analyzeGame } from '../../lib/analyzeGame'
@@ -111,7 +112,7 @@ export async function runAnalysis(ids?: string[]) {
       window.dispatchEvent(new Event(REVIEWS_EVENT))
     }
   } catch (e) {
-    if ((e as Error).name !== 'AbortError') set({ error: (e as Error).message })
+    if ((e as Error).name !== 'AbortError') set({ error: friendlyError(e, { fallback: 'El análisis se detuvo por un error. Vuelve a intentarlo.' }) })
     eng.stop()
   } finally {
     set({ running: false, current: undefined, partial: 0 })

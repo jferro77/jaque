@@ -185,7 +185,7 @@ export default function ReviewPage({
               label={`Analizando partida ${queue.done + 1} de ${queue.total}…`}
             />
           )}
-          {queue.error && <p className="text-sm text-red-300">Error: {queue.error}</p>}
+          {queue.error && <p className="text-sm text-red-300">{queue.error}</p>}
         </div>
       )}
 

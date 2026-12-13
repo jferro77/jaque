@@ -28,6 +28,19 @@ describe('lesson', () => {
     expect(errs.some((e) => e.includes('paso 5') && e.includes('flecha'))).toBe(true)
   })
 
+  it('acepta why por opción y lo comprueba', () => {
+    const quiz = (why: unknown) => ({
+      ...example,
+      steps: [{ type: 'quiz', text: 'a', options: ['x', 'y', 'z'], answer: 1, explanation: 'b', why }],
+    })
+    expect(validateLesson(quiz(['Mira quién defiende.', '', 'Cuenta atacantes.']))).toEqual([])
+    expect(validateLesson(quiz(undefined))).toEqual([])
+    expect(validateLesson(quiz(['a', ''])).some((e) => e.includes('un texto por opción'))).toBe(true)
+    expect(validateLesson(quiz(['a', 'b', 'c'])).some((e) => e.includes('correcta'))).toBe(true)
+    expect(validateLesson(quiz(['', '', 'c'])).some((e) => e.includes('falta why[0]'))).toBe(true)
+    expect(validateLesson(quiz(['x'.repeat(121), '', 'c'])).some((e) => e.includes('120'))).toBe(true)
+  })
+
   it('extrae las posiciones del alumno', () => {
     const start = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1'
     const pos = guessUserPositions(start, ['e4', 'e5', 'Nf3'])

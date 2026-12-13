@@ -122,10 +122,12 @@ export interface StrengthPoint {
 }
 
 /**
- * Evolución del nivel en partidas: tras cada partida analizada, la media recortada de las últimas `window`
- * (desde la tercera, para no dibujar ruido). Puntos en orden cronológico.
+ * Evolución del rendimiento en partidas: tras cada partida analizada, la media recortada de las últimas `window`
+ * (desde la tercera, para no dibujar ruido). Puntos en orden cronológico. La ventana por defecto es la misma que
+ * usa `estimateStrength` (GAMES_WINDOW): así el último punto coincide con la parte «partidas» del nivel y, sin
+ * cuentas enlazadas ni puzzles fiables, con el nivel estimado.
  */
-export function strengthHistory(games: GamePerformance[], window = 10): StrengthPoint[] {
+export function strengthHistory(games: GamePerformance[], window = GAMES_WINDOW): StrengthPoint[] {
   const sorted = [...games].sort((a, b) => a.playedAt - b.playedAt)
   const out: StrengthPoint[] = []
   for (let i = 2; i < sorted.length; i++) {

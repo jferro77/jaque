@@ -21,7 +21,8 @@
       "text": "Un caballo en el centro del tablero controla 8 casillas. ¿Cuántas controla un caballo en una esquina, como a1?",
       "options": ["2", "3", "8", "4"],
       "answer": 0,
-      "explanation": "Desde a1 el caballo solo llega a b3 y c2. Por eso un caballo en la esquina o en el borde es una pieza pasiva."
+      "explanation": "Desde a1 el caballo solo llega a b3 y c2. Por eso un caballo en la esquina o en el borde es una pieza pasiva.",
+      "why": ["", "Demasiadas: dibuja los saltos en L desde a1, muchos se salen del tablero.", "Eso es en el centro; en la esquina muchos saltos caen fuera.", "Demasiadas: prueba a contar los saltos en L desde a1 uno a uno."]
     },
     {
       "type": "explain",
@@ -48,7 +49,8 @@
         "Activo: está en su casilla inicial."
       ],
       "answer": 0,
-      "explanation": "Desde f1 el alfil sale por e2 o por g2; con un peón en e2 y otro en d3, no tiene casi ninguna casilla. Mover el peón de e2 o hacer g3 le daría vida."
+      "explanation": "Desde f1 el alfil sale por e2 o por g2; con un peón en e2 y otro en d3, no tiene casi ninguna casilla. Mover el peón de e2 o hacer g3 le daría vida.",
+      "why": ["", "El valor cambia con la actividad: un alfil bloqueado rinde menos.", "Mira sus diagonales: ¿están libres o las tapan tus peones?"]
     },
     {
       "type": "explain",

@@ -73,7 +73,8 @@
     "Para enrocar largo"
    ],
    "answer": 0,
-   "explanation": "c3 apoya el avance d4: con peones en c3, d4 y e4 el blanco tendría el centro. Además el caballo negro ya no puede ir a d4."
+   "explanation": "c3 apoya el avance d4: con peones en c3, d4 y e4 el blanco tendría el centro. Además el caballo negro ya no puede ir a d4.",
+   "why": ["", "Un peón ataca en diagonal: desde c3 no llega a c5.", "La dama no tiene prisa: piensa en qué casilla central apoya este peón.", "El enroque largo necesita mover otras piezas; c3 no va de eso."]
   },
   {
    "type": "quiz",
@@ -87,6 +88,7 @@
    ],
    "answer": 3,
    "explanation": "El Giuoco Piano es lento: quien mejor coloca sus piezas gana la batalla. Mantén e5, aparta el alfil de c5 a a7 antes de que d4 lo ataque y conecta las torres.",
+   "why": ["Avanzar los peones de tu enroque debilita a tu propio rey.", "Regalar un peón sin compensación clara no es un plan sano.", "Mover tanto la dama retrasa el desarrollo de las demás piezas.", ""],
    "orientation": "black"
   },
   {
@@ -100,7 +102,8 @@
     "…Axf2+ ganando un peón"
    ],
    "answer": 2,
-   "explanation": "Con …b5 el alfil tendría que moverse y …Ca5 lo cambiaría. Por eso 8.Ab3 se juega a tiempo."
+   "explanation": "Con …b5 el alfil tendría que moverse y …Ca5 lo cambiaría. Por eso 8.Ab3 se juega a tiempo.",
+   "why": ["…Ag4 clava el caballo de f3, pero no da mate ni gana nada todavía.", "Las jugadas de peón también preparan algo: ¿qué avance apoya …a6?", "", "Tras …Axf2+ Rxf2 el negro da un alfil por un peón: mal negocio."]
   }
  ]
 }

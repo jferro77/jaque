@@ -158,6 +158,12 @@
     @apply bg-brand text-on-brand;
     --btn-shade: var(--color-brand-shade);
   }
+  /* Acción destructiva (borrar): coral */
+  .btn-danger {
+    @apply bg-coral;
+    color: light-dark(#ffffff, #2a0f09);
+    --btn-shade: light-dark(#9e2614, #c4513a);
+  }
   .btn-active {
     @apply bg-gray-100 text-gray-900 hover:bg-gray-200;
   }

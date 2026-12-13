@@ -56,7 +56,8 @@
         "Dama"
       ],
       "answer": 0,
-      "explanation": "Con dama en f8, el rey negro no estaría en jaque y no tendría ninguna casilla libre (g8, h8 y g7 las cubre la dama; g6 y h6, tu rey): ¡ahogado y tablas! Con torre, el rey negro puede ir a g7 y después le das mate con rey y torre."
+      "explanation": "Con dama en f8, el rey negro no estaría en jaque y no tendría ninguna casilla libre (g8, h8 y g7 las cubre la dama; g6 y h6, tu rey): ¡ahogado y tablas! Con torre, el rey negro puede ir a g7 y después le das mate con rey y torre.",
+      "why": ["", "La dama encierra al rey negro sin darle jaque: sería ahogado y tablas."]
     },
     {
       "type": "demo",

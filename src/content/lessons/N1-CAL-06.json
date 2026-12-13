@@ -62,7 +62,8 @@
         "Porque el rey blanco no tiene casillas: sus peones le tapan la salida y nada puede tapar ni capturar la torre."
       ],
       "answer": 2,
-      "explanation": "Es el mate del pasillo. Una jugada antes, h3 o g3 habría dado aire al rey. Abrir una salida es otra forma de parar mates que conviene preparar con tiempo."
+      "explanation": "Es el mate del pasillo. Una jugada antes, h3 o g3 habría dado aire al rey. Abrir una salida es otra forma de parar mates que conviene preparar con tiempo.",
+      "why": ["h1 también está en la primera fila: la torre la controla.", "Los peones capturan en diagonal hacia delante: f2 no llega a c1.", ""]
     },
     {
       "type": "explain",

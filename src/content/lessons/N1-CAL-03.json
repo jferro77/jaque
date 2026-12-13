@@ -45,7 +45,8 @@
         "Solo las capturas: son las que ganan material."
       ],
       "answer": 1,
-      "explanation": "Primero los jaques, porque el rival está obligado a responder y pueden llevar al mate; después las capturas; por último las amenazas."
+      "explanation": "Primero los jaques, porque el rival está obligado a responder y pueden llevar al mate; después las capturas; por último las amenazas.",
+      "why": ["El orden importa: empieza por lo que más obliga al rival.", "", "Un jaque o una amenaza pueden ganar más que una captura."]
     },
     {
       "type": "quiz",
@@ -58,7 +59,8 @@
         "Solo Dxa5."
       ],
       "answer": 0,
-      "explanation": "Las blancas amenazan Dxa5 y, sobre todo, Te8 mate. Ojo con la idea de cambiar damas con Dxc3: las blancas no recapturan, juegan Te8 mate. Lo necesario es vigilar la octava fila, por ejemplo con Dd8."
+      "explanation": "Las blancas amenazan Dxa5 y, sobre todo, Te8 mate. Ojo con la idea de cambiar damas con Dxc3: las blancas no recapturan, juegan Te8 mate. Lo necesario es vigilar la octava fila, por ejemplo con Dd8.",
+      "why": ["", "Revisa los jaques del rival: ¿puede su torre llegar a tu última fila?", "Eso existe, pero hay algo peor: mira primero los jaques del rival."]
     },
     {
       "type": "explain",

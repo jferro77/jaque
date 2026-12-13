@@ -7,6 +7,29 @@ import { levelForRating } from './levels.ts'
 const LICHESS = 'https://lichess.org'
 export const LICHESS_CLIENT_ID = 'jaque-app'
 
+// ---------- Usuario ----------
+
+/** Usuarios válidos en Lichess y Chess.com: letras, números, guion y guion bajo (2–30). */
+export const USERNAME_RE = /^[A-Za-z0-9_-]{2,30}$/
+
+/** Por qué no vale un usuario (texto para mostrar junto al campo), o `null` si es válido. */
+export function usernameProblem(raw: string): string | null {
+  const u = raw.trim()
+  if (USERNAME_RE.test(u)) return null
+  if (!u) return 'Escribe tu usuario.'
+  if (/\s/.test(u)) return 'El usuario no lleva espacios.'
+  if (u.includes('@')) return 'Es el nombre de usuario, no el correo.'
+  if (u.length < 2) return 'Demasiado corto: al menos 2 caracteres.'
+  if (u.length > 30) return 'Demasiado largo: como mucho 30 caracteres.'
+  return 'Solo letras sin tildes, números, «-» y «_».'
+}
+
+function checkUsername(raw: string): string {
+  const problem = usernameProblem(raw)
+  if (problem) throw new Error(problem)
+  return raw.trim()
+}
+
 // ---------- PKCE ----------
 
 function base64url(bytes: Uint8Array): string {
@@ -73,6 +96,7 @@ export function lichessRatings(perfs: Record<string, { rating?: number; games?: 
 
 /** Cuenta pública de Lichess (sin token): sirve para refrescar los ratings de una cuenta ya conectada. */
 export async function lichessPublicAccount(username: string, now = Date.now()): Promise<LinkedAccount> {
+  username = checkUsername(username)
   const res = await fetch(`${LICHESS}/api/user/${encodeURIComponent(username)}`)
   if (res.status === 404) throw new Error('Ese usuario no existe en Lichess.')
   if (!res.ok) throw new Error(`No se pudo leer la cuenta de Lichess (${res.status}).`)
@@ -141,6 +165,7 @@ export async function lichessGames(username: string, max = 100): Promise<Importe
 const CHESSCOM = 'https://api.chess.com/pub/player'
 
 export async function chesscomAccount(username: string, now = Date.now()): Promise<LinkedAccount> {
+  username = checkUsername(username)
   const u = encodeURIComponent(username.trim().toLowerCase())
   const res = await fetch(`${CHESSCOM}/${u}/stats`)
   if (res.status === 404) throw new Error('Ese usuario no existe en Chess.com.')

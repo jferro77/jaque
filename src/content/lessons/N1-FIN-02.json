@@ -59,7 +59,8 @@
         "Alejar las torres hacia el otro lado del tablero (por ejemplo a la columna h) y después hacer la escalera."
       ],
       "answer": 2,
-      "explanation": "Si el rey rival está cerca, puede atacar tus torres. Llévalas lejos, a la otra punta de la fila, y desde allí haz la escalera. No hace falta el rey."
+      "explanation": "Si el rey rival está cerca, puede atacar tus torres. Llévalas lejos, a la otra punta de la fila, y desde allí haz la escalera. No hace falta el rey.",
+      "why": ["Una torre al alcance del rey se pierde: protégela antes de dar jaque.", "Con dos torres tu rey no hace falta: ellas solas pueden dar mate.", ""]
     }
   ]
 }

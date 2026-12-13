@@ -3,7 +3,10 @@ import { describe, expect, it } from 'vitest'
 import { exportData, importData, clearLocalData } from './backup'
 import { gradeCard, JaqueDB, recordPuzzleAttempt } from './db'
 import {
+  chesscomAccount,
   chesscomOpeningName,
+  lichessPublicAccount,
+  usernameProblem,
   chesscomRatings,
   estimateRating,
   lichessAuthUrl,
@@ -95,5 +98,23 @@ describe('copia de seguridad', () => {
     expect((await d.cards.get('opening:x#1'))!.card.due).toBeInstanceOf(Date)
     expect(await d.puzzleAttempts.count()).toBe(1)
     await expect(importData({ app: 'otra' }, d)).rejects.toThrow()
+  })
+})
+
+describe('usernameProblem', () => {
+  it('acepta usuarios válidos', () => {
+    for (const u of ['ab', 'Carlo_Ama-91', ' hikaru ', 'x'.repeat(30)]) expect(usernameProblem(u)).toBeNull()
+  })
+  it('explica por qué no vale', () => {
+    expect(usernameProblem('')).toBe('Escribe tu usuario.')
+    expect(usernameProblem('a')).toMatch(/corto/)
+    expect(usernameProblem('x'.repeat(31))).toMatch(/largo/)
+    expect(usernameProblem('juan pérez')).toMatch(/espacios/)
+    expect(usernameProblem('yo@correo.com')).toMatch(/correo/)
+    expect(usernameProblem('peñón')).toMatch(/Solo letras/)
+  })
+  it('no llama a la API con un usuario inválido', async () => {
+    await expect(chesscomAccount('a b')).rejects.toThrow(/espacios/)
+    await expect(lichessPublicAccount('')).rejects.toThrow(/Escribe/)
   })
 })

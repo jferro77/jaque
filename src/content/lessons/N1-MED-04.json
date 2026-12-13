@@ -68,7 +68,8 @@
         "Una columna en la que solo queda un peón, del rival: tu torre puede presionarlo."
       ],
       "answer": 2,
-      "explanation": "Si en una columna no tienes peón propio pero sí hay uno del rival, la columna está semiabierta para ti: tu torre puede atacar ese peón."
+      "explanation": "Si en una columna no tienes peón propio pero sí hay uno del rival, la columna está semiabierta para ti: tu torre puede atacar ese peón.",
+      "why": ["Esa es una columna cerrada.", "Semiabierta no va de la banda, sino de los peones que quedan en ella.", ""]
     }
   ]
 }

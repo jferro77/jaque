@@ -88,7 +88,8 @@
     "4.Cxe5, gana un peón"
    ],
    "answer": 0,
-   "explanation": "Cambia el caballo y enroca: el negro ha movido dos veces la misma pieza y tienes más desarrollo. Comer en e5 es exactamente lo que espera."
+   "explanation": "Cambia el caballo y enroca: el negro ha movido dos veces la misma pieza y tienes más desarrollo. Comer en e5 es exactamente lo que espera.",
+   "why": ["", "Das jaque, pero tras …Rxf7 has cambiado tu alfil por un peón.", "La dama no puede llegar a h5: tu caballo de f3 le corta el camino.", "Ganas un peón, pero la dama negra sale con ataque doble a tu caballo y a g2."]
   }
  ]
 }

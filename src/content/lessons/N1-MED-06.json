@@ -50,7 +50,8 @@
         "Ofrecer tablas."
       ],
       "answer": 0,
-      "explanation": "La ventaja solo sirve si la conservas. Muchas partidas ganadas se pierden por no mirar las amenazas del rival."
+      "explanation": "La ventaja solo sirve si la conservas. Muchas partidas ganadas se pierden por no mirar las amenazas del rival.",
+      "why": ["", "Si pierdes la torre, la ventaja se esfuma: primero, la seguridad.", "Vas ganando: no hace falta conformarte."]
     },
     {
       "type": "quiz",
@@ -61,7 +62,8 @@
         "Cambios de peones."
       ],
       "answer": 1,
-      "explanation": "Cambia piezas y conserva peones: al final necesitarás un peón para coronar o tu torre para dar mate."
+      "explanation": "Cambia piezas y conserva peones: al final necesitarás un peón para coronar o tu torre para dar mate.",
+      "why": ["Con ventaja, cada cambio de piezas te acerca a un final ganado.", "", "Sin peones, ganar se hace mucho más difícil."]
     }
   ]
 }

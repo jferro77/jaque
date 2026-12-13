@@ -73,7 +73,8 @@
         "Cuando las piezas menores ya han salido (o para una recaptura o una amenaza concreta)."
       ],
       "answer": 2,
-      "explanation": "Primero caballos y alfiles; la dama entra después. Las excepciones son las recapturas y las jugadas que ganan algo concreto."
+      "explanation": "Primero caballos y alfiles; la dama entra después. Las excepciones son las recapturas y las jugadas que ganan algo concreto.",
+      "why": ["La dama sí juega: la cuestión es cuándo.", "Si sale tan pronto, el rival la ataca y gana tiempo sacando piezas.", ""]
     }
   ]
 }

@@ -28,7 +28,8 @@
         "Dxh7: capturar el peón de h7."
       ],
       "answer": 1,
-      "explanation": "La dama ataca el peón de e5, que nadie defiende, y además lo capturaría con jaque. Cc6 o d6 lo protegen. Capturar en h7 no es posible: la torre de h8 lo defiende."
+      "explanation": "La dama ataca el peón de e5, que nadie defiende, y además lo capturaría con jaque. Cc6 o d6 lo protegen. Capturar en h7 no es posible: la torre de h8 lo defiende.",
+      "why": ["Una dama que sale casi siempre ataca algo: mira qué peones negros quedan sin defensa.", "", "h7 está defendido por la torre de h8."]
     },
     {
       "type": "guess",

@@ -65,7 +65,8 @@
         "Para dar jaque más veces."
       ],
       "answer": 1,
-      "explanation": "A veces el rey rival está a un paso de la oposición. Una jugada de torre que mantiene el corte obliga al rival a mover, y su rey acaba frente al tuyo, listo para el mate."
+      "explanation": "A veces el rey rival está a un paso de la oposición. Una jugada de torre que mantiene el corte obliga al rival a mover, y su rey acaba frente al tuyo, listo para el mate.",
+      "why": ["En este final tu rey no corre peligro: la torre tiene otra misión.", "", "Más jaques no acercan el mate: a veces conviene no darlo."]
     }
   ]
 }

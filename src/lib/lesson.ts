@@ -3,6 +3,9 @@ import type { Lesson, LessonStep } from '../content/schema.ts'
 
 const PILLARS = ['TAC', 'CAL', 'FIN', 'EST', 'MED', 'ANA', 'APE']
 const SQUARE_SET = new Set<string>(SQUARES)
+/** Largo máximo de cada `why` de un quiz. */
+export const WHY_MAX = 120
+
 const isStr = (v: unknown): v is string => typeof v === 'string' && v.trim().length > 0
 
 /**
@@ -95,6 +98,17 @@ export function validateStep(s: LessonStep): string[] {
       else if (!Number.isInteger(s.answer) || s.answer < 0 || s.answer >= s.options.length)
         errs.push('answer fuera de rango')
       if (!isStr(s.explanation)) errs.push('falta explanation')
+      if (s.why !== undefined) {
+        if (!Array.isArray(s.why) || !Array.isArray(s.options) || s.why.length !== s.options.length)
+          errs.push('why necesita un texto por opción')
+        else
+          s.why.forEach((w, k) => {
+            if (typeof w !== 'string') errs.push(`why[${k}] no es texto`)
+            else if (k === s.answer && w.trim()) errs.push('why de la respuesta correcta debe ir vacío')
+            else if (k !== s.answer && !w.trim()) errs.push(`falta why[${k}]`)
+            else if (w.length > WHY_MAX) errs.push(`why[${k}] pasa de ${WHY_MAX} caracteres`)
+          })
+      }
       break
     default:
       errs.push(`tipo desconocido ${(s as { type: string }).type}`)

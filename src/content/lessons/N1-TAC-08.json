@@ -48,7 +48,8 @@
       "arrows": ["h5f7", "c4f7"],
       "options": ["Cf6", "g6", "Cd4"],
       "answer": 1,
-      "explanation": "g6 corta la diagonal de la dama hacia f7 y la ataca, así que tendrá que retirarse. Con Cf6 o Cd4 recibes mate en f7. De7 también defiende f7, aunque no ataca a la dama."
+      "explanation": "g6 corta la diagonal de la dama hacia f7 y la ataca, así que tendrá que retirarse. Con Cf6 o Cd4 recibes mate en f7. De7 también defiende f7, aunque no ataca a la dama.",
+      "why": ["Atacas la dama, pero no tapas su camino a f7: el mate sigue ahí.", "", "No defiende f7: la dama blanca da mate igual."]
     },
     {
       "type": "guess",

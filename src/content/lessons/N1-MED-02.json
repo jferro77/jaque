@@ -66,7 +66,8 @@
         "Un peón rival defendido por tres piezas."
       ],
       "answer": 0,
-      "explanation": "Las piezas sueltas caen con ataques dobles, y el rey sin enrocar sufre cuando se abren columnas. Busca primero esos objetivos."
+      "explanation": "Las piezas sueltas caen con ataques dobles, y el rey sin enrocar sufre cuando se abren columnas. Busca primero esos objetivos.",
+      "why": ["", "La distancia importa menos que si la pieza está defendida o no.", "Atacar lo que está muy defendido no gana nada."]
     }
   ]
 }

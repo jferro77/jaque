@@ -23,7 +23,8 @@
       "text": "¿Qué peones blancos son pasados en esta posición?",
       "options": ["Todos.", "Solo el de b5.", "Los de f2, g2 y h2."],
       "answer": 1,
-      "explanation": "Los peones del flanco de rey tienen enfrente los peones negros de f7, g7 y h7. El de b5 no tiene ningún peón negro ni en la columna b ni en las vecinas (a y c)."
+      "explanation": "Los peones del flanco de rey tienen enfrente los peones negros de f7, g7 y h7. El de b5 no tiene ningún peón negro ni en la columna b ni en las vecinas (a y c).",
+      "why": ["Los peones del flanco de rey tienen peones negros enfrente que los frenan.", "", "Esos tienen peones negros enfrente que les cortan el paso."]
     },
     {
       "type": "guess",
@@ -46,7 +47,8 @@
       "text": "¿Dónde conviene colocar tu torre para apoyar a tu peón pasado?",
       "options": ["Detrás del peón, en su misma columna.", "Delante del peón.", "En cualquier otra columna."],
       "answer": 0,
-      "explanation": "Desde atrás la torre empuja y protege al peón en todo su camino, y no estorba su avance."
+      "explanation": "Desde atrás la torre empuja y protege al peón en todo su camino, y no estorba su avance.",
+      "why": ["", "Delante, la torre le corta el paso a su propio peón.", "Desde otra columna la torre no acompaña su avance."]
     }
   ]
 }

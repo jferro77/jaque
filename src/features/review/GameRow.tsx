@@ -22,7 +22,7 @@ export default function GameRow({
   const opp = opponentOf(game)
   const me = review && mySide(game, review)
   return (
-    <button className={`relative flex w-full items-center gap-3 py-3 pl-4 pr-3 text-left transition-colors hover:bg-gray-700 sm:pr-4 ${res.tint}`} onClick={onOpen}>
+    <button className={`relative flex w-full min-w-0 items-center gap-2.5 py-3 pl-4 pr-3 text-left transition-colors hover:bg-gray-700 sm:pr-4 ${res.tint}`} onClick={onOpen}>
       <span className={`absolute inset-y-0 left-0 w-1.5 ${res.stripe}`} aria-hidden="true" />
       <span className="flex w-14 shrink-0 flex-col items-center gap-0.5">
         <span className={`grid h-10 w-10 place-items-center rounded-[12px] text-lg font-black shadow-sm ${res.badge}`} aria-hidden="true">
@@ -31,15 +31,16 @@ export default function GameRow({
         <span className={`text-[11px] font-bold uppercase tracking-wide ${res.text}`}>{res.label}</span>
       </span>
       <span className="min-w-0 flex-1">
-        <span className="flex items-center gap-1.5 font-semibold">
+        {/* El nombre manda: hasta 2 líneas; el rating va en la línea de abajo, en pequeño. */}
+        <span className="flex items-start gap-1.5 font-semibold leading-snug">
           <span
             aria-label={game.userColor === 'white' ? 'Con blancas' : 'Con negras'}
-            className={`h-3.5 w-3.5 shrink-0 rounded-full border border-gray-500 ${game.userColor === 'white' ? 'bg-white' : 'bg-gray-950'}`}
+            className={`mt-[0.2em] h-3.5 w-3.5 shrink-0 rounded-full border border-gray-500 ${game.userColor === 'white' ? 'bg-white' : 'bg-gray-950'}`}
           />
-          <span className="truncate">{opp.name}</span>
-          {opp.rating && <span className="shrink-0 text-sm font-normal text-gray-400">({opp.rating})</span>}
+          <span className="line-clamp-2 min-w-0 [overflow-wrap:anywhere]">{opp.name}</span>
         </span>
         <span className="block truncate text-xs text-gray-400">
+          {opp.rating && <span className="font-semibold text-gray-300">{opp.rating} · </span>}
           {speedName(game.speed)} · {timeAgo(game.playedAt)} · {game.source === 'lichess' ? 'Lichess' : 'Chess.com'}
           {game.opening ? ` · ${openingNameEs(game.opening)}` : ''}
         </span>

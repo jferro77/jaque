@@ -5,6 +5,7 @@ import { db } from '../../lib/db'
 import { supabase, supabaseRemote } from '../../lib/supabase'
 import { claimDevice, sync, syncErrorMessage } from '../../lib/sync'
 import { celebrate } from '../../ui/celebrate'
+import { friendlyError } from '../../lib/format'
 import { openedFromAuthRedirect } from '../../lib/supabase'
 
 /** Estado de cuenta y sincronización compartido por toda la app. */
@@ -56,7 +57,7 @@ async function doSync() {
     set({ status: 'idle', lastSync: new Date().toISOString() })
     if (r.applied > 0) window.dispatchEvent(new Event(SYNCED_EVENT))
   } catch (e) {
-    set({ status: 'error', error: syncErrorMessage(e instanceof Error ? e.message : String(e)) })
+    set({ status: 'error', error: syncErrorMessage(friendlyError(e, { fallback: 'No se pudo sincronizar. Se reintentará en un momento.' })) })
   }
 }
 

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
+import { friendlyError } from '../../lib/format'
 import { db, type ImportedGame } from '../../lib/db'
-import { chesscomGames, lichessGames } from '../../lib/external'
+import { chesscomGames, lichessGames, usernameProblem } from '../../lib/external'
 import { speedName } from '../../lib/format'
 import { sanToSpanish } from '../../lib/openings'
 import { headToHead, scoutReport, type MoveUse, type OpeningUse, type ScoutReport } from '../../lib/scout'
@@ -24,13 +25,15 @@ export default function ScoutView({ rival, site, onOpenGame }: { rival?: string;
     setBusy(true)
     setError(null)
     try {
+      const problem = usernameProblem(who)
+      if (problem) throw new Error(problem)
       const games: ImportedGame[] = s === 'lichess' ? await lichessGames(who.trim(), 100) : await chesscomGames(who.trim(), 3)
       if (!games.length) throw new Error('No hay partidas públicas recientes de ese usuario.')
       const mine = await db.games.toArray()
       setData({ who: who.trim(), site: s, report: scoutReport(games), h2h: headToHead(mine, who) })
     } catch (e) {
       setData(null)
-      setError(e instanceof Error ? e.message : String(e))
+      setError(friendlyError(e, { site: s === 'lichess' ? 'Lichess' : 'Chess.com' }))
     } finally {
       setBusy(false)
     }

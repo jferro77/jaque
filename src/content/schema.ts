@@ -71,6 +71,11 @@ export interface QuizStep extends StepBase {
   options: string[]
   answer: number
   explanation: string
+  /**
+   * Por qué falla cada opción (mismo índice que `options`; la respuesta correcta va vacía). Se muestra al
+   * elegirla mal en lugar del aviso genérico: breve (≤ 120 caracteres) y sin dar la respuesta.
+   */
+  why?: string[]
 }
 
 export type LessonStep = ExplainStep | DemoStep | GuessStep | QuizStep

@@ -49,7 +49,8 @@
         "Aceptar: cuantas menos piezas, mejor."
       ],
       "answer": 0,
-      "explanation": "El que va perdiendo quiere complicar la partida; el que va ganando quiere simplificarla. Por eso, si vas perdiendo, evita los cambios de piezas."
+      "explanation": "El que va perdiendo quiere complicar la partida; el que va ganando quiere simplificarla. Por eso, si vas perdiendo, evita los cambios de piezas.",
+      "why": ["", "Cuando vas perdiendo, cada cambio te acerca a un final perdido.", "Con menos piezas, tu desventaja pesa todavía más."]
     },
     {
       "type": "quiz",
@@ -60,7 +61,8 @@
         "Ninguno: nunca hay que cambiar."
       ],
       "answer": 1,
-      "explanation": "Cambiar piezas acerca el final. Pero si cambias todos los peones, un alfil solo no puede dar mate: conserva peones para coronar."
+      "explanation": "Cambiar piezas acerca el final. Pero si cambias todos los peones, un alfil solo no puede dar mate: conserva peones para coronar.",
+      "why": ["Sin peones es mucho más difícil ganar: no te interesa quitarlos.", "", "Con ventaja, los cambios iguales te ayudan a simplificar."]
     }
   ]
 }

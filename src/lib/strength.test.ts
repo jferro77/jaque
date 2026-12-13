@@ -62,6 +62,12 @@ describe('strengthHistory', () => {
       { at: 4, rating: 1330, games: 3 },
     ])
   })
+
+  it('sin cuentas, el último punto coincide con el nivel estimado', () => {
+    const perfs = games([1500, 1320, 1710, 1400, 1650, 1250, 1580, 1490, 1900, 1360, 1440, 1530, 1610, 1380, 1470, 1560, 1290, 1700, 1420, 1510, 1800, 1100])
+    const h = strengthHistory(perfs)
+    expect(h.at(-1)!.rating).toBe(estimateStrength({ links: [], games: perfs })!.rating)
+  })
 })
 
 describe('seedPuzzleRating', () => {

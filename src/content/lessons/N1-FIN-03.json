@@ -97,7 +97,8 @@
         "Dh1+"
       ],
       "answer": 1,
-      "explanation": "Dc7 deja al rey negro sin casillas (a7 y b7 por tu rey; b8 por la dama) y sin jaque: ahogado. Dc8 es mate, y Dh1+ es un jaque normal."
+      "explanation": "Dc7 deja al rey negro sin casillas (a7 y b7 por tu rey; b8 por la dama) y sin jaque: ahogado. Dc8 es mate, y Dh1+ es un jaque normal.",
+      "why": ["Esa da jaque y el rey no tiene escapatoria: es mate.", "", "Es jaque y el rey sale por b8: no ganas aún, pero no regalas tablas."]
     },
     {
       "type": "explain",

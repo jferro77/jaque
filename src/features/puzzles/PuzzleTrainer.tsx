@@ -301,10 +301,7 @@ export default function PuzzleTrainer({ initialTheme = '', initialMode = 'rated'
           <p className="figure text-3xl">
             {rating ? Math.round(rating.rating) : '…'}
             {rating && isProvisional(rating) && (
-              <span
-                className="ml-2 inline-block cursor-help rounded-full border-2 border-dashed border-gray-500 px-2.5 py-0.5 align-middle font-sans text-xs font-bold text-gray-400"
-                title="Rating provisional: se ajustará cuando resuelvas más puzzles."
-              >
+              <span className="ml-2 inline-block rounded-full border-2 border-dashed border-gray-500 px-2.5 py-0.5 align-middle font-sans text-xs font-bold text-gray-400">
                 provisional
               </span>
             )}
@@ -313,6 +310,10 @@ export default function PuzzleTrainer({ initialTheme = '', initialMode = 'rated'
                 {delta >= 0 ? `+${delta}` : delta}
               </span>
             )}
+          </p>
+          <p className="mt-1 text-xs text-gray-400">
+            Escala de puzzles, distinta de tu nivel en partidas.
+            {rating && isProvisional(rating) && ' Se ajusta en los primeros intentos.'}
           </p>
         </div>
 

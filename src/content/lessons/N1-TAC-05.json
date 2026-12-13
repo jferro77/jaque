@@ -64,7 +64,8 @@
         "Porque el caballo no puede ser capturado."
       ],
       "answer": 0,
-      "explanation": "El rival está obligado a resolver el jaque, así que no tiene tiempo de proteger la segunda pieza atacada."
+      "explanation": "El rival está obligado a resolver el jaque, así que no tiene tiempo de proteger la segunda pieza atacada.",
+      "why": ["", "El rey sí puede moverse: lo que no puede es ignorar el jaque.", "El caballo se puede capturar como cualquier otra pieza."]
     }
   ]
 }

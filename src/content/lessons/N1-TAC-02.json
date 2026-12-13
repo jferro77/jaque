@@ -27,7 +27,8 @@
         "No: tras Cxe5 Cxe5 las blancas entregan un caballo (3) por un peón (1)."
       ],
       "answer": 1,
-      "explanation": "El peón de e5 está defendido. Antes de capturar, cuenta: ¿cuánto gano y qué puedo perder si me recapturan?"
+      "explanation": "El peón de e5 está defendido. Antes de capturar, cuenta: ¿cuánto gano y qué puedo perder si me recapturan?",
+      "why": ["No es gratis: mira quién defiende el peón de e5.", ""]
     },
     {
       "type": "demo",
@@ -60,7 +61,8 @@
       "arrows": ["c3d5"],
       "options": ["e4", "c4", "a5", "b5"],
       "answer": 2,
-      "explanation": "En e4 y b5 la captura el caballo de c3, y en c4 el alfil de f1. En a5 ninguna pieza blanca la ataca."
+      "explanation": "En e4 y b5 la captura el caballo de c3, y en c4 el alfil de f1. En a5 ninguna pieza blanca la ataca.",
+      "why": ["En e4 la captura el caballo de c3.", "En c4 la ataca el alfil de f1.", "", "En b5 la atacan el caballo y el alfil."]
     },
     {
       "type": "guess",

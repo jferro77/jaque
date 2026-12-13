@@ -68,7 +68,7 @@ export default function LevelCard({ onPlacement }: { onPlacement: () => void }) 
         </span>
         <span className="block text-sm text-gray-400">{CONFIDENCE[s.confidence]}</span>
       </p>
-      {history.length >= 3 && <LevelChart points={history} />}
+      {history.length >= 3 && <LevelChart points={history} level={s.rating} />}
       <GoalBox rating={s.rating} goal={goal} editing={editGoal} onEdit={setEditGoal} onSave={async (g) => {
         await setSetting('ratingGoal', g)
         setGoal(g)

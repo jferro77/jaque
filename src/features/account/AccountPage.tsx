@@ -14,6 +14,9 @@ import Icon, { type IconName } from '../../ui/Icon'
 import { getBoardTheme, setBoardTheme, setThemePref, useThemePref, type BoardTheme, type ThemePref } from '../../ui/theme'
 import { moveSound, setSoundEnabled, soundEnabled } from '../../ui/sound'
 import MiniBoard from '../board/MiniBoard'
+import { friendlyError } from '../../lib/format'
+import ConfirmDialog from '../../ui/ConfirmDialog'
+import UsernameForm from './UsernameForm'
 import { deleteAccount, markLoginPending, replaceLocalWithAccount, signOut, SYNCED_EVENT, syncNow, useSyncState } from './syncStore'
 
 const box = 'card space-y-3'
@@ -156,7 +159,7 @@ function AccountBox({ onPrivacy }: { onPrivacy: () => void }) {
         email,
         options: { emailRedirectTo: authReturnUrl() },
       })
-      setMsg(error ? `Error: ${error.message}` : 'Te hemos enviado un enlace. Ábrelo en este dispositivo para entrar.')
+      setMsg(error ? friendlyError(error, { fallback: 'No se pudo enviar el enlace. Inténtalo de nuevo.' }) : 'Te hemos enviado un enlace. Ábrelo en este dispositivo para entrar.')
     }
     return (
       <section className={box}>
@@ -255,8 +258,6 @@ export function LinksBox() {
   const [games, setGames] = useState(0)
   const [busy, setBusy] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
-  const [ccUser, setCcUser] = useState('')
-  const [liUser, setLiUser] = useState('')
   const [strength, setStrength] = useState<Strength | null>(null)
   const handled = useRef(false)
 
@@ -283,13 +284,13 @@ export function LinksBox() {
     }
   }, [load])
 
-  const run = async (label: string, fn: () => Promise<void>) => {
+  const run = async (label: string, fn: () => Promise<void>, site = 'Lichess') => {
     setBusy(label)
     setError(null)
     try {
       await fn()
     } catch (e) {
-      setError(e instanceof Error ? e.message : String(e))
+      setError(friendlyError(e, { site }))
     } finally {
       setBusy(null)
       load()
@@ -297,9 +298,13 @@ export function LinksBox() {
   }
 
   const importGames = (l: LinkedAccount) =>
-    run(`games-${l.id}`, async () => {
-      await refreshLinkedGames(true)
-    })
+    run(
+      `games-${l.id}`,
+      async () => {
+        await refreshLinkedGames(true)
+      },
+      l.id === 'lichess' ? 'Lichess' : 'Chess.com',
+    )
 
   // Vuelta del OAuth de Lichess.
   useEffect(() => {
@@ -320,17 +325,19 @@ export function LinksBox() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  const connectLi = () =>
-    run('lichess', async () => {
-      await connectLichessUser(liUser)
-      setLiUser('')
-    })
-
-  const connectCc = () =>
-    run('chesscom', async () => {
-      await connectChesscom(ccUser)
-      setCcUser('')
-    })
+  // Los errores de conectar con usuario los muestra el propio campo (UsernameForm).
+  const withBusy = (label: string) => async (fn: () => Promise<void>) => {
+    setBusy(label)
+    setError(null)
+    try {
+      await fn()
+    } finally {
+      setBusy(null)
+      load()
+    }
+  }
+  const connectLi = (u: string) => withBusy('lichess')(() => connectLichessUser(u))
+  const connectCc = (u: string) => withBusy('chesscom')(() => connectChesscom(u))
 
   const unlink = (l: LinkedAccount) => run('unlink', () => unlinkAccount(l.id))
 
@@ -375,37 +382,13 @@ export function LinksBox() {
 
       {!lichess && (
         <div className="space-y-1.5">
-          <form
-            className="flex flex-wrap gap-2"
-            onSubmit={(e) => {
-              e.preventDefault()
-              connectLi()
-            }}
-          >
-            <input className={`${input} flex-1`} required placeholder="Usuario de Lichess" aria-label="Usuario de Lichess" autoCapitalize="none" autoComplete="off" value={liUser} onChange={(e) => setLiUser(e.target.value)} />
-            <button className={btn} disabled={!!busy}>
-              {busy === 'lichess' ? 'Conectando…' : 'Conectar Lichess'}
-            </button>
-          </form>
+          <UsernameForm site="lichess" busy={busy === 'lichess'} disabled={!!busy} label="Conectar Lichess" onConnect={connectLi} />
           <button className="text-sm font-semibold text-brand underline-offset-4 hover:underline" onClick={() => startLichessConnect()}>
             O entrar con tu cuenta de Lichess
           </button>
         </div>
       )}
-      {!chesscom && (
-        <form
-          className="flex flex-wrap gap-2"
-          onSubmit={(e) => {
-            e.preventDefault()
-            connectCc()
-          }}
-        >
-          <input className={`${input} flex-1`} required placeholder="Usuario de Chess.com" aria-label="Usuario de Chess.com" value={ccUser} onChange={(e) => setCcUser(e.target.value)} />
-          <button className={btn} disabled={!!busy}>
-            {busy === 'chesscom' ? 'Conectando…' : 'Conectar Chess.com'}
-          </button>
-        </form>
-      )}
+      {!chesscom && <UsernameForm site="chesscom" busy={busy === 'chesscom'} disabled={!!busy} label="Conectar Chess.com" onConnect={connectCc} />}
       {games > 0 && <p className="text-sm text-gray-400">{games} partidas importadas en este dispositivo.</p>}
       {error && <p className="text-sm text-red-400">{error}</p>}
     </section>
@@ -422,10 +405,18 @@ const RATING_NAMES: Record<string, string> = {
   puzzle: 'Puzzles',
 }
 
+type DataAsk = 'import' | 'clear' | 'delete' | null
+
 function DataBox() {
   const s = useSyncState()
   const fileRef = useRef<HTMLInputElement>(null)
   const [msg, setMsg] = useState<string | null>(null)
+  const [ask, setAsk] = useState<DataAsk>(null)
+  const [pendingFile, setPendingFile] = useState<File | null>(null)
+  const close = () => {
+    setAsk(null)
+    setPendingFile(null)
+  }
 
   const doExport = async () => {
     const data = await exportData()
@@ -437,15 +428,41 @@ function DataBox() {
     URL.revokeObjectURL(a.href)
   }
 
-  const doImport = async (file: File) => {
+  const doImport = async () => {
+    const file = pendingFile
+    close()
+    if (!file) return
     try {
-      if (!confirm('Importar añade el progreso del fichero al actual: no se borra nada y, si algo está en los dos, se queda la versión más reciente. ¿Continuar?')) return
-      await importData(JSON.parse(await file.text()))
+      let json: unknown
+      try {
+        json = JSON.parse(await file.text())
+      } catch {
+        throw new Error('El fichero no es una copia de seguridad de Jaque.')
+      }
+      await importData(json)
       setMsg('Progreso importado y fusionado con el actual.')
       window.dispatchEvent(new Event(SYNCED_EVENT))
       syncNow()
     } catch (e) {
-      setMsg(e instanceof Error ? e.message : String(e))
+      setMsg(friendlyError(e, { fallback: 'No se pudo importar el fichero.' }))
+    }
+  }
+
+  const doClear = async () => {
+    await clearLocalData()
+    close()
+    setMsg(s.user ? 'Quitado de este dispositivo. Tu cuenta lo conserva y volverá a bajar en la próxima sincronización.' : 'Datos de este dispositivo borrados.')
+    window.dispatchEvent(new Event(SYNCED_EVENT))
+  }
+
+  const doDelete = async () => {
+    try {
+      await deleteAccount()
+      close()
+      setMsg('Cuenta borrada.')
+    } catch (e) {
+      close()
+      setMsg(friendlyError(e, { fallback: 'No se pudo borrar la cuenta. Inténtalo de nuevo.' }))
     }
   }
 
@@ -454,9 +471,11 @@ function DataBox() {
       <h2 className="text-lg">Tus datos</h2>
       <div className="flex flex-wrap gap-2">
         <button className={btn} onClick={doExport}>
-          Exportar progreso (JSON)
+          <Icon name="download" size={18} />
+          Exportar progreso
         </button>
         <button className={btn} onClick={() => fileRef.current?.click()}>
+          <Icon name="upload" size={18} />
           Importar progreso
         </button>
         <input
@@ -467,40 +486,78 @@ function DataBox() {
           onChange={(e) => {
             const f = e.target.files?.[0]
             e.target.value = ''
-            if (f) doImport(f)
+            if (!f) return
+            setPendingFile(f)
+            setAsk('import')
           }}
         />
-        {!s.user && (
-          <button
-            className={btn}
-            onClick={async () => {
-              if (!confirm('Se borrará todo tu progreso de este dispositivo. No se puede deshacer. ¿Continuar?')) return
-              await clearLocalData()
-              setMsg('Datos de este dispositivo borrados.')
-              window.dispatchEvent(new Event(SYNCED_EVENT))
-            }}
-          >
-            Borrar datos de este dispositivo
-          </button>
-        )}
+        <button className={btn} onClick={() => setAsk('clear')}>
+          <Icon name="trash" size={18} />
+          Borrar datos de este dispositivo
+        </button>
         {s.user && (
-          <button
-            className="rounded-lg bg-red-800 px-3 py-1.5 text-sm hover:bg-red-700"
-            onClick={async () => {
-              if (!confirm('Se borrará tu cuenta y todo tu progreso, en la nube y en este dispositivo. No se puede deshacer. ¿Continuar?')) return
-              try {
-                await deleteAccount()
-                setMsg('Cuenta borrada.')
-              } catch (e) {
-                setMsg(e instanceof Error ? e.message : String(e))
-              }
-            }}
-          >
+          <button className="btn btn-danger" onClick={() => setAsk('delete')}>
+            <Icon name="trash" size={18} />
             Borrar cuenta
           </button>
         )}
       </div>
-      {msg && <p className="text-sm text-gray-300">{msg}</p>}
+      {msg && (
+        <p className="text-sm text-gray-300" role="status">
+          {msg}
+        </p>
+      )}
+
+      <ConfirmDialog
+        open={ask === 'import'}
+        title="¿Importar este progreso?"
+        icon="upload"
+        confirmLabel="Importar"
+        onConfirm={doImport}
+        onClose={close}
+      >
+        <p>Se suma al que ya tienes: no se borra nada. Si algo está en los dos, se queda lo más reciente.</p>
+        {pendingFile && <p className="truncate text-xs text-gray-400">{pendingFile.name}</p>}
+      </ConfirmDialog>
+
+      <ConfirmDialog
+        open={ask === 'clear'}
+        title="¿Borrar los datos de este dispositivo?"
+        destructive
+        confirmLabel={s.user ? 'Quitar de aquí' : 'Borrar'}
+        onConfirm={doClear}
+        onClose={close}
+        extra={
+          !s.user && (
+            <button className="btn w-full" onClick={doExport}>
+              <Icon name="download" size={18} />
+              Exportar antes
+            </button>
+          )
+        }
+      >
+        {s.user ? (
+          <p>Se quita de este dispositivo, pero <strong>tu cuenta lo conserva</strong>: volverá a bajar en la próxima sincronización.</p>
+        ) : (
+          <p>
+            Tu progreso solo está aquí: <strong>no se puede deshacer</strong>. Exporta una copia antes si quieres guardarlo.
+          </p>
+        )}
+      </ConfirmDialog>
+
+      <ConfirmDialog
+        open={ask === 'delete'}
+        title="¿Borrar tu cuenta?"
+        destructive
+        typeToConfirm="BORRAR"
+        confirmLabel="Borrar cuenta"
+        onConfirm={doDelete}
+        onClose={close}
+      >
+        <p>
+          Se borra tu cuenta y todo tu progreso, en la nube y en este dispositivo. <strong>No se puede deshacer.</strong>
+        </p>
+      </ConfirmDialog>
     </section>
   )
 }

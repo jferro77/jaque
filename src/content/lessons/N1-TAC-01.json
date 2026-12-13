@@ -26,7 +26,8 @@
         "Queda igualado."
       ],
       "answer": 0,
-      "explanation": "Alfil (3) + peón (1) = 4, y la torre vale 5. Has perdido un punto. A veces merece la pena por otras razones, pero en principio es un mal negocio."
+      "explanation": "Alfil (3) + peón (1) = 4, y la torre vale 5. Has perdido un punto. A veces merece la pena por otras razones, pero en principio es un mal negocio.",
+      "why": ["", "Revisa la suma: ¿alfil y peón valen más que una torre?", "Compara: la torre vale 5; alfil y peón, ¿cuánto suman?"]
     },
     {
       "type": "quiz",
@@ -38,7 +39,8 @@
         "Tu alfil por una torre del rival."
       ],
       "answer": 3,
-      "explanation": "Alfil (3) por torre (5) gana dos puntos; a esto se le llama ganar la calidad. Caballo por alfil es un cambio igualado, la dama (9) vale más que torre y caballo (8) y la torre (5) vale más que dos peones (2)."
+      "explanation": "Alfil (3) por torre (5) gana dos puntos; a esto se le llama ganar la calidad. Caballo por alfil es un cambio igualado, la dama (9) vale más que torre y caballo (8) y la torre (5) vale más que dos peones (2).",
+      "why": ["La dama vale 9; torre y caballo, 8: sales perdiendo.", "Das 5 y recibes 2: mal negocio.", "Caballo y alfil valen lo mismo: es un cambio igualado.", ""]
     },
     {
       "type": "guess",

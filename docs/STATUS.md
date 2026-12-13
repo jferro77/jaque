@@ -797,3 +797,44 @@ Pendiente:
 - El Reto de 3 minutos no se pudo jugar resolviendo de verdad desde aquí (tablero con arrastre): se probó la cola de
   `award` con dos premios simultáneos en la página y con el test unitario.
 - 404 de Cloudflare: comprobarlo tras desplegar (`/data/puzzles/r9999.json` debe dar 404, y `/?v=…` seguir abriendo la app).
+
+## Auditoría — Fase 3 (2026-12-13)
+Hecho:
+- **M-11 · Conectar cuentas**: `features/account/UsernameForm.tsx` (lo usan Inicio — `ConnectAccounts` —, Cuenta y la
+  introducción — `LinksBox` —). Valida antes de llamar a la API (`usernameProblem` en `lib/external.ts`,
+  `^[A-Za-z0-9_-]{2,30}$`; `lichessPublicAccount`/`chesscomAccount` también lo comprueban), explica el error debajo del
+  campo (espacios, correo, corto/largo, caracteres) y el botón está desactivado con el campo vacío. Errores de red →
+  «No hay conexión o Chess.com/Lichess no responde. Inténtalo de nuevo.». `friendlyError()` en `lib/format.ts` (con
+  test): pasa los mensajes propios en español, traduce red, límite de peticiones, correo no válido y JSON, y cambia el
+  resto de mensajes técnicos en inglés por uno genérico. Aplicado en Cuenta (enlace por correo, importar, borrar cuenta),
+  sync, cola de análisis y Estudio del rival (que también valida el usuario).
+- **M-12 · Cifras de nivel**: el gráfico de Inicio se titula «Rendimiento en tus partidas», con leyenda visible (media de
+  las últimas N analizadas) y, si el nivel estimado es distinto, una línea discontinua «Tu nivel ≈X (con cuentas y
+  puzzles)». `strengthHistory` usa la misma ventana que `estimateStrength` (`GAMES_WINDOW` = 20): sin cuentas ni
+  puzzles fiables, el último punto coincide con el titular (test). En Puzzles, bajo el rating: «Escala de puzzles,
+  distinta de tu nivel en partidas» (+ «Se ajusta en los primeros intentos» si es provisional).
+- **B-08 · `ui/ConfirmDialog.tsx`**: sustituye los tres `confirm()` (importar, borrar datos, borrar cuenta; no había más
+  en `src`). `role="dialog"`, `aria-modal`, foco inicial en Cancelar, Tab atrapado, Escape/tocar fuera cierran y el foco
+  vuelve al botón de origen; va por portal a `<body>` (dentro de las tarjetas, `fixed` no cubría la pantalla). Botón
+  destructivo `btn-danger` (coral); borrar la cuenta pide escribir «BORRAR». Iconos nuevos: `trash`, `download`, `upload`.
+- **B-09 · Borrar datos de este dispositivo**: ahora también con sesión. Con sesión: «se quita de aquí, tu cuenta lo
+  conserva y vuelve a bajar en la próxima sincronización». Sin sesión: «no se puede deshacer» + botón «Exportar antes».
+- **B-10 · Filas de partida**: el nombre del rival va en hasta 2 líneas (`line-clamp-2`, corta en cualquier punto) y el
+  rating pasa a la línea de abajo; a 375 px ya no se corta «CarloAmaya» y ninguna fila ni la tarjeta «Trae tus partidas»
+  se sale (scrollWidth == clientWidth).
+- **E-06 · Quiz**: campo opcional `why` en `QuizStep` (mismo índice que `options`, la correcta vacía, ≤ 120 caracteres);
+  `validateLesson` lo comprueba (test). Al fallar se muestra el `why` de esa opción en vez de «No es correcto…». Los 61
+  quiz del nivel 1 lo tienen (texto propio, sin dar la respuesta), añadido con `scripts/add-quiz-why.ts` (inserta la
+  línea sin reformatear el JSON). XP: cada quiz suma `XP.quiz` (4) acertado a la primera o la mitad si hubo fallos
+  (`quizXp`/`lessonXp` en `lib/xp.ts`, test); la lección da la base + los quiz (en la portada se ve el máximo). Los quiz
+  anteriores a una lección retomada a medias cuentan como acertados.
+- 185 tests; lint con los 4 avisos de siempre; build OK; `validate:content -- --fast`: 242/242 lecciones, 30/30
+  repertorios. Probado en el navegador (375×812 oscuro y 1280×800 claro): usuario vacío (botón desactivado), con
+  espacios y de 1 letra (error en línea), fallo de red simulado (mensaje en español), Inicio (filas y gráfico), diálogos
+  de importar y borrar datos (foco, Escape, vuelta del foco) y una lección del nivel 1 fallando un quiz.
+
+Pendiente:
+- El diálogo de borrar cuenta y el texto «con sesión» de borrar datos no se pudieron ver con sesión real (no hay login
+  desde aquí): el diálogo con «BORRAR» se probó montándolo aparte en la página.
+- No se completó ninguna lección en el navegador para no tocar tu progreso: la XP de los quiz está cubierta por tests.
+- Los `why` solo están en el nivel 1; los niveles 2–5 siguen con el aviso genérico.

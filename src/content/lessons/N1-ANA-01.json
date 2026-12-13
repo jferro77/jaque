@@ -25,7 +25,8 @@
         "Un peón captura en f7."
       ],
       "answer": 0,
-      "explanation": "A es el alfil, x indica captura, f7 es la casilla de llegada y + significa jaque."
+      "explanation": "A es el alfil, x indica captura, f7 es la casilla de llegada y + significa jaque.",
+      "why": ["", "Fíjate en la «x»: en notación indica una captura.", "La letra mayúscula del principio dice qué pieza mueve."]
     },
     {
       "type": "guess",
@@ -68,7 +69,8 @@
         "Justo después de jugarla, cuando aún recuerdas lo que pensabas, antes de mirar el motor."
       ],
       "answer": 2,
-      "explanation": "Primero repásala tú, recordando qué pensabas en cada momento; después compara con el motor. Las derrotas son las que más enseñan."
+      "explanation": "Primero repásala tú, recordando qué pensabas en cada momento; después compara con el motor. Las derrotas son las que más enseñan.",
+      "why": ["Jugar sin revisar hace que repitas los mismos errores.", "Las derrotas son las que más enseñan: no las dejes fuera.", ""]
     }
   ]
 }

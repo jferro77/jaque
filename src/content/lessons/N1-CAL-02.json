@@ -62,7 +62,8 @@
         "No: el peón recaptura y entregas la dama (9) por un caballo (3)."
       ],
       "answer": 1,
-      "explanation": "Contar atacantes no basta: también importa el valor de la pieza que captura. Si la casilla está defendida, captura solo con piezas que valgan menos o lo mismo que lo que ganas."
+      "explanation": "Contar atacantes no basta: también importa el valor de la pieza que captura. Si la casilla está defendida, captura solo con piezas que valgan menos o lo mismo que lo que ganas.",
+      "why": ["Cuenta la recaptura: ¿qué pierdes tú después?", ""]
     },
     {
       "type": "quiz",
@@ -78,7 +79,8 @@
         "Con el caballo: Cxd4."
       ],
       "answer": 0,
-      "explanation": "Captura primero con la pieza de menos valor. Tras Cxd4 cxd4, has dado un caballo (3) por un peón (1); aunque recaptures con exd4, el balance sigue en tu contra. Con exd4 cambias peón por peón sin riesgo. (En esta posición también es buena Cxe4, que gana el peón de e4.)"
+      "explanation": "Captura primero con la pieza de menos valor. Tras Cxd4 cxd4, has dado un caballo (3) por un peón (1); aunque recaptures con exd4, el balance sigue en tu contra. Con exd4 cambias peón por peón sin riesgo. (En esta posición también es buena Cxe4, que gana el peón de e4.)",
+      "why": ["", "En una serie de capturas, empieza por la pieza que menos vale."]
     },
     {
       "type": "explain",

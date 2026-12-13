@@ -60,7 +60,8 @@
       "text": "Llevas cuatro jugadas: has movido la dama tres veces y un peón de la banda. Tu rival ha sacado dos caballos, un alfil y ha avanzado un peón central. ¿Quién está mejor desarrollado?",
       "options": ["Tú: tu dama es muy activa.", "Tu rival: tiene más piezas en juego.", "Están igual: los dos han hecho cuatro jugadas."],
       "answer": 1,
-      "explanation": "Lo que cuenta es cuántas piezas participan. Mover varias veces la misma pieza no desarrolla nada nuevo; el rival tiene tres piezas activas y tú una."
+      "explanation": "Lo que cuenta es cuántas piezas participan. Mover varias veces la misma pieza no desarrolla nada nuevo; el rival tiene tres piezas activas y tú una.",
+      "why": ["Una sola pieza activa no es desarrollo: cuenta cuántas tiene cada uno en juego.", "", "Mismas jugadas no es mismo desarrollo: cuenta las piezas que han salido."]
     }
   ]
 }

@@ -48,7 +48,8 @@
       "text": "En esta posición, ¿qué jugada blanca tiene en cuenta la amenaza contra g2?",
       "options": ["Cxf7, atacando dama y torre.", "Enroque corto (O-O): el rey se pone a salvo y la torre protege la fila.", "d3, abriendo el alfil."],
       "answer": 1,
-      "explanation": "Con el enroque, g2 queda defendido por el rey y ya no hay mate. Cxf7 pierde, como acabas de ver, y d3 no defiende ni el caballo de e5 ni el peón de g2."
+      "explanation": "Con el enroque, g2 queda defendido por el rey y ya no hay mate. Cxf7 pierde, como acabas de ver, y d3 no defiende ni el caballo de e5 ni el peón de g2.",
+      "why": ["Atacas dos piezas, pero g2 sigue sin defensa: el rival come primero.", "", "Abre el alfil, pero g2 sigue sin defensa y la dama negra entra igual."]
     },
     {
       "type": "quiz",
@@ -59,7 +60,8 @@
         "¿Cuál es la mejor respuesta de mi rival después de capturar?"
       ],
       "answer": 2,
-      "explanation": "Imagina tu jugada y busca la mejor respuesta del rival: jaques, capturas y amenazas que tendrá después. Muchas 'piezas gratis' son anzuelos."
+      "explanation": "Imagina tu jugada y busca la mejor respuesta del rival: jaques, capturas y amenazas que tendrá después. Muchas 'piezas gratis' son anzuelos.",
+      "why": ["Eso no cambia la posición: lo que importa es qué hará el rival.", "Lo «gratis» puede ser un cebo: piensa en la respuesta del rival.", ""]
     }
   ]
 }

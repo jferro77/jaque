@@ -30,6 +30,8 @@ export const XP = {
   puzzleFailed: 2,
   review: 5,
   lesson: 20,
+  /** Por pregunta (quiz) de una lección acertada a la primera; si se falla antes, la mitad (ver `quizXp`). */
+  quiz: 4,
   /** Por línea de aperturas repasada (más por jugada acertada, ver `openingXp`). */
   openingLine: 3,
   mistakeSolved: 6,
@@ -37,6 +39,15 @@ export const XP = {
   daily: 20,
   placement: 30,
 } as const
+
+/** XP de un quiz: completa si se acierta a la primera, la mitad si hubo fallos. */
+export const quizXp = (firstTry: boolean) => (firstTry ? XP.quiz : XP.quiz / 2)
+
+/**
+ * XP de completar una lección: la base más la de cada quiz. `quizzes` tiene un valor por quiz de la lección
+ * (true = acertado a la primera).
+ */
+export const lessonXp = (quizzes: boolean[]) => XP.lesson + quizzes.reduce((a, first) => a + quizXp(first), 0)
 
 export const openingXp = (correctMoves: number) => XP.openingLine + correctMoves
 /** Contrarreloj: 2 XP por puzzle. Sin fallos: 3 XP por puzzle. */

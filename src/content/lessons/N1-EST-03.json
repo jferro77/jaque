@@ -49,7 +49,8 @@
         "Sí: no están en jaque."
       ],
       "answer": 0,
-      "explanation": "El rey no puede atravesar ni llegar a una casilla atacada. El alfil negro vigila f1, así que el enroque corto no es legal ahora."
+      "explanation": "El rey no puede atravesar ni llegar a una casilla atacada. El alfil negro vigila f1, así que el enroque corto no es legal ahora.",
+      "why": ["", "No basta con no estar en jaque: mira las casillas por las que pasa el rey."]
     },
     {
       "type": "quiz",
@@ -60,7 +61,8 @@
         "Mover el rey otra vez al centro."
       ],
       "answer": 1,
-      "explanation": "Cada avance de esos peones abre huecos por los que el rival puede atacar. Como mucho, un peón de h3 o g3 para dar aire al rey, en un momento tranquilo."
+      "explanation": "Cada avance de esos peones abre huecos por los que el rival puede atacar. Como mucho, un peón de h3 o g3 para dar aire al rey, en un momento tranquilo.",
+      "why": ["Avanzarlos abre huecos delante de tu propio rey.", "", "Acabas de ponerlo a salvo: volver al centro lo expone otra vez."]
     },
     {
       "type": "explain",

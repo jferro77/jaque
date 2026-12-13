@@ -9,7 +9,7 @@ import { LESSONS, loadLesson } from '../../content/lessons'
 import { LEVELS } from '../../lib/levels'
 import Icon from '../../ui/Icon'
 import Notice from '../../ui/Notice'
-import { XP } from '../../lib/xp'
+import { lessonXp, XP } from '../../lib/xp'
 import { award } from '../gamification/store'
 import type { DemoStep, GuessStep, Lesson, LessonStep, QuizStep } from '../../content/schema'
 import { CoachText, Feedback, PillarTile } from './visual'
@@ -200,6 +200,12 @@ function LessonPlayer({ lesson, onExit, onPractice }: ViewerProps & { lesson: Le
   const [leaving, setLeaving] = useState(false)
   const finished = lesson ? i >= lesson.steps.length : false
   const awarded = useRef(new Set<string>())
+  // Quiz de esta lección: ¿acertado a la primera? (solo cuenta el primer intento de cada uno).
+  const [quizFirst, setQuizFirst] = useState<Record<number, boolean>>({})
+  const quizIdx = lesson.steps.flatMap((s, k) => (s.type === 'quiz' ? [k] : []))
+  // Los quiz anteriores a una lección retomada a medias cuentan como acertados.
+  const earned = lessonXp(quizIdx.map((k) => quizFirst[k] ?? true))
+  const maxXp = lessonXp(quizIdx.map(() => true))
 
   useEffect(() => {
     if (!lesson) return
@@ -221,10 +227,10 @@ function LessonPlayer({ lesson, onExit, onPractice }: ViewerProps & { lesson: Le
       // XP solo la primera vez que se completa.
       if (finished && !p?.completedAt && !awarded.current.has(lesson.id)) {
         awarded.current.add(lesson.id)
-        award('lesson', XP.lesson, lesson.id)
+        award('lesson', earned, lesson.id)
       }
     })
-  }, [i, finished, lesson])
+  }, [i, finished, lesson, earned])
 
   if (!lesson) return <p>Lección no encontrada.</p>
   const step = lesson.steps[i]
@@ -280,7 +286,7 @@ function LessonPlayer({ lesson, onExit, onPractice }: ViewerProps & { lesson: Le
           </div>
           <div className="flex justify-center gap-3 text-sm font-semibold">
             <span className="flex items-center gap-1.5 rounded-full bg-gray-900 px-3 py-1.5"><Icon name="lessons" size={16} /> {lesson.steps.length} pasos</span>
-            <span className="rounded-full bg-gray-900 px-3 py-1.5">⭐ +{XP.lesson} XP</span>
+            <span className="rounded-full bg-gray-900 px-3 py-1.5">⭐ +{maxXp} XP</span>
           </div>
           <button className="btn btn-primary min-h-13 w-full max-w-md rounded-full text-lg" onClick={() => setStarted(true)}>
             Empezar
@@ -305,7 +311,7 @@ function LessonPlayer({ lesson, onExit, onPractice }: ViewerProps & { lesson: Le
           </div>
           <div>
             <p className="font-display text-3xl font-extrabold">¡Lección completada!</p>
-            <p className="mt-1 inline-block rounded-full bg-[#ffd25c]/20 px-3 py-1 font-bold text-[#ffd25c]">+{XP.lesson} XP</p>
+            <p className="mt-1 inline-block rounded-full bg-[#ffd25c]/20 px-3 py-1 font-bold text-[#ffd25c]">+{earned} XP</p>
           </div>
           <ul className="mx-auto grid max-w-md gap-2 text-left">
             {lesson.objectives.map((o, k) => (
@@ -333,6 +339,7 @@ function LessonPlayer({ lesson, onExit, onPractice }: ViewerProps & { lesson: Le
           key={i}
           step={step}
           onDone={() => setStepDone(true)}
+          onQuiz={(first) => setQuizFirst((q) => (i in q ? q : { ...q, [i]: first }))}
           footer={
             <div className="flex gap-2 pt-1">
               <button className="btn min-h-12 px-4" disabled={i === 0} onClick={() => (setI(i - 1), setStepDone(false))} aria-label="Paso anterior">
@@ -353,7 +360,18 @@ function LessonPlayer({ lesson, onExit, onPractice }: ViewerProps & { lesson: Le
   )
 }
 
-function StepView({ step, onDone, footer }: { step: LessonStep; onDone: () => void; footer: React.ReactNode }) {
+function StepView({
+  step,
+  onDone,
+  onQuiz,
+  footer,
+}: {
+  step: LessonStep
+  onDone: () => void
+  /** Un quiz resuelto: true si fue a la primera. */
+  onQuiz: (firstTry: boolean) => void
+  footer: React.ReactNode
+}) {
   switch (step.type) {
     case 'explain':
       return (
@@ -368,7 +386,7 @@ function StepView({ step, onDone, footer }: { step: LessonStep; onDone: () => vo
     case 'guess':
       return <Guess step={step} onDone={onDone} footer={footer} />
     case 'quiz':
-      return <Quiz step={step} onDone={onDone} footer={footer} />
+      return <Quiz step={step} onDone={onDone} onResult={onQuiz} footer={footer} />
   }
 }
 
@@ -555,8 +573,19 @@ function Guess({ step, onDone, footer }: { step: GuessStep; onDone: () => void; 
   )
 }
 
-function Quiz({ step, onDone, footer }: { step: QuizStep; onDone: () => void; footer: React.ReactNode }) {
+function Quiz({
+  step,
+  onDone,
+  onResult,
+  footer,
+}: {
+  step: QuizStep
+  onDone: () => void
+  onResult: (firstTry: boolean) => void
+  footer: React.ReactNode
+}) {
   const [picked, setPicked] = useState<number | null>(null)
+  const [missed, setMissed] = useState(false)
   const right = picked === step.answer
   return (
     <Layout
@@ -585,8 +614,9 @@ function Quiz({ step, onDone, footer }: { step: QuizStep; onDone: () => void; fo
                 setPicked(k)
                 if (k === step.answer) {
                   buzz()
+                  onResult(!missed)
                   onDone()
-                }
+                } else setMissed(true)
               }}
             >
               <span
@@ -601,7 +631,9 @@ function Quiz({ step, onDone, footer }: { step: QuizStep; onDone: () => void; fo
           )
         })}
       </div>
-      {picked !== null && <Feedback key={picked} ok={right} text={right ? step.explanation : 'No es correcto. Piénsalo otra vez.'} />}
+      {picked !== null && (
+        <Feedback key={picked} ok={right} text={right ? step.explanation : step.why?.[picked]?.trim() || 'No es correcto. Piénsalo otra vez.'} />
+      )}
       {footer}
     </Layout>
   )

@@ -24,7 +24,8 @@
         "Vuelve pronto a tu repaso; cuando lo aciertes, tardará cada vez más en reaparecer."
       ],
       "answer": 2,
-      "explanation": "Es el repaso espaciado: lo que fallas lo ves enseguida, y lo que dominas, cada vez más de tarde en tarde. Así fijas los patrones con poco tiempo al día."
+      "explanation": "Es el repaso espaciado: lo que fallas lo ves enseguida, y lo que dominas, cada vez más de tarde en tarde. Así fijas los patrones con poco tiempo al día.",
+      "why": ["Borrarlo sería quitar justo lo que más necesitas repasar.", "Lo que fallas no desaparece: el repaso está para traerlo de vuelta.", ""]
     },
     {
       "type": "guess",
@@ -46,7 +47,8 @@
         "Porque son más fáciles que los puzzles normales."
       ],
       "answer": 1,
-      "explanation": "Tus errores muestran tus puntos ciegos. Repasarlos hasta dominarlos hace que no los repitas en la siguiente partida."
+      "explanation": "Tus errores muestran tus puntos ciegos. Repasarlos hasta dominarlos hace que no los repitas en la siguiente partida.",
+      "why": ["Los puzzles al azar no apuntan a tus fallos concretos.", "", "No son más fáciles: suelen ser los que más te cuestan."]
     },
     {
       "type": "explain",

@@ -65,7 +65,8 @@
     "6.Dd4, que se expone"
    ],
    "answer": 1,
-   "explanation": "6.Ad3 desarrolla y defiende el peón. Después vendrá el enroque; la posición es abierta y cómoda."
+   "explanation": "6.Ad3 desarrolla y defiende el peón. Después vendrá el enroque; la posición es abierta y cómoda.",
+   "why": ["Así dejas caer el peón de e4 sin nada a cambio.", "", "f3 defiende, pero debilita a tu rey y le quita la casilla a tu caballo.", "Una dama en el centro tan pronto es blanco fácil de las piezas negras."]
   }
  ]
 }

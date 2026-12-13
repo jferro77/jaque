@@ -73,12 +73,12 @@
    "options": [
     "…Dc7",
     "…Ag6, y si Cxg6, …hxg6 con la columna h abierta",
-    "…Ae4 perdiendo una pieza",
+    "…g6, para darle una casilla de retirada al alfil",
     "Dejar que lo capture en f5 y retomar con el peón de e6"
    ],
    "answer": 1,
    "explanation": "Pierdes la pareja de alfiles, pero la columna h abierta y una estructura sana compensan.",
-   "why": ["Tras …Dc7, Cxf5 te quita el alfil y dobla tus peones.", "", "Tras f3 el alfil debe volver a g6: solo pierdes tiempos.", "Retomar con el peón de e6 dobla tus peones y no abre la columna h."],
+   "why": ["Tras …Dc7, Cxf5 te quita el alfil y dobla tus peones.", "", "…g6 debilita las casillas negras y, tras f3, el alfil sigue sin sitio cómodo.", "Retomar con el peón de e6 dobla tus peones y no abre la columna h."],
    "orientation": "black"
   }
  ]

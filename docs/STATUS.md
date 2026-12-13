@@ -968,7 +968,6 @@ Pendiente (tuyo), lista consolidada:
   En el navegador, fallando a propósito el primer quiz de N2/N3/N4/N5-ANA-01 se ve el `why` de la opción elegida.
 
 Pendiente (contenido, no se tocó por la regla de no cambiar opciones):
-- `N3-APE-05#3`: la opción «…Ae4 perdiendo una pieza» es falsa (d5 defiende e4; el motor da ≈ −0,3, f3 Ag6). Su `why`
-  lo dice sin contradecir de frente. Conviene reescribir la opción.
-- `N4-APE-02#2` (Marshall): la opción «Cf3» es ilegal (el caballo de b1 no llega a f3) y «Txe8» no captura nada (e8 está
-  vacía). Los `why` lo explican; conviene cambiar esas opciones (p. ej. «Cd2» y «Te8»).
+- ~~`N3-APE-05#3` y `N4-APE-02#2`~~ **corregidas** (13-12): «…Ae4 perdiendo una pieza» → «…g6» (+0,85 frente a +0,33 de …Ag6;
+  …Ae4 era tan buena como la solución); en el Marshall, «Cf3» (ilegal) → «Cd2» (…Dxh2+ y mate en 4) y «Txe8» → «Te8» (pierde
+  la torre). Comprobado con Stockfish (prof. 18); `validate:content` 242/242.

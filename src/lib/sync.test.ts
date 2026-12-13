@@ -1,12 +1,13 @@
 import 'fake-indexeddb/auto'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { getProfile, gradeCard, JaqueDB, recordPuzzleAttempt, setSetting } from './db'
 import { Rating } from './srs'
 import { computeStreak } from './streak'
 import { makeXpEvent, xpSummary } from './xp'
 import { exportData, importData } from './backup'
 import quotaSql from '../../supabase/migrations/0004_quota.sql?raw'
-import { claimDevice, hashString, memoryRemote, stableStringify, sync, SYNC_SPECS, syncErrorMessage } from './sync'
+import { claimDevice, hashString, memoryRemote, remoteStamp, stableStringify, sync, SYNC_SPECS, syncErrorMessage } from './sync'
+import { DEFAULT_GLICKO, replayRating, SEED_RD, updateGlicko } from './glicko'
 
 const t0 = new Date('2026-01-01T10:00:00Z')
 const later = (min: number) => new Date(t0.getTime() + min * 60_000)
@@ -152,6 +153,133 @@ describe('sync', () => {
     expect(syncErrorMessage('Cuota de sincronización superada: máximo 20 MB por cuenta')).toMatch(/20 MB.*siguen guardados/is)
     expect(syncErrorMessage('Cuota de sincronización superada: máximo 50 000 registros por cuenta')).toMatch(/50 000/)
     expect(syncErrorMessage('Failed to fetch')).toBe('Failed to fetch')
+  })
+
+  it('con 5 000 intentos ya sincronizados, un cambio nuevo sube 1 fila sin leer la tabla entera', async () => {
+    const remote = memoryRemote()
+    const a = new JaqueDB('perf-a')
+    const rows = Array.from({ length: 5000 }, (_, i) => ({
+      puzzleId: `p${i}`,
+      puzzleRating: 1000,
+      solved: i % 2 === 0,
+      ratingAfter: 1000,
+      at: t0.getTime() + i,
+    }))
+    await a.puzzleAttempts.bulkAdd(rows)
+    expect(await claimDevice('u1', a)).toBe('ok')
+    expect((await sync(remote, a, later(1).getTime())).pushed).toBe(5000)
+    expect((await sync(remote, a, later(2).getTime())).pushed).toBe(0)
+
+    await recordPuzzleAttempt({ id: 'nuevo', rating: 1200 }, true, a, later(3))
+    const spies = SYNC_SPECS.map((s) => vi.spyOn(a.table(s.name), 'toArray'))
+    const r = await sync(remote, a, later(4).getTime())
+    // El intento y el perfil (el intento cambia el rating).
+    expect(r.pushed).toBe(2)
+    expect(remote.rows.has(`puzzleAttempts|${later(3).getTime()}:nuevo`)).toBe(true)
+    for (const sp of spies) expect(sp).not.toHaveBeenCalled()
+    // Las marcas de cambios se han consumido.
+    expect(await a.syncMeta.where('id').startsWith('d|').count()).toBe(0)
+  })
+
+  it('los borrados, vaciados y modify también se suben', async () => {
+    const remote = memoryRemote()
+    const a = new JaqueDB('marks-a')
+    await a.xp.bulkPut([makeXpEvent('puzzle', 5, 'x1', t0), makeXpEvent('puzzle', 5, 'x2', later(1))])
+    await a.lessons.bulkPut([
+      { lessonId: 'L1', step: 1, updatedAt: t0.getTime() },
+      { lessonId: 'L2', step: 1, updatedAt: t0.getTime() },
+    ])
+    await claimDevice('u1', a)
+    await sync(remote, a, later(2).getTime())
+    await a.lessons.where('lessonId').equals('L1').modify({ step: 5, updatedAt: later(3).getTime() })
+    await a.lessons.delete('L2')
+    await a.xp.clear()
+    const r = await sync(remote, a, later(4).getTime())
+    expect(r.pushed).toBe(4)
+    expect((remote.rows.get('lessons|L1')!.data as { step: number }).step).toBe(5)
+    expect(remote.rows.get('lessons|L2')!.deleted).toBe(true)
+    expect([...remote.rows.values()].filter((x) => x.tbl === 'xp' && !x.deleted)).toHaveLength(0)
+  })
+
+  it('un cambio hecho mientras se sube no se pierde', async () => {
+    const remote = memoryRemote()
+    const a = new JaqueDB('race-a')
+    await claimDevice('u1', a)
+    await sync(remote, a, later(1).getTime())
+    await setSetting('x', 1, a, later(2).getTime())
+    const push = remote.push.bind(remote)
+    remote.push = async (batch) => {
+      await setSetting('x', 2, a, later(3).getTime())
+      return push(batch)
+    }
+    await sync(remote, a, later(4).getTime())
+    remote.push = push
+    await sync(remote, a, later(5).getTime())
+    expect((remote.rows.get('settings|x')!.data as { value: number }).value).toBe(2)
+  })
+
+  it('un reloj muy adelantado en otro dispositivo no gana los conflictos', async () => {
+    const remote = memoryRemote()
+    const a = new JaqueDB('clock-a')
+    const b = new JaqueDB('clock-b')
+    await claimDevice('u1', a)
+    await claimDevice('u1', b)
+    await setSetting('dailyGoal', 10, a, t0.getTime())
+    await sync(remote, a, later(1).getTime())
+    await sync(remote, b, later(1).getTime())
+    // A tiene el reloj 3 días adelantado; B cambia lo mismo después (en tiempo real).
+    const skew = 3 * 24 * 3600_000
+    await setSetting('dailyGoal', 30, a, later(2).getTime() + skew)
+    await sync(remote, a, later(3).getTime() + skew)
+    await setSetting('dailyGoal', 50, b, later(4).getTime())
+    await sync(remote, b, later(5).getTime())
+    await sync(remote, a, later(6).getTime() + skew)
+    for (const d of [a, b]) expect((await d.settings.get('dailyGoal'))!.value).toBe(50)
+    // Con relojes normales, el más reciente sigue ganando.
+    expect(remoteStamp({ tbl: 's', key: 'k', data: null, deleted: false, client_ts: later(5).getTime() }, later(4).getTime())).toBe(later(5).getTime())
+  })
+
+  it('el rating de puzzles jugados sin conexión en dos dispositivos cuenta todos los intentos', async () => {
+    const remote = memoryRemote()
+    const a = new JaqueDB('glicko-a')
+    const b = new JaqueDB('glicko-b')
+    await claimDevice('u1', a)
+    await claimDevice('u1', b)
+    await sync(remote, a, t0.getTime())
+    await sync(remote, b, t0.getTime())
+    await recordPuzzleAttempt({ id: 'a1', rating: 1200 }, true, a, later(1))
+    await recordPuzzleAttempt({ id: 'b1', rating: 1300 }, true, b, later(2))
+    await recordPuzzleAttempt({ id: 'a2', rating: 1100 }, true, a, later(3))
+    await recordPuzzleAttempt({ id: 'b2', rating: 900 }, false, b, later(4))
+    await sync(remote, a, later(5).getTime())
+    await sync(remote, b, later(6).getTime())
+    await sync(remote, a, later(7).getTime())
+    const all = await a.puzzleAttempts.toArray()
+    expect(all).toHaveLength(4)
+    const expected = replayRating(all)
+    for (const d of [a, b]) expect((await getProfile(d)).puzzle).toEqual(expected)
+    // Antes ganaba el perfil de B y los dos aciertos de A no contaban.
+    expect(expected.rating).toBeGreaterThan(replayRating(all.filter((x) => x.puzzleId.startsWith('b'))).rating)
+  })
+
+  it('replayRating: rehace el rating en orden y deduce el inicial sembrado', () => {
+    const seed = { rating: 1600, rd: SEED_RD, vol: 0.06 }
+    const tries = [
+      { puzzleRating: 1700, solved: true, at: 3 },
+      { puzzleRating: 1500, solved: false, at: 1 },
+      { puzzleRating: 1650, solved: true, at: 2 },
+    ]
+    let g = seed
+    const withAfter = [...tries]
+      .sort((x, y) => x.at - y.at)
+      .map((t) => {
+        g = updateGlicko(g, t.puzzleRating, t.solved ? 1 : 0)
+        return { ...t, ratingAfter: g.rating }
+      })
+    expect(replayRating(tries, seed)).toEqual(g)
+    // Sin semilla guardada, la deduce del primer intento.
+    expect(replayRating(withAfter).rating).toBeCloseTo(g.rating, 0)
+    expect(replayRating([])).toEqual(DEFAULT_GLICKO)
   })
 
   it('no mezcla datos de otra cuenta', async () => {

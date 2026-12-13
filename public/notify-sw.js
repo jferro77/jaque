@@ -30,7 +30,10 @@ self.addEventListener('push', (event) => {
   } catch {
     d = { title: 'Jaque', body: event.data ? event.data.text() : '' }
   }
-  event.waitUntil(show(d.title || 'Jaque', d.body || '', d.go, d.go ? `jaque-${d.go}` : undefined))
+  // Misma etiqueta por tipo que la app (jaque-streak, jaque-daily, jaque-reviews). Las funciones desplegadas
+  // antes de añadir `tag` solo mandan `go`: se traduce.
+  const byGo = { home: 'jaque-streak', daily: 'jaque-daily', review: 'jaque-reviews' }
+  event.waitUntil(show(d.title || 'Jaque', d.body || '', d.go, d.tag || byGo[d.go]))
 })
 
 self.addEventListener('periodicsync', (event) => {

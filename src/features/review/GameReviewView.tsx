@@ -11,6 +11,7 @@ import { outcomeOf } from '../../lib/highlights'
 import { RESULT } from './result'
 import { summarizeGame, type GameSummary, type MomentKind } from '../../lib/gameSummary'
 import Icon, { type IconName } from '../../ui/Icon'
+import Notice from '../../ui/Notice'
 import EvalGraph from './EvalGraph'
 import MoveBadge from './MoveBadge'
 import { REVIEWS_EVENT, runAnalysis, useQueue } from './analysisQueue'
@@ -35,7 +36,8 @@ const fmtClock = (s: number) =>
 
 /** Revisión de una partida: clasificación de jugadas, precisión, gráfico, momentos clave y explicaciones. */
 export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId: string; initialPly?: number } & ReviewNav) {
-  const [game, setGame] = useState<ImportedGame>()
+  /** `undefined`: cargando; `null`: no está en este dispositivo (borrada, o enlace de otro). */
+  const [game, setGame] = useState<ImportedGame | null>()
   const [review, setReview] = useState<GameReview | null>(null)
   const [mistakes, setMistakes] = useState(0)
   const [ply, setPly] = useState(initialPly ?? -1)
@@ -47,7 +49,7 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
 
   useEffect(() => {
     const load = async () => {
-      setGame(await db.games.get(gameId))
+      setGame((await db.games.get(gameId)) ?? null)
       const stored = await db.reviews.get(gameId)
       setReview(stored ? promoteExact(stored) : null)
       setMistakes(await db.mistakes.where('gameId').equals(gameId).count())
@@ -103,7 +105,13 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
     return () => window.removeEventListener('keydown', onKey)
   }, [total])
 
-  if (!game) return <p className="text-gray-400">Cargando…</p>
+  if (game === undefined) return <p className="text-gray-400">Cargando…</p>
+  if (game === null)
+    return (
+      <Notice title="Esta partida ya no está en este dispositivo" icon="games" actions={[{ label: 'Ir a Partidas', onClick: nav.onBack, primary: true }]}>
+        Puede que la borraras o que el enlace sea de otro dispositivo.
+      </Notice>
+    )
 
   const userIsWhite = game.userColor === 'white'
   const m = review && ply >= 0 ? review.moves[ply] : undefined

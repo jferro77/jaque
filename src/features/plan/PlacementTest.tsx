@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import PlacementSolver from './PlacementSolver'
-import { bandsByDistance, loadBand } from '../puzzles/data'
+import { bandsByDistance, loadBand, PUZZLES_LOAD_ERROR } from '../puzzles/data'
+import Notice from '../../ui/Notice'
 import { setSetting } from '../../lib/db'
 import { answer, isFinished, nextTarget, placementResult, PLACEMENT_QUESTIONS, startPlacement, type PlacementState } from '../../lib/placement'
 import { puzzleStart, selectPuzzle, type Puzzle } from '../../lib/puzzles'
@@ -29,6 +30,8 @@ export default function PlacementTest({ onFinish }: { onFinish: () => void }) {
   /** El rival ya ha movido: te toca. */
   const [ready, setReady] = useState(false)
   const [started, setStarted] = useState(false)
+  const [loadError, setLoadError] = useState(false)
+  const [attempt, setAttempt] = useState(0)
 
   useEffect(() => {
     if (!started || isFinished(state)) return
@@ -45,12 +48,19 @@ export default function PlacementTest({ onFinish }: { onFinish: () => void }) {
           return
         }
       }
-    })()
+    })().catch((e) => {
+      console.error('[jaque] Prueba de nivel:', e)
+      if (alive) setLoadError(true)
+    })
     return () => {
       alive = false
     }
-  }, [state, started])
+  }, [state, started, attempt])
 
+  const retry = () => {
+    setLoadError(false)
+    setAttempt((a) => a + 1)
+  }
   const finished = isFinished(state)
   const awarded = useRef(false)
   useEffect(() => {
@@ -137,7 +147,15 @@ export default function PlacementTest({ onFinish }: { onFinish: () => void }) {
           }}
         />
       ) : (
-        <div className="flex aspect-square items-center justify-center rounded-[14px] bg-gray-800 text-gray-400">Cargando…</div>
+        <div className="flex aspect-square items-center justify-center rounded-[14px] bg-gray-800 text-gray-400">
+          {loadError ? (
+            <Notice compact title={PUZZLES_LOAD_ERROR} actions={[{ label: 'Reintentar', primary: true, onClick: retry }]}>
+              Comprueba la conexión e inténtalo de nuevo.
+            </Notice>
+          ) : (
+            'Cargando…'
+          )}
+        </div>
       )}
       <div className="space-y-3">
         <p className="font-display text-xl font-bold">

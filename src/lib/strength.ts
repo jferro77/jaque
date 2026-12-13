@@ -1,5 +1,5 @@
 import { accountRating } from './external.ts'
-import { isProvisional, type Glicko } from './glicko.ts'
+import { isProvisional, SEED_RD, type Glicko } from './glicko.ts'
 import { levelForRating } from './levels.ts'
 import type { LinkedAccount } from './db.ts'
 
@@ -136,7 +136,7 @@ export function strengthHistory(games: GamePerformance[], window = 10): Strength
 }
 
 /** RD del rating de puzzles sembrado: sigue siendo provisional, pero sin saltos de ±150 por puzzle. */
-export const SEED_RD = 150
+export { SEED_RD }
 /** La táctica de Chess.com guarda el máximo histórico y va algo inflada respecto a los puzzles de Lichess. */
 export const CHESSCOM_TACTICS_OFFSET = 150
 

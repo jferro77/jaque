@@ -17,13 +17,15 @@ import {
   setReminderSettings,
   showNotification,
 } from './notify'
-import { setGoal, useGami } from './store'
+import { setGoal, useGamiState } from './store'
+import Notice from '../../ui/Notice'
 
 
 /** Progreso: racha y calendario, XP y objetivo, récords, logros (resumen) y recordatorios. */
 export default function ProgressPage({ onAchievements }: { onAchievements: () => void }) {
-  const g = useGami()
-  if (!g) return <p>Cargando…</p>
+  const { data: g, error, retry } = useGamiState()
+  if (!g && error) return <Notice title="No se pudo cargar tu progreso" actions={[{ label: 'Reintentar', onClick: retry, primary: true }]} />
+  if (!g) return <p className="text-gray-400">Cargando…</p>
   const s = g.streak
   const byDay = xpByDay(g.events)
   const active = new Set([...byDay].filter(([, xp]) => xp > 0).map(([d]) => d))

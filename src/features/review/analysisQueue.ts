@@ -3,6 +3,8 @@ import { useSyncExternalStore } from 'react'
 import { analyzeGame } from '../../lib/analyzeGame'
 import { sanLineToUci } from '../../lib/chess'
 import { db, getSetting, gradeCard } from '../../lib/db'
+import { refreshGameStats } from '../../lib/gameStatsCache'
+import { fetchJson } from '../../lib/fetchJson'
 import { findDeviation } from '../../lib/deviations'
 import { mistakePuzzles } from '../../lib/insights'
 import { openingCardId } from '../../lib/openings'
@@ -55,9 +57,15 @@ export function useQueue(): QueueState {
 
 let bookP: Promise<Set<string>> | null = null
 export function loadBookEpds(): Promise<Set<string>> {
-  bookP ??= fetch(`${import.meta.env.BASE_URL}data/openings.json`)
-    .then((r) => r.json() as Promise<{ openings: string[][] }>)
-    .then((d) => bookPositions(d.openings.map((o) => o[3].split(' '))))
+  if (!bookP) {
+    const p = fetchJson<{ openings: string[][] }>(`${import.meta.env.BASE_URL}data/openings.json`, 'las aperturas').then((d) =>
+      bookPositions(d.openings.map((o) => o[3].split(' '))),
+    )
+    bookP = p
+    p.catch(() => {
+      if (bookP === p) bookP = null
+    })
+  }
   return bookP
 }
 
@@ -117,6 +125,7 @@ async function saveReview(gameId: string, review: GameReview) {
   if (!g) return
   const now = new Date()
   await db.reviews.put(review)
+  await refreshGameStats()
   // Puzzles de tus errores (si ya existían se conservan con su tarjeta).
   for (const p of mistakePuzzles(g, review, now.getTime())) {
     if (await db.mistakes.get(p.id)) continue

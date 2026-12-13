@@ -1,4 +1,6 @@
 import Icon from '../../ui/Icon'
+import Notice from '../../ui/Notice'
+import { fetchJson } from '../../lib/fetchJson'
 import { useEffect, useRef, useState } from 'react'
 import { Chess } from 'chess.js'
 import Board from '../board/Board'
@@ -31,10 +33,19 @@ function lineNote(line: RepertoireLine): string | undefined {
 }
 
 let openingsP: Promise<Opening[]> | null = null
-const loadOpenings = () =>
-  (openingsP ??= fetch(`${import.meta.env.BASE_URL}data/openings.json`)
-    .then((r) => r.json() as Promise<{ openings: OpeningTuple[] }>)
-    .then((d) => d.openings.map(parseOpening)))
+function loadOpenings(): Promise<Opening[]> {
+  if (!openingsP) {
+    const p = fetchJson<{ openings: OpeningTuple[] }>(`${import.meta.env.BASE_URL}data/openings.json`, 'las aperturas').then((d) =>
+      d.openings.map(parseOpening),
+    )
+    openingsP = p
+    // Si falla, el siguiente intento vuelve a descargar.
+    p.catch(() => {
+      if (openingsP === p) openingsP = null
+    })
+  }
+  return openingsP
+}
 
 type LineWithDue = RepertoireLine & { due: number; total: number }
 
@@ -215,11 +226,20 @@ function AddLine({ onAdded }: { onAdded: () => void }) {
   const [q, setQ] = useState('')
   /** null: cada resultado usa el color que le corresponde (defensas con negras). */
   const [color, setColor] = useState<Color | null>(null)
+  const [loadError, setLoadError] = useState(false)
+  const [attempt, setAttempt] = useState(0)
 
   useEffect(() => {
-    loadOpenings().then(setAll)
-  }, [])
+    loadOpenings().then(setAll, (e) => {
+      console.error('[jaque] Aperturas:', e)
+      setLoadError(true)
+    })
+  }, [attempt])
 
+  const retry = () => {
+    setLoadError(false)
+    setAttempt((a) => a + 1)
+  }
   const results = q.length >= 2 ? searchOpenings(all, q, 20) : []
   return (
     <section className="card h-fit lg:sticky lg:top-8">
@@ -240,7 +260,12 @@ function AddLine({ onAdded }: { onAdded: () => void }) {
           <option value="black">Negras</option>
         </select>
       </div>
-      {q.length >= 2 && all.length === 0 && <p className="text-gray-400">Cargando aperturas…</p>}
+      {q.length >= 2 && all.length === 0 && loadError && (
+        <Notice compact title="No se pudieron cargar las aperturas" actions={[{ label: 'Reintentar', primary: true, onClick: retry }]}>
+          Comprueba la conexión e inténtalo de nuevo.
+        </Notice>
+      )}
+      {q.length >= 2 && all.length === 0 && !loadError && <p className="text-gray-400">Cargando aperturas…</p>}
       {q.length >= 2 && all.length > 0 && results.length === 0 && (
         <p className="text-gray-400">No hay ninguna apertura con «{q}». Prueba con otro nombre o un código ECO (B12).</p>
       )}

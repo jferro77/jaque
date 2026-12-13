@@ -4,7 +4,8 @@ import { selectPuzzle, type Puzzle } from '../../lib/puzzles'
 import { answer, currentIndex, end, isOver, RUN_MODES, skip, startRun, targetRating, timeLeft, type RunMode, type RunState } from '../../lib/rush'
 import { runXp } from '../../lib/xp'
 import PuzzleSolver from '../puzzles/PuzzleSolver'
-import { bandsByDistance, loadBand } from '../puzzles/data'
+import { bandsByDistance, loadBand, PUZZLES_LOAD_ERROR } from '../puzzles/data'
+import Notice from '../../ui/Notice'
 import { saveRun, useGami } from './store'
 
 const fmt = (ms: number) => {
@@ -36,9 +37,18 @@ export default function PuzzleRun({ initialMode }: { initialMode?: RunMode }) {
     runRef.current = run
   }, [run])
 
+  const [loadError, setLoadError] = useState(false)
   const loadNext = useCallback(async (s: RunState) => {
     setPuzzle(null)
-    const p = await pickPuzzle(targetRating(s.mode, currentIndex(s)), used.current)
+    setLoadError(false)
+    let p: Puzzle | undefined
+    try {
+      p = await pickPuzzle(targetRating(s.mode, currentIndex(s)), used.current)
+    } catch (e) {
+      console.error('[jaque] Retos:', e)
+      setLoadError(true)
+      return
+    }
     if (!p) {
       setRun((r) => r && end(r, Date.now()))
       return
@@ -137,6 +147,16 @@ export default function PuzzleRun({ initialMode }: { initialMode?: RunMode }) {
       <div>
         {puzzle && !over ? (
           <PuzzleSolver key={puzzle.id} puzzle={puzzle} onDone={onDone} />
+        ) : loadError && !over ? (
+          <div className="flex aspect-square w-full items-center justify-center rounded-[14px] bg-gray-800">
+            <Notice
+              compact
+              title={PUZZLES_LOAD_ERROR}
+              actions={[{ label: 'Reintentar', primary: true, onClick: () => runRef.current && loadNext(runRef.current) }]}
+            >
+              Comprueba la conexión e inténtalo de nuevo.
+            </Notice>
+          </div>
         ) : (
           <div className="flex aspect-square w-full items-center justify-center rounded-[14px] bg-gray-800 text-gray-400">
             {over ? `Fin: ${run.score} ${run.score === 1 ? 'puzzle' : 'puzzles'}` : 'Cargando…'}

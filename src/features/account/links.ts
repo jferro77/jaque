@@ -1,4 +1,5 @@
 import { db, getSetting, setSetting, type ImportedGame, type LinkedAccount } from '../../lib/db'
+import { refreshGameStats } from '../../lib/gameStatsCache'
 import {
   accountRating,
   chesscomAccount,
@@ -62,6 +63,7 @@ async function linkAccount(acc: LinkedAccount) {
   await db.links.put(acc)
   const games = await fetchGames(acc)
   await db.games.bulkPut(games)
+  await refreshGameStats()
   await setSetting('gamesRefreshedAt', Date.now())
   window.dispatchEvent(new Event(GAMES_EVENT))
   syncNow()
@@ -95,6 +97,7 @@ function fetchGames(acc: LinkedAccount): Promise<ImportedGame[]> {
 export async function unlinkAccount(id: LinkedAccount['id']) {
   await db.links.delete(id)
   await db.games.where('source').equals(id).delete()
+  await refreshGameStats()
   window.dispatchEvent(new Event(GAMES_EVENT))
   syncNow()
 }
@@ -145,6 +148,7 @@ async function doRefresh(force: boolean): Promise<number> {
       const known = new Set(await db.games.where('source').equals(l.id).primaryKeys())
       added += games.filter((g) => !known.has(g.id)).length
       await db.games.bulkPut(games)
+      await refreshGameStats()
     } catch {
       /* se reintenta en el próximo refresco */
     }

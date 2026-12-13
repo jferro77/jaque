@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
-import { gameStats } from '../../lib/highlights'
+import { readGameStats, type GameStats } from '../../lib/gameStatsCache'
 import { newlyUnlocked, type Achievement, type GamiStats } from '../../lib/achievements'
-import { db, getProfile, getSetting, setSetting } from '../../lib/db'
+import { db, getProfile, getSetting, setSetting, type Profile } from '../../lib/db'
 import { bestScores, type RunMode, type RunRecord, type RunState } from '../../lib/rush'
 import { computeStreak, type StreakState } from '../../lib/streak'
 import { backfillEvents, dayKey, DEFAULT_GOAL, makeXpEvent, XP, xpSummary, type XpEvent, type XpSource, type XpSummary } from '../../lib/xp'
@@ -17,6 +17,8 @@ export interface XpAward {
   /** Primera actividad del día: nueva longitud de la racha. */
   streak?: number
   achievements: Achievement[]
+  /** Estado tras el premio, para no volver a leerlo (no está si el aviso viene de otro sitio). */
+  data?: GamiData
 }
 
 export interface GamiData {
@@ -59,10 +61,21 @@ function ensureBackfill(): Promise<void> {
   return backfill
 }
 
-export async function loadGami(now = new Date()): Promise<GamiData> {
+/** Lo que se lee de la base de datos para la gamificación (todo lo demás se deriva). */
+interface GamiRaw {
+  events: XpEvent[]
+  runs: RunRecord[]
+  ach: { id: string; at: number }[]
+  goal: number
+  profile: Profile
+  solved: number
+  lessons: number
+  games: GameStats
+}
+
+async function readRaw(): Promise<GamiRaw> {
   await ensureBackfill()
-  const today = dayKey(now)
-  const [events, runs, ach, goal, profile, solved, lessons, games, reviews] = await Promise.all([
+  const [events, runs, ach, goal, profile, solved, lessons, games] = await Promise.all([
     db.xp.toArray(),
     db.runs.toArray(),
     db.achievements.toArray(),
@@ -70,10 +83,14 @@ export async function loadGami(now = new Date()): Promise<GamiData> {
     getProfile(),
     db.puzzleAttempts.filter((a) => a.solved).count(),
     db.lessons.filter((l) => !!l.completedAt).count(),
-    db.games.toArray(),
-    db.reviews.toArray(),
+    // Resumen guardado: recorrer partidas y análisis en cada XP era lo más caro (ver gameStatsCache.ts).
+    readGameStats(),
   ])
-  const reviewById = new Map(reviews.map((r) => [r.gameId, r]))
+  return { events, runs, ach, goal, profile, solved, lessons, games }
+}
+
+function derive({ events, runs, ach, goal, profile, solved, lessons, games }: GamiRaw, now: Date): GamiData {
+  const today = dayKey(now)
   const xp = xpSummary(events, goal, today)
   const streak = computeStreak(
     events.map((e) => e.day),
@@ -96,7 +113,7 @@ export async function loadGami(now = new Date()): Promise<GamiData> {
     bestStreakRun: best.streak,
     puzzleRating: profile.puzzle.rd < 110 ? Math.round(profile.puzzle.rating) : 0,
     freezesUsed: streak.frozenDays.length,
-    ...gameStats(games.map((game) => ({ game, review: reviewById.get(game.id) }))),
+    ...games,
   }
   return {
     events,
@@ -104,7 +121,7 @@ export async function loadGami(now = new Date()): Promise<GamiData> {
     streak,
     goal,
     best,
-    runs: runs.sort((a, b) => b.at - a.at),
+    runs: [...runs].sort((a, b) => b.at - a.at),
     unlocked: new Map(ach.map((a) => [a.id, a.at])),
     stats,
     dailyDone: events.some((e) => e.source === 'daily' && e.day === today),
@@ -112,33 +129,66 @@ export async function loadGami(now = new Date()): Promise<GamiData> {
   }
 }
 
-/** Guarda los logros recién conseguidos. */
-async function checkAchievements(): Promise<Achievement[]> {
-  const g = await loadGami()
-  const fresh = newlyUnlocked(g.stats, g.unlocked.keys())
-  const at = Date.now()
-  if (fresh.length) await db.achievements.bulkPut(fresh.map((a) => ({ id: a.id, at })))
-  return fresh
+export async function loadGami(now = new Date()): Promise<GamiData> {
+  return derive(await readRaw(), now)
+}
+
+/**
+ * Cola: `award` y `announceAchievements` se ejecutan de uno en uno. Si no, dos premios seguidos (p. ej. dos
+ * puzzles rápidos en un Reto) leían el mismo estado «antes» y avisaban dos veces del objetivo o de la racha.
+ */
+let chain: Promise<unknown> = Promise.resolve()
+function serial<T>(fn: () => Promise<T>): Promise<T> {
+  const run = chain.then(fn, fn)
+  chain = run.catch(() => undefined)
+  return run
+}
+
+/** Guarda los logros recién conseguidos y devuelve el estado ya con ellos. */
+async function unlockNew(raw: GamiRaw, now: Date): Promise<{ data: GamiData; fresh: Achievement[] }> {
+  let data = derive(raw, now)
+  const fresh = newlyUnlocked(data.stats, data.unlocked.keys())
+  if (fresh.length) {
+    const at = Date.now()
+    const rows = fresh.map((a) => ({ id: a.id, at }))
+    await db.achievements.bulkPut(rows)
+    data = derive({ ...raw, ach: [...raw.ach, ...rows] }, now)
+  }
+  return { data, fresh }
 }
 
 /** Comprueba logros sin dar XP (p. ej. tras analizar partidas) y avisa si hay alguno nuevo. */
-export async function announceAchievements() {
-  const achievements = await checkAchievements()
-  if (!achievements.length) return
-  const detail: XpAward = { amount: 0, source: 'review', goalReached: false, achievements }
-  window.dispatchEvent(new CustomEvent(XP_EVENT, { detail }))
+export function announceAchievements(): Promise<void> {
+  return serial(async () => {
+    const { data, fresh } = await unlockNew(await readRaw(), new Date())
+    if (!fresh.length) return
+    const detail: XpAward = { amount: 0, source: 'review', goalReached: false, achievements: fresh, data }
+    window.dispatchEvent(new CustomEvent(XP_EVENT, { detail }))
+  })
 }
 
-/** Da XP por una actividad, comprueba logros y avisa a la interfaz y a los recordatorios. */
-export async function award(source: XpSource, amount: number, ref?: string): Promise<XpAward> {
-  const before = await loadGami()
-  if (amount > 0) await db.xp.put(makeXpEvent(source, amount, ref))
-  const achievements = await checkAchievements()
-  const goalReached = !before.xp.goalMet && before.xp.today + amount >= before.goal
-  const streak = amount > 0 && !before.streak.activeToday ? before.streak.current + 1 : undefined
-  const detail: XpAward = { amount, source, goalReached, streak, achievements }
-  window.dispatchEvent(new CustomEvent(XP_EVENT, { detail }))
-  return detail
+/**
+ * Da XP por una actividad, comprueba logros y avisa a la interfaz y a los recordatorios.
+ * Una sola lectura por premio: el estado nuevo va en el aviso y los suscriptores no vuelven a leer.
+ */
+export function award(source: XpSource, amount: number, ref?: string): Promise<XpAward> {
+  return serial(async () => {
+    const now = new Date()
+    const raw = await readRaw()
+    const before = derive(raw, now)
+    let events = raw.events
+    if (amount > 0) {
+      const ev = makeXpEvent(source, amount, ref, now)
+      await db.xp.put(ev)
+      events = [...events, ev]
+    }
+    const { data, fresh } = await unlockNew({ ...raw, events }, now)
+    const goalReached = !before.xp.goalMet && before.xp.today + amount >= before.goal
+    const streak = amount > 0 && !before.streak.activeToday ? data.streak.current : undefined
+    const detail: XpAward = { amount, source, goalReached, streak, achievements: fresh, data }
+    window.dispatchEvent(new CustomEvent(XP_EVENT, { detail }))
+    return detail
+  })
 }
 
 export function newRunId(now = Date.now()) {
@@ -153,19 +203,44 @@ export async function saveRun(s: RunState, xp: number): Promise<RunRecord> {
   return rec
 }
 
-/** Datos de gamificación que se recargan al ganar XP o sincronizar. */
-export function useGami(): GamiData | null {
+export interface GamiState {
+  data: GamiData | null
+  /** No se pudieron leer los datos (IndexedDB bloqueada, llena…). */
+  error: boolean
+  retry: () => void
+}
+
+/** Datos de gamificación que se recargan al ganar XP o sincronizar, con el error de carga. */
+export function useGamiState(): GamiState {
   const [data, setData] = useState<GamiData | null>(null)
+  const [error, setError] = useState(false)
+  const [attempt, setAttempt] = useState(0)
   useEffect(() => {
     let alive = true
     let day = ''
     const load = () =>
-      loadGami().then((d) => {
-        day = d.today
-        if (alive) setData(d)
-      })
+      loadGami().then(
+        (d) => {
+          day = d.today
+          if (alive) {
+            setData(d)
+            setError(false)
+          }
+        },
+        (e) => {
+          console.error('[jaque] No se pudo cargar el progreso', e)
+          if (alive) setError(true)
+        },
+      )
+    const onXp = (e: Event) => {
+      const d = (e as CustomEvent<XpAward | undefined>).detail?.data
+      if (!d) return load()
+      day = d.today
+      setData(d)
+      setError(false)
+    }
     load()
-    window.addEventListener(XP_EVENT, load)
+    window.addEventListener(XP_EVENT, onXp)
     window.addEventListener(SYNCED_EVENT, load)
     // Cambio de día con la app abierta.
     const t = setInterval(() => {
@@ -174,9 +249,14 @@ export function useGami(): GamiData | null {
     return () => {
       alive = false
       clearInterval(t)
-      window.removeEventListener(XP_EVENT, load)
+      window.removeEventListener(XP_EVENT, onXp)
       window.removeEventListener(SYNCED_EVENT, load)
     }
-  }, [])
-  return data
+  }, [attempt])
+  return { data, error, retry: () => setAttempt((a) => a + 1) }
+}
+
+/** Datos de gamificación (null mientras cargan). */
+export function useGami(): GamiData | null {
+  return useGamiState().data
 }

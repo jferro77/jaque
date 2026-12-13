@@ -71,5 +71,5 @@ export async function seedPuzzleRatingIfNew(): Promise<void> {
     puzzleOffset: PUZZLE_OFFSET,
   })
   if (!seed) return
-  await db.profile.put({ id: 'me', puzzle: seed, updatedAt: Date.now() })
+  await db.profile.put({ id: 'me', puzzle: seed, seed, updatedAt: Date.now() })
 }

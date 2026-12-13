@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { ACHIEVEMENTS, progress, type Achievement } from '../../lib/achievements'
-import { useGami } from './store'
+import { useGamiState } from './store'
+import Notice from '../../ui/Notice'
 import Icon from '../../ui/Icon'
 
 const FAMILY: Record<string, string> = {
@@ -77,8 +78,9 @@ function Medal({ a, at, p, size = 64 }: { a: Achievement; at?: number; p: number
 
 /** Logros: colección de medallas por familia, con el progreso hacia la siguiente. */
 export default function AchievementsPage() {
-  const g = useGami()
+  const { data: g, error, retry } = useGamiState()
   const [sel, setSel] = useState<Achievement | null>(null)
+  if (!g && error) return <Notice title="No se pudo cargar tu progreso" actions={[{ label: 'Reintentar', onClick: retry, primary: true }]} />
   if (!g) return <p className="text-gray-400">Cargando…</p>
   const got = ACHIEVEMENTS.filter((a) => g.unlocked.has(a.id))
   const families = [...new Set(ACHIEVEMENTS.map(familyOf))]

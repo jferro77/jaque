@@ -8,6 +8,7 @@ import { themeName } from '../../lib/puzzles'
 import { LESSONS, loadLesson } from '../../content/lessons'
 import { LEVELS } from '../../lib/levels'
 import Icon from '../../ui/Icon'
+import Notice from '../../ui/Notice'
 import { XP } from '../../lib/xp'
 import { award } from '../gamification/store'
 import type { DemoStep, GuessStep, Lesson, LessonStep, QuizStep } from '../../content/schema'
@@ -155,19 +156,40 @@ interface ViewerProps {
 
 /** Carga la lección (cada una es un fichero aparte) y la muestra. */
 export default function LessonViewer({ lessonId, ...props }: ViewerProps & { lessonId: string }) {
-  const [state, setState] = useState<{ id: string; lesson: Lesson | null } | null>(null)
+  /** `lesson`: null si no existe; `error`: no se pudo descargar (sin conexión o versión nueva publicada). */
+  const [state, setState] = useState<{ id: string; lesson: Lesson | null; error?: boolean } | null>(null)
+  const [attempt, setAttempt] = useState(0)
   useEffect(() => {
     let live = true
     loadLesson(lessonId).then(
       (lesson) => live && setState({ id: lessonId, lesson }),
-      () => live && setState({ id: lessonId, lesson: null }),
+      (e) => {
+        console.error('[jaque] Lección:', e)
+        if (live) setState({ id: lessonId, lesson: null, error: true })
+      },
     )
     return () => {
       live = false
     }
-  }, [lessonId])
+  }, [lessonId, attempt])
+  const retry = () => {
+    setState(null)
+    setAttempt((a) => a + 1)
+  }
   if (!state || state.id !== lessonId) return <p className="text-gray-400">Cargando lección…</p>
-  if (!state.lesson) return <p>Lección no encontrada.</p>
+  const back = { label: 'Volver a Lecciones', onClick: props.onExit }
+  if (state.error)
+    return (
+      <Notice title="No se pudo cargar la lección" actions={[{ label: 'Reintentar', primary: true, onClick: retry }, back]}>
+        Comprueba la conexión e inténtalo de nuevo.
+      </Notice>
+    )
+  if (!state.lesson)
+    return (
+      <Notice title="Lección no encontrada" icon="lessons" actions={[{ ...back, primary: true }]}>
+        Puede que el enlace sea antiguo o esté mal escrito.
+      </Notice>
+    )
   return <LessonPlayer key={lessonId} lesson={state.lesson} {...props} />
 }
 

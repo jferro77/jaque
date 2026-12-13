@@ -4,3 +4,6 @@ export const KEY = 'jaque:onboarding'
 export const TEST_KEY = 'jaque:onboarding:test'
 
 export const isOnboarded = () => localStorage.getItem(KEY) === 'done'
+
+/** Paso de la introducción guardado en la entrada actual del historial (lo pone Onboarding.tsx). */
+export const historyStep = (): string | undefined => (history.state as { onboardingStep?: string } | null)?.onboardingStep

@@ -45,7 +45,8 @@ export default defineConfig({
         // El motor (≈1,9 MB) va en el precache para analizar sin conexión.
         globPatterns: ['**/*.{js,css,html,svg,png,woff2,wasm,webmanifest}'],
         // La fuente vietnamita no se usa en español: el navegador la bajaría solo si hiciera falta (unicode-range).
-        globIgnores: ['data/**', '**/*-vietnamese-*'],
+        // 404.html solo lo usa el hosting para rutas que no existen.
+        globIgnores: ['data/**', '**/*-vietnamese-*', '404.html'],
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         // Notificaciones: push, sincronización periódica y toque en el aviso (Fase 6).
         importScripts: ['notify-sw.js'],
@@ -57,6 +58,14 @@ export default defineConfig({
             options: {
               cacheName: 'jaque-data',
               expiration: { maxEntries: 40 },
+              // Solo respuestas buenas y que sean JSON: ni errores ni la página HTML de un fichero que no existe.
+              cacheableResponse: { statuses: [200] },
+              plugins: [
+                {
+                  cacheWillUpdate: async ({ response }) =>
+                    /json/i.test(response.headers.get('content-type') ?? '') ? response : null,
+                },
+              ],
             },
           },
         ],

@@ -743,3 +743,57 @@ Pendiente (tuyo):
 - Privacidad: el contacto es «el correo de la ficha de la tienda»; si quieres un correo propio, ponlo en `content/privacy.ts`
   y `public/privacidad.html`.
 - El contador de bytes usa `pg_column_size` (tamaño almacenado, puede estar comprimido): es un tope contra abusos, no exacto.
+
+## Auditoría — Fase 2 (2026-12-13)
+Hecho:
+- **M-01 · «Cargando…» eterno**: `ui/Notice.tsx` (aviso con salida). Revisión de una partida que no existe
+  (`?v=review&partida=noexiste`) → «Esta partida ya no está en este dispositivo» + Ir a Partidas; igual en
+  «Reintentar errores» de una partida borrada. Logros, Progreso y Puzzle del día usan `useGamiState()` (datos + error +
+  reintentar) y ya no se quedan cargando si falla IndexedDB.
+- **M-02 · Carga de datos**: `lib/fetchJson.ts` comprueba `r.ok` y que sea JSON (error en español). `loadPuzzleIndex`,
+  `loadBand`, aperturas (`OpeningTrainer`) y libro de aperturas (`analysisQueue`) olvidan la promesa si falla. Entrenar,
+  Retos, Puzzle del día y Prueba de nivel muestran «No se pudieron cargar los puzzles» + Reintentar; aperturas igual.
+  Lecciones: «Lección no encontrada» (+ Volver a Lecciones) distinto de error de red (+ Reintentar). Tema desconocido
+  (`?v=puzzles&tema=noexiste`) → Mezcla. `public/404.html` (Cloudflare Pages deja de servir la app con 200 a rutas
+  inexistentes; la app vive en `/` con query, así que no le afecta) y fuera del precache. Caché de datos del SW: solo
+  200 y `content-type` JSON.
+- **M-03 · award()**: cola de promesas para `award` y `announceAchievements`; el «antes», el objetivo y la racha se
+  calculan dentro con datos frescos; una sola lectura por premio (el estado nuevo va en el evento `XP_EVENT` como
+  `detail.data` y los suscriptores — `useGami`, recordatorios — no vuelven a leer). Estadísticas de partidas para logros
+  en `lib/gameStatsCache.ts`: resumen guardado, recalculado al analizar, importar (cuentas, copia) o desvincular.
+  **Va en `syncMeta`, no en `settings`**: `settings` se sincroniza y las partidas no, así que cada dispositivo pisaría
+  el resumen del otro. Tests en `gamification/store.test.ts` (dos premios a la vez: un objetivo y una racha; loadGami no
+  lee partidas ni análisis; una lectura por premio).
+- **M-04 · Sync incremental**: `lib/syncSpecs.ts` (SYNC_SPECS sale de sync.ts) con un middleware de Dexie
+  (`changeTracker`, instalado en el constructor de `JaqueDB`) que apunta `d|tabla|clave` en `syncMeta` en la misma
+  transacción de cada put/add/delete/clear/modify de una tabla sincronizada. Middleware y no `hook()`: los hooks no
+  pueden escribir en `syncMeta` si la transacción no la incluye; el middleware la añade. `sync()` solo mira las marcas y
+  las filas que llegan (lecturas y escrituras en bloque: `bulkGet`, `anyOf`, `bulkPut`); pasada completa si no hay
+  cursor o aún no se hizo ninguna con el registro (`syncMeta.tracked`: la primera tras actualizar recoge lo que había sin
+  marca). Las marcas se borran solo si no cambiaron mientras se subía. `clearLocalData` vacía `syncMeta` al final.
+  Tests: 5 000 intentos → un cambio sube 2 filas (intento + perfil) sin `toArray` de ninguna tabla; borrados, `clear()` y
+  `modify()`; un cambio durante la subida no se pierde.
+- **M-07 · Relojes y rating**: si los dos lados jugaron puzzles desde la última sync, el rating se rehace con
+  `replayRating` (`lib/glicko.ts`, pura, test) sobre todos los intentos por `at`, desde `profile.seed` (se guarda al
+  sembrar) o deduciendo el inicial del primer intento. `remoteStamp`: un `client_ts` > 24 h en el futuro se cambia por el
+  `updated_at` del servidor; la marca local se limita a «ahora». Tests con dos dispositivos (reloj +3 días; puzzles
+  sin conexión en los dos).
+- **M-06 · Atrás en la introducción**: cada paso es una entrada del historial (`{…, onboardingStep}`); popstate vuelve
+  al paso; al abrir/recargar a mitad (o volver de Lichess) se rehace la pila. Android: atrás retrocede un paso y solo
+  sale en la bienvenida. Al terminar o saltar, Inicio sustituye la entrada.
+- **M-13 · Avisos duplicados**: etiqueta por tipo `jaque-streak|daily|reviews` en app, `notify-sw.js` y
+  `send-reminders` (campo `tag` en el payload; el SW traduce `go` si llega de la función vieja). Con Web Push activo no
+  hay temporizadores ni `periodicsync` (se anula).
+- **M-10 · Sin alarmas exactas**: `SCHEDULE_EXACT_ALARM` fuera (`tools:node="remove"`, porque el plugin lo declara);
+  `notify.ts` programa con `allowWhileIdle` e `isExactNotification: false`. `docs/android.md` actualizado. `cap sync` hecho.
+- 174 tests; lint con los 4 avisos de siempre; build OK (JS inicial +8 KB). Probado en el navegador:
+  `?v=review&partida=noexiste`, `?v=puzzles&tema=noexiste` (→ Mezcla), `?v=lessons&id=N9-XXX-99`; sin red en Retos,
+  Puzzle del día y Aperturas → aviso y Reintentar al volver la red; un JSON inexistente (HTML del servidor) da error
+  claro; atrás en la introducción (paso a paso, tras recargar a mitad, y Saltar); dos premios simultáneos en la página.
+
+Pendiente:
+- **Tuyo: redesplegar la función** `npx supabase functions deploy send-reminders` (lleva el `tag`; mientras tanto el SW
+  lo deduce de `go`).
+- El Reto de 3 minutos no se pudo jugar resolviendo de verdad desde aquí (tablero con arrastre): se probó la cola de
+  `award` con dos premios simultáneos en la página y con el test unitario.
+- 404 de Cloudflare: comprobarlo tras desplegar (`/data/puzzles/r9999.json` debe dar 404, y `/?v=…` seguir abriendo la app).

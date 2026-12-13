@@ -20,7 +20,7 @@ import CoachGreeting from './features/home/CoachGreeting'
 import SuccessDialog from './ui/SuccessDialog'
 import ErrorBoundary from './ui/ErrorBoundary'
 import AnalyzedToast from './features/review/AnalyzedToast'
-import { isOnboarded } from './features/onboarding/state'
+import { historyStep, isOnboarded } from './features/onboarding/state'
 
 // Pantallas menos usadas o pesadas (motor, informes): se descargan al abrirlas.
 const AnalysisPage = lazy(() => import('./features/engine/AnalysisPage'))
@@ -159,6 +159,13 @@ export default function App() {
   const backRef = useRef<() => void>(() => {})
   useEffect(() => {
     backRef.current = () => {
+      // Introducción: atrás retrocede un paso (ver Onboarding.tsx) y solo sale en el primero.
+      if (!onboarded && view.name !== 'privacy') {
+        const s = historyStep()
+        if (s && s !== 'welcome') history.back()
+        else exitApp()
+        return
+      }
       if (moreOpen) setMoreOpen(false)
       else if (routeIdx() > 0) history.back()
       else if (view.name !== 'home') go({ name: 'home' }, true)
@@ -223,7 +230,8 @@ export default function App() {
                 onDone={(next) => {
                   setOnboarded(true)
                   setLevelVersion((v) => v + 1)
-                  go(next === 'placement' ? { name: 'placement' } : { name: 'home' })
+                  // Sustituye la entrada del paso: con la introducción hecha, atrás no vuelve a ella.
+                  go(next === 'placement' ? { name: 'placement' } : { name: 'home' }, true)
                 }}
               />
             )}
@@ -378,7 +386,7 @@ export default function App() {
         {view.name === 'mistakes' && (
           <div className="space-y-3">
             <h2 className="text-xl font-semibold">{view.gameId ? 'Reintentar errores de la partida' : 'Tus errores para repasar'}</h2>
-            <MistakeTrainer key={view.gameId ?? 'due'} gameId={view.gameId} onOpenGame={openGame} />
+            <MistakeTrainer key={view.gameId ?? 'due'} gameId={view.gameId} onOpenGame={openGame} onGames={() => go({ name: 'review' })} />
           </div>
         )}
         {view.name === 'play' && <PlayVsEngine fen={view.fen} color={view.color} level={level} onBack={() => go(view.back)} />}

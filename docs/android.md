@@ -9,7 +9,10 @@ El proyecto Android ya está generado en `android/` (Capacitor 9, `appId` **app.
   El icono de las notificaciones es `res/drawable-*/ic_stat_jaque.png` (silueta blanca), configurado en
   `capacitor.config.ts`.
 - **Permisos** (`AndroidManifest.xml`): `POST_NOTIFICATIONS` (Android 13+; la app lo pide al activar los
-  recordatorios), `SCHEDULE_EXACT_ALARM` y `RECEIVE_BOOT_COMPLETED` (los avisos sobreviven a un reinicio).
+  recordatorios) y `RECEIVE_BOOT_COMPLETED` (los avisos sobreviven a un reinicio). **No** pide
+  `SCHEDULE_EXACT_ALARM`: Google Play solo lo admite en apps de alarmas o calendario. El plugin de notificaciones lo
+  declara, así que el manifiesto lo quita con `tools:node="remove"`; `notify.ts` programa con `allowWhileIdle` e
+  `isExactNotification: false` (alarma inexacta: puede llegar unos minutos tarde, de sobra para un recordatorio).
 - **Inicio de sesión**: en la app, Lichess y Supabase vuelven por el deep link `app.jaque://auth/…`
   (intent-filter en el manifiesto). `initNative()` recarga la WebView con esa query/hash y el código web la procesa
   igual que en el navegador.

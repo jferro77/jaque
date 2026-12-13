@@ -10,8 +10,9 @@ import { getEngine } from '../engine/engine'
 import MoveBadge from './MoveBadge'
 import { XP } from '../../lib/xp'
 import { award } from '../gamification/store'
+import Notice from '../../ui/Notice'
 
-type Status = 'loading' | 'play' | 'checking' | 'solved' | 'failed' | 'empty'
+type Status = 'loading' | 'play' | 'checking' | 'solved' | 'failed' | 'empty' | 'missing' | 'error'
 
 const neg = (s: Score): Score => ({ cp: s.cp !== undefined ? -s.cp : undefined, mate: s.mate !== undefined ? -s.mate : undefined })
 
@@ -19,7 +20,15 @@ const neg = (s: Score): Score => ({ cp: s.cp !== undefined ? -s.cp : undefined, 
  * "Reintentar errores": tus errores graves y oportunidades perdidas como puzzles con repaso FSRS.
  * Vale la mejor jugada o cualquier otra que el motor considere casi igual de buena.
  */
-export default function MistakeTrainer({ gameId, onOpenGame }: { gameId?: string; onOpenGame: (gameId: string, ply: number) => void }) {
+export default function MistakeTrainer({
+  gameId,
+  onOpenGame,
+  onGames,
+}: {
+  gameId?: string
+  onOpenGame: (gameId: string, ply: number) => void
+  onGames: () => void
+}) {
   const [queue, setQueue] = useState<MistakePuzzle[]>([])
   const [p, setP] = useState<MistakePuzzle | null>(null)
   const [fen, setFen] = useState('')
@@ -32,6 +41,7 @@ export default function MistakeTrainer({ gameId, onOpenGame }: { gameId?: string
 
   const load = useCallback(async () => {
     let list: MistakePuzzle[]
+    if (gameId && !(await db.games.get(gameId))) return null
     if (gameId) list = await db.mistakes.where('gameId').equals(gameId).sortBy('ply')
     else {
       const due = await dueCards('mistake')
@@ -56,9 +66,17 @@ export default function MistakeTrainer({ gameId, onOpenGame }: { gameId?: string
     setStarted(Date.now())
   }, [])
 
-  useEffect(() => {
-    load().then((l) => start(l[0]))
+  const reload = useCallback(() => {
+    setStatus('loading')
+    load().then(
+      (l) => (l ? start(l[0]) : setStatus('missing')),
+      (e) => {
+        console.error('[jaque] No se pudieron cargar los errores', e)
+        setStatus('error')
+      },
+    )
   }, [load, start])
+  useEffect(reload, [reload])
 
   /** `gaveUp`: ver la solución sin intentarlo; va al repaso pero no da XP ni racha. */
   async function finish(correct: boolean, gaveUp = false) {
@@ -101,6 +119,14 @@ export default function MistakeTrainer({ gameId, onOpenGame }: { gameId?: string
     start(rest[0])
   }
 
+  if (status === 'missing')
+    return (
+      <Notice title="Esta partida ya no está en este dispositivo" icon="games" actions={[{ label: 'Ir a Partidas', onClick: onGames, primary: true }]}>
+        Puede que la borraras o que el enlace sea de otro dispositivo.
+      </Notice>
+    )
+  if (status === 'error')
+    return <Notice title="No se pudieron cargar tus errores" actions={[{ label: 'Reintentar', onClick: reload, primary: true }]} />
   if (status === 'empty' || (!p && status !== 'loading'))
     return (
       <p className="card text-gray-300">

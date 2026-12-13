@@ -8,12 +8,13 @@ import { db, dueCards, getProfile, gradeCard, recordPuzzleAttempt, seenPuzzleIds
 import { checkPuzzleMove, META_THEMES, puzzleStart, selectPuzzle, solutionText, themeName, visibleThemes, type Puzzle } from '../../lib/puzzles'
 import { isProvisional } from '../../lib/glicko'
 import { gradeFromResult, Rating } from '../../lib/srs'
-import { bandsByDistance, findPuzzle, loadBand, loadPuzzleIndex } from './data'
+import { bandsByDistance, findPuzzle, loadBand, loadPuzzleIndex, PUZZLES_LOAD_ERROR } from './data'
+import Notice from '../../ui/Notice'
 import { award } from '../gamification/store'
 import { XP } from '../../lib/xp'
 import { seedPuzzleRatingIfNew } from '../plan/level'
 
-type Status = 'loading' | 'play' | 'solved' | 'failed' | 'empty'
+type Status = 'loading' | 'play' | 'solved' | 'failed' | 'empty' | 'error'
 type Mode = 'rated' | 'review'
 
 interface Run {
@@ -64,26 +65,38 @@ export default function PuzzleTrainer({ initialTheme = '', initialMode = 'rated'
     setMessage('')
     setDelta(null)
     setAnalyse(false)
-    await seedPuzzleRatingIfNew()
-    const prof = await getProfile()
     let puzzle: Puzzle | undefined
-    if (mode === 'review') {
-      const due = await dueCards('puzzle')
-      if (due.length) {
-        const c = due[Math.floor(Math.random() * due.length)]
-        const att = await db.puzzleAttempts.where('puzzleId').equals(c.ref).first()
-        puzzle = await findPuzzle(c.ref, att?.puzzleRating ?? prof.puzzle.rating)
+    try {
+      await seedPuzzleRatingIfNew()
+      const prof = await getProfile()
+      if (mode === 'review') {
+        const due = await dueCards('puzzle')
+        if (due.length) {
+          const c = due[Math.floor(Math.random() * due.length)]
+          const att = await db.puzzleAttempts.where('puzzleId').equals(c.ref).first()
+          puzzle = await findPuzzle(c.ref, att?.puzzleRating ?? prof.puzzle.rating)
+        }
+      } else {
+        // Un tema que no existe (enlace viejo o mal escrito) vuelve a Mezcla en vez de decir que no quedan.
+        if (theme && !(await loadPuzzleIndex()).themes[theme]) {
+          setTheme('')
+          return
+        }
+        const seen = await seenPuzzleIds()
+        for (const b of await bandsByDistance(prof.puzzle.rating)) {
+          puzzle = selectPuzzle(await loadBand(b.file), {
+            rating: prof.puzzle.rating,
+            theme: theme || undefined,
+            exclude: seen,
+          })
+          if (puzzle) break
+        }
       }
-    } else {
-      const seen = await seenPuzzleIds()
-      for (const b of await bandsByDistance(prof.puzzle.rating)) {
-        puzzle = selectPuzzle(await loadBand(b.file), {
-          rating: prof.puzzle.rating,
-          theme: theme || undefined,
-          exclude: seen,
-        })
-        if (puzzle) break
-      }
+    } catch (e) {
+      console.error('[jaque] Puzzles:', e)
+      setRun(null)
+      setStatus('error')
+      return
     }
     if (!puzzle) {
       setRun(null)
@@ -100,12 +113,16 @@ export default function PuzzleTrainer({ initialTheme = '', initialMode = 'rated'
     }, 500)
   }, [mode, theme])
 
-  useEffect(() => {
-    loadPuzzleIndex().then((i) =>
-      setThemes(Object.entries(i.themes).filter(([t]) => !META_THEMES.has(t)).sort((a, b) => b[1] - a[1])),
+  const loadThemes = useCallback(() => {
+    loadPuzzleIndex().then(
+      (i) => setThemes(Object.entries(i.themes).filter(([t]) => !META_THEMES.has(t)).sort((a, b) => b[1] - a[1])),
+      () => {}, // el aviso con «Reintentar» ya sale en el tablero
     )
+  }, [])
+  useEffect(() => {
+    loadThemes()
     refreshStats()
-  }, [refreshStats])
+  }, [loadThemes, refreshStats])
 
   useEffect(() => {
     next()
@@ -194,6 +211,25 @@ export default function PuzzleTrainer({ initialTheme = '', initialMode = 'rated'
             highlights={hint && expected ? [expected.slice(0, 2)] : undefined}
             onMove={onMove}
           />
+        ) : status === 'error' ? (
+          <div className="flex aspect-square w-full items-center justify-center rounded-[14px] bg-gray-800">
+            <Notice
+              compact
+              title={PUZZLES_LOAD_ERROR}
+              actions={[
+                {
+                  label: 'Reintentar',
+                  primary: true,
+                  onClick: () => {
+                    loadThemes()
+                    next()
+                  },
+                },
+              ]}
+            >
+              Comprueba la conexión e inténtalo de nuevo.
+            </Notice>
+          </div>
         ) : (
           <div className="flex aspect-square w-full items-center justify-center rounded-[14px] bg-gray-800 text-gray-400">
             {status === 'empty'

@@ -1,6 +1,7 @@
 import { db as defaultDb, type JaqueDB } from './db'
 import { reviveCard, type SrsCard } from './srs'
 import { SYNC_SPECS } from './sync'
+import { refreshGameStats } from './gameStatsCache'
 
 type Rec = Record<string, unknown>
 
@@ -61,11 +62,14 @@ export async function importData(data: unknown, d: JaqueDB = defaultDb): Promise
       if (put.length) await d.table(t).bulkPut(put)
     }
   })
+  await refreshGameStats(d)
 }
 
 /** Borra todo lo guardado en este dispositivo (incluido el estado de sincronización). */
 export async function clearLocalData(d: JaqueDB = defaultDb): Promise<void> {
   await d.transaction('rw', d.tables, async () => {
-    for (const t of d.tables) await t.clear()
+    // syncMeta al final: borrar las demás tablas apunta allí sus cambios pendientes.
+    for (const t of d.tables) if (t.name !== 'syncMeta') await t.clear()
+    await d.syncMeta.clear()
   })
 }

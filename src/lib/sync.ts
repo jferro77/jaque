@@ -1,5 +1,7 @@
-import { db as defaultDb, type JaqueDB } from './db'
-import { reviveCard, type SrsCard } from './srs'
+import { db as defaultDb, type JaqueDB, type Profile, type PuzzleAttempt } from './db'
+import { replayRating } from './glicko'
+import type { IndexableType } from 'dexie'
+import { MARK_PREFIX, SYNC_SPECS, type Rec, type Spec } from './syncSpecs'
 
 /**
  * Sincronización offline-first entre IndexedDB (Dexie) y un almacén remoto (Supabase).
@@ -10,8 +12,13 @@ import { reviveCard, type SrsCard } from './srs'
  * - Bajada: si el registro local no ha cambiado desde la base, se aplica el remoto.
  *   Si los dos han cambiado, gana el más reciente (`client_ts` frente a la marca local).
  *   Un borrado local gana frente a una edición remota.
+ *   Un `client_ts` más de 24 h en el futuro (reloj del otro dispositivo mal puesto) no se cree: se usa
+ *   la hora del servidor.
  * - Subida: todo registro cuyo hash difiere de la base se sube; una base sin registro local
- *   se sube como borrado.
+ *   se sube como borrado. Solo se miran los registros marcados como cambiados (`d|tabla|clave`, ver
+ *   `changeTracker` en syncSpecs.ts); la primera vez (sin cursor) se recorre todo.
+ * - Rating de puzzles: si los dos lados han jugado puzzles desde la última vez, se recalcula con todos
+ *   los intentos (el perfil es un único registro y si no ganaría uno y se perderían los del otro).
  * El cursor de bajada es el `updated_at` del servidor (con margen; aplicar dos veces no cambia nada).
  */
 
@@ -31,47 +38,7 @@ export interface Remote {
   push(rows: RemoteRow[]): Promise<void>
 }
 
-type Rec = Record<string, unknown>
-
-interface Spec {
-  name: 'profile' | 'cards' | 'repertoire' | 'lessons' | 'puzzleAttempts' | 'links' | 'settings' | 'mistakes' | 'xp' | 'runs' | 'achievements'
-  key(r: Rec): string
-  /** Marca de tiempo (ms) de la última modificación local, para resolver conflictos. */
-  stamp(r: Rec): number
-  /** Campos que solo existen en local (no se suben ni cuentan en el hash). */
-  localOnly?: string[]
-  revive?(r: Rec): Rec
-}
-
-const num = (v: unknown) => (typeof v === 'number' ? v : 0)
-
-export const SYNC_SPECS: Spec[] = [
-  { name: 'profile', key: (r) => String(r.id), stamp: (r) => num(r.updatedAt) },
-  {
-    name: 'cards',
-    key: (r) => String(r.id),
-    stamp: (r) => {
-      const lr = (r as unknown as SrsCard).card?.last_review
-      return lr ? new Date(lr).getTime() : 0
-    },
-    revive: (r) => reviveCard(r as unknown as SrsCard) as unknown as Rec,
-  },
-  { name: 'repertoire', key: (r) => String(r.id), stamp: (r) => num(r.addedAt) },
-  { name: 'lessons', key: (r) => String(r.lessonId), stamp: (r) => num(r.updatedAt) },
-  {
-    name: 'puzzleAttempts',
-    key: (r) => `${r.at}:${r.puzzleId}`,
-    stamp: (r) => num(r.at),
-    localOnly: ['id'],
-  },
-  { name: 'links', key: (r) => String(r.id), stamp: (r) => num(r.updatedAt) },
-  { name: 'settings', key: (r) => String(r.key), stamp: (r) => num(r.updatedAt) },
-  { name: 'mistakes', key: (r) => String(r.id), stamp: (r) => num(r.createdAt) },
-  // Gamificación: registros de solo añadir (la racha y los totales se derivan de ellos).
-  { name: 'xp', key: (r) => String(r.id), stamp: (r) => num(r.at) },
-  { name: 'runs', key: (r) => String(r.id), stamp: (r) => num(r.at) },
-  { name: 'achievements', key: (r) => String(r.id), stamp: (r) => num(r.at) },
-]
+export { SYNC_SPECS }
 
 /** JSON con claves ordenadas (los jsonb de Postgres no conservan el orden). */
 export function stableStringify(v: unknown): string {
@@ -135,9 +102,22 @@ export async function claimDevice(userId: string, d: JaqueDB = defaultDb): Promi
 }
 
 const OVERLAP_MS = 30_000
+/** Un `client_ts` más adelantado que esto respecto a nuestro reloj no es de fiar. */
+const MAX_CLOCK_SKEW_MS = 24 * 3600_000
+/** Marca en syncMeta: ya se hizo una pasada completa con el registro de cambios activo. */
+const TRACKED = 'tracked'
+
+/** Marca de tiempo de una fila remota para resolver conflictos, sin creer relojes muy adelantados. */
+export function remoteStamp(row: RemoteRow, now: number): number {
+  if (row.client_ts <= now + MAX_CLOCK_SKEW_MS) return row.client_ts
+  const server = row.updated_at ? Date.parse(row.updated_at) : NaN
+  return Number.isFinite(server) ? server : now
+}
 
 export async function sync(remote: Remote, d: JaqueDB = defaultDb, now = Date.now()): Promise<SyncResult> {
   const cursor = (await d.syncMeta.get('cursor'))?.value ?? null
+  // Sin cursor (primera vez, datos borrados o de antes del registro de cambios) se recorre todo.
+  const full = !cursor || !(await d.syncMeta.get(TRACKED))
   const since = cursor ? new Date(Date.parse(cursor) - OVERLAP_MS).toISOString() : null
   const rows = await remote.pull(since)
 
@@ -148,20 +128,63 @@ export async function sync(remote: Remote, d: JaqueDB = defaultDb, now = Date.no
 
   const toPush: RemoteRow[] = []
   const baseAfterPush: { id: string; hash: string | null }[] = []
+  /** Marcas procesadas con el valor que tenían (si cambia mientras se sube, se queda para la próxima). */
+  const marksSeen = new Map<string, string>()
 
   await d.transaction('rw', [...tables, d.syncMeta], async () => {
+    // Registros locales (por tabla y clave de sincronización) y bases que hacen falta: todo en la pasada
+    // completa; si no, solo los que llegan y los marcados como cambiados. Lecturas y escrituras en bloque.
+    const local = new Map<string, Map<string, Rec>>(SYNC_SPECS.map((s) => [s.name, new Map()]))
     const base = new Map<string, string>()
-    for (const m of await d.syncMeta.where('id').startsWith('b|').toArray()) base.set(m.id, m.value)
+    /** Claves marcadas como cambiadas, por tabla. */
+    const marked = new Map<string, Set<string>>(SYNC_SPECS.map((s) => [s.name, new Set()]))
+    const readMarks = async () => {
+      for (const m of await d.syncMeta.where('id').startsWith(MARK_PREFIX).toArray()) {
+        marksSeen.set(m.id, m.value)
+        const sep = m.id.indexOf('|', MARK_PREFIX.length)
+        marked.get(m.id.slice(MARK_PREFIX.length, sep))?.add(m.id.slice(sep + 1))
+      }
+    }
+    await readMarks()
 
-    // Registros locales por clave de sincronización.
-    const local = new Map<string, Map<string, Rec>>()
-    for (const s of SYNC_SPECS) {
-      const m = new Map<string, Rec>()
-      for (const r of (await d.table(s.name).toArray()) as Rec[]) m.set(s.key(r), r)
-      local.set(s.name, m)
+    if (full) {
+      for (const m of await d.syncMeta.where('id').startsWith('b|').toArray()) base.set(m.id, m.value)
+      for (const s of SYNC_SPECS) {
+        const m = local.get(s.name)!
+        for (const r of (await d.table(s.name).toArray()) as Rec[]) m.set(s.key(r), r)
+      }
+    } else {
+      const wanted = new Map<string, Set<string>>(SYNC_SPECS.map((s) => [s.name, new Set(marked.get(s.name))]))
+      for (const row of rows) wanted.get(row.tbl)?.add(row.key)
+      const bids: string[] = []
+      for (const s of SYNC_SPECS) {
+        const keys = [...wanted.get(s.name)!]
+        if (!keys.length) continue
+        bids.push(...keys.map((k) => baseId(s.name, k)))
+        const m = local.get(s.name)!
+        const t = d.table(s.name)
+        const found = (
+          s.name === 'puzzleAttempts'
+            ? await t.where('at').anyOf([...new Set(keys.map((k) => Number(k.slice(0, k.indexOf(':')))))]).toArray()
+            : await t.bulkGet(keys)
+        ) as (Rec | undefined)[]
+        for (const r of found) if (r && wanted.get(s.name)!.has(s.key(r))) m.set(s.key(r), r)
+      }
+      const metas = await d.syncMeta.bulkGet(bids)
+      metas.forEach((m, i) => m && base.set(bids[i], m.value))
     }
 
+    // Intentos de puzzle sin subir (antes de la bajada): si también llegan del otro lado, hay que fusionar el rating.
+    const attemptsSpec = specs.get('puzzleAttempts')!
+    const pendingAttempts = full
+      ? [...local.get('puzzleAttempts')!].some(([key, r]) => base.get(baseId('puzzleAttempts', key)) !== hashRec(attemptsSpec, r))
+      : marked.get('puzzleAttempts')!.size > 0
+    let remoteAttempts = false
+
     // 1. Bajada
+    const puts = new Map<string, Rec[]>()
+    const dels = new Map<string, IndexableType[]>()
+    const touched = new Set<string>()
     for (const row of rows) {
       if (row.updated_at && (!newCursor || row.updated_at > newCursor)) newCursor = row.updated_at
       const spec = specs.get(row.tbl)
@@ -177,60 +200,92 @@ export async function sync(remote: Remote, d: JaqueDB = defaultDb, now = Date.no
       if (remoteHash !== localHash) {
         const localChanged = localHash !== baseHash
         const deletedLocally = localChanged && !cur
-        const apply = !localChanged || (!deletedLocally && row.client_ts > spec.stamp(cur!))
+        const apply = !localChanged || (!deletedLocally && remoteStamp(row, now) > Math.min(spec.stamp(cur!), now))
         if (!apply) continue
-        const table = d.table(spec.name)
         if (incoming) {
           const rec = cur && spec.localOnly ? { ...incoming, ...pick(cur, spec.localOnly) } : incoming
-          await table.put(rec)
+          if (!puts.has(spec.name)) puts.set(spec.name, [])
+          puts.get(spec.name)!.push(rec)
           m.set(row.key, rec)
+          if (spec.name === 'puzzleAttempts' && !cur) remoteAttempts = true
         } else if (cur) {
-          await table.delete(spec.localOnly ? (cur.id as number) : row.key)
+          if (!dels.has(spec.name)) dels.set(spec.name, [])
+          dels.get(spec.name)!.push(spec.localOnly ? (cur.id as number) : row.key)
           m.delete(row.key)
         }
         applied++
       }
-      if (remoteHash) base.set(bid, remoteHash)
-      else base.delete(bid)
-      if (remoteHash) await d.syncMeta.put({ id: bid, value: remoteHash })
-      else await d.syncMeta.delete(bid)
+      if (baseHash !== remoteHash) {
+        if (remoteHash) base.set(bid, remoteHash)
+        else base.delete(bid)
+        touched.add(bid)
+      }
+    }
+    for (const [t, recs] of puts) await d.table(t).bulkPut(recs)
+    for (const [t, keys] of dels) await d.table(t).bulkDelete(keys)
+    const bput = [...touched].filter((id) => base.has(id))
+    const bdel = [...touched].filter((id) => !base.has(id))
+    if (bput.length) await d.syncMeta.bulkPut(bput.map((id) => ({ id, value: base.get(id)! })))
+    if (bdel.length) await d.syncMeta.bulkDelete(bdel)
+
+    // 2. Rating de puzzles jugados sin conexión en los dos lados: se rehace con todos los intentos.
+    if (pendingAttempts && remoteAttempts) {
+      const attempts = (await d.puzzleAttempts.toArray()) as PuzzleAttempt[]
+      const prof = (await d.profile.get('me')) as Profile | undefined
+      const merged: Profile = {
+        ...(prof ?? { id: 'me' }),
+        id: 'me',
+        puzzle: replayRating(attempts, prof?.seed),
+        updatedAt: Math.max(prof?.updatedAt ?? 0, ...attempts.map((a) => a.at)) + 1,
+      }
+      await d.profile.put(merged)
+      local.get('profile')!.set('me', merged as unknown as Rec)
+      marked.get('profile')!.add('me')
+      applied++
     }
 
-    // 2. Cambios locales pendientes
-    for (const s of SYNC_SPECS) {
-      const m = local.get(s.name)!
-      for (const [key, r] of m) {
+    // Marcas otra vez: las escrituras de la bajada también apuntan las suyas (se consumen ya).
+    if (puts.size || dels.size || applied) await readMarks()
+
+    // 3. Cambios locales pendientes
+    const queue = (s: Spec, key: string) => {
+      const r = local.get(s.name)!.get(key)
+      const bid = baseId(s.name, key)
+      const b = base.get(bid)
+      if (r) {
         const h = hashRec(s, r)
-        const bid = baseId(s.name, key)
-        if (base.get(bid) === h) continue
-        toPush.push({
-          tbl: s.name,
-          key,
-          data: JSON.parse(JSON.stringify(strip(s, r))),
-          client_ts: s.stamp(r),
-          deleted: false,
-        })
+        if (b === h) return
+        toPush.push({ tbl: s.name, key, data: JSON.parse(JSON.stringify(strip(s, r))), client_ts: s.stamp(r), deleted: false })
         baseAfterPush.push({ id: bid, hash: h })
-      }
-      const prefix = `b|${s.name}|`
-      for (const bid of base.keys()) {
-        if (!bid.startsWith(prefix)) continue
-        const key = bid.slice(prefix.length)
-        if (m.has(key)) continue
+      } else if (b) {
+        // Base sin registro local: se borró aquí.
         toPush.push({ tbl: s.name, key, data: null, client_ts: now, deleted: true })
         baseAfterPush.push({ id: bid, hash: null })
       }
+    }
+    for (const s of SYNC_SPECS) {
+      if (full) {
+        const prefix = `b|${s.name}|`
+        const keys = new Set(local.get(s.name)!.keys())
+        for (const bid of base.keys()) if (bid.startsWith(prefix)) keys.add(bid.slice(prefix.length))
+        for (const key of keys) queue(s, key)
+      } else for (const key of marked.get(s.name)!) queue(s, key)
     }
   })
 
   if (toPush.length) await remote.push(toPush)
 
   await d.transaction('rw', d.syncMeta, async () => {
-    for (const b of baseAfterPush) {
-      if (b.hash) await d.syncMeta.put({ id: b.id, value: b.hash })
-      else await d.syncMeta.delete(b.id)
-    }
+    const put = baseAfterPush.filter((b) => b.hash).map((b) => ({ id: b.id, value: b.hash! }))
+    const del = baseAfterPush.filter((b) => !b.hash).map((b) => b.id)
+    if (put.length) await d.syncMeta.bulkPut(put)
+    if (del.length) await d.syncMeta.bulkDelete(del)
+    const ids = [...marksSeen.keys()]
+    const cur = await d.syncMeta.bulkGet(ids)
+    const done = ids.filter((id, i) => cur[i]?.value === marksSeen.get(id))
+    if (done.length) await d.syncMeta.bulkDelete(done)
     if (newCursor) await d.syncMeta.put({ id: 'cursor', value: newCursor })
+    if (full) await d.syncMeta.put({ id: TRACKED, value: new Date(now).toISOString() })
     await d.syncMeta.put({ id: 'lastSync', value: new Date(now).toISOString() })
   })
 

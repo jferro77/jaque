@@ -13,7 +13,7 @@ import Footer from './Footer'
 import Board from '../board/Board'
 import Icon from '../../ui/Icon'
 import Logo from '../../ui/Logo'
-import { KEY, TEST_KEY } from './state'
+import { historyStep, KEY, TEST_KEY } from './state'
 
 type Step = 'welcome' | 'level' | 'connect' | 'repertoire' | 'goal'
 const STEPS: Step[] = ['welcome', 'level', 'connect', 'repertoire', 'goal']
@@ -54,11 +54,37 @@ export default function Onboarding({ onDone, onPrivacy }: { onDone: (next: 'home
   const heading = useRef<HTMLHeadingElement>(null)
   const index = STEPS.indexOf(step)
 
-  const setStep = (s: Step) => {
+  const showStep = (s: Step) => {
     localStorage.setItem(KEY, s)
     setStepState(s)
     window.scrollTo(0, 0)
   }
+  /**
+   * Cada paso es una entrada del historial: el botón atrás (navegador o Android) vuelve al paso anterior
+   * en vez de salir. Se conserva el estado de ruta de App (`view`, `idx`) en cada entrada.
+   */
+  const stepState = (s: Step) => ({ ...(history.state ?? {}), onboardingStep: s })
+  const setStep = (s: Step) => {
+    if (STEPS.indexOf(s) > STEPS.indexOf(step)) history.pushState(stepState(s), '', location.href)
+    else history.replaceState(stepState(s), '', location.href)
+    showStep(s)
+  }
+  const back = () => (historyStep() && index > 0 ? history.back() : setStep(STEPS[index - 1]))
+  // Al abrir (o recargar, o volver de Lichess a mitad) se rehace la pila de pasos hasta el guardado.
+  useEffect(() => {
+    if (historyStep() === step) return
+    history.replaceState(stepState('welcome'), '', location.href)
+    for (const s of STEPS.slice(1, STEPS.indexOf(step) + 1)) history.pushState(stepState(s), '', location.href)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+  useEffect(() => {
+    const on = (e: PopStateEvent) => {
+      const s = (e.state as { onboardingStep?: Step } | null)?.onboardingStep
+      if (s && STEPS.includes(s)) showStep(s)
+    }
+    window.addEventListener('popstate', on)
+    return () => window.removeEventListener('popstate', on)
+  }, [])
   useEffect(() => {
     getGoal().then(setGoalState)
   }, [])
@@ -138,7 +164,7 @@ export default function Onboarding({ onDone, onPrivacy }: { onDone: (next: 'home
   return (
     <div className="mx-auto min-h-dvh max-w-3xl px-4 pb-16 pt-6 sm:px-6">
       <div className="mb-8 flex items-center gap-3">
-        <button className="btn btn-ghost px-2" onClick={() => setStep(STEPS[index - 1])} aria-label="Paso anterior">
+        <button className="btn btn-ghost px-2" onClick={back} aria-label="Paso anterior">
           <Icon name="back" />
         </button>
         <div

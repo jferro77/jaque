@@ -6,6 +6,7 @@ import type { ImportedGame, MistakePuzzle } from './types'
 import type { RunRecord } from './rush'
 import type { XpEvent } from './xp'
 import { chesscomOpeningName } from './external'
+import { changeTracker } from './syncSpecs'
 
 export type { ImportedGame, MistakePuzzle, RunRecord, XpEvent }
 import { newSrsCard, Rating, reviewCard, type Grade, type SrsCard } from './srs'
@@ -16,6 +17,8 @@ export interface Profile {
   id: 'me'
   puzzle: Glicko
   updatedAt: number
+  /** Rating inicial estimado (si se sembró): punto de partida al recalcular el rating con todos los intentos. */
+  seed?: Glicko
 }
 
 export interface PuzzleAttempt {
@@ -93,6 +96,8 @@ export class JaqueDB extends Dexie {
 
   constructor(name = 'jaque') {
     super(name)
+    // Apunta en syncMeta cada cambio de las tablas sincronizadas (sync.ts sube solo esos).
+    this.use(changeTracker())
     this.version(1).stores({
       profile: 'id',
       puzzleAttempts: '++id, puzzleId, at',
@@ -160,6 +165,7 @@ export async function recordPuzzleAttempt(
   return d.transaction('rw', d.profile, d.puzzleAttempts, d.cards, async () => {
     const prof = await getProfile(d)
     const next: Profile = {
+      ...prof,
       id: 'me',
       puzzle: updateGlicko(prof.puzzle, puzzle.rating, solved ? 1 : 0),
       updatedAt: now.getTime(),

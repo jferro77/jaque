@@ -97,7 +97,8 @@ Deno.serve(async (req) => {
       try {
         await webpush.sendNotification(
           { endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } },
-          JSON.stringify(TEXT[kind](n)),
+          // La misma etiqueta que los avisos de la app (notify.ts, notify-sw.js): uno sustituye al otro, no se duplican.
+          JSON.stringify({ ...TEXT[kind](n), tag: `jaque-${kind}` }),
           { TTL: 3600 },
         )
         lastSent[kind] = local.day

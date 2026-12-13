@@ -4,7 +4,7 @@ import { dueCards, getSetting, setSetting } from '../../lib/db'
 import { DEFAULT_REMINDERS, planReminders, type Reminder, type ReminderSettings } from '../../lib/reminders'
 import { supabase } from '../../lib/supabase'
 import { SYNCED_EVENT } from '../account/syncStore'
-import { loadGami, XP_EVENT } from './store'
+import { loadGami, XP_EVENT, type GamiData, type XpAward } from './store'
 
 /**
  * Recordatorios en cada plataforma:
@@ -58,10 +58,10 @@ export async function requestPermission(): Promise<boolean> {
 // ---------------------------------------------------------------------------
 // Plan y reparto por plataforma
 // ---------------------------------------------------------------------------
-export async function currentPlan(now = new Date()): Promise<{ settings: ReminderSettings; plan: Reminder[] }> {
+export async function currentPlan(now = new Date(), gami?: GamiData): Promise<{ settings: ReminderSettings; plan: Reminder[] }> {
   const [settings, g, dp, dop, dm] = await Promise.all([
     getReminderSettings(),
-    loadGami(now),
+    gami ?? loadGami(now),
     dueCards('puzzle', now),
     dueCards('opening', now),
     dueCards('mistake', now),
@@ -80,13 +80,16 @@ let timers: number[] = []
 let refreshing: Promise<void> | null = null
 let queued = false
 
-/** Recalcula y reprograma los recordatorios (al abrir, al ganar XP, al cambiar ajustes…). */
-export function refreshReminders(): Promise<void> {
+/**
+ * Recalcula y reprograma los recordatorios (al abrir, al ganar XP, al cambiar ajustes…).
+ * `gami`: el estado que acaba de calcular un premio, para no leerlo otra vez.
+ */
+export function refreshReminders(gami?: GamiData): Promise<void> {
   if (refreshing) {
     queued = true
     return refreshing
   }
-  refreshing = doRefresh()
+  refreshing = doRefresh(gami)
     .catch((e) => console.warn('Recordatorios:', e))
     .finally(() => {
       refreshing = null
@@ -98,15 +101,23 @@ export function refreshReminders(): Promise<void> {
   return refreshing
 }
 
-async function doRefresh() {
-  const { settings, plan } = await currentPlan()
+async function doRefresh(gami?: GamiData) {
+  const { settings, plan } = await currentPlan(new Date(), gami)
   const cap = capacitorNotifications()
   if (cap) {
     const pending = await cap.getPending()
     if (pending.notifications.length) await cap.cancel({ notifications: pending.notifications.map((n) => ({ id: n.id })) })
     if (plan.length)
       await cap.schedule({
-        notifications: plan.map((r) => ({ id: r.id, title: r.title, body: r.body, schedule: { at: new Date(r.at), allowWhileIdle: true }, extra: { go: r.go } })),
+        // Alarma inexacta que suena aunque el móvil esté en reposo: sin permiso de alarmas exactas (ver docs/android.md).
+        notifications: plan.map((r) => ({
+          id: r.id,
+          title: r.title,
+          body: r.body,
+          schedule: { at: new Date(r.at), allowWhileIdle: true },
+          isExactNotification: false,
+          extra: { go: r.go },
+        })),
       })
     return
   }
@@ -115,13 +126,19 @@ async function doRefresh() {
   timers = []
   await saveSwPlan(plan)
   if (Notification.permission !== 'granted') return
+  // Con Web Push activo los avisos llegan del servidor: sin temporizadores ni sincronización periódica,
+  // que repetirían el mismo aviso.
+  const pushing = await syncPushSubscription(settings).catch((e) => {
+    console.warn('Web Push:', e)
+    return false
+  })
+  await registerPeriodicSync(settings.enabled && !pushing)
+  if (pushing) return
   // Temporizadores para lo de hoy mientras la app siga abierta (se vuelve a comprobar antes de avisar).
   for (const r of plan) {
     const ms = r.at - Date.now()
     if (ms > 0 && ms < 24 * 3600_000) timers.push(window.setTimeout(() => fireIfStillNeeded(r), ms))
   }
-  await registerPeriodicSync(settings.enabled)
-  await syncPushSubscription(settings)
 }
 
 async function fireIfStillNeeded(r: Reminder) {
@@ -208,19 +225,20 @@ function b64ToBytes(b64: string): Uint8Array<ArrayBuffer> {
   return out
 }
 
-async function syncPushSubscription(settings: ReminderSettings) {
-  if (!pushAvailable() || !supabase) return
+/** Da de alta (o de baja) la suscripción Web Push. Devuelve si queda activa (el servidor mandará los avisos). */
+async function syncPushSubscription(settings: ReminderSettings): Promise<boolean> {
+  if (!pushAvailable() || !supabase) return false
   const { data } = await supabase.auth.getSession()
-  if (!data.session) return
+  if (!data.session) return false
   const reg = await navigator.serviceWorker.getRegistration()
-  if (!reg) return
+  if (!reg) return false
   let sub = await reg.pushManager.getSubscription()
   if (!settings.enabled) {
     if (sub) {
       await supabase.from('push_subscriptions').delete().eq('endpoint', sub.endpoint)
       await sub.unsubscribe()
     }
-    return
+    return false
   }
   sub ??= await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToBytes(VAPID!) })
   const j = sub.toJSON()
@@ -232,7 +250,11 @@ async function syncPushSubscription(settings: ReminderSettings) {
     prefs: settings,
     updated_at: new Date().toISOString(),
   })
-  if (error) console.warn('Web Push:', error.message)
+  if (error) {
+    console.warn('Web Push:', error.message)
+    return false
+  }
+  return true
 }
 
 /**
@@ -260,7 +282,7 @@ export function startReminders() {
   if (started) return
   started = true
   refreshReminders()
-  window.addEventListener(XP_EVENT, () => refreshReminders())
+  window.addEventListener(XP_EVENT, (e) => refreshReminders((e as CustomEvent<XpAward | undefined>).detail?.data))
   window.addEventListener(SYNCED_EVENT, () => refreshReminders())
   document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && refreshReminders())
   capacitorNotifications()?.addListener('localNotificationActionPerformed', (a) => {

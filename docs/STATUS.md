@@ -655,7 +655,7 @@ Pendiente:
 - Coordenadas: chessground las colocaba desplazadas una casilla (la «b» en la columna a, la h sin letra) y pegadas
   al borde. Ahora van dentro de las casillas del borde (letras abajo a la derecha, números arriba a la izquierda),
   más grandes y con el color contrario a la casilla, en blancas y negras (`index.css`).
-- **Play en la revisión**: botón «▶ Play» que avanza la partida sola (1,3 s por jugada) y se para en las jugadas
+- **Play en la revisión**: botón «▶ Play» que avanza la partida sola (0,7 s por jugada) y se para en las jugadas
   brillantes, grandes, errores, oportunidades perdidas, errores graves y momentos clave, con vibración corta y el
   aviso «Momento importante» en la ficha; Play otra vez sigue. Cualquier navegación manual lo pausa.
 
@@ -670,7 +670,7 @@ Pendiente:
 - Teoría: tras el libro, las jugadas sólidas de las 6 primeras jugadas siguen siendo teoría (las partidas ya analizadas
   hay que reanalizarlas para verlo).
 - Android: splash melocotón, fondo de la WebView oscuro; manifest con el color oscuro.
-Pendiente: recompilar el APK (necesita JDK 21).
+APK recompilado el 13-12 con el JDK 21 de Eclipse Adoptium (`JAVA_HOME=C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot`).
 
 ## Arreglos «importantes» de interfaz (rama claude/fallos-importantes-36be8e)
 

@@ -27,7 +27,7 @@ export interface ReviewNav {
 
 /** Al reproducir, se para en estas jugadas (además de en los momentos clave de la partida). */
 const STOP_AT: MoveClass[] = ['brilliant', 'great', 'mistake', 'miss', 'blunder']
-const STEP_MS = 1300
+const STEP_MS = 700
 
 const pad = (n: number) => String(Math.floor(n)).padStart(2, '0')
 const fmtClock = (s: number) =>

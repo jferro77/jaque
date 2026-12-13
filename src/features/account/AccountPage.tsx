@@ -18,9 +18,6 @@ const primary = 'btn btn-primary'
 const input = 'input'
 
 
-/** ¿La URL actual es la vuelta del OAuth de Lichess? */
-export { isLichessCallback }
-
 export default function AccountPage() {
   return (
     <div className="mx-auto max-w-2xl space-y-4">
@@ -47,7 +44,7 @@ function AppearanceBox() {
       <h2 className="text-lg">Apariencia</h2>
       <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Tema">
         {THEMES.map((t) => (
-          <button key={t.id} role="radio" aria-checked={pref === t.id} className="chip" aria-pressed={pref === t.id} onClick={() => setThemePref(t.id)}>
+          <button key={t.id} role="radio" aria-checked={pref === t.id} className="chip" onClick={() => setThemePref(t.id)}>
             <Icon name={t.icon} size={18} />
             {t.label}
           </button>
@@ -200,10 +197,14 @@ export function LinksBox() {
   const [ccUser, setCcUser] = useState('')
   const handled = useRef(false)
 
-  const load = useCallback(async () => {
-    setLinks(await db.links.toArray())
-    setGames(await db.games.count())
-  }, [])
+  const load = useCallback(
+    () =>
+      Promise.all([db.links.toArray(), db.games.count()]).then(([l, g]) => {
+        setLinks(l)
+        setGames(g)
+      }),
+    [],
+  )
 
   useEffect(() => {
     load()
@@ -242,11 +243,13 @@ export function LinksBox() {
     const saved = JSON.parse(sessionStorage.getItem(OAUTH_KEY) ?? 'null') as { state: string; verifier: string } | null
     sessionStorage.removeItem(OAUTH_KEY)
     const code = params.get('code')
-    if (!saved || !code || params.get('state') !== saved.state) {
-      setError(params.get('error') === 'access_denied' ? 'Has cancelado la conexión con Lichess.' : 'La conexión con Lichess no se pudo completar.')
-      return
-    }
-    run('lichess', () => finishLichessConnect(code, saved.verifier))
+    void Promise.resolve().then(() =>
+      run('lichess', async () => {
+        if (!saved || !code || params.get('state') !== saved.state)
+          throw new Error(params.get('error') === 'access_denied' ? 'Has cancelado la conexión con Lichess.' : 'La conexión con Lichess no se pudo completar.')
+        await finishLichessConnect(code, saved.verifier)
+      }),
+    )
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 

@@ -86,10 +86,10 @@ export default function ReviewPage({
           <h1 className="page-title">Partidas</h1>
           <p className="mt-1 text-gray-400">Tus partidas de Lichess y Chess.com, analizadas jugada a jugada.</p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex w-full gap-2 sm:w-auto">
           {games.length > 0 && (
             <button
-              className="btn"
+              className="btn flex-1 whitespace-nowrap px-2 text-[13px] sm:flex-none sm:px-4 sm:text-[15px]"
               disabled={refreshing}
               onClick={async () => {
                 setRefreshing(true)
@@ -106,14 +106,14 @@ export default function ReviewPage({
               {refreshing ? 'Buscando…' : 'Buscar nuevas'}
             </button>
           )}
-          <button className="btn btn-primary" onClick={nav.onRetry}>
+          <button className="btn btn-primary flex-1 whitespace-nowrap px-2 text-[13px] sm:flex-none sm:px-4 sm:text-[15px]" onClick={nav.onRetry}>
             Entrenar mis errores
           </button>
         </div>
       </div>
-      <div className="-mx-4 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:px-0" role="tablist" aria-label="Secciones">
+      <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap" role="tablist" aria-label="Secciones">
         {tabs.map(([t, label]) => (
-          <button key={t} role="tab" aria-selected={tab === t} className="chip shrink-0" aria-pressed={tab === t} onClick={() => setTab(t)}>
+          <button key={t} role="tab" aria-selected={tab === t} className="chip justify-center" aria-pressed={tab === t} onClick={() => setTab(t)}>
             {label}
           </button>
         ))}

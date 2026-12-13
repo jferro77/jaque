@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Chess } from 'chess.js'
 import Board from '../board/Board'
+import KingChip from '../../ui/KingChip'
 import EvalPanel from '../engine/EvalPanel'
 import { playUci } from '../../lib/chess'
 import { db, dueCards, getProfile, gradeCard, recordPuzzleAttempt, seenPuzzleIds } from '../../lib/db'
@@ -204,12 +205,13 @@ export default function PuzzleTrainer({ initialTheme = '', initialMode = 'rated'
           <div className="card">
             <p className="flex items-center gap-2 font-display text-lg font-bold">
               {(status === 'play' || status === 'loading') && (
-                <span className={`h-4 w-4 rounded-full border-2 border-gray-500 ${run.userColor === 'white' ? 'bg-white' : 'bg-gray-950'}`} aria-hidden="true" />
+                <KingChip color={run.userColor} />
               )}
               {status === 'play' || status === 'loading'
                 ? `Juegan las ${run.userColor === 'white' ? 'blancas' : 'negras'}`
                 : `Puzzle ${run.puzzle.rating}`}
             </p>
+            {hint && status === 'play' && <p className="mt-1 font-medium text-brand">Pista: mueve la pieza marcada.</p>}
             {message && (
               <p role="status" className={`mt-1 font-medium ${status === 'solved' ? 'text-ok' : failed ? 'text-coral' : 'text-gray-200'}`}>
                 {message}
@@ -257,7 +259,14 @@ export default function PuzzleTrainer({ initialTheme = '', initialMode = 'rated'
           <p className="text-sm text-gray-400">Tu rating de puzzles</p>
           <p className="figure text-3xl">
             {rating ? Math.round(rating.rating) : '…'}
-            {rating && isProvisional(rating) && <span className="text-base text-gray-400">?</span>}
+            {rating && isProvisional(rating) && (
+              <span
+                className="ml-2 inline-block cursor-help rounded-full border-2 border-dashed border-gray-500 px-2.5 py-0.5 align-middle font-sans text-xs font-bold text-gray-400"
+                title="Rating provisional: se ajustará cuando resuelvas más puzzles."
+              >
+                provisional
+              </span>
+            )}
             {delta !== null && (
               <span className={`ml-2 text-lg ${delta >= 0 ? 'text-ok' : 'text-coral'}`}>
                 {delta >= 0 ? `+${delta}` : delta}

@@ -105,7 +105,7 @@ export default function ProgressPage({ onAchievements }: { onAchievements: () =>
             <p className="mt-4 text-sm text-gray-400">Objetivo diario</p>
             <div className="mt-1.5 flex flex-wrap gap-2" role="radiogroup" aria-label="Objetivo diario">
               {GOALS.map((x) => (
-                <button key={x.xp} role="radio" aria-checked={g.goal === x.xp} className="chip" aria-pressed={g.goal === x.xp} onClick={() => setGoal(x.xp)}>
+                <button key={x.xp} role="radio" aria-checked={g.goal === x.xp} aria-label={`${x.name}, ${x.xp} XP al día`} className="chip" onClick={() => setGoal(x.xp)}>
                   {x.name} · {x.xp} XP
                 </button>
               ))}

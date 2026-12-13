@@ -3,8 +3,9 @@
 //   icon.png        icono normal (el dibujo llega al 90 % del radio)
 //   icon-padded.png con más margen: maskable de la PWA y primer plano adaptativo de Android
 //   splash.png      pantalla de carga
+//   icon-small.svg  variante simplificada (solo el caballo) para favicon y logo dentro de la app
 // Uso: node scripts/make-icons.ts && npx capacitor-assets generate --android
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import sharp from 'sharp'
 import { Resvg } from '@resvg/resvg-js'
 
@@ -28,13 +29,16 @@ async function icon(src: string, size: number, file: string, round = false) {
 }
 
 // Web y PWA
-await icon('icon.png', 64, 'public/favicon.png', true)
 await icon('icon.png', 192, 'public/pwa-192.png', true)
 await icon('icon.png', 512, 'public/pwa-512.png', true)
 await icon('icon-padded.png', 512, 'public/pwa-maskable-512.png')
 await icon('icon.png', 180, 'public/apple-touch-icon.png')
-// Logo dentro de la app
-await icon('icon.png', 128, 'src/ui/logo.png', true)
+// Logo dentro de la app y favicon: a 16–34 px el dibujo completo es un borrón, así que usan la variante simplificada.
+const small = readFileSync(`${L}/icon-small.svg`, 'utf8')
+for (const [size, file] of [[64, 'public/favicon.png'], [128, 'src/ui/logo.png']] as const) {
+  writeFileSync(file, new Resvg(small, { fitTo: { mode: 'width', value: size } }).render().asPng())
+  console.log(file)
+}
 
 // Android (entrada de capacitor-assets)
 mkdirSync('assets', { recursive: true })

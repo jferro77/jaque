@@ -61,7 +61,7 @@ export default function OpeningTrainer() {
   }
 
   useEffect(() => {
-    reload()
+    void Promise.resolve().then(reload)
   }, [])
 
   if (session)

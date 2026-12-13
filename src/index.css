@@ -180,6 +180,7 @@
     box-shadow: 0 2px 0 var(--color-gray-700);
   }
   .chip[aria-pressed='true'],
+  .chip[aria-checked='true'],
   .chip[aria-current='page'] {
     @apply border-brand bg-brand-soft text-brand-strong;
     box-shadow: 0 2px 0 var(--color-brand);
@@ -463,4 +464,11 @@ cg-board square.current-premove {
   95% {
     transform: scaleY(0.1);
   }
+}
+
+/* Play/Pausa de la revisión: en móvil «▶ Play» se partía en dos líneas y hacía más alta toda la fila. */
+.btn[aria-label='Reproducir la partida'],
+.btn[aria-label='Pausar'] {
+  padding-inline: 0.25rem;
+  white-space: nowrap;
 }

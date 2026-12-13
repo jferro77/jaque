@@ -47,8 +47,10 @@ export default function PlayVsEngine({ fen, color, level, onBack }: { fen: strin
     if (turn !== color) engineMove(fen)
   }
 
+  // Al entrar, si le toca al rival, mueve él (el resto del estado ya es el inicial).
   useEffect(() => {
-    reset()
+    const turn = new Chess(fen).turn() === 'w' ? 'white' : 'black'
+    if (turn !== color) void Promise.resolve().then(() => engineMove(fen))
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 

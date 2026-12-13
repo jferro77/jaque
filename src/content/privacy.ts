@@ -1,9 +1,7 @@
 /**
  * Texto de la política de privacidad. Lo usan la pantalla «Privacidad» (`?v=privacy`) y, copiado a mano,
  * `public/privacidad.html` (para la ficha de Google Play). `privacy.test.ts` comprueba que coinciden.
- *
- * TODO(legal): antes de publicar, confirmar la región del proyecto de Supabase (Project Settings → General)
- * y sustituir «pendiente de confirmar» aquí y en `public/privacidad.html`.
+ * Región de Supabase: eu-central-1 (Fráncfort), comprobada con `supabase projects list`.
  */
 export const PRIVACY_UPDATED = '13 de diciembre de 2026'
 
@@ -40,7 +38,7 @@ export const PRIVACY_SECTIONS: PrivacySection[] = [
   {
     title: 'Dónde se guardan',
     paragraphs: [
-      'La cuenta, el progreso sincronizado y las suscripciones de avisos se guardan en Supabase (región del servidor: pendiente de confirmar). La aplicación web se sirve desde Cloudflare Pages, que, como cualquier servidor web, recibe tu dirección IP al descargarla. Lo que guardas sin cuenta se queda en el almacenamiento de tu navegador o de la app.',
+      'La cuenta, el progreso sincronizado y las suscripciones de avisos se guardan en Supabase, en servidores de la Unión Europea (Fráncfort, Alemania). La aplicación web se sirve desde Cloudflare Pages, que, como cualquier servidor web, recibe tu dirección IP al descargarla. Lo que guardas sin cuenta se queda en el almacenamiento de tu navegador o de la app.',
     ],
   },
   {

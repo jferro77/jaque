@@ -730,13 +730,16 @@ Hecho:
   `sync_usage` mantenida por trigger, tope 50 000 filas / 20 MB por usuario, sustituye el trigger de 0003 y rellena el
   uso). Un test comprueba que la lista de `tbl` coincide con `SYNC_SPECS`. Pasos y comprobaciones en `docs/supabase.md` § 7.
   El cliente traduce el error de cuota a un aviso en español (`syncErrorMessage`).
+- **0004 aplicada en producción** (con `npx supabase db query --remote=<ref> --file …`; 0003 ya estaba). Comprobado:
+  `sync_usage` coincide con el recuento real (18 filas), `tbl='x'` falla, el tope de filas y el de 20 MB dan el error
+  de cuota, y un upsert de una fila existente sigue funcionando (pruebas en transacciones deshechas, sin restos).
+  Región de Supabase: eu-central-1 (Fráncfort), ya puesta en la política de privacidad.
 - 165 tests; lint sin avisos nuevos (los 4 de siempre); build OK. Probado en el navegador: `/?v=play&fen=garbage` → Inicio;
   vista rota forzada por `history.state` → pantalla de error; Privacidad a 375 y 1280 px sin desbordes; importar
   (confirm nuevo, fusión correcta); `privacidad.html`.
 
 Pendiente (tuyo):
-- **Aplicar 0003 (si falta) y 0004** en el SQL Editor de Supabase y hacer las comprobaciones de `docs/supabase.md` § 7.
 - Poner `VITE_SOURCE_URL` al publicar el repositorio (Cloudflare y `.env.local`).
-- Privacidad: confirmar la **región de Supabase** y cambiar «pendiente de confirmar» en `content/privacy.ts` y
-  `public/privacidad.html`. El contacto es «el correo de la ficha de la tienda»: si quieres un correo propio, ponlo en los dos.
+- Privacidad: el contacto es «el correo de la ficha de la tienda»; si quieres un correo propio, ponlo en `content/privacy.ts`
+  y `public/privacidad.html`.
 - El contador de bytes usa `pg_column_size` (tamaño almacenado, puede estar comprimido): es un tope contra abusos, no exacto.

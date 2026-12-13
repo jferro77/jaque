@@ -1,5 +1,5 @@
 // Genera todos los iconos a partir de las imágenes maestras de assets/logo/ (hechas a partir de la ilustración
-// elegida: lupa, piezas, flecha y «!!» sobre naranja).
+// elegida: lupa, piezas, flecha y «!!» sobre melocotón; las originales en naranja, en assets/logo/original-naranja/).
 //   icon.png        icono normal (el dibujo llega al 90 % del radio)
 //   icon-padded.png con más margen: maskable de la PWA y primer plano adaptativo de Android
 //   splash.png      pantalla de carga

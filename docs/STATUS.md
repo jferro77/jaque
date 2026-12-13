@@ -641,5 +641,6 @@ Pendiente:
 - Mascota: caballito de ajedrez que parpadea (`ui/Mascot.tsx`, ánimos `happy`/`wow`/`calm`). Saluda en Inicio con
   un mensaje según la racha, el XP y la hora (`home/CoachGreeting.tsx`) y habla en los bocadillos de las lecciones.
 - Icono: `scripts/recolor-icon.ts` cambia el degradado del fondo sin tocar el dibujo. Propuestas en
-  `docs/iconos/variantes-fondo.png` (actual, melocotón, crema, azul noche, menta). **Pendiente que el usuario elija**;
-  luego recolorear `assets/logo/*.png` y regenerar (`node scripts/make-icons.ts && npx capacitor-assets generate --android`).
+  `docs/iconos/variantes-fondo.png` (actual, melocotón, crema, azul noche, menta). Elegido **melocotón** (#f3c79a → #dd9a63): recoloreadas
+  `assets/logo/*.png` (las naranjas quedan en `assets/logo/original-naranja/`) y regenerados favicon, PWA, logo,
+  iconos y splash de Android. Hay que recompilar el APK para verlo en el móvil.

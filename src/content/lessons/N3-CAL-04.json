@@ -47,6 +47,7 @@
       ],
       "answer": 2,
       "explanation": "Es un mate del pasillo en la primera fila. Si en tu foto mental hubieras dejado un peón fuera de sitio (por ejemplo, en b3), creerías que es mate y el rey escaparía.",
+      "why": ["a2 está ocupada por un peón blanco: el alfil no hace falta ahí.", "El rey ni siquiera está al lado de la dama: mira sus casillas de escape.", ""],
       "orientation": "black"
     },
     {

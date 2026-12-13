@@ -50,7 +50,8 @@
         "Que hay que tener dos peones de ventaja para ganar."
       ],
       "answer": 1,
-      "explanation": "Los defensores se concentran en la primera debilidad. Al abrir un segundo frente, el rey y las piezas defensoras no pueden estar en dos sitios."
+      "explanation": "Los defensores se concentran en la primera debilidad. Al abrir un segundo frente, el rey y las piezas defensoras no pueden estar en dos sitios.",
+      "why": ["Habla de las debilidades del rival, no de las tuyas.", "", "No habla de peones de ventaja."]
     },
     {
       "type": "quiz",
@@ -61,7 +62,8 @@
         "Romper de inmediato con un sacrificio."
       ],
       "answer": 0,
-      "explanation": "Sin contrajuego rival, cada jugada de mejora es gratis. Forzar demasiado pronto da al defensor oportunidades que no tendría."
+      "explanation": "Sin contrajuego rival, cada jugada de mejora es gratis. Forzar demasiado pronto da al defensor oportunidades que no tendría.",
+      "why": ["", "Perder la ventaja por cambiar no es no precipitarse.", "Romper de inmediato es justo precipitarse."]
     }
   ]
 }

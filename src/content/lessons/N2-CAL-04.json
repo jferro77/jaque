@@ -49,7 +49,8 @@
         "Sí, porque capturas primero."
       ],
       "answer": 1,
-      "explanation": "Con atacantes y defensores igualados, la última captura es del rival. Pierdes una pieza por un peón."
+      "explanation": "Con atacantes y defensores igualados, la última captura es del rival. Pierdes una pieza por un peón.",
+      "why": ["Cuenta atacantes y defensores de d5: la última captura no es tuya.", "", "Capturar primero no basta: el rival recaptura más veces."]
     },
     {
       "type": "quiz",
@@ -60,7 +61,8 @@
         "Con la torre, que es más fuerte."
       ],
       "answer": 0,
-      "explanation": "Si capturas con la torre y el peón recaptura, das una torre (5) por un caballo (3). Con el alfil, como mucho cambias pieza por pieza. Captura con la pieza más barata para arriesgar menos."
+      "explanation": "Si capturas con la torre y el peón recaptura, das una torre (5) por un caballo (3). Con el alfil, como mucho cambias pieza por pieza. Captura con la pieza más barata para arriesgar menos.",
+      "why": ["", "Hay una captura que no arriesga nada: compara lo que das con lo que recibes.", "Si el peón recaptura, das 5 por 3."]
     }
   ]
 }

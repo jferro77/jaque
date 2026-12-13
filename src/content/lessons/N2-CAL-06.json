@@ -27,7 +27,8 @@
         "Ta8#"
       ],
       "answer": 2,
-      "explanation": "Ta8 da jaque por la octava fila y el rey negro está encerrado por sus propios peones: es el mate del pasillo."
+      "explanation": "Ta8 da jaque por la octava fila y el rey negro está encerrado por sus propios peones: es el mate del pasillo.",
+      "why": ["Te1 no da jaque y el negro tiene tiempo de dar aire a su rey.", "Ta7 no da jaque: la torre debe llegar a la fila del rey.", ""]
     },
     {
       "type": "quiz",
@@ -38,7 +39,8 @@
         "Dxe5+"
       ],
       "answer": 1,
-      "explanation": "La dama de h5 y el alfil de c4 apuntan a f7, defendido solo por el rey. 3...Cf6 no lo protege y 4.Dxf7 es mate (el mate del pastor)."
+      "explanation": "La dama de h5 y el alfil de c4 apuntan a f7, defendido solo por el rey. 3...Cf6 no lo protege y 4.Dxf7 es mate (el mate del pastor).",
+      "why": ["Tras Axf7+ Rxf7 das un alfil por un peón.", "", "El caballo de c6 defiende e5: perderías la dama."]
     },
     {
       "type": "quiz",
@@ -49,7 +51,8 @@
         "El rey captura la dama."
       ],
       "answer": 1,
-      "explanation": "El caballo de g5 protege h7, f8 está ocupada por la torre negra y f7 y g7 por peones: Dxh7 es mate."
+      "explanation": "El caballo de g5 protege h7, f8 está ocupada por la torre negra y f7 y g7 por peones: Dxh7 es mate.",
+      "why": ["La torre negra ocupa f8.", "", "El caballo de g5 protege h7: el rey no puede comer."]
     },
     {
       "type": "quiz",
@@ -60,7 +63,8 @@
         "Ce2"
       ],
       "answer": 0,
-      "explanation": "Desde c2 el caballo da jaque al rey de e1 y ataca la torre de a1 a la vez. Cf3+ también es jaque, pero desde f3 el caballo no ataca a1, y además el peón de g2 lo captura."
+      "explanation": "Desde c2 el caballo da jaque al rey de e1 y ataca la torre de a1 a la vez. Cf3+ también es jaque, pero desde f3 el caballo no ataca a1, y además el peón de g2 lo captura.",
+      "why": ["", "Es jaque, pero desde f3 no ataca a1 y el peón de g2 lo come.", "Sin jaque, y el rey blanco puede comer el caballo en e2."]
     }
   ]
 }

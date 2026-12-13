@@ -47,7 +47,8 @@
         "Se corta una diagonal con el alfil y, si el defensor pasa a la otra, se corta también o se le echa con el rey."
       ],
       "answer": 2,
-      "explanation": "Cuanto más corta es una de las diagonales, más fácil es dominarla. Por eso los peones de caballo y de alfil suelen ganarse con esta técnica."
+      "explanation": "Cuanto más corta es una de las diagonales, más fácil es dominarla. Por eso los peones de caballo y de alfil suelen ganarse con esta técnica.",
+      "why": ["No hay dama: es un final de alfiles.", "Se gana con la técnica adecuada.", ""]
     },
     {
       "type": "quiz",
@@ -58,7 +59,8 @@
         "Que su rey llegue delante del peón, a una casilla que el alfil atacante no pueda atacar."
       ],
       "answer": 2,
-      "explanation": "Si el rey defensor se planta delante del peón, el alfil atacante no puede echarlo de las casillas del otro color: suele ser tablas."
+      "explanation": "Si el rey defensor se planta delante del peón, el alfil atacante no puede echarlo de las casillas del otro color: suele ser tablas.",
+      "why": ["Los dos alfiles valen lo mismo.", "El color no importa en sí: importa dónde está el rey.", ""]
     }
   ]
 }

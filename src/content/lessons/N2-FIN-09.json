@@ -39,7 +39,8 @@
         "Rf7"
       ],
       "answer": 1,
-      "explanation": "Con Rg6 el rey negro no tiene ninguna casilla (g8 la cubre el alfil de d5; g7 y h7, tu rey) y no está en jaque: ahogado. Antes de cada jugada en la esquina, comprueba que el rival tiene alguna jugada o que le das mate."
+      "explanation": "Con Rg6 el rey negro no tiene ninguna casilla (g8 la cubre el alfil de d5; g7 y h7, tu rey) y no está en jaque: ahogado. Antes de cada jugada en la esquina, comprueba que el rival tiene alguna jugada o que le das mate.",
+      "why": ["Tras Ae4 el rey negro aún tiene g8: no hay ahogado.", "", "Tras Rf7 el rey negro aún tiene h7: no hay ahogado."]
     }
   ]
 }

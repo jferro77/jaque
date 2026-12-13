@@ -65,7 +65,8 @@
         "En los dos hace falta la dama."
       ],
       "answer": 0,
-      "explanation": "Torre y alfil se complementan: uno ataca en línea recta y el otro en diagonal, así cubren casillas que una sola pieza no puede."
+      "explanation": "Torre y alfil se complementan: uno ataca en línea recta y el otro en diagonal, así cubren casillas que una sola pieza no puede.",
+      "why": ["", "En el de Morphy el rey está en la esquina: el centro no es lo común.", "Ninguno de los dos necesita la dama."]
     }
   ]
 }

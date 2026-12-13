@@ -66,7 +66,8 @@
     "Cbd2"
    ],
    "answer": 0,
-   "explanation": "Da4 clava el caballo y ataca c4. Tras …cxd4 Cxd4 el alfil de g2 sale ganando en c6."
+   "explanation": "Da4 clava el caballo y ataca c4. Tras …cxd4 Cxd4 el alfil de g2 sale ganando en c6.",
+   "why": ["", "Ataca c4, pero sin clavar nada: el negro queda cómodo.", "e4 no ataca c4 y deja d4 más débil.", "Recupera el peón, pero sin ventaja: no presiona c6."]
   },
   {
    "type": "quiz",
@@ -79,7 +80,8 @@
     "h4"
    ],
    "answer": 0,
-   "explanation": "e4 abre el centro y la diagonal del alfil de g2. Cbd2 y Dc2 la preparan."
+   "explanation": "e4 abre el centro y la diagonal del alfil de g2. Cbd2 y Dc2 la preparan.",
+   "why": ["", "g4 debilita el rey blanco sin abrir el centro.", "En la Catalana cerrada el blanco busca el centro, no el flanco.", "h4 no abre la diagonal del alfil de g2."]
   }
  ]
 }

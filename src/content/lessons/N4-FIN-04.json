@@ -47,7 +47,8 @@
         "Cambiar las torres cuanto antes, sin calcular."
       ],
       "answer": 0,
-      "explanation": "Los peones unidos se protegen entre sí. Con el rey delante y la torre cortando al rey rival, la torre defensora sola no puede detenerlos."
+      "explanation": "Los peones unidos se protegen entre sí. Con el rey delante y la torre cortando al rey rival, la torre defensora sola no puede detenerlos.",
+      "why": ["", "Sin avanzar los peones no se crea ninguna amenaza.", "Cambiar sin calcular puede regalar la ventaja."]
     },
     {
       "type": "quiz",
@@ -58,7 +59,8 @@
         "Peones unidos en d y e."
       ],
       "answer": 1,
-      "explanation": "Con f y h el atacante tiene problemas para crear un peón pasado sin exponer su rey. Es la excepción clásica; las demás parejas suelen ganar."
+      "explanation": "Con f y h el atacante tiene problemas para crear un peón pasado sin exponer su rey. Es la excepción clásica; las demás parejas suelen ganar.",
+      "why": ["Los peones unidos suelen ganar.", "", "Los peones unidos centrales suelen ganar."]
     }
   ]
 }

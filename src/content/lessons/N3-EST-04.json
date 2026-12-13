@@ -25,7 +25,8 @@
         "Porque los peones no retroceden: una vez que ningún peón puede protegerla, será débil hasta el final de la partida."
       ],
       "answer": 2,
-      "explanation": "Las piezas pueden defenderla un tiempo, pero tienen otras tareas. Los peones, que son la defensa natural, ya no pueden volver atrás."
+      "explanation": "Las piezas pueden defenderla un tiempo, pero tienen otras tareas. Los peones, que son la defensa natural, ya no pueden volver atrás.",
+      "why": ["Las piezas sí pueden defenderla, pero tienen otras tareas.", "Una pieza la tapa un tiempo; la debilidad sigue ahí.", ""]
     },
     {
       "type": "quiz",
@@ -36,7 +37,8 @@
         "Ninguna en especial: cambia todo."
       ],
       "answer": 0,
-      "explanation": "El alfil del color de las casillas débiles es la pieza ideal para explotarlas. Cambiarlo regalaría parte de tu ventaja."
+      "explanation": "El alfil del color de las casillas débiles es la pieza ideal para explotarlas. Cambiarlo regalaría parte de tu ventaja.",
+      "why": ["", "Las casillas débiles son claras: un alfil de oscuras nunca las pisa.", "Cambiar todo desperdicia la ventaja de esas casillas."]
     },
     {
       "type": "quiz",
@@ -47,7 +49,8 @@
         "Desarrollar los caballos."
       ],
       "answer": 1,
-      "explanation": "Cada avance de peón deja atrás casillas que ya no podrá proteger. Delante del rey, esas casillas son puertas para el ataque rival."
+      "explanation": "Cada avance de peón deja atrás casillas que ya no podrá proteger. Delante del rey, esas casillas son puertas para el ataque rival.",
+      "why": ["Enrocar no mueve los peones del enroque.", "", "Los caballos no crean casillas débiles: eso lo hacen los peones."]
     }
   ]
 }

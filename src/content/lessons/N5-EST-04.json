@@ -20,7 +20,8 @@
         "Un peón de más."
       ],
       "answer": 2,
-      "explanation": "El desarrollo se iguala en pocas jugadas: es una ventaja temporal que hay que usar antes de que desaparezca."
+      "explanation": "El desarrollo se iguala en pocas jugadas: es una ventaja temporal que hay que usar antes de que desaparezca.",
+      "why": ["Un alfil bueno es una ventaja duradera.", "Una casilla fuerte dura toda la partida.", "", "Un peón de más dura hasta el final."]
     },
     {
       "type": "quiz",
@@ -31,7 +32,8 @@
         "Devolver el peón y atacar."
       ],
       "answer": 1,
-      "explanation": "La ventaja estática (el peón) seguirá ahí mañana; la iniciativa del rival, no, si la frenas. El tiempo juega a tu favor."
+      "explanation": "La ventaja estática (el peón) seguirá ahí mañana; la iniciativa del rival, no, si la frenas. El tiempo juega a tu favor.",
+      "why": ["Abrir el juego favorece al bando con iniciativa.", "", "Devolver el peón tira tu ventaja."]
     },
     {
       "type": "quiz",
@@ -42,7 +44,8 @@
         "Cambiar damas."
       ],
       "answer": 0,
-      "explanation": "La ventaja dinámica se usa o se pierde. Abrir líneas hacia el rey central convierte la ventaja temporal en algo concreto."
+      "explanation": "La ventaja dinámica se usa o se pierde. Abrir líneas hacia el rey central convierte la ventaja temporal en algo concreto.",
+      "why": ["", "Esperar deja que el rival enroque.", "Cambiar damas quita fuerza al ataque."]
     },
     {
       "type": "quiz",
@@ -53,7 +56,8 @@
         "Convertirla en una ventaja estática (por ejemplo, forzar una debilidad en la estructura rival)."
       ],
       "answer": 2,
-      "explanation": "La iniciativa que no se convierte en algo duradero se esfuma. El objetivo es transformarla en material, estructura o casillas."
+      "explanation": "La iniciativa que no se convierte en algo duradero se esfuma. El objetivo es transformarla en material, estructura o casillas.",
+      "why": ["Una ventaja dinámica no crece: se gasta.", "Ignorarla es dejarla escapar.", ""]
     }
   ]
 }

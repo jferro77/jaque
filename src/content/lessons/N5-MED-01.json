@@ -57,7 +57,8 @@
         "Siempre, por si acaso."
       ],
       "answer": 1,
-      "explanation": "Una jugada defensiva innecesaria regala un tiempo al rival. Cuenta: ¿quién llega antes? Si es el rival, defiende; si eres tú, ataca."
+      "explanation": "Una jugada defensiva innecesaria regala un tiempo al rival. Cuenta: ¿quién llega antes? Si es el rival, defiende; si eres tú, ataca.",
+      "why": ["A veces hace falta para no recibir mate.", "", "Defender por si acaso regala tiempos."]
     }
   ]
 }

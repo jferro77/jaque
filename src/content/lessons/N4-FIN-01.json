@@ -36,7 +36,8 @@
         "Porque las blancas tienen pocas piezas."
       ],
       "answer": 1,
-      "explanation": "El motor da igualdad aunque haya dos peones de diferencia. El rey blanco puede intentar llegar a e5 o c5, pero el negro siempre mantiene el bloqueo."
+      "explanation": "El motor da igualdad aunque haya dos peones de diferencia. El rey blanco puede intentar llegar a e5 o c5, pero el negro siempre mantiene el bloqueo.",
+      "why": ["El rey blanco está cerca de los peones.", "", "Material hay de sobra: el problema es otro."]
     },
     {
       "type": "quiz",
@@ -47,7 +48,8 @@
         "Dos peones doblados."
       ],
       "answer": 0,
-      "explanation": "Con peones lejanos, el rey defensor bloquea uno y el alfil debe frenar el otro solo. El atacante usa su rey para apoyar al peón que solo vigila el alfil."
+      "explanation": "Con peones lejanos, el rey defensor bloquea uno y el alfil debe frenar el otro solo. El atacante usa su rey para apoyar al peón que solo vigila el alfil.",
+      "why": ["", "Bloqueados en el color del alfil rival, no avanzan.", "Los doblados no crean dos amenazas separadas."]
     },
     {
       "type": "quiz",
@@ -58,7 +60,8 @@
         "Cambiar tu alfil por un caballo."
       ],
       "answer": 0,
-      "explanation": "En el final puro las tablas son muy probables. Con más piezas, los alfiles de distinto color favorecen al atacante, porque el defensor no puede cubrir las casillas del color del alfil rival."
+      "explanation": "En el final puro las tablas son muy probables. Con más piezas, los alfiles de distinto color favorecen al atacante, porque el defensor no puede cubrir las casillas del color del alfil rival.",
+      "why": ["", "Con más piezas, los alfiles de distinto color ayudan al atacante.", "Cambiar tu alfil deja de lado el recurso que te salva."]
     }
   ]
 }

@@ -36,7 +36,8 @@
         "Porque los alfiles siempre son peores que los caballos."
       ],
       "answer": 0,
-      "explanation": "Un alfil es malo cuando sus peones fijos están en casillas de su color: le tapan las diagonales y no defiende las casillas del otro color."
+      "explanation": "Un alfil es malo cuando sus peones fijos están en casillas de su color: le tapan las diagonales y no defiende las casillas del otro color.",
+      "why": ["", "La fila no hace malo a un alfil: lo importante son sus peones.", "No siempre: un alfil con diagonales libres puede ser mejor que un caballo."]
     },
     {
       "type": "quiz",
@@ -47,7 +48,8 @@
         "¿Qué peón puedo empujar más lejos?"
       ],
       "answer": 1,
-      "explanation": "Mejorar la peor pieza es un plan sencillo y casi siempre útil: una pieza mala es como jugar con una pieza de menos."
+      "explanation": "Mejorar la peor pieza es un plan sencillo y casi siempre útil: una pieza mala es como jugar con una pieza de menos.",
+      "why": ["Cambiar todo no es un plan; a veces empeora tu posición.", "", "Empujar peones sin motivo crea debilidades."]
     }
   ]
 }

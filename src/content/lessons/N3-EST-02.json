@@ -26,7 +26,8 @@
         "Avanzar e4–e5 cuanto antes."
       ],
       "answer": 0,
-      "explanation": "Primero se eliminan los defensores de la casilla, luego se ocupa con un caballo. Avanzar e5 regalaría la casilla d5 y abriría el juego del negro."
+      "explanation": "Primero se eliminan los defensores de la casilla, luego se ocupa con un caballo. Avanzar e5 regalaría la casilla d5 y abriría el juego del negro.",
+      "why": ["", "c4–c5 no ayuda a ocupar d5: el puesto pide otra cosa.", "e5 regala d5 al negro y le abre el juego."]
     },
     {
       "type": "quiz",
@@ -37,7 +38,8 @@
         "Porque es la pieza que más vale."
       ],
       "answer": 1,
-      "explanation": "Un alfil o una torre trabajan bien desde lejos; el caballo, en cambio, rinde al máximo cuando está anclado cerca del campo rival."
+      "explanation": "Un alfil o una torre trabajan bien desde lejos; el caballo, en cambio, rinde al máximo cuando está anclado cerca del campo rival.",
+      "why": ["Las torres pueden ocupar cualquier casilla.", "", "El caballo vale lo mismo que un alfil."]
     },
     {
       "type": "quiz",
@@ -48,7 +50,8 @@
         "Sí, siempre que tu peón la proteja."
       ],
       "answer": 1,
-      "explanation": "La condición clave es que ningún peón rival pueda atacarla. Si puede, la pieza será expulsada (aunque a veces ese avance crea otras debilidades)."
+      "explanation": "La condición clave es que ningún peón rival pueda atacarla. Si puede, la pieza será expulsada (aunque a veces ese avance crea otras debilidades).",
+      "why": ["Que haya un caballo encima no cambia que pueda ser echado.", "", "La protección de tu peón no basta si un peón rival puede atacarla."]
     }
   ]
 }

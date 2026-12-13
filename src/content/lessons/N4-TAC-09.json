@@ -49,7 +49,8 @@
         "Cambiar damas cuanto antes."
       ],
       "answer": 1,
-      "explanation": "El perpetuo es el recurso defensivo más común. Antes de rendirte, comprueba si el rey rival tiene refugio. Otros recursos: el ahogado (rey sin jugadas legales y sin estar en jaque) y las fortalezas."
+      "explanation": "El perpetuo es el recurso defensivo más común. Antes de rendirte, comprueba si el rey rival tiene refugio. Otros recursos: el ahogado (rey sin jugadas legales y sin estar en jaque) y las fortalezas.",
+      "why": ["Antes de rendirte, mira si hay un recurso.", "", "Cambiar damas te deja sin tu única arma."]
     }
   ]
 }

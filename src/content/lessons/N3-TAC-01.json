@@ -65,7 +65,8 @@
         "Porque obliga al rival a enrocar."
       ],
       "answer": 0,
-      "explanation": "Son dos amenazas a la vez: el jaque de la pieza de detrás y lo que haga la pieza que se mueve. Una sola respuesta no arregla las dos."
+      "explanation": "Son dos amenazas a la vez: el jaque de la pieza de detrás y lo que haga la pieza que se mueve. Una sola respuesta no arregla las dos.",
+      "why": ["", "Puede ser capturada; el problema es que hay dos amenazas.", "El enroque no es una respuesta al jaque."]
     },
     {
       "type": "quiz",
@@ -76,7 +77,8 @@
         "Que la respuesta al jaque (tapar, capturar o mover el rey) no salve también la pieza atacada."
       ],
       "answer": 2,
-      "explanation": "A veces el rival tapa el jaque con la pieza amenazada, o el rey captura algo al salir. Mira las tres formas de responder al jaque antes de jugar."
+      "explanation": "A veces el rival tapa el jaque con la pieza amenazada, o el rey captura algo al salir. Mira las tres formas de responder al jaque antes de jugar.",
+      "why": ["Ayuda, pero lo decisivo es cómo puede responder el rival al jaque.", "No siempre gana: hay que mirar cómo responde el rival.", ""]
     }
   ]
 }

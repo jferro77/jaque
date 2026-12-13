@@ -52,7 +52,8 @@
         "Las negras: las blancas deben mover y ceder terreno."
       ],
       "answer": 2,
-      "explanation": "La oposición la tiene el bando que NO debe mover. Si mueven las blancas, son ellas las que tienen que apartarse."
+      "explanation": "La oposición la tiene el bando que NO debe mover. Si mueven las blancas, son ellas las que tienen que apartarse.",
+      "why": ["Mover no da la oposición: la tiene el bando que no debe mover.", "La oposición también se da en diagonal.", ""]
     },
     {
       "type": "quiz",
@@ -63,7 +64,8 @@
         "No, están demasiado lejos."
       ],
       "answer": 1,
-      "explanation": "Misma columna y número impar de casillas en medio: oposición a distancia. La tiene quien no mueve."
+      "explanation": "Misma columna y número impar de casillas en medio: oposición a distancia. La tiene quien no mueve.",
+      "why": ["No están en diagonal: están en la misma columna.", "", "La distancia no la anula: cuenta las casillas que hay en medio."]
     }
   ]
 }

@@ -74,7 +74,8 @@
         "Las casillas de coronación de cada peón."
       ],
       "answer": 1,
-      "explanation": "La oposición directa es el caso en que la casilla correspondiente está justo enfrente. En posiciones con peones bloqueados, la correspondencia puede ser menos evidente y se calcula desde las casillas clave hacia atrás."
+      "explanation": "La oposición directa es el caso en que la casilla correspondiente está justo enfrente. En posiciones con peones bloqueados, la correspondencia puede ser menos evidente y se calcula desde las casillas clave hacia atrás.",
+      "why": ["No tiene que ver con el color del alfil.", "", "No tiene que ver con la coronación."]
     }
   ]
 }

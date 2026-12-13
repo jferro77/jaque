@@ -55,7 +55,8 @@
         "Cualquier pieza, incluidos el peón y el rey."
       ],
       "answer": 2,
-      "explanation": "Cualquier pieza que ataque dos objetivos a la vez hace un ataque doble. En los finales, el rey suele atacar dos peones sueltos al mismo tiempo."
+      "explanation": "Cualquier pieza que ataque dos objetivos a la vez hace un ataque doble. En los finales, el rey suele atacar dos peones sueltos al mismo tiempo.",
+      "why": ["El rey también ataca, sobre todo en los finales.", "No solo ellas: cualquier pieza puede atacar dos cosas a la vez.", ""]
     },
     {
       "type": "quiz",
@@ -66,7 +67,8 @@
         "Tus propias piezas más valiosas."
       ],
       "answer": 0,
-      "explanation": "Un ataque doble funciona cuando los objetivos están sueltos o uno es el rey (el jaque obliga a responder). Localízalos y busca una casilla que los ataque a la vez."
+      "explanation": "Un ataque doble funciona cuando los objetivos están sueltos o uno es el rey (el jaque obliga a responder). Localízalos y busca una casilla que los ataque a la vez.",
+      "why": ["", "El centro no dice qué atacar: busca objetivos sueltos.", "Tus piezas importan para defender; para atacar mira las del rival."]
     }
   ]
 }

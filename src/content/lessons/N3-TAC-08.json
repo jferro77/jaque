@@ -71,7 +71,8 @@
         "Ofrezco tablas."
       ],
       "answer": 0,
-      "explanation": "El mate decide la partida; la dama no. Una captura que no para la amenaza solo vale si es con jaque o si deja al rival sin tiempo."
+      "explanation": "El mate decide la partida; la dama no. Una captura que no para la amenaza solo vale si es con jaque o si deja al rival sin tiempo.",
+      "why": ["", "El mate acaba la partida: la dama no.", "Ofrecer tablas no para el mate."]
     }
   ]
 }

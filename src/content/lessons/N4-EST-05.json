@@ -37,6 +37,7 @@
       ],
       "answer": 0,
       "explanation": "Si la base cae, la cadena entera se tambalea. La cabeza se ataca después (...f6), cuando la base está bajo presión.",
+      "why": ["", "La cabeza se ataca, pero después, cuando la base ya sufre.", "Una cadena no tiene un centro débil: tiene una base."],
       "orientation": "black"
     },
     {
@@ -48,7 +49,8 @@
         "Ninguno: siempre es buena."
       ],
       "answer": 1,
-      "explanation": "Tras ...f6 exf6, el peón de e6 queda retrasado en una columna semiabierta. Se compensa con piezas activas y presión sobre d4."
+      "explanation": "Tras ...f6 exf6, el peón de e6 queda retrasado en una columna semiabierta. Se compensa con piezas activas y presión sobre d4.",
+      "why": ["…f6 no encierra al alfil de f8.", "", "No siempre: tiene un precio en e6."]
     },
     {
       "type": "quiz",
@@ -59,7 +61,8 @@
         "Cambiar el peón de e5 cuanto antes."
       ],
       "answer": 0,
-      "explanation": "El peón de e5 es una cuña en el campo negro: sin un caballo en f6, el enroque negro tiene menos defensores."
+      "explanation": "El peón de e5 es una cuña en el campo negro: sin un caballo en f6, el enroque negro tiene menos defensores.",
+      "why": ["", "c4 no es un plan de flanco de rey.", "El peón de e5 es justo lo que da fuerza al ataque."]
     }
   ]
 }

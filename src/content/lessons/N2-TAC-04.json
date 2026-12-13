@@ -46,7 +46,8 @@
         "Un jaque que se da dos veces seguidas."
       ],
       "answer": 0,
-      "explanation": "En el jaque doble dan jaque dos piezas a la vez. No se puede capturar ni tapar los dos: el rey está obligado a moverse."
+      "explanation": "En el jaque doble dan jaque dos piezas a la vez. No se puede capturar ni tapar los dos: el rey está obligado a moverse.",
+      "why": ["", "Los peones no tienen nada que ver con el nombre.", "Es una sola jugada con dos jaques a la vez."]
     },
     {
       "type": "quiz",
@@ -57,7 +58,8 @@
         "Si tu rey o tu dama están en la misma línea que una pieza rival de largo alcance, aunque haya otra pieza en medio."
       ],
       "answer": 2,
-      "explanation": "Una línea tapada puede abrirse en una jugada. Si tu rey o tu dama están detrás de una pieza rival en línea con un alfil, torre o dama enemigos, ojo: el rival puede descubrir."
+      "explanation": "Una línea tapada puede abrirse en una jugada. Si tu rey o tu dama están detrás de una pieza rival en línea con un alfil, torre o dama enemigos, ojo: el rival puede descubrir.",
+      "why": ["La descubierta viene de una pieza que aún está tapada.", "Los peones lejanos no te avisan de una descubierta.", ""]
     }
   ]
 }

@@ -37,7 +37,8 @@
         "Porque las jugadas tranquilas nunca ganan."
       ],
       "answer": 0,
-      "explanation": "No siempre son las mejores, pero se calculan rápido. Si una gana, has terminado; si no, has gastado poco tiempo."
+      "explanation": "No siempre son las mejores, pero se calculan rápido. Si una gana, has terminado; si no, has gastado poco tiempo.",
+      "why": ["", "No siempre son las mejores: lo que las hace prácticas es otra cosa.", "Las jugadas tranquilas también pueden ganar."]
     },
     {
       "type": "quiz",
@@ -48,7 +49,8 @@
         "Sus jaques, capturas y amenazas, sobre todo los que aparecen tras tu jugada."
       ],
       "answer": 2,
-      "explanation": "Muchas combinaciones fallan por un jaque intermedio del rival. Haz la revisión de seguridad en las dos direcciones."
+      "explanation": "Muchas combinaciones fallan por un jaque intermedio del rival. Haz la revisión de seguridad en las dos direcciones.",
+      "why": ["El rival siempre tiene tiempo para un jaque o una captura.", "Las capturas y amenazas del rival también cambian el cálculo.", ""]
     }
   ]
 }

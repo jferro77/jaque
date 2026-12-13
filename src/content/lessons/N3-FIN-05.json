@@ -37,7 +37,8 @@
         "Sí, poniéndose en b2."
       ],
       "answer": 0,
-      "explanation": "Un alfil solo controla casillas de su color. Si la casilla de coronación es del otro color, tendrá que bloquear antes (en una casilla de su color en el camino) o dejar el trabajo al rey."
+      "explanation": "Un alfil solo controla casillas de su color. Si la casilla de coronación es del otro color, tendrá que bloquear antes (en una casilla de su color en el camino) o dejar el trabajo al rey.",
+      "why": ["", "La gran diagonal de h1 es de casillas claras y no pasa por c1.", "b2 es una casilla oscura: tu alfil de claras no puede ir allí."]
     },
     {
       "type": "quiz",
@@ -48,7 +49,8 @@
         "Porque el caballo no puede capturar en el borde."
       ],
       "answer": 1,
-      "explanation": "En el borde el caballo pierde movilidad. Un peón de torre en séptima apoyado por su rey es muchas veces imparable para el caballo solo."
+      "explanation": "En el borde el caballo pierde movilidad. Un peón de torre en séptima apoyado por su rey es muchas veces imparable para el caballo solo.",
+      "why": ["Es justo al revés: para el caballo es el más difícil.", "", "El caballo puede capturar también en el borde."]
     }
   ]
 }

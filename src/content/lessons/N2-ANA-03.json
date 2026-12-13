@@ -24,7 +24,8 @@
         "Finales de torres."
       ],
       "answer": 1,
-      "explanation": "Los errores en la apertura se corrigen con principios claros (desarrollo, enroque, no mover la misma pieza dos veces) y conociendo tu repertorio."
+      "explanation": "Los errores en la apertura se corrigen con principios claros (desarrollo, enroque, no mover la misma pieza dos veces) y conociendo tu repertorio.",
+      "why": ["Son muy instructivas, pero no atacan el fallo concreto de las jugadas 5–12.", "", "Tus errores aparecen mucho antes del final: estudiar finales no los evita."]
     },
     {
       "type": "quiz",
@@ -35,7 +36,8 @@
         "Finales básicos: oposición, casillas clave, peón pasado y técnica de conversión."
       ],
       "answer": 2,
-      "explanation": "Dejar escapar finales ganados es muy común y se corrige con poca teoría bien sabida, como la de este nivel."
+      "explanation": "Dejar escapar finales ganados es muy común y se corrige con poca teoría bien sabida, como la de este nivel.",
+      "why": ["Llegas bien a los finales; el problema está después, no en la apertura.", "Si se repite, no es suerte: hay algo concreto que aprender.", ""]
     },
     {
       "type": "quiz",
@@ -46,7 +48,8 @@
         "Porque una partida ganada puede tener errores graves que el rival no castigó, y una perdida puede deberse a un único fallo."
       ],
       "answer": 2,
-      "explanation": "Revisa también las partidas ganadas: los errores que el rival no vio volverán a aparecer contra rivales mejores."
+      "explanation": "Revisa también las partidas ganadas: los errores que el rival no vio volverán a aparecer contra rivales mejores.",
+      "why": ["El resultado se guarda, pero no dice cómo se jugó la partida.", "Las tablas cuentan; el problema es que el resultado esconde los errores.", ""]
     }
   ]
 }

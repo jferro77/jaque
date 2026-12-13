@@ -33,7 +33,8 @@
         "Para que pierdas rating."
       ],
       "answer": 0,
-      "explanation": "Es la repetición espaciada: cada acierto aleja el siguiente repaso; cada fallo lo acerca."
+      "explanation": "Es la repetición espaciada: cada acierto aleja el siguiente repaso; cada fallo lo acerca.",
+      "why": ["", "Es a propósito: repasar con pausas fija lo aprendido.", "El repaso no afecta al rating; sirve para que no vuelvas a fallar lo mismo."]
     },
     {
       "type": "quiz",
@@ -44,7 +45,8 @@
         "Intentar encontrar la jugada buena por mi cuenta antes de mirarla, y luego entender por qué la mía fallaba."
       ],
       "answer": 2,
-      "explanation": "El esfuerzo de buscar la jugada es lo que entrena. Entender por qué fallaste (qué no viste) te dice qué hábito corregir."
+      "explanation": "El esfuerzo de buscar la jugada es lo que entrena. Entender por qué fallaste (qué no viste) te dice qué hábito corregir.",
+      "why": ["El número dice que fallaste, pero no qué se te escapó.", "Las partidas ganadas también tienen errores que volverán a salir.", ""]
     }
   ]
 }

@@ -31,6 +31,7 @@
       ],
       "answer": 0,
       "explanation": "Un alfil o una torre también pueden bloquear, pero pierden alcance. El caballo en d5 es activo y estable.",
+      "why": ["", "El caballo vale como un alfil.", "Cualquier pieza puede ser capturada."],
       "orientation": "black"
     },
     {
@@ -42,7 +43,8 @@
         "Los de piezas menores y damas, que reducen el ataque rival y acercan el final, donde el aislado es solo una debilidad."
       ],
       "answer": 2,
-      "explanation": "Con menos piezas, la ventaja dinámica del aislado desaparece y su debilidad estática queda."
+      "explanation": "Con menos piezas, la ventaja dinámica del aislado desaparece y su debilidad estática queda.",
+      "why": ["Mantener piezas favorece al bando del aislado.", "Cambiar peones no reduce el ataque rival.", ""]
     },
     {
       "type": "quiz",
@@ -53,7 +55,8 @@
         "Aumentar el control de d5 con piezas (caballo, alfil, dama, torre) para que la ruptura no funcione."
       ],
       "answer": 2,
-      "explanation": "Si d5 funciona, el aislado desaparece y las piezas rivales se activan. Controlar d5 es la prioridad."
+      "explanation": "Si d5 funciona, el aislado desaparece y las piezas rivales se activan. Controlar d5 es la prioridad.",
+      "why": ["Ignorar d5 deja que el aislado se libere.", "Atacar lejos deja que d5 funcione.", ""]
     }
   ]
 }

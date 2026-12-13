@@ -63,6 +63,7 @@
    ],
    "answer": 2,
    "explanation": "Si el negro juega …b5 sostiene el peón de más. a4 lo evita, aunque deja la casilla b4 al alfil negro.",
+   "why": ["a4 no busca sacar la torre: mira qué jugada negra impide.", "Sí tiene un motivo concreto: mira el peón de c4.", "", "a4 está lejos del rey negro."],
    "orientation": "black"
   },
   {
@@ -77,6 +78,7 @@
    ],
    "answer": 1,
    "explanation": "Pierdes la pareja de alfiles, pero la columna h abierta y una estructura sana compensan.",
+   "why": ["Tras …Dc7, Cxf5 te quita el alfil y dobla tus peones.", "", "Tras f3 el alfil debe volver a g6: solo pierdes tiempos.", "Retomar con el peón de e6 dobla tus peones y no abre la columna h."],
    "orientation": "black"
   }
  ]

@@ -57,6 +57,7 @@
    ],
    "answer": 1,
    "explanation": "La dama en a5 puede verse acosada (Ad2, Cd5, b4). Con …c6 tiene c7 y los caballos blancos pierden casillas.",
+   "why": ["…c6 no tiene nada que ver con el enroque largo.", "", "…c6 y luego …c5 sería perder un tiempo.", "Un peón en c6 no ataca d4."],
    "orientation": "black"
   },
   {
@@ -71,6 +72,7 @@
    ],
    "answer": 2,
    "explanation": "Primero el alfil, después …e6. Es la misma regla de la Caro-Kann y de la Eslava.",
+   "why": ["Nada impide el enroque: el problema está en otra pieza.", "Sí lo hay: mira qué pieza ha perdido su diagonal.", "", "Ninguna pieza blanca ataca la dama ahora."],
    "orientation": "black"
   }
  ]

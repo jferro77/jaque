@@ -48,7 +48,8 @@
         "Dar mate en el flanco de dama."
       ],
       "answer": 1,
-      "explanation": "Tras b5 y bxc6, las negras recapturan con el peón b y quedan con c6 retrasado en una columna semiabierta, o dejan que b5 cambie y aparecen otras debilidades."
+      "explanation": "Tras b5 y bxc6, las negras recapturan con el peón b y quedan con c6 retrasado en una columna semiabierta, o dejan que b5 cambie y aparecen otras debilidades.",
+      "why": ["d5 está bien defendido: el objetivo es crear otra debilidad.", "", "Con los peones del flanco de dama no se busca mate."]
     },
     {
       "type": "quiz",
@@ -60,7 +61,8 @@
         "Para enrocar."
       ],
       "answer": 0,
-      "explanation": "f3 controla e4 y prepara el avance. El precio es debilitar algo e3 y la diagonal g1–a7, por eso hay que medir bien el momento."
+      "explanation": "f3 controla e4 y prepara el avance. El precio es debilitar algo e3 y la diagonal g1–a7, por eso hay que medir bien el momento.",
+      "why": ["", "f3 no abre ninguna diagonal del alfil de rey.", "El blanco ya está enrocado."]
     }
   ]
 }

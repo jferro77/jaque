@@ -946,7 +946,7 @@ Pendiente (tuyo), lista consolidada:
 - **Probar en real**: inicio de sesión (enlace mágico y Google), sincronización entre dos dispositivos, push real,
   el APK en el móvil (incluido que tras reinstalar se recupera todo iniciando sesión) y Firefox y Safari.
 - `npm audit`: los 9 avisos de herramientas de build de arriba, al actualizar Capacitor o vite-plugin-pwa.
-- Los `why` de los quiz solo están en el nivel 1.
+- ~~Los `why` de los quiz solo están en el nivel 1.~~ Hechos en los niveles 2–5 (ver «Quiz: why en los niveles 2–5»).
 - `docs/iconos/final.png` sigue sin seguimiento (no se ha añadido ni borrado).
 
 ## Despliegue tras la auditoría (2026-12-13)
@@ -958,3 +958,17 @@ Pendiente (tuyo), lista consolidada:
 - `send-reminders` redesplegada: sin secreto → 401; con `CRON_SECRET` → 200 `{"sent":0}`.
 - Android: APK debug 1.0.0 compilado (JDK 21) e instalado con `adb install -r` en el móvil (Xiaomi M2012K11AG), datos
   conservados.
+
+## Quiz: `why` en los niveles 2–5 (2026-12-13)
+- Todas las opciones incorrectas de los quiz de N2–N5 (lecciones `APE` incluidas) tienen `why`: texto propio, ≤ 120
+  caracteres (máx. 93), sin dar la respuesta. Añadido con `scripts/add-quiz-why.ts` (sin cambios en el script; un JSON
+  por nivel, fuera del repo). Las afirmaciones sobre posiciones se comprobaron con `scripts/author.ts analyse`.
+- Recuento (quiz / opciones incorrectas con `why`): N1 61/132, N2 84/176, N3 97/204, N4 100/212, N5 101/219 — todas.
+- 208 tests; lint sin avisos; build OK; `validate:content -- --fast`: 242/242 (los 2 avisos de siempre, en N1).
+  En el navegador, fallando a propósito el primer quiz de N2/N3/N4/N5-ANA-01 se ve el `why` de la opción elegida.
+
+Pendiente (contenido, no se tocó por la regla de no cambiar opciones):
+- `N3-APE-05#3`: la opción «…Ae4 perdiendo una pieza» es falsa (d5 defiende e4; el motor da ≈ −0,3, f3 Ag6). Su `why`
+  lo dice sin contradecir de frente. Conviene reescribir la opción.
+- `N4-APE-02#2` (Marshall): la opción «Cf3» es ilegal (el caballo de b1 no llega a f3) y «Txe8» no captura nada (e8 está
+  vacía). Los `why` lo explican; conviene cambiar esas opciones (p. ej. «Cd2» y «Te8»).

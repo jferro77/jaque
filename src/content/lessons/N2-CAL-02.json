@@ -62,7 +62,8 @@
         "No: basta una respuesta sin mate para que no lo sea. Busca otra primera jugada."
       ],
       "answer": 2,
-      "explanation": "Un cálculo solo vale si cubre todas las defensas. El rival encontrará la respuesta que olvidaste."
+      "explanation": "Un cálculo solo vale si cubre todas las defensas. El rival encontrará la respuesta que olvidaste.",
+      "why": ["Un mate no depende del rival: o cubre todas las respuestas o no lo es.", "Basta con que el rival encuentre la única defensa.", ""]
     }
   ]
 }

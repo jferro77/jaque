@@ -24,7 +24,8 @@
         "Repasar esa línea en el entrenador de aperturas hasta que salga sola, y entender la idea de la jugada."
       ],
       "answer": 2,
-      "explanation": "Un olvido repetido es un hueco de memoria o de comprensión. Entender el porqué de la jugada la fija mucho mejor que repetirla."
+      "explanation": "Un olvido repetido es un hueco de memoria o de comprensión. Entender el porqué de la jugada la fija mucho mejor que repetirla.",
+      "why": ["Cambiar de apertura no arregla el hueco: tendrás otros en la nueva.", "Fallar tres veces en lo mismo no es suerte.", ""]
     },
     {
       "type": "quiz",
@@ -35,7 +36,8 @@
         "Sí: aprende 20 jugadas de teoría contra ella."
       ],
       "answer": 0,
-      "explanation": "Prepara lo que te encuentras de verdad. Para jugadas raras basta una respuesta sana y una idea de plan."
+      "explanation": "Prepara lo que te encuentras de verdad. Para jugadas raras basta una respuesta sana y una idea de plan.",
+      "why": ["", "Ganar no significa que la jugaste bien: puede volver a salir.", "Veinte jugadas de teoría para una jugada rara es demasiado."]
     },
     {
       "type": "quiz",
@@ -46,7 +48,8 @@
         "Cuánto tiempo tardas por jugada."
       ],
       "answer": 0,
-      "explanation": "Una línea con malos resultados repetidos merece estudio: puede que no entiendas el plan del medio juego que sale de ella."
+      "explanation": "Una línea con malos resultados repetidos merece estudio: puede que no entiendas el plan del medio juego que sale de ella.",
+      "why": ["", "Ese árbol sale de tus partidas, no de las de los grandes maestros.", "El árbol muestra jugadas y resultados, no tiempos."]
     }
   ]
 }

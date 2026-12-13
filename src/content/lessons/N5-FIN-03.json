@@ -29,7 +29,8 @@
         "A una esquina de casilla clara (a8 o h1), de distinto color que el alfil."
       ],
       "answer": 2,
-      "explanation": "En la esquina del color contrario a tu alfil, el alfil puede tapar los jaques en la casilla vecina. En la esquina de su color, el rey queda expuesto a mates."
+      "explanation": "En la esquina del color contrario a tu alfil, el alfil puede tapar los jaques en la casilla vecina. En la esquina de su color, el rey queda expuesto a mates.",
+      "why": ["En la esquina de su color el rey queda expuesto a mates.", "El centro no es el refugio habitual en este final.", ""]
     },
     {
       "type": "explain",
@@ -58,7 +59,8 @@
         "Mantener el caballo cerca del rey y lejos de las esquinas."
       ],
       "answer": 2,
-      "explanation": "El caballo separado del rey es presa fácil: la torre lo corta y el rey lo captura. Junto al rey, se defienden mutuamente."
+      "explanation": "El caballo separado del rey es presa fácil: la torre lo corta y el rey lo captura. Junto al rey, se defienden mutuamente.",
+      "why": ["Lejos del rey el caballo es presa fácil.", "Dar el caballo por un peón suele perder.", ""]
     }
   ]
 }

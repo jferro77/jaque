@@ -76,7 +76,8 @@
         "Que la posición sea abierta."
       ],
       "answer": 0,
-      "explanation": "Las combinaciones no surgen de la nada: nacen de debilidades concretas. Hacer inventario de piezas sin defensa, clavadas y del rey enemigo te dice dónde buscar."
+      "explanation": "Las combinaciones no surgen de la nada: nacen de debilidades concretas. Hacer inventario de piezas sin defensa, clavadas y del rey enemigo te dice dónde buscar.",
+      "why": ["", "Tener más material no crea combinaciones.", "Una posición abierta no basta."]
     }
   ]
 }

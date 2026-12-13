@@ -20,14 +20,16 @@
       "text": "Tu rival deja su dama atacada y sin defensa. No la ves y juegas otra cosa normal. ¿Cómo se clasifica tu jugada?",
       "options": ["Jugada teórica", "Oportunidad perdida", "Imprecisión"],
       "answer": 1,
-      "explanation": "El rival te dio una ocasión clara y no la aprovechaste. Aunque tu jugada no empeore tu posición anterior, has dejado escapar una ventaja decisiva."
+      "explanation": "El rival te dio una ocasión clara y no la aprovechaste. Aunque tu jugada no empeore tu posición anterior, has dejado escapar una ventaja decisiva.",
+      "why": ["Una jugada teórica es la que sale de los libros de aperturas; aquí el rival te regalaba algo.", "", "Una imprecisión pierde poco. Dejar escapar una dama gratis es mucho más que eso."]
     },
     {
       "type": "quiz",
       "text": "Ibas ganando claramente y, con una jugada, dejas una torre colgando y la partida pasa a estar igualada. ¿Qué es?",
       "options": ["Imprecisión", "Buena jugada", "Error grave"],
       "answer": 2,
-      "explanation": "Cambia el resultado esperado de la partida: de ganada a igualada. Eso es un error grave."
+      "explanation": "Cambia el resultado esperado de la partida: de ganada a igualada. Eso es un error grave.",
+      "why": ["Una imprecisión apenas cambia la partida, y aquí pasas de ganar a igualar.", "Dejar una torre colgando nunca es una buena jugada.", ""]
     },
     {
       "type": "quiz",
@@ -38,7 +40,8 @@
         "Porque así hay menos errores."
       ],
       "answer": 0,
-      "explanation": "Un mismo desliz pesa distinto según la situación. Con +10 (dama de ventaja), perder un peón casi no cambia nada; con la partida igualada, puede decidirla."
+      "explanation": "Un mismo desliz pesa distinto según la situación. Con +10 (dama de ventaja), perder un peón casi no cambia nada; con la partida igualada, puede decidirla.",
+      "why": ["", "Existen y la app los usa, pero no dicen cuánto pesa cada error según la situación.", "No se trata de contar menos errores, sino de medir bien lo que cuesta cada uno."]
     }
   ]
 }

@@ -56,7 +56,8 @@
         "Que la posición es tablas."
       ],
       "answer": 0,
-      "explanation": "Es palabra alemana: «obligación de mover». En los finales de peones es el arma principal, porque no hay jugadas de espera con piezas."
+      "explanation": "Es palabra alemana: «obligación de mover». En los finales de peones es el arma principal, porque no hay jugadas de espera con piezas.",
+      "why": ["", "Estar en jaque es otra cosa: el zugzwang no necesita jaque.", "El zugzwang suele decidir la partida, no dar tablas."]
     },
     {
       "type": "quiz",
@@ -67,7 +68,8 @@
         "Porque pueden hacer falta como jugadas de espera para ganar la oposición o forzar el zugzwang."
       ],
       "answer": 2,
-      "explanation": "Un peón que todavía puede avanzar una o dos casillas es un tiempo guardado en el bolsillo. Muchas veces decide la partida."
+      "explanation": "Un peón que todavía puede avanzar una o dos casillas es un tiempo guardado en el bolsillo. Muchas veces decide la partida.",
+      "why": ["No siempre se pierden: el problema es otro.", "Un peón que ya avanzó no puede volver a hacerlo.", ""]
     }
   ]
 }

@@ -77,6 +77,7 @@
    ],
    "answer": 0,
    "explanation": "Con …e5 el negro deja un hueco en d5. Si el blanco instala un caballo allí sin que pueda cambiarse, el negro sufre. Por eso …Ae6 y …Cbd7–f6 lo vigilan.",
+   "why": ["", "h5 está lejos del centro de la lucha.", "a4 no es una casilla clave en esta estructura.", "f6 la ocupa un caballo negro y no es un hueco."],
    "orientation": "black"
   },
   {
@@ -91,6 +92,7 @@
    ],
    "answer": 0,
    "explanation": "…b5–b4 echa al caballo de c3 y …Cc5 presiona e4. Con enroque largo blanco, el flanco de dama es el del negro.",
+   "why": ["", "…h5 no hace nada contra el plan blanco.", "…f5 enseguida abre tu rey con las piezas blancas listas.", "…d5 sin preparar abre el centro con tu rey aún sin enrocar."],
    "orientation": "black"
   }
  ]

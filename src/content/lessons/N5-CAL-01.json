@@ -63,7 +63,8 @@
         "Las jugadas tranquilas y los retrocesos, sobre todo en medio de un ataque."
       ],
       "answer": 2,
-      "explanation": "Jaques y capturas saltan a la vista. Una jugada de retroceso o una interposición sin jaque no \"parece\" ataque, y por eso queda fuera de la lista de candidatas."
+      "explanation": "Jaques y capturas saltan a la vista. Una jugada de retroceso o una interposición sin jaque no \"parece\" ataque, y por eso queda fuera de la lista de candidatas.",
+      "why": ["Los jaques saltan a la vista.", "Las capturas saltan a la vista.", ""]
     }
   ]
 }

@@ -61,7 +61,8 @@
         "Solo el valor de las piezas que se cambian."
       ],
       "answer": 1,
-      "explanation": "La intermedia vale para los dos bandos. Muchos errores de cálculo vienen de suponer que el rival recapturará y no comprobar si tiene algo mejor."
+      "explanation": "La intermedia vale para los dos bandos. Muchos errores de cálculo vienen de suponer que el rival recapturará y no comprobar si tiene algo mejor.",
+      "why": ["Los cambios no siempre son forzados.", "", "El valor importa, pero hay jugadas que cambian la cuenta."]
     }
   ]
 }

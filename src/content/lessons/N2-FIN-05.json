@@ -40,7 +40,8 @@
         "Sí, porque está delante del rey."
       ],
       "answer": 1,
-      "explanation": "El rey no puede capturar una pieza protegida. Por eso dos peones que se protegen aguantan solos mientras llega su rey."
+      "explanation": "El rey no puede capturar una pieza protegida. Por eso dos peones que se protegen aguantan solos mientras llega su rey.",
+      "why": ["Quién mueve no cambia nada: hay algo que protege el peón.", "", "Que esté delante no basta: el rey no puede comer una pieza protegida."]
     },
     {
       "type": "quiz",
@@ -51,7 +52,8 @@
         "Es ahogado."
       ],
       "answer": 0,
-      "explanation": "Los peones separados por una columna también se defienden \"a distancia\": capturar uno deja al rey lejos del otro, que avanza. El resultado depende de los tiempos, así que hay que contar, pero el rey defensor está muy incómodo."
+      "explanation": "Los peones separados por una columna también se defienden \"a distancia\": capturar uno deja al rey lejos del otro, que avanza. El resultado depende de los tiempos, así que hay que contar, pero el rey defensor está muy incómodo.",
+      "why": ["", "Al comer uno, el rey queda lejos del otro, que avanza.", "El rey negro tiene jugadas: no hay ahogado."]
     }
   ]
 }

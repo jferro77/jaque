@@ -31,6 +31,7 @@
       ],
       "answer": 1,
       "explanation": "Su fuerza es dinámica: espacio y amenaza de avance. Si las piezas quedan reducidas a defenderlos, la balanza cambia.",
+      "why": ["En los finales suelen ser débiles, no fuertes.", "", "No siempre: si las piezas quedan pasivas, se debilitan."],
       "orientation": "black"
     },
     {
@@ -42,7 +43,8 @@
         "Presionarlos de frente con torres y dama en las columnas c y d, y obligar a uno a avanzar para que el otro quede débil."
       ],
       "answer": 2,
-      "explanation": "Si ...c4 o ...d4 se juegan a destiempo, aparecen un peón retrasado o uno aislado y casillas libres delante de ellos."
+      "explanation": "Si ...c4 o ...d4 se juegan a destiempo, aparecen un peón retrasado o uno aislado y casillas libres delante de ellos.",
+      "why": ["Ignorarlos deja que avancen cuando les convenga.", "Cambiar torres quita las piezas que mejor los presionan.", ""]
     },
     {
       "type": "quiz",
@@ -53,7 +55,8 @@
         "Nada."
       ],
       "answer": 1,
-      "explanation": "Tras ...d4 la estructura se fija: c5 protege a d4, pero las casillas c4 y e4 quedan libres para las piezas rivales y el bloqueo se hace más fácil. Hay que avanzar solo si gana algo concreto."
+      "explanation": "Tras ...d4 la estructura se fija: c5 protege a d4, pero las casillas c4 y e4 quedan libres para las piezas rivales y el bloqueo se hace más fácil. Hay que avanzar solo si gana algo concreto.",
+      "why": ["Siguen en columnas distintas: no hay peones doblados.", "", "Cambia mucho: se fija la estructura y se liberan casillas."]
     }
   ]
 }

@@ -37,7 +37,8 @@
         "Llevar la torre a la columna a."
       ],
       "answer": 0,
-      "explanation": "La torre frena el peón desde atrás o delante; el rey blanco se acerca por d1–e2 y, como el rey negro está al otro lado, el peón cae."
+      "explanation": "La torre frena el peón desde atrás o delante; el rey blanco se acerca por d1–e2 y, como el rey negro está al otro lado, el peón cae.",
+      "why": ["", "Los jaques sueltos no frenan el peón y el rey negro los esquiva.", "La torre ya está en la columna a y desde ahí no frena el peón."]
     },
     {
       "type": "quiz",
@@ -48,7 +49,8 @@
         "Dar jaque al rey."
       ],
       "answer": 1,
-      "explanation": "Una torre en la columna d, por ejemplo, impide que un rey en la columna f llegue a ayudar a un peón en la b. Cortar es la mitad del trabajo en casi todos los finales de torre."
+      "explanation": "Una torre en la columna d, por ejemplo, impide que un rey en la columna f llegue a ayudar a un peón en la b. Cortar es la mitad del trabajo en casi todos los finales de torre.",
+      "why": ["Cortar no es capturar: es una cuestión de líneas.", "", "Dar jaque no es lo mismo: cortar limita al rey sin jaque."]
     }
   ]
 }

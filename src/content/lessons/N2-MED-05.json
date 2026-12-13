@@ -35,7 +35,8 @@
         "Obliga al rival a cambiar damas."
       ],
       "answer": 0,
-      "explanation": "Un defensor que vigila un peón no ataca. Con las piezas rivales atadas, puedes atacar un segundo punto débil: el rival no podrá defender los dos."
+      "explanation": "Un defensor que vigila un peón no ataca. Con las piezas rivales atadas, puedes atacar un segundo punto débil: el rival no podrá defender los dos.",
+      "why": ["", "Aunque no caiga, el peón ata a las piezas que lo defienden.", "El peón débil no obliga a cambiar damas."]
     },
     {
       "type": "quiz",
@@ -46,7 +47,8 @@
         "Detrás del peón, en d6."
       ],
       "answer": 1,
-      "explanation": "La casilla de delante de un peón aislado es un puesto ideal: ningún peón rival puede atacarla, y bloquea el peón para que siga siendo un blanco."
+      "explanation": "La casilla de delante de un peón aislado es un puesto ideal: ningún peón rival puede atacarla, y bloquea el peón para que siga siendo un blanco.",
+      "why": ["Lejos del peón no lo frenas ni lo presionas.", "", "Detrás del peón no impides que avance."]
     }
   ]
 }

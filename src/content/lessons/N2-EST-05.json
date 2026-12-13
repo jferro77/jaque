@@ -39,7 +39,8 @@
         "La torre, pegada al peón."
       ],
       "answer": 0,
-      "explanation": "Una dama o una torre bloqueando desperdician su fuerza. El caballo, en cambio, salta por encima y sigue atacando casillas útiles."
+      "explanation": "Una dama o una torre bloqueando desperdician su fuerza. El caballo, en cambio, salta por encima y sigue atacando casillas útiles.",
+      "why": ["", "La dama bloqueando desperdicia casi toda su fuerza.", "Pegada al peón, la torre queda pasiva y deja de controlar líneas."]
     },
     {
       "type": "quiz",
@@ -50,7 +51,8 @@
         "Nada: los peones valen poco."
       ],
       "answer": 1,
-      "explanation": "Un pasado avanzado ata a las piezas rivales. Esa ventaja suele decidir los finales."
+      "explanation": "Un pasado avanzado ata a las piezas rivales. Esa ventaja suele decidir los finales.",
+      "why": ["Un peón así no obliga a cambiar damas: ata otra cosa.", "", "Un peón a punto de coronar vale casi una pieza."]
     }
   ]
 }

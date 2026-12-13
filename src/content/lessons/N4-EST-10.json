@@ -41,7 +41,8 @@
         "Nunca: la estructura de la apertura es la mejor."
       ],
       "answer": 0,
-      "explanation": "Antes de cambiar, compara las dos estructuras: qué casillas se debilitan, qué columnas se abren y qué piezas mejoran o empeoran."
+      "explanation": "Antes de cambiar, compara las dos estructuras: qué casillas se debilitan, qué columnas se abren y qué piezas mejoran o empeoran.",
+      "why": ["", "Complicar sin motivo puede empeorar tu estructura.", "La estructura cambia a lo largo de la partida; a veces conviene."]
     },
     {
       "type": "quiz",
@@ -52,7 +53,8 @@
         "Nada importante."
       ],
       "answer": 1,
-      "explanation": "Muchas aperturas giran alrededor de estos cambios: quien decide la estructura decide también el tipo de partida."
+      "explanation": "Muchas aperturas giran alrededor de estos cambios: quien decide la estructura decide también el tipo de partida.",
+      "why": ["No pierdes nada: el material sigue igual.", "", "Has cambiado la estructura, y con ella el plan."]
     }
   ]
 }

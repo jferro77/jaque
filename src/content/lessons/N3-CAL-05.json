@@ -35,7 +35,8 @@
         "Nada más: si captura, gano."
       ],
       "answer": 1,
-      "explanation": "El defensor elige su respuesta. Revisa capturas, rechazos y jugadas intermedias antes de entregar material."
+      "explanation": "El defensor elige su respuesta. Revisa capturas, rechazos y jugadas intermedias antes de entregar material.",
+      "why": ["Bonito o no, el rival puede no aceptarlo.", "", "El rival no está obligado a capturar."]
     },
     {
       "type": "quiz",
@@ -46,7 +47,8 @@
         "Una jugada que no hace nada."
       ],
       "answer": 0,
-      "explanation": "Es el recurso favorito del defensor: en lugar de recapturar, da un jaque o ataca algo más valioso, y luego recaptura en mejores condiciones."
+      "explanation": "Es el recurso favorito del defensor: en lugar de recapturar, da un jaque o ataca algo más valioso, y luego recaptura en mejores condiciones.",
+      "why": ["", "No tiene que ver con el desarrollo: es una jugada que interrumpe una secuencia.", "Al contrario: es una jugada muy forzante."]
     }
   ]
 }

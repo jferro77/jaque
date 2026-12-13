@@ -58,7 +58,8 @@
         "Porque la torre defiende mejor desde lejos."
       ],
       "answer": 1,
-      "explanation": "La torre pegada al rey se defiende con él. Lejos, cualquier jaque con ataque doble la gana."
+      "explanation": "La torre pegada al rey se defiende con él. Lejos, cualquier jaque con ataque doble la gana.",
+      "why": ["La torre sí puede dar jaques.", "", "Lejos del rey la torre queda expuesta."]
     }
   ]
 }

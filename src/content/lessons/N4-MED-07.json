@@ -32,7 +32,8 @@
         "Cambiar torres."
       ],
       "answer": 0,
-      "explanation": "Una torre activa crea problemas al rival; una pasiva lo deja jugar con calma. Cambiar torres suele llevar a un final de peones perdido."
+      "explanation": "Una torre activa crea problemas al rival; una pasiva lo deja jugar con calma. Cambiar torres suele llevar a un final de peones perdido.",
+      "why": ["", "Una torre pasiva deja jugar al rival con calma.", "Cambiar torres suele llevar a un final de peones perdido."]
     },
     {
       "type": "quiz",
@@ -43,7 +44,8 @@
         "Mover el rey al centro."
       ],
       "answer": 0,
-      "explanation": "Cada pieza atacante cambiada reduce el ataque. Un contraataque serio obliga al rival a dividir sus fuerzas."
+      "explanation": "Cada pieza atacante cambiada reduce el ataque. Un contraataque serio obliga al rival a dividir sus fuerzas.",
+      "why": ["", "Esperar con todo alrededor del rey es defensa pasiva.", "Llevar el rey al centro suele empeorar las cosas."]
     },
     {
       "type": "quiz",
@@ -54,7 +56,8 @@
         "Cuando el material ganado deja tus piezas atadas y devolverlo las libera o apaga el ataque rival."
       ],
       "answer": 2,
-      "explanation": "Un peón de más que inmoviliza tu posición vale menos que piezas activas. Los buenos defensores devuelven material en el momento justo."
+      "explanation": "Un peón de más que inmoviliza tu posición vale menos que piezas activas. Los buenos defensores devuelven material en el momento justo.",
+      "why": ["A veces devolver material es la mejor defensa.", "Devolverlo siempre regala la ventaja.", ""]
     }
   ]
 }

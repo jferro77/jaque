@@ -19,7 +19,8 @@
         "Todo a aperturas."
       ],
       "answer": 1,
-      "explanation": "Concentrarse en la debilidad principal da el mayor progreso, pero abandonar del todo los demás pilares hace que se oxiden."
+      "explanation": "Concentrarse en la debilidad principal da el mayor progreso, pero abandonar del todo los demás pilares hace que se oxiden.",
+      "why": ["Si pierdes puntos en finales, más táctica no los recupera.", "", "Todo a aperturas deja sin tocar tu debilidad principal."]
     },
     {
       "type": "quiz",
@@ -30,7 +31,8 @@
         "Cada día."
       ],
       "answer": 0,
-      "explanation": "El diagnóstico cambia a medida que mejoras. Revisarlo con datos evita entrenar algo que ya no es tu problema."
+      "explanation": "El diagnóstico cambia a medida que mejoras. Revisarlo con datos evita entrenar algo que ya no es tu problema.",
+      "why": ["", "Un plan fijo acaba entrenando lo que ya no es tu problema.", "A diario no da tiempo a que se note ningún cambio."]
     },
     {
       "type": "quiz",
@@ -41,7 +43,8 @@
         "Que encaje en el tiempo que de verdad tienes y que incluya repasos periódicos de lo aprendido."
       ],
       "answer": 2,
-      "explanation": "Un plan modesto que se cumple vale más que uno ambicioso que se abandona. El plan diario de la app sigue esa idea."
+      "explanation": "Un plan modesto que se cumple vale más que uno ambicioso que se abandona. El plan diario de la app sigue esa idea.",
+      "why": ["Un plan que no puedes cumplir se abandona.", "Solo partidas rápidas no entrena las áreas débiles.", ""]
     },
     {
       "type": "quiz",
@@ -52,7 +55,8 @@
         "Solo más aperturas."
       ],
       "answer": 1,
-      "explanation": "Los apuros de tiempo son una debilidad entrenable: se trabajan con disciplina en la apertura y en el medio juego para llegar con tiempo al final."
+      "explanation": "Los apuros de tiempo son una debilidad entrenable: se trabajan con disciplina en la apertura y en el medio juego para llegar con tiempo al final.",
+      "why": ["El reloj sí se entrena, como cualquier otra habilidad.", "", "Más aperturas no te dan más tiempo en el reloj."]
     }
   ]
 }

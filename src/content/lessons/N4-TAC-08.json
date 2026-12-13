@@ -53,7 +53,8 @@
         "Siempre es tablas."
       ],
       "answer": 0,
-      "explanation": "Cada rey ataca el peón del otro y defiende el suyo. Quien tenga que mover abandona su peón. Esta posición se llama trébuchet."
+      "explanation": "Cada rey ataca el peón del otro y defiende el suyo. Quien tenga que mover abandona su peón. Esta posición se llama trébuchet.",
+      "why": ["", "Depende de quién mueve.", "No es tablas: el que mueve pierde su peón."]
     }
   ]
 }

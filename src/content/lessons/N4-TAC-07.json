@@ -59,6 +59,7 @@
       ],
       "answer": 2,
       "explanation": "Regla del cuadrado: traza un cuadrado desde el peón hasta la fila de coronación. Si el rey puede entrar en él con su jugada, alcanza al peón. Si juegan las negras, ...Rd6 entra en el cuadrado a5–d5–d8–a8.",
+      "why": ["Cuenta el cuadrado del peón: ¿puede entrar el rey?", "Solo hay reyes y un peón.", ""],
       "orientation": "black"
     }
   ]

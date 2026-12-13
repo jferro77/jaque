@@ -28,7 +28,8 @@
         "Ganar el alfil de b2."
       ],
       "answer": 1,
-      "explanation": "La dama de h4 y el alfil de d6 atacan h2, que solo defiende tu rey. Dxh2 sería mate. Cualquier plan tuyo debe empezar por parar eso."
+      "explanation": "La dama de h4 y el alfil de d6 atacan h2, que solo defiende tu rey. Dxh2 sería mate. Cualquier plan tuyo debe empezar por parar eso.",
+      "why": ["Mira las líneas de la dama y del alfil de d6: hay algo muy concreto.", "", "Ninguna pieza negra ataca ahora el alfil de b2."]
     },
     {
       "type": "guess",
@@ -51,7 +52,8 @@
         "Miro la posición después de mi jugada y busco los jaques, capturas y ataques del rival."
       ],
       "answer": 2,
-      "explanation": "Es el paso 4, la comprobación de seguridad. Muchas jugadas que ganan un peón pierden una pieza o permiten un mate porque se olvida la respuesta del rival."
+      "explanation": "Es el paso 4, la comprobación de seguridad. Muchas jugadas que ganan un peón pierden una pieza o permiten un mate porque se olvida la respuesta del rival.",
+      "why": ["No basta con esa pieza: el rival puede tener jaques o ataques contra otras.", "Jugar sin comprobar es la forma más rápida de perder una pieza.", ""]
     },
     {
       "type": "quiz",
@@ -62,7 +64,8 @@
         "Jugar una amenaza sin comprobar qué puede responder el rival, esperando que no vea la defensa o el contraataque."
       ],
       "answer": 2,
-      "explanation": "Mover y esperar que salga bien es jugar con esperanza. El ajedrez real comprueba las respuestas del rival antes de mover."
+      "explanation": "Mover y esperar que salga bien es jugar con esperanza. El ajedrez real comprueba las respuestas del rival antes de mover.",
+      "why": ["Querer ganar es normal; el nombre se refiere a otra cosa.", "Defenderse no es jugar con esperanza: es casi lo contrario.", ""]
     }
   ]
 }

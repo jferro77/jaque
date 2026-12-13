@@ -44,14 +44,16 @@
         "Ninguna de las dos."
       ],
       "answer": 0,
-      "explanation": "Delante está la torre (5) y detrás la dama (9): si la torre se aparta, pierde la dama. Eso es una clavada. En la enfilada la pieza de delante es la más valiosa."
+      "explanation": "Delante está la torre (5) y detrás la dama (9): si la torre se aparta, pierde la dama. Eso es una clavada. En la enfilada la pieza de delante es la más valiosa.",
+      "why": ["", "En la enfilada la pieza valiosa va delante; aquí va detrás.", "Torre delante y dama detrás en la misma línea: algo es."]
     },
     {
       "type": "quiz",
       "text": "¿Qué pieza NO puede hacer una enfilada?",
       "options": ["La torre", "El caballo", "El alfil"],
       "answer": 1,
-      "explanation": "La enfilada necesita una línea (fila, columna o diagonal). El caballo salta y no ataca en línea, así que no puede enfilar."
+      "explanation": "La enfilada necesita una línea (fila, columna o diagonal). El caballo salta y no ataca en línea, así que no puede enfilar.",
+      "why": ["La torre ataca en línea recta: puede enfilar.", "", "El alfil ataca en diagonal: puede enfilar."]
     }
   ]
 }

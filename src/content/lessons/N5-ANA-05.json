@@ -19,7 +19,8 @@
         "Cualquier posición de la apertura."
       ],
       "answer": 1,
-      "explanation": "La base debe ser pequeña y útil: posiciones que enseñan un patrón o un criterio que volverá a aparecer."
+      "explanation": "La base debe ser pequeña y útil: posiciones que enseñan un patrón o un criterio que volverá a aparecer.",
+      "why": ["Si todo salió bien, hay poco que aprender ahí.", "", "La apertura sin más no enseña un criterio reutilizable."]
     },
     {
       "type": "quiz",
@@ -30,7 +31,8 @@
         "Con toda la partida completa."
       ],
       "answer": 0,
-      "explanation": "Una pregunta clara hace que el repaso entrene la decisión, no solo la memoria de una jugada."
+      "explanation": "Una pregunta clara hace que el repaso entrene la decisión, no solo la memoria de una jugada.",
+      "why": ["", "Sin explicación, memorizas la jugada pero no la idea.", "La partida entera no se repasa en una tarjeta."]
     },
     {
       "type": "quiz",
@@ -41,7 +43,8 @@
         "Porque repasa cada posición justo antes de que la olvides, con mucho menos tiempo total."
       ],
       "answer": 2,
-      "explanation": "FSRS ajusta el intervalo de cada tarjeta a tu memoria: las fáciles vuelven pocas veces y las difíciles, más."
+      "explanation": "FSRS ajusta el intervalo de cada tarjeta a tu memoria: las fáciles vuelven pocas veces y las difíciles, más.",
+      "why": ["No es por diversión: ahorra tiempo.", "Repasarlo todo cada semana es posible, pero mucho menos eficaz.", ""]
     },
     {
       "type": "quiz",
@@ -52,7 +55,8 @@
         "La borro inmediatamente."
       ],
       "answer": 1,
-      "explanation": "La repetición espaciada se encarga sola de espaciar lo que ya sabes. Solo merece la pena borrar tarjetas mal formuladas."
+      "explanation": "La repetición espaciada se encarga sola de espaciar lo que ya sabes. Solo merece la pena borrar tarjetas mal formuladas.",
+      "why": ["Si ya la sabes, repasarla a diario es tiempo perdido.", "", "No hace falta borrarla: el sistema ya la espacia."]
     }
   ]
 }

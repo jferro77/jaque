@@ -52,7 +52,8 @@
         "Repetir el MISMO conjunto de ejercicios en ciclos cada vez más cortos."
       ],
       "answer": 2,
-      "explanation": "La repetición fija los patrones en la memoria. Haz un primer ciclo con calma (por ejemplo, 50 puzzles de tu franja) y repítelo en la mitad de tiempo."
+      "explanation": "La repetición fija los patrones en la memoria. Haz un primer ciclo con calma (por ejemplo, 50 puzzles de tu franja) y repítelo en la mitad de tiempo.",
+      "why": ["Cambiar de ejercicios cada día no fija los patrones.", "Los muy difíciles cansan y no automatizan los patrones.", ""]
     }
   ]
 }

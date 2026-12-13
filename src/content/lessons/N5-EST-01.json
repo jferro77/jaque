@@ -36,6 +36,7 @@
       ],
       "answer": 1,
       "explanation": "Ambas atacan el centro blanco (c4 y e4). Cuando las piezas negras están listas, una de las dos abre la posición.",
+      "why": ["…a5 y …h5 no atacan el centro blanco.", "", "…f5 y …g5 debilitan tu rey."],
       "fen": "r4rk1/1bqnbppp/pp1ppn2/8/2PQP3/1PN2NP1/PB3PBP/R2R2K1 w - - 3 13",
       "orientation": "black"
     },
@@ -48,7 +49,8 @@
         "Desarrollar los alfiles."
       ],
       "answer": 0,
-      "explanation": "Si las rupturas quedan bloqueadas, las negras se quedan sin plan y el espacio blanco pesa. Si llegan con las piezas preparadas, las negras toman la iniciativa."
+      "explanation": "Si las rupturas quedan bloqueadas, las negras se quedan sin plan y el espacio blanco pesa. Si llegan con las piezas preparadas, las negras toman la iniciativa.",
+      "why": ["", "Enrocar es normal para el blanco.", "Desarrollar los alfiles es normal."]
     },
     {
       "type": "quiz",
@@ -59,7 +61,8 @@
         "Porque cede espacio pero no tiene debilidades, y las negras pueden contraatacar en cuanto el blanco se sobreextiende."
       ],
       "answer": 2,
-      "explanation": "Como un muelle comprimido: la posición parece pasiva, pero almacena energía. El blanco que ataca sin preparación suele encontrarse con …d5 o …b5 en el peor momento."
+      "explanation": "Como un muelle comprimido: la posición parece pasiva, pero almacena energía. El blanco que ataca sin preparación suele encontrarse con …d5 o …b5 en el peor momento.",
+      "why": ["Al contrario: el negro empieza esperando.", "Los peones negros se quedan atrás.", ""]
     }
   ]
 }

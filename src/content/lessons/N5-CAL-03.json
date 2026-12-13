@@ -38,7 +38,8 @@
         "Comparo las posiciones finales con criterios concretos (seguridad del rey, material, actividad, estructura) y elijo la que deja al rival las decisiones más difíciles."
       ],
       "answer": 2,
-      "explanation": "Cuando el cálculo no decide, decide la valoración. Gastar todo el reloj buscando una certeza que no existe es un error práctico tan grave como uno táctico."
+      "explanation": "Cuando el cálculo no decide, decide la valoración. Gastar todo el reloj buscando una certeza que no existe es un error práctico tan grave como uno táctico.",
+      "why": ["Buscar una certeza que no existe te come el reloj.", "La primera no tiene por qué ser la mejor.", ""]
     },
     {
       "type": "quiz",
@@ -49,7 +50,8 @@
         "Siempre la más forzada."
       ],
       "answer": 1,
-      "explanation": "En posiciones difíciles, lo práctico es buscar posiciones en las que tú sabes qué hacer y el rival no. No es cobardía: es gestión del riesgo."
+      "explanation": "En posiciones difíciles, lo práctico es buscar posiciones en las que tú sabes qué hacer y el rival no. No es cobardía: es gestión del riesgo.",
+      "why": ["Lo pasivo regala la iniciativa.", "", "Lo forzado que no conoces bien es un riesgo."]
     },
     {
       "type": "quiz",
@@ -60,7 +62,8 @@
         "Jugar siempre la jugada del motor."
       ],
       "answer": 0,
-      "explanation": "A menudo es más fácil demostrar que una jugada es mala que demostrar que otra es buena. Si solo una sobrevive, esa es la jugada."
+      "explanation": "A menudo es más fácil demostrar que una jugada es mala que demostrar que otra es buena. Si solo una sobrevive, esa es la jugada.",
+      "why": ["", "Cambiar piezas no es descartar candidatas.", "En la partida no hay motor."]
     }
   ]
 }

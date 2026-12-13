@@ -24,7 +24,8 @@
         "El 4, la comprobación de seguridad de la jugada elegida."
       ],
       "answer": 2,
-      "explanation": "El problema no era la amenaza anterior del rival, sino lo que tu propia jugada dejaba suelto. Eso se detecta mirando la posición después de tu jugada con los ojos del rival."
+      "explanation": "El problema no era la amenaza anterior del rival, sino lo que tu propia jugada dejaba suelto. Eso se detecta mirando la posición después de tu jugada con los ojos del rival.",
+      "why": ["Antes de tu jugada no había amenaza: el problema lo creó tu propia jugada.", "Sí había un paso que lo detectaba: mirar el tablero después de tu jugada.", ""]
     },
     {
       "type": "quiz",
@@ -36,7 +37,8 @@
         "El 3: no buscaste capturas."
       ],
       "answer": 1,
-      "explanation": "La amenaza Dxh2# estaba en el tablero antes de tu jugada. Preguntarte \"¿qué quiere hacer el rival?\" la habría mostrado."
+      "explanation": "La amenaza Dxh2# estaba en el tablero antes de tu jugada. Preguntarte \"¿qué quiere hacer el rival?\" la habría mostrado.",
+      "why": ["Tener candidatas no habría servido si no veías lo que preparaba el rival.", "", "Buscaste una captura y la hiciste: lo que faltó fue mirar el plan del rival."]
     },
     {
       "type": "quiz",
@@ -47,7 +49,8 @@
         "Juego más rápido para tener más partidas."
       ],
       "answer": 0,
-      "explanation": "Un hábito concreto y repetido se automatiza. Cuando la pregunta sale sola, pasa al siguiente punto débil."
+      "explanation": "Un hábito concreto y repetido se automatiza. Cuando la pregunta sale sola, pasa al siguiente punto débil.",
+      "why": ["", "Las aperturas no arreglan un fallo que aparece en cualquier momento de la partida.", "Jugar más deprisa repite el mismo fallo más veces; no lo corrige."]
     }
   ]
 }

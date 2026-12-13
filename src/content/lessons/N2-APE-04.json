@@ -72,7 +72,8 @@
     "Que d5 siempre está bien defendido"
    ],
    "answer": 0,
-   "explanation": "La dama no es el rey: si el negro puede responder con un jaque y recuperar material, la \"clavada\" desaparece. Antes de comer, revisa los jaques del rival."
+   "explanation": "La dama no es el rey: si el negro puede responder con un jaque y recuperar material, la \"clavada\" desaparece. Antes de comer, revisa los jaques del rival.",
+   "why": ["", "Ag5 es una buena jugada; la lección es otra.", "El negro solo gana si el blanco come sin mirar.", "En la trampa, comer en d5 es justo lo que sale mal."]
   }
  ]
 }

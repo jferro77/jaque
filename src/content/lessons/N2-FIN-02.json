@@ -75,7 +75,8 @@
         "d5, e5 y f5"
       ],
       "answer": 1,
-      "explanation": "Para un peón en la cuarta fila, las casillas clave están dos filas por delante: d6, e6 y f6."
+      "explanation": "Para un peón en la cuarta fila, las casillas clave están dos filas por delante: d6, e6 y f6.",
+      "why": ["Están en la columna del peón, pero solo una de ellas es clave.", "", "Esas están demasiado cerca: las clave van dos filas por delante."]
     }
   ]
 }

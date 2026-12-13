@@ -25,7 +25,8 @@
         "Porque su actividad no depende de las líneas: delante del peón sigue atacando casillas, mientras que la torre o el alfil se quedan atados y con menos alcance."
       ],
       "answer": 2,
-      "explanation": "Un alfil delante de un peón puede seguir siendo útil por su diagonal, pero la torre bloqueando es una pieza desperdiciada. El caballo, en cambio, no pierde nada."
+      "explanation": "Un alfil delante de un peón puede seguir siendo útil por su diagonal, pero la torre bloqueando es una pieza desperdiciada. El caballo, en cambio, no pierde nada.",
+      "why": ["Caballo y alfil valen lo mismo; la torre vale más.", "El caballo no come hacia delante: su ventaja al bloquear es otra.", ""]
     },
     {
       "type": "quiz",
@@ -36,7 +37,8 @@
         "Una casilla al lado del peón."
       ],
       "answer": 0,
-      "explanation": "Se bloquea justo delante, en el sentido en que avanza. Cuanto antes, mejor: un peón bloqueado en su casilla de partida es menos peligroso."
+      "explanation": "Se bloquea justo delante, en el sentido en que avanza. Cuanto antes, mejor: un peón bloqueado en su casilla de partida es menos peligroso.",
+      "why": ["", "Bloquear tan lejos deja avanzar al peón.", "Al lado del peón no lo detienes."]
     },
     {
       "type": "quiz",
@@ -47,7 +49,8 @@
         "Desaparece del tablero."
       ],
       "answer": 0,
-      "explanation": "Un pasado sin movilidad pierde su fuerza y queda como objetivo. Por eso el bando del pasado intenta echar al bloqueador."
+      "explanation": "Un pasado sin movilidad pierde su fuerza y queda como objetivo. Por eso el bando del pasado intenta echar al bloqueador.",
+      "why": ["", "Bloqueado pierde casi toda su fuerza.", "El peón sigue ahí: solo deja de avanzar."]
     }
   ]
 }

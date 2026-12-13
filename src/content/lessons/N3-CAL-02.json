@@ -30,6 +30,7 @@
       ],
       "answer": 2,
       "explanation": "Un jaque de caballo no se puede tapar, y g1 está atacada por el alfil de b6. La rama tiene una sola respuesta: hxg3.",
+      "why": ["g1 la controla el alfil de b6.", "Un jaque de caballo no se puede tapar.", ""],
       "orientation": "black"
     },
     {
@@ -51,7 +52,8 @@
         "Mezclo las dos ideas en la misma variante."
       ],
       "answer": 0,
-      "explanation": "Saltar de una rama a otra hace que repitas cálculos y confundas posiciones. Apunta mentalmente la idea B y vuelve a ella cuando acabes A."
+      "explanation": "Saltar de una rama a otra hace que repitas cálculos y confundas posiciones. Apunta mentalmente la idea B y vuelve a ella cuando acabes A.",
+      "why": ["", "Saltar a mitad de rama te obliga a repetir cálculos.", "Mezclar ideas confunde las posiciones que tienes en la cabeza."]
     }
   ]
 }

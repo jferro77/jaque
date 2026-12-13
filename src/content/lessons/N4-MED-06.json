@@ -46,7 +46,8 @@
         "Cambiar sin pensar: los finales de peones son tablas."
       ],
       "answer": 1,
-      "explanation": "Un tiempo de rey decide. Calcula la oposición, las carreras y los peones pasados antes de entrar."
+      "explanation": "Un tiempo de rey decide. Calcula la oposición, las carreras y los peones pasados antes de entrar.",
+      "why": ["Contar peones no basta: decide un tiempo de rey.", "", "Los finales de peones casi nunca son tablas."]
     }
   ]
 }

@@ -34,7 +34,8 @@
         "Ninguno: las torres están lejos del rey."
       ],
       "answer": 1,
-      "explanation": "Dos torres en séptima (\"los cerdos en séptima\") devoran peones y a menudo dan mate o jaque perpetuo con el rey encerrado."
+      "explanation": "Dos torres en séptima (\"los cerdos en séptima\") devoran peones y a menudo dan mate o jaque perpetuo con el rey encerrado.",
+      "why": ["Con los peones y el rey ahí, las torres tienen objetivos de sobra.", "", "Están en la fila de al lado del rey: el peligro es muy real."]
     },
     {
       "type": "quiz",
@@ -45,7 +46,8 @@
         "Porque así se defiende tu propio rey."
       ],
       "answer": 0,
-      "explanation": "Objetivos fáciles y un rey encerrado: la torre en séptima ataca y limita a la vez."
+      "explanation": "Objetivos fáciles y un rey encerrado: la torre en séptima ataca y limita a la vez.",
+      "why": ["", "En séptima la torre puede ser atacada como en cualquier otra casilla.", "Allí la torre ataca: tu rey queda lejos."]
     }
   ]
 }

@@ -49,7 +49,8 @@
         "Nada, el caballo no ataca nada."
       ],
       "answer": 0,
-      "explanation": "Desde c2 el caballo ataca e1 y a1 a la vez. Ve esa casilla antes de que ocurra: mueve el rey o la torre, o cubre c2."
+      "explanation": "Desde c2 el caballo ataca e1 y a1 a la vez. Ve esa casilla antes de que ocurra: mueve el rey o la torre, o cubre c2.",
+      "why": ["", "Es jaque, pero desde f3 el caballo no ataca la torre de a1.", "El caballo prepara un salto que ataca dos piezas."]
     },
     {
       "type": "quiz",
@@ -60,7 +61,8 @@
         "Una enfilada de peón."
       ],
       "answer": 1,
-      "explanation": "Una pieza delante del rey o de la dama en una línea abierta es candidata a ser clavada. Muchas veces basta con apartar el rey o la dama de esa línea antes de que llegue el alfil."
+      "explanation": "Una pieza delante del rey o de la dama en una línea abierta es candidata a ser clavada. Muchas veces basta con apartar el rey o la dama de esa línea antes de que llegue el alfil.",
+      "why": ["El caballo es justo la pieza que puede quedar clavada.", "", "Un peón no ataca en línea: no puede hacer enfiladas."]
     },
     {
       "type": "quiz",
@@ -71,7 +73,8 @@
         "Cambiar todas las piezas lo antes posible."
       ],
       "answer": 1,
-      "explanation": "Las piezas sueltas y el rey son los blancos de las horquillas. Si las proteges o las alejas de las casillas peligrosas, el doble ataque no funciona."
+      "explanation": "Las piezas sueltas y el rey son los blancos de las horquillas. Si las proteges o las alejas de las casillas peligrosas, el doble ataque no funciona.",
+      "why": ["Mover la dama no protege tus piezas sueltas.", "", "Cambiar todo no es posible y no evita los ataques dobles."]
     }
   ]
 }

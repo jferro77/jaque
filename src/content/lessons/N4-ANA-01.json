@@ -24,7 +24,8 @@
         "Que los finales de torres son una prioridad de entrenamiento, por encima de lo que no se repite."
       ],
       "answer": 2,
-      "explanation": "Un patrón repetido vale más que un error espectacular aislado. Entrena lo que más se repite."
+      "explanation": "Un patrón repetido vale más que un error espectacular aislado. Entrena lo que más se repite.",
+      "why": ["Nueve de quince no es suerte: es un patrón.", "Cambiar piezas no es el problema; lo es jugar mal esos finales.", ""]
     },
     {
       "type": "quiz",
@@ -35,7 +36,8 @@
         "Porque así hay menos partidas."
       ],
       "answer": 1,
-      "explanation": "Un error en una partida de 3 minutos no significa lo mismo que en una de 30. Compara lo comparable."
+      "explanation": "Un error en una partida de 3 minutos no significa lo mismo que en una de 30. Compara lo comparable.",
+      "why": ["Sí importa: en bala y en clásicas se falla por motivos distintos.", "", "El motivo no es tener menos partidas, sino compararlas bien."]
     },
     {
       "type": "quiz",
@@ -46,7 +48,8 @@
         "Entrenarlo de forma concreta (lecciones, puzzles del tema) y volver a medir dentro de unas semanas."
       ],
       "answer": 2,
-      "explanation": "Diagnóstico, entrenamiento y nueva medida: un ciclo cerrado es lo que convierte el análisis en mejora."
+      "explanation": "Diagnóstico, entrenamiento y nueva medida: un ciclo cerrado es lo que convierte el análisis en mejora.",
+      "why": ["Si juegas igual, el patrón seguirá apareciendo.", "Reanalizar no cambia nada si no entrenas el patrón.", ""]
     }
   ]
 }

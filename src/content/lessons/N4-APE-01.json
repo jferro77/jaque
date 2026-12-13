@@ -85,7 +85,8 @@
     "Para mover el rey a h2"
    ],
    "answer": 1,
-   "explanation": "Sin h3, tras d4 el negro juega …Ag4 y presiona d4 a través del caballo de f3. Es una jugada profiláctica."
+   "explanation": "Sin h3, tras d4 el negro juega …Ag4 y presiona d4 a través del caballo de f3. Es una jugada profiláctica.",
+   "why": ["h3 no prepara g4: el blanco no busca atacar así.", "", "Con el rey ya enrocado corto no hay enroque largo.", "El rey no tiene por qué ir a h2: h3 tiene otro motivo."]
   },
   {
    "type": "quiz",
@@ -98,7 +99,8 @@
     "Sigue en b1"
    ],
    "answer": 1,
-   "explanation": "Es la misma maniobra que en el Pianissimo: el caballo apoya un ataque en el flanco de rey sin estorbar a las demás piezas."
+   "explanation": "Es la misma maniobra que en el Pianissimo: el caballo apoya un ataque en el flanco de rey sin estorbar a las demás piezas.",
+   "why": ["En la Breyer el caballo no va a c3: c3 lo ocupa un peón.", "", "El caballo no pasó por b5.", "Ya no está en b1: mira dónde hay un caballo blanco."]
   }
  ]
 }

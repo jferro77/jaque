@@ -55,7 +55,8 @@
         "Ganan las blancas siempre."
       ],
       "answer": 0,
-      "explanation": "Si mueven las blancas, el negro tiene la oposición: tras Rd6 Rd8 o Rf6 Rf8 el peón no puede coronar sin ahogar. Si movieran las negras, ganarían las blancas."
+      "explanation": "Si mueven las blancas, el negro tiene la oposición: tras Rd6 Rd8 o Rf6 Rf8 el peón no puede coronar sin ahogar. Si movieran las negras, ganarían las blancas.",
+      "why": ["", "Las negras solo tienen rey: no pueden ganar.", "Depende de quién mueve, y aquí eso es decisivo."]
     }
   ]
 }

@@ -52,7 +52,8 @@
         "Ninguno."
       ],
       "answer": 0,
-      "explanation": "El defensor quiere reducir el material del atacante. En finales de torres, cada peón cambiado acerca las tablas."
+      "explanation": "El defensor quiere reducir el material del atacante. En finales de torres, cada peón cambiado acerca las tablas.",
+      "why": ["", "Un final de peones con desventaja suele perderse.", "Algunos cambios te ayudan."]
     },
     {
       "type": "quiz",
@@ -63,7 +64,8 @@
         "Buscar una ruptura o un sacrificio que complique la partida antes de que el rival complete su plan."
       ],
       "answer": 2,
-      "explanation": "Cuando la defensa pasiva acabaría perdiendo, la mejor oportunidad práctica es la complicación: obligar al rival a calcular y tomar decisiones."
+      "explanation": "Cuando la defensa pasiva acabaría perdiendo, la mejor oportunidad práctica es la complicación: obligar al rival a calcular y tomar decisiones.",
+      "why": ["Esperar deja al rival completar su plan.", "Rendirse quita cualquier opción de salvar la partida.", ""]
     }
   ]
 }

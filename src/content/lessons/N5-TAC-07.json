@@ -23,7 +23,8 @@
         "Problemas nuevos cada día sin repetir."
       ],
       "answer": 1,
-      "explanation": "La repetición con tiempo decreciente convierte el cálculo en reconocimiento. Por eso el conjunto debe ser fijo."
+      "explanation": "La repetición con tiempo decreciente convierte el cálculo en reconocimiento. Por eso el conjunto debe ser fijo.",
+      "why": ["Un problema al día no crea un ciclo.", "", "Sin repetir, no hay ciclo."]
     },
     {
       "type": "guess",
@@ -84,7 +85,8 @@
         "Lo marco y lo repaso aparte: es un patrón que no se ha fijado."
       ],
       "answer": 2,
-      "explanation": "Los fallos de las vueltas rápidas son la información más valiosa del método: señalan los patrones que aún dependen del cálculo. En la app, las tarjetas FSRS cumplen esa función."
+      "explanation": "Los fallos de las vueltas rápidas son la información más valiosa del método: señalan los patrones que aún dependen del cálculo. En la app, las tarjetas FSRS cumplen esa función.",
+      "why": ["Quitarlo esconde el patrón que falla.", "Empezar de cero desperdicia lo ya fijado.", ""]
     }
   ]
 }

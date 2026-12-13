@@ -55,7 +55,8 @@
         "Porque son siempre malas jugadas."
       ],
       "answer": 1,
-      "explanation": "Con un jaque el árbol se estrecha; con una jugada tranquila se abre. Por eso el método es: buscar primero lo forzante y, si no basta, preguntarse qué amenaza imparable podría crear."
+      "explanation": "Con un jaque el árbol se estrecha; con una jugada tranquila se abre. Por eso el método es: buscar primero lo forzante y, si no basta, preguntarse qué amenaza imparable podría crear.",
+      "why": ["Aparecen en cualquier fase.", "", "Pueden ser las mejores jugadas."]
     }
   ]
 }

@@ -19,7 +19,8 @@
         "¿Qué piezas puedo cambiar?"
       ],
       "answer": 0,
-      "explanation": "Imaginar que el rival tiene dos jugadas seguidas revela sus planes. Si alguno es peligroso, la profilaxis lo previene antes de que empiece."
+      "explanation": "Imaginar que el rival tiene dos jugadas seguidas revela sus planes. Si alguno es peligroso, la profilaxis lo previene antes de que empiece.",
+      "why": ["", "La jugada más agresiva puede ignorar el plan rival.", "Cambiar piezas no es profilaxis por sí mismo."]
     },
     {
       "type": "quiz",
@@ -30,7 +31,8 @@
         "Una que controle la casilla de la ruptura (con un peón o una pieza) mientras mejora tu posición."
       ],
       "answer": 2,
-      "explanation": "La mejor profilaxis no es pasiva: impide el plan rival y, a la vez, mejora una pieza propia."
+      "explanation": "La mejor profilaxis no es pasiva: impide el plan rival y, a la vez, mejora una pieza propia.",
+      "why": ["Atacar sin mirar deja que la ruptura llegue.", "Cambiar damas sin mirar el final puede empeorar tu posición.", ""]
     },
     {
       "type": "quiz",
@@ -41,7 +43,8 @@
         "No hay diferencia."
       ],
       "answer": 1,
-      "explanation": "Una jugada profiláctica tiene un objetivo claro: quitar al rival su mejor plan. Una jugada pasiva no tiene objetivo."
+      "explanation": "Una jugada profiláctica tiene un objetivo claro: quitar al rival su mejor plan. Una jugada pasiva no tiene objetivo.",
+      "why": ["La profilaxis se usa en cualquier fase.", "", "Sí la hay: una tiene un objetivo concreto."]
     },
     {
       "type": "quiz",
@@ -52,7 +55,8 @@
         "La posición queda tablas sin remedio."
       ],
       "answer": 0,
-      "explanation": "Sin plan, los jugadores tienden a \"hacer algo\": un avance de peón innecesario o una maniobra que debilita. La profilaxis prepara esos errores."
+      "explanation": "Sin plan, los jugadores tienden a \"hacer algo\": un avance de peón innecesario o una maniobra que debilita. La profilaxis prepara esos errores.",
+      "why": ["", "Sin plan, el rival no gana nada.", "Sin plan, el rival suele empeorar su posición."]
     }
   ]
 }

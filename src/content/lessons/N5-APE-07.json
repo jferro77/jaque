@@ -65,6 +65,7 @@
    ],
    "answer": 0,
    "explanation": "Todas las piezas negras (Ag7, …c5, …Cc6, …Ag4, …Dd8) apuntan a d4. Si cae, el centro blanco se derrumba.",
+   "why": ["", "a2 no es el centro del ataque negro.", "h2 está lejos de las piezas negras.", "f2 está bien defendido por el rey."],
    "orientation": "black"
   },
   {
@@ -79,6 +80,7 @@
    ],
    "answer": 0,
    "explanation": "El blanco tiene centro y tiempo; el negro, un peón pasado en a. Son posiciones muy teóricas: hay que conocerlas bien.",
+   "why": ["", "Sí hay compensación por el peón.", "No hay mate a la vista: la compensación es más lenta.", "Los dos bandos conservan sus dos alfiles."],
    "orientation": "black"
   }
  ]

@@ -78,7 +78,8 @@
         "Cuando el caballo da jaque o una horquilla decisiva, o cuando la dama ahogaría al rival."
       ],
       "answer": 2,
-      "explanation": "La subpromoción es rara pero real: el caballo controla casillas que la dama no alcanza desde la misma casilla, y una torre o alfil evita ahogados."
+      "explanation": "La subpromoción es rara pero real: el caballo controla casillas que la dama no alcanza desde la misma casilla, y una torre o alfil evita ahogados.",
+      "why": ["A veces la dama ahoga o no da jaque.", "La columna no importa.", ""]
     }
   ]
 }

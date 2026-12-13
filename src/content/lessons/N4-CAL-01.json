@@ -62,7 +62,8 @@
         "Siempre después de tres jugadas exactas."
       ],
       "answer": 1,
-      "explanation": "Si cortas la variante en medio de un cambio, comparas posiciones falsas. Aagaard insiste en evaluar la posición final de cada rama, no la intermedia."
+      "explanation": "Si cortas la variante en medio de un cambio, comparas posiciones falsas. Aagaard insiste en evaluar la posición final de cada rama, no la intermedia.",
+      "why": ["Si el rival puede recuperarlo, la cuenta aún no es real.", "", "El número de jugadas no dice si la posición está tranquila."]
     }
   ]
 }

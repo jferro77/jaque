@@ -49,7 +49,8 @@
         "Porque el peón negro no puede avanzar."
       ],
       "answer": 1,
-      "explanation": "Ir de h8 a e5 cuesta 3 jugadas, igual en diagonal que en línea recta, pero por la diagonal cada paso acerca el rey a los dos objetivos."
+      "explanation": "Ir de h8 a e5 cuesta 3 jugadas, igual en diagonal que en línea recta, pero por la diagonal cada paso acerca el rey a los dos objetivos.",
+      "why": ["Los dos reyes van igual de deprisa; la clave está en el camino.", "", "El peón negro sí puede avanzar: el rey blanco debe vigilarlo."]
     }
   ]
 }

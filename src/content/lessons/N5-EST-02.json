@@ -35,6 +35,7 @@
       ],
       "answer": 0,
       "explanation": "La mayoría del flanco de dama es la compensación negra por el peón débil de d6. Si no avanza, las negras quedan pasivas.",
+      "why": ["", "Atacar con …h5–h4 no usa la mayoría del flanco de dama.", "Buscar tablas no es un plan."],
       "fen": "r1bqr1k1/pp3pbp/n2p1np1/2pP4/4P3/2N5/PP1NBPPP/R1BQ1RK1 w - - 8 11"
     },
     {
@@ -46,7 +47,8 @@
         "e4–e5, que abre el centro y ataca d6 cuando el rey negro o sus piezas no están preparados."
       ],
       "answer": 2,
-      "explanation": "e5 activa la mayoría central blanca, deja a las piezas blancas con casillas centrales y puede dejar un peón pasado en d5."
+      "explanation": "e5 activa la mayoría central blanca, deja a las piezas blancas con casillas centrales y puede dejar un peón pasado en d5.",
+      "why": ["a4 frena al negro, pero no abre el centro.", "h3 no abre nada.", ""]
     },
     {
       "type": "quiz",
@@ -57,7 +59,8 @@
         "Para atacar al rey negro."
       ],
       "answer": 1,
-      "explanation": "Con a4 el blanco impide la expansión de la mayoría negra y fija una casilla fuerte en c4 desde la que el caballo presiona d6."
+      "explanation": "Con a4 el blanco impide la expansión de la mayoría negra y fija una casilla fuerte en c4 desde la que el caballo presiona d6.",
+      "why": ["a4 no prepara el enroque.", "", "a4 está lejos del rey negro."]
     }
   ]
 }

@@ -81,7 +81,8 @@
         "Contraatacar con una amenaza mayor."
       ],
       "answer": 2,
-      "explanation": "Defenderse es concreto: calcular la amenaza y responder con una jugada que la neutralice (contraataque, cambio, profilaxis). Esperar a que el rival no lo vea no es un plan."
+      "explanation": "Defenderse es concreto: calcular la amenaza y responder con una jugada que la neutralice (contraataque, cambio, profilaxis). Esperar a que el rival no lo vea no es un plan.",
+      "why": ["Cambiar las piezas atacantes es una defensa.", "Poner el rey a salvo es una defensa.", "", "Contraatacar es una defensa."]
     }
   ]
 }

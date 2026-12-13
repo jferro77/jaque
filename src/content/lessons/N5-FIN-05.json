@@ -43,7 +43,8 @@
         "Un bloqueo en casillas del color de su alfil, delante de los peones rivales."
       ],
       "answer": 2,
-      "explanation": "El alfil defensor controla casillas que el otro alfil no puede disputar. Si el rey bloquea delante de los peones, a menudo ni dos peones de ventaja bastan."
+      "explanation": "El alfil defensor controla casillas que el otro alfil no puede disputar. Si el rey bloquea delante de los peones, a menudo ni dos peones de ventaja bastan.",
+      "why": ["Con un peón menos, atacar no es lo habitual.", "Con un peón menos, una carrera suele perderse.", ""]
     },
     {
       "type": "quiz",
@@ -54,7 +55,8 @@
         "Repitiendo jugadas hasta que el rival se equivoque."
       ],
       "answer": 1,
-      "explanation": "Si la fortaleza es real, no se rompe; pero muchas \"fortalezas\" tienen un punto débil: una entrada por el otro flanco o un zugzwang que obligue al defensor a moverse."
+      "explanation": "Si la fortaleza es real, no se rompe; pero muchas \"fortalezas\" tienen un punto débil: una entrada por el otro flanco o un zugzwang que obligue al defensor a moverse.",
+      "why": ["Cambiar todo suele llevar a tablas.", "", "Repetir no rompe nada."]
     }
   ]
 }

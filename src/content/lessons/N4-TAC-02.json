@@ -65,7 +65,8 @@
         "Que la pieza que se aparta vaya siempre a la casilla más lejana."
       ],
       "answer": 1,
-      "explanation": "Si apartas la pieza con una jugada tranquila, el rival reacciona y cierra la línea. El tempo es lo que convierte el despeje en táctica."
+      "explanation": "Si apartas la pieza con una jugada tranquila, el rival reacciona y cierra la línea. El tempo es lo que convierte el despeje en táctica.",
+      "why": ["Cualquier pieza puede despejar una línea.", "", "La distancia no importa: importa la amenaza."]
     }
   ]
 }

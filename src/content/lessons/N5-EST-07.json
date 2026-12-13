@@ -19,7 +19,8 @@
         "Cambiar piezas, no peones: cuanto menos material, más pesa el peón extra."
       ],
       "answer": 2,
-      "explanation": "Con menos piezas, el rival tiene menos contrajuego. En cambio, cada cambio de peones acerca al defensor a las tablas."
+      "explanation": "Con menos piezas, el rival tiene menos contrajuego. En cambio, cada cambio de peones acerca al defensor a las tablas.",
+      "why": ["Cambiar peones acerca al rival a las tablas.", "Sin cambios el rival conserva su contrajuego.", ""]
     },
     {
       "type": "quiz",
@@ -30,7 +31,8 @@
         "Cambiar mi mejor pieza."
       ],
       "answer": 1,
-      "explanation": "Es la regla básica: deshazte de tu peor pieza y elimina la mejor del rival."
+      "explanation": "Es la regla básica: deshazte de tu peor pieza y elimina la mejor del rival.",
+      "why": ["Cambiar damas no arregla tu alfil malo.", "", "Cambiar tu mejor pieza te debilita."]
     },
     {
       "type": "quiz",
@@ -41,7 +43,8 @@
         "Cambiar torres."
       ],
       "answer": 0,
-      "explanation": "Cambiar a los defensores de las debilidades rivales es la forma más directa de atacarlas."
+      "explanation": "Cambiar a los defensores de las debilidades rivales es la forma más directa de atacarlas.",
+      "why": ["", "Cambiar damas no deja d5 sin defensa.", "Cambiar torres no deja d5 sin defensa."]
     },
     {
       "type": "quiz",
@@ -52,7 +55,8 @@
         "…lo evito, porque la dama es la pieza clave del ataque."
       ],
       "answer": 2,
-      "explanation": "El defensor quiere cambiar piezas para aliviar la presión; el atacante, conservarlas. Solo se acepta si el final resultante es claramente mejor."
+      "explanation": "El defensor quiere cambiar piezas para aliviar la presión; el atacante, conservarlas. Solo se acepta si el final resultante es claramente mejor.",
+      "why": ["Al aceptarlo pierdes tu mejor atacante.", "Cambiar más piezas reduce aún más tu ataque.", ""]
     }
   ]
 }

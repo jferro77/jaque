@@ -30,7 +30,8 @@
     "Cambiar damas"
    ],
    "answer": 0,
-   "explanation": "Sin su alfil de g7 el rey negro queda débil, y la columna h abierta da el ataque."
+   "explanation": "Sin su alfil de g7 el rey negro queda débil, y la columna h abierta da el ataque.",
+   "why": ["", "Con enroque corto y juego lento, el Dragón está cómodo.", "a4–a5 no ataca al rey negro.", "Cambiar damas quita fuerza al ataque blanco."]
   },
   {
    "type": "demo",
@@ -78,7 +79,8 @@
     "Nada"
    ],
    "answer": 0,
-   "explanation": "El negro abre la columna g y ataca el centro con …f5. Es una lucha de casillas (d5) contra alfiles."
+   "explanation": "El negro abre la columna g y ataca el centro con …f5. Es una lucha de casillas (d5) contra alfiles.",
+   "why": ["", "El material está igualado.", "No hay ningún mate a la vista.", "Sí tiene compensación: mira sus alfiles."]
   }
  ]
 }

@@ -30,6 +30,7 @@
       ],
       "answer": 0,
       "explanation": "Con el centro cerrado, ningún bando puede castigar unas pocas jugadas lentas. Lo que cuenta es dónde acaban las piezas.",
+      "why": ["", "Hay muchas jugadas legales: se elige esta.", "Nadie ataca el caballo: es una maniobra elegida."],
       "orientation": "black",
       "fen": "r1b2rk1/2q1bppp/p2p1n2/npp1p3/3PP3/2P2N1P/PPBN1PP1/R1BQR1K1 b - - 2 12"
     },
@@ -75,6 +76,7 @@
       ],
       "answer": 1,
       "explanation": "Df3 cubre f2 y ataca la torre de a8 por la gran diagonal. El motor la considera una de las mejores jugadas. Defender con jugadas útiles, no solo pasivas, es la clave frente a la iniciativa.",
+      "why": ["Df3 no tiene que ver con el rey.", "", "Df3 defiende sin devolver nada."],
       "fen": "r1bq1rk1/2p2ppp/p2b4/1p6/6n1/1BP4P/PP1P1PP1/RNBQR1K1 w - - 1 14"
     },
     {
@@ -86,7 +88,8 @@
         "Ganar la dama blanca a la fuerza."
       ],
       "answer": 0,
-      "explanation": "Es compensación dinámica: si el blanco consolida, el peón de más acaba contando. Por eso el blanco suele devolver algo de material para terminar el desarrollo."
+      "explanation": "Es compensación dinámica: si el blanco consolida, el peón de más acaba contando. Por eso el blanco suele devolver algo de material para terminar el desarrollo.",
+      "why": ["", "El negro busca ataque, no un final.", "No gana la dama a la fuerza."]
     }
   ]
 }

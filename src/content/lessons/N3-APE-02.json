@@ -105,7 +105,8 @@
     "Porque dos peones blancos (a y b) avanzan contra tres negros para crear una debilidad"
    ],
    "answer": 3,
-   "explanation": "El bando con menos peones en un flanco los avanza para provocar cambios y dejar al rival con peones débiles."
+   "explanation": "El bando con menos peones en un flanco los avanza para provocar cambios y dejar al rival con peones débiles.",
+   "why": ["El ataque de minorías se juega en el flanco de dama.", "En el ataque de minorías no se sacrifica nada.", "No se trata de piezas: el nombre habla de peones.", ""]
   },
   {
    "type": "quiz",
@@ -119,6 +120,7 @@
    ],
    "answer": 0,
    "explanation": "Mientras el blanco juega en el flanco de dama, el negro lleva piezas hacia el rey blanco (…Cf8–g6, …Ce4, …Ad6) o refuerza c6 con …a5 y …b6.",
+   "why": ["", "La torre de a1 defiende a2 y tus piezas están lejos de él.", "Con el rey negro ya enrocado corto, el enroque largo no es posible.", "Cambiar damas sin más no crea contrajuego."],
    "orientation": "black"
   }
  ]

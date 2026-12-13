@@ -34,6 +34,7 @@
       ],
       "answer": 0,
       "explanation": "Las dos jugadas de torre hacen tablas según el motor. ...Rg8? deja que Ta8+ y e7 lleguen a tiempo: el rey ya no controla e8/e7.",
+      "why": ["", "…Tf1+ hace tablas: los jaques desde atrás aguantan.", "…Th6+ hace tablas: el jaque lateral aguanta."],
       "orientation": "black"
     },
     {
@@ -45,7 +46,8 @@
         "Porque así defiende mejor a su rey."
       ],
       "answer": 0,
-      "explanation": "Necesitas al menos tres columnas entre la torre y el peón. Si la torre está en el lado corto, el rey atacante esquiva los jaques acercándose a ella."
+      "explanation": "Necesitas al menos tres columnas entre la torre y el peón. Si la torre está en el lado corto, el rey atacante esquiva los jaques acercándose a ella.",
+      "why": ["", "No tiene que ver con los peones.", "La torre no defiende al rey: da jaques."]
     },
     {
       "type": "quiz",
@@ -56,7 +58,8 @@
         "Lejos del peón."
       ],
       "answer": 0,
-      "explanation": "Rey en el lado corto y torre en el largo: cada pieza en su flanco, sin estorbarse."
+      "explanation": "Rey en el lado corto y torre en el largo: cada pieza en su flanco, sin estorbarse.",
+      "why": ["", "En el lado largo el rey estorba a la torre.", "Lejos del peón, el rey no lo frena."]
     }
   ]
 }

@@ -31,6 +31,7 @@
    ],
    "answer": 1,
    "explanation": "Una cadena de peones se ataca por la base: d4. Con …c5 (y …Cc6, …Db6) el negro presiona ese punto.",
+   "why": ["…f6 ataca la cabeza de la cadena y debilita e6 y tu rey.", "", "…g5 ataca lejos del centro y debilita tu flanco de rey.", "…b5 no toca la cadena de peones blanca."],
    "orientation": "black"
   },
   {
@@ -55,6 +56,7 @@
    ],
    "answer": 2,
    "explanation": "Una pieza en d5 frena el peón; cada cambio de piezas menores reduce el ataque blanco y acerca un final donde d4 se puede ganar.",
+   "why": ["Abrir el centro favorece al bando más activo, que aquí es el blanco.", "Tu rey ya está enrocado corto.", "", "Avanzar los peones del enroque debilita tu rey sin atacar d4."],
    "orientation": "black"
   },
   {
@@ -69,6 +71,7 @@
    ],
    "answer": 3,
    "explanation": "Es la Carlsbad con colores invertidos: ahora el negro tiene la minoría en el flanco de dama y puede avanzar …b5–b4.",
+   "why": ["El material está igualado.", "No siempre: depende de la posición, no de la estructura.", "La estructura sí da al negro una idea concreta.", ""],
    "orientation": "black"
   }
  ]

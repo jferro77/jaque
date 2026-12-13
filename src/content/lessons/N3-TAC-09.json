@@ -85,7 +85,8 @@
         "Resolver ejercicios siempre nuevos."
       ],
       "answer": 1,
-      "explanation": "Repetir los mismos ejercicios convierte el cálculo en reconocimiento: en la partida el patrón salta a la vista. Las tarjetas de repaso de la app hacen algo parecido."
+      "explanation": "Repetir los mismos ejercicios convierte el cálculo en reconocimiento: en la partida el patrón salta a la vista. Las tarjetas de repaso de la app hacen algo parecido.",
+      "why": ["Jugar sin pensar no fija patrones.", "", "Resolver siempre ejercicios nuevos es justo lo contrario."]
     }
   ]
 }

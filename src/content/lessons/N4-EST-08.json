@@ -40,7 +40,8 @@
         "Poner el rey detrás de muchos peones."
       ],
       "answer": 0,
-      "explanation": "Nimzowitsch decía que las piezas que sobreprotegen un punto fuerte (como un peón en e5) obtienen fuerza de él."
+      "explanation": "Nimzowitsch decía que las piezas que sobreprotegen un punto fuerte (como un peón en e5) obtienen fuerza de él.",
+      "why": ["", "Defender todos los peones no es la idea: es reforzar un punto fuerte.", "No tiene que ver con el rey."]
     },
     {
       "type": "quiz",
@@ -51,7 +52,8 @@
         "La profilaxis frena el plan rival con una jugada útil y deja tus piezas listas; la pasividad solo reacciona y cede la iniciativa."
       ],
       "answer": 2,
-      "explanation": "Una buena jugada profiláctica cuesta poco y quita mucho al rival."
+      "explanation": "Una buena jugada profiláctica cuesta poco y quita mucho al rival.",
+      "why": ["Sí la hay: una es activa y la otra no.", "La profilaxis se hace con cualquier pieza.", ""]
     }
   ]
 }

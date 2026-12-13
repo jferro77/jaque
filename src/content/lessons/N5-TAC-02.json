@@ -93,7 +93,8 @@
         "Lo incluyo en el cálculo: los jaques del rival son jugadas forzadas para él y pueden romper la secuencia."
       ],
       "answer": 2,
-      "explanation": "En las líneas largas, los jaques \"desesperados\" del defensor son la fuente de errores más común. A veces no cambian nada (como ...Dg1+ en el primer ejercicio) y a veces lo arruinan todo: hay que verlos."
+      "explanation": "En las líneas largas, los jaques \"desesperados\" del defensor son la fuente de errores más común. A veces no cambian nada (como ...Dg1+ en el primer ejercicio) y a veces lo arruinan todo: hay que verlos.",
+      "why": ["Si el jaque rompe la secuencia, ya no es mate.", "No siempre la refuta: hay que mirarlo.", ""]
     }
   ]
 }

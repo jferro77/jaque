@@ -36,7 +36,8 @@
         "Ha ganado un peón."
       ],
       "answer": 1,
-      "explanation": "El peón de c6 no puede avanzar con facilidad (d5 lo bloquea) y está en la columna c abierta para las torres blancas. Es el objetivo del ataque."
+      "explanation": "El peón de c6 no puede avanzar con facilidad (d5 lo bloquea) y está en la columna c abierta para las torres blancas. Es el objetivo del ataque.",
+      "why": ["No es simétrica: c6 queda retrasado.", "", "El material sigue igualado: la ganancia es de estructura."]
     },
     {
       "type": "quiz",
@@ -47,7 +48,8 @@
         "Contraatacar en el flanco de rey (…Ce4, …f5, piezas hacia el rey) o colocar un caballo en c4/e4."
       ],
       "answer": 2,
-      "explanation": "Mientras el blanco gasta tiempo en el flanco de dama, el negro busca juego donde tiene más espacio: el flanco de rey y la casilla e4."
+      "explanation": "Mientras el blanco gasta tiempo en el flanco de dama, el negro busca juego donde tiene más espacio: el flanco de rey y la casilla e4.",
+      "why": ["Así juegas donde el blanco es más fuerte.", "Cambiar todo no responde al plan del blanco.", ""]
     }
   ]
 }

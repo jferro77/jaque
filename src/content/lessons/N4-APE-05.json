@@ -31,6 +31,7 @@
    ],
    "answer": 0,
    "explanation": "Sin Cc3 posible, la dama negra en d5 no pierde tiempo. Después …Cf6, …e6 y …Cc6.",
+   "why": ["", "…e5 es jugable, pero no es la línea de tu repertorio.", "…f5 debilita tu rey y no es la línea de tu repertorio.", "…Cc6 no ataca e4 y el caballo no llega a capturarlo."],
    "orientation": "black"
   },
   {
@@ -77,6 +78,7 @@
    ],
    "answer": 0,
    "explanation": "El blanco busca abrir líneas con e5 o Cd5. Si el negro completa el desarrollo y frena e5, el peón de más acabará contando.",
+   "why": ["", "Tu rey aún no ha enrocado y no hay mate en la primera fila.", "Cambiar damas te favorece: tienes un peón de más.", "Sí lo hay: el blanco tiene compensación por el peón."],
    "orientation": "black"
   }
  ]

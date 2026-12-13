@@ -35,7 +35,8 @@
         "g6 (ya no la defiende el peón de h7)."
       ],
       "answer": 2,
-      "explanation": "El peón de h7 defendía g6. En h6 ya no puede hacerlo, y g6 queda como posible entrada para las piezas rivales (por ejemplo un alfil o un caballo)."
+      "explanation": "El peón de h7 defendía g6. En h6 ya no puede hacerlo, y g6 queda como posible entrada para las piezas rivales (por ejemplo un alfil o un caballo).",
+      "why": ["…h6 no toca e6 ni d6, que están lejos del flanco de rey.", "Cada avance de peón deja casillas que ya no defiende.", ""]
     },
     {
       "type": "quiz",
@@ -46,7 +47,8 @@
         "Cambiarlos cuanto antes."
       ],
       "answer": 0,
-      "explanation": "Los peones del enroque son el escudo del rey. Un avance puede ser necesario (para dar aire o echar una pieza), pero siempre tiene un coste."
+      "explanation": "Los peones del enroque son el escudo del rey. Un avance puede ser necesario (para dar aire o echar una pieza), pero siempre tiene un coste.",
+      "why": ["", "Avanzar los peones del enroque pronto deja a tu rey desprotegido.", "Cambiarlos deja a tu rey sin escudo."]
     }
   ]
 }

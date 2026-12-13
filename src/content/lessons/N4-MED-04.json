@@ -50,7 +50,8 @@
         "Es el peón que da mate."
       ],
       "answer": 0,
-      "explanation": "El aislado es débil en el final pero fuerte en el medio juego: el bando que lo tiene debe usar la iniciativa antes de que los cambios lo dejen expuesto."
+      "explanation": "El aislado es débil en el final pero fuerte en el medio juego: el bando que lo tiene debe usar la iniciativa antes de que los cambios lo dejen expuesto.",
+      "why": ["", "Sin él no habría apoyo para el caballo de e5.", "El aislado no da el mate: sostiene a las piezas."]
     }
   ]
 }

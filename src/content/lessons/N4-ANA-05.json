@@ -24,7 +24,8 @@
         "Nada."
       ],
       "answer": 0,
-      "explanation": "El tiempo de la apertura debería ser el más barato. Si se te va ahí, faltará en el medio juego."
+      "explanation": "El tiempo de la apertura debería ser el más barato. Si se te va ahí, faltará en el medio juego.",
+      "why": ["", "Gastar mucho en teoría no es calidad: es duda.", "Diez minutos en la jugada 8 sí dicen algo."]
     },
     {
       "type": "quiz",
@@ -35,7 +36,8 @@
         "En las recapturas obligadas."
       ],
       "answer": 1,
-      "explanation": "Reconocer los momentos críticos es parte de la gestión del tiempo: ahí sí conviene invertir minutos."
+      "explanation": "Reconocer los momentos críticos es parte de la gestión del tiempo: ahí sí conviene invertir minutos.",
+      "why": ["Pensar igual en todas te deja sin reloj para las difíciles.", "", "Una recaptura obligada no necesita pensarse mucho."]
     },
     {
       "type": "quiz",
@@ -46,7 +48,8 @@
         "Jugar más rápido en la apertura sin pensar."
       ],
       "answer": 0,
-      "explanation": "Con poco tiempo, la mejor jugada práctica es la que mantiene la ventaja con menos cálculo."
+      "explanation": "Con poco tiempo, la mejor jugada práctica es la que mantiene la ventaja con menos cálculo.",
+      "why": ["", "Buscar la jugada perfecta con poco tiempo es lo que te lleva a las tablas.", "Jugar la apertura sin pensar crea errores nuevos."]
     }
   ]
 }

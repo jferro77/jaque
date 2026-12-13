@@ -45,7 +45,8 @@
         "Ataca los peones que aún no se han movido y encierra al rey rival en la última fila."
       ],
       "answer": 2,
-      "explanation": "Desde la séptima la torre ataca peones que solo pueden defenderse con piezas y corta al rey. Con un peón pasado avanzado, además, apoya su coronación."
+      "explanation": "Desde la séptima la torre ataca peones que solo pueden defenderse con piezas y corta al rey. Con un peón pasado avanzado, además, apoya su coronación.",
+      "why": ["La torre no corona: eso lo hacen los peones.", "En séptima la torre ataca; tu rey queda lejos.", ""]
     }
   ]
 }

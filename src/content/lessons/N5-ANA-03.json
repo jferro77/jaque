@@ -19,7 +19,8 @@
         "Desde la posición final."
       ],
       "answer": 0,
-      "explanation": "Lo que se entrena es la conversión: empezar desde la posición ganada aísla esa habilidad."
+      "explanation": "Lo que se entrena es la conversión: empezar desde la posición ganada aísla esa habilidad.",
+      "why": ["", "Desde el principio entrenas la apertura, no la conversión.", "Desde el final ya no queda nada que convertir."]
     },
     {
       "type": "quiz",
@@ -30,7 +31,8 @@
         "Que debes revisar las amenazas del rival antes de cada jugada en posiciones ganadas (profilaxis)."
       ],
       "answer": 2,
-      "explanation": "Clasificar los errores convierte casos sueltos en un patrón entrenable."
+      "explanation": "Clasificar los errores convierte casos sueltos en un patrón entrenable.",
+      "why": ["El motor juega mejor siempre: eso no te dice qué corregir.", "Eran ganadas: el patrón está en tus fallos.", ""]
     },
     {
       "type": "quiz",
@@ -41,7 +43,8 @@
         "Jugar demasiado despacio con mucho tiempo en el reloj."
       ],
       "answer": 1,
-      "explanation": "La psicología pesa: tras conseguir una ventaja es fácil bajar la guardia o querer terminar rápido. La técnica de conversión consiste en evitar ambas cosas."
+      "explanation": "La psicología pesa: tras conseguir una ventaja es fácil bajar la guardia o querer terminar rápido. La técnica de conversión consiste en evitar ambas cosas.",
+      "why": ["Cambiar piezas con ventaja suele ser bueno.", "", "Con mucho tiempo, ir despacio no es el problema habitual."]
     },
     {
       "type": "quiz",
@@ -52,7 +55,8 @@
         "Cuando la has leído."
       ],
       "answer": 0,
-      "explanation": "Como en los ciclos de táctica, la repetición fija la técnica."
+      "explanation": "Como en los ciclos de táctica, la repetición fija la técnica.",
+      "why": ["", "Verla una vez no fija la técnica.", "Leerla no es lo mismo que saber jugarla."]
     }
   ]
 }

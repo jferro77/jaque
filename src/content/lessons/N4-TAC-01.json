@@ -78,7 +78,8 @@
         "La interferencia solo se hace con peones."
       ],
       "answer": 0,
-      "explanation": "Las dos hablan de líneas, pero la interferencia es activa: tú colocas el obstáculo. Funciona mejor cuando la pieza que interpones también amenaza algo (como c7 atacando b8), porque el rival no puede ocuparse de todo."
+      "explanation": "Las dos hablan de líneas, pero la interferencia es activa: tú colocas el obstáculo. Funciona mejor cuando la pieza que interpones también amenaza algo (como c7 atacando b8), porque el rival no puede ocuparse de todo.",
+      "why": ["", "En la interferencia tú pones la pieza en medio; en la clavada no.", "Cualquier pieza puede interferir."]
     }
   ]
 }

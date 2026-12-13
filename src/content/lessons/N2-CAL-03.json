@@ -66,7 +66,8 @@
         "Porque las reglas obligan a dar jaque cuando se puede."
       ],
       "answer": 1,
-      "explanation": "Un jaque se responde de tres formas como mucho (mover el rey, tapar o capturar). Así puedes calcular la línea completa en poco tiempo."
+      "explanation": "Un jaque se responde de tres formas como mucho (mover el rey, tapar o capturar). Así puedes calcular la línea completa en poco tiempo.",
+      "why": ["Muchos jaques no ganan nada: hay que comprobarlos.", "", "Ninguna regla obliga a dar jaque."]
     }
   ]
 }

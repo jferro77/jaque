@@ -68,7 +68,8 @@
         "Si mi caballo es blanco o negro."
       ],
       "answer": 1,
-      "explanation": "Dar por hecha la recaptura es el error número uno de cálculo. Antes de seguir la línea, pregúntate: ¿está obligado a recapturar?"
+      "explanation": "Dar por hecha la recaptura es el error número uno de cálculo. Antes de seguir la línea, pregúntate: ¿está obligado a recapturar?",
+      "why": ["El reloj no cambia la variante.", "", "El color del caballo no afecta al cálculo."]
     },
     {
       "type": "quiz",
@@ -79,7 +80,8 @@
         "Solo el material."
       ],
       "answer": 0,
-      "explanation": "Muchas variantes \"ganadoras\" terminan con una pieza propia indefensa o con un contragolpe del rival. La evaluación final es parte del cálculo."
+      "explanation": "Muchas variantes \"ganadoras\" terminan con una pieza propia indefensa o con un contragolpe del rival. La evaluación final es parte del cálculo.",
+      "why": ["", "Ganar material no sirve si te dan mate o pierdes otra pieza.", "El material no es todo: mira también el resto de la posición."]
     }
   ]
 }

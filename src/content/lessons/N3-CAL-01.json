@@ -27,7 +27,8 @@
         "a3, h4, Rf2: jugadas tranquilas."
       ],
       "answer": 0,
-      "explanation": "La lista empieza por las jugadas forzantes. Incluir una mala (Dh8+) no es un problema: al calcularla la descartas enseguida. Lo grave es no ver Txg7+."
+      "explanation": "La lista empieza por las jugadas forzantes. Incluir una mala (Dh8+) no es un problema: al calcularla la descartas enseguida. Lo grave es no ver Txg7+.",
+      "why": ["", "Tu rey no está en peligro inmediato: empieza por las jugadas forzantes.", "Las jugadas tranquilas van después de los jaques y las capturas."]
     },
     {
       "type": "guess",
@@ -47,7 +48,8 @@
         "Paso a la siguiente candidata de la lista; si ninguna gana, elijo la jugada más sólida."
       ],
       "answer": 2,
-      "explanation": "La lista te protege de quedarte atascado. Si ninguna candidata es claramente mejor, decide por criterios generales y guarda tiempo de reloj."
+      "explanation": "La lista te protege de quedarte atascado. Si ninguna candidata es claramente mejor, decide por criterios generales y guarda tiempo de reloj.",
+      "why": ["Insistir en una variante sin salida te come el reloj.", "La primera idea no tiene por qué ser la mejor.", ""]
     }
   ]
 }

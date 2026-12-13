@@ -93,7 +93,8 @@
         "Porque defiende al rey blanco."
       ],
       "answer": 1,
-      "explanation": "Después de entregar dos alfiles, el atacante necesita refuerzos. Comprueba siempre que la torre llega a tiempo antes de sacrificar."
+      "explanation": "Después de entregar dos alfiles, el atacante necesita refuerzos. Comprueba siempre que la torre llega a tiempo antes de sacrificar.",
+      "why": ["Los alfiles ya se han entregado: hace falta otra pieza.", "", "Esa torre va al ataque, no a defender."]
     }
   ]
 }

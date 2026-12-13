@@ -24,7 +24,8 @@
         "Apertura."
       ],
       "answer": 0,
-      "explanation": "Si conviertes bien pero no te defiendes, entrena defensa activa y tácticas defensivas (perpetuo, fortalezas, contraataque)."
+      "explanation": "Si conviertes bien pero no te defiendes, entrena defensa activa y tácticas defensivas (perpetuo, fortalezas, contraataque).",
+      "why": ["", "Convertir ventajas ya lo haces bien: ganas las posiciones buenas.", "El problema está en las posiciones malas, no en la apertura."]
     },
     {
       "type": "quiz",
@@ -35,7 +36,8 @@
         "Táctica."
       ],
       "answer": 0,
-      "explanation": "La gestión del tiempo es una habilidad entrenable: repartir el reloj, decidir rápido en posiciones simples y pensar en las críticas."
+      "explanation": "La gestión del tiempo es una habilidad entrenable: repartir el reloj, decidir rápido en posiciones simples y pensar en las críticas.",
+      "why": ["", "Pierdes por tiempo, no por no saber finales.", "Llegas bien a la mitad: el problema es el reloj, no la táctica."]
     },
     {
       "type": "quiz",
@@ -46,7 +48,8 @@
         "Porque así te sientes mejor."
       ],
       "answer": 1,
-      "explanation": "Todos fallamos tácticas; lo importante es si fallas más que los demás de tu nivel."
+      "explanation": "Todos fallamos tácticas; lo importante es si fallas más que los demás de tu nivel.",
+      "why": ["Sí sirve: dice qué área está por debajo de tu nivel.", "", "No es por consuelo: es para saber dónde puedes mejorar más."]
     }
   ]
 }

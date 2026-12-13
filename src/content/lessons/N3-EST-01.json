@@ -26,6 +26,7 @@
       ],
       "answer": 1,
       "explanation": "El negro tiene menos espacio pero un objetivo concreto: d4. Su plan sale de ese desequilibrio (…Db6, …Cge7–f5, …cxd4).",
+      "why": ["El material está igualado.", "", "El espacio en el flanco de rey es del blanco, gracias a e5."],
       "orientation": "black"
     },
     {
@@ -37,7 +38,8 @@
         "Una columna abierta controlada por un bando."
       ],
       "answer": 0,
-      "explanation": "Los desequilibrios son diferencias en el tablero: piezas, peones, casillas, espacio, desarrollo, rey. Jugar con blancas o negras no es un rasgo de la posición."
+      "explanation": "Los desequilibrios son diferencias en el tablero: piezas, peones, casillas, espacio, desarrollo, rey. Jugar con blancas o negras no es un rasgo de la posición.",
+      "why": ["", "Alfil contra caballo es una diferencia clara en el tablero.", "Una columna abierta controlada por un bando sí es un desequilibrio."]
     },
     {
       "type": "quiz",
@@ -48,7 +50,8 @@
         "Cambiar piezas para llegar al final cuanto antes."
       ],
       "answer": 0,
-      "explanation": "El desarrollo es una ventaja temporal: se pierde si no se usa. La pareja de alfiles es duradera y crece en el final. Quien tiene la ventaja temporal debe darse prisa."
+      "explanation": "El desarrollo es una ventaja temporal: se pierde si no se usa. La pareja de alfiles es duradera y crece en el final. Quien tiene la ventaja temporal debe darse prisa.",
+      "why": ["", "Cerrar y esperar da tiempo al rival para que sus alfiles pesen.", "Cambiar hacia el final favorece justo a la pareja de alfiles."]
     }
   ]
 }

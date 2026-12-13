@@ -67,7 +67,8 @@
         "Un caballo inexpugnable en una casilla central."
       ],
       "answer": 1,
-      "explanation": "Una torre activa en una columna abierta es justo lo que el sacrificio de calidad quiere evitar: funciona en posiciones cerradas, donde las torres tienen poca actividad."
+      "explanation": "Una torre activa en una columna abierta es justo lo que el sacrificio de calidad quiere evitar: funciona en posiciones cerradas, donde las torres tienen poca actividad.",
+      "why": ["Un peón y casillas de un color sí compensan.", "", "Un enroque rival roto sí compensa.", "Un caballo inexpugnable sí compensa."]
     }
   ]
 }

@@ -35,7 +35,8 @@
         "La ruptura seguiría funcionando igual."
       ],
       "answer": 1,
-      "explanation": "El defensor puede prevenir la ruptura colocando sus peones a tiempo. Por eso hay que contar tiempos: la ruptura funciona cuando tus peones ya están avanzados y el rey rival está lejos."
+      "explanation": "El defensor puede prevenir la ruptura colocando sus peones a tiempo. Por eso hay que contar tiempos: la ruptura funciona cuando tus peones ya están avanzados y el rey rival está lejos.",
+      "why": ["Las negras no tienen una ruptura propia que gane antes.", "", "Si el rival mueve primero, puede colocar sus peones a tiempo."]
     },
     {
       "type": "quiz",
@@ -46,7 +47,8 @@
         "Que tu rey esté cerca de los peones rivales."
       ],
       "answer": 0,
-      "explanation": "Si el rey defensor está cerca, se come el pasado y habrás perdido dos peones. Aplica la regla del cuadrado al peón que va a coronar."
+      "explanation": "Si el rey defensor está cerca, se come el pasado y habrás perdido dos peones. Aplica la regla del cuadrado al peón que va a coronar.",
+      "why": ["", "No hace falta tener más peones: la ruptura crea un pasado.", "Lo que cuenta es dónde está el rey rival, no el tuyo."]
     }
   ]
 }

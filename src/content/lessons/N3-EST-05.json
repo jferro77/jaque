@@ -54,7 +54,8 @@
         "Siempre en el flanco de rey."
       ],
       "answer": 1,
-      "explanation": "La cadena gana espacio hacia un lado. Ese es el flanco natural para atacar; la ruptura contra la base rival suele ir en ese mismo sentido."
+      "explanation": "La cadena gana espacio hacia un lado. Ese es el flanco natural para atacar; la ruptura contra la base rival suele ir en ese mismo sentido.",
+      "why": ["Con cadenas enfrentadas el centro está bloqueado.", "", "No siempre: depende de hacia dónde apunte tu cadena."]
     }
   ]
 }

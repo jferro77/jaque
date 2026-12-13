@@ -68,7 +68,8 @@
         "Repetir el mismo ejercicio hasta memorizarlo."
       ],
       "answer": 0,
-      "explanation": "Saber qué tipo de error cometes dice qué entrenar: más visión, más rigor con las defensas o mejor evaluación."
+      "explanation": "Saber qué tipo de error cometes dice qué entrenar: más visión, más rigor con las defensas o mejor evaluación.",
+      "why": ["", "Sin mirar la solución no sabes por qué fallaste.", "Memorizar un ejercicio no entrena tu forma de calcular."]
     }
   ]
 }

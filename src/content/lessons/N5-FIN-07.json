@@ -34,7 +34,8 @@
         "Ganarían igual."
       ],
       "answer": 1,
-      "explanation": "En un zugzwang mutuo, el resultado depende solo de quién tiene el turno. Por eso los tiempos de reserva (una jugada de peón libre) valen oro."
+      "explanation": "En un zugzwang mutuo, el resultado depende solo de quién tiene el turno. Por eso los tiempos de reserva (una jugada de peón libre) valen oro.",
+      "why": ["No hay ahogado: el rey tiene jugadas.", "", "En un zugzwang mutuo, quien mueve pierde."]
     },
     {
       "type": "explain",
@@ -69,7 +70,8 @@
         "Dar jaques desde lejos con la torre defensora."
       ],
       "answer": 1,
-      "explanation": "En la Lucena, el rey atacante sale de delante del peón y la torre se interpone en la cuarta fila para frenar los jaques: el famoso puente."
+      "explanation": "En la Lucena, el rey atacante sale de delante del peón y la torre se interpone en la cuarta fila para frenar los jaques: el famoso puente.",
+      "why": ["Ofrecer el cambio no gana la Lucena.", "", "Eso hace el defensor, no el que gana."]
     }
   ]
 }

@@ -32,6 +32,7 @@
       ],
       "answer": 2,
       "explanation": "Es la diferencia con el Gambito de Dama Ortodoxo, donde el alfil de c8 sufre durante muchas jugadas.",
+      "why": ["El orden del alfil no adelanta el enroque.", "Al contrario: es una pieza importante y por eso se saca pronto.", ""],
       "orientation": "black"
     },
     {
@@ -43,7 +44,8 @@
         "...g5."
       ],
       "answer": 1,
-      "explanation": "Sin rupturas, la estructura c6/e6 es pasiva. Atacar el centro con peones es lo que da contrajuego."
+      "explanation": "Sin rupturas, la estructura c6/e6 es pasiva. Atacar el centro con peones es lo que da contrajuego.",
+      "why": ["Esperar deja que el centro blanco te ahogue.", "", "…g5 debilita tu rey y no ataca el centro."]
     },
     {
       "type": "quiz",
@@ -54,7 +56,8 @@
         "Un peón aislado o casillas débiles en d5/d6, según el tipo de cambio."
       ],
       "answer": 2,
-      "explanation": "Toda ruptura cambia la estructura. Antes de jugarla, comprueba qué peones quedarán y qué casillas se debilitan."
+      "explanation": "Toda ruptura cambia la estructura. Antes de jugarla, comprueba qué peones quedarán y qué casillas se debilitan.",
+      "why": ["…c5 no tiene nada que ver con la columna h.", "Toda ruptura cambia la estructura y deja alguna debilidad.", ""]
     }
   ]
 }

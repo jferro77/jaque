@@ -23,7 +23,8 @@
         "Jugar una jugada de apertura conocida."
       ],
       "answer": 0,
-      "explanation": "Pasar a un final de peones es irreversible: después no hay piezas para corregir. Es el ejemplo típico de momento crítico que exige cálculo concreto."
+      "explanation": "Pasar a un final de peones es irreversible: después no hay piezas para corregir. Es el ejemplo típico de momento crítico que exige cálculo concreto.",
+      "why": ["", "Si no hay otra opción, no hay nada que pensar.", "La teoría conocida se juega rápido."]
     },
     {
       "type": "guess",
@@ -66,7 +67,8 @@
         "Jugarla sin mirar nada."
       ],
       "answer": 0,
-      "explanation": "La intuición propone y el cálculo vigila. Basta con descartar la refutación concreta; el resto lo pone la experiencia."
+      "explanation": "La intuición propone y el cálculo vigila. Basta con descartar la refutación concreta; el resto lo pone la experiencia.",
+      "why": ["", "Calcularlo todo es imposible: hay que confiar a veces.", "Jugar sin mirar nada puede perder enseguida."]
     }
   ]
 }

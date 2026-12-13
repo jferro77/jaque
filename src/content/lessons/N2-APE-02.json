@@ -71,7 +71,8 @@
     "5.b3, que debilita c3"
    ],
    "answer": 2,
-   "explanation": "5.Dc1 defiende b2 sin crear debilidades. Más tarde la dama puede volver a jugar desde c2 o d1."
+   "explanation": "5.Dc1 defiende b2 sin crear debilidades. Más tarde la dama puede volver a jugar desde c2 o d1.",
+   "why": ["El caballo se desarrolla, pero b2 sigue atacado por la dama de b6.", "La dama de b6 come el alfil en b5.", "", "Defiende b2, pero crea una debilidad que no hace falta."]
   },
   {
    "type": "quiz",
@@ -84,7 +85,8 @@
     "Cambiar todas las piezas"
    ],
    "answer": 1,
-   "explanation": "El caballo salta a e5, f4 lo apoya y la dama y el alfil de d3 apuntan a h7. Es el plan de ataque clásico del Londres."
+   "explanation": "El caballo salta a e5, f4 lo apoya y la dama y el alfil de d3 apuntan a h7. Es el plan de ataque clásico del Londres.",
+   "why": ["Es un plan de flanco de dama; las piezas blancas apuntan al otro lado.", "", "No es el plan habitual del Londres: el rey blanco suele ir al flanco de rey.", "Cambiar todo no es un plan: las piezas blancas están listas para atacar."]
   }
  ]
 }

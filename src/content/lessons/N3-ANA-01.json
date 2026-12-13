@@ -24,7 +24,8 @@
         "Porque el motor se equivoca a menudo."
       ],
       "answer": 1,
-      "explanation": "El objetivo del análisis es mejorar tu forma de pensar. Si no sabes qué pensabas, el motor no puede corregirlo."
+      "explanation": "El objetivo del análisis es mejorar tu forma de pensar. Si no sabes qué pensabas, el motor no puede corregirlo.",
+      "why": ["No está prohibido: el motor se usa, pero después.", "", "El motor rara vez se equivoca; el problema es que no explica tu fallo."]
     },
     {
       "type": "quiz",
@@ -35,7 +36,8 @@
         "El nombre de la apertura."
       ],
       "answer": 0,
-      "explanation": "Si la buena jugada no estaba entre tus candidatas, el fallo es de visión; si estaba y la descartaste, el fallo es de cálculo o evaluación. Esa diferencia orienta el entrenamiento."
+      "explanation": "Si la buena jugada no estaba entre tus candidatas, el fallo es de visión; si estaba y la descartaste, el fallo es de cálculo o evaluación. Esa diferencia orienta el entrenamiento.",
+      "why": ["", "La hora no dice nada sobre cómo pensaste la jugada.", "El nombre de la apertura no explica por qué elegiste esa jugada."]
     },
     {
       "type": "quiz",
@@ -46,7 +48,8 @@
         "Buscar la refutación (la jugada que el motor propone para el rival) y entender qué no viste."
       ],
       "answer": 2,
-      "explanation": "Juega la línea del motor en el tablero hasta entenderla. Una lección aprendida vale más que diez marcadas en rojo."
+      "explanation": "Juega la línea del motor en el tablero hasta entenderla. Una lección aprendida vale más que diez marcadas en rojo.",
+      "why": ["Si el motor la marca como grave, casi siempre hay algo concreto que no viste.", "Marcarla sin entenderla no te enseña nada para la próxima vez.", ""]
     }
   ]
 }

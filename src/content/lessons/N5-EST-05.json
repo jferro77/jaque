@@ -52,7 +52,8 @@
         "Cambiar las piezas de ataque por un final en el que sus peones débiles caigan."
       ],
       "answer": 2,
-      "explanation": "Es la transformación típica: iniciativa → debilidades → final favorable. La ventaja cambia de forma, pero no desaparece."
+      "explanation": "Es la transformación típica: iniciativa → debilidades → final favorable. La ventaja cambia de forma, pero no desaparece.",
+      "why": ["Seguir atacando sin mate da tiempo al rival.", "Retirarlo todo tira lo que has conseguido.", ""]
     },
     {
       "type": "quiz",
@@ -63,7 +64,8 @@
         "Porque las ventajas pequeñas son más divertidas."
       ],
       "answer": 1,
-      "explanation": "Un final con un peón sano de más suele ganarse solo; una iniciativa grande puede esfumarse. Lo que cuenta es el resultado final."
+      "explanation": "Un final con un peón sano de más suele ganarse solo; una iniciativa grande puede esfumarse. Lo que cuenta es el resultado final.",
+      "why": ["A veces es lo correcto.", "", "No se trata de diversión: se trata de ganar."]
     }
   ]
 }

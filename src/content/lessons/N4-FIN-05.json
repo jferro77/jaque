@@ -49,7 +49,8 @@
         "Porque el rey negro debe estar siempre en el centro."
       ],
       "answer": 1,
-      "explanation": "Con el rey en g7 o h7, la amenaza clásica (a7 seguido de Th8 ganando la torre si va a a1) no funciona, y la torre lateral hace todo el trabajo."
+      "explanation": "Con el rey en g7 o h7, la amenaza clásica (a7 seguido de Th8 ganando la torre si va a a1) no funciona, y la torre lateral hace todo el trabajo.",
+      "why": ["El rey en b7 se mete en la línea de los jaques.", "", "El rey debe estar lejos del peón, no en el centro."]
     }
   ]
 }

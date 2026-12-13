@@ -103,7 +103,8 @@
         "Una pieza da jaque y otra cubre las casillas de huida; muchas veces la combinación empieza eliminando o desviando un defensor."
       ],
       "answer": 2,
-      "explanation": "El nombre del patrón es lo de menos: lo que se aprende es la geometría (quién da jaque, quién tapa) y la jugada previa que la hace posible."
+      "explanation": "El nombre del patrón es lo de menos: lo que se aprende es la geometría (quién da jaque, quién tapa) y la jugada previa que la hace posible.",
+      "why": ["No siempre: muchos los dan otras piezas.", "Aparecen con el rey en cualquier sitio.", ""]
     }
   ]
 }

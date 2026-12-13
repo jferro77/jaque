@@ -24,7 +24,8 @@
         "Porque son más fáciles."
       ],
       "answer": 1,
-      "explanation": "Un puzzle al azar entrena un patrón cualquiera; tu error entrena el patrón que te está costando puntos."
+      "explanation": "Un puzzle al azar entrena un patrón cualquiera; tu error entrena el patrón que te está costando puntos.",
+      "why": ["La belleza no es el motivo: lo es que son tuyos.", "", "No tienen por qué ser fáciles; lo importante es de dónde salen."]
     },
     {
       "type": "quiz",
@@ -35,7 +36,8 @@
         "Se repetirá mañana igual."
       ],
       "answer": 0,
-      "explanation": "Con FSRS, cada acierto aleja la siguiente revisión y cada fallo la acerca. Repasas más lo que más te cuesta."
+      "explanation": "Con FSRS, cada acierto aleja la siguiente revisión y cada fallo la acerca. Repasas más lo que más te cuesta.",
+      "why": ["", "No desaparece: vuelve, solo que más tarde.", "Con un acierto rápido el repaso se aleja, no se repite igual."]
     },
     {
       "type": "quiz",
@@ -46,7 +48,8 @@
         "Mate del pasillo (backRankMate)."
       ],
       "answer": 2,
-      "explanation": "Usar los mismos nombres que los temas de puzzles de Lichess permite entrenar después ese tema concreto en la app."
+      "explanation": "Usar los mismos nombres que los temas de puzzles de Lichess permite entrenar después ese tema concreto en la app.",
+      "why": ["En una horquilla una pieza ataca dos cosas: aquí el problema era el rey.", "No hace falta que sea un final: el patrón aparece con muchas piezas.", ""]
     }
   ]
 }

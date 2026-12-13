@@ -53,7 +53,8 @@
         "h7."
       ],
       "answer": 0,
-      "explanation": "El Stonewall controla e4 con firmeza, pero e5 es un agujero permanente. Las blancas buscan instalar un caballo allí."
+      "explanation": "El Stonewall controla e4 con firmeza, pero e5 es un agujero permanente. Las blancas buscan instalar un caballo allí.",
+      "why": ["", "e4 lo controlan los peones de d5 y f5.", "h7 no es un agujero de esta estructura."]
     }
   ]
 }

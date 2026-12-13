@@ -47,7 +47,8 @@
         "Da igual."
       ],
       "answer": 0,
-      "explanation": "El alcance del alfil no sirve si no hay diagonales. El caballo, en cambio, llega a todas las casillas, aunque despacio."
+      "explanation": "El alcance del alfil no sirve si no hay diagonales. El caballo, en cambio, llega a todas las casillas, aunque despacio.",
+      "why": ["", "Con la posición cerrada, el alfil no tiene diagonales.", "No da igual: la estructura decide."]
     },
     {
       "type": "quiz",
@@ -58,7 +59,8 @@
         "El alfil: cubre los dos flancos a la vez desde lejos."
       ],
       "answer": 2,
-      "explanation": "El caballo tarda varias jugadas en cruzar el tablero. El alfil puede vigilar un peón en un flanco y atacar en el otro."
+      "explanation": "El caballo tarda varias jugadas en cruzar el tablero. El alfil puede vigilar un peón en un flanco y atacar en el otro.",
+      "why": ["El caballo es lento para cruzar el tablero.", "Sí hay diferencia: la estructura favorece a una pieza.", ""]
     }
   ]
 }

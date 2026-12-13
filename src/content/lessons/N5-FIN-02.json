@@ -33,7 +33,8 @@
         "Peones doblados en la columna g."
       ],
       "answer": 0,
-      "explanation": "Los peones avanzados se convierten en objetivos. La estructura f2–g3–h4 (o su simétrica con peones negros) es la recomendada por la teoría de finales de torres."
+      "explanation": "Los peones avanzados se convierten en objetivos. La estructura f2–g3–h4 (o su simétrica con peones negros) es la recomendada por la teoría de finales de torres.",
+      "why": ["", "Los peones avanzados se convierten en objetivos.", "Los doblados no se protegen entre sí."]
     },
     {
       "type": "guess",
@@ -57,7 +58,8 @@
         "El de peones, porque cada cambio te acerca a la derrota."
       ],
       "answer": 1,
-      "explanation": "Cambiar peones ayuda al defensor (menos material para ganar); cambiar torres, no: el final de peones con un peón menos casi siempre se pierde."
+      "explanation": "Cambiar peones ayuda al defensor (menos material para ganar); cambiar torres, no: el final de peones con un peón menos casi siempre se pierde.",
+      "why": ["No todos ayudan: uno en concreto es peligroso.", "", "Cambiar peones ayuda al que defiende."]
     }
   ]
 }

@@ -50,7 +50,8 @@
         "Parejas de casillas para los dos reyes: si tu rey está en una, el rey rival debe ocupar su pareja para no perder."
       ],
       "answer": 2,
-      "explanation": "La oposición es un caso particular: cuando los reyes están enfrentados con una fila entre ellos, el que no tiene que mover mantiene la pareja."
+      "explanation": "La oposición es un caso particular: cuando los reyes están enfrentados con una fila entre ellos, el que no tiene que mover mantiene la pareja.",
+      "why": ["No tiene que ver con el color.", "No tiene que ver con los caballos.", ""]
     }
   ]
 }

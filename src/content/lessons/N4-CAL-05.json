@@ -49,7 +49,8 @@
         "Nada más: ya está calculado."
       ],
       "answer": 1,
-      "explanation": "Las variantes esperanzadas fallan en la rama que no se miró. Comprueba todas las respuestas razonables, empezando por la que más te molesta."
+      "explanation": "Las variantes esperanzadas fallan en la rama que no se miró. Comprueba todas las respuestas razonables, empezando por la que más te molesta.",
+      "why": ["Lo importante es qué otras respuestas tiene el rival.", "", "Solo has calculado una rama: el rival puede elegir otra."]
     },
     {
       "type": "quiz",
@@ -60,7 +61,8 @@
         "Mover el rey cuando recibe jaque."
       ],
       "answer": 0,
-      "explanation": "Un defensor fuerte devuelve material si con eso apaga el ataque. Si tu variante solo funciona cuando el rival se aferra a todo, revisa esa posibilidad."
+      "explanation": "Un defensor fuerte devuelve material si con eso apaga el ataque. Si tu variante solo funciona cuando el rival se aferra a todo, revisa esa posibilidad.",
+      "why": ["", "Recapturar es lo primero que se mira: no suele olvidarse.", "Mover el rey al recibir jaque es lo más evidente."]
     }
   ]
 }

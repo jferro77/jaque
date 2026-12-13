@@ -49,6 +49,7 @@
    ],
    "answer": 3,
    "explanation": "Tras 5…dxe5 6.Dxg4 el negro pierde un peón, pero no la partida. Comer la dama lleva al mate. Mejor aún: no jugar …g6 y defender e5 a tiempo.",
+   "why": ["Comer la dama permite Axf7+ y Cd5 mate.", "Tras Axf7+ el blanco gana material y tu rey queda expuesto.", "Permite Af7+ y Cd5 mate.", ""],
    "orientation": "black"
   }
  ]

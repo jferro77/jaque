@@ -50,7 +50,8 @@
         "Cerrada: hay un peón negro en c6 y uno blanco en c2."
       ],
       "answer": 2,
-      "explanation": "Con peones de los dos colores, la columna c está cerrada para ambos. Si un día desaparece el peón de c2, sería semiabierta para las blancas (presionando c6). Ahora solo la columna d está abierta."
+      "explanation": "Con peones de los dos colores, la columna c está cerrada para ambos. Si un día desaparece el peón de c2, sería semiabierta para las blancas (presionando c6). Ahora solo la columna d está abierta.",
+      "why": ["Para ser semiabierta para las negras no tendría que haber peón negro.", "Una columna abierta no tiene peones, y en esta hay dos.", ""]
     },
     {
       "type": "quiz",
@@ -61,7 +62,8 @@
         "Las torres se quedan en sus casillas iniciales."
       ],
       "answer": 0,
-      "explanation": "La columna abierta es un camino hacia el campo rival. Si la ocupa tu rival primero, tendrás que disputarla o renunciar a ella."
+      "explanation": "La columna abierta es un camino hacia el campo rival. Si la ocupa tu rival primero, tendrás que disputarla o renunciar a ella.",
+      "why": ["", "No siempre: la abierta suele ser el camino más directo.", "Las torres necesitan columnas: en sus casillas iniciales no hacen nada."]
     }
   ]
 }

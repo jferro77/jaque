@@ -30,7 +30,8 @@
         "c4–c5."
       ],
       "answer": 1,
-      "explanation": "Cuando d5 funciona tácticamente, el aislado desaparece y las piezas que estaban detrás cobran vida. Por eso el defensor vigila d5 con piezas."
+      "explanation": "Cuando d5 funciona tácticamente, el aislado desaparece y las piezas que estaban detrás cobran vida. Por eso el defensor vigila d5 con piezas.",
+      "why": ["g4 sin preparación debilita el rey y no usa el aislado.", "", "c4–c5 no es posible: no hay peón blanco en c4."]
     },
     {
       "type": "quiz",
@@ -41,7 +42,8 @@
         "Bloquear en d5 con una pieza (idealmente un caballo), cambiar piezas menores y llevar la partida hacia un final."
       ],
       "answer": 2,
-      "explanation": "Cada cambio reduce el potencial de ataque del bando con el aislado y hace más evidente su debilidad estática."
+      "explanation": "Cada cambio reduce el potencial de ataque del bando con el aislado y hace más evidente su debilidad estática.",
+      "why": ["Abrir tu enroque da ataque al bando del aislado.", "Si el peón avanza, se cambia y desaparece la debilidad.", ""]
     },
     {
       "type": "quiz",
@@ -53,7 +55,8 @@
         "e5 y c5: puestos avanzados para sus piezas, porque ningún peón negro puede atacarlas."
       ],
       "answer": 2,
-      "explanation": "El aislado controla e5 y c5. Un caballo en e5 es el pilar del ataque típico contra el enroque."
+      "explanation": "El aislado controla e5 y c5. Un caballo en e5 es el pilar del ataque típico contra el enroque.",
+      "why": ["Esas casillas están delante del peón y no las controla.", "Sí gana casillas: mira las que ataca el peón.", ""]
     }
   ]
 }

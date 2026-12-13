@@ -65,7 +65,8 @@
         "Absoluta: el caballo no puede moverse legalmente."
       ],
       "answer": 2,
-      "explanation": "Con el rey detrás, mover la pieza clavada dejaría al propio rey en jaque, y eso es ilegal. Por eso se llama absoluta."
+      "explanation": "Con el rey detrás, mover la pieza clavada dejaría al propio rey en jaque, y eso es ilegal. Por eso se llama absoluta.",
+      "why": ["Moverlo dejaría su rey en jaque, y eso no es legal.", "Una pieza atacada con el rey detrás en la línea es una clavada.", ""]
     },
     {
       "type": "quiz",
@@ -76,7 +77,8 @@
         "Dejarla tranquila: ya no hace nada."
       ],
       "answer": 1,
-      "explanation": "La pieza clavada no puede escapar. Si sumas atacantes, sobre todo baratos, el rival no podrá defenderla y la perderá."
+      "explanation": "La pieza clavada no puede escapar. Si sumas atacantes, sobre todo baratos, el rival no podrá defenderla y la perderá.",
+      "why": ["Cambiarla enseguida deshace la clavada.", "", "La pieza clavada aún defiende: hay que aprovecharla."]
     }
   ]
 }

@@ -63,7 +63,8 @@
         "Cambiar damas siempre."
       ],
       "answer": 0,
-      "explanation": "En las carreras, un tiempo de defensa innecesario es un tiempo menos de ataque. Cuenta cuántas jugadas necesita cada uno para abrir líneas."
+      "explanation": "En las carreras, un tiempo de defensa innecesario es un tiempo menos de ataque. Cuenta cuántas jugadas necesita cada uno para abrir líneas.",
+      "why": ["", "Defender pasivamente da tiempo al ataque rival.", "Cambiar damas no siempre es posible ni bueno."]
     }
   ]
 }

@@ -53,7 +53,8 @@
         "Solo ocurren con el rey enrocado corto."
       ],
       "answer": 0,
-      "explanation": "En casi todos los mates con nombre el rey está bloqueado por sus propios peones o piezas: al atacante le basta con cubrir pocas casillas."
+      "explanation": "En casi todos los mates con nombre el rey está bloqueado por sus propios peones o piezas: al atacante le basta con cubrir pocas casillas.",
+      "why": ["", "Ninguno de estos mates necesita dos torres.", "Aparecen con el rey en muchos sitios."]
     }
   ]
 }

@@ -24,7 +24,8 @@
         "Los finales de dama contra torre."
       ],
       "answer": 1,
-      "explanation": "Los finales de torres son los más frecuentes. Saber ganar los ganados y salvar los perdidos da muchos puntos."
+      "explanation": "Los finales de torres son los más frecuentes. Saber ganar los ganados y salvar los perdidos da muchos puntos.",
+      "why": ["Los peones de más llegaron al final: la apertura no es el problema.", "", "Dama contra torre es otro final: tus tablas vienen de los de torres."]
     },
     {
       "type": "quiz",
@@ -35,7 +36,8 @@
         "Solo saber el resultado."
       ],
       "answer": 0,
-      "explanation": "Si el error fue no conocer la teoría, la solución es estudiarla; si fue de cálculo, la solución es practicar ese tipo de posición."
+      "explanation": "Si el error fue no conocer la teoría, la solución es estudiarla; si fue de cálculo, la solución es practicar ese tipo de posición.",
+      "why": ["", "Los finales se repiten: la teoría te dice qué era cada posición.", "El resultado ya lo sabes: lo útil es saber qué tipo de error fue."]
     },
     {
       "type": "quiz",
@@ -46,7 +48,8 @@
         "De forma periódica (por ejemplo, cada mes), centrándote en los finales que más se repiten."
       ],
       "answer": 2,
-      "explanation": "Un repaso breve y regular fija mejor que un atracón ocasional."
+      "explanation": "Un repaso breve y regular fija mejor que un atracón ocasional.",
+      "why": ["Guardarlos sin repasar no los fija.", "Un atracón antes de un torneo se olvida pronto.", ""]
     }
   ]
 }

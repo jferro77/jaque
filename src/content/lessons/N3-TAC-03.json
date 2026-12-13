@@ -57,7 +57,8 @@
         "La desviación solo se hace con la dama."
       ],
       "answer": 0,
-      "explanation": "Muchas combinaciones mezclan las dos ideas, pero el foco es distinto: en la desviación importa de dónde sale la pieza; en la atracción, a dónde llega."
+      "explanation": "Muchas combinaciones mezclan las dos ideas, pero el foco es distinto: en la desviación importa de dónde sale la pieza; en la atracción, a dónde llega.",
+      "why": ["", "Se parecen, pero el foco es distinto.", "Cualquier pieza puede desviar."]
     }
   ]
 }

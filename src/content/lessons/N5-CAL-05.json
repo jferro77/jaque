@@ -23,7 +23,8 @@
         "Que tu nivel es muy alto."
       ],
       "answer": 1,
-      "explanation": "El objetivo es el acierto dentro del tiempo. Si te sobra tiempo y fallas, usa ese tiempo para buscar la mejor respuesta del rival."
+      "explanation": "El objetivo es el acierto dentro del tiempo. Si te sobra tiempo y fallas, usa ese tiempo para buscar la mejor respuesta del rival.",
+      "why": ["Si fallas a menudo, no es fácil para ti.", "", "Fallar a menudo no indica un nivel alto."]
     },
     {
       "type": "guess",

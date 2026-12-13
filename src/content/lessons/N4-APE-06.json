@@ -59,6 +59,7 @@
    ],
    "answer": 0,
    "explanation": "a3 prepara Cc3 sin permitir la clavada. El negro responde con …Ab7, …d5 y …c5.",
+   "why": ["", "…Aa6 sigue siendo posible tras a3.", "a3 no impide …d5.", "a3 no impide …c5."],
    "orientation": "black"
   },
   {
@@ -73,6 +74,7 @@
    ],
    "answer": 0,
    "explanation": "Cada defensa tiene un pequeño inconveniente: b3 debilita c3 y la diagonal a1–h8, Cbd2 bloquea el alfil de c1…",
+   "why": ["", "No hay ningún mate a la vista.", "…Aa6 no ataca la dama.", "El alfil de a6 no prepara el enroque largo."],
    "orientation": "black"
   }
  ]

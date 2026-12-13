@@ -47,7 +47,8 @@
         "Preguntarme qué haría el rival si fuera su turno y comprobar que mi jugada no le deja hacerlo con ventaja."
       ],
       "answer": 2,
-      "explanation": "La profilaxis no es jugar a la defensiva: es no olvidar que el rival también tiene planes."
+      "explanation": "La profilaxis no es jugar a la defensiva: es no olvidar que el rival también tiene planes.",
+      "why": ["La prisa es justo lo que hace olvidar al rival.", "Si no miras al rival, cualquier ataque puede fallar.", ""]
     },
     {
       "type": "quiz",
@@ -58,7 +59,8 @@
         "Cambiar damas."
       ],
       "answer": 0,
-      "explanation": "Un peón en a4 controla b5: la ruptura deja de ser posible sin preparación. Frenar el plan del rival suele costar una sola jugada."
+      "explanation": "Un peón en a4 controla b5: la ruptura deja de ser posible sin preparación. Frenar el plan del rival suele costar una sola jugada.",
+      "why": ["", "Atacar sin mirar deja al rival jugar su plan.", "Cambiar damas no impide …b5."]
     }
   ]
 }

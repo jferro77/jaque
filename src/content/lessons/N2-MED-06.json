@@ -33,7 +33,8 @@
         "Ofrezco tablas."
       ],
       "answer": 0,
-      "explanation": "Con una ventaja grande, lo importante es no dar oportunidades. Un peón de más no compensa un ataque contra tu rey."
+      "explanation": "Con una ventaja grande, lo importante es no dar oportunidades. Un peón de más no compensa un ataque contra tu rey.",
+      "why": ["", "Un peón más no compensa abrir la columna de tu rey.", "Con una pieza de más no hay motivo para ofrecer tablas."]
     },
     {
       "type": "quiz",
@@ -44,7 +45,8 @@
         "Usar la pieza y el rey para ganar peones rivales o empujar un peón propio hasta coronar."
       ],
       "answer": 2,
-      "explanation": "Para dar mate hace falta coronar un peón (o tener material suficiente). La pieza de más sirve para ganar los peones rivales y escoltar los tuyos."
+      "explanation": "Para dar mate hace falta coronar un peón (o tener material suficiente). La pieza de más sirve para ganar los peones rivales y escoltar los tuyos.",
+      "why": ["Esperar no gana la partida: hay que convertir la ventaja.", "Devolver la pieza por un peón tira casi toda tu ventaja.", ""]
     }
   ]
 }

@@ -65,7 +65,8 @@
         "Porque el caballo salta y su jaque no se puede tapar."
       ],
       "answer": 2,
-      "explanation": "Los jaques de caballo no se pueden interponer. Si además el rey no tiene casillas y nadie captura el caballo, es mate."
+      "explanation": "Los jaques de caballo no se pueden interponer. Si además el rey no tiene casillas y nadie captura el caballo, es mate.",
+      "why": ["Que esté protegido explica por qué no se captura, no por qué no se tapa.", "En el mate ahogado da jaque una sola pieza.", ""]
     }
   ]
 }

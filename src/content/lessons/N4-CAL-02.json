@@ -66,7 +66,8 @@
         "Que es una jugada poco habitual."
       ],
       "answer": 1,
-      "explanation": "La eliminación funciona con razones concretas. \"No me gusta\" no es una razón; \"permite ...Dxa2 con mate\" sí lo es."
+      "explanation": "La eliminación funciona con razones concretas. \"No me gusta\" no es una razón; \"permite ...Dxa2 con mate\" sí lo es.",
+      "why": ["Que la jugara otro no dice si aquí es buena o mala.", "", "Las jugadas raras pueden ser las mejores."]
     }
   ]
 }

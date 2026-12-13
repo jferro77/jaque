@@ -25,7 +25,8 @@
         "…conviene evitar el cambio: con menos piezas, al rival le sobra sitio y su problema desaparece."
       ],
       "answer": 2,
-      "explanation": "El espacio es valioso mientras haya muchas piezas que necesitan casillas. Cada cambio alivia al bando apretado."
+      "explanation": "El espacio es valioso mientras haya muchas piezas que necesitan casillas. Cada cambio alivia al bando apretado.",
+      "why": ["Con menos piezas, al rival le sobra sitio y su problema desaparece.", "No da igual: cada cambio alivia al bando con poco espacio.", ""]
     },
     {
       "type": "quiz",
@@ -36,7 +37,8 @@
         "Esperar sin hacer nada."
       ],
       "answer": 1,
-      "explanation": "Cambiar quita presión y las rupturas (…f5, …c6, …b5 en la India de Rey, por ejemplo) discuten el espacio del rival."
+      "explanation": "Cambiar quita presión y las rupturas (…f5, …c6, …b5 en la India de Rey, por ejemplo) discuten el espacio del rival.",
+      "why": ["Avanzar los peones del enroque debilita tu rey sin ganar sitio.", "", "Esperar deja que el rival siga ganando espacio."]
     },
     {
       "type": "quiz",
@@ -47,7 +49,8 @@
         "Que el rey queda ahogado."
       ],
       "answer": 0,
-      "explanation": "Cuanto más lejos está un peón, más difícil es defenderlo. Una ventaja de espacio mal sostenida se transforma en debilidades."
+      "explanation": "Cuanto más lejos está un peón, más difícil es defenderlo. Una ventaja de espacio mal sostenida se transforma en debilidades.",
+      "why": ["", "Sí lo tiene: los peones avanzados necesitan apoyo.", "El ahogado no tiene nada que ver con tener espacio."]
     }
   ]
 }

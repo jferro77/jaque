@@ -79,7 +79,8 @@
         "El rey negro no puede capturar d5 y tampoco puede dejarlo avanzar; el rey blanco queda libre para ir a por c5."
       ],
       "answer": 2,
-      "explanation": "El rey negro está atado a vigilar d5. El blanco rodea con el rey (Rc3, Rb3, Ra4, Rb5) y gana el peón de c5. Un pasado protegido vale casi una pieza en un final de peones."
+      "explanation": "El rey negro está atado a vigilar d5. El blanco rodea con el rey (Rc3, Rb3, Ra4, Rb5) y gana el peón de c5. Un pasado protegido vale casi una pieza en un final de peones.",
+      "why": ["Tener un peón más no basta: mira cómo está protegido d5.", "El blanco tiene una ventaja clara: el rey negro está atado.", ""]
     }
   ]
 }

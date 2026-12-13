@@ -51,7 +51,8 @@
         "Solo si el rey blanco ayuda."
       ],
       "answer": 0,
-      "explanation": "Juegan las blancas, así que el cuadrado se cuenta después de g5. El rey negro necesitaría entrar en d5–d8–g8–g5 y desde c3 no llega: el peón corona solo."
+      "explanation": "Juegan las blancas, así que el cuadrado se cuenta después de g5. El rey negro necesitaría entrar en d5–d8–g8–g5 y desde c3 no llega: el peón corona solo.",
+      "why": ["", "Cuenta el cuadrado después de que el peón avance: ¿puede entrar el rey?", "El peón no necesita ayuda si el rey rival no alcanza el cuadrado."]
     }
   ]
 }

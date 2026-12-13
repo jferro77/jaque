@@ -65,7 +65,8 @@
         "Cerca de su peón o de la dama rival, donde los jaques se acaban o permiten una interposición con jaque."
       ],
       "answer": 2,
-      "explanation": "El rey busca casillas desde las que cada jaque se pueda tapar con la dama dando jaque a su vez. Las posiciones de rey cerca del peón suelen ser las más seguras."
+      "explanation": "El rey busca casillas desde las que cada jaque se pueda tapar con la dama dando jaque a su vez. Las posiciones de rey cerca del peón suelen ser las más seguras.",
+      "why": ["Lejos del peón, el rey sigue recibiendo jaques.", "En la esquina opuesta los jaques no se acaban.", ""]
     }
   ]
 }

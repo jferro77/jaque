@@ -44,7 +44,8 @@
         "Que el negro tenga un caballo que llegue a f6 o un alfil que pueda tapar en f5, o que el rey pueda escapar por g6–f5 sin peligro."
       ],
       "answer": 2,
-      "explanation": "El sacrificio necesita que h7 caiga. Si el negro puede defender h7 con una pieza o su rey escapa hacia el centro, el blanco se queda con una pieza menos."
+      "explanation": "El sacrificio necesita que h7 caiga. Si el negro puede defender h7 con una pieza o su rey escapa hacia el centro, el blanco se queda con una pieza menos.",
+      "why": ["La dama en d1 suele llegar a h5 a tiempo: no es lo que lo hace fallar.", "Que el negro haya enrocado corto es justo la condición del sacrificio.", ""]
     }
   ]
 }

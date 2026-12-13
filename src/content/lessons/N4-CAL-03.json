@@ -60,7 +60,8 @@
         "¿Cuántas jugadas dura la partida?"
       ],
       "answer": 1,
-      "explanation": "La última pregunta también importa, pero la que más errores evita es la primera: la intermedia del rival."
+      "explanation": "La última pregunta también importa, pero la que más errores evita es la primera: la intermedia del rival.",
+      "why": ["Importa, pero hay una pregunta que evita más errores.", "", "La duración de la partida no cambia este cálculo."]
     }
   ]
 }

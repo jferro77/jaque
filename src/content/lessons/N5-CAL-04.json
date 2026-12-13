@@ -71,7 +71,8 @@
         "Leer una partida comentada sin tablero durante varias jugadas y luego comprobar la posición."
       ],
       "answer": 2,
-      "explanation": "Seguir partidas \"de memoria\" obliga a mantener la imagen del tablero. Empieza con pocas jugadas y aumenta poco a poco."
+      "explanation": "Seguir partidas \"de memoria\" obliga a mantener la imagen del tablero. Empieza con pocas jugadas y aumenta poco a poco.",
+      "why": ["Un minuto no deja tiempo para visualizar.", "Mirar sin pensar no entrena nada.", ""]
     }
   ]
 }

@@ -68,6 +68,7 @@
    ],
    "answer": 1,
    "explanation": "Los alfiles necesitan líneas abiertas. Con peones en casillas negras el negro cierra el centro y apunta al peón débil de c4.",
+   "why": ["Abrir la posición da vida a los alfiles blancos.", "", "Cambiar damas sin un plan no ataca los peones débiles.", "…g5 debilita tu rey y no ataca c4."],
    "orientation": "black"
   },
   {
@@ -81,7 +82,8 @@
     "h4"
    ],
    "answer": 0,
-   "explanation": "e4 abre la diagonal del alfil de c1 y amplía el centro. Por eso la Nimzoindia es una lucha por e4."
+   "explanation": "e4 abre la diagonal del alfil de c1 y amplía el centro. Por eso la Nimzoindia es una lucha por e4.",
+   "why": ["", "g4 debilita el rey blanco y no abre diagonales.", "a4 no libera al alfil de c1.", "h4 no abre ningún camino a los alfiles."]
   }
  ]
 }

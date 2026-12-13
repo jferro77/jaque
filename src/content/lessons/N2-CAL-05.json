@@ -45,7 +45,8 @@
         "Nada: si gano una pieza, es buena."
       ],
       "answer": 0,
-      "explanation": "El rival no está obligado a recapturar enseguida. Un jaque o una captura intermedia pueden cambiar el resultado de tu cálculo."
+      "explanation": "El rival no está obligado a recapturar enseguida. Un jaque o una captura intermedia pueden cambiar el resultado de tu cálculo.",
+      "why": ["", "La casilla no importa: importa lo que el rival puede hacer antes de recapturar.", "El rival puede tener una jugada intermedia que cambie la cuenta."]
     }
   ]
 }

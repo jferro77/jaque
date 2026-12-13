@@ -73,7 +73,8 @@
     "Cf3"
    ],
    "answer": 0,
-   "explanation": "g3 corta la diagonal del alfil de d6 y aleja la dama de h2. Después la dama negra va a h3 y el blanco debe defender con Ae3, Dd3 y Cd2."
+   "explanation": "g3 corta la diagonal del alfil de d6 y aleja la dama de h2. Después la dama negra va a h3 y el blanco debe defender con Ae3, Dd3 y Cd2.",
+   "why": ["", "Tras h3 el alfil negro come en h3 y el ataque crece.", "Te8 solo entrega la torre y h2 sigue amenazado.", "El caballo de b1 no puede llegar a f3 en una jugada."]
   },
   {
    "type": "quiz",
@@ -86,7 +87,8 @@
     "Prepara enroque largo"
    ],
    "answer": 1,
-   "explanation": "Tras 4.O-O Cxe4 5.d4 se llega a un final muy sólido para el negro. Con 4.d3 el blanco mantiene las damas y un juego de maniobras."
+   "explanation": "Tras 4.O-O Cxe4 5.d4 se llega a un final muy sólido para el negro. Con 4.d3 el blanco mantiene las damas y un juego de maniobras.",
+   "why": ["4.d3 no gana ningún peón.", "", "Nada de mate: es una jugada tranquila.", "4.d3 no tiene que ver con el enroque largo."]
   }
  ]
 }

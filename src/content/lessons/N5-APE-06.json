@@ -77,6 +77,7 @@
    ],
    "answer": 0,
    "explanation": "Cada bando ataca en un flanco distinto y defender cuesta tiempo. Por eso cada tiempo cuenta.",
+   "why": ["", "No hay ningún mate a la vista.", "Los dos reyes están enrocados.", "Con damas y todas las piezas, no es un final."],
    "orientation": "black"
   }
  ]

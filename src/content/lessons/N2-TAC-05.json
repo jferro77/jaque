@@ -54,7 +54,8 @@
         "Que no puedes ganar nada."
       ],
       "answer": 0,
-      "explanation": "Más atacantes que defensores suele significar material ganado. Y si el defensor es único, quitarlo es a menudo el camino más directo."
+      "explanation": "Más atacantes que defensores suele significar material ganado. Y si el defensor es único, quitarlo es a menudo el camino más directo.",
+      "why": ["", "El recuento no tiene que ver con las damas.", "Con más atacantes que defensores suele haber algo que ganar."]
     }
   ]
 }

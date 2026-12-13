@@ -52,7 +52,8 @@
         "Porque impide el enroque blanco."
       ],
       "answer": 0,
-      "explanation": "Si ...d5 se puede jugar sin perder material, el negro suele igualar o más. Muchas líneas blancas buscan impedirla."
+      "explanation": "Si ...d5 se puede jugar sin perder material, el negro suele igualar o más. Muchas líneas blancas buscan impedirla.",
+      "why": ["", "…d5 no gana un peón por sí misma.", "…d5 no impide el enroque."]
     }
   ]
 }

@@ -27,6 +27,7 @@
       ],
       "answer": 1,
       "explanation": "Cada cambio reduce la actividad que compensa el aislado. En el final, d4 será un objetivo fijo.",
+      "why": ["d5 es la liberación del blanco: no conviene permitirla.", "", "Lanzar los peones debilita tu rey sin atacar el aislado."],
       "orientation": "black"
     },
     {
@@ -38,7 +39,8 @@
         "f2–f4 en todos los casos."
       ],
       "answer": 0,
-      "explanation": "Cuando las piezas están bien colocadas, d5 cambia el peón débil y abre diagonales y columnas en el momento justo."
+      "explanation": "Cuando las piezas están bien colocadas, d5 cambia el peón débil y abre diagonales y columnas en el momento justo.",
+      "why": ["", "a4 no toca el centro ni libera tus piezas.", "f4 no siempre encaja y deja débil e4 y tu rey."]
     },
     {
       "type": "quiz",
@@ -49,7 +51,8 @@
         "Nunca es débil."
       ],
       "answer": 0,
-      "explanation": "Regla práctica: con muchas piezas, el aislado da dinamismo; con pocas, es una debilidad."
+      "explanation": "Regla práctica: con muchas piezas, el aislado da dinamismo; con pocas, es una debilidad.",
+      "why": ["", "En la apertura el aislado da espacio y casillas a las piezas.", "Sí puede ser débil: depende de cuántas piezas queden."]
     }
   ]
 }

@@ -29,7 +29,8 @@
         "Porque las debilidades no se pueden ganar."
       ],
       "answer": 1,
-      "explanation": "Una contra una, la defensa suele aguantar. Con dos objetivos alejados, el atacante cambia de flanco más rápido de lo que el defensor puede seguirle."
+      "explanation": "Una contra una, la defensa suele aguantar. Con dos objetivos alejados, el atacante cambia de flanco más rápido de lo que el defensor puede seguirle.",
+      "why": ["Una sola debilidad se defiende con tantas piezas como la atacan.", "", "Sí se ganan, pero a menudo hace falta una segunda."]
     },
     {
       "type": "quiz",
@@ -40,7 +41,8 @@
         "Cambiar las torres sin calcular."
       ],
       "answer": 0,
-      "explanation": "Fijar la primera debilidad ata al defensor; la segunda decide."
+      "explanation": "Fijar la primera debilidad ata al defensor; la segunda decide.",
+      "why": ["", "Atacar una y otra vez un peón bien defendido no gana nada.", "Cambiar torres sin calcular puede tirar la ventaja."]
     },
     {
       "type": "quiz",
@@ -51,7 +53,8 @@
         "Ninguno."
       ],
       "answer": 0,
-      "explanation": "En los finales el rey activo es a menudo la pieza que inclina la balanza entre las dos debilidades."
+      "explanation": "En los finales el rey activo es a menudo la pieza que inclina la balanza entre las dos debilidades.",
+      "why": ["", "En los finales el rey es una pieza más: no debe esconderse.", "El rey es clave en los finales."]
     }
   ]
 }

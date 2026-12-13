@@ -24,7 +24,8 @@
         "Preparar esa desviación con prioridad: análisis, una línea en el repertorio y repaso."
       ],
       "answer": 2,
-      "explanation": "Las desviaciones frecuentes en tu nivel son las que más partidas deciden. Prepararlas es la inversión más rentable."
+      "explanation": "Las desviaciones frecuentes en tu nivel son las que más partidas deciden. Prepararlas es la inversión más rentable.",
+      "why": ["Tres rivales en la misma jugada no es casualidad.", "Una desviación se prepara; no hace falta tirar la apertura.", ""]
     },
     {
       "type": "quiz",
@@ -35,7 +36,8 @@
         "Todas las jugadas de la partida."
       ],
       "answer": 0,
-      "explanation": "El resultado depende de muchas cosas. Lo útil es el punto exacto donde la apertura se te fue de las manos."
+      "explanation": "El resultado depende de muchas cosas. Lo útil es el punto exacto donde la apertura se te fue de las manos.",
+      "why": ["", "El resultado depende de muchas cosas: no dice qué falló en la apertura.", "Todas las jugadas esconden el punto que importa."]
     },
     {
       "type": "quiz",
@@ -46,7 +48,8 @@
         "Ignorarlo."
       ],
       "answer": 0,
-      "explanation": "Olvidar una jugada es normal. La repetición espaciada (como en el entrenador de aperturas) la fija sin tener que memorizar todo de golpe."
+      "explanation": "Olvidar una jugada es normal. La repetición espaciada (como en el entrenador de aperturas) la fija sin tener que memorizar todo de golpe.",
+      "why": ["", "Olvidar una jugada no es motivo para quitar la línea.", "Si lo ignoras, volverás a olvidarla."]
     }
   ]
 }

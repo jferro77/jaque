@@ -54,7 +54,8 @@
         "Ahogado: el rey negro no tiene jugadas y el peón está bloqueado. Tablas."
       ],
       "answer": 2,
-      "explanation": "Con el peón de alfil, el defensor se refugia en la esquina (a1) y si la dama captura el peón o el rey se acerca sin cuidado, aparece el ahogado. Con el peón de torre pasa algo parecido: el rey defensor se mete en la esquina delante del peón."
+      "explanation": "Con el peón de alfil, el defensor se refugia en la esquina (a1) y si la dama captura el peón o el rey se acerca sin cuidado, aparece el ahogado. Con el peón de torre pasa algo parecido: el rey defensor se mete en la esquina delante del peón.",
+      "why": ["El rey blanco está en c1: el peón no puede avanzar.", "Juegan las negras, y no tienen ninguna jugada legal.", ""]
     },
     {
       "type": "quiz",
@@ -65,7 +66,8 @@
         "Solo peones de torre."
       ],
       "answer": 1,
-      "explanation": "Con peones centrales y de caballo la técnica del ciclo funciona. Con peones de alfil y de torre, el rey defensor encuentra ahogados en la esquina, salvo que tu rey esté ya muy cerca."
+      "explanation": "Con peones centrales y de caballo la técnica del ciclo funciona. Con peones de alfil y de torre, el rey defensor encuentra ahogados en la esquina, salvo que tu rey esté ya muy cerca.",
+      "why": ["Con muchos peones la dama gana sin problemas.", "", "Con el peón de torre aparece el ahogado y suelen ser tablas."]
     }
   ]
 }

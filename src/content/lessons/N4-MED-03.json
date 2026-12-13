@@ -61,7 +61,8 @@
         "El peón de e6, retrasado en una columna semiabierta, y la casilla e5."
       ],
       "answer": 2,
-      "explanation": "El negro lo compensa con actividad. Si sus piezas se vuelven pasivas, e6 y e5 pueden convertirse en un problema serio."
+      "explanation": "El negro lo compensa con actividad. Si sus piezas se vuelven pasivas, e6 y e5 pueden convertirse en un problema serio.",
+      "why": ["El rey en g8 no es la debilidad principal.", "Sí hay una: mira el peón que queda atrás.", ""]
     }
   ]
 }

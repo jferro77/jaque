@@ -37,7 +37,8 @@
         "El alfil controla h8 y puede echar al rey de la esquina: normalmente gana el blanco."
       ],
       "answer": 2,
-      "explanation": "Con el alfil del color de la casilla de coronación, el rey defensor no puede quedarse en la esquina y el peón corona."
+      "explanation": "Con el alfil del color de la casilla de coronación, el rey defensor no puede quedarse en la esquina y el peón corona.",
+      "why": ["Cambia el color del alfil, y eso es decisivo.", "El negro solo tiene rey: no puede ganar.", ""]
     },
     {
       "type": "quiz",
@@ -48,7 +49,8 @@
         "Siempre: menos piezas, más fácil ganar."
       ],
       "answer": 1,
-      "explanation": "Antes de simplificar, piensa en el final que queda. Con alfil del color equivocado y peón de torre, el cambio puede regalar medio punto."
+      "explanation": "Antes de simplificar, piensa en el final que queda. Con alfil del color equivocado y peón de torre, el cambio puede regalar medio punto.",
+      "why": ["Se pueden cambiar; la pregunta es qué final queda.", "", "No siempre: con alfil del color equivocado puede ser tablas."]
     }
   ]
 }

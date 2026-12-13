@@ -33,6 +33,7 @@
       ],
       "answer": 1,
       "explanation": "El alfil de g2 y la torre en c1 apuntan al flanco de dama. Si el negro no consigue jugar …c5, el peón de c7 queda retrasado.",
+      "why": ["e5 y d4 no son los objetivos de la presión.", "", "f7 y g7 están lejos de la gran diagonal blanca."],
       "orientation": "black",
       "fen": "rn1q1rk1/1bp1bppp/p3pn2/1p6/3P4/5NP1/PPQBPPBP/RN3RK1 b - - 3 10"
     },
@@ -45,7 +46,8 @@
         "…h5."
       ],
       "answer": 0,
-      "explanation": "Con …c5 el negro desafía el centro blanco y elimina la debilidad de c7. Si el blanco consigue impedirla, mantiene una presión duradera."
+      "explanation": "Con …c5 el negro desafía el centro blanco y elimina la debilidad de c7. Si el blanco consigue impedirla, mantiene una presión duradera.",
+      "why": ["", "…g5 debilita tu rey y no libera nada.", "…h5 no libera tu juego."]
     },
     {
       "type": "quiz",
@@ -56,7 +58,8 @@
         "Porque la presión en la diagonal y el flanco de dama dura: el peón suele volver tarde o temprano."
       ],
       "answer": 2,
-      "explanation": "Es un ejemplo de compensación duradera: el blanco cede el peón temporalmente a cambio de actividad, y el negro debe gastar tiempo en defenderlo."
+      "explanation": "Es un ejemplo de compensación duradera: el blanco cede el peón temporalmente a cambio de actividad, y el negro debe gastar tiempo en defenderlo.",
+      "why": ["El peón tiene valor: por eso se recupera.", "Suele recuperarlo tarde o temprano.", ""]
     }
   ]
 }

@@ -79,7 +79,8 @@
         "Para encerrar su propio alfil."
       ],
       "answer": 0,
-      "explanation": "En la Italiana lenta las blancas desarrollan primero y abren el centro cuando sus piezas están listas: c3 apoya d4 y d3 sostiene e4."
+      "explanation": "En la Italiana lenta las blancas desarrollan primero y abren el centro cuando sus piezas están listas: c3 apoya d4 y d3 sostiene e4.",
+      "why": ["", "d4 es legal; el motivo es prepararlo bien.", "Nadie mueve peones para encerrar sus piezas: c3 y d3 tienen otro fin."]
     }
   ]
 }

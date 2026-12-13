@@ -62,6 +62,7 @@
    ],
    "answer": 1,
    "explanation": "El erizo cede espacio pero no debilidades. Cuando el blanco se estira, el negro rompe con …b5 o …d5.",
+   "why": ["En el Dragón el alfil va a g7 con …d6, pero sin peones en a6 y e6.", "", "El Stonewall usa peones en d5 y f5, no en d6.", "El Muro de Berlín es un final de la Española, no esto."],
    "orientation": "black"
   },
   {
@@ -76,6 +77,7 @@
    ],
    "answer": 0,
    "explanation": "Sin …a6 el caballo podría saltar a b5 y d6. Por eso el negro juega …a6 enseguida o prepara …d6.",
+   "why": ["", "Ae2 no controla a6.", "f4 no impide …a6.", "g3 no impide …a6."],
    "orientation": "black"
   }
  ]

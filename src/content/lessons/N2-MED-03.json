@@ -53,7 +53,8 @@
         "La que puede entrar antes en el campo rival; la otra queda detrás apoyando."
       ],
       "answer": 2,
-      "explanation": "La de delante es la que invadirá; la de atrás la protege y mantiene la columna si la primera se cambia."
+      "explanation": "La de delante es la que invadirá; la de atrás la protege y mantiene la columna si la primera se cambia.",
+      "why": ["La casilla de partida no decide qué torre va delante.", "Doblar las torres sirve precisamente para poder entrar.", ""]
     }
   ]
 }

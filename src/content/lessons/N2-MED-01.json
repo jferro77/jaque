@@ -137,7 +137,8 @@
         "Los peones son más importantes que las piezas."
       ],
       "answer": 0,
-      "explanation": "Las negras perdieron tiempos (...Ag4xf3, ...b5) y nunca enrocaron. Morphy usó cada tiempo para desarrollar y, cuando todo estuvo listo, abrió el centro con sacrificios."
+      "explanation": "Las negras perdieron tiempos (...Ag4xf3, ...b5) y nunca enrocaron. Morphy usó cada tiempo para desarrollar y, cuando todo estuvo listo, abrió el centro con sacrificios.",
+      "why": ["", "Morphy no buscó cambios: buscó el ataque.", "Morphy entregó material para ganar tiempo y abrir líneas."]
     }
   ]
 }

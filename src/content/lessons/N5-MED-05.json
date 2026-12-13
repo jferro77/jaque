@@ -50,7 +50,8 @@
         "Avanzar los peones sin mirar."
       ],
       "answer": 1,
-      "explanation": "Restringir antes de forzar: sin contrajuego, el rival no puede hacer nada mientras ejecutas el plan."
+      "explanation": "Restringir antes de forzar: sin contrajuego, el rival no puede hacer nada mientras ejecutas el plan.",
+      "why": ["Con una posición mucho mejor no hay motivo para tablas.", "", "Avanzar sin mirar deja los jaques en juego."]
     },
     {
       "type": "quiz",
@@ -61,7 +62,8 @@
         "Ofrecer tablas para no arriesgar."
       ],
       "answer": 0,
-      "explanation": "En posiciones ganadas, la seguridad pesa más que la velocidad. Muchas partidas ganadas se tiran por un jaque perpetuo."
+      "explanation": "En posiciones ganadas, la seguridad pesa más que la velocidad. Muchas partidas ganadas se tiran por un jaque perpetuo.",
+      "why": ["", "Ganar material sin pensar puede regalar un perpetuo.", "Estás ganando: no hay que ofrecer tablas."]
     }
   ]
 }

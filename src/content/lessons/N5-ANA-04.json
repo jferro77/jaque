@@ -19,7 +19,8 @@
         "Saber qué aperturas juega y en qué tipo de posiciones suele equivocarse."
       ],
       "answer": 2,
-      "explanation": "La información útil es la que cambia tu elección de apertura y tu plan de partida."
+      "explanation": "La información útil es la que cambia tu elección de apertura y tu plan de partida.",
+      "why": ["El rating no te dice cómo juega.", "El número de partidas no cambia tu preparación.", ""]
     },
     {
       "type": "quiz",
@@ -30,7 +31,8 @@
         "La táctica, porque es más divertida."
       ],
       "answer": 1,
-      "explanation": "Con evaluaciones iguales, la elección práctica decide: llevar al rival a su terreno débil y al tuyo fuerte."
+      "explanation": "Con evaluaciones iguales, la elección práctica decide: llevar al rival a su terreno débil y al tuyo fuerte.",
+      "why": ["No da igual: puedes llevar al rival a su terreno débil.", "", "Divertida o no, el rival falla en otro tipo de posición."]
     },
     {
       "type": "quiz",
@@ -41,7 +43,8 @@
         "Conocer los planes típicos."
       ],
       "answer": 0,
-      "explanation": "Las líneas sin ideas se olvidan a la primera desviación. Prepara planes y estructuras, no solo jugadas."
+      "explanation": "Las líneas sin ideas se olvidan a la primera desviación. Prepara planes y estructuras, no solo jugadas.",
+      "why": ["", "Repasar las ideas con tiempo es buena preparación.", "Conocer los planes es lo que conviene."]
     },
     {
       "type": "quiz",
@@ -52,7 +55,8 @@
         "Muestra en qué líneas de tu repertorio obtienes peores resultados y dónde te desvías de tu preparación."
       ],
       "answer": 2,
-      "explanation": "El árbol de tu repertorio real con resultados (en el informe de la app) señala qué líneas necesitan repaso antes de enfrentarte a un rival que las juegue."
+      "explanation": "El árbol de tu repertorio real con resultados (en el informe de la app) señala qué líneas necesitan repaso antes de enfrentarte a un rival que las juegue.",
+      "why": ["Sí sirve: muestra tus líneas débiles.", "Dice mucho más que el rating.", ""]
     }
   ]
 }

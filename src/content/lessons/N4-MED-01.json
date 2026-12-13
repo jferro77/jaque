@@ -58,7 +58,8 @@
         "El rey negro."
       ],
       "answer": 1,
-      "explanation": "Torres en la columna c, dama en a4 o c2 y un caballo hacia c5: el peón de c6 no puede avanzar sin quedar aislado y se convierte en un blanco permanente."
+      "explanation": "Torres en la columna c, dama en a4 o c2 y un caballo hacia c5: el peón de c6 no puede avanzar sin quedar aislado y se convierte en un blanco permanente.",
+      "why": ["h7 está lejos de donde juega el blanco.", "", "El plan es de estructura, no un ataque al rey."]
     }
   ]
 }

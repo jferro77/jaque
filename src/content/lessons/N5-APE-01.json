@@ -54,7 +54,8 @@
     "Ninguno"
    ],
    "answer": 0,
-   "explanation": "Con e5 el blanco controla d6 y f6 y puede usar d4 para un caballo. El negro tiene piezas activas y casillas en el flanco de dama."
+   "explanation": "Con e5 el blanco controla d6 y f6 y puede usar d4 para un caballo. El negro tiene piezas activas y casillas en el flanco de dama.",
+   "why": ["", "El peón de a2 no da nada especial al blanco aquí.", "La columna h está cerrada y no es la clave.", "Sí lo hay: mira el peón más avanzado del blanco."]
   },
   {
    "type": "explain",
@@ -77,7 +78,8 @@
     "g4"
    ],
    "answer": 0,
-   "explanation": "a4 obliga al negro a decidir en el flanco de dama. Cg5 permite …Tf8 y repetición; d5 cierra demasiado pronto."
+   "explanation": "a4 obliga al negro a decidir en el flanco de dama. Cg5 permite …Tf8 y repetición; d5 cierra demasiado pronto.",
+   "why": ["", "Cg5 permite …Tf8 y la repetición.", "d5 cierra el centro demasiado pronto.", "g4 debilita el rey blanco sin motivo."]
   }
  ]
 }

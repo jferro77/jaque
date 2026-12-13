@@ -49,7 +49,8 @@
         "Porque con el peón en la cuarta o la quinta, el rey blanco se escondería delante de él; cuando el peón llega a la sexta, ese escondite desaparece."
       ],
       "answer": 2,
-      "explanation": "El orden importa: primero impedir que el rey avance; solo cuando el peón pisa la sexta (y le quita el refugio a su propio rey) empiezan los jaques desde atrás."
+      "explanation": "El orden importa: primero impedir que el rey avance; solo cuando el peón pisa la sexta (y le quita el refugio a su propio rey) empiezan los jaques desde atrás.",
+      "why": ["Las torres dan jaque desde cualquier distancia.", "No es indiferente: el orden decide si son tablas.", ""]
     }
   ]
 }

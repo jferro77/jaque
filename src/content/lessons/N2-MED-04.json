@@ -42,7 +42,8 @@
         "Cambiar damas."
       ],
       "answer": 1,
-      "explanation": "Es el patrón clásico: dama y caballo sobre h7. Hay que defender h7 con otra pieza (por ejemplo un caballo en f6) o eliminar el caballo de g5."
+      "explanation": "Es el patrón clásico: dama y caballo sobre h7. Hay que defender h7 con otra pieza (por ejemplo un caballo en f6) o eliminar el caballo de g5.",
+      "why": ["Desde g5 el caballo ya apoya un ataque contra h7.", "", "La dama no busca cambiar: apunta al rey junto con el caballo."]
     }
   ]
 }

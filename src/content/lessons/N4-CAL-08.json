@@ -57,7 +57,8 @@
         "Repetir ejercicios."
       ],
       "answer": 0,
-      "explanation": "La velocidad viene del reconocimiento, pero cada ejercicio debe terminar con la variante comprobada. Si solo recuerdas la jugada, no entrenas el cálculo."
+      "explanation": "La velocidad viene del reconocimiento, pero cada ejercicio debe terminar con la variante comprobada. Si solo recuerdas la jugada, no entrenas el cálculo.",
+      "why": ["", "Ir más rápido es justo el objetivo del segundo ciclo.", "Repetir ejercicios es la base del método."]
     }
   ]
 }

@@ -37,7 +37,8 @@
         "En la jugada 4, siempre."
       ],
       "answer": 1,
-      "explanation": "El Pianissimo retrasa d4 para jugarlo en buenas condiciones. Con c3 ya jugado, d4 crea un centro fuerte si el negro no tiene contragolpe."
+      "explanation": "El Pianissimo retrasa d4 para jugarlo en buenas condiciones. Con c3 ya jugado, d4 crea un centro fuerte si el negro no tiene contragolpe.",
+      "why": ["d4 es la ruptura natural del plan: llega su momento.", "", "En la jugada 4 las piezas aún no están colocadas."]
     },
     {
       "type": "quiz",
@@ -48,7 +49,8 @@
         "Frena …b5 y da al alfil una retirada en a2, para que no lo encierren ni lo cambien con …Ca5."
       ],
       "answer": 2,
-      "explanation": "El alfil italiano es una pieza clave. a4 y Aa2 lo mantienen apuntando a f7."
+      "explanation": "El alfil italiano es una pieza clave. a4 y Aa2 lo mantienen apuntando a f7.",
+      "why": ["a4 no tiene nada que ver con el enroque.", "a4 está en el flanco de dama, lejos del rey negro.", ""]
     }
   ]
 }

@@ -40,7 +40,8 @@
         "Alejar el rey para no quedar ahogado."
       ],
       "answer": 0,
-      "explanation": "El rey negro llega a la zona de g7 y h8 sin problemas. Una vez en la esquina, el peón de torre no puede coronar."
+      "explanation": "El rey negro llega a la zona de g7 y h8 sin problemas. Una vez en la esquina, el peón de torre no puede coronar.",
+      "why": ["", "Desde h6 el rey no consigue ganar el peón: el rey blanco lo defiende.", "Alejarse le deja el camino libre al peón."]
     },
     {
       "type": "quiz",
@@ -51,7 +52,8 @@
         "Porque los peones de torre no pueden coronar."
       ],
       "answer": 1,
-      "explanation": "Sin espacio al otro lado, el rey defensor no puede ser empujado fuera de la esquina, y las maniobras para hacerlo acaban en ahogado."
+      "explanation": "Sin espacio al otro lado, el rey defensor no puede ser empujado fuera de la esquina, y las maniobras para hacerlo acaban en ahogado.",
+      "why": ["Al coronar se puede elegir pieza, como con cualquier peón.", "", "Pueden coronar como cualquier otro peón."]
     },
     {
       "type": "quiz",
@@ -62,7 +64,8 @@
         "Ofrecer tablas, porque es peón de torre."
       ],
       "answer": 1,
-      "explanation": "Las tablas solo llegan si el defensor alcanza la esquina a tiempo. Si no puede, el peón de torre corona como cualquier otro."
+      "explanation": "Las tablas solo llegan si el defensor alcanza la esquina a tiempo. Si no puede, el peón de torre corona como cualquier otro.",
+      "why": ["Mientras llevas tu rey, el rival puede llegar a tiempo a la esquina.", "", "No hace falta: si el rey rival no llega, ganas."]
     }
   ]
 }

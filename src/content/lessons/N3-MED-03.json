@@ -35,7 +35,8 @@
         "Está en zugzwang: casi cualquier jugada de pieza deja caer material o permite …Txh2+/…Tf1; y las de peón también debilitan."
       ],
       "answer": 2,
-      "explanation": "Todas las piezas blancas están atadas: la dama defiende g1 y e1, el alfil de d2 y el caballo no tienen casillas, el rey no puede moverse. Con casi todo el material en el tablero, el blanco no tiene jugadas útiles."
+      "explanation": "Todas las piezas blancas están atadas: la dama defiende g1 y e1, el alfil de d2 y el caballo no tienen casillas, el rey no puede moverse. Con casi todo el material en el tablero, el blanco no tiene jugadas útiles.",
+      "why": ["No hay mate inmediato: el problema es que sus jugadas empeoran algo.", "Abandonó, no perdió por tiempo.", ""]
     },
     {
       "type": "quiz",
@@ -46,7 +47,8 @@
         "Cambiar todas las piezas."
       ],
       "answer": 1,
-      "explanation": "Nimzowitsch lo llamaba juego de restricción: antes de atacar, quítale al rival sus jugadas buenas."
+      "explanation": "Nimzowitsch lo llamaba juego de restricción: antes de atacar, quítale al rival sus jugadas buenas.",
+      "why": ["Lanzar peones abre la posición: es casi lo contrario.", "", "Sin piezas no hay zugzwang de medio juego."]
     }
   ]
 }

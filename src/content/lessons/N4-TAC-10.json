@@ -58,7 +58,8 @@
         "Ignorarla: el rival seguramente no la verá."
       ],
       "answer": 0,
-      "explanation": "Una combinación vale lo que su peor rama. Si una sola defensa la refuta, no es una combinación, es una apuesta."
+      "explanation": "Una combinación vale lo que su peor rama. Si una sola defensa la refuta, no es una combinación, es una apuesta.",
+      "why": ["", "Una combinación vale lo que su peor rama.", "No cuentes con que el rival falle."]
     }
   ]
 }

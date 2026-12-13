@@ -89,7 +89,8 @@
         "Que la dama rival tiene muchos jaques."
       ],
       "answer": 0,
-      "explanation": "En los finales de damas, el jaque perpetuo es el gran recurso defensivo. Botvinnik calculó que su rey llegaba a h5 y que g4 cortaba los jaques."
+      "explanation": "En los finales de damas, el jaque perpetuo es el gran recurso defensivo. Botvinnik calculó que su rey llegaba a h5 y que g4 cortaba los jaques.",
+      "why": ["", "Con jaques de dama, un peón en séptima puede no llegar a coronar.", "El problema no es cuántos jaques tiene, sino si se acaban."]
     }
   ]
 }

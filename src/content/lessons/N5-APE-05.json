@@ -60,6 +60,7 @@
    ],
    "answer": 0,
    "explanation": "El negro tiene peones doblados en c; su mayoría de dama no puede crear un peón pasado fácilmente. A cambio, tiene la pareja de alfiles y una posición sin debilidades.",
+   "why": ["", "El material está igualado.", "Sin damas, no hay ataque al rey.", "La pareja de alfiles la tiene el negro."],
    "orientation": "black"
   },
   {
@@ -74,6 +75,7 @@
    ],
    "answer": 0,
    "explanation": "Como el blanco con Cbd2–f1–g3, el negro lleva el caballo de c6 por e7 a g6. La partida se decide en las maniobras.",
+   "why": ["", "…Cd7–b6 no apunta al flanco de rey.", "…Ch5–f4 enseguida es prematuro: no encaja en el juego de maniobras.", "Sí hay una maniobra típica."],
    "orientation": "black"
   }
  ]

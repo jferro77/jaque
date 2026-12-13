@@ -44,7 +44,8 @@
         "Uno: la de d1 está tapada."
       ],
       "answer": 1,
-      "explanation": "Al contar atacantes, las piezas alineadas detrás también cuentan: en cuanto la primera captura, la segunda entra en acción."
+      "explanation": "Al contar atacantes, las piezas alineadas detrás también cuentan: en cuanto la primera captura, la segunda entra en acción.",
+      "why": ["La torre de d2 ve d7 directamente.", "", "Cuando la de d2 captura, la de d1 entra: también cuenta."]
     }
   ]
 }

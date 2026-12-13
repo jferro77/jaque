@@ -25,7 +25,8 @@
         "El material."
       ],
       "answer": 0,
-      "explanation": "Las piezas negras de b7 y b8 están lejos. Cuando hay tanta diferencia de fuerzas cerca del rey, el plan es el ataque directo."
+      "explanation": "Las piezas negras de b7 y b8 están lejos. Cuando hay tanta diferencia de fuerzas cerca del rey, el plan es el ataque directo.",
+      "why": ["", "La estructura del flanco de dama pesa poco ahora.", "El material está igualado."]
     },
     {
       "type": "quiz",
@@ -37,7 +38,8 @@
         "Por la más forzante: Dxh7+, porque si funciona termina la partida y si no, se descarta rápido."
       ],
       "answer": 2,
-      "explanation": "El orden importa: primero las forzantes. Aquí Dxh7+ lleva a mate. Enrocar sería razonable, pero dejaría escapar la oportunidad."
+      "explanation": "El orden importa: primero las forzantes. Aquí Dxh7+ lleva a mate. Enrocar sería razonable, pero dejaría escapar la oportunidad.",
+      "why": ["Enrocar es razonable, pero no es lo más forzante.", "Una jugada de peón lejos del rey negro no es forzante.", ""]
     },
     {
       "type": "guess",
@@ -57,7 +59,8 @@
         "Tapar la jugada siguiente, intentar adivinarla y explicar por qué, y solo después leer el comentario."
       ],
       "answer": 2,
-      "explanation": "Adivinar la jugada te obliga a pensar como el maestro. Compara tu razonamiento con el suyo: ahí está el aprendizaje."
+      "explanation": "Adivinar la jugada te obliga a pensar como el maestro. Compara tu razonamiento con el suyo: ahí está el aprendizaje.",
+      "why": ["Leer deprisa no te hace pensar.", "La posición final no muestra el camino.", ""]
     }
   ]
 }

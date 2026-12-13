@@ -46,7 +46,8 @@
         "Que el rey debe quedarse en la primera fila."
       ],
       "answer": 0,
-      "explanation": "Una torre activa ata a las piezas rivales y amenaza peones; una pasiva solo defiende. Muchos finales de torres se ganan o se salvan por la actividad, no por el material."
+      "explanation": "Una torre activa ata a las piezas rivales y amenaza peones; una pasiva solo defiende. Muchos finales de torres se ganan o se salvan por la actividad, no por el material.",
+      "why": ["", "Capablanca buscó actividad, no cambios.", "Al contrario: activó el rey."]
     },
     {
       "type": "quiz",
@@ -57,7 +58,8 @@
         "Justo delante del peón, siempre."
       ],
       "answer": 1,
-      "explanation": "Detrás del pasado rival, tu torre lo frena y a la vez gana actividad a medida que avanza. Delante, la torre se vuelve pasiva y el rey rival puede apoyarse en ella."
+      "explanation": "Detrás del pasado rival, tu torre lo frena y a la vez gana actividad a medida que avanza. Delante, la torre se vuelve pasiva y el rey rival puede apoyarse en ella.",
+      "why": ["Ignorar el pasado le deja avanzar demasiado.", "", "Delante del peón la torre se vuelve pasiva."]
     }
   ]
 }

@@ -33,7 +33,8 @@
         "Lo acepto siempre: cambiar es bueno."
       ],
       "answer": 1,
-      "explanation": "El defensor busca cambios para quitar atacantes. Quien ataca debe conservarlos, salvo que el cambio gane material."
+      "explanation": "El defensor busca cambios para quitar atacantes. Quien ataca debe conservarlos, salvo que el cambio gane material.",
+      "why": ["Cambiar más piezas quita aún más fuerza a tu ataque.", "", "Cambiar no siempre es bueno: el que ataca necesita sus piezas."]
     },
     {
       "type": "quiz",
@@ -44,7 +45,8 @@
         "Ninguno: no cambies nada."
       ],
       "answer": 0,
-      "explanation": "El bando con menos material busca cambiar peones (cada peón que desaparece reduce las posibilidades del rival) y conservar piezas para el contrajuego."
+      "explanation": "El bando con menos material busca cambiar peones (cada peón que desaparece reduce las posibilidades del rival) y conservar piezas para el contrajuego.",
+      "why": ["", "Sin piezas, el bando con el peón de más suele ganar el final de peones.", "Algunos cambios te ayudan: elige bien cuáles."]
     }
   ]
 }

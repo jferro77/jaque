@@ -19,7 +19,8 @@
         "Primero sin motor (anotando ideas y variantes), después con el motor para contrastar."
       ],
       "answer": 2,
-      "explanation": "Si miras el motor primero, aprendes sus jugadas pero no descubres tus errores de razonamiento. El análisis propio es el que entrena."
+      "explanation": "Si miras el motor primero, aprendes sus jugadas pero no descubres tus errores de razonamiento. El análisis propio es el que entrena.",
+      "why": ["Si copias al motor primero, no descubres tus errores de razonamiento.", "Solo con el motor aprendes jugadas, pero no por qué te equivocaste.", ""]
     },
     {
       "type": "quiz",
@@ -30,7 +31,8 @@
         "Leer en voz alta las jugadas."
       ],
       "answer": 1,
-      "explanation": "Un +1,2 no enseña nada si no sabes por qué. La explicación verbal es lo que podrás reutilizar en otras partidas."
+      "explanation": "Un +1,2 no enseña nada si no sabes por qué. La explicación verbal es lo que podrás reutilizar en otras partidas.",
+      "why": ["Copiar el número no explica nada.", "", "Leer jugadas no es evaluar."]
     },
     {
       "type": "quiz",
@@ -41,7 +43,8 @@
         "Todas por igual."
       ],
       "answer": 0,
-      "explanation": "La revisión de la app marca los momentos clave; tú añades aquellos en los que dudaste aunque el motor no viera nada especial."
+      "explanation": "La revisión de la app marca los momentos clave; tú añades aquellos en los que dudaste aunque el motor no viera nada especial.",
+      "why": ["", "La apertura suele ser lo más conocido.", "Analizar todo por igual diluye lo importante."]
     },
     {
       "type": "quiz",
@@ -52,7 +55,8 @@
         "Por qué creía que perdía: qué jugada del rival temía y qué no vi. Ese error de evaluación es lo que hay que corregir."
       ],
       "answer": 2,
-      "explanation": "Los \"miedos\" falsos son tan importantes como los errores: indican qué patrones evalúas mal."
+      "explanation": "Los \"miedos\" falsos son tan importantes como los errores: indican qué patrones evalúas mal.",
+      "why": ["Sí importa: es un error de evaluación que se repetirá.", "Si la jugada era la mejor, el error estaba en tu valoración.", ""]
     }
   ]
 }

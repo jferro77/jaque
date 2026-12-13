@@ -66,7 +66,8 @@
         "En a1 o h8."
       ],
       "answer": 1,
-      "explanation": "El alfil tiene que dar jaque en la esquina, así que esta debe ser de su color. Si el rey rival se refugia en una esquina del otro color, hay que sacarlo hacia la buena."
+      "explanation": "El alfil tiene que dar jaque en la esquina, así que esta debe ser de su color. Si el rey rival se refugia en una esquina del otro color, hay que sacarlo hacia la buena.",
+      "why": ["El alfil debe dar jaque en la esquina, así que no vale cualquiera.", "", "Esas esquinas son oscuras: tu alfil no las ataca."]
     }
   ]
 }

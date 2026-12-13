@@ -28,6 +28,7 @@
       ],
       "answer": 0,
       "explanation": "Si no puedes cambiar la estructura, cambia la pieza: el alfil malo se intercambia por el bueno rival o se activa por fuera de los peones.",
+      "why": ["", "Dejarlo en c8 es jugar casi con una pieza menos.", "El alfil de f8 es el bueno: el problema está en el de c8."],
       "orientation": "black"
     },
     {
@@ -39,7 +40,8 @@
         "En casillas claras: así el alfil controla las oscuras y los peones las claras."
       ],
       "answer": 2,
-      "explanation": "Alfil y peones se reparten el trabajo. Si todo va en el mismo color, las casillas del otro color quedan débiles."
+      "explanation": "Alfil y peones se reparten el trabajo. Si todo va en el mismo color, las casillas del otro color quedan débiles.",
+      "why": ["Si todo va en oscuras, las casillas claras quedan sin defensa.", "No da igual: alfil y peones deben repartirse los colores.", ""]
     },
     {
       "type": "quiz",
@@ -50,7 +52,8 @@
         "Sí, siempre hay que cambiarlo."
       ],
       "answer": 1,
-      "explanation": "«Malo» describe la relación con la estructura, no su utilidad. Fuera de la cadena, ataca; dentro, sufre."
+      "explanation": "«Malo» describe la relación con la estructura, no su utilidad. Fuera de la cadena, ataca; dentro, sufre.",
+      "why": ["Fuera de la cadena el alfil está activo: puede atacar y defender.", "", "No siempre: lo que cuenta es si la pieza está activa."]
     }
   ]
 }

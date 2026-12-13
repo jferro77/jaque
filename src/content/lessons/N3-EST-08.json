@@ -25,7 +25,8 @@
         "Cambiar uno de los alfiles cuanto antes."
       ],
       "answer": 0,
-      "explanation": "Los alfiles necesitan líneas abiertas. Cada cambio de peones les da más alcance."
+      "explanation": "Los alfiles necesitan líneas abiertas. Cada cambio de peones les da más alcance.",
+      "why": ["", "Cerrar la posición encierra tus propios alfiles.", "Cambiar un alfil tira justo la ventaja que tienes."]
     },
     {
       "type": "quiz",
@@ -36,7 +37,8 @@
         "Abrir la posición para que todos jueguen."
       ],
       "answer": 1,
-      "explanation": "En posiciones cerradas los caballos saltan por encima de los peones y los alfiles chocan contra ellos. Si consigues cambiar un alfil, la ventaja desaparece."
+      "explanation": "En posiciones cerradas los caballos saltan por encima de los peones y los alfiles chocan contra ellos. Si consigues cambiar un alfil, la ventaja desaparece.",
+      "why": ["Dar caballos por peones te deja con mucho menos material.", "", "Abrir la posición favorece a los alfiles."]
     },
     {
       "type": "quiz",
@@ -47,7 +49,8 @@
         "Porque no desaparece con el tiempo: suele crecer al simplificarse la posición y llegar al final."
       ],
       "answer": 2,
-      "explanation": "A diferencia de una ventaja de desarrollo, la pareja de alfiles sigue ahí jugada tras jugada. En los finales abiertos es especialmente fuerte."
+      "explanation": "A diferencia de una ventaja de desarrollo, la pareja de alfiles sigue ahí jugada tras jugada. En los finales abiertos es especialmente fuerte.",
+      "why": ["Los alfiles se capturan como cualquier otra pieza.", "No siempre da ataque: su fuerza se nota sobre todo en el final.", ""]
     }
   ]
 }

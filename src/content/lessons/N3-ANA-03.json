@@ -24,7 +24,8 @@
         "Error de cálculo."
       ],
       "answer": 1,
-      "explanation": "No había nada que calcular: simplemente no miraste qué atacaba el rival. Remedio: la rutina de «jaques, capturas y amenazas» en cada jugada."
+      "explanation": "No había nada que calcular: simplemente no miraste qué atacaba el rival. Remedio: la rutina de «jaques, capturas y amenazas» en cada jugada.",
+      "why": ["El momento de la partida no explica el fallo: fue no mirar.", "", "No había nada que calcular: bastaba con mirar qué estaba atacado."]
     },
     {
       "type": "quiz",
@@ -35,7 +36,8 @@
         "De tiempo."
       ],
       "answer": 0,
-      "explanation": "Mejorar la evaluación pasa por estudiar estructuras, desequilibrios y finales: saber qué posiciones son buenas."
+      "explanation": "Mejorar la evaluación pasa por estudiar estructuras, desequilibrios y finales: saber qué posiciones son buenas.",
+      "why": ["", "La táctica la viste y la calculaste bien: el fallo vino al final.", "No había presión de reloj en el enunciado: el problema fue otro."]
     },
     {
       "type": "quiz",
@@ -46,7 +48,8 @@
         "Otra apertura."
       ],
       "answer": 0,
-      "explanation": "Si la causa es el reloj, más puzzles no lo arreglarán. El informe «en qué fallas» de la app te muestra cuántos errores cometes en apuros de tiempo."
+      "explanation": "Si la causa es el reloj, más puzzles no lo arreglarán. El informe «en qué fallas» de la app te muestra cuántos errores cometes en apuros de tiempo.",
+      "why": ["", "Si fallas por el reloj, más táctica no lo arregla.", "La apertura no tiene que ver con quedarte sin tiempo."]
     }
   ]
 }

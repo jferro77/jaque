@@ -46,7 +46,8 @@
         "Porque en el borde no puede capturar."
       ],
       "answer": 1,
-      "explanation": "Un caballo en el centro controla hasta 8 casillas; en el borde, 4 o menos. Con tan pocas salidas, basta con cubrirlas y atacarlo."
+      "explanation": "Un caballo en el centro controla hasta 8 casillas; en el borde, 4 o menos. Con tan pocas salidas, basta con cubrirlas y atacarlo.",
+      "why": ["Puede volver, pero desde el borde tiene pocas casillas.", "", "En el borde también puede capturar."]
     },
     {
       "type": "quiz",
@@ -57,7 +58,8 @@
         "Nada: un peón gratis siempre se come."
       ],
       "answer": 0,
-      "explanation": "Es la trampa típica: el alfil come en a2 y un peón en b3 le cierra la salida. Comprueba siempre por dónde saldrá tu pieza."
+      "explanation": "Es la trampa típica: el alfil come en a2 y un peón en b3 le cierra la salida. Comprueba siempre por dónde saldrá tu pieza.",
+      "why": ["", "Da igual dónde esté: lo que importa es si tu alfil podrá salir.", "Un peón gratis puede costar una pieza."]
     }
   ]
 }

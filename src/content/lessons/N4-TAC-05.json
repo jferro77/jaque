@@ -96,7 +96,8 @@
         "Que el rival no tenga torres."
       ],
       "answer": 0,
-      "explanation": "Si el rey puede salir de la línea o interponer algo, el molino se detiene. Por eso suele combinarse con una clavada o un rey encerrado, como en Torre – Lasker, donde el rey negro solo podía oscilar entre g8 y h8."
+      "explanation": "Si el rey puede salir de la línea o interponer algo, el molino se detiene. Por eso suele combinarse con una clavada o un rey encerrado, como en Torre – Lasker, donde el rey negro solo podía oscilar entre g8 y h8.",
+      "why": ["", "Con una dama basta si hay batería.", "Las torres del rival no impiden un molino."]
     }
   ]
 }

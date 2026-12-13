@@ -58,7 +58,8 @@
         "Las negras: hay cinco casillas entre ellos (impar) y les toca a las blancas."
       ],
       "answer": 2,
-      "explanation": "Entre e1 y e7 están e2, e3, e4, e5 y e6: cinco casillas. Con número impar, tiene la oposición el bando que NO mueve."
+      "explanation": "Entre e1 y e7 están e2, e3, e4, e5 y e6: cinco casillas. Con número impar, tiene la oposición el bando que NO mueve.",
+      "why": ["Tener el turno no da la oposición: la tiene quien no mueve.", "La oposición también se da a distancia.", ""]
     }
   ]
 }

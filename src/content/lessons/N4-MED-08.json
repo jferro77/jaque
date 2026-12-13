@@ -70,7 +70,8 @@
         "Porque el caballo es una pieza lenta y no hay más remedio."
       ],
       "answer": 1,
-      "explanation": "En posiciones cerradas los tiempos importan menos que la calidad de las casillas. El caballo en g3 apoya f5 y h5, y en e3 vigila d5 y f5."
+      "explanation": "En posiciones cerradas los tiempos importan menos que la calidad de las casillas. El caballo en g3 apoya f5 y h5, y en e3 vigila d5 y f5.",
+      "why": ["Sí es lenta: son tres jugadas.", "", "Hay otras jugadas: esta se elige porque la posición lo permite."]
     }
   ]
 }

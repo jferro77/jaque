@@ -53,7 +53,8 @@
     "Un final mejor"
    ],
    "answer": 2,
-   "explanation": "Cada jugada blanca ha atacado algo: el negro ha gastado tiempos con el alfil. Si el blanco no aprovecha la iniciativa rápido, el peón de menos se notará en el final."
+   "explanation": "Cada jugada blanca ha atacado algo: el negro ha gastado tiempos con el alfil. Si el blanco no aprovecha la iniciativa rápido, el peón de menos se notará en el final.",
+   "why": ["El enroque largo no tiene que ver con el peón entregado.", "Sí hay compensación: mira el centro y el desarrollo.", "", "Con un peón menos, el final suele ser peor, no mejor."]
   },
   {
    "type": "quiz",
@@ -67,6 +68,7 @@
    ],
    "answer": 1,
    "explanation": "La dama y el alfil de c4 apuntan a f7, y la dama también mira b7. …Dd7 cubre f7 y deja b7 defendido por el alfil de c8.",
+   "why": ["La dama ataca f7, pero no solo eso.", "", "La dama de b3 no llega a a5.", "La dama de b3 no ataca c6."],
    "orientation": "black"
   }
  ]

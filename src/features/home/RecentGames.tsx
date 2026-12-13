@@ -8,6 +8,8 @@ import { GAMES_EVENT, refreshLinkedGames } from '../account/links'
 import { SYNCED_EVENT } from '../account/syncStore'
 import { REVIEWS_EVENT, useQueue } from '../review/analysisQueue'
 import GameRow from '../review/GameRow'
+import { RESULT } from '../review/result'
+import { outcomeOf } from '../../lib/highlights'
 import ConnectAccounts from './ConnectAccounts'
 
 const SHOWN = 5
@@ -78,6 +80,18 @@ export default function RecentGames({ onOpen, onAll }: { onOpen: (gameId: string
           </span>
         </button>
       </div>
+      {data.games.length > 0 && (
+        <div className="flex items-center gap-1.5 px-4 pb-3 sm:px-5" aria-label="Resultados recientes">
+          {[...data.games].reverse().map((g, i, all) => {
+            const r = RESULT[outcomeOf(g)]
+            return (
+              <span key={g.id} title={i === all.length - 1 ? `${r.label} (la más reciente)` : r.label} className={`grid h-7 min-w-7 place-items-center rounded-full px-1.5 text-xs font-black animate-pop ${r.badge} ${i === all.length - 1 ? 'ring-2 ring-gray-100 ring-offset-2 ring-offset-gray-800' : ''}`} style={{ animationDelay: `${i * 60}ms` }}>
+                {r.label[0]}
+              </span>
+            )
+          })}
+        </div>
+      )}
       {data.games.length === 0 ? (
         <p className="px-5 pb-5 text-sm text-gray-400">Aún no hay partidas. Juega una en Lichess o Chess.com y aparecerá aquí.</p>
       ) : (

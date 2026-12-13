@@ -2,6 +2,7 @@ import Icon from '../../ui/Icon'
 import { useEffect, useRef, useState } from 'react'
 import { Chess } from 'chess.js'
 import Board from '../board/Board'
+import MiniBoard from '../board/MiniBoard'
 import { playUci, sanLineToUci, type Color } from '../../lib/chess'
 import { db, gradeCard, type RepertoireLine } from '../../lib/db'
 import { openingXp } from '../../lib/xp'
@@ -78,13 +79,35 @@ export default function OpeningTrainer() {
   const due = lines.reduce((a, l) => a + l.due, 0)
   return (
     <div className="space-y-5">
-      <div>
-        <h1 className="page-title">Aperturas</h1>
-        <p className="mt-1 text-gray-400">
-          {lines.length} {lines.length === 1 ? 'línea' : 'líneas'} en tu repertorio
-          {due > 0 ? ` · ${due} jugadas pendientes de repaso` : ' · todo al día'}
-        </p>
-      </div>
+      <h1 className="page-title">Aperturas</h1>
+      {lines.length > 0 && (
+        <section className="flex flex-wrap items-center gap-4 overflow-hidden rounded-[20px] bg-brand-field p-4 text-white sm:p-5">
+          {(() => {
+            const first = lines.find((l) => l.due > 0) ?? lines[0]
+            return <MiniBoard fen={endFen(first)} orientation={first.color} size={112} className="shadow-lg" />
+          })()}
+          <div className="min-w-0 flex-1 space-y-3">
+            <div className="flex gap-2">
+              <span className="rounded-[12px] bg-white/12 px-3 py-2">
+                <span className="figure block text-2xl leading-none">{lines.length}</span>
+                <span className="text-xs text-white/80">{lines.length === 1 ? 'línea' : 'líneas'}</span>
+              </span>
+              <span className={`rounded-[12px] px-3 py-2 ${due > 0 ? 'bg-[#ff7a5c] text-gray-900' : 'bg-[#5be39a] text-gray-900'}`}>
+                <span className="figure block text-2xl leading-none">{due > 0 ? due : '✓'}</span>
+                <span className="text-xs font-semibold">{due > 0 ? (due === 1 ? 'jugada por repasar' : 'jugadas por repasar') : 'todo al día'}</span>
+              </span>
+            </div>
+            {due > 0 && (
+              <button
+                className="btn min-h-11 rounded-full bg-white px-5 text-base text-[#1d2459] hover:bg-white/90"
+                onClick={() => setSession({ line: lines.find((l) => l.due > 0)!, learn: false })}
+              >
+                <Icon name="play" size={16} /> Repasar ahora
+              </button>
+            )}
+          </div>
+        </section>
+      )}
       <div className="grid gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <section aria-labelledby="rep-title">
           <h2 id="rep-title" className="mb-3 text-xl">
@@ -103,14 +126,23 @@ export default function OpeningTrainer() {
                         {group.length} {group.length === 1 ? 'línea' : 'líneas'}
                       </span>
                     </span>
-                    {gDue > 0 && <span className="rounded-full bg-coral-soft px-2.5 py-0.5 text-sm font-semibold text-coral">{gDue} pendientes</span>}
+                    {gDue > 0 && <span className="rounded-full bg-coral-soft px-2.5 py-0.5 text-sm font-semibold text-coral">{gDue} {gDue === 1 ? "pendiente" : "pendientes"}</span>}
                     <span className="text-gray-400 transition-transform group-open/det:rotate-90">
                       <Icon name="arrow" size={18} />
                     </span>
                   </summary>
                   <ul className="divide-y divide-gray-700 border-t border-gray-700">
                     {group.map((l) => (
-                      <li key={l.id} className="px-4 py-3">
+                      <li key={l.id} className="flex gap-3 px-4 py-3">
+                        <button onClick={() => setSession({ line: l, learn: false })} aria-label={`Repasar ${l.name}`} className="relative h-fit rounded-[8px]">
+                          <MiniBoard fen={endFen(l)} orientation={l.color} size={84} />
+                          {l.due > 0 && (
+                            <span className="absolute -right-1.5 -top-1.5 grid h-6 min-w-6 place-items-center rounded-full bg-coral px-1 text-xs font-black text-gray-900 ring-2 ring-gray-800">
+                              {l.due}
+                            </span>
+                          )}
+                        </button>
+                        <div className="min-w-0 flex-1">
                         <p className="font-semibold">
                           {l.repId ? l.name.split(' — ').slice(1).join(' — ') || l.name : l.name}{' '}
                           <span className="text-sm font-normal text-gray-400">{l.eco}</span>
@@ -135,6 +167,7 @@ export default function OpeningTrainer() {
                           >
                             Quitar
                           </button>
+                        </div>
                         </div>
                       </li>
                     ))}

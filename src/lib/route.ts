@@ -21,10 +21,11 @@ export type View =
   | { name: 'placement' }
   | { name: 'repertoire' }
   | { name: 'progress' }
+  | { name: 'achievements' }
   | { name: 'daily' }
   | { name: 'run'; mode?: RunMode }
 
-const SIMPLE = ['home', 'openings', 'analysis', 'account', 'placement', 'repertoire', 'progress', 'daily'] as const
+const SIMPLE = ['home', 'openings', 'analysis', 'account', 'placement', 'repertoire', 'progress', 'achievements', 'daily'] as const
 const TABS: ReviewTab[] = ['games', 'report', 'tree', 'scout']
 const RUN_MODES: RunMode[] = ['rush3', 'rush5', 'survival', 'streak']
 

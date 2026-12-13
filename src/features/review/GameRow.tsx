@@ -3,15 +3,9 @@ import { mySide, opponentOf, outcomeOf } from '../../lib/highlights'
 import type { ImportedGame } from '../../lib/db'
 import type { GameReview } from '../../lib/review'
 import MoveBadge from './MoveBadge'
+import { RESULT } from './result'
 
-const RESULT = {
-  win: { short: 'V', label: 'Victoria', cls: 'bg-ok text-gray-900' },
-  loss: { short: 'D', label: 'Derrota', cls: 'bg-coral text-gray-900' },
-  draw: { short: '½', label: 'Tablas', cls: 'bg-gray-600 text-gray-100' },
-  unknown: { short: '·', label: 'Sin terminar', cls: 'bg-gray-700 text-gray-300' },
-}
-
-/** Fila de una partida: resultado, rival, ritmo, cuándo y la precisión si está analizada. */
+/** Fila de una partida: resultado bien visible, rival, ritmo, cuándo y la precisión si está analizada. */
 export default function GameRow({
   game,
   review,
@@ -27,15 +21,20 @@ export default function GameRow({
   const opp = opponentOf(game)
   const me = review && mySide(game, review)
   return (
-    <button className="flex w-full items-center gap-3 px-3 py-3 text-left transition-colors hover:bg-gray-700 sm:px-4" onClick={onOpen}>
-      <span className={`figure grid h-9 w-9 shrink-0 place-items-center rounded-full text-sm ${res.cls}`} aria-label={res.label}>
-        {res.short}
+    <button className={`relative flex w-full items-center gap-3 py-3 pl-4 pr-3 text-left transition-colors hover:bg-gray-700 sm:pr-4 ${res.tint}`} onClick={onOpen}>
+      <span className={`absolute inset-y-0 left-0 w-1.5 ${res.stripe}`} aria-hidden="true" />
+      <span className="flex w-14 shrink-0 flex-col items-center gap-0.5">
+        <span className={`grid h-10 w-10 place-items-center rounded-[12px] text-lg font-black shadow-sm ${res.badge}`} aria-hidden="true">
+          {res.mark}
+        </span>
+        <span className={`text-[11px] font-bold uppercase tracking-wide ${res.text}`}>{res.label}</span>
       </span>
       <span className="min-w-0 flex-1">
         <span className="flex items-center gap-1.5 font-semibold">
-          <span aria-hidden="true" className="text-gray-400">
-            {game.userColor === 'white' ? '♔' : '♚'}
-          </span>
+          <span
+            aria-label={game.userColor === 'white' ? 'Con blancas' : 'Con negras'}
+            className={`h-3.5 w-3.5 shrink-0 rounded-full border border-gray-500 ${game.userColor === 'white' ? 'bg-white' : 'bg-gray-950'}`}
+          />
           <span className="truncate">{opp.name}</span>
           {opp.rating && <span className="shrink-0 text-sm font-normal text-gray-400">({opp.rating})</span>}
         </span>
@@ -59,9 +58,7 @@ export default function GameRow({
                 {me.counts.blunder}
               </span>
             )}
-            <span className="rounded-full bg-gray-900 px-2.5 py-1 font-semibold tabular-nums" title="Tu precisión">
-              {me.accuracy.toFixed(0)}%
-            </span>
+            <AccuracyRing value={me.accuracy} />
           </>
         ) : analyzing ? (
           <span className="animate-pulse text-xs text-brand">Analizando…</span>
@@ -70,5 +67,23 @@ export default function GameRow({
         )}
       </span>
     </button>
+  )
+}
+
+/** Precisión como anillo de color (verde ≥ 85, azul ≥ 70, naranja por debajo). */
+export function AccuracyRing({ value, size = 40 }: { value: number; size?: number }) {
+  const r = 15
+  const c = 2 * Math.PI * r
+  const color = value >= 85 ? 'var(--color-ok)' : value >= 70 ? 'var(--color-brand)' : 'var(--color-coral)'
+  return (
+    <span className="relative grid shrink-0 place-items-center" style={{ width: size, height: size }} title="Tu precisión">
+      <svg viewBox="0 0 36 36" width={size} height={size} className="-rotate-90" aria-hidden="true">
+        <circle cx="18" cy="18" r={r} fill="none" stroke="var(--color-gray-700)" strokeWidth="4" />
+        <circle cx="18" cy="18" r={r} fill="none" stroke={color} strokeWidth="4" strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c * (1 - value / 100)} />
+      </svg>
+      <span className="absolute text-[11px] font-bold tabular-nums" aria-label={`Precisión ${value.toFixed(0)} %`}>
+        {value.toFixed(0)}
+      </span>
+    </span>
   )
 }

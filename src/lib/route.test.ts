@@ -16,6 +16,7 @@ describe('rutas', () => {
     expect(roundTrip({ name: 'review', tab: 'tree' })).toEqual({ name: 'review', tab: 'tree', gameId: undefined, ply: undefined })
     expect(roundTrip({ name: 'run', mode: 'survival' })).toEqual({ name: 'run', mode: 'survival' })
     expect(roundTrip({ name: 'progress' })).toEqual({ name: 'progress' })
+    expect(roundTrip({ name: 'achievements' })).toEqual({ name: 'achievements' })
   })
 
   it('una FEN con espacios y barras sobrevive a la URL', () => {

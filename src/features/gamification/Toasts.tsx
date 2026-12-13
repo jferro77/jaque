@@ -1,16 +1,16 @@
 import { useEffect, useState } from 'react'
 import { XP_EVENT, type XpAward } from './store'
+import { buzz } from '../../lib/haptics'
 
 interface Toast {
   id: number
   text: string
-  tone: 'xp' | 'goal' | 'streak' | 'achievement'
+  tone: 'xp' | 'goal' | 'achievement'
 }
 
 const TONE: Record<Toast['tone'], string> = {
   xp: 'bg-gray-100 text-gray-900',
   goal: 'bg-ok text-gray-900',
-  streak: 'bg-coral text-gray-900',
   achievement: 'bg-brand text-on-brand',
 }
 
@@ -25,7 +25,8 @@ export default function Toasts() {
       if (!d) return
       const add: Toast[] = []
       if (d.amount > 0) add.push({ id: nextId++, text: `+${d.amount} XP`, tone: 'xp' })
-      if (d.streak) add.push({ id: nextId++, text: `Racha: ${d.streak} ${d.streak === 1 ? 'día' : 'días'}`, tone: 'streak' })
+      // La racha no lleva aviso: se enciende la llama de la cabecera y el móvil vibra.
+      if (d.streak || d.goalReached || d.achievements.length) buzz(d.streak ? 'success' : 'light')
       if (d.goalReached) add.push({ id: nextId++, text: '¡Objetivo diario cumplido!', tone: 'goal' })
       for (const a of d.achievements) add.push({ id: nextId++, text: `${a.icon} Logro: ${a.name}`, tone: 'achievement' })
       if (!add.length) return

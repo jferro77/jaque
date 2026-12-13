@@ -11,8 +11,17 @@ import { Resvg } from '@resvg/resvg-js'
 const L = 'assets/logo'
 const rounded = (size: number) =>
   Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}"><rect width="${size}" height="${size}" rx="${size * 0.22}"/></svg>`)
+// El dibujo de icon-padded.png se amplía un poco (recorte centrado): con el margen del icono adaptativo de
+// Android se veía demasiado pequeño. Con 1,12 la punta de la flecha sigue dentro del círculo de las máscaras.
+const PADDED_ZOOM = 1.12
 async function icon(src: string, size: number, file: string, round = false) {
-  let img = sharp(`${L}/${src}`).resize(size, size, { kernel: 'lanczos3' })
+  let img = sharp(`${L}/${src}`)
+  if (src === 'icon-padded.png') {
+    const crop = Math.round(1024 / PADDED_ZOOM)
+    const off = Math.round((1024 - crop) / 2)
+    img = sharp(await img.extract({ left: off, top: off, width: crop, height: crop }).toBuffer())
+  }
+  img = img.resize(size, size, { kernel: 'lanczos3' })
   if (round) img = img.composite([{ input: rounded(size), blend: 'dest-in' }])
   await img.png().toFile(file)
   console.log(file)

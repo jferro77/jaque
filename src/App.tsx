@@ -33,6 +33,7 @@ const MistakeTrainer = lazy(() => import('./features/review/MistakeTrainer'))
 const PlayVsEngine = lazy(() => import('./features/review/PlayVsEngine'))
 const ReviewPage = lazy(() => import('./features/review/ReviewPage'))
 const ProgressPage = lazy(() => import('./features/gamification/ProgressPage'))
+const AchievementsPage = lazy(() => import('./features/gamification/AchievementsPage'))
 
 const TABS: { name: View['name']; label: string; icon: IconName; primary?: boolean; hint: string }[] = [
   { name: 'home', label: 'Inicio', icon: 'home', primary: true, hint: 'Tu día y tus partidas' },
@@ -41,7 +42,8 @@ const TABS: { name: View['name']; label: string; icon: IconName; primary?: boole
   { name: 'lessons', label: 'Lecciones', icon: 'lessons', primary: true, hint: 'El curso por niveles' },
   { name: 'openings', label: 'Aperturas', icon: 'openings', hint: 'Tu repertorio' },
   { name: 'analysis', label: 'Análisis', icon: 'analysis', hint: 'Tablero con Stockfish' },
-  { name: 'progress', label: 'Progreso', icon: 'progress', hint: 'Racha, XP y logros' },
+  { name: 'progress', label: 'Progreso', icon: 'progress', hint: 'Racha, calendario y XP' },
+  { name: 'achievements', label: 'Logros', icon: 'trophy', hint: 'Tu colección de medallas' },
   { name: 'account', label: 'Cuenta', icon: 'account', hint: 'Sesión, cuentas y ajustes' },
 ]
 
@@ -305,7 +307,8 @@ export default function App() {
         )}
         {view.name === 'daily' && <DailyPuzzle />}
         {view.name === 'run' && <PuzzleRun key={view.mode ?? ''} initialMode={view.mode} />}
-        {view.name === 'progress' && <ProgressPage />}
+        {view.name === 'progress' && <ProgressPage onAchievements={() => go({ name: 'achievements' })} />}
+        {view.name === 'achievements' && <AchievementsPage />}
         {view.name === 'puzzles' && (
           <PuzzleTrainer key={`${view.theme ?? ''}:${view.review ? 'r' : ''}`} initialTheme={view.theme} initialMode={view.review ? 'review' : 'rated'} />
         )}

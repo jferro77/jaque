@@ -605,3 +605,31 @@ Pendiente:
   Las imágenes maestras están en `assets/logo/` (icono, versión con margen para maskable/adaptativo y splash).
   `node scripts/make-icons.ts && npx capacitor-assets generate --android` genera favicon, PWA, logo de la app
   (`src/ui/logo.png`), iconos y splash de Android y el icono de notificación (lupa con flecha, en blanco).
+
+## Rediseño más visual, tipo juego (2026-12-13)
+Petición del usuario: menos texto, más visual y con pinta de juego (aprender divirtiéndose).
+- **Racha**: llama propia con degradado (`ui/Flame.tsx`), parpadeo suave cuando está encendida. En la primera
+  actividad del día la llama de la cabecera (arriba a la derecha) y la de Inicio se encienden con chispas y el
+  número sube (`useIgnite`), y el móvil vibra (`lib/haptics.ts`: `@capacitor/haptics` en la app,
+  `navigator.vibrate` en la web). Ya no hay aviso de texto de racha.
+- **Últimas partidas**: franja y ficha de color con ✓/✕/½ y la palabra Victoria/Derrota/Tablas, fondo tintado,
+  tira de forma (V/T/D) de las 5 últimas y precisión como anillo de color (`review/GameRow.tsx`, `result.ts`).
+- **Progreso**: llama grande, semana como fila de llamas y calendario mensual con navegación donde los días seguidos
+  se unen con una banda (`StreakCalendar.tsx`). Logros pasa a un acceso con resumen.
+- **Logros**: pantalla propia (`?v=achievements`, en «Más»/barra lateral): medallas bronce→diamante por familia,
+  anillo de progreso en las bloqueadas, «Casi lo tienes» y ficha de detalle (`AchievementsPage.tsx`).
+- **Lecciones**: lista con baldosa de color y emoji por pilar y tarjeta grande «Tu siguiente lección»; al abrir,
+  portada (resumen, pasos, XP, Empezar y objetivos). El texto sale en bocadillos del entrenador que se avanzan con
+  «Sigue» (`lessons/visual.tsx`, `look.ts`: trocea por frases, ~150 caracteres; las MAYÚSCULAS se resaltan).
+  Barra de pasos segmentada, opciones de test grandes con A/B/C, acierto/fallo con color, animación y vibración,
+  y pantalla final con trofeo y objetivos marcados. El contenido JSON no cambia.
+- **Aperturas**: cabecera con tablero en miniatura, líneas, jugadas por repasar y «Repasar ahora»; cada línea con
+  su miniatura y el número de pendientes (`board/MiniBoard.tsx`, tablero estático sin chessground).
+- **Icono**: el dibujo del icono adaptativo de Android y del maskable de la PWA se amplía ×1,12 (`PADDED_ZOOM` en
+  `scripts/make-icons.ts`); regenerado con capacitor-assets.
+- 135 tests; lint sin avisos nuevos; build OK; `npx cap sync android` OK. Probado en el navegador (móvil 375 px):
+  llama encendiéndose, progreso, logros, lección por bocadillos, aperturas y partidas.
+
+Pendiente:
+- Recompilar el APK para tener la vibración y el icono nuevo en el móvil (plugin nativo nuevo: Haptics).
+- Ver la animación y la vibración en un móvil real.

@@ -1,10 +1,12 @@
 import Icon from '../../ui/Icon'
 import { useEffect, useState } from 'react'
-import { ACHIEVEMENTS, progress } from '../../lib/achievements'
+import { ACHIEVEMENTS } from '../../lib/achievements'
+import Flame from '../../ui/Flame'
+import StreakCalendar, { WeekFlames } from './StreakCalendar'
 import type { ReminderKind, ReminderSettings } from '../../lib/reminders'
 import { RUN_MODES, type RunMode } from '../../lib/rush'
 import { FREEZE_EVERY, MAX_FREEZES } from '../../lib/streak'
-import { addDays, GOALS, xpByDay } from '../../lib/xp'
+import { GOALS, xpByDay } from '../../lib/xp'
 import { useSyncState } from '../account/syncStore'
 import {
   getReminderSettings,
@@ -17,138 +19,106 @@ import {
 } from './notify'
 import { setGoal, useGami } from './store'
 
-const WEEKDAYS = ['L', 'M', 'X', 'J', 'V', 'S', 'D']
 
-/** Progreso: racha y calendario, XP y objetivo, récords, logros y recordatorios. */
-export default function ProgressPage() {
+/** Progreso: racha y calendario, XP y objetivo, récords, logros (resumen) y recordatorios. */
+export default function ProgressPage({ onAchievements }: { onAchievements: () => void }) {
   const g = useGami()
   if (!g) return <p>Cargando…</p>
   const s = g.streak
   const byDay = xpByDay(g.events)
+  const active = new Set([...byDay].filter(([, xp]) => xp > 0).map(([d]) => d))
   const frozen = new Set(s.frozenDays)
-  // Calendario de 5 semanas que acaba en la semana de hoy (lunes primero).
-  const todayDow = (new Date(`${g.today}T12:00`).getDay() + 6) % 7
-  const first = addDays(g.today, -(28 + todayDow))
-  const cells = Array.from({ length: 35 }, (_, i) => addDays(first, i))
-  const unlockedCount = ACHIEVEMENTS.filter((a) => g.unlocked.has(a.id)).length
+  const got = ACHIEVEMENTS.filter((a) => g.unlocked.has(a.id)).sort((a, b) => (g.unlocked.get(b.id) ?? 0) - (g.unlocked.get(a.id) ?? 0))
+  const toNext = FREEZE_EVERY - (s.current % FREEZE_EVERY)
 
   return (
     <div className="space-y-6">
       <h1 className="page-title">Tu progreso</h1>
       <section className="grid gap-4 md:grid-cols-2">
-        <div className="card">
-          <h2 className="flex items-center gap-2 text-lg">
-            <span className="text-coral"><Icon name="flame" size={20} /></span> Racha
-          </h2>
-          <p className="figure mt-1 text-5xl">
-            {s.current} <span className="font-sans text-base font-normal tracking-normal text-gray-400">{s.current === 1 ? 'día' : 'días'}</span>
-          </p>
-          <p className="mt-1 flex flex-wrap items-center gap-x-2 text-sm text-gray-400">
-            Mejor racha: {s.longest} · Congeladores:
-            <span className="flex gap-0.5" aria-label={`${s.freezes} de ${MAX_FREEZES}`}>
-              {Array.from({ length: MAX_FREEZES }, (_, i) => (
-                <span key={i} className={i < s.freezes ? 'text-sky-400' : 'text-gray-600'}>
-                  <Icon name="snow" size={16} />
-                </span>
-              ))}
+        <div className="card space-y-5">
+          <div className="flex items-center gap-4">
+            <span className={`grid h-20 w-20 shrink-0 place-items-center rounded-full ${s.activeToday ? 'bg-[#ff7a2e]/15' : 'bg-gray-900'}`}>
+              <Flame size={52} lit={s.activeToday} />
             </span>
-          </p>
-          <p className="mt-2 text-sm text-gray-400">
-            Cualquier actividad cuenta para la racha. Cada {FREEZE_EVERY} días seguidos ganas un congelador (máx. {MAX_FREEZES}); si un día
-            no practicas, se gasta solo y la racha sigue.
-          </p>
-          <div className="mt-4 grid max-w-sm grid-cols-7 gap-1.5 text-center text-xs font-semibold tabular-nums">
-            {WEEKDAYS.map((d) => (
-              <span key={d} className="text-gray-500">
-                {d}
+            <div className="min-w-0">
+              <p className="figure text-5xl leading-none">{s.current}</p>
+              <p className="font-semibold text-gray-300">{s.current === 1 ? 'día de racha' : 'días de racha'}</p>
+              <p className="text-sm text-gray-400">
+                {s.activeToday ? '¡Hoy ya está!' : s.current > 0 ? 'Practica hoy para mantenerla' : 'Resuelve un puzzle para encenderla'}
+              </p>
+            </div>
+          </div>
+          <WeekFlames today={g.today} active={active} frozen={frozen} />
+          <div className="grid grid-cols-2 gap-2">
+            <div className="flex items-center gap-2.5 rounded-[12px] bg-gray-900 p-3">
+              <span className="text-2xl" aria-hidden="true">🏅</span>
+              <span>
+                <span className="figure block text-xl leading-none">{s.longest}</span>
+                <span className="text-xs text-gray-400">mejor racha</span>
               </span>
-            ))}
-            {cells.map((d) => {
-              const xp = byDay.get(d) ?? 0
-              const cls =
-                d > g.today
-                  ? 'bg-transparent'
-                  : xp >= g.goal
-                    ? 'bg-ok text-gray-900'
-                    : xp > 0
-                      ? 'bg-coral text-gray-900'
-                      : frozen.has(d)
-                        ? 'bg-sky-400 text-gray-900'
-                        : 'bg-gray-700 text-gray-400'
-              return (
-                <span
-                  key={d}
-                  title={`${d}: ${xp} XP${frozen.has(d) ? ' (congelador)' : ''}`}
-                  className={`flex aspect-square items-center justify-center rounded-lg ${cls} ${d === g.today ? 'ring-2 ring-brand ring-offset-2 ring-offset-gray-800' : ''}`}
-                >
-                  {d > g.today ? '' : frozen.has(d) ? <Icon name="snow" size={14} label="Congelador" /> : Number(d.slice(8))}
-                </span>
-              )
-            })}
+            </div>
+            <div className="flex items-center gap-2.5 rounded-[12px] bg-gray-900 p-3" title={`Cada ${FREEZE_EVERY} días seguidos ganas un congelador (máx. ${MAX_FREEZES}); si un día no practicas, se gasta solo.`}>
+              <span className="flex gap-0.5" aria-label={`${s.freezes} de ${MAX_FREEZES} congeladores`}>
+                {Array.from({ length: MAX_FREEZES }, (_, i) => (
+                  <span key={i} className={i < s.freezes ? 'text-sky-400' : 'text-gray-600'}>
+                    <Icon name="snow" size={20} />
+                  </span>
+                ))}
+              </span>
+              <span>
+                <span className="block text-sm font-semibold leading-tight">Congeladores</span>
+                <span className="text-xs text-gray-400">{s.freezes >= MAX_FREEZES ? 'al máximo' : `otro en ${toNext} ${toNext === 1 ? 'día' : 'días'}`}</span>
+              </span>
+            </div>
           </div>
-          <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-gray-400">
-            <span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded bg-ok" /> objetivo cumplido</span>
-            <span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded bg-coral" /> actividad</span>
-            <span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded bg-sky-400" /> congelador</span>
-          </p>
+          <StreakCalendar today={g.today} active={active} frozen={frozen} />
         </div>
 
-        <div className="card">
-          <h2 className="flex items-center gap-2 text-lg">
-            <span className="text-brand"><Icon name="target" size={20} /></span> Experiencia
-          </h2>
-          <div className="grid grid-cols-3 gap-2 text-center">
-            <Stat label="Hoy" value={`${g.xp.today}/${g.goal}`} />
-            <Stat label="7 días" value={g.xp.week} />
-            <Stat label="Total" value={g.xp.total} />
-          </div>
-          <p className="mt-4 text-sm text-gray-400">Objetivo diario</p>
-          <div className="mt-1.5 flex flex-wrap gap-2" role="radiogroup" aria-label="Objetivo diario">
-            {GOALS.map((x) => (
-              <button key={x.xp} role="radio" aria-checked={g.goal === x.xp} className="chip" aria-pressed={g.goal === x.xp} onClick={() => setGoal(x.xp)}>
-                {x.name} · {x.xp} XP
-              </button>
-            ))}
-          </div>
-          <p className="mt-3 text-sm text-gray-400">
-            Puzzle resuelto 8 XP · lección 20 · puzzle del día 20 · línea de aperturas 3+ · error corregido 6 · contrarreloj 2 por puzzle.
-          </p>
-          <h3 className="mt-4 font-semibold">Récords</h3>
-          <div className="mt-1 grid grid-cols-2 gap-2 text-sm">
-            {(Object.keys(RUN_MODES) as RunMode[]).map((m) => (
-              <div key={m} className="flex items-baseline justify-between rounded-[10px] bg-gray-900 px-3 py-2">
-                {RUN_MODES[m].name} <b className="figure text-lg">{g.best[m]}</b>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+        <div className="space-y-4">
+          <button className="card flex w-full items-center gap-4 text-left transition-colors hover:bg-gray-700" onClick={onAchievements}>
+            <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#ffe17a] to-[#d99a12] text-2xl shadow">🏆</span>
+            <span className="min-w-0 flex-1">
+              <span className="block font-display text-lg font-bold">Logros</span>
+              <span className="block text-sm text-gray-400">
+                {got.length} de {ACHIEVEMENTS.length} medallas
+              </span>
+              <span className="mt-1.5 flex gap-1 text-xl" aria-hidden="true">
+                {got.slice(0, 6).map((a) => (
+                  <span key={a.id}>{a.icon}</span>
+                ))}
+              </span>
+            </span>
+            <span className="text-gray-400">
+              <Icon name="arrow" />
+            </span>
+          </button>
 
-      <section>
-        <h2 className="text-xl">
-          Logros <span className="text-sm font-normal text-gray-400">({unlockedCount}/{ACHIEVEMENTS.length})</span>
-        </h2>
-        <div className="mt-3 grid grid-cols-2 gap-2 lg:grid-cols-3">
-          {ACHIEVEMENTS.map((a) => {
-            const at = g.unlocked.get(a.id)
-            const p = progress(a, g.stats)
-            return (
-              <div key={a.id} className={`flex flex-col gap-2 rounded-[14px] p-3 sm:flex-row sm:gap-3 ${at ? 'bg-gray-800 shadow-[var(--shadow-card)]' : 'bg-gray-800/50 text-gray-400'}`}>
-                <span className={`text-2xl ${at ? '' : 'opacity-30 grayscale'}`} aria-hidden="true">{a.icon}</span>
-                <div className="min-w-0 flex-1">
-                  <p className="font-semibold">{a.name}</p>
-                  <p className="text-sm">{a.description}</p>
-                  {at ? (
-                    <p className="text-sm text-ok">{new Date(at).toLocaleDateString('es-ES')}</p>
-                  ) : (
-                    <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-gray-700">
-                      <div className="h-full rounded-full bg-brand" style={{ width: `${Math.round(p * 100)}%` }} />
-                    </div>
-                  )}
+          <div className="card">
+            <h2 className="flex items-center gap-2 text-lg">
+              <span className="text-brand"><Icon name="target" size={20} /></span> Experiencia
+            </h2>
+            <div className="mt-2 grid grid-cols-3 gap-2 text-center">
+              <Stat label="Hoy" value={`${g.xp.today}/${g.goal}`} />
+              <Stat label="7 días" value={g.xp.week} />
+              <Stat label="Total" value={g.xp.total} />
+            </div>
+            <p className="mt-4 text-sm text-gray-400">Objetivo diario</p>
+            <div className="mt-1.5 flex flex-wrap gap-2" role="radiogroup" aria-label="Objetivo diario">
+              {GOALS.map((x) => (
+                <button key={x.xp} role="radio" aria-checked={g.goal === x.xp} className="chip" aria-pressed={g.goal === x.xp} onClick={() => setGoal(x.xp)}>
+                  {x.name} · {x.xp} XP
+                </button>
+              ))}
+            </div>
+            <h3 className="mt-4 font-semibold">Récords</h3>
+            <div className="mt-1 grid grid-cols-2 gap-2 text-sm">
+              {(Object.keys(RUN_MODES) as RunMode[]).map((m) => (
+                <div key={m} className="flex items-baseline justify-between rounded-[10px] bg-gray-900 px-3 py-2">
+                  {RUN_MODES[m].name} <b className="figure text-lg">{g.best[m]}</b>
                 </div>
-              </div>
-            )
-          })}
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 

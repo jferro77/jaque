@@ -11,6 +11,9 @@ import Icon from '../../ui/Icon'
 import { XP } from '../../lib/xp'
 import { award } from '../gamification/store'
 import type { DemoStep, GuessStep, Lesson, LessonStep, QuizStep } from '../../content/schema'
+import { CoachText, Feedback, PillarTile } from './visual'
+import { PILLAR_LOOK } from './look'
+import { buzz } from '../../lib/haptics'
 
 
 const PILLAR_NAMES: Record<string, string> = {
@@ -36,12 +39,12 @@ export function LessonList({ onOpen, level }: { onOpen: (id: string) => void; le
   const shown = pillar ? ofLevel.filter((l) => l.pillar === pillar) : ofLevel
   const doneCount = ofLevel.filter((l) => done.has(l.id)).length
   const pct = ofLevel.length ? Math.round((doneCount / ofLevel.length) * 100) : 0
+  const nextUp = ofLevel.find((l) => !done.has(l.id))
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="page-title">Lecciones</h1>
-          <p className="mt-1 text-gray-400">Explicaciones paso a paso, «adivina la jugada» y ejercicios sobre el tablero.</p>
         </div>
         <div className="min-w-[220px] flex-1 sm:max-w-xs">
           <div className="flex justify-between text-sm">
@@ -80,22 +83,45 @@ export function LessonList({ onOpen, level }: { onOpen: (id: string) => void; le
           </button>
         ))}
       </div>
+      {nextUp && !pillar && (
+        <button
+          className={`relative flex w-full items-center gap-4 overflow-hidden rounded-[20px] bg-gradient-to-br ${(PILLAR_LOOK[nextUp.pillar] ?? PILLAR_LOOK.TAC).grad} p-5 text-left text-white shadow-lg transition-transform active:scale-[0.99]`}
+          onClick={() => onOpen(nextUp.id)}
+        >
+          <span className="pointer-events-none absolute -right-6 -top-8 text-[130px] opacity-20" aria-hidden="true">
+            {(PILLAR_LOOK[nextUp.pillar] ?? PILLAR_LOOK.TAC).emoji}
+          </span>
+          <span className="relative min-w-0 flex-1">
+            <span className="block text-sm font-bold uppercase tracking-wide text-white/85">Tu siguiente lección</span>
+            <span className="mt-0.5 block font-display text-2xl font-extrabold leading-tight">{nextUp.title}</span>
+            <span className="mt-1 block text-sm text-white/85">{PILLAR_NAMES[nextUp.pillar]} · +{XP.lesson} XP</span>
+          </span>
+          <span className="relative grid h-14 w-14 shrink-0 place-items-center rounded-full bg-white text-gray-900 shadow-lg">
+            <Icon name="play" size={26} />
+          </span>
+        </button>
+      )}
       <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-        {shown.map((l, i) => {
+        {shown.map((l) => {
           const isDone = done.has(l.id)
           return (
             <li key={l.id}>
-              <button className="card group flex h-full w-full gap-3 text-left transition-colors hover:bg-gray-700" onClick={() => onOpen(l.id)}>
-                <span
-                  className={`figure mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full text-sm ${isDone ? 'bg-ok text-gray-900' : 'bg-brand-soft text-brand-strong'}`}
-                  aria-label={isDone ? 'Completada' : undefined}
-                >
-                  {isDone ? <Icon name="check" size={16} /> : i + 1}
+              <button
+                className={`card group relative flex h-full w-full items-center gap-3.5 text-left transition-[background-color,transform] hover:bg-gray-700 active:scale-[0.98] ${l.id === nextUp?.id ? 'ring-2 ring-brand' : ''}`}
+                onClick={() => onOpen(l.id)}
+              >
+                <span className="relative">
+                  <PillarTile pillar={l.pillar} size={52} />
+                  {isDone && (
+                    <span className="absolute -bottom-1 -right-1 grid h-6 w-6 place-items-center rounded-full bg-ok text-gray-900 ring-2 ring-gray-800" aria-label="Completada">
+                      <Icon name="check" size={14} />
+                    </span>
+                  )}
                 </span>
-                <span className="min-w-0">
-                  <span className="block text-sm text-gray-400">{PILLAR_NAMES[l.pillar]}</span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-xs font-bold uppercase tracking-wide text-gray-400">{PILLAR_NAMES[l.pillar]}</span>
                   <span className="block font-semibold leading-snug">{l.title}</span>
-                  <span className="mt-1 block text-sm text-gray-300">{l.summary}</span>
+                  <span className="mt-0.5 line-clamp-2 block text-sm text-gray-400">{l.summary}</span>
                 </span>
               </button>
             </li>
@@ -133,6 +159,7 @@ export default function LessonViewer({ lessonId, ...props }: ViewerProps & { les
 
 function LessonPlayer({ lesson, onExit, onPractice }: ViewerProps & { lesson: Lesson }) {
   const [i, setI] = useState(0)
+  const [started, setStarted] = useState(false)
   const [stepDone, setStepDone] = useState(false)
   const finished = lesson ? i >= lesson.steps.length : false
   const awarded = useRef(new Set<string>())
@@ -141,6 +168,7 @@ function LessonPlayer({ lesson, onExit, onPractice }: ViewerProps & { lesson: Le
     if (!lesson) return
     db.lessons.get(lesson.id).then((p) => {
       if (p && !p.completedAt && p.step < lesson.steps.length) setI(p.step)
+      if (p && !p.completedAt && p.step > 0) setStarted(true)
     })
   }, [lesson])
 
@@ -180,42 +208,67 @@ function LessonPlayer({ lesson, onExit, onPractice }: ViewerProps & { lesson: Le
           {Math.min(i + 1, lesson.steps.length)}/{lesson.steps.length}
         </span>
       </div>
-      <div
-        className="h-2 w-full overflow-hidden rounded-full bg-gray-700"
-        role="progressbar"
-        aria-label="Progreso de la lección"
-        aria-valuemin={0}
-        aria-valuemax={lesson.steps.length}
-        aria-valuenow={Math.min(i, lesson.steps.length)}
-      >
-        <div
-          className="h-full rounded-full bg-brand transition-[width] duration-500"
-          style={{ width: `${(Math.min(i, lesson.steps.length) / lesson.steps.length) * 100}%` }}
-        />
+      <div className="flex gap-1" role="progressbar" aria-label="Progreso de la lección" aria-valuemin={0} aria-valuemax={lesson.steps.length} aria-valuenow={Math.min(i, lesson.steps.length)}>
+        {lesson.steps.map((_, k) => (
+          <span key={k} className={`h-2.5 flex-1 rounded-full transition-colors duration-500 ${k < i ? 'bg-ok' : k === i && started ? 'bg-brand' : 'bg-gray-700'}`} />
+        ))}
       </div>
 
-      {finished ? (
-        <div className="card animate-pop space-y-3">
-          <p className="flex items-center gap-3 font-display text-2xl font-extrabold">
-            <span className="grid h-11 w-11 place-items-center rounded-full bg-ok text-gray-900">
-              <Icon name="check" size={24} />
-            </span>
-            ¡Lección completada!
-          </p>
-          <p className="text-gray-400">Lo que te llevas:</p>
-          <ul className="list-inside list-disc text-gray-300">
+      {!started && !finished ? (
+        <div className="card animate-pop space-y-5 text-center">
+          <div className="mx-auto w-fit">
+            <PillarTile pillar={lesson.pillar} size={76} />
+          </div>
+          <div>
+            <p className="text-gray-300">{lesson.summary}</p>
+          </div>
+          <div className="flex justify-center gap-3 text-sm font-semibold">
+            <span className="rounded-full bg-gray-900 px-3 py-1.5">♟ {lesson.steps.length} pasos</span>
+            <span className="rounded-full bg-gray-900 px-3 py-1.5">⭐ +{XP.lesson} XP</span>
+          </div>
+          <button className="btn btn-primary min-h-13 w-full max-w-md rounded-full text-lg" onClick={() => setStarted(true)}>
+            Empezar
+          </button>
+          <p className="pt-1 text-sm font-bold uppercase tracking-wide text-gray-400">Lo que aprenderás</p>
+          <ul className="mx-auto grid max-w-md gap-2 text-left">
             {lesson.objectives.map((o) => (
-              <li key={o}>{o}</li>
+              <li key={o} className={`flex items-start gap-3 rounded-[14px] p-2.5 text-sm ${(PILLAR_LOOK[lesson.pillar] ?? PILLAR_LOOK.TAC).soft}`}>
+                <span className="mt-0.5 text-brand">
+                  <Icon name="target" size={18} />
+                </span>
+                <span>{o}</span>
+              </li>
             ))}
           </ul>
-          <div className="flex flex-wrap gap-2">
+        </div>
+      ) : finished ? (
+        <div className="card animate-pop space-y-5 text-center">
+          <div className="relative mx-auto grid h-24 w-24 place-items-center">
+            <span className="success-burst !top-2" aria-hidden="true" />
+            <span className="success-check grid h-24 w-24 place-items-center rounded-full bg-gradient-to-br from-[#ffe17a] to-[#d99a12] text-5xl shadow-lg">🏆</span>
+          </div>
+          <div>
+            <p className="font-display text-3xl font-extrabold">¡Lección completada!</p>
+            <p className="mt-1 inline-block rounded-full bg-[#ffd25c]/20 px-3 py-1 font-bold text-[#ffd25c]">+{XP.lesson} XP</p>
+          </div>
+          <ul className="mx-auto grid max-w-md gap-2 text-left">
+            {lesson.objectives.map((o, k) => (
+              <li key={o} className="flex animate-rise items-start gap-3 rounded-[14px] bg-ok-soft p-3" style={{ animationDelay: `${300 + k * 120}ms` }}>
+                <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-ok text-gray-900">
+                  <Icon name="check" size={14} />
+                </span>
+                <span>{o}</span>
+              </li>
+            ))}
+          </ul>
+          <div className="flex flex-col items-center gap-2">
             {lesson.puzzleThemes?.[0] && (
-              <button className="btn btn-primary" onClick={() => onPractice(lesson.puzzleThemes![0])}>
+              <button className="btn btn-primary min-h-12 w-full max-w-md rounded-full text-base" onClick={() => onPractice(lesson.puzzleThemes![0])}>
                 Practicar: {themeName(lesson.puzzleThemes[0])}
               </button>
             )}
-            <button className="btn" onClick={() => setI(0)}>
-              Repetir
+            <button className="btn btn-ghost" onClick={() => (setI(0), setStarted(true))}>
+              Repetir la lección
             </button>
           </div>
         </div>
@@ -226,15 +279,15 @@ function LessonPlayer({ lesson, onExit, onPractice }: ViewerProps & { lesson: Le
           onDone={() => setStepDone(true)}
           footer={
             <div className="flex gap-2 pt-1">
-              <button className="btn" disabled={i === 0} onClick={() => (setI(i - 1), setStepDone(false))}>
-                Atrás
+              <button className="btn min-h-12 px-4" disabled={i === 0} onClick={() => (setI(i - 1), setStepDone(false))} aria-label="Paso anterior">
+                <Icon name="back" size={18} />
               </button>
               <button
-                className="btn btn-primary"
-                disabled={!stepDone && step.type !== 'explain'}
+                className={`btn btn-primary min-h-12 flex-1 rounded-full text-base ${stepDone ? 'animate-pop' : ''}`}
+                disabled={!stepDone}
                 onClick={() => (setI(i + 1), setStepDone(false))}
               >
-                Continuar
+                {i === lesson.steps.length - 1 ? 'Terminar' : 'Continuar'}
               </button>
             </div>
           }
@@ -251,8 +304,7 @@ function StepView({ step, onDone, footer }: { step: LessonStep; onDone: () => vo
         <Layout
           board={<Board fen={step.fen} orientation={step.orientation} arrows={step.arrows} highlights={step.highlights} />}
         >
-          <p className="whitespace-pre-line text-[17px] leading-relaxed">{step.text}</p>
-          {footer}
+          <ExplainText text={step.text} onDone={onDone} footer={footer} />
         </Layout>
       )
     case 'demo':
@@ -262,6 +314,23 @@ function StepView({ step, onDone, footer }: { step: LessonStep; onDone: () => vo
     case 'quiz':
       return <Quiz step={step} onDone={onDone} footer={footer} />
   }
+}
+
+/** Explicación a bocadillos: los botones de paso salen cuando ya se ha leído todo (un solo botón cada vez). */
+function ExplainText({ text, onDone, footer }: { text: string; onDone: () => void; footer: React.ReactNode }) {
+  const [all, setAll] = useState(false)
+  return (
+    <>
+      <CoachText
+        text={text}
+        onAllShown={() => {
+          setAll(true)
+          onDone()
+        }}
+      />
+      {all && footer}
+    </>
+  )
 }
 
 function Layout({ board, children }: { board?: React.ReactNode; children: React.ReactNode }) {
@@ -301,20 +370,20 @@ function Demo({ step, onDone, footer }: { step: DemoStep; onDone: () => void; fo
         />
       }
     >
-      <p className="whitespace-pre-line">{step.text}</p>
-      <p className="font-mono text-gray-300">
+      <CoachText text={step.text} />
+      <p className="rounded-[12px] bg-gray-900 px-3 py-2 font-mono text-gray-300">
         {positions
           .slice(1, n + 1)
           .map((p, k) => (k % 2 === 0 ? `${k / 2 + 1}. ` : '') + sanToSpanish(p.san))
           .join(' ') || '—'}
       </p>
-      {note && <p className="card text-gray-200">{note}</p>}
+      {note && <p key={n} className="animate-rise rounded-[16px] border-l-4 border-[#ffd25c] bg-gray-800 p-3 text-gray-100">💡 {note}</p>}
       <div className="flex gap-2">
-        <button className="btn" disabled={n === 0} onClick={() => setN(n - 1)}>
-          ◀
+        <button className="btn min-h-11" disabled={n === 0} onClick={() => setN(n - 1)} aria-label="Jugada anterior">
+          <Icon name="back" size={18} />
         </button>
-        <button className="btn" disabled={n === step.moves.length} onClick={() => setN(n + 1)}>
-          ▶ Siguiente jugada
+        <button className={`btn min-h-11 flex-1 ${n < step.moves.length ? 'btn-primary' : ''}`} disabled={n === step.moves.length} onClick={() => setN(n + 1)}>
+          <Icon name="play" size={16} /> {n === 0 ? 'Ver la primera jugada' : n < step.moves.length ? 'Siguiente jugada' : 'Fin de la secuencia'}
         </button>
       </div>
       {footer}
@@ -328,7 +397,7 @@ function Guess({ step, onDone, footer }: { step: GuessStep; onDone: () => void; 
   const [lastMove, setLastMove] = useState<string>()
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null)
   const [hint, setHint] = useState(false)
-  const [, setTick] = useState(0)
+  const [tick, setTick] = useState(0)
   const solved = ply >= step.solution.length
   const user = sideOf(step.fen)
 
@@ -375,6 +444,7 @@ function Guess({ step, onDone, footer }: { step: GuessStep; onDone: () => void; 
     setPly(p)
     if (p >= step.solution.length) {
       setMsg({ ok: true, text: step.success })
+      buzz()
       onDone()
     } else setMsg({ ok: true, text: '¡Bien! Sigue.' })
   }
@@ -394,15 +464,16 @@ function Guess({ step, onDone, footer }: { step: GuessStep; onDone: () => void; 
         />
       }
     >
-      <p className="whitespace-pre-line">{step.text}</p>
-      {msg && <p className={msg.ok ? 'text-green-400' : 'text-red-300'}>{msg.text}</p>}
+      <CoachText text={step.text} tone="question" />
+      {!msg && !solved && <p className="text-center text-sm font-semibold text-gray-400">👆 Haz tu jugada en el tablero</p>}
+      {msg && <Feedback key={`${ply}:${tick}:${msg.ok}`} ok={msg.ok} text={msg.text} />}
       {!solved && step.hint && (
         <div>
           {hint ? (
-            <p className="text-yellow-200">{step.hint}</p>
+            <p className="animate-rise rounded-[16px] bg-[#ffd25c]/15 p-3 text-gray-100">💡 {step.hint}</p>
           ) : (
-            <button className="btn" onClick={() => setHint(true)}>
-              Pista
+            <button className="btn btn-ghost" onClick={() => setHint(true)}>
+              💡 Pista
             </button>
           )}
         </div>
@@ -423,29 +494,42 @@ function Quiz({ step, onDone, footer }: { step: QuizStep; onDone: () => void; fo
         ) : undefined
       }
     >
-      <p className="whitespace-pre-line font-medium">{step.text}</p>
+      <CoachText text={step.text} tone="question" />
       <div className="space-y-2">
-        {step.options.map((o, k) => (
-          <button
-            key={k}
-            disabled={right}
-            className={`w-full rounded-lg p-3 text-left ${
-              picked === k ? (right ? 'bg-green-700' : 'bg-red-800') : 'bg-gray-800 hover:bg-gray-700'
-            }`}
-            onClick={() => {
-              setPicked(k)
-              if (k === step.answer) onDone()
-            }}
-          >
-            {o}
-          </button>
-        ))}
+        {step.options.map((o, k) => {
+          const state = picked === k ? (right ? 'ok' : 'bad') : right && k === step.answer ? 'ok' : 'idle'
+          return (
+            <button
+              key={k}
+              disabled={right}
+              className={`flex w-full items-center gap-3 rounded-[16px] border-2 p-3 text-left font-medium transition-[background-color,border-color,transform] active:scale-[0.98] ${
+                state === 'ok'
+                  ? 'animate-pop border-ok bg-ok-soft'
+                  : state === 'bad'
+                    ? 'shake border-coral bg-coral-soft'
+                    : 'border-gray-700 bg-gray-800 hover:border-brand'
+              }`}
+              onClick={() => {
+                setPicked(k)
+                if (k === step.answer) {
+                  buzz()
+                  onDone()
+                }
+              }}
+            >
+              <span
+                className={`grid h-8 w-8 shrink-0 place-items-center rounded-[10px] text-sm font-black ${
+                  state === 'ok' ? 'bg-ok text-gray-900' : state === 'bad' ? 'bg-coral text-gray-900' : 'bg-gray-900 text-gray-300'
+                }`}
+              >
+                {state === 'ok' ? '✓' : state === 'bad' ? '✕' : 'ABCDEF'[k]}
+              </span>
+              {o}
+            </button>
+          )
+        })}
       </div>
-      {picked !== null && (
-        <p className={right ? 'text-green-400' : 'text-red-300'}>
-          {right ? step.explanation : 'No es correcto. Piénsalo otra vez.'}
-        </p>
-      )}
+      {picked !== null && <Feedback key={picked} ok={right} text={right ? step.explanation : 'No es correcto. Piénsalo otra vez.'} />}
       {footer}
     </Layout>
   )

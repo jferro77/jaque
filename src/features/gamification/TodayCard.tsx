@@ -1,6 +1,8 @@
 import { MAX_FREEZES } from '../../lib/streak'
 import { useGami } from './store'
+import { useIgnite } from './useIgnite'
 import Icon from '../../ui/Icon'
+import Flame from '../../ui/Flame'
 
 export interface GamiNav {
   onDaily: () => void
@@ -11,6 +13,7 @@ export interface GamiNav {
 /** Cabecera: racha y XP de hoy. */
 export function HeaderBadge({ onClick }: { onClick: () => void }) {
   const g = useGami()
+  const igniting = useIgnite()
   if (!g) return null
   const pct = Math.min(100, Math.round((g.xp.today / g.goal) * 100))
   return (
@@ -19,9 +22,11 @@ export function HeaderBadge({ onClick }: { onClick: () => void }) {
       onClick={onClick}
       aria-label={`Racha de ${g.streak.current} ${g.streak.current === 1 ? 'día' : 'días'}; ${g.xp.today} de ${g.goal} XP hoy. Ver tu progreso`}
     >
-      <span className={`flex items-center gap-1 ${g.streak.activeToday ? 'text-coral' : 'text-gray-400'}`}>
-        <Icon name="flame" size={18} />
-        <span className="tabular-nums">{g.streak.current}</span>
+      <span className={`flex items-center gap-1 text-base font-extrabold ${g.streak.activeToday ? 'text-[#ff7a2e]' : 'text-gray-400'}`}>
+        <Flame size={22} lit={g.streak.activeToday} igniting={igniting} />
+        <span key={igniting ? 'up' : 'still'} className={`tabular-nums ${igniting ? 'count-bump' : ''}`}>
+          {g.streak.current}
+        </span>
       </span>
       <span className="flex items-center gap-1.5">
         <span className="h-1.5 w-12 overflow-hidden rounded-full bg-gray-700">
@@ -38,6 +43,7 @@ export function HeaderBadge({ onClick }: { onClick: () => void }) {
 /** Inicio: racha, objetivo diario, puzzle del día y modos de juego. */
 export default function TodayCard({ nav }: { nav: GamiNav }) {
   const g = useGami()
+  const igniting = useIgnite()
   if (!g) return <section className="h-[188px] animate-pulse rounded-[20px] bg-brand-field" aria-busy="true" />
   const pct = Math.min(100, Math.round((g.xp.today / g.goal) * 100))
   const s = g.streak
@@ -48,17 +54,19 @@ export default function TodayCard({ nav }: { nav: GamiNav }) {
       aria-label="Hoy"
       className="grid gap-5 overflow-hidden rounded-[20px] bg-brand-field p-5 text-white sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:p-6"
     >
-      <div className="flex items-center gap-4 sm:gap-5">
+      <div className="flex items-center justify-between gap-3 sm:justify-start sm:gap-5">
         <button className="flex items-center gap-3 rounded-[12px] text-left" onClick={nav.onProgress} aria-label={`Racha: ${s.current} ${s.current === 1 ? 'día' : 'días'}. Ver progreso`}>
-          <span className={`grid h-14 w-14 shrink-0 place-items-center rounded-full ${s.activeToday ? 'bg-[#ff6a4a] text-white' : 'bg-white/12 text-white/70'}`}>
-            <Icon name="flame" size={30} />
+          <span className={`grid h-14 w-14 shrink-0 place-items-center rounded-full ${s.activeToday ? 'bg-white/15' : 'bg-white/8'}`}>
+            <Flame size={40} lit={s.activeToday} igniting={igniting} />
           </span>
           <span>
-            <span className="figure block text-[40px] leading-none">{s.current}</span>
+            <span key={igniting ? 'up' : 'still'} className={`figure block text-[40px] leading-none ${igniting ? 'count-bump' : ''}`}>
+              {s.current}
+            </span>
             <span className="block whitespace-nowrap text-sm text-white/80">{s.current === 1 ? 'día de racha' : 'días de racha'}</span>
           </span>
         </button>
-        <div className="h-14 w-px bg-white/20" />
+        <div className="hidden h-14 w-px bg-white/20 min-[400px]:block" />
         <button className="flex items-center gap-3 rounded-[12px] text-left" onClick={nav.onProgress} aria-label={`Objetivo diario: ${g.xp.today} de ${g.goal} XP`}>
           <svg width="64" height="64" viewBox="0 0 80 80" className="-rotate-90" aria-hidden="true">
             <circle cx="40" cy="40" r={R} fill="none" stroke="rgb(255 255 255 / 0.18)" strokeWidth="9" />

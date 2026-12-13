@@ -658,3 +658,16 @@ Pendiente:
 - **Play en la revisión**: botón «▶ Play» que avanza la partida sola (1,3 s por jugada) y se para en las jugadas
   brillantes, grandes, errores, oportunidades perdidas, errores graves y momentos clave, con vibración corta y el
   aviso «Momento importante» en la ficha; Play otra vez sigue. Cualquier navegación manual lo pausa.
+
+## Revisión crítica 2 — fallos graves (2026-12-13)
+- Puzzles: 40 temas traducidos y etiquetas internas de Lichess ocultas (`META_THEMES`, test que cubre todo `index.json`);
+  «Solución:» escribe las jugadas (`solutionText`); ver la solución sin intentarlo no da XP ni racha (también en errores).
+- Rating de puzzles inicial sembrado con Lichess/Chess.com, partidas, test o nivel elegido (`seedPuzzleRating`, RD 150);
+  solo para quien aún no ha hecho puzzles.
+- Aperturas en español (`lib/openingNames.ts`, con tests): búsqueda en español e inglés con la familia primero, aviso sin
+  resultados, color automático, botón «Elegir repertorio»; nombres en partidas, revisión, rival e informe.
+- Lecciones «guess»: al fallar se puede reintentar (pista al 2.º fallo, solución con flecha al 3.º). N4-TAC-01 corregida.
+- Teoría: tras el libro, las jugadas sólidas de las 6 primeras jugadas siguen siendo teoría (las partidas ya analizadas
+  hay que reanalizarlas para verlo).
+- Android: splash melocotón, fondo de la WebView oscuro; manifest con el color oscuro.
+Pendiente: recompilar el APK (necesita JDK 21); fusionar las ramas de las sesiones de fallos importantes y pequeños.

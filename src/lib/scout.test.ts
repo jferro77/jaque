@@ -22,8 +22,8 @@ describe('scoutReport', () => {
 
   it('aperturas por color con su puntuación', () => {
     expect(r.games).toBe(6)
-    expect(r.white[0]).toEqual({ name: 'Italian Game', games: 2, score: 75 })
-    expect(r.black.map((o) => o.name)).toEqual(['Caro-Kann Defense', 'Indian Defense'])
+    expect(r.white[0]).toEqual({ name: 'Apertura Italiana', games: 2, score: 75 })
+    expect(r.black.map((o) => o.name)).toEqual(['Defensa Caro-Kann', 'Defensa India'])
   })
 
   it('primeras jugadas y respuestas a 1.e4 / 1.d4', () => {

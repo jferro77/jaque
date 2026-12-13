@@ -60,11 +60,12 @@ export default function MistakeTrainer({ gameId, onOpenGame }: { gameId?: string
     load().then((l) => start(l[0]))
   }, [load, start])
 
-  async function finish(correct: boolean) {
+  /** `gaveUp`: ver la solución sin intentarlo; va al repaso pero no da XP ni racha. */
+  async function finish(correct: boolean, gaveUp = false) {
     if (!p) return
     const grade = correct ? gradeFromResult({ correct, hinted: hint, ms: Date.now() - started }) : Rating.Again
     await gradeCard('mistake', `mistake:${p.id}`, p.id, grade)
-    award('mistake', correct ? XP.mistakeSolved : XP.mistakeFailed, `${p.id}:${correct ? 'ok' : 'ko'}`)
+    award('mistake', gaveUp ? 0 : correct ? XP.mistakeSolved : XP.mistakeFailed, `${p.id}:${correct ? 'ok' : 'ko'}`)
   }
 
   async function onMove(uci: string) {
@@ -155,8 +156,8 @@ export default function MistakeTrainer({ gameId, onOpenGame }: { gameId?: string
                 className="btn"
                 onClick={() => {
                   setStatus('failed')
-                  setMsg('Solución:')
-                  finish(false)
+                  setMsg('Esta era la solución:')
+                  finish(false, true)
                 }}
               >
                 Ver solución

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { LinkedAccount } from './db'
 import { DEFAULT_GLICKO } from './glicko'
-import { estimateStrength, strengthHistory, trimmedMean } from './strength'
+import { CHESSCOM_TACTICS_OFFSET, estimateStrength, SEED_RD, seedPuzzleRating, strengthHistory, trimmedMean } from './strength'
 
 const chesscom = (rating: number, games: number): LinkedAccount => ({ id: 'chesscom', username: 'yo', ratings: { rapid: { rating, games } }, updatedAt: 0 })
 const lichess = (rating: number, games: number): LinkedAccount => ({ id: 'lichess', username: 'yo', ratings: { blitz: { rating, games } }, updatedAt: 0 })
@@ -61,5 +61,31 @@ describe('strengthHistory', () => {
       { at: 3, rating: 1130, games: 3 },
       { at: 4, rating: 1330, games: 3 },
     ])
+  })
+})
+
+describe('seedPuzzleRating', () => {
+  const base = { links: [], puzzleOffset: 200 }
+  it('usa el rating de puzzles de Lichess antes que nada', () => {
+    const s = seedPuzzleRating({
+      ...base,
+      links: [
+        { id: 'chesscom', ratings: { puzzle: { rating: 2096 } } },
+        { id: 'lichess', ratings: { puzzle: { rating: 1850 } } },
+      ],
+      gamesRating: 1900,
+    })
+    expect(s).toEqual({ rating: 1850, rd: SEED_RD, vol: 0.06 })
+  })
+  it('rebaja la táctica de Chess.com', () => {
+    expect(seedPuzzleRating({ ...base, links: [{ id: 'chesscom', ratings: { puzzle: { rating: 2096 } } }] })?.rating).toBe(2096 - CHESSCOM_TACTICS_OFFSET)
+  })
+  it('sin puzzles externos usa las partidas, el test o el nivel elegido', () => {
+    expect(seedPuzzleRating({ ...base, gamesRating: 1880 })?.rating).toBe(2080)
+    expect(seedPuzzleRating({ ...base, placementRating: 1000 })?.rating).toBe(1200)
+    expect(seedPuzzleRating({ ...base, levelRange: { min: 2000, max: Infinity } })?.rating).toBe(2400)
+  })
+  it('sin datos devuelve null', () => {
+    expect(seedPuzzleRating(base)).toBeNull()
   })
 })

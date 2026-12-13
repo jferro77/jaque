@@ -398,7 +398,11 @@ function Guess({ step, onDone, footer }: { step: GuessStep; onDone: () => void; 
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null)
   const [hint, setHint] = useState(false)
   const [tick, setTick] = useState(0)
+  /** Fallos en este paso: al 2.º sale la pista y al 3.º la solución (con flecha en el tablero). */
+  const [wrong, setWrong] = useState(0)
   const solved = ply >= step.solution.length
+  const revealed = wrong >= 3
+  const success = (wrong > 0 ? 'Ahora sí. ' : '') + step.success
   const user = sideOf(step.fen)
 
   function onMove(uci: string) {
@@ -422,12 +426,23 @@ function Guess({ step, onDone, footer }: { step: GuessStep; onDone: () => void; 
       setFen(alt)
       setLastMove(uci)
       setPly(step.solution.length)
-      setMsg({ ok: true, text: step.success })
+      setMsg({ ok: true, text: success })
       onDone()
       return
     }
     if (uci !== expected) {
-      setMsg({ ok: false, text: step.failure ?? 'No es la jugada. Vuelve a intentarlo.' })
+      const n = wrong + 1
+      setWrong(n)
+      if (n === 2 && step.hint) setHint(true)
+      setMsg({
+        ok: false,
+        text:
+          n >= 3
+            ? (step.failure ?? 'Mira la flecha: esa es la jugada. Hazla en el tablero.')
+            : n === 2 && step.hint
+              ? 'Tampoco. Te dejo una pista.'
+              : 'No es la jugada que buscamos aquí. Piensa en la idea de la lección e inténtalo otra vez.',
+      })
       setTick((t) => t + 1)
       return
     }
@@ -443,13 +458,14 @@ function Guess({ step, onDone, footer }: { step: GuessStep; onDone: () => void; 
     setLastMove(last)
     setPly(p)
     if (p >= step.solution.length) {
-      setMsg({ ok: true, text: step.success })
+      setMsg({ ok: true, text: success })
       buzz()
       onDone()
     } else setMsg({ ok: true, text: '¡Bien! Sigue.' })
   }
 
-  const hintSquare = hint && !solved ? [moveToUci(new Chess(fen).move(step.solution[ply])).slice(0, 2)] : undefined
+  const expectedUci = !solved ? moveToUci(new Chess(fen).move(step.solution[ply])) : undefined
+  const hintSquare = hint && expectedUci ? [expectedUci.slice(0, 2)] : undefined
   return (
     <Layout
       board={
@@ -458,7 +474,7 @@ function Guess({ step, onDone, footer }: { step: GuessStep; onDone: () => void; 
           orientation={step.orientation ?? user}
           movable={solved ? 'none' : user}
           lastMove={lastMove}
-          arrows={ply === 0 ? step.arrows : undefined}
+          arrows={revealed && expectedUci ? [expectedUci] : ply === 0 ? step.arrows : undefined}
           highlights={hintSquare ?? (ply === 0 ? step.highlights : undefined)}
           onMove={onMove}
         />

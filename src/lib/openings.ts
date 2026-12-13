@@ -1,5 +1,6 @@
 import { Chess } from 'chess.js'
 import { playUci, type Color } from './chess.ts'
+import { openingNameEs } from './openingNames.ts'
 
 /** Tupla tal como está en public/data/openings.json */
 export type OpeningTuple = [eco: string, name: string, pgn: string, uci: string, epd: string]
@@ -21,17 +22,27 @@ const norm = (s: string) =>
     .replace(/[̀-ͯ]/g, '')
     .toLowerCase()
 
-/** Busca por nombre o ECO; todas las palabras deben aparecer. Prioriza líneas cortas. */
+/**
+ * Busca por nombre (en español o en inglés) o ECO; todas las palabras deben aparecer.
+ * Primero las aperturas cuyo nombre empieza por lo buscado (la familia), luego las líneas más cortas.
+ */
 export function searchOpenings(list: Opening[], query: string, limit = 30): Opening[] {
   const words = norm(query).split(/\s+/).filter(Boolean)
   if (!words.length) return []
+  const q = words.join(' ')
   return list
-    .filter((o) => {
-      const hay = norm(`${o.eco} ${o.name}`)
-      return words.every((w) => hay.includes(w))
+    .map((o) => {
+      const es = norm(openingNameEs(o.name))
+      const en = norm(o.name)
+      const hay = `${norm(o.eco)} ${en} ${es}`
+      if (!words.every((w) => hay.includes(w))) return null
+      const starts = es.startsWith(q) || en.startsWith(q) || norm(o.eco).startsWith(q) || es.split(': ')[0].includes(q) || en.split(':')[0].includes(q)
+      return { o, rank: starts ? 0 : 1 }
     })
-    .sort((a, b) => a.uci.length - b.uci.length)
+    .filter((x): x is { o: Opening; rank: number } => x !== null)
+    .sort((a, b) => a.rank - b.rank || a.o.uci.length - b.o.uci.length)
     .slice(0, limit)
+    .map((x) => x.o)
 }
 
 /** Apertura cuyo prefijo UCI es el más largo contenido en `played`. */

@@ -1,5 +1,6 @@
 import type { ImportedGame, MistakePuzzle } from './types.ts'
 import { ERROR_CLASSES, type GameReview, type MoveReview, type Phase } from './review.ts'
+import { openingNameEs } from './openingNames.ts'
 
 /**
  * Perfil de debilidades e informe a partir de las partidas revisadas del usuario
@@ -320,7 +321,7 @@ export function buildReport(list: ReviewedGame[]): Report {
     themes,
     openings: bucketize(all, (r) => {
       const f = openingFamily(r.game.opening)
-      return f ? [`${r.game.userColor}:${f}`, `${f} (${r.game.userColor === 'white' ? 'blancas' : 'negras'})`] : null
+      return f ? [`${r.game.userColor}:${f}`, `${openingNameEs(f)} (${r.game.userColor === 'white' ? 'blancas' : 'negras'})`] : null
     }),
     speeds: bucketize(all, (r) => (r.game.speed ? [r.game.speed, SPEED_NAMES[r.game.speed] ?? r.game.speed] : null)),
     hours: bucketize(all, (r) => hourBucket(r.game.playedAt)).sort((a, b) => a.key.localeCompare(b.key)),

@@ -16,7 +16,7 @@
     {
       "type": "explain",
       "fen": "1r6/1b3qk1/p1P3p1/3Npn1p/5p2/1Q6/PP3P1P/2R3K1 w - - 2 27",
-      "text": "Mira el alfil de b7. Lo defienden dos piezas a distancia: la torre de b8 por la columna y la dama de f7 por la séptima fila. La dama blanca de b3 ya lo ataca. Si una de esas defensas desaparece, el alfil cae. La casilla c7 está justo en medio de la línea f7–b7.",
+      "text": "Mira el alfil de b7. Lo defienden dos piezas a distancia: la torre de b8 por la columna y la dama de f7 por la séptima fila. Lo atacan la dama de b3 y el peón de c6. Capturarlo ya gana algo, pero hay una jugada más fuerte: la casilla c7 está justo en medio de la línea f7–b7.",
       "highlights": [
         "b7",
         "c7",
@@ -25,13 +25,14 @@
       ],
       "arrows": [
         "f7b7",
-        "b8b7"
+        "b8b7",
+        "b3b7"
       ]
     },
     {
       "type": "guess",
       "fen": "1r6/1b3qk1/p1P3p1/3Npn1p/5p2/1Q6/PP3P1P/2R3K1 w - - 2 27",
-      "text": "Juegas con blancas. Corta una de las defensas del alfil de b7 y, a la vez, crea una amenaza.",
+      "text": "Juegas con blancas. No te conformes con capturar: corta una de las defensas del alfil de b7 y, a la vez, crea una amenaza.",
       "solution": [
         "c7",
         "Re8",

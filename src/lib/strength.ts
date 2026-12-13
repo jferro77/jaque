@@ -134,3 +134,36 @@ export function strengthHistory(games: GamePerformance[], window = 10): Strength
   }
   return out
 }
+
+/** RD del rating de puzzles sembrado: sigue siendo provisional, pero sin saltos de ±150 por puzzle. */
+export const SEED_RD = 150
+/** La táctica de Chess.com guarda el máximo histórico y va algo inflada respecto a los puzzles de Lichess. */
+export const CHESSCOM_TACTICS_OFFSET = 150
+
+/**
+ * Rating inicial de puzzles para quien aún no ha hecho ninguno, con lo mejor que se sepa de él:
+ * su rating de puzzles de Lichess (mismos puzzles), el de táctica de Chess.com, su fuerza en partidas
+ * o el nivel del test/elegido (estos dos últimos + `puzzleOffset`, porque los puzzles puntúan más alto).
+ * Devuelve null si no hay nada mejor que el rating por defecto.
+ */
+export function seedPuzzleRating(input: {
+  links: { id: 'lichess' | 'chesscom'; ratings: Record<string, { rating: number }> }[]
+  gamesRating?: number | null
+  placementRating?: number | null
+  levelRange?: { min: number; max: number } | null
+  puzzleOffset: number
+}): { rating: number; rd: number; vol: number } | null {
+  const lichess = input.links.find((l) => l.id === 'lichess')?.ratings.puzzle?.rating
+  const chesscom = input.links.find((l) => l.id === 'chesscom')?.ratings.puzzle?.rating
+  let rating: number | undefined
+  if (lichess) rating = lichess
+  else if (chesscom) rating = chesscom - CHESSCOM_TACTICS_OFFSET
+  else if (input.gamesRating) rating = input.gamesRating + input.puzzleOffset
+  else if (input.placementRating) rating = input.placementRating + input.puzzleOffset
+  else if (input.levelRange) {
+    const max = Number.isFinite(input.levelRange.max) ? input.levelRange.max : input.levelRange.min + 400
+    rating = (input.levelRange.min + max) / 2 + input.puzzleOffset
+  }
+  if (rating === undefined) return null
+  return { rating: Math.round(Math.max(400, Math.min(2800, rating))), rd: SEED_RD, vol: 0.06 }
+}

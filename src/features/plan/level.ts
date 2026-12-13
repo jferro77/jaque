@@ -1,7 +1,8 @@
 import { db, getProfile, getSetting } from '../../lib/db'
 import { mySide } from '../../lib/highlights'
 import { LEVELS, levelForPuzzleRating } from '../../lib/levels'
-import { estimateStrength, type GamePerformance, type Strength } from '../../lib/strength'
+import { PUZZLE_OFFSET } from '../../lib/placement'
+import { estimateStrength, seedPuzzleRating, type GamePerformance, type Strength } from '../../lib/strength'
 
 export interface PlacementResult {
   rating: number
@@ -47,4 +48,28 @@ export const SOURCE_TEXT: Record<LevelSource, string> = {
   partidas: 'según tus partidas',
   test: 'según tu test de colocación',
   puzzles: 'según tu rating de puzzles',
+}
+
+/**
+ * Si aún no has hecho ningún puzzle, pone tu rating de puzzles de partida según lo que ya se sabe de
+ * ti (cuentas, partidas, test o nivel elegido) en vez de empezar todos en 1000.
+ */
+export async function seedPuzzleRatingIfNew(): Promise<void> {
+  const profile = await getProfile()
+  if (profile.updatedAt > 0 || (await db.puzzleAttempts.count()) > 0) return
+  const [links, strength, chosen, placement] = await Promise.all([
+    db.links.toArray(),
+    loadStrength(),
+    getSetting<number | null>('level', null),
+    getSetting<PlacementResult | null>('placement', null),
+  ])
+  const seed = seedPuzzleRating({
+    links,
+    gamesRating: strength?.fromGames ? strength.rating : null,
+    placementRating: placement?.rating ?? null,
+    levelRange: chosen ? (LEVELS.find((l) => l.id === chosen) ?? null) : null,
+    puzzleOffset: PUZZLE_OFFSET,
+  })
+  if (!seed) return
+  await db.profile.put({ id: 'me', puzzle: seed, updatedAt: Date.now() })
 }

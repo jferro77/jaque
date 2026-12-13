@@ -4,6 +4,7 @@ import type { ImportedGame } from '../../lib/db'
 import type { GameReview } from '../../lib/review'
 import MoveBadge from './MoveBadge'
 import { RESULT } from './result'
+import { openingNameEs } from '../../lib/openingNames'
 
 /** Fila de una partida: resultado bien visible, rival, ritmo, cuándo y la precisión si está analizada. */
 export default function GameRow({
@@ -40,7 +41,7 @@ export default function GameRow({
         </span>
         <span className="block truncate text-xs text-gray-400">
           {speedName(game.speed)} · {timeAgo(game.playedAt)} · {game.source === 'lichess' ? 'Lichess' : 'Chess.com'}
-          {game.opening ? ` · ${game.opening}` : ''}
+          {game.opening ? ` · ${openingNameEs(game.opening)}` : ''}
         </span>
       </span>
       <span className="flex shrink-0 items-center gap-2 text-sm">

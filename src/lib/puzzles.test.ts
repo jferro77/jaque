@@ -1,3 +1,4 @@
+import puzzleIndex from '../../public/data/puzzles/index.json'
 import { describe, expect, it } from 'vitest'
 import {
   bandFor,
@@ -5,6 +6,10 @@ import {
   parsePuzzle,
   puzzleStart,
   selectPuzzle,
+  solutionText,
+  visibleThemes,
+  META_THEMES,
+  THEME_NAMES,
   type PuzzleTuple,
 } from './puzzles'
 
@@ -18,6 +23,21 @@ const T: PuzzleTuple = [
 const p = parsePuzzle(T)
 
 describe('puzzles', () => {
+  it('escribe la solución en español con números de jugada', () => {
+    expect(solutionText(p)).toBe('22. Dxf7+ Rh8 23. Df8+ Txf8 24. Txf8#')
+    expect(solutionText(p, 3)).toBe('23. Df8+ Txf8 24. Txf8#')
+    expect(solutionText(p, 2)).toBe('22… Rh8 23. Df8+ Txf8 24. Txf8#')
+  })
+
+  it('todos los temas de la base tienen nombre en español o son internos', () => {
+    const missing = Object.keys(puzzleIndex.themes).filter((t) => !META_THEMES.has(t) && !THEME_NAMES[t])
+    expect(missing).toEqual([])
+  })
+
+  it('traduce los temas y oculta las etiquetas internas', () => {
+    expect(visibleThemes(p.themes)).toEqual(['Mate del pasillo', 'Mate', 'Mate en 3', 'Medio juego', 'Sacrificio'])
+  })
+
   it('parsea la tupla', () => {
     expect(p.moves).toHaveLength(6)
     expect(p.themes).toContain('mateIn3')

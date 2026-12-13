@@ -49,7 +49,10 @@ describe('revisión de partida', () => {
   const r = buildReview({ gameId: 'g', moves, evals, bookPlies: 2, result: '1-0' })
 
   it('marca teoría, mejor jugada y error grave con mate permitido', () => {
-    expect(r.moves.map((m) => m.cls)).toEqual(['book', 'book', 'best', 'best', 'best', 'blunder', 'best'])
+    // Tras el libro, las jugadas sólidas de la apertura siguen siendo teoría hasta el primer fallo.
+    expect(r.moves.map((m) => m.cls)).toEqual(['book', 'book', 'book', 'book', 'book', 'blunder', 'best'])
+    const noBook = buildReview({ gameId: 'g', moves, evals, bookPlies: 0, result: '1-0' })
+    expect(noBook.moves.map((m) => m.cls)).toEqual(['best', 'best', 'best', 'best', 'best', 'blunder', 'best'])
     const bl = r.moves[5]
     expect(bl.allowed).toContain('mate')
     expect(bl.allowed).toContain('mateIn1')

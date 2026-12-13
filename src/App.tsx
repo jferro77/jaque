@@ -358,7 +358,7 @@ export default function App() {
           />
         )}
         {view.name === 'repertoire' && <RepertoireChooser level={level} onDone={() => go({ name: 'home' })} />}
-        {view.name === 'openings' && <OpeningTrainer />}
+        {view.name === 'openings' && <OpeningTrainer onChooseRepertoire={() => go({ name: 'repertoire' })} />}
         {view.name === 'analysis' && <AnalysisPage />}
         {view.name === 'account' && <AccountPage />}
         {view.name === 'lessons' &&

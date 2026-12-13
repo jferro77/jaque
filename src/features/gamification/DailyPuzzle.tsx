@@ -1,22 +1,10 @@
 import { useEffect, useState } from 'react'
-import { Chess } from 'chess.js'
 import { dailyPuzzlePick } from '../../lib/dailyPuzzle'
-import { sanToSpanish } from '../../lib/openings'
-import { puzzleStart, themeName, type Puzzle } from '../../lib/puzzles'
+import { puzzleStart, solutionText, visibleThemes, type Puzzle } from '../../lib/puzzles'
 import { XP } from '../../lib/xp'
 import PuzzleSolver from '../puzzles/PuzzleSolver'
 import { loadBand, loadPuzzleIndex } from '../puzzles/data'
 import { award, useGami } from './store'
-
-function solutionSan(p: Puzzle): string {
-  const c = new Chess(p.fen)
-  const out: string[] = []
-  p.moves.forEach((m, i) => {
-    const mv = c.move({ from: m.slice(0, 2), to: m.slice(2, 4), promotion: m[4] })
-    if (i > 0) out.push(sanToSpanish(mv.san))
-  })
-  return out.join(' ')
-}
 
 /** Puzzle del día: el mismo para todos; un intento cuenta para la XP. */
 export default function DailyPuzzle() {
@@ -73,10 +61,10 @@ export default function DailyPuzzle() {
               {solved ? '¡Resuelto! Vuelve mañana para el siguiente.' : 'Hoy no salió. Mañana hay otro.'}
             </p>
             <p className="mt-1 text-sm text-gray-300">
-              Solución: <span className="font-mono">{solutionSan(puzzle)}</span>
+              Solución: <span className="font-mono">{solutionText(puzzle)}</span>
             </p>
             <p className="mt-1 text-sm text-gray-400">
-              Rating {puzzle.rating} · {puzzle.themes.map(themeName).join(', ')}
+              Rating {puzzle.rating} · {visibleThemes(puzzle.themes).join(', ')}
             </p>
             <button className="btn mt-2" onClick={() => setReplay((r) => r + 1)}>
               Repetir (sin XP)

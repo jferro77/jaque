@@ -14,6 +14,7 @@ import MoveBadge from './MoveBadge'
 import { REVIEWS_EVENT, runAnalysis, useQueue } from './analysisQueue'
 import { buzz } from '../../lib/haptics'
 import type { MoveClass } from '../../lib/review'
+import { openingNameEs } from '../../lib/openingNames'
 
 export interface ReviewNav {
   onBack: () => void
@@ -213,7 +214,7 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
             Estudiar a {userIsWhite ? game.black : game.white}
           </button>
           <span className="text-sm text-gray-400">
-            {new Date(game.playedAt).toLocaleDateString('es')} · {game.speed} · {game.opening ?? 'Apertura desconocida'} · {game.result}
+            {new Date(game.playedAt).toLocaleDateString('es')} · {game.speed} · {game.opening ? openingNameEs(game.opening) : 'Apertura desconocida'} · {game.result}
           </span>
         </div>
 

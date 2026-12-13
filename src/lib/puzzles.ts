@@ -1,5 +1,6 @@
 import { Chess } from 'chess.js'
 import { playUci, type Color } from './chess.ts'
+import { sanToSpanish } from './openings.ts'
 
 /** Tupla tal como está en public/data/puzzles/rXXXX.json */
 export type PuzzleTuple = [id: string, fen: string, moves: string, rating: number, themes: string]
@@ -76,6 +77,25 @@ export function puzzleStart(p: Puzzle): PuzzleStart {
   return { fen: chess.fen(), lastMove: p.moves[0], userColor: chess.turn() === 'w' ? 'white' : 'black' }
 }
 
+/**
+ * Solución escrita en notación española con números de jugada, desde la posición en la que
+ * empieza el usuario (sin la jugada previa del rival). Ej.: «27. c7 Te8 28. Dxb7».
+ */
+export function solutionText(p: Puzzle, fromPly = 1): string {
+  const c = new Chess(p.fen)
+  const out: string[] = []
+  p.moves.forEach((m, i) => {
+    const moveNo = c.moveNumber()
+    const white = c.turn() === 'w'
+    const mv = playUci(c, m)
+    if (!mv || i < fromPly) return
+    const san = sanToSpanish(mv.san)
+    if (white) out.push(`${moveNo}. ${san}`)
+    else out.push(out.length ? san : `${moveNo}… ${san}`)
+  })
+  return out.join(' ')
+}
+
 export type MoveVerdict = 'correct' | 'solved' | 'wrong'
 
 /**
@@ -125,6 +145,56 @@ export const THEME_NAMES: Record<string, string> = {
   capturingDefender: 'Eliminar al defensor',
   exposedKing: 'Rey expuesto',
   smotheredMate: 'Mate de la coz',
+  mateIn4: 'Mate en 4',
+  mateIn5: 'Mate en 5 o más',
+  discoveredCheck: 'Jaque a la descubierta',
+  queensideAttack: 'Ataque en el flanco de dama',
+  queenEndgame: 'Final de damas',
+  bishopEndgame: 'Final de alfiles',
+  knightEndgame: 'Final de caballos',
+  queenRookEndgame: 'Final de dama y torre',
+  attackingF2F7: 'Ataque a f2/f7',
+  collinearMove: 'Jugada en la misma línea',
+  enPassant: 'Captura al paso',
+  castling: 'Enroque',
+  underPromotion: 'Coronación menor',
+  operaMate: 'Mate de la Ópera',
+  pillsburysMate: 'Mate de Pillsbury',
+  epauletteMate: 'Mate de las charreteras',
+  cornerMate: 'Mate en la esquina',
+  swallowstailMate: 'Mate de la cola de golondrina',
+  hookMate: 'Mate del gancho',
+  killBoxMate: 'Mate de la caja',
+  arabianMate: 'Mate árabe',
+  morphysMate: 'Mate de Morphy',
+  triangleMate: 'Mate del triángulo',
+  blindSwineMate: 'Mate de los cerdos ciegos',
+  anastasiaMate: 'Mate de Anastasia',
+  dovetailMate: 'Mate de la paloma',
+  vukovicMate: 'Mate de Vuković',
+  balestraMate: 'Mate de la ballesta',
+  bodenMate: 'Mate de Boden',
+  doubleBishopMate: 'Mate de los dos alfiles',
 }
 
+/**
+ * Etiquetas de Lichess que no son temas de ajedrez (longitud, resultado u origen del puzzle):
+ * no se ofrecen como tema ni se enseñan al usuario.
+ */
+export const META_THEMES = new Set([
+  'short',
+  'long',
+  'veryLong',
+  'oneMove',
+  'crushing',
+  'advantage',
+  'equality',
+  'master',
+  'masterVsMaster',
+  'superGM',
+])
+
 export const themeName = (t: string) => THEME_NAMES[t] ?? t
+
+/** Temas que se enseñan al usuario (sin las etiquetas internas), ya traducidos. */
+export const visibleThemes = (themes: string[]) => themes.filter((t) => !META_THEMES.has(t)).map(themeName)

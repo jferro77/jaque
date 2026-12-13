@@ -376,6 +376,9 @@ export function explain(m: MoveReview, opening?: string): string {
   return parts.join(' ')
 }
 
+/** Hasta qué media jugada se alarga la teoría más allá del libro (jugada 6 de cada bando). */
+export const THEORY_EXTENSION_PLIES = 12
+
 const epd = (fen: string) => fen.split(' ').slice(0, 4).join(' ')
 
 /** Todas las posiciones (EPD) de las líneas del libro de aperturas, incluidas las intermedias. */
@@ -472,6 +475,7 @@ export function buildReview(input: ReviewInput, depth = 0, now = Date.now()): Ga
     const p = winProb(s)
     wpWhiteSeries.push(chess.turn() === 'w' ? p : 1 - p)
   }
+  let theoryRun = true
   for (let i = 0; i < input.moves.length; i++) {
     const fenBefore = chess.fen()
     const before = new Chess(fenBefore)
@@ -503,9 +507,15 @@ export function buildReview(input: ReviewInput, depth = 0, now = Date.now()): Ga
     wpWhiteSeries.push(wpWhite)
 
     let cls: MoveClass
-    if (i < input.bookPlies) cls = 'book'
+    // El libro (Lichess, ~3 900 líneas) no tiene todos los órdenes de jugadas: si la partida empezó en teoría,
+    // las primeras jugadas sólidas que siguen (sin perder nada según el motor) también cuentan como teoría.
+    if (i >= input.bookPlies && theoryRun && i < THEORY_EXTENSION_PLIES && input.bookPlies >= 2 && loss < 0.02 && !chess.isCheckmate()) {
+      cls = 'book'
+    } else if (i < input.bookPlies) cls = 'book'
     else if (idx === 0 || bestUci === null || chess.isCheckmate()) cls = 'best'
     else cls = classByLoss(loss)
+
+    if (cls !== 'book') theoryRun = false
 
     const allowed: string[] = []
     const missed: string[] = []

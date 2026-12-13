@@ -21,6 +21,7 @@ import {
 } from '../../lib/openings'
 import { gradeFromResult, Rating } from '../../lib/srs'
 import { REPERTOIRES } from '../../content/repertoires'
+import { openingNameEs } from '../../lib/openingNames'
 
 /** Idea de una línea que viene de un repertorio del curso (la nota de src/content/repertoires/). */
 function lineNote(line: RepertoireLine): string | undefined {
@@ -38,7 +39,7 @@ const loadOpenings = () =>
 type LineWithDue = RepertoireLine & { due: number; total: number }
 
 /** Entrenador de aperturas tipo MoveTrainer: aprender una línea y repasarla con FSRS. */
-export default function OpeningTrainer() {
+export default function OpeningTrainer({ onChooseRepertoire }: { onChooseRepertoire?: () => void } = {}) {
   const [lines, setLines] = useState<LineWithDue[]>([])
   const [session, setSession] = useState<{ line: RepertoireLine; learn: boolean } | null>(null)
 
@@ -113,7 +114,16 @@ export default function OpeningTrainer() {
           <h2 id="rep-title" className="mb-3 text-xl">
             Mi repertorio
           </h2>
-          {lines.length === 0 && <p className="card text-gray-400">Aún no has añadido ninguna línea. Elige un repertorio en Inicio o añade líneas sueltas.</p>}
+          {lines.length === 0 && (
+            <div className="card space-y-3">
+              <p className="text-gray-300">Aún no tienes líneas. Elige un repertorio para tu nivel o busca una apertura suelta.</p>
+              {onChooseRepertoire && (
+                <button className="btn btn-primary" onClick={onChooseRepertoire}>
+                  Elegir repertorio
+                </button>
+              )}
+            </div>
+          )}
           <div className="space-y-3">
             {groupLines(lines).map(([title, group], gi) => {
               const gDue = group.reduce((a, l) => a + l.due, 0)
@@ -197,10 +207,14 @@ function groupLines(lines: LineWithDue[]): [string, LineWithDue[]][] {
     .map(([k, g]): [string, LineWithDue[]] => [REPERTOIRES[k]?.name ?? 'Otras líneas', g])
 }
 
+/** Las defensas y contragambitos se estudian con negras; el resto, con blancas. */
+const defaultColor = (name: string): Color => (/Defen[cs]e|Countergambit|Declined/.test(name) ? 'black' : 'white')
+
 function AddLine({ onAdded }: { onAdded: () => void }) {
   const [all, setAll] = useState<Opening[]>([])
   const [q, setQ] = useState('')
-  const [color, setColor] = useState<Color>('white')
+  /** null: cada resultado usa el color que le corresponde (defensas con negras). */
+  const [color, setColor] = useState<Color | null>(null)
 
   useEffect(() => {
     loadOpenings().then(setAll)
@@ -216,27 +230,33 @@ function AddLine({ onAdded }: { onAdded: () => void }) {
           className="input min-w-0 flex-1"
           aria-label="Buscar apertura"
           type="search"
-          placeholder="Italian, Caro-Kann, B12…"
+          placeholder="Siciliana, Caro-Kann, B12…"
           value={q}
           onChange={(e) => setQ(e.target.value)}
         />
-        <select className="input" aria-label="Color" value={color} onChange={(e) => setColor(e.target.value as Color)}>
+        <select className="input" aria-label="Color" value={color ?? ''} onChange={(e) => setColor((e.target.value || null) as Color | null)}>
+          <option value="">Color: automático</option>
           <option value="white">Blancas</option>
           <option value="black">Negras</option>
         </select>
       </div>
       {q.length >= 2 && all.length === 0 && <p className="text-gray-400">Cargando aperturas…</p>}
+      {q.length >= 2 && all.length > 0 && results.length === 0 && (
+        <p className="text-gray-400">No hay ninguna apertura con «{q}». Prueba con otro nombre o un código ECO (B12).</p>
+      )}
       <ul className="max-h-[60vh] space-y-1 overflow-y-auto">
-        {results.map((o) => (
+        {results.map((o) => {
+          const side = color ?? defaultColor(o.name)
+          return (
           <li key={o.eco + o.name + o.pgn}>
             <button
               className="w-full rounded-[10px] p-2.5 text-left hover:bg-gray-700"
               onClick={async () => {
                 await db.repertoire.put({
-                  id: lineId(color, o.uci),
-                  name: o.name,
+                  id: lineId(side, o.uci),
+                  name: openingNameEs(o.name),
                   eco: o.eco,
-                  color,
+                  color: side,
                   uci: o.uci,
                   addedAt: Date.now(),
                 })
@@ -244,13 +264,14 @@ function AddLine({ onAdded }: { onAdded: () => void }) {
                 onAdded()
               }}
             >
-              <span className="font-medium">{o.name}</span>{' '}
+              <span className="font-medium">{openingNameEs(o.name)}</span>{' '}
               <span className="text-sm text-gray-400">
-                {o.eco} · {formatLine(lineSteps(o.uci, color))}
+                {o.eco} · {formatLine(lineSteps(o.uci, side))} · con {side === 'white' ? 'blancas' : 'negras'}
               </span>
             </button>
           </li>
-        ))}
+          )
+        })}
       </ul>
     </section>
   )

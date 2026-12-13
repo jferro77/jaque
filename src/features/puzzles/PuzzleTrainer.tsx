@@ -4,12 +4,13 @@ import Board from '../board/Board'
 import EvalPanel from '../engine/EvalPanel'
 import { playUci } from '../../lib/chess'
 import { db, dueCards, getProfile, gradeCard, recordPuzzleAttempt, seenPuzzleIds } from '../../lib/db'
-import { checkPuzzleMove, puzzleStart, selectPuzzle, themeName, type Puzzle } from '../../lib/puzzles'
+import { checkPuzzleMove, META_THEMES, puzzleStart, selectPuzzle, solutionText, themeName, visibleThemes, type Puzzle } from '../../lib/puzzles'
 import { isProvisional } from '../../lib/glicko'
 import { gradeFromResult, Rating } from '../../lib/srs'
 import { bandsByDistance, findPuzzle, loadBand, loadPuzzleIndex } from './data'
 import { award } from '../gamification/store'
 import { XP } from '../../lib/xp'
+import { seedPuzzleRatingIfNew } from '../plan/level'
 
 type Status = 'loading' | 'play' | 'solved' | 'failed' | 'empty'
 type Mode = 'rated' | 'review'
@@ -47,6 +48,7 @@ export default function PuzzleTrainer({ initialTheme = '', initialMode = 'rated'
   const later = (fn: () => void, ms: number) => timers.current.push(window.setTimeout(fn, ms))
 
   const refreshStats = useCallback(async () => {
+    await seedPuzzleRatingIfNew()
     const p = await getProfile()
     setRating({ rating: p.puzzle.rating, rd: p.puzzle.rd })
     setDueCount((await dueCards('puzzle')).length)
@@ -61,6 +63,7 @@ export default function PuzzleTrainer({ initialTheme = '', initialMode = 'rated'
     setMessage('')
     setDelta(null)
     setAnalyse(false)
+    await seedPuzzleRatingIfNew()
     const prof = await getProfile()
     let puzzle: Puzzle | undefined
     if (mode === 'review') {
@@ -98,7 +101,7 @@ export default function PuzzleTrainer({ initialTheme = '', initialMode = 'rated'
 
   useEffect(() => {
     loadPuzzleIndex().then((i) =>
-      setThemes(Object.entries(i.themes).sort((a, b) => b[1] - a[1])),
+      setThemes(Object.entries(i.themes).filter(([t]) => !META_THEMES.has(t)).sort((a, b) => b[1] - a[1])),
     )
     refreshStats()
   }, [refreshStats])
@@ -108,19 +111,21 @@ export default function PuzzleTrainer({ initialTheme = '', initialMode = 'rated'
     return clearTimers
   }, [next])
 
-  async function finish(solved: boolean) {
+  /** `gaveUp`: ver la solución sin haber jugado nada; cuenta como fallo pero no da XP ni racha. */
+  async function finish(solved: boolean, gaveUp = false) {
     if (!run) return
+    const xp = gaveUp ? 0 : undefined
     if (mode === 'rated') {
       const before = rating?.rating ?? 0
       const p = await recordPuzzleAttempt(run.puzzle, solved)
       setDelta(Math.round(p.puzzle.rating - before))
-      award('puzzle', solved ? XP.puzzleSolved : XP.puzzleFailed, run.puzzle.id)
+      award('puzzle', xp ?? (solved ? XP.puzzleSolved : XP.puzzleFailed), run.puzzle.id)
     } else {
       const grade = solved
         ? gradeFromResult({ correct: true, hinted: usedHint.current, ms: Date.now() - startedAt.current })
         : Rating.Again
       await gradeCard('puzzle', `puzzle:${run.puzzle.id}`, run.puzzle.id, grade)
-      award('review', solved ? XP.review : XP.puzzleFailed, run.puzzle.id)
+      award('review', xp ?? (solved ? XP.review : XP.puzzleFailed), run.puzzle.id)
     }
     refreshStats()
   }
@@ -159,10 +164,10 @@ export default function PuzzleTrainer({ initialTheme = '', initialMode = 'rated'
 
   function showSolution() {
     if (!run || status !== 'play') return
-    if (!failed) finish(false)
+    if (!failed) finish(false, true)
     setFailed(true)
     setStatus('failed')
-    setMessage('Solución:')
+    setMessage(`Solución: ${solutionText(run.puzzle, run.ply)}`)
     const chess = new Chess(run.fen)
     const rest = run.puzzle.moves.slice(run.ply)
     rest.forEach((m, i) =>
@@ -217,7 +222,7 @@ export default function PuzzleTrainer({ initialTheme = '', initialMode = 'rated'
             )}
             {finished && (
               <p className="mt-1 text-sm text-gray-400">
-                Temas: {run.puzzle.themes.map(themeName).join(', ')}
+                Temas: {visibleThemes(run.puzzle.themes).join(', ')}
               </p>
             )}
           </div>

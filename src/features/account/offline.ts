@@ -1,0 +1,49 @@
+import { isNative } from '../../lib/native'
+
+/**
+ * «Descargar todo para usar sin conexión»: el precache del service worker solo lleva el armazón de la app;
+ * las lecciones, los repertorios y el motor se guardan al usarlos (runtimeCaching en vite.config.ts).
+ * Esto los pide todos de golpe para que el service worker los guarde.
+ */
+
+/** Solo en la web con service worker (en la app nativa todo va dentro del paquete). */
+export const offlineDownloadAvailable = () => typeof navigator !== 'undefined' && 'serviceWorker' in navigator && !isNative()
+
+const ENGINE = ['stockfish-19-lite-single.js', 'stockfish-19-lite-single.wasm']
+const DONE_KEY = 'jaque:offline-at'
+
+export const offlineDownloadedAt = (): number | null => Number(localStorage.getItem(DONE_KEY)) || null
+
+/** Descarga lecciones, repertorios y motor; `onProgress(hechos, total)`. Lanza si algo falla. */
+export async function downloadAll(onProgress: (done: number, total: number) => void): Promise<void> {
+  if (!navigator.serviceWorker.controller) throw new Error('Recarga la página y vuelve a intentarlo: el modo sin conexión aún no está activo.')
+  const { loaders } = await import('../../content/lessonLoaders')
+  const tasks: (() => Promise<unknown>)[] = [
+    ...Object.values(loaders),
+    () => import('../../content/repertoireData'),
+    ...ENGINE.map((f) => async () => {
+      const r = await fetch(`${import.meta.env.BASE_URL}engine/${f}`)
+      if (!r.ok) throw new Error(`HTTP ${r.status}`)
+      await r.arrayBuffer()
+    }),
+  ]
+  let done = 0
+  let failed = 0
+  onProgress(0, tasks.length)
+  // De 6 en 6: rápido sin saturar la conexión.
+  const queue = [...tasks]
+  await Promise.all(
+    Array.from({ length: 6 }, async () => {
+      for (let t = queue.shift(); t; t = queue.shift()) {
+        try {
+          await t()
+        } catch {
+          failed++
+        }
+        onProgress(++done, tasks.length)
+      }
+    }),
+  )
+  if (failed) throw new Error(`No se pudieron descargar ${failed} de ${tasks.length} ficheros. Comprueba la conexión e inténtalo de nuevo.`)
+  localStorage.setItem(DONE_KEY, String(Date.now()))
+}

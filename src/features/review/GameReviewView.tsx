@@ -256,7 +256,7 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
           <ol className="grid max-h-44 grid-cols-[auto_1fr_1fr] gap-x-2 overflow-y-auto rounded-[12px] bg-gray-800 p-2 text-sm" aria-label="Jugadas">
             {pairs.map((i) => (
               <li key={i} className="contents">
-                <span className="text-gray-500">{i / 2 + 1}.</span>
+                <span className="text-gray-400">{i / 2 + 1}.</span>
                 {[i, i + 1].map((j) =>
                   j < total ? (
                     <button

@@ -94,7 +94,7 @@ export default function LevelCard({ onPlacement }: { onPlacement: () => void }) 
               <p className="mt-0.5 text-xs text-gray-400">{p.detail}</p>
             </li>
           ))}
-          <li className="text-xs text-gray-500">Escala de la app (≈ Elo de club). Lichess suele dar unos 300 puntos más.</li>
+          <li className="text-xs text-gray-400">Escala de la app (≈ Elo de club). Lichess suele dar unos 300 puntos más.</li>
         </ul>
       )}
     </section>

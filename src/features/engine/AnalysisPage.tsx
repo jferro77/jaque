@@ -43,12 +43,12 @@ function EvalBar({ score, flip }: { score: Score | null; flip: boolean }) {
   const whiteAhead = white >= 0.5
   return (
     <div
-      className={`relative flex w-6 shrink-0 overflow-hidden rounded-lg bg-[#2b2e3b] ring-1 ring-gray-600 ${flip ? 'flex-col' : 'flex-col-reverse'}`}
+      className={`relative flex w-7 shrink-0 overflow-hidden rounded-lg bg-[#2b2e3b] ring-1 ring-gray-600 ${flip ? 'flex-col' : 'flex-col-reverse'}`}
       role="img"
       aria-label={score ? `Ventaja de las ${whiteAhead ? 'blancas' : 'negras'}: ${text}` : 'Sin evaluación'}
     >
       <div className="bg-[#f5f6fa] transition-[height] duration-500" style={{ height: `${white * 100}%` }} />
-      <span className={`absolute inset-x-0 text-center text-[10px] font-bold tabular-nums ${whiteAhead !== flip ? 'bottom-1' : 'top-1'} ${whiteAhead ? 'text-[#161927]' : 'text-[#f5f6fa]'}`}>
+      <span className={`absolute inset-x-0 text-center text-xs font-bold tabular-nums ${whiteAhead !== flip ? 'bottom-1' : 'top-1'} ${whiteAhead ? 'text-[#161927]' : 'text-[#f5f6fa]'}`}>
         {text}
       </span>
     </div>
@@ -134,7 +134,7 @@ export default function AnalysisPage() {
             {history.length === 1 && <li className="px-1 text-gray-400">Mueve una pieza para empezar.</li>}
             {history.slice(1).map((h, k) => (
               <li key={k} className="flex items-center gap-1">
-                {number(k + 1) && <span className="text-gray-500">{number(k + 1)}</span>}
+                {number(k + 1) && <span className="text-gray-400">{number(k + 1)}</span>}
                 <button className={`rounded-lg px-1.5 py-0.5 font-semibold ${at === k + 1 ? 'bg-gray-600' : 'hover:bg-gray-700'}`} aria-current={at === k + 1 ? 'step' : undefined} onClick={() => go(k + 1)}>
                   {sanToSpanish(h.san!)}
                 </button>

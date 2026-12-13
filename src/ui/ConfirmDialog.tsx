@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import Icon, { type IconName } from './Icon'
+import { trapFocus } from './focus'
 
 interface Props {
   open: boolean
@@ -146,17 +147,3 @@ function DialogBody({
 }
 
 /** Mantiene el foco con Tab dentro del diálogo. */
-function trapFocus(e: KeyboardEvent, root: HTMLElement | null) {
-  if (!root) return
-  const items = [...root.querySelectorAll<HTMLElement>('button:not([disabled]), input:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])')]
-  if (!items.length) return
-  const first = items[0]
-  const last = items[items.length - 1]
-  if (e.shiftKey && document.activeElement === first) {
-    e.preventDefault()
-    last.focus()
-  } else if (!e.shiftKey && document.activeElement === last) {
-    e.preventDefault()
-    first.focus()
-  }
-}

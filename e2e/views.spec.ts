@@ -1,0 +1,89 @@
+import { expect, test } from '@playwright/test'
+import { settled, skipOnboarding, watchErrors } from './helpers.ts'
+
+/** Todas las vistas de src/lib/route.ts (con los parámetros que necesitan). */
+const VIEWS = [
+  '/',
+  '/?v=puzzles',
+  '/?v=puzzles&repaso=1',
+  '/?v=openings',
+  '/?v=lessons',
+  '/?v=lessons&id=N1-TAC-01',
+  '/?v=analysis',
+  '/?v=account',
+  '/?v=review',
+  '/?v=review&pestana=report',
+  '/?v=review&pestana=tree',
+  '/?v=review&pestana=scout',
+  '/?v=mistakes',
+  `/?v=play&fen=${encodeURIComponent('6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1')}&color=white`,
+  '/?v=placement',
+  '/?v=repertoire',
+  '/?v=progress',
+  '/?v=achievements',
+  '/?v=daily',
+  '/?v=run',
+  '/?v=privacy',
+]
+
+test.describe('vistas', () => {
+  test.beforeEach(({ page }) => skipOnboarding(page))
+
+  for (const url of VIEWS) {
+    test(`${url} se abre sin errores de consola`, async ({ page }) => {
+      const errors = watchErrors(page)
+      await page.goto(url)
+      await settled(page)
+      await expect(page.getByRole('navigation', { name: 'Principal' }).first()).toBeAttached()
+      await expect(page.getByText('Algo ha fallado')).toHaveCount(0)
+      errors.check()
+    })
+  }
+
+  test('a 375 px ninguna vista se sale por los lados', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 })
+    const wide: string[] = []
+    for (const url of VIEWS) {
+      await page.goto(url)
+      await settled(page)
+      const { scroll, client } = await page.evaluate(() => ({
+        scroll: document.documentElement.scrollWidth,
+        client: document.documentElement.clientWidth,
+      }))
+      if (scroll > client) wide.push(`${url}: ${scroll} > ${client}`)
+    }
+    expect(wide, wide.join('\n')).toEqual([])
+  })
+})
+
+test.describe('URLs inválidas: mensaje y forma de volver', () => {
+  test.beforeEach(({ page }) => skipOnboarding(page))
+
+  const CASES: [string, RegExp, string][] = [
+    ['/?v=play&fen=basura&color=white', /posición no es válida/i, 'Ir a Partidas'],
+    ['/?v=review&partida=no-existe', /ya no está en este dispositivo/i, 'Ir a Partidas'],
+    ['/?v=lessons&id=N9-XXX-99', /Lección no encontrada/i, 'Volver a Lecciones'],
+    ['/?v=puzzles&tema=noexiste', /No hay ningún tema/i, 'Entrenar'],
+  ]
+  for (const [url, message, action] of CASES) {
+    test(url, async ({ page }) => {
+      const errors = watchErrors(page)
+      await page.goto(url)
+      await expect(page.getByText(message)).toBeVisible()
+      await expect(page.getByRole('button', { name: action }).first()).toBeVisible()
+      await expect(page.getByRole('navigation', { name: 'Principal' }).first()).toBeAttached()
+      errors.check()
+    })
+  }
+})
+
+test('atrás en la introducción vuelve al paso anterior', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Empezar' }).click()
+  await expect(page.getByRole('button', { name: 'Empezar' })).toHaveCount(0)
+  await page.goBack()
+  await expect(page.getByRole('button', { name: 'Empezar' })).toBeVisible()
+  await expect(page).toHaveURL(/localhost/)
+  await page.goForward()
+  await expect(page.getByRole('button', { name: 'Empezar' })).toHaveCount(0)
+})

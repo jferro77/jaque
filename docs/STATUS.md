@@ -838,3 +838,64 @@ Pendiente:
   desde aquí): el diálogo con «BORRAR» se probó montándolo aparte en la página.
 - No se completó ninguna lección en el navegador para no tocar tu progreso: la XP de los quiz está cubierta por tests.
 - Los `why` solo están en el nivel 1; los niveles 2–5 siguen con el aviso genérico.
+
+## Auditoría — Fase 4 (2026-12-13)
+Hecho:
+- **A-05 · Tablero accesible** (`features/board/Board.tsx`): bajo el tablero, cuando puedes mover, el campo «Escribe tu
+  jugada» acepta SAN en español (Cf3, cf3, CF3, Axb5, e8=D) o en inglés (Nf3, e8=Q), enroques con O o 0 y UCI (e2e4,
+  e7e8q). La conversión es `parseMoveInput` en `lib/chess.ts` (si una letra vale en los dos idiomas, R = rey); la jugada
+  entra por el mismo `onMove` que una arrastrada y una ilegal da un error en línea (`role="alert"`). En pantallas táctiles
+  va plegado tras el botón «⌨️ Teclado» (se recuerda en la sesión); en escritorio se ve siempre. El tablero es
+  `role="img"` con `aria-label` = `describeBoard()` (turno, jaque/mate, piezas por color, última jugada en palabras con
+  `spokenMove()`), y una región `aria-live="polite"` anuncia la jugada del rival, el jaque mate y el `announce` que pase
+  la vista (PuzzleSolver: «¡Correcto!», «Incorrecto. La jugada era…»). Tests en `lib/chess.test.ts`; un puzzle completo
+  solo con teclado, en E2E.
+- **B-01…B-04 · Accesibilidad visual**: tokens de modo claro (oscuro sin tocar): `coral` #c0321c, `ok` #11713f,
+  `gray-500` #676d82 y nuevo `flame` (#b54208 / #ff7a2e) para la racha de la cabecera (2,35 → 5,1:1). «Refuerzo» 3,93 →
+  4,85:1; fichas V/T/D ≥ 5:1. `text-gray-500` en texto → `gray-400` (en oscuro daba 3,2:1). Texto mínimo 12 px: barra
+  inferior, GameRow, Logros, barra de evaluación (ahora `w-7`) y ejes de LevelChart (13 en el viewBox ≈ 12 px a 375).
+  Campo de correo con `aria-label` y `autocomplete="email"`. Menú «Más»: `aria-modal`, foco al primer elemento, Tab
+  atrapado y vuelta al botón «Más» al cerrar (`ui/focus.ts`, compartido con ConfirmDialog). `scripts/a11y-audit.js`
+  (pegar en la consola) lista textos con contraste < 4,5:1 (< 3:1 grandes) y < 12 px: **0 y 0** en Inicio, Lecciones,
+  Puzzles, Partidas, Progreso, Logros y Cuenta, en claro y en oscuro, a 375 px (con un perfil nuevo, sin partidas).
+- **M-08 · Precache**: solo el armazón (`vite.config.ts`). Lecciones (`N*-*.js`), repertorios, Supabase y fuentes no
+  latinas → runtimeCaching CacheFirst `jaque-assets`; motor → CacheFirst `jaque-engine`; iconos grandes del manifiesto
+  fuera (`includeManifestIcons: false`). Cuenta › Tus datos: «Descargar todo para usar sin conexión» (lecciones,
+  repertorios y motor, con barra de progreso; `account/offline.ts`). **Antes 288 entradas / 4.281 KiB → ahora
+  69 / 1.044 KiB.** Comprobado en E2E con vite preview y el service worker real: sin conexión se abre una lección ya vista
+  y el análisis tras usarlo una vez; con «Descargar todo», una lección nunca abierta.
+- **M-09 · JS inicial**: Supabase con `import()` (`getSupabase()` en `lib/supabase.ts`; `supabaseConfigured` y
+  `openedFromAuthRedirect` se leen sin cargarla; el router conserva el hash, así que `detectSessionInUrl` sigue viendo la
+  vuelta del enlace mágico y de Google), PuzzleTrainer, DailyPuzzle y RepertoireChooser diferidos (chessground ya solo
+  va en el trozo `Board`), repertorios bajo demanda (`content/repertoireData.ts`), mapa de cargadores de lecciones
+  aparte (`lessonLoaders.ts`), índice de lecciones sin el resumen y React/Dexie en trozos propios. **Antes 1.022 KB
+  (302 KB gzip) en un trozo, con el aviso de Vite → ahora 588 KB (190 KB gzip) repartidos en 20 ficheros, el mayor
+  213 KB (React), sin aviso.** chess.js sigue en el arranque (lo usan Inicio y los informes); route.ts ya no lo importa:
+  una FEN mal escrita llega a «Jugar» y ahí se avisa. `node scripts/bundle-size.ts` da las cifras tras `npm run build`.
+  Probado: Inicio, Cuenta y modo local (E2E sin variables de Supabase).
+- **E-01 · Refactor**: `PlacementSolver` unido a `PuzzleSolver` (`revealOnFail` + `onReady`); Cuenta en
+  `account/sections/` (Session, Appearance, Links, Data, About); LessonViewer partido en `LessonList.tsx`,
+  `steps/` (StepView, Layout, Explain, Demo, Guess, Quiz) y `PILLAR_NAMES` en `look.ts`.
+- **E-02 · E2E** (`npm run e2e`, Playwright, `e2e/`): compila en `dist-e2e` con las variables de Supabase vacías y usa
+  vite preview. 31 tests: todas las vistas de `route.ts` sin errores de consola; URLs inválidas (FEN basura, partida,
+  lección y tema inexistentes) con mensaje y botón de vuelta (FEN y tema avisaban en silencio: ahora hay mensaje);
+  lección N1-ANA-01 completa; puzzle con teclado; atrás en la introducción; 375 px sin desbordamiento (Aperturas se salía
+  a 457 px: arreglado); y los dos de sin conexión.
+- **E-03 · Registro de errores**: `supabase/migrations/0005_client_errors.sql` (solo insert para anon/authenticated,
+  límites de tamaño, sin select, freno de 300/min y borrado a 30 días con pg_cron; `docs/supabase.md` § 8). La app
+  (`lib/errorReport.ts`, con tests) envía desde el ErrorBoundary y los listeners globales como mucho 5 informes por
+  sesión, sin repetir, solo en producción, sin correos, query de URL ni claves, y con la vista reducida a `v`.
+  Mencionado en Privacidad (pantalla y `public/privacidad.html`).
+- **E-05 · Recordatorios**: `0006_reminders_due.sql` crea la RPC `reminders_due()` (security definer, solo
+  service_role) que devuelve las suscripciones con aviso a esta hora local, los repasos vencidos y si hubo XP o puzzle del
+  día; `send-reminders` hace una consulta en vez de hasta 3 por suscripción.
+- `npm test` 200 tests; lint con los 4 avisos de siempre; build OK; `npm run e2e` 31/31.
+
+Pendiente (tú):
+- **Aplicar `0005_client_errors.sql`** (activa antes pg_cron) y **`0006_reminders_due.sql`** en Supabase, y **desplegar
+  `send-reminders`** (`npx supabase functions deploy send-reminders --no-verify-jwt`): la función nueva da 500 sin la
+  RPC. No se ha probado contra Supabase real.
+- El contraste se midió con un perfil vacío: con partidas, racha o logros pueden salir textos que no se vieron; pasa
+  `scripts/a11y-audit.js` con tus datos. Los textos sobre degradados (tarjetas de lección y logros) no se pueden medir
+  así y se revisaron a ojo.
+- El inicio de sesión real (enlace mágico y Google) con Supabase diferido no se pudo probar desde aquí.

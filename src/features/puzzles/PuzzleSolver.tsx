@@ -1,27 +1,54 @@
 import { useEffect, useRef, useState } from 'react'
 import { Chess } from 'chess.js'
 import Board from '../board/Board'
-import { playUci } from '../../lib/chess'
+import { playUci, uciLineToSan } from '../../lib/chess'
+import { sanToSpanish } from '../../lib/openings'
 import { checkPuzzleMove, puzzleStart, type Puzzle } from '../../lib/puzzles'
 
-/** Resuelve un único puzzle de Lichess y avisa del resultado (sin rating ni repaso: lo decide el padre). */
-export default function PuzzleSolver({ puzzle, onDone }: { puzzle: Puzzle; onDone: (solved: boolean) => void }) {
+/**
+ * Resuelve un único puzzle de Lichess y avisa del resultado (sin rating ni repaso: lo decide el padre).
+ * Lo usan el puzzle del día, la racha de puzzles y la prueba de nivel (`revealOnFail` + `onReady`).
+ */
+export default function PuzzleSolver({
+  puzzle,
+  onDone,
+  onReady,
+  revealOnFail = false,
+}: {
+  puzzle: Puzzle
+  /** `correct`: la jugada que había que hacer (en español), si se falló. */
+  onDone: (solved: boolean, correct?: string) => void
+  /** El rival ya ha movido: te toca. */
+  onReady?: () => void
+  /** Al fallar, enseña en el tablero la jugada correcta. */
+  revealOnFail?: boolean
+}) {
   const start = puzzleStart(puzzle)
   const [fen, setFen] = useState(puzzle.fen)
   const [last, setLast] = useState<string>()
   const [ply, setPly] = useState(0)
   const [over, setOver] = useState(false)
+  const [arrow, setArrow] = useState<string>()
+  const [announce, setAnnounce] = useState('')
   const done = useRef(false)
+  const onReadyRef = useRef(onReady)
+  useEffect(() => {
+    onReadyRef.current = onReady
+  })
 
   useEffect(() => {
     done.current = false
     setFen(puzzle.fen)
     setPly(0)
     setLast(undefined)
+    setOver(false)
+    setArrow(undefined)
+    setAnnounce('')
     const t = window.setTimeout(() => {
       setFen(start.fen)
       setLast(start.lastMove)
       setPly(1)
+      onReadyRef.current?.()
     }, 500)
     return () => clearTimeout(t)
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -34,7 +61,12 @@ export default function PuzzleSolver({ puzzle, onDone }: { puzzle: Puzzle; onDon
     if (v === 'wrong' || !playUci(c, uci)) {
       done.current = true
       setOver(true)
-      onDone(false)
+      const correct = sanToSpanish(uciLineToSan(fen, [puzzle.moves[ply]])[0])
+      setAnnounce(`Incorrecto. La jugada era ${correct}.`)
+      if (revealOnFail) {
+        setArrow(puzzle.moves[ply])
+        onDone(false, correct)
+      } else onDone(false)
       return
     }
     setFen(c.fen())
@@ -42,9 +74,11 @@ export default function PuzzleSolver({ puzzle, onDone }: { puzzle: Puzzle; onDon
     if (v === 'solved') {
       done.current = true
       setOver(true)
+      setAnnounce('¡Correcto! Puzzle resuelto.')
       onDone(true)
       return
     }
+    setAnnounce('Bien, sigue.')
     const reply = puzzle.moves[ply + 1]
     window.setTimeout(() => {
       playUci(c, reply)
@@ -54,5 +88,15 @@ export default function PuzzleSolver({ puzzle, onDone }: { puzzle: Puzzle; onDon
     }, 350)
   }
 
-  return <Board fen={fen} orientation={start.userColor} movable={ply > 0 && !over ? start.userColor : 'none'} lastMove={last} onMove={onMove} />
+  return (
+    <Board
+      fen={fen}
+      orientation={start.userColor}
+      movable={ply > 0 && !over ? start.userColor : 'none'}
+      lastMove={arrow ? undefined : last}
+      arrows={arrow ? [arrow] : undefined}
+      onMove={onMove}
+      announce={announce}
+    />
+  )
 }

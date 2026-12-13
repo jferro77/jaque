@@ -21,7 +21,7 @@ export function HeaderBadge({ onClick }: { onClick: () => void }) {
       onClick={onClick}
       aria-label={`Racha de ${g.streak.current} ${g.streak.current === 1 ? 'día' : 'días'}; ${g.xp.today} de ${g.goal} XP hoy. Ver tu progreso`}
     >
-      <span className={`flex items-center gap-1 text-base font-extrabold ${g.streak.activeToday ? 'text-[#ff7a2e]' : 'text-gray-400'}`}>
+      <span className={`flex items-center gap-1 text-base font-extrabold ${g.streak.activeToday ? 'text-flame' : 'text-gray-400'}`}>
         <Flame size={22} lit={g.streak.activeToday} igniting={igniting} />
         <span key={igniting ? 'up' : 'still'} className={`tabular-nums ${igniting ? 'count-bump' : ''}`}>
           {g.streak.current}
@@ -85,7 +85,7 @@ export default function TodayCard({ nav }: { nav: GamiNav }) {
           <span>
             <span className="figure block text-2xl leading-none">
               {g.xp.today}
-              <span className="text-base text-white/70">/{g.goal}</span>
+              <span className="text-base text-white/85">/{g.goal}</span>
             </span>
             <span className="block whitespace-nowrap text-sm text-white/80">{g.xp.goalMet ? 'objetivo cumplido' : 'XP de hoy'}</span>
           </span>

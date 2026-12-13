@@ -21,7 +21,7 @@ export function WeekFlames({ today, active, frozen }: { today: string; active: S
         const ice = frozen.has(d)
         return (
           <div key={d} className="flex flex-col items-center gap-1">
-            <span className={`text-xs font-bold ${d === today ? 'text-gray-100' : 'text-gray-500'}`}>{w}</span>
+            <span className={`text-xs font-bold ${d === today ? 'text-gray-100' : 'text-gray-400'}`}>{w}</span>
             <span
               className={`grid h-10 w-10 place-items-center rounded-full ${on ? 'bg-[#ff7a2e]/15' : ice ? 'bg-sky-400/20 text-sky-400' : d > today ? 'bg-gray-900/50' : 'bg-gray-900'} ${d === today ? 'ring-2 ring-[#ff7a2e]/70' : ''}`}
               title={dayLabel(d, on, ice)}
@@ -68,7 +68,7 @@ export default function StreakCalendar({ today, active, frozen }: { today: strin
       </div>
       <div className="grid grid-cols-7 gap-y-1.5 text-center text-sm font-semibold tabular-nums">
         {WEEKDAYS.map((d) => (
-          <span key={d} className="pb-1 text-xs text-gray-500">
+          <span key={d} className="pb-1 text-xs text-gray-400">
             {d}
           </span>
         ))}

@@ -114,7 +114,7 @@ export default function AchievementsPage() {
                 <button key={a.id} className="flex flex-col items-center gap-1.5 rounded-[14px] bg-white/10 p-2.5 text-center hover:bg-white/15" onClick={() => setSel(a)}>
                   <Medal a={a} p={p} size={52} />
                   <span className="line-clamp-2 text-xs font-semibold leading-tight">{a.name}</span>
-                  <span className="text-[11px] text-white/70 tabular-nums">{isFeat(a) ? 'Aún no' : `${Math.round(p * 100)} %`}</span>
+                  <span className="text-xs text-white/85 tabular-nums">{isFeat(a) ? 'Aún no' : `${Math.round(p * 100)} %`}</span>
                 </button>
               ))}
             </div>
@@ -129,7 +129,7 @@ export default function AchievementsPage() {
             <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">{FAMILY[familyOf(shown)]}</p>
             <p className="font-display text-xl font-bold">{shown.name}</p>
             <p className="text-gray-300">{shown.description}</p>
-            {FROM_GAMES.has(familyOf(shown)) && <p className="text-xs text-gray-500">Cuentan todas tus partidas importadas, también las anteriores a Jaque.</p>}
+            {FROM_GAMES.has(familyOf(shown)) && <p className="text-xs text-gray-400">Cuentan todas tus partidas importadas, también las anteriores a Jaque.</p>}
             <p className="mt-1 text-sm text-gray-400">
               {g.unlocked.get(shown.id)
                 ? `Conseguido el ${new Date(g.unlocked.get(shown.id)!).toLocaleDateString('es-ES')}`
@@ -167,7 +167,7 @@ export default function AchievementsPage() {
                     aria-label={`${a.name}${g.unlocked.has(a.id) ? ' (conseguido)' : ''}`}
                   >
                     <Medal a={a} at={g.unlocked.get(a.id)} p={ratio(a, g.stats)} size={56} />
-                    <span className="block text-center text-[11px] font-bold text-gray-400 tabular-nums" aria-hidden="true">
+                    <span className="block text-center text-xs font-bold text-gray-400 tabular-nums" aria-hidden="true">
                       {a.stat === 'freezesUsed' ? 'hielo' : shortGoal(a)}
                     </span>
                   </button>

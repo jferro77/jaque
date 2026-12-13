@@ -82,15 +82,15 @@ export default function LevelChart({ points, level }: { points: StrengthPoint[];
         {geo.ticks.map((t) => (
           <g key={t}>
             <line x1={PAD.l} x2={W - PAD.r} y1={geo.y(t)} y2={geo.y(t)} stroke="currentColor" className="text-gray-700" strokeWidth={1} />
-            <text x={PAD.l - 6} y={geo.y(t) + 3.5} textAnchor="end" className="fill-gray-400 text-[10px] tabular-nums">
+            <text x={PAD.l - 6} y={geo.y(t) + 3.5} textAnchor="end" className="fill-gray-400 text-[13px] tabular-nums">
               {Math.round(t)}
             </text>
           </g>
         ))}
-        <text x={PAD.l} y={H - 4} className="fill-gray-400 text-[10px]">
+        <text x={PAD.l} y={H - 4} className="fill-gray-400 text-[13px]">
           {fmtDay(points[0].at)}
         </text>
-        <text x={W - PAD.r} y={H - 4} textAnchor="end" className="fill-gray-400 text-[10px]">
+        <text x={W - PAD.r} y={H - 4} textAnchor="end" className="fill-gray-400 text-[13px]">
           {fmtDay(points[last].at)}
         </text>
         {showLevel && (

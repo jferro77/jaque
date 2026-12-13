@@ -2,7 +2,7 @@ import { Capacitor } from '@capacitor/core'
 import { LocalNotifications } from '@capacitor/local-notifications'
 import { dueCards, getSetting, setSetting } from '../../lib/db'
 import { DEFAULT_REMINDERS, planReminders, type Reminder, type ReminderSettings } from '../../lib/reminders'
-import { supabase } from '../../lib/supabase'
+import { getSupabase, supabaseConfigured } from '../../lib/supabase'
 import { SYNCED_EVENT } from '../account/syncStore'
 import { loadGami, XP_EVENT, type GamiData, type XpAward } from './store'
 
@@ -216,7 +216,7 @@ async function registerPeriodicSync(enabled: boolean) {
 // ---------------------------------------------------------------------------
 const VAPID = import.meta.env.VITE_VAPID_PUBLIC_KEY as string | undefined
 
-export const pushAvailable = () => !!(supabase && VAPID && 'serviceWorker' in navigator && 'PushManager' in window)
+export const pushAvailable = () => !!(supabaseConfigured && VAPID && 'serviceWorker' in navigator && 'PushManager' in window)
 
 function b64ToBytes(b64: string): Uint8Array<ArrayBuffer> {
   const s = atob((b64 + '='.repeat((4 - (b64.length % 4)) % 4)).replace(/-/g, '+').replace(/_/g, '/'))
@@ -227,7 +227,8 @@ function b64ToBytes(b64: string): Uint8Array<ArrayBuffer> {
 
 /** Da de alta (o de baja) la suscripción Web Push. Devuelve si queda activa (el servidor mandará los avisos). */
 async function syncPushSubscription(settings: ReminderSettings): Promise<boolean> {
-  if (!pushAvailable() || !supabase) return false
+  const supabase = pushAvailable() ? await getSupabase() : null
+  if (!supabase) return false
   const { data } = await supabase.auth.getSession()
   if (!data.session) return false
   const reg = await navigator.serviceWorker.getRegistration()
@@ -263,8 +264,10 @@ async function syncPushSubscription(settings: ReminderSettings): Promise<boolean
  * los avisos de la cuenta y otra cuenta no podría registrar el mismo endpoint (es de la anterior).
  */
 export async function removePushSubscription() {
-  if (!supabase || !('serviceWorker' in navigator)) return
+  if (!supabaseConfigured || !('serviceWorker' in navigator)) return
   try {
+    const supabase = await getSupabase()
+    if (!supabase) return
     const reg = await navigator.serviceWorker.getRegistration()
     const sub = await reg?.pushManager?.getSubscription()
     if (!sub) return

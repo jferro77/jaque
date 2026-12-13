@@ -22,7 +22,7 @@
   --color-gray-200: light-dark(#262a3a, #d2d6e2);
   --color-gray-300: light-dark(#3d4256, #b0b6c7);
   --color-gray-400: light-dark(#5a6075, #9199ad);
-  --color-gray-500: light-dark(#80869a, #6c7387);
+  --color-gray-500: light-dark(#676d82, #6c7387);
   --color-gray-600: light-dark(#c3c8d6, #4b5165);
   --color-gray-700: light-dark(#e4e7ef, #333849);
   --color-gray-800: light-dark(#ffffff, #212533);
@@ -36,9 +36,11 @@
   --color-brand-field: light-dark(#2f43d0, #1d2459);
   --color-brand-shade: light-dark(#1d2a8f, #5a68c9);
   --color-on-brand: light-dark(#ffffff, #0f1330);
-  --color-coral: light-dark(#d93a22, #ff7a5c);
+  --color-coral: light-dark(#c0321c, #ff7a5c);
   --color-coral-soft: light-dark(#ffe9e3, #44201a);
-  --color-ok: light-dark(#14804a, #4fd58c);
+  --color-ok: light-dark(#11713f, #4fd58c);
+  /* Racha: el naranja de la llama no llega a 4,5:1 sobre blanco; en claro se oscurece. */
+  --color-flame: light-dark(#b54208, #ff7a2e);
   --color-ok-soft: light-dark(#e2f6ea, #173826);
 
   --radius-card: 20px;

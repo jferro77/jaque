@@ -28,7 +28,7 @@ export default function GameRow({
         <span className={`grid h-10 w-10 place-items-center rounded-[12px] text-lg font-black shadow-sm ${res.badge}`} aria-hidden="true">
           {res.mark}
         </span>
-        <span className={`text-[11px] font-bold uppercase tracking-wide ${res.text}`}>{res.label}</span>
+        <span className={`text-xs font-bold uppercase tracking-wide ${res.text}`}>{res.label}</span>
       </span>
       <span className="min-w-0 flex-1">
         {/* El nombre manda: hasta 2 líneas; el rating va en la línea de abajo, en pequeño. */}
@@ -68,7 +68,7 @@ export default function GameRow({
         ) : analyzing ? (
           <span className="animate-pulse text-xs text-brand">Analizando…</span>
         ) : (
-          <span className="text-xs text-gray-500">Sin analizar</span>
+          <span className="text-xs text-gray-400">Sin analizar</span>
         )}
       </span>
     </button>
@@ -86,7 +86,7 @@ export function AccuracyRing({ value, size = 40 }: { value: number; size?: numbe
         <circle cx="18" cy="18" r={r} fill="none" stroke="var(--color-gray-700)" strokeWidth="4" />
         <circle cx="18" cy="18" r={r} fill="none" stroke={color} strokeWidth="4" strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c * (1 - value / 100)} />
       </svg>
-      <span className="absolute text-[11px] font-bold tabular-nums" aria-label={`Precisión ${value.toFixed(0)} %`}>
+      <span className="absolute text-xs font-bold tabular-nums" aria-label={`Precisión ${value.toFixed(0)} %`}>
         {value.toFixed(0)}
       </span>
     </span>

@@ -3,7 +3,7 @@ import { PillarTile } from '../lessons/visual'
 import { useEffect, useState } from 'react'
 import curriculum from '../../content/curriculum.json'
 import { LESSONS } from '../../content/lessons'
-import { REPERTOIRES, type RepSlot } from '../../content/repertoires'
+import { loadRepertoires, type RepSlot } from '../../content/repertoires'
 import { db, dueCards, getSetting, setSetting } from '../../lib/db'
 import { buildReport, PILLAR_NAMES, type Pillar, type Weakness } from '../../lib/insights'
 import { LEVELS } from '../../lib/levels'
@@ -24,7 +24,9 @@ const available = new Set(LESSONS.map((l) => l.id))
 const lessonTitle = new Map(LESSONS.map((l) => [l.id, l.title]))
 
 /** Lecciones de aperturas de las opciones de repertorio elegidas (blancas, contra 1.e4, contra 1.d4). */
-function openingLessonsFor(choice: Partial<Record<RepSlot, string>>) {
+async function openingLessonsFor(choice: Partial<Record<RepSlot, string>>) {
+  if (!Object.values(choice).some(Boolean)) return []
+  const REPERTOIRES = await loadRepertoires()
   const ids = (['white', 'vsE4', 'vsD4'] as RepSlot[]).flatMap((s) => REPERTOIRES.find((o) => o.id === choice[s])?.lessons ?? [])
   return [...new Set(ids)].filter((id) => lessonTitle.has(id)).map((id) => ({ id, title: lessonTitle.get(id)! }))
 }
@@ -71,7 +73,7 @@ export default function DailyPlan({ nav, onLevelChange }: { nav: PlanNav; onLeve
         curriculum,
         hasRepertoire: repCount > 0,
         reviewedGames: reviewed.length,
-        openingLessons: openingLessonsFor(repChoice),
+        openingLessons: await openingLessonsFor(repChoice),
       }
       setData({
         level,
@@ -213,7 +215,7 @@ export default function DailyPlan({ nav, onLevelChange }: { nav: PlanNav; onLeve
                 ) : c.item.themes[0] ? (
                   <button className="btn text-xs" onClick={() => nav.onPractice(c.item.themes[0])}>Practicar tema</button>
                 ) : (
-                  <span className="text-xs text-gray-500">próximamente</span>
+                  <span className="text-xs text-gray-400">próximamente</span>
                 )}
               </span>
             </li>

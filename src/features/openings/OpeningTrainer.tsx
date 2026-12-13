@@ -22,7 +22,7 @@ import {
   type OpeningTuple,
 } from '../../lib/openings'
 import { gradeFromResult, Rating } from '../../lib/srs'
-import { REPERTOIRES } from '../../content/repertoires'
+import { REPERTOIRES } from '../../content/repertoireData'
 import { openingNameEs } from '../../lib/openingNames'
 
 /** Idea de una línea que viene de un repertorio del curso (la nota de src/content/repertoires/). */
@@ -120,7 +120,7 @@ export default function OpeningTrainer({ onChooseRepertoire }: { onChooseReperto
           </div>
         </section>
       )}
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <section aria-labelledby="rep-title">
           <h2 id="rep-title" className="mb-3 text-xl">
             Mi repertorio
@@ -245,9 +245,9 @@ function AddLine({ onAdded }: { onAdded: () => void }) {
     <section className="card h-fit lg:sticky lg:top-8">
       <h2 className="mb-1 text-xl">Añadir una línea</h2>
       <p className="mb-3 text-sm text-gray-400">Busca cualquier apertura por nombre o código ECO.</p>
-      <div className="mb-2 flex gap-2">
+      <div className="mb-2 flex flex-wrap gap-2">
         <input
-          className="input min-w-0 flex-1"
+          className="input min-w-40 flex-1"
           aria-label="Buscar apertura"
           type="search"
           placeholder="Siciliana, Caro-Kann, B12…"

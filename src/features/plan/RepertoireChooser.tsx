@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Chess } from 'chess.js'
-import { optionsFor, REPERTOIRES, SLOT_COLOR, SLOT_NAMES, type RepSlot } from '../../content/repertoires'
+import { SLOT_COLOR, SLOT_NAMES, type RepSlot } from '../../content/repertoires'
+import { optionsFor, REPERTOIRES } from '../../content/repertoireData'
 import { sanLineToUci } from '../../lib/chess'
 import { db, getSetting, setSetting } from '../../lib/db'
 import { LEVELS } from '../../lib/levels'

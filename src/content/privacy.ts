@@ -15,7 +15,7 @@ export const PRIVACY_SECTIONS: PrivacySection[] = [
   {
     title: 'En pocas palabras',
     paragraphs: [
-      'Jaque funciona sin cuenta: si no inicias sesión, todo tu progreso se guarda solo en tu dispositivo y no nos llega nada. No hay anuncios ni herramientas de analítica o seguimiento, y no vendemos ni cedemos tus datos.',
+      'Jaque funciona sin cuenta: si no inicias sesión, todo tu progreso se guarda solo en tu dispositivo y no nos llega nada de él (solo, si la app falla, un informe de error anónimo). No hay anuncios ni herramientas de analítica o seguimiento, y no vendemos ni cedemos tus datos.',
     ],
   },
   {
@@ -26,25 +26,26 @@ export const PRIVACY_SECTIONS: PrivacySection[] = [
       'Progreso sincronizado (solo con cuenta): lecciones, puzzles resueltos y su rating, tarjetas de repaso, repertorio de aperturas, errores para repasar, ajustes, XP, racha, récords y logros.',
       'Cuentas de Lichess y Chess.com (opcional): el nombre de usuario que conectas. Tus partidas públicas se descargan de Lichess o Chess.com y se analizan en tu dispositivo; las partidas no se suben a nuestros servidores, solo el nombre de usuario enlazado si tienes cuenta. Con Lichess, el permiso que das sirve solo para conocer tu usuario y se revoca al momento.',
       'Recordatorios (opcional, con cuenta): si activas los avisos push, guardamos la suscripción de notificaciones de tu navegador, tu zona horaria y las horas a las que quieres los avisos.',
+      'Informes de errores (automático, con o sin cuenta): si la app falla, envía un informe técnico con el mensaje y la pila del error, la pantalla en la que estabas y la versión de la app; como mucho 5 por sesión. No lleva tu correo, ningún identificador tuyo ni datos de tu progreso, y no guardamos tu dirección IP con él.',
     ],
   },
   {
     title: 'Para qué los usamos',
     paragraphs: [
-      'Para que puedas entrar en tu cuenta, tener el mismo progreso en todos tus dispositivos, importar y analizar tus partidas y recibir los recordatorios que elijas. No los usamos para nada más: ni publicidad, ni perfiles comerciales, ni decisiones automatizadas.',
+      'Para que puedas entrar en tu cuenta, tener el mismo progreso en todos tus dispositivos, importar y analizar tus partidas y recibir los recordatorios que elijas. Los informes de errores sirven solo para encontrar y arreglar fallos. No usamos los datos para nada más: ni publicidad, ni perfiles comerciales, ni decisiones automatizadas.',
       'La base legal es la ejecución del servicio que pides al crear la cuenta y, para los recordatorios, tu consentimiento, que puedes retirar desactivándolos en Progreso → Recordatorios.',
     ],
   },
   {
     title: 'Dónde se guardan',
     paragraphs: [
-      'La cuenta, el progreso sincronizado y las suscripciones de avisos se guardan en Supabase, en servidores de la Unión Europea (Fráncfort, Alemania). La aplicación web se sirve desde Cloudflare Pages, que, como cualquier servidor web, recibe tu dirección IP al descargarla. Lo que guardas sin cuenta se queda en el almacenamiento de tu navegador o de la app.',
+      'La cuenta, el progreso sincronizado, las suscripciones de avisos y los informes de errores se guardan en Supabase, en servidores de la Unión Europea (Fráncfort, Alemania). La aplicación web se sirve desde Cloudflare Pages, que, como cualquier servidor web, recibe tu dirección IP al descargarla. Lo que guardas sin cuenta se queda en el almacenamiento de tu navegador o de la app.',
     ],
   },
   {
     title: 'Cuánto tiempo',
     paragraphs: [
-      'Mientras tengas la cuenta. Al borrarla se eliminan de inmediato tu perfil, tu progreso sincronizado y tus suscripciones de avisos. Los datos del dispositivo se quedan en él hasta que los borras desde Cuenta o desinstalas la app.',
+      'Mientras tengas la cuenta. Al borrarla se eliminan de inmediato tu perfil, tu progreso sincronizado y tus suscripciones de avisos. Los informes de errores se borran solos a los 30 días. Los datos del dispositivo se quedan en él hasta que los borras desde Cuenta o desinstalas la app.',
     ],
   },
   {

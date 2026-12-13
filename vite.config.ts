@@ -24,15 +24,22 @@ function lessonIndex(): Plugin {
         .map((f) => {
           this.addWatchFile(join(dir, f))
           const l = JSON.parse(readFileSync(join(dir, f), 'utf8'))
-          return { id: l.id, title: l.title, level: l.level, pillar: l.pillar, summary: l.summary, puzzleThemes: l.puzzleThemes }
+          return { id: l.id, title: l.title, level: l.level, pillar: l.pillar, puzzleThemes: l.puzzleThemes }
         })
         .sort((a, b) => a.id.localeCompare(b.id))
+      // El resumen no va: solo lo enseña la portada de la lección, que ya tiene la lección completa.
       return `export default ${JSON.stringify(index)}`
     },
   }
 }
 
+const pkg = JSON.parse(readFileSync(join(import.meta.dirname, 'package.json'), 'utf8')) as { version: string }
+
 export default defineConfig({
+  define: {
+    // Versión para los informes de errores (src/lib/errorReport.ts): package.json + fecha del build.
+    __APP_VERSION__: JSON.stringify(`${pkg.version}+${new Date().toISOString().slice(0, 10)}`),
+  },
   plugins: [
     react(),
     lessonIndex(),
@@ -41,16 +48,50 @@ export default defineConfig({
       registerType: 'autoUpdate',
       // Se registra en `main.tsx` solo en la web: en la app nativa el SW serviría una versión antigua.
       injectRegister: false,
+      // Los iconos grandes del manifiesto solo sirven para instalar: fuera del precache (ver globIgnores).
+      includeManifestIcons: false,
       workbox: {
-        // El motor (≈1,9 MB) va en el precache para analizar sin conexión.
-        globPatterns: ['**/*.{js,css,html,svg,png,woff2,wasm,webmanifest}'],
-        // La fuente vietnamita no se usa en español: el navegador la bajaría solo si hiciera falta (unicode-range).
-        // 404.html solo lo usa el hosting para rutas que no existen.
-        globIgnores: ['data/**', '**/*-vietnamese-*', '404.html'],
-        maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
-        // Notificaciones: push, sincronización periódica y toque en el aviso (Fase 6).
-        importScripts: ['notify-sw.js'],
+        // Precache = solo el armazón (≈1 MB): HTML, CSS, fuente latina, JS de las vistas e iconos pequeños.
+        // Lecciones, motor, repertorios, Supabase y las otras fuentes se guardan al usarlos (runtimeCaching)
+        // o todos de golpe con «Descargar todo para usar sin conexión» (Cuenta).
+        globPatterns: ['**/*.{js,css,html,svg,png,woff2,webmanifest}'],
+        globIgnores: [
+          'data/**',
+          'engine/**',
+          // Un trozo por lección: N1-TAC-03-<hash>.js
+          'assets/N[0-9]-*.js',
+          'assets/repertoireData-*.js',
+          'assets/supabase-*.js',
+          // Solo la fuente latina: las demás las pide el navegador si hacen falta (unicode-range).
+          'assets/nunito-!(latin)-wght-*.woff2',
+          'assets/nunito-latin-ext-*.woff2',
+          // Iconos grandes del manifiesto: solo sirven para instalar.
+          'pwa-512.png',
+          'pwa-maskable-512.png',
+          // 404.html solo lo usa el hosting para rutas que no existen.
+          '404.html',
+        ],
         runtimeCaching: [
+          {
+            // Trozos con hash en el nombre (lecciones, repertorios, Supabase, fuentes): no cambian nunca.
+            urlPattern: ({ url, sameOrigin }) => sameOrigin && url.pathname.includes('/assets/'),
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'jaque-assets',
+              expiration: { maxEntries: 400, purgeOnQuotaError: true },
+              cacheableResponse: { statuses: [200] },
+            },
+          },
+          {
+            // Motor (Stockfish, ≈1,9 MB): se guarda la primera vez que se analiza.
+            urlPattern: ({ url, sameOrigin }) => sameOrigin && url.pathname.includes('/engine/'),
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'jaque-engine',
+              expiration: { maxEntries: 4 },
+              cacheableResponse: { statuses: [200] },
+            },
+          },
           {
             // Puzzles y aperturas: se cachean al usarlos y se actualizan en segundo plano.
             urlPattern: ({ url }) => url.pathname.includes('/data/') && url.pathname.endsWith('.json'),
@@ -86,6 +127,21 @@ export default defineConfig({
       },
     }),
   ],
+  build: {
+    rolldownOptions: {
+      output: {
+        // React y Dexie cambian poco: en su propio trozo siguen en caché entre versiones de la app.
+        codeSplitting: {
+          groups: [
+            { name: 'react', test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/ },
+            { name: 'dexie', test: /node_modules[\\/]dexie[\\/]/ },
+            // Se carga con import() (src/lib/supabase.ts); el nombre fijo deja sacarlo del precache.
+            { name: 'supabase', test: /node_modules[\\/]@supabase[\\/]/ },
+          ],
+        },
+      },
+    },
+  },
   test: {
     include: ['src/**/*.test.ts', 'scripts/**/*.test.ts'],
   },

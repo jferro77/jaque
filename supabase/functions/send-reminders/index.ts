@@ -4,6 +4,8 @@
 // SUPABASE_SERVICE_ROLE_KEY los pone Supabase automáticamente.
 // Misma lógica que src/lib/reminders.ts: solo se avisa si hace falta (sin XP hoy, puzzle del día sin hacer,
 // repasos pendientes) y como mucho una vez al día por tipo.
+// Una sola consulta: la RPC reminders_due (migración 0006) devuelve las suscripciones con algún aviso a esta hora
+// local y los datos para decidir (antes eran hasta 3 consultas por suscripción, en serie).
 import { createClient } from 'npm:@supabase/supabase-js@2'
 import webpush from 'npm:web-push@3'
 
@@ -14,14 +16,18 @@ interface Prefs {
   daily?: { on: boolean; hour: number }
   reviews?: { on: boolean; hour: number }
 }
-interface Sub {
+/** Fila de reminders_due(): suscripción con algún aviso pendiente a esta hora local. */
+interface Due {
   endpoint: string
-  user_id: string
   p256dh: string
   auth: string
-  tz: string
   prefs: Prefs
   last_sent: Partial<Record<Kind, string>>
+  local_day: string
+  local_hour: number
+  due_reviews: number
+  xp_today: boolean
+  daily_done: boolean
 }
 
 declare const Deno: { env: { get(k: string): string | undefined }; serve(h: (r: Request) => Response | Promise<Response>): void }
@@ -30,15 +36,6 @@ const env = (k: string) => {
   const v = Deno.env.get(k)
   if (!v) throw new Error(`Falta el secreto ${k}`)
   return v
-}
-
-function localNow(tz: string, now: Date) {
-  const parts = Object.fromEntries(
-    new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hourCycle: 'h23' })
-      .formatToParts(now)
-      .map((p) => [p.type, p.value]),
-  )
-  return { day: `${parts.year}-${parts.month}-${parts.day}`, hour: Number(parts.hour) }
 }
 
 const TEXT: Record<Kind, (n: number) => { title: string; body: string; go: string }> = {
@@ -55,45 +52,19 @@ Deno.serve(async (req) => {
   webpush.setVapidDetails(env('VAPID_SUBJECT'), env('VAPID_PUBLIC_KEY'), env('VAPID_PRIVATE_KEY'))
   const db = createClient(env('SUPABASE_URL'), env('SUPABASE_SERVICE_ROLE_KEY'))
   const now = new Date()
-  const { data: subs, error } = await db.from('push_subscriptions').select('*')
+  const { data: subs, error } = await db.rpc('reminders_due', { p_now: now.toISOString() })
   if (error) return new Response(error.message, { status: 500 })
 
   let sent = 0
-  for (const s of (subs ?? []) as Sub[]) {
-    if (!s.prefs?.enabled) continue
-    let local: { day: string; hour: number }
-    try {
-      local = localNow(s.tz, now)
-    } catch {
-      local = localNow('UTC', now)
-    }
+  for (const s of (subs ?? []) as Due[]) {
     const lastSent = { ...s.last_sent }
     for (const kind of ['daily', 'reviews', 'streak'] as Kind[]) {
       const cfg = s.prefs[kind]
-      if (!cfg?.on || cfg.hour !== local.hour || lastSent[kind] === local.day) continue
-      let n = 0
-      if (kind === 'reviews') {
-        const { count } = await db
-          .from('sync_records')
-          .select('key', { count: 'exact', head: true })
-          .eq('user_id', s.user_id)
-          .eq('tbl', 'cards')
-          .eq('deleted', false)
-          .lte('data->due', now.getTime())
-        n = count ?? 0
-        if (n === 0) continue
-      } else {
-        let q = db
-          .from('sync_records')
-          .select('key', { count: 'exact', head: true })
-          .eq('user_id', s.user_id)
-          .eq('tbl', 'xp')
-          .eq('deleted', false)
-          .eq('data->>day', local.day)
-        if (kind === 'daily') q = q.eq('data->>source', 'daily')
-        const { count } = await q
-        if ((count ?? 0) > 0) continue
-      }
+      if (!cfg?.on || cfg.hour !== s.local_hour || lastSent[kind] === s.local_day) continue
+      const n = s.due_reviews
+      if (kind === 'reviews' && n === 0) continue
+      if (kind === 'streak' && s.xp_today) continue
+      if (kind === 'daily' && s.daily_done) continue
       try {
         await webpush.sendNotification(
           { endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } },
@@ -101,7 +72,7 @@ Deno.serve(async (req) => {
           JSON.stringify({ ...TEXT[kind](n), tag: `jaque-${kind}` }),
           { TTL: 3600 },
         )
-        lastSent[kind] = local.day
+        lastSent[kind] = s.local_day
         sent++
       } catch (e) {
         const code = (e as { statusCode?: number }).statusCode

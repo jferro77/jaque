@@ -196,7 +196,7 @@ function Stat({ label, value, sub }: { label: string; value: string; sub?: strin
     <div className="min-w-0 rounded-[14px] bg-gray-800 p-3">
       <p className="text-xs text-gray-400">{label}</p>
       <p className="figure truncate text-xl">{value}</p>
-      {sub && <p className="truncate text-xs text-gray-500">{sub}</p>}
+      {sub && <p className="truncate text-xs text-gray-400">{sub}</p>}
     </div>
   )
 }

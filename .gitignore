@@ -31,3 +31,8 @@ public/engine
 
 # Estado local de la CLI de Supabase (ids del proyecto y la organización)
 supabase/.temp
+
+# Tests E2E (Playwright)
+dist-e2e
+test-results
+playwright-report

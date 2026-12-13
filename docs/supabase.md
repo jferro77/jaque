@@ -54,6 +54,8 @@ con todo cerrado.
    usuario) y un índice para buscar la XP del día.
 2. **Claves VAPID** (una vez): en una terminal, `npx web-push generate-vapid-keys`. Guarda las dos.
 3. **App**: en `.env.local` añade `VITE_VAPID_PUBLIC_KEY=<clave pública>` y reinicia `npm run dev`.
+   Después pega `supabase/migrations/0006_reminders_due.sql` → **Run**: crea la RPC `reminders_due()` (solo
+   `service_role`), que la función usa para leerlo todo en una consulta. **Sin ella la función nueva da 500.**
 4. **Función**: con la CLI de Supabase (`npx supabase login`, `npx supabase link --project-ref <ref>`):
    ```
    npx supabase secrets set VAPID_PUBLIC_KEY=<pública> VAPID_PRIVATE_KEY=<privada> VAPID_SUBJECT=mailto:tu@correo
@@ -116,6 +118,27 @@ gratuito. `0003_limits.sql` limita el tamaño de cada fila y `0004_quota.sql` a�
    ```
    Para el de 20 MB, igual con `update sync_usage set bytes = 20 * 1024 * 1024`.
    Necesitas al menos un usuario en **Authentication → Users** (entra una vez en la app).
+
+## 8. Registro de errores de la app (auditoría E-03, recomendado)
+La app envía los errores que no ha podido manejar (pantalla en blanco, promesa rechazada…) a la tabla
+`client_errors`: mensaje, pila, pantalla (`v` de la URL) y versión, **como mucho 5 por sesión** y sin datos
+personales (sin correo, user_id ni IP; se quitan correos, query de las URL y cadenas tipo clave; ver
+`src/lib/errorReport.ts`). Solo en producción (`npm run build`) y con Supabase configurado.
+
+1. **Extensión**: Database → Extensions → activa **pg_cron** (si ya la activaste para los recordatorios, nada).
+2. **Aplica 0005**: SQL Editor → pega `supabase/migrations/0005_client_errors.sql` → **Run**. Qué hace:
+   - crea `client_errors` con límites de tamaño (mensaje ≤ 500, pila ≤ 4000, pantalla y versión ≤ 40);
+   - RLS: `anon` y `authenticated` solo pueden **insertar**; nadie puede leer, editar ni borrar desde la app (se
+     consulta en Table Editor o SQL Editor);
+   - un trigger descarta las filas por encima de 300 en el último minuto (avalanchas);
+   - programa con pg_cron `jaque-client-errors-30d` (cada noche, 03:17 UTC): **borra las filas de más de 30 días**.
+3. **Comprobar**:
+   ```sql
+   select jobname, schedule, command from cron.job where jobname = 'jaque-client-errors-30d';
+   select created_at, kind, view, version, left(message, 120) from client_errors order by id desc limit 20;
+   ```
+   Para forzar uno en producción: en la consola del navegador, `setTimeout(() => { throw new Error('prueba') })`.
+   Para quitar el borrado automático: `select cron.unschedule('jaque-client-errors-30d');`.
 
 ## Lichess y Chess.com
 No hace falta registrar nada:

@@ -1,8 +1,8 @@
-import type { User } from '@supabase/supabase-js'
+import type { SupabaseClient, User } from '@supabase/supabase-js'
 import { useSyncExternalStore } from 'react'
 import { clearLocalData } from '../../lib/backup'
 import { db } from '../../lib/db'
-import { supabase, supabaseRemote } from '../../lib/supabase'
+import { getSupabase, supabaseConfigured, supabaseRemote } from '../../lib/supabase'
 import { claimDevice, sync, syncErrorMessage } from '../../lib/sync'
 import { celebrate } from '../../ui/celebrate'
 import { friendlyError } from '../../lib/format'
@@ -17,7 +17,7 @@ export interface SyncState {
   lastSync?: string
 }
 
-let state: SyncState = { configured: !!supabase, user: null, status: 'idle' }
+let state: SyncState = { configured: supabaseConfigured, user: null, status: 'idle' }
 const listeners = new Set<() => void>()
 
 function set(p: Partial<SyncState>) {
@@ -48,6 +48,7 @@ export function syncNow(): Promise<void> {
 
 async function doSync() {
   const user = state.user
+  const supabase = await getSupabase()
   if (!supabase || !user) return
   if (!navigator.onLine) return set({ status: 'offline' })
   if ((await claimDevice(user.id)) === 'other') return set({ status: 'other-account' })
@@ -73,12 +74,26 @@ const INTERVAL_MS = 60_000
 let started = false
 
 export function startSync() {
-  if (started || !supabase) return
+  if (started || !supabaseConfigured) return
   started = true
-  supabase.auth.getSession().then(({ data }) => {
-    set({ user: data.session?.user ?? null })
-    syncNow()
+  getSupabase().then((supabase) => {
+    if (!supabase) return
+    supabase.auth.getSession().then(({ data }) => {
+      set({ user: data.session?.user ?? null })
+      syncNow()
+    })
+    listenAuth(supabase)
+  }, (e) => {
+    console.error('[jaque] No se pudo cargar Supabase:', e)
+    set({ status: 'error', error: 'No se pudo cargar la sincronización. Se reintentará al recargar.' })
   })
+  setInterval(() => document.visibilityState === 'visible' && syncNow(), INTERVAL_MS)
+  document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && syncNow())
+  window.addEventListener('online', () => syncNow())
+  window.addEventListener('offline', () => set({ status: 'offline' }))
+}
+
+function listenAuth(supabase: SupabaseClient) {
   supabase.auth.onAuthStateChange((event, session) => {
     const prev = state.user?.id
     set({ user: session?.user ?? null })
@@ -87,10 +102,6 @@ export function startSync() {
       syncNow()
     }
   })
-  setInterval(() => document.visibilityState === 'visible' && syncNow(), INTERVAL_MS)
-  document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && syncNow())
-  window.addEventListener('online', () => syncNow())
-  window.addEventListener('offline', () => set({ status: 'offline' }))
 }
 
 /**
@@ -131,7 +142,7 @@ async function welcome(user: User) {
 
 export async function signOut({ clearDevice = false }: { clearDevice?: boolean } = {}) {
   await syncNow()
-  await supabase?.auth.signOut()
+  await (await getSupabase())?.auth.signOut()
   if (clearDevice) {
     await clearLocalData(db)
     window.dispatchEvent(new Event(SYNCED_EVENT))
@@ -140,6 +151,7 @@ export async function signOut({ clearDevice = false }: { clearDevice?: boolean }
 
 /** Borra la cuenta en el servidor (y sus datos, en cascada) y los datos de este dispositivo. */
 export async function deleteAccount() {
+  const supabase = await getSupabase()
   if (!supabase) return
   const { error } = await supabase.rpc('delete_account')
   if (error) throw new Error(error.message)

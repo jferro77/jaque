@@ -39,6 +39,8 @@ export default function PuzzleTrainer({ initialTheme = '', initialMode = 'rated'
   const [message, setMessage] = useState('')
   const [, setTick] = useState(0)
   const [analyse, setAnalyse] = useState(false)
+  /** Tema pedido por un enlace que no existe: se avisa y se entrena con Mezcla. */
+  const [unknownTheme, setUnknownTheme] = useState<string | null>(null)
   const startedAt = useRef(0)
   const usedHint = useRef(false)
   const timers = useRef<number[]>([])
@@ -79,6 +81,7 @@ export default function PuzzleTrainer({ initialTheme = '', initialMode = 'rated'
       } else {
         // Un tema que no existe (enlace viejo o mal escrito) vuelve a Mezcla en vez de decir que no quedan.
         if (theme && !(await loadPuzzleIndex()).themes[theme]) {
+          setUnknownTheme(theme)
           setTheme('')
           return
         }
@@ -242,6 +245,11 @@ export default function PuzzleTrainer({ initialTheme = '', initialMode = 'rated'
       </div>
 
       <div className="space-y-4">
+        {unknownTheme && (
+          <p role="status" className="rounded-[14px] bg-coral-soft p-3 text-sm font-semibold text-gray-100">
+            No hay ningún tema «{unknownTheme}». Te enseñamos puzzles de <strong>Mezcla</strong>; elige otro tema abajo.
+          </p>
+        )}
         {run && (
           <div className="card">
             <p className="flex items-center gap-2 font-display text-lg font-bold">

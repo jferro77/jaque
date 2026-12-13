@@ -1,11 +1,8 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { isLichessCallback, startGamesRefresh } from './features/account/links'
 import { startSync, useSyncState } from './features/account/syncStore'
-import PuzzleTrainer from './features/puzzles/PuzzleTrainer'
 import DailyPlan from './features/plan/DailyPlan'
 import { currentLevel } from './features/plan/level'
-import RepertoireChooser from './features/plan/RepertoireChooser'
-import DailyPuzzle from './features/gamification/DailyPuzzle'
 import { GO_EVENT, startReminders } from './features/gamification/notify'
 import Toasts from './features/gamification/Toasts'
 import TodayCard, { HeaderBadge } from './features/gamification/TodayCard'
@@ -19,10 +16,14 @@ import RecentGames from './features/home/RecentGames'
 import CoachGreeting from './features/home/CoachGreeting'
 import SuccessDialog from './ui/SuccessDialog'
 import ErrorBoundary from './ui/ErrorBoundary'
+import { focusables, trapFocus } from './ui/focus'
 import AnalyzedToast from './features/review/AnalyzedToast'
 import { historyStep, isOnboarded } from './features/onboarding/state'
 
 // Pantallas menos usadas o pesadas (motor, informes): se descargan al abrirlas.
+const PuzzleTrainer = lazy(() => import('./features/puzzles/PuzzleTrainer'))
+const DailyPuzzle = lazy(() => import('./features/gamification/DailyPuzzle'))
+const RepertoireChooser = lazy(() => import('./features/plan/RepertoireChooser'))
 const AnalysisPage = lazy(() => import('./features/engine/AnalysisPage'))
 const OpeningTrainer = lazy(() => import('./features/openings/OpeningTrainer'))
 const PlacementTest = lazy(() => import('./features/plan/PlacementTest'))
@@ -34,7 +35,7 @@ const ProgressPage = lazy(() => import('./features/gamification/ProgressPage'))
 const AchievementsPage = lazy(() => import('./features/gamification/AchievementsPage'))
 const AccountPage = lazy(() => import('./features/account/AccountPage'))
 const LessonViewer = lazy(() => import('./features/lessons/LessonViewer'))
-const LessonList = lazy(() => import('./features/lessons/LessonViewer').then((m) => ({ default: m.LessonList })))
+const LessonList = lazy(() => import('./features/lessons/LessonList'))
 const PuzzleRun = lazy(() => import('./features/gamification/PuzzleRun'))
 const Onboarding = lazy(() => import('./features/onboarding/Onboarding'))
 const PrivacyPage = lazy(() => import('./features/account/PrivacyPage'))
@@ -187,11 +188,22 @@ export default function App() {
   useEffect(() => {
     document.title = currentTab && current !== 'home' ? `${currentTab.label} · Jaque` : 'Jaque — Aprende ajedrez'
   }, [current, currentTab])
+  // Menú «Más»: modal; el foco entra en él, no sale con Tab y vuelve al botón «Más» al cerrar.
+  const sheetRef = useRef<HTMLDivElement>(null)
+  const moreBtnRef = useRef<HTMLButtonElement>(null)
   useEffect(() => {
     if (!moreOpen) return
-    const on = (e: KeyboardEvent) => e.key === 'Escape' && setMoreOpen(false)
+    focusables(sheetRef.current)[0]?.focus()
+    const on = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMoreOpen(false)
+      else if (e.key === 'Tab') trapFocus(e, sheetRef.current)
+    }
     window.addEventListener('keydown', on)
-    return () => window.removeEventListener('keydown', on)
+    const btn = moreBtnRef.current
+    return () => {
+      window.removeEventListener('keydown', on)
+      if (btn?.isConnected && btn.offsetParent) btn.focus()
+    }
   }, [moreOpen])
   const openGame = (gameId: string, ply?: number) => go({ name: 'review', gameId, ply })
   const practice = (theme: string) => go({ name: 'puzzles', theme })
@@ -249,7 +261,7 @@ export default function App() {
       variant === 'side'
         ? `flex w-full items-center gap-3 rounded-[10px] px-3 py-2.5 text-[15px] font-medium transition-colors ${active ? 'bg-brand-soft text-brand-strong' : 'text-gray-300 hover:bg-gray-700 hover:text-gray-100'}`
         : variant === 'bottom'
-          ? `flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 text-[11px] font-semibold ${active ? 'text-brand' : 'text-gray-400'}`
+          ? `flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 text-xs font-semibold ${active ? 'text-brand' : 'text-gray-400'}`
           : `flex items-center gap-3 rounded-[14px] border-2 bg-gray-900 p-3 text-left font-extrabold ${active ? 'border-brand' : 'border-gray-700'}`
     return (
       <button key={t.name} className={cls} aria-current={active ? 'page' : undefined} onClick={() => go({ name: t.name } as View)}>
@@ -425,7 +437,8 @@ export default function App() {
       >
         {TABS.filter((t) => t.primary).map((t) => navButton(t, 'bottom'))}
         <button
-          className={`flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 text-[11px] font-semibold ${moreActive ? 'text-brand' : 'text-gray-400'}`}
+          ref={moreBtnRef}
+          className={`flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 text-xs font-semibold ${moreActive ? 'text-brand' : 'text-gray-400'}`}
           aria-expanded={moreOpen}
           aria-controls="more-sheet"
           onClick={() => setMoreOpen(!moreOpen)}
@@ -441,7 +454,9 @@ export default function App() {
           <div className="absolute inset-0 bg-gray-950/60" />
           <div
             id="more-sheet"
+            ref={sheetRef}
             role="dialog"
+            aria-modal="true"
             aria-label="Más secciones"
             className="absolute inset-x-0 bottom-0 grid grid-cols-2 gap-2 rounded-t-[20px] bg-gray-800 px-4 pt-2 pb-[calc(5rem+env(safe-area-inset-bottom))] animate-rise"
             onClick={(e) => e.stopPropagation()}

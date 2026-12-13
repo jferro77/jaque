@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { answer, isFinished, nextTarget, placementResult, PLACEMENT_QUESTIONS, startPlacement } from './placement'
 import { findDeviation } from './deviations'
-import { REPERTOIRES } from '../content/repertoires'
+import { REPERTOIRES } from '../content/repertoireData'
 import { Chess } from 'chess.js'
 
 describe('test de colocación', () => {

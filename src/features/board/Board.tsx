@@ -4,7 +4,7 @@ import { Chessground } from 'chessground'
 import type { Api } from 'chessground/api'
 import type { DrawShape } from 'chessground/draw'
 import type { Key } from 'chessground/types'
-import { isPromotion, legalDests, turnColor, type Color } from '../../lib/chess'
+import { describeBoard, isPromotion, legalDests, parseMoveInput, sanOf, spokenMove, turnColor, type Color } from '../../lib/chess'
 import { moveSound } from '../../ui/sound'
 
 export interface BoardProps {
@@ -21,6 +21,8 @@ export interface BoardProps {
   onMove?: (uci: string) => void
   /** Insignia en la esquina superior derecha de una casilla (p. ej. la clasificación de la última jugada). */
   badge?: { square: string; node: React.ReactNode }
+  /** Texto para lectores de pantalla (p. ej. «Correcto», «Incorrecto»); se anuncia cuando cambia. */
+  announce?: string
 }
 
 const PROMO = [
@@ -36,6 +38,14 @@ export default function Board(props: BoardProps) {
   const api = useRef<Api | null>(null)
   const onMoveRef = useRef(props.onMove)
   const [promo, setPromo] = useState<{ from: Square; to: Square } | null>(null)
+  /** Última jugada hecha por el usuario: no se le vuelve a anunciar. */
+  const ownMove = useRef<string | null>(null)
+  const [live, setLive] = useState('')
+  const [lastSan, setLastSan] = useState<{ uci: string; san: string } | null>(null)
+  const userMove = (uci: string) => {
+    ownMove.current = uci
+    onMoveRef.current?.(uci)
+  }
 
   useEffect(() => {
     onMoveRef.current = props.onMove
@@ -77,7 +87,7 @@ export default function Board(props: BoardProps) {
         events: {
           after: (from, to) => {
             if (isPromotion(chess, from as Square, to as Square)) setPromo({ from: from as Square, to: to as Square })
-            else onMoveRef.current?.(from + to)
+            else userMove(from + to)
           },
         },
       },
@@ -85,19 +95,36 @@ export default function Board(props: BoardProps) {
     })
   })
 
-  // Suena cada jugada nueva (no al abrir la posición).
+  // Suena cada jugada nueva (no al abrir la posición) y se anuncia la del rival.
   const previous = useRef(fen)
   useEffect(() => {
     const before = previous.current
     previous.current = fen
     const pieces = (f: string) => f.split(' ')[0].replace(/[^a-z]/gi, '').length
-    if (before !== fen && lastMove) moveSound(pieces(fen) < pieces(before))
+    if (before === fen || !lastMove) return
+    moveSound(pieces(fen) < pieces(before))
+    const san = sanOf(before, lastMove)
+    if (san) setLastSan({ uci: lastMove, san })
+    const mine = ownMove.current === lastMove
+    ownMove.current = null
+    const chess = new Chess(fen)
+    const parts: string[] = []
+    if (san && !mine) parts.push(`${chess.turn() === 'w' ? 'Negras' : 'Blancas'}: ${spokenMove(san)}.`)
+    else if (chess.isCheckmate()) parts.push('Jaque mate.')
+    if (parts.length) setLive((l) => parts.join(' ') + (l.endsWith('\u00a0') ? '' : '\u00a0'))
   }, [fen, lastMove])
 
+
   const color = fen.split(' ')[1] === 'w' ? 'w' : 'b'
+  const turn: Color = color === 'w' ? 'white' : 'black'
+  const canMove = movable === 'both' || movable === turn
+  const label = describeBoard(fen, lastSan && lastSan.uci === lastMove ? lastSan.san : undefined)
   return (
+    <div className="w-full">
     <div className="relative w-full aspect-square">
-      <div ref={el} className="cg-wrap w-full h-full" />
+      <div role="img" aria-label={label} className="absolute inset-0">
+        <div ref={el} className="cg-wrap w-full h-full" />
+      </div>
       {props.badge && <SquareBadge square={props.badge.square} orientation={orientation}>{props.badge.node}</SquareBadge>}
       {promo && (
         <div className="absolute inset-0 z-10 flex items-center justify-center bg-black/60">
@@ -108,7 +135,7 @@ export default function Board(props: BoardProps) {
                 className="h-14 w-14 rounded-lg bg-gray-200 text-4xl text-gray-900 hover:bg-white"
                 onClick={() => {
                   setPromo(null)
-                  onMoveRef.current?.(promo.from + promo.to + x.p)
+                  userMove(promo.from + promo.to + x.p)
                 }}
               >
                 {x[color]}
@@ -121,6 +148,89 @@ export default function Board(props: BoardProps) {
         </div>
       )}
     </div>
+      <p className="sr-only" aria-live="polite" aria-atomic="true">
+        {props.announce ? `${props.announce} ${live}` : live}
+      </p>
+      {movable !== 'none' && props.onMove && <MoveInput fen={fen} myTurn={canMove} onMove={userMove} />}
+    </div>
+  )
+}
+
+/** En pantallas táctiles el campo va plegado detrás del botón «Teclado»; en escritorio se ve siempre. */
+const touch = () => typeof window !== 'undefined' && !!window.matchMedia?.('(pointer: coarse)').matches
+
+/** Campo «Escribe tu jugada»: SAN en español o inglés, o UCI. */
+function MoveInput({ fen, myTurn, onMove }: { fen: string; myTurn: boolean; onMove: (uci: string) => void }) {
+  const [open, setOpen] = useState(() => !touch() || sessionStorage.getItem('jaque:move-input') === '1')
+  const [text, setText] = useState('')
+  const [error, setError] = useState('')
+  const input = useRef<HTMLInputElement>(null)
+  if (!open)
+    return (
+      <div className="mt-2 flex justify-end">
+        <button
+          type="button"
+          className="btn btn-ghost min-h-9 px-3 text-sm"
+          onClick={() => {
+            sessionStorage.setItem('jaque:move-input', '1')
+            setOpen(true)
+            requestAnimationFrame(() => input.current?.focus())
+          }}
+        >
+          ⌨️ Teclado
+        </button>
+      </div>
+    )
+  return (
+    <form
+      className="mt-2"
+      onSubmit={(e) => {
+        e.preventDefault()
+        if (!text.trim()) return
+        if (!myTurn) {
+          setError('Espera: ahora mueve el rival.')
+          return
+        }
+        const uci = parseMoveInput(fen, text)
+        if (!uci) {
+          setError(`«${text.trim()}» no es una jugada legal aquí. Ejemplos: Cf3, e4, O-O, e2e4.`)
+          return
+        }
+        setError('')
+        setText('')
+        onMove(uci)
+      }}
+    >
+      <div className="flex gap-2">
+        <label className="sr-only" htmlFor="move-input">
+          Escribe tu jugada
+        </label>
+        <input
+          ref={input}
+          id="move-input"
+          className="input min-w-0 flex-1"
+          placeholder="Tu jugada: Cf3, e4, O-O…"
+          autoComplete="off"
+          autoCapitalize="off"
+          spellCheck={false}
+          value={text}
+          aria-invalid={!!error}
+          aria-describedby={error ? 'move-input-error' : undefined}
+          onChange={(e) => {
+            setText(e.target.value)
+            setError('')
+          }}
+        />
+        <button type="submit" className="btn">
+          Jugar
+        </button>
+      </div>
+      {error && (
+        <p id="move-input-error" role="alert" className="mt-1 text-sm font-medium text-coral">
+          {error}
+        </p>
+      )}
+    </form>
   )
 }
 

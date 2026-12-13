@@ -1,4 +1,3 @@
-import { Chess } from 'chess.js'
 import type { Color } from './chess.ts'
 import type { RunMode } from './rush.ts'
 
@@ -94,7 +93,9 @@ export function viewFromSearch(search: string): View {
     case 'play': {
       const fen = p.get('fen')
       const color = p.get('color')
-      if (!fen || (color !== 'white' && color !== 'black') || !validFen(fen)) return { name: 'home' }
+      // Una FEN mal escrita no se descarta aquí: PlayVsEngine avisa y ofrece volver (y chess.js no entra en el
+      // arranque de la app).
+      if (!fen || (color !== 'white' && color !== 'black')) return { name: 'home' }
       return { name, fen, color, back: { name: 'review' } }
     }
     case 'run': {
@@ -103,15 +104,6 @@ export function viewFromSearch(search: string): View {
     }
   }
   return { name: 'home' }
-}
-
-function validFen(fen: string): boolean {
-  try {
-    new Chess(fen)
-    return true
-  } catch {
-    return false
-  }
 }
 
 /** Lo que se guarda en `history.state`: la pantalla completa y su posición en el historial de la app. */

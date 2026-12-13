@@ -26,3 +26,14 @@ export function chunkText(text: string, max = 150): string[] {
   }
   return out.length ? out : [text]
 }
+
+/** Nombre de cada pilar del temario. */
+export const PILLAR_NAMES: Record<string, string> = {
+  TAC: 'Táctica',
+  CAL: 'Cálculo',
+  FIN: 'Finales',
+  EST: 'Estrategia',
+  MED: 'Medio juego',
+  ANA: 'Análisis',
+  APE: 'Aperturas',
+}

@@ -71,7 +71,7 @@ export default function Highlights({ items, onOpen }: { items: GameItem[]; onOpe
                 )}
               </span>
               {c.h && (
-                <span className="text-gray-500">
+                <span className="text-gray-400">
                   <Icon name="arrow" size={18} />
                 </span>
               )}
@@ -88,7 +88,7 @@ function Stat({ label, value, sub }: { label: string; value: string; sub?: strin
     <div className="rounded-[14px] bg-gray-800 p-3">
       <p className="text-xs text-gray-400">{label}</p>
       <p className="figure text-xl">{value}</p>
-      {sub && <p className="text-xs text-gray-500">{sub}</p>}
+      {sub && <p className="text-xs text-gray-400">{sub}</p>}
     </div>
   )
 }

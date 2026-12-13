@@ -221,7 +221,7 @@ function ReminderPanel() {
             </button>
           </div>
           {msg && <p className="mt-2 text-sm text-red-300">{msg}</p>}
-          <p className="mt-2 text-xs text-gray-500">
+          <p className="mt-2 text-xs text-gray-400">
             {platform === 'native'
               ? 'App móvil: los avisos se programan en el teléfono y llegan aunque la app esté cerrada.'
               : pushAvailable() && sync.user

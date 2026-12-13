@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { Chess } from 'chess.js'
 import Board from '../board/Board'
-import { playUci, type Color } from '../../lib/chess'
+import { isValidFen, playUci, type Color } from '../../lib/chess'
+import Notice from '../../ui/Notice'
 import { getEngine } from '../engine/engine'
 
 /** Nivel de habilidad de Stockfish (0–20) que imita a un rival de cada nivel de la app. */
@@ -11,7 +12,24 @@ const SKILL_BY_LEVEL: Record<number, number> = { 1: 0, 2: 3, 3: 6, 4: 10, 5: 15 
  * Practica una posición de tus partidas contra el motor con fuerza limitada a tu nivel
  * (idea de Maia/Noctie: un rival humano de tu nivel; aquí, Stockfish con habilidad reducida).
  */
-export default function PlayVsEngine({ fen, color, level, onBack }: { fen: string; color: Color; level: number; onBack: () => void }) {
+export default function PlayVsEngine(props: Props) {
+  if (!isValidFen(props.fen))
+    return (
+      <Notice title="Esta posición no es válida" icon="games" actions={[{ label: 'Ir a Partidas', primary: true, onClick: props.onBack }]}>
+        Puede que el enlace esté incompleto o mal copiado.
+      </Notice>
+    )
+  return <Game {...props} />
+}
+
+interface Props {
+  fen: string
+  color: Color
+  level: number
+  onBack: () => void
+}
+
+function Game({ fen, color, level, onBack }: Props) {
   const [pos, setPos] = useState(fen)
   const [last, setLast] = useState<string>()
   const [thinking, setThinking] = useState(false)

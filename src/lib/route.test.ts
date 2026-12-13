@@ -27,10 +27,13 @@ describe('rutas', () => {
     expect(v).toEqual({ name: 'play', fen, color: 'black', back: { name: 'review' } })
   })
 
+  it('una FEN mal escrita llega a la vista (que avisa)', () => {
+    expect(viewFromSearch('v=play&fen=garbage&color=white')).toEqual({ name: 'play', fen: 'garbage', color: 'white', back: { name: 'review' } })
+  })
+
   it('lo desconocido o incompleto lleva a Inicio', () => {
     expect(viewFromSearch('v=inventada')).toEqual({ name: 'home' })
     expect(viewFromSearch('v=play&fen=x')).toEqual({ name: 'home' })
-    expect(viewFromSearch('v=play&fen=garbage&color=white')).toEqual({ name: 'home' })
     expect(viewFromSearch('v=run&modo=otro')).toEqual({ name: 'run', mode: undefined })
     expect(viewFromSearch('lichess=callback&code=1')).toEqual({ name: 'home' })
   })

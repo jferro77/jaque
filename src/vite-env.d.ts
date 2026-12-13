@@ -13,3 +13,6 @@ declare module 'virtual:lesson-index' {
   const index: import('./content/lessons').LessonMeta[]
   export default index
 }
+
+/** Versión de la app (package.json + fecha del build), para los informes de errores. */
+declare const __APP_VERSION__: string

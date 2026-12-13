@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import PlacementSolver from './PlacementSolver'
+import PuzzleSolver from '../puzzles/PuzzleSolver'
 import { bandsByDistance, loadBand, PUZZLES_LOAD_ERROR } from '../puzzles/data'
 import Notice from '../../ui/Notice'
 import { setSetting } from '../../lib/db'
@@ -136,7 +136,8 @@ export default function PlacementTest({ onFinish }: { onFinish: () => void }) {
   return (
     <div className="grid gap-4 md:grid-cols-[minmax(0,min(520px,calc(100dvh-130px)))_1fr]">
       {puzzle ? (
-        <PlacementSolver
+        <PuzzleSolver
+          revealOnFail
           key={puzzle.id}
           puzzle={puzzle}
           onReady={() => setReady(true)}

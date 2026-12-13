@@ -1,4 +1,5 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react'
+import { reportError } from '../lib/errorReport'
 import Icon from './Icon'
 
 interface Props {
@@ -20,6 +21,7 @@ export default class ErrorBoundary extends Component<Props, { error: Error | nul
 
   componentDidCatch(error: Error, info: ErrorInfo) {
     console.error('[jaque] Error al mostrar la pantalla', error, info.componentStack)
+    reportError('render', error)
   }
 
   render() {

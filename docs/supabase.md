@@ -74,6 +74,49 @@ Qué envía (como `src/lib/reminders.ts`): a la hora elegida en la zona horaria 
 día: racha (si hoy no hay XP), puzzle del día (si no está hecho) y repasos (si hay tarjetas vencidas). Las
 suscripciones caducadas (404/410) se borran solas.
 
+## 7. Límites y cuota por usuario (auditoría, recomendado antes de publicar)
+Con la clave pública y el registro abierto, cualquiera podría crear una cuenta y llenar la base de datos del plan
+gratuito. `0003_limits.sql` limita el tamaño de cada fila y `0004_quota.sql` añade la cuota por usuario.
+
+1. **¿Está aplicada 0003?** En SQL Editor ejecuta:
+   ```sql
+   select conname from pg_constraint where conname = 'sync_records_data_size';
+   ```
+   Si no devuelve ninguna fila, pega `supabase/migrations/0003_limits.sql` → **Run** (necesita 0002 aplicada: crea
+   restricciones en `push_subscriptions`).
+2. **Aplica 0004**: pega `supabase/migrations/0004_quota.sql` → **Run**. Va en una transacción: si falla, no cambia
+   nada. Qué hace:
+   - solo admite en `sync_records.tbl` los nombres de `SYNC_SPECS` (`src/lib/sync.ts`); si se añade una tabla
+     sincronizada, hay que añadirla también a esta restricción (lo comprueba un test de `sync.test.ts`);
+   - crea `sync_usage` (filas y bytes por usuario; RLS: cada uno solo lee la suya), mantenida por un trigger;
+   - rechaza las escrituras que dejarían a un usuario por encima de **50 000 filas** o **20 MB** de `data`, con el
+     mensaje «Cuota de sincronización superada: …» (la app lo muestra en Cuenta como aviso en español);
+   - sustituye el trigger de 0003 (que contaba con `count(*)`) y rellena `sync_usage` con los usuarios existentes.
+   Si falla con `sync_records_tbl_known`, hay filas con otro `tbl`: míralas con
+   `select tbl, count(*) from sync_records group by tbl;`.
+3. **Comprobar** (SQL Editor; corre como administrador, así que se hace dentro de una transacción que se deshace):
+   ```sql
+   -- Uso calculado frente al real: deben coincidir.
+   select u.user_id, u.rows, u.bytes,
+          (select count(*) from sync_records r where r.user_id = u.user_id) as filas_reales
+     from sync_usage u;
+
+   -- a) Un tbl desconocido falla con "violates check constraint sync_records_tbl_known".
+   begin;
+   insert into sync_records (user_id, tbl, key, data) values ((select id from auth.users limit 1), 'x', 'k', '{}');
+   rollback;
+
+   -- b) Un usuario por encima del tope recibe el error de cuota.
+   begin;
+   update sync_usage set rows = 50000 where user_id = (select id from auth.users limit 1);
+   insert into sync_records (user_id, tbl, key, data)
+     values ((select id from auth.users limit 1), 'settings', 'prueba-cuota', '{}');
+   -- → ERROR: Cuota de sincronización superada: máximo 50 000 registros por cuenta
+   rollback;
+   ```
+   Para el de 20 MB, igual con `update sync_usage set bytes = 20 * 1024 * 1024`.
+   Necesitas al menos un usuario en **Authentication → Users** (entra una vez en la app).
+
 ## Lichess y Chess.com
 No hace falta registrar nada:
 - **Lichess** usa OAuth con PKCE sin secreto ni registro previo (el `client_id` es libre: `jaque-app`). Solo se

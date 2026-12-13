@@ -22,15 +22,15 @@ const primary = 'btn btn-primary'
 const input = 'input'
 
 
-export default function AccountPage() {
+export default function AccountPage({ onPrivacy }: { onPrivacy: () => void }) {
   return (
     <div className="mx-auto max-w-2xl space-y-4">
       <h1 className="page-title">Cuenta y ajustes</h1>
-      <AccountBox />
+      <AccountBox onPrivacy={onPrivacy} />
       <AppearanceBox />
       <LinksBox />
       <DataBox />
-      <AboutBox />
+      <AboutBox onPrivacy={onPrivacy} />
     </div>
   )
 }
@@ -119,7 +119,7 @@ function GoogleLogo() {
   )
 }
 
-function AccountBox() {
+function AccountBox({ onPrivacy }: { onPrivacy: () => void }) {
   const s = useSyncState()
   const [email, setEmail] = useState('')
   const [msg, setMsg] = useState<string | null>(null)
@@ -186,6 +186,10 @@ function AccountBox() {
           Entrar con Google
         </button>
         {msg && <p className="text-sm text-gray-300">{msg}</p>}
+        <p className="text-xs text-gray-400">
+          Al entrar guardamos tu correo y tu progreso para sincronizarlo.{' '}
+          <PrivacyLink onClick={onPrivacy} />
+        </p>
       </section>
     )
   }
@@ -435,9 +439,9 @@ function DataBox() {
 
   const doImport = async (file: File) => {
     try {
-      if (!confirm('Importar sustituye el progreso actual por el del fichero. ¿Continuar?')) return
+      if (!confirm('Importar añade el progreso del fichero al actual: no se borra nada y, si algo está en los dos, se queda la versión más reciente. ¿Continuar?')) return
       await importData(JSON.parse(await file.text()))
-      setMsg('Progreso importado.')
+      setMsg('Progreso importado y fusionado con el actual.')
       window.dispatchEvent(new Event(SYNCED_EVENT))
       syncNow()
     } catch (e) {
@@ -502,10 +506,26 @@ function DataBox() {
 }
 
 /**
- * Dirección pública del código fuente. Chessground y Stockfish son GPL-3.0: al distribuir la app hay que
- * ofrecer su código. Mientras el repositorio sea privado se deja en null y no se muestra el enlace.
+ * Dirección pública del código fuente (`VITE_SOURCE_URL`). Chessground y Stockfish son GPL-3.0: al distribuir
+ * la app hay que ofrecer su código. Basta con poner la URL del repositorio público en la variable de entorno.
  */
-const SOURCE_URL: string | null = null
+const SOURCE_URL = import.meta.env.VITE_SOURCE_URL?.trim() || null
+
+/** Enlace a la pantalla Privacidad con aspecto de enlace (va por el historial de la app). */
+export function PrivacyLink({ onClick, label = 'Política de privacidad' }: { onClick: () => void; label?: string }) {
+  return (
+    <a
+      className="underline"
+      href="?v=privacy"
+      onClick={(e) => {
+        e.preventDefault()
+        onClick()
+      }}
+    >
+      {label}
+    </a>
+  )
+}
 
 const CREDITS: { name: string; what: string; license: string; url: string }[] = [
   { name: 'Stockfish', what: 'motor de análisis', license: 'GPL-3.0', url: 'https://github.com/official-stockfish/Stockfish' },
@@ -519,14 +539,20 @@ const CREDITS: { name: string; what: string; license: string; url: string }[] = 
   { name: 'lichess-org/chess-openings', what: 'nombres de aperturas', license: 'CC0', url: 'https://github.com/lichess-org/chess-openings' },
 ]
 
-function AboutBox() {
+function AboutBox({ onPrivacy }: { onPrivacy: () => void }) {
   return (
     <section className={box}>
-      <h2 className="text-lg">Acerca de y licencias</h2>
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 className="text-lg">Acerca de y licencias</h2>
+        <button className="btn btn-ghost min-h-9 px-2 text-sm" onClick={onPrivacy}>
+          <Icon name="lock" size={16} />
+          Privacidad
+        </button>
+      </div>
       <p className="text-sm text-gray-300">
         Jaque usa software libre y datos abiertos. Stockfish y Chessground se distribuyen bajo la licencia GNU GPL v3,
         que te da derecho a obtener, estudiar y modificar su código.
-        {SOURCE_URL && (
+        {SOURCE_URL ? (
           <>
             {' '}
             <a className="underline" href={SOURCE_URL} target="_blank" rel="noreferrer">
@@ -534,6 +560,10 @@ function AboutBox() {
             </a>
             .
           </>
+        ) : (
+          // TODO(legal): definir VITE_SOURCE_URL al publicar el repositorio. Mientras tanto, el código se ofrece a
+          // petición por el correo de contacto de la ficha de la tienda (no hay correo propio en la app todavía).
+          ' Puedes pedirnos el código fuente completo de Jaque escribiendo al correo de contacto que aparece en la ficha de la app en la tienda.'
         )}
       </p>
       <ul className="space-y-1 text-sm">

@@ -10,7 +10,7 @@ import { GO_EVENT, startReminders } from './features/gamification/notify'
 import Toasts from './features/gamification/Toasts'
 import TodayCard, { HeaderBadge } from './features/gamification/TodayCard'
 import type { PlanTask } from './lib/plan'
-import { isRouteState, replaceRoute, urlFor, viewFromSearch, type RouteState, type View } from './lib/route'
+import { isRouteState, replaceRoute, urlFor, viewFromSearch, viewToSearch, type RouteState, type View } from './lib/route'
 import { exitApp, onBackButton } from './lib/native'
 import Icon, { type IconName } from './ui/Icon'
 import Logo from './ui/Logo'
@@ -18,6 +18,7 @@ import LevelCard from './features/home/LevelCard'
 import RecentGames from './features/home/RecentGames'
 import CoachGreeting from './features/home/CoachGreeting'
 import SuccessDialog from './ui/SuccessDialog'
+import ErrorBoundary from './ui/ErrorBoundary'
 import AnalyzedToast from './features/review/AnalyzedToast'
 import { isOnboarded } from './features/onboarding/state'
 
@@ -36,6 +37,7 @@ const LessonViewer = lazy(() => import('./features/lessons/LessonViewer'))
 const LessonList = lazy(() => import('./features/lessons/LessonViewer').then((m) => ({ default: m.LessonList })))
 const PuzzleRun = lazy(() => import('./features/gamification/PuzzleRun'))
 const Onboarding = lazy(() => import('./features/onboarding/Onboarding'))
+const PrivacyPage = lazy(() => import('./features/account/PrivacyPage'))
 
 const TABS: { name: View['name']; label: string; icon: IconName; primary?: boolean; hint: string }[] = [
   { name: 'home', label: 'Inicio', icon: 'home', primary: true, hint: 'Tu día y tus partidas' },
@@ -63,6 +65,7 @@ function tabOf(v: View['name']): View['name'] {
   if (v === 'daily' || v === 'run') return 'puzzles'
   if (v === 'mistakes' || v === 'play') return 'review'
   if (v === 'repertoire') return 'home'
+  if (v === 'privacy') return 'account'
   return v
 }
 
@@ -208,15 +211,24 @@ export default function App() {
   if (!onboarded)
     return (
       <>
-        <Suspense fallback={null}>
-          <Onboarding
-            onDone={(next) => {
-              setOnboarded(true)
-              setLevelVersion((v) => v + 1)
-              go(next === 'placement' ? { name: 'placement' } : { name: 'home' })
-            }}
-          />
-        </Suspense>
+        <ErrorBoundary key={view.name} onHome={() => go({ name: 'home' }, true)}>
+          <Suspense fallback={null}>
+            {view.name === 'privacy' ? (
+              <div className="mx-auto max-w-3xl px-4 pb-16 pt-[max(1.5rem,env(safe-area-inset-top))] sm:px-6">
+                <PrivacyPage onBack={() => (routeIdx() > 0 ? history.back() : go({ name: 'home' }, true))} />
+              </div>
+            ) : (
+              <Onboarding
+                onPrivacy={() => go({ name: 'privacy' })}
+                onDone={(next) => {
+                  setOnboarded(true)
+                  setLevelVersion((v) => v + 1)
+                  go(next === 'placement' ? { name: 'placement' } : { name: 'home' })
+                }}
+              />
+            )}
+          </Suspense>
+        </ErrorBoundary>
         <Toasts />
         <SuccessDialog />
       </>
@@ -288,6 +300,7 @@ export default function App() {
         </header>
         <main id="main" ref={mainRef} tabIndex={-1} className="mx-auto max-w-6xl px-4 pb-28 pt-4 outline-none sm:px-6 lg:px-10 lg:pb-12 lg:pt-8">
           <div key={current} className="view-enter">
+          <ErrorBoundary key={viewToSearch(view)} onHome={() => go({ name: 'home' })}>
           <Suspense fallback={<p className="text-gray-400">Cargando…</p>}>
         {view.name === 'home' && (
           <div className="space-y-5">
@@ -380,7 +393,8 @@ export default function App() {
         {view.name === 'repertoire' && <RepertoireChooser level={level} onDone={() => go({ name: 'home' })} />}
         {view.name === 'openings' && <OpeningTrainer onChooseRepertoire={() => go({ name: 'repertoire' })} />}
         {view.name === 'analysis' && <AnalysisPage />}
-        {view.name === 'account' && <AccountPage />}
+        {view.name === 'account' && <AccountPage onPrivacy={() => go({ name: 'privacy' })} />}
+        {view.name === 'privacy' && <PrivacyPage onBack={() => go({ name: 'account' })} />}
         {view.name === 'lessons' &&
           (view.lessonId ? (
             <LessonViewer
@@ -392,6 +406,7 @@ export default function App() {
             <LessonList key={level} level={level} onOpen={(lessonId) => setView({ name: 'lessons', lessonId })} />
           ))}
           </Suspense>
+          </ErrorBoundary>
           </div>
         </main>
       </div>

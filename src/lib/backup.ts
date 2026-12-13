@@ -1,5 +1,8 @@
 import { db as defaultDb, type JaqueDB } from './db'
 import { reviveCard, type SrsCard } from './srs'
+import { SYNC_SPECS } from './sync'
+
+type Rec = Record<string, unknown>
 
 /** Exportar / importar / borrar todo el progreso (portabilidad de datos, RGPD). */
 
@@ -18,19 +21,44 @@ export async function exportData(d: JaqueDB = defaultDb, now = new Date()): Prom
   return JSON.parse(JSON.stringify({ app: 'jaque', version: 1, exportedAt: now.toISOString(), tables }))
 }
 
-/** Sustituye el progreso local por el de la copia. Si hay cuenta, la siguiente sincronización lo sube. */
+/**
+ * Fusiona la copia con el progreso local (no borra nada). Si un registro está en los dos lados, gana el
+ * modificado más tarde según la marca de `SYNC_SPECS` (empate: se queda el local); las tablas que no se
+ * sincronizan (partidas importadas, análisis) se sobrescriben con la copia. Así no quedan "bases" de
+ * sincronización sin registro local, que la siguiente sincronización subiría como borrados.
+ */
 export async function importData(data: unknown, d: JaqueDB = defaultDb): Promise<void> {
   const b = data as Backup
   if (!b || b.app !== 'jaque' || b.version !== 1 || typeof b.tables !== 'object') {
     throw new Error('El fichero no es una copia de seguridad de Jaque.')
   }
+  const specs = new Map(SYNC_SPECS.map((s) => [s.name as string, s]))
   await d.transaction('rw', TABLES.map((t) => d.table(t)), async () => {
     for (const t of TABLES) {
-      const rows = b.tables[t]
-      if (!Array.isArray(rows)) continue
-      await d.table(t).clear()
-      const fixed = t === 'cards' ? rows.map((c) => reviveCard(c as SrsCard)) : rows
-      await d.table(t).bulkPut(fixed)
+      const raw = b.tables[t]
+      if (!Array.isArray(raw)) continue
+      const rows = (t === 'cards' ? raw.map((c) => reviveCard(c as SrsCard)) : raw) as Rec[]
+      const spec = specs.get(t)
+      if (!spec) {
+        await d.table(t).bulkPut(rows)
+        continue
+      }
+      // Registros locales por clave de sincronización (en los intentos de puzzle el id es local y autoincremental).
+      const local = new Map<string, Rec>()
+      for (const r of (await d.table(t).toArray()) as Rec[]) local.set(spec.key(r), r)
+      const put: Rec[] = []
+      for (const r of rows) {
+        const cur = local.get(spec.key(r))
+        if (cur && spec.stamp(cur) >= spec.stamp(r)) continue
+        if (spec.localOnly) {
+          const rec = { ...r }
+          for (const k of spec.localOnly) delete rec[k]
+          if (cur) for (const k of spec.localOnly) if (cur[k] !== undefined) rec[k] = cur[k]
+          put.push(rec)
+        } else put.push(r)
+        local.set(spec.key(r), r)
+      }
+      if (put.length) await d.table(t).bulkPut(put)
     }
   })
 }

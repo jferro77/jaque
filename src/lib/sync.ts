@@ -237,6 +237,18 @@ export async function sync(remote: Remote, d: JaqueDB = defaultDb, now = Date.no
   return { pulled: rows.length, pushed: toPush.length, applied }
 }
 
+/**
+ * Mensaje para el usuario a partir del error de la sincronización. El servidor rechaza las subidas por encima
+ * de la cuota (supabase/migrations/0004_quota.sql) con «Cuota de sincronización superada: …».
+ */
+export function syncErrorMessage(message: string): string {
+  if (/cuota de sincronizaci[oó]n superada/i.test(message)) {
+    const what = /20 MB/.test(message) ? 'el espacio máximo (20 MB)' : 'el máximo de registros (50 000)'
+    return `Tu cuenta ha llegado a ${what} y los cambios nuevos no se suben a la nube. Siguen guardados en este dispositivo.`
+  }
+  return message
+}
+
 function pick(r: Rec, keys: string[]): Rec {
   const out: Rec = {}
   for (const k of keys) if (r[k] !== undefined) out[k] = r[k]

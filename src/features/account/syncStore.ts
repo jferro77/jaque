@@ -3,7 +3,7 @@ import { useSyncExternalStore } from 'react'
 import { clearLocalData } from '../../lib/backup'
 import { db } from '../../lib/db'
 import { supabase, supabaseRemote } from '../../lib/supabase'
-import { claimDevice, sync } from '../../lib/sync'
+import { claimDevice, sync, syncErrorMessage } from '../../lib/sync'
 import { celebrate } from '../../ui/celebrate'
 import { openedFromAuthRedirect } from '../../lib/supabase'
 
@@ -56,7 +56,7 @@ async function doSync() {
     set({ status: 'idle', lastSync: new Date().toISOString() })
     if (r.applied > 0) window.dispatchEvent(new Event(SYNCED_EVENT))
   } catch (e) {
-    set({ status: 'error', error: e instanceof Error ? e.message : String(e) })
+    set({ status: 'error', error: syncErrorMessage(e instanceof Error ? e.message : String(e)) })
   }
 }
 

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { setSetting } from '../../lib/db'
 import { LEVELS } from '../../lib/levels'
 import { DEFAULT_GOAL, GOALS } from '../../lib/xp'
-import { LinksBox } from '../account/AccountPage'
+import { LinksBox, PrivacyLink } from '../account/AccountPage'
 import { getGoal, setGoal } from '../gamification/store'
 import RepertoireChooser from '../plan/RepertoireChooser'
 import { currentLevel, loadStrength } from '../plan/level'
@@ -39,7 +39,7 @@ const GOAL_TEXT: Record<number, string> = {
 }
 
 /** Primer arranque: nivel (o test), cuentas de Lichess/Chess.com, repertorio y objetivo diario. */
-export default function Onboarding({ onDone }: { onDone: (next: 'home' | 'placement') => void }) {
+export default function Onboarding({ onDone, onPrivacy }: { onDone: (next: 'home' | 'placement') => void; onPrivacy: () => void }) {
   const [step, setStepState] = useState<Step>(savedStep)
   const [chosenLevel, setChosenLevelState] = useState<number | 'test' | null>(() => (localStorage.getItem(TEST_KEY) ? 'test' : null))
   const setChosenLevel = (l: number | 'test') => {
@@ -128,6 +128,9 @@ export default function Onboarding({ onDone }: { onDone: (next: 'home' | 'placem
               Saltar la introducción
             </button>
           </div>
+          <p className="text-sm text-gray-400">
+            Tu progreso se guarda en tu dispositivo. <PrivacyLink onClick={onPrivacy} />
+          </p>
         </main>
       </div>
     )
@@ -229,6 +232,9 @@ export default function Onboarding({ onDone }: { onDone: (next: 'home' | 'placem
           </>
         )}
       </div>
+      <p className="mt-6 text-center text-xs text-gray-400">
+        <PrivacyLink onClick={onPrivacy} label="Privacidad" />
+      </p>
     </div>
   )
 }

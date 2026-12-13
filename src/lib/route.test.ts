@@ -17,6 +17,8 @@ describe('rutas', () => {
     expect(roundTrip({ name: 'run', mode: 'survival' })).toEqual({ name: 'run', mode: 'survival' })
     expect(roundTrip({ name: 'progress' })).toEqual({ name: 'progress' })
     expect(roundTrip({ name: 'achievements' })).toEqual({ name: 'achievements' })
+    expect(viewToSearch({ name: 'privacy' })).toBe('v=privacy')
+    expect(roundTrip({ name: 'privacy' })).toEqual({ name: 'privacy' })
   })
 
   it('una FEN con espacios y barras sobrevive a la URL', () => {
@@ -28,6 +30,7 @@ describe('rutas', () => {
   it('lo desconocido o incompleto lleva a Inicio', () => {
     expect(viewFromSearch('v=inventada')).toEqual({ name: 'home' })
     expect(viewFromSearch('v=play&fen=x')).toEqual({ name: 'home' })
+    expect(viewFromSearch('v=play&fen=garbage&color=white')).toEqual({ name: 'home' })
     expect(viewFromSearch('v=run&modo=otro')).toEqual({ name: 'run', mode: undefined })
     expect(viewFromSearch('lichess=callback&code=1')).toEqual({ name: 'home' })
   })

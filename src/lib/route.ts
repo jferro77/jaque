@@ -1,3 +1,4 @@
+import { Chess } from 'chess.js'
 import type { Color } from './chess.ts'
 import type { RunMode } from './rush.ts'
 
@@ -24,8 +25,9 @@ export type View =
   | { name: 'achievements' }
   | { name: 'daily' }
   | { name: 'run'; mode?: RunMode }
+  | { name: 'privacy' }
 
-const SIMPLE = ['home', 'openings', 'analysis', 'account', 'placement', 'repertoire', 'progress', 'achievements', 'daily'] as const
+const SIMPLE = ['home', 'openings', 'analysis', 'account', 'placement', 'repertoire', 'progress', 'achievements', 'daily', 'privacy'] as const
 const TABS: ReviewTab[] = ['games', 'report', 'tree', 'scout']
 const RUN_MODES: RunMode[] = ['rush3', 'rush5', 'survival', 'streak']
 
@@ -92,7 +94,7 @@ export function viewFromSearch(search: string): View {
     case 'play': {
       const fen = p.get('fen')
       const color = p.get('color')
-      if (!fen || (color !== 'white' && color !== 'black')) return { name: 'home' }
+      if (!fen || (color !== 'white' && color !== 'black') || !validFen(fen)) return { name: 'home' }
       return { name, fen, color, back: { name: 'review' } }
     }
     case 'run': {
@@ -101,6 +103,15 @@ export function viewFromSearch(search: string): View {
     }
   }
   return { name: 'home' }
+}
+
+function validFen(fen: string): boolean {
+  try {
+    new Chess(fen)
+    return true
+  } catch {
+    return false
+  }
 }
 
 /** Lo que se guarda en `history.state`: la pantalla completa y su posición en el historial de la app. */

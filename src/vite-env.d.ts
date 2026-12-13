@@ -5,6 +5,8 @@ interface ImportMetaEnv {
   readonly VITE_SUPABASE_URL?: string
   readonly VITE_SUPABASE_PUBLISHABLE_KEY?: string
   readonly VITE_SUPABASE_ANON_KEY?: string
+  /** URL pública del código fuente (GPL-3.0). */
+  readonly VITE_SOURCE_URL?: string
 }
 
 declare module 'virtual:lesson-index' {

@@ -4,7 +4,9 @@ import { getProfile, gradeCard, JaqueDB, recordPuzzleAttempt, setSetting } from 
 import { Rating } from './srs'
 import { computeStreak } from './streak'
 import { makeXpEvent, xpSummary } from './xp'
-import { claimDevice, hashString, memoryRemote, stableStringify, sync } from './sync'
+import { exportData, importData } from './backup'
+import quotaSql from '../../supabase/migrations/0004_quota.sql?raw'
+import { claimDevice, hashString, memoryRemote, stableStringify, sync, SYNC_SPECS, syncErrorMessage } from './sync'
 
 const t0 = new Date('2026-01-01T10:00:00Z')
 const later = (min: number) => new Date(t0.getTime() + min * 60_000)
@@ -92,6 +94,64 @@ describe('sync', () => {
       expect(await d.runs.count()).toBe(1)
       expect(await d.achievements.count()).toBe(1)
     }
+  })
+
+  it('importar una copia vacía no borra el progreso de la nube', async () => {
+    const remote = memoryRemote()
+    const a = new JaqueDB('imp-a')
+    await a.lessons.put({ lessonId: 'N1-TAC-01', step: 2, updatedAt: t0.getTime() })
+    await a.lessons.put({ lessonId: 'N1-TAC-02', step: 4, updatedAt: t0.getTime() })
+    expect(await claimDevice('u1', a)).toBe('ok')
+    await sync(remote, a, later(1).getTime())
+    expect(remote.rows.size).toBe(2)
+
+    await importData(await exportData(new JaqueDB('imp-empty')), a)
+    await sync(remote, a, later(2).getTime())
+    const live = [...remote.rows.values()].filter((r) => !r.deleted)
+    expect(live).toHaveLength(2)
+    expect(await a.lessons.count()).toBe(2)
+
+    const b = new JaqueDB('imp-b')
+    expect(await claimDevice('u1', b)).toBe('ok')
+    await sync(remote, b, later(3).getTime())
+    expect((await b.lessons.orderBy('lessonId').toArray()).map((l) => l.lessonId)).toEqual(['N1-TAC-01', 'N1-TAC-02'])
+  })
+
+  it('importar una copia con un registro más nuevo lo actualiza en la nube; uno más viejo no', async () => {
+    const remote = memoryRemote()
+    const a = new JaqueDB('imp-c')
+    await a.lessons.put({ lessonId: 'N1-TAC-01', step: 2, updatedAt: later(5).getTime() })
+    await a.lessons.put({ lessonId: 'N1-TAC-02', step: 4, updatedAt: later(5).getTime() })
+    await recordPuzzleAttempt({ id: 'p1', rating: 1000 }, true, a, t0)
+    expect(await claimDevice('u1', a)).toBe('ok')
+    await sync(remote, a, later(6).getTime())
+
+    const src = new JaqueDB('imp-src')
+    await src.lessons.put({ lessonId: 'N1-TAC-01', step: 7, completedAt: later(9).getTime(), updatedAt: later(9).getTime() })
+    await src.lessons.put({ lessonId: 'N1-TAC-02', step: 1, updatedAt: t0.getTime() })
+    await recordPuzzleAttempt({ id: 'p1', rating: 1000 }, true, src, t0)
+    await recordPuzzleAttempt({ id: 'p2', rating: 1000 }, true, src, later(1))
+    await importData(await exportData(src), a)
+
+    expect((await a.lessons.get('N1-TAC-01'))!.step).toBe(7)
+    expect((await a.lessons.get('N1-TAC-02'))!.step).toBe(4)
+    expect(await a.puzzleAttempts.count()).toBe(2)
+    await sync(remote, a, later(10).getTime())
+    expect((remote.rows.get('lessons|N1-TAC-01')!.data as { step: number }).step).toBe(7)
+    expect((remote.rows.get('lessons|N1-TAC-02')!.data as { step: number }).step).toBe(4)
+    expect([...remote.rows.keys()].filter((k) => k.startsWith('puzzleAttempts|'))).toHaveLength(2)
+  })
+
+  it('la migración de cuota admite exactamente las tablas de SYNC_SPECS', () => {
+    const list = /tbl in \(([^)]*)\)/.exec(quotaSql)![1]
+    const names = [...list.matchAll(/'([^']+)'/g)].map((m) => m[1])
+    expect(names.sort()).toEqual(SYNC_SPECS.map((s) => s.name).sort())
+  })
+
+  it('el error de cuota del servidor se explica en español', () => {
+    expect(syncErrorMessage('Cuota de sincronización superada: máximo 20 MB por cuenta')).toMatch(/20 MB.*siguen guardados/is)
+    expect(syncErrorMessage('Cuota de sincronización superada: máximo 50 000 registros por cuenta')).toMatch(/50 000/)
+    expect(syncErrorMessage('Failed to fetch')).toBe('Failed to fetch')
   })
 
   it('no mezcla datos de otra cuenta', async () => {

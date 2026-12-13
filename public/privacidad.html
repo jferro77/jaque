@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacidad · Jaque</title>
+  <!-- Mismo texto que src/content/privacy.ts (lo comprueba src/content/privacy.test.ts). -->
+  <style>
+    body { margin: 0; font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; color: #1d2130; background: #f6f7fb; }
+    main { max-width: 42rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+    h1 { font-size: 2rem; margin: 0 0 .25rem; }
+    h2 { font-size: 1.15rem; margin: 0 0 .5rem; }
+    .updated { color: #5b6275; margin: 0 0 1.5rem; font-size: .9rem; }
+    section { background: #fff; border: 2px solid #e1e4ee; border-radius: 20px; padding: 1rem 1.25rem; margin-bottom: 1rem; }
+    p, li { font-size: .95rem; }
+    ul { padding-left: 1.25rem; }
+    @media (prefers-color-scheme: dark) {
+      body { color: #e8eaf2; background: #14161f; }
+      section { background: #1d2130; border-color: #2c3142; }
+      .updated { color: #9aa1b5; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Privacidad</h1>
+  <p class="updated">Jaque — aprende ajedrez. Última actualización: 13 de diciembre de 2026</p>
+  <section>
+    <h2>En pocas palabras</h2>
+    <p>Jaque funciona sin cuenta: si no inicias sesión, todo tu progreso se guarda solo en tu dispositivo y no nos llega nada. No hay anuncios ni herramientas de analítica o seguimiento, y no vendemos ni cedemos tus datos.</p>
+  </section>
+  <section>
+    <h2>Qué datos tratamos</h2>
+    <p>Solo los necesarios para las funciones que tú activas:</p>
+    <ul>
+      <li>Cuenta (opcional): tu correo electrónico, para enviarte el enlace de acceso o identificarte si entras con Google. Con él se crea un perfil con un nombre visible que se saca de la parte del correo antes de la arroba (o del nombre de tu cuenta de Google).</li>
+      <li>Progreso sincronizado (solo con cuenta): lecciones, puzzles resueltos y su rating, tarjetas de repaso, repertorio de aperturas, errores para repasar, ajustes, XP, racha, récords y logros.</li>
+      <li>Cuentas de Lichess y Chess.com (opcional): el nombre de usuario que conectas. Tus partidas públicas se descargan de Lichess o Chess.com y se analizan en tu dispositivo; las partidas no se suben a nuestros servidores, solo el nombre de usuario enlazado si tienes cuenta. Con Lichess, el permiso que das sirve solo para conocer tu usuario y se revoca al momento.</li>
+      <li>Recordatorios (opcional, con cuenta): si activas los avisos push, guardamos la suscripción de notificaciones de tu navegador, tu zona horaria y las horas a las que quieres los avisos.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>Para qué los usamos</h2>
+    <p>Para que puedas entrar en tu cuenta, tener el mismo progreso en todos tus dispositivos, importar y analizar tus partidas y recibir los recordatorios que elijas. No los usamos para nada más: ni publicidad, ni perfiles comerciales, ni decisiones automatizadas.</p>
+    <p>La base legal es la ejecución del servicio que pides al crear la cuenta y, para los recordatorios, tu consentimiento, que puedes retirar desactivándolos en Progreso → Recordatorios.</p>
+  </section>
+  <section>
+    <h2>Dónde se guardan</h2>
+    <p>La cuenta, el progreso sincronizado y las suscripciones de avisos se guardan en Supabase (región del servidor: pendiente de confirmar). La aplicación web se sirve desde Cloudflare Pages, que, como cualquier servidor web, recibe tu dirección IP al descargarla. Lo que guardas sin cuenta se queda en el almacenamiento de tu navegador o de la app.</p>
+  </section>
+  <section>
+    <h2>Cuánto tiempo</h2>
+    <p>Mientras tengas la cuenta. Al borrarla se eliminan de inmediato tu perfil, tu progreso sincronizado y tus suscripciones de avisos. Los datos del dispositivo se quedan en él hasta que los borras desde Cuenta o desinstalas la app.</p>
+  </section>
+  <section>
+    <h2>Tus derechos</h2>
+    <p>Según el Reglamento General de Protección de Datos (RGPD) puedes acceder a tus datos, rectificarlos, borrarlos, llevártelos a otro servicio, oponerte a su tratamiento o limitarlo. Desde la propia app, en Cuenta → Tus datos:</p>
+    <ul>
+      <li>Exportar progreso: descarga un fichero con lo que hay guardado en este dispositivo. Si usas varios dispositivos, sincroniza antes para que esté todo.</li>
+      <li>Borrar cuenta: elimina tu cuenta y todo tu progreso en la nube y en el dispositivo.</li>
+      <li>Borrar datos de este dispositivo (sin cuenta): elimina todo lo guardado en él.</li>
+    </ul>
+    <p>Para cualquier otra petición, usa el correo de contacto que aparece en la ficha de la app en la tienda. También puedes reclamar ante la autoridad de protección de datos de tu país (en España, la AEPD).</p>
+  </section>
+</main>
+</body>
+</html>

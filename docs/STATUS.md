@@ -708,3 +708,35 @@ Pendiente:
 - Supabase es lo que más pesa del JS inicial (~220 KB); cargarlo perezoso toca el arranque de la sesión y la vuelta del
   enlace mágico, que no se pueden probar aquí.
 - La tarjeta «Trae tus partidas» se sale unos píxeles por la derecha a 375 px (`ConnectAccounts.tsx`).
+
+## Auditoría — Fase 1 (2026-12-13)
+Hecho:
+- **A-01 · Importar ya no borra la nube**: `importData` (`lib/backup.ts`) fusiona en vez de sustituir: sin `clear()`; si un
+  registro existe en los dos lados gana el de marca más reciente de `SYNC_SPECS` (empate: el local). En `puzzleAttempts`
+  se empareja por clave de sincronización y se conserva el `id` local. Tablas no sincronizadas (`games`, `reviews`):
+  `bulkPut`. Confirm y mensaje de Cuenta explican la fusión. Tests en `sync.test.ts` (copia vacía → siguen 2 filas vivas
+  y B las baja; registro más nuevo se actualiza en remoto, el más viejo no). Los dos fallan con el código anterior.
+- **A-02 · Error boundary**: `ui/ErrorBoundary.tsx` («Algo ha fallado en esta pantalla», Volver a Inicio / Recargar)
+  envuelve el contenido de `<main>` con `key` = query de la vista (se reinicia al navegar; el menú sigue visible) y la
+  introducción. `viewFromSearch` devuelve Inicio si `new Chess(fen)` lanza (test). `main.tsx`: `error` y
+  `unhandledrejection` → `console.error('[jaque] …')`.
+- **A-03 · Licencia**: `LICENSE` es GPL-3.0. El enlace al código sale de `VITE_SOURCE_URL` (en `.env.example`); sin ella,
+  Cuenta dice que el código se puede pedir por el correo de contacto de la ficha de la tienda (TODO en `AccountPage.tsx`).
+- **A-04 · Privacidad**: pantalla `?v=privacy` (`account/PrivacyPage.tsx`, texto en `content/privacy.ts`; test de ruta),
+  enlazada desde Cuenta (junto a «Acerca de y licencias» y bajo el inicio de sesión) y desde la introducción (bienvenida y
+  pie de los pasos; se abre aunque no se haya terminado la introducción). `public/privacidad.html` estático con el mismo
+  texto para Google Play; `content/privacy.test.ts` comprueba que coinciden (si cambias el texto, cambia los dos).
+- **M-05 · Cuota**: `supabase/migrations/0004_quota.sql` (check de `tbl` con los nombres de `SYNC_SPECS`, tabla
+  `sync_usage` mantenida por trigger, tope 50 000 filas / 20 MB por usuario, sustituye el trigger de 0003 y rellena el
+  uso). Un test comprueba que la lista de `tbl` coincide con `SYNC_SPECS`. Pasos y comprobaciones en `docs/supabase.md` § 7.
+  El cliente traduce el error de cuota a un aviso en español (`syncErrorMessage`).
+- 165 tests; lint sin avisos nuevos (los 4 de siempre); build OK. Probado en el navegador: `/?v=play&fen=garbage` → Inicio;
+  vista rota forzada por `history.state` → pantalla de error; Privacidad a 375 y 1280 px sin desbordes; importar
+  (confirm nuevo, fusión correcta); `privacidad.html`.
+
+Pendiente (tuyo):
+- **Aplicar 0003 (si falta) y 0004** en el SQL Editor de Supabase y hacer las comprobaciones de `docs/supabase.md` § 7.
+- Poner `VITE_SOURCE_URL` al publicar el repositorio (Cloudflare y `.env.local`).
+- Privacidad: confirmar la **región de Supabase** y cambiar «pendiente de confirmar» en `content/privacy.ts` y
+  `public/privacidad.html`. El contacto es «el correo de la ficha de la tienda»: si quieres un correo propio, ponlo en los dos.
+- El contador de bytes usa `pg_column_size` (tamaño almacenado, puede estar comprimido): es un tope contra abusos, no exacto.

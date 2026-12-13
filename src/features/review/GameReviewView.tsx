@@ -12,6 +12,8 @@ import Icon, { type IconName } from '../../ui/Icon'
 import EvalGraph from './EvalGraph'
 import MoveBadge from './MoveBadge'
 import { REVIEWS_EVENT, runAnalysis, useQueue } from './analysisQueue'
+import { buzz } from '../../lib/haptics'
+import type { MoveClass } from '../../lib/review'
 
 export interface ReviewNav {
   onBack: () => void
@@ -20,6 +22,10 @@ export interface ReviewNav {
   onPractice: (theme: string) => void
   onScout: (rival: string, site: 'lichess' | 'chesscom') => void
 }
+
+/** Al reproducir, se para en estas jugadas (además de en los momentos clave de la partida). */
+const STOP_AT: MoveClass[] = ['brilliant', 'great', 'mistake', 'miss', 'blunder']
+const STEP_MS = 1300
 
 const pad = (n: number) => String(Math.floor(n)).padStart(2, '0')
 const fmtClock = (s: number) =>
@@ -32,6 +38,9 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
   const [mistakes, setMistakes] = useState(0)
   const [ply, setPly] = useState(initialPly ?? -1)
   const [showBest, setShowBest] = useState(false)
+  const [playing, setPlaying] = useState(false)
+  /** Jugada en la que se paró la reproducción por ser importante (para avisarlo en la ficha). */
+  const [stoppedAt, setStoppedAt] = useState<number | null>(null)
   const queue = useQueue()
 
   useEffect(() => {
@@ -60,11 +69,32 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
   }, [game])
 
   const total = fens.length - 1
+  // Reproducción: avanza sola y se para al llegar a una jugada importante o al final.
+  useEffect(() => {
+    // Al final se para en el propio temporizador (no hay jugada siguiente).
+    if (!playing || !review || ply >= total - 1) return
+    const t = window.setTimeout(() => {
+      const next = ply + 1
+      setShowBest(false)
+      setPly(next)
+      const mv = review.moves[next]
+      if (mv && (STOP_AT.includes(mv.cls) || review.keyMoments.includes(next))) {
+        setPlaying(false)
+        setStoppedAt(next)
+        buzz()
+      } else if (next >= total - 1) setPlaying(false)
+    }, STEP_MS)
+    return () => window.clearTimeout(t)
+  }, [playing, ply, review, total])
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'ArrowLeft') setPly((p) => Math.max(-1, p - 1))
       if (e.key === 'ArrowRight') setPly((p) => Math.min(total - 1, p + 1))
-      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') setShowBest(false)
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        setShowBest(false)
+        setPlaying(false)
+      }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
@@ -81,6 +111,7 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
   const bestLine = m && m.bestPv.length ? safeLine(m.fenBefore, m.bestPv) : ''
   const go = (p: number) => {
     setShowBest(false)
+    setPlaying(false)
     setPly(Math.max(-1, Math.min(total - 1, p)))
   }
   const practiceTheme = m && [...m.missed, ...m.allowed].find((t) => THEME_NAMES[t] && t !== 'material')
@@ -103,13 +134,32 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
         <div className="flex gap-2">
           <button className="btn flex-1" onClick={() => go(-1)} aria-label="Inicio">⏮</button>
           <button className="btn flex-1" onClick={() => go(ply - 1)} aria-label="Anterior">◀</button>
-          <button className="btn flex-1" onClick={() => go(ply + 1)} aria-label="Siguiente">▶</button>
+          {review && (
+            <button
+              className={`btn flex-[1.6] ${playing ? '' : 'btn-primary'}`}
+              onClick={() => {
+                if (!playing && ply >= total - 1) setPly(-1)
+                setShowBest(false)
+                setStoppedAt(null)
+                setPlaying(!playing)
+              }}
+              aria-label={playing ? 'Pausar' : 'Reproducir la partida'}
+            >
+              {playing ? '⏸ Pausa' : '▶ Play'}
+            </button>
+          )}
+          <button className="btn flex-1" onClick={() => go(ply + 1)} aria-label="Siguiente">▷</button>
           <button className="btn flex-1" onClick={() => go(total - 1)} aria-label="Final">⏭</button>
         </div>
         {review && (
           <div className="card min-h-24 p-3 sm:p-4" aria-live="polite">
             {m ? (
               <>
+                {stoppedAt === ply && !playing && (
+                  <p className="mb-2 flex animate-pop items-center gap-2 rounded-[10px] bg-[#ffd25c]/15 px-3 py-1.5 text-sm font-bold text-gray-100">
+                    ⏸ Momento importante: léelo y dale a ▶ Play para seguir
+                  </p>
+                )}
                 <div className="flex items-center gap-2.5">
                   <MoveBadge cls={m.cls} size={30} />
                   <p className="min-w-0 flex-1 text-[17px] font-extrabold leading-tight" style={{ color: CLASS_INFO[m.cls].color }}>
@@ -147,7 +197,10 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
                 {showBest && bestLine && <p className="mt-2 font-mono text-sm font-bold text-ok">{bestLine}</p>}
               </>
             ) : (
-              <p className="text-gray-300">Pulsa ▶ para ir jugada a jugada: aquí verás qué tal fue cada una y por qué.</p>
+              <p className="text-gray-300">
+                Dale a <b>▶ Play</b> y la partida avanzará sola: se parará en los momentos importantes para explicártelos. También
+                puedes ir jugada a jugada con ◀ ▷.
+              </p>
             )}
           </div>
         )}

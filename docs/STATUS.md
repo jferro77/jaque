@@ -655,3 +655,6 @@ Pendiente:
 - Coordenadas: chessground las colocaba desplazadas una casilla (la «b» en la columna a, la h sin letra) y pegadas
   al borde. Ahora van dentro de las casillas del borde (letras abajo a la derecha, números arriba a la izquierda),
   más grandes y con el color contrario a la casilla, en blancas y negras (`index.css`).
+- **Play en la revisión**: botón «▶ Play» que avanza la partida sola (1,3 s por jugada) y se para en las jugadas
+  brillantes, grandes, errores, oportunidades perdidas, errores graves y momentos clave, con vibración corta y el
+  aviso «Momento importante» en la ficha; Play otra vez sigue. Cualquier navegación manual lo pausa.

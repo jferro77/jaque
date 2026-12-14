@@ -7,6 +7,7 @@ import { XP } from '../../lib/xp'
 import { PillarTile } from './visual'
 import { PILLAR_LOOK } from './look'
 import { PILLAR_NAMES } from './look'
+import { t } from '../../i18n'
 
 /** Lista de lecciones por nivel y pilar, con la siguiente destacada. */
 export default function LessonList({ onOpen, level }: { onOpen: (id: string) => void; level: number }) {
@@ -27,21 +28,21 @@ export default function LessonList({ onOpen, level }: { onOpen: (id: string) => 
     <div className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="page-title">Lecciones</h1>
+          <h1 className="page-title">{t('Lecciones')}</h1>
         </div>
         <div className="min-w-[220px] flex-1 sm:max-w-xs">
           <div className="flex justify-between text-sm">
-            <span className="text-gray-300">Tu avance en el nivel {lv}</span>
+            <span className="text-gray-300">{t('Tu avance en el nivel {level}', { level: lv })}</span>
             <span className="font-semibold tabular-nums">
-              {doneCount} de {ofLevel.length}
+              {t('{done} de {total}', { done: doneCount, total: ofLevel.length })}
             </span>
           </div>
-          <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-gray-700" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Lecciones completadas del nivel">
+          <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-gray-700" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label={t('Lecciones completadas del nivel')}>
             <div className="h-full rounded-full bg-brand transition-[width] duration-500" style={{ width: `${pct}%` }} />
           </div>
         </div>
       </div>
-      <div className="flex flex-wrap gap-2" role="group" aria-label="Nivel">
+      <div className="flex flex-wrap gap-2" role="group" aria-label={t('Nivel')}>
         {LEVELS.map((l) => (
           <button
             key={l.id}
@@ -56,9 +57,9 @@ export default function LessonList({ onOpen, level }: { onOpen: (id: string) => 
           </button>
         ))}
       </div>
-      <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0" role="group" aria-label="Pilar">
+      <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0" role="group" aria-label={t('Pilar')}>
         <button className="chip shrink-0" aria-pressed={pillar === null} onClick={() => setPillar(null)}>
-          Todos <span className="opacity-80">{ofLevel.length}</span>
+          {t('Todos')} <span className="opacity-80">{ofLevel.length}</span>
         </button>
         {pillars.map((p) => (
           <button key={p} className="chip shrink-0" aria-pressed={pillar === p} onClick={() => setPillar(p)}>
@@ -75,7 +76,7 @@ export default function LessonList({ onOpen, level }: { onOpen: (id: string) => 
             {(PILLAR_LOOK[nextUp.pillar] ?? PILLAR_LOOK.TAC).emoji}
           </span>
           <span className="relative min-w-0 flex-1">
-            <span className="block text-sm font-bold uppercase tracking-wide text-white/85">Tu siguiente lección</span>
+            <span className="block text-sm font-bold uppercase tracking-wide text-white/85">{t('Tu siguiente lección')}</span>
             <span className="mt-0.5 block font-display text-2xl font-extrabold leading-tight">{nextUp.title}</span>
             <span className="mt-1 block text-sm text-white/85">{PILLAR_NAMES[nextUp.pillar]} · +{XP.lesson} XP</span>
           </span>
@@ -97,7 +98,7 @@ export default function LessonList({ onOpen, level }: { onOpen: (id: string) => 
                   {PILLAR_NAMES[p]}
                 </h2>
                 <span className="ml-auto text-sm text-gray-400 tabular-nums">
-                  {list.filter((l) => done.has(l.id)).length} de {list.length}
+                  {t('{done} de {total}', { done: list.filter((l) => done.has(l.id)).length, total: list.length })}
                 </span>
               </div>
               <ul className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
@@ -111,7 +112,7 @@ export default function LessonList({ onOpen, level }: { onOpen: (id: string) => 
                       >
                         <span
                           className={`grid h-10 w-10 shrink-0 place-items-center rounded-full font-black tabular-nums ${isDone ? 'bg-ok text-gray-900' : `bg-gradient-to-br ${look.grad} text-white`}`}
-                          aria-label={isDone ? 'Completada' : undefined}
+                          aria-label={isDone ? t('Completada') : undefined}
                           role={isDone ? 'img' : undefined}
                         >
                           {isDone ? <Icon name="check" size={18} /> : k + 1}

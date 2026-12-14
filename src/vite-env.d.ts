@@ -10,7 +10,7 @@ interface ImportMetaEnv {
 }
 
 declare module 'virtual:lesson-index' {
-  const index: import('./content/lessons').LessonMeta[]
+  const index: (import('./content/lessons').LessonMeta & { titles?: Record<string, string> })[]
   export default index
 }
 

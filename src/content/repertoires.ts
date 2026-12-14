@@ -1,5 +1,6 @@
 import type { Color } from '../lib/chess.ts'
 import type { RepOption, RepSlot } from '../lib/repertoire.ts'
+import { t } from '../i18n/index.ts'
 
 /**
  * Repertorios del curso por nivel (docs/curriculum.md § Repertorios), un fichero por opción en src/content/repertoires/.
@@ -9,7 +10,7 @@ import type { RepOption, RepSlot } from '../lib/repertoire.ts'
  */
 
 export type { RepOption, RepSlot }
-export const SLOT_NAMES: Record<RepSlot, string> = { white: 'Con blancas', vsE4: 'Contra 1.e4', vsD4: 'Contra 1.d4' }
+export const SLOT_NAMES: Record<RepSlot, string> = { white: t('Con blancas'), vsE4: t('Contra 1.e4'), vsD4: t('Contra 1.d4') }
 export const SLOT_COLOR: Record<RepSlot, Color> = { white: 'white', vsE4: 'black', vsD4: 'black' }
 
 /** Los datos van aparte (repertoireData.ts) para no cargarlos al abrir la app. */

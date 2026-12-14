@@ -2,6 +2,7 @@ import { Fragment, useEffect, useState } from 'react'
 import Icon from '../../ui/Icon'
 import Mascot from '../../ui/Mascot'
 import { chunkText, PILLAR_LOOK } from './look'
+import { t } from '../../i18n'
 
 export function PillarTile({ pillar, size = 48 }: { pillar: string; size?: number }) {
   const look = PILLAR_LOOK[pillar] ?? PILLAR_LOOK.TAC
@@ -62,7 +63,7 @@ export function CoachText({ text, onAllShown, tone = 'normal' }: { text: string;
         ))}
         {!all && (
           <button className="btn btn-primary min-h-11 animate-pop gap-1.5 rounded-full px-5" onClick={() => setN(n + 1)}>
-            Sigue <Icon name="arrow" size={16} />
+            {t('Sigue')} <Icon name="arrow" size={16} />
             <span className="text-xs font-normal opacity-75 tabular-nums">
               {n}/{chunks.length}
             </span>

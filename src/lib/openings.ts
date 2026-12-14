@@ -1,3 +1,4 @@
+import { localSan as sanIn } from './notation.ts'
 import { Chess } from 'chess.js'
 import { playUci, type Color } from './chess.ts'
 import { openingNameEs } from './openingNames.ts'
@@ -85,13 +86,9 @@ export const openingCardId = (line: string, ply: number) => `opening:${line}#${p
 export function formatLine(steps: Pick<LineStep, 'san'>[], upTo = steps.length): string {
   return steps
     .slice(0, upTo)
-    .map((s, i) => (i % 2 === 0 ? `${i / 2 + 1}. ` : '') + sanToSpanish(s.san))
+    .map((s, i) => (i % 2 === 0 ? `${i / 2 + 1}. ` : '') + localSan(s.san))
     .join(' ')
 }
 
-const PIECE_ES: Record<string, string> = { N: 'C', B: 'A', R: 'T', Q: 'D', K: 'R' }
-
-/** Notación algebraica en español: N→C, B→A, R→T, Q→D, K→R. */
-export function sanToSpanish(san: string): string {
-  return san.replace(/[NBRQK]/g, (c) => PIECE_ES[c])
-}
+/** Jugada SAN con las letras del idioma de la interfaz (C, A, T, D, R en español). Ver lib/notation.ts. */
+export const localSan = (san: string): string => sanIn(san)

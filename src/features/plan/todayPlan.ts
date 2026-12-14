@@ -23,6 +23,7 @@ import {
 import { dayKey } from '../../lib/xp'
 import { celebrate } from '../../ui/celebrate'
 import { currentLevel, type LevelSource } from './level'
+import { t } from '../../i18n'
 
 export const available = new Set(LESSONS.map((l) => l.id))
 const lessonTitle = new Map(LESSONS.map((l) => [l.id, l.title]))
@@ -143,24 +144,24 @@ export function celebrateIfPlanDone(): Promise<void> {
 }
 
 async function checkPlanDone(): Promise<void> {
-  const t = await loadTodayPlan()
-  if (!t.complete) return
+  const today_ = await loadTodayPlan()
+  if (!today_.complete) return
   const today = dayKey()
   if ((await getSetting<string | null>(DONE_KEY, null)) === today) return
   await setSetting(DONE_KEY, today)
   celebrate({
-    title: '¡Plan de hoy terminado!',
-    subtitle: 'Mañana, uno nuevo.',
+    title: t('¡Plan de hoy terminado!'),
+    subtitle: t('Mañana, uno nuevo.'),
     icon: 'trophy',
-    details: [{ label: 'Tareas', value: `${t.plan.tasks.filter((x) => x.kind !== 'analyze').length} de ${t.plan.tasks.filter((x) => x.kind !== 'analyze').length} ✓` }],
+    details: [{ label: t('Tareas'), value: `${t('{done} de {total}', { done: today_.plan.tasks.filter((x) => x.kind !== 'analyze').length, total: today_.plan.tasks.filter((x) => x.kind !== 'analyze').length })} ✓` }],
   })
 }
 
 const SOURCE_WHY: Record<LevelSource, string> = {
   elegido: '',
-  partidas: 'tus partidas',
-  test: 'tu prueba de nivel',
-  puzzles: 'tus puzzles',
+  partidas: t('tus partidas'),
+  test: t('tu prueba de nivel'),
+  puzzles: t('tus puzzles'),
 }
 
 let levelCheck: Promise<void> = Promise.resolve()
@@ -174,11 +175,16 @@ function noticeLevelChange(level: (typeof LEVELS)[number], source: LevelSource):
     if (last === null || source === 'elegido') return
     const up = level.id > last
     celebrate({
-      title: up ? `¡Subes a ${level.name}!` : `Tu curso pasa a ${level.name}`,
-      subtitle: `Según ${SOURCE_WHY[source]}, ${up ? 'juegas mejor' : 'este nivel te irá mejor'}: cambiamos tus lecciones.`,
+      title: up ? t('¡Subes a {name}!', { name: level.name }) : t('Tu curso pasa a {name}', { name: level.name }),
+      subtitle: up
+        ? t('Según {source}, juegas mejor: cambiamos tus lecciones.', { source: SOURCE_WHY[source] })
+        : t('Según {source}, este nivel te irá mejor: cambiamos tus lecciones.', { source: SOURCE_WHY[source] }),
       icon: up ? 'star' : 'target',
-      details: [{ label: 'Antes', value: `Nivel ${last}: ${LEVELS.find((l) => l.id === last)?.name ?? ''}` }, { label: 'Ahora', value: `Nivel ${level.id}: ${level.name}` }],
-      unlocks: ['Puedes fijar el nivel a mano en «Ajustar plan».'],
+      details: [
+        { label: t('Antes'), value: t('Nivel {id}: {name}', { id: last, name: LEVELS.find((l) => l.id === last)?.name ?? '' }) },
+        { label: t('Ahora'), value: t('Nivel {id}: {name}', { id: level.id, name: level.name }) },
+      ],
+      unlocks: [t('Puedes fijar el nivel a mano en «Ajustar plan».')],
     })
   })
   return levelCheck

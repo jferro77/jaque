@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import type { View } from '../lib/route'
 import { CELEBRATE_EVENT, type Celebration } from './celebrate'
 import Icon from './Icon'
+import { t } from '../i18n'
 
 /**
  * Ventana modal de éxito. Se cierra con «Continuar», Escape o tocando fuera.
@@ -86,7 +87,7 @@ export default function SuccessDialog({ onNavigate }: { onNavigate?: (v: View) =
               </button>
             )}
             <button ref={action ? undefined : primary} className={`btn min-h-12 w-full text-base ${action ? 'btn-ghost' : 'btn-primary'}`} onClick={close}>
-              Continuar
+              {t('Continuar')}
             </button>
           </div>
         </div>

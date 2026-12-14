@@ -2,8 +2,8 @@ import { useEffect, useMemo, useState } from 'react'
 import { Chess } from 'chess.js'
 import Board from '../board/Board'
 import { db, type ImportedGame } from '../../lib/db'
-import { sanToSpanish } from '../../lib/openings'
-import { openingNameEs } from '../../lib/openingNames'
+import { localSan } from '../../lib/openings'
+import { openingName } from '../../lib/openingNames'
 import { themeName, THEME_NAMES } from '../../lib/puzzles'
 import { CLASS_INFO, CLASS_ORDER, ERROR_CLASSES, evalFor, explain, numberedLine, promoteExact, type GameReview } from '../../lib/review'
 import { percent, speedName } from '../../lib/format'
@@ -18,6 +18,7 @@ import { REVIEWS_EVENT, runAnalysis, useQueue } from './analysisQueue'
 import { buzz } from '../../lib/haptics'
 import { navArrow } from '../../lib/keys'
 import type { MoveClass } from '../../lib/review'
+import { t } from '../../i18n'
 
 export interface ReviewNav {
   onBack: () => void
@@ -105,11 +106,11 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
     return () => window.removeEventListener('keydown', onKey)
   }, [total])
 
-  if (game === undefined) return <p className="text-gray-400">Cargando…</p>
+  if (game === undefined) return <p className="text-gray-400">{t(t('Cargando…'))}</p>
   if (game === null)
     return (
-      <Notice title="Esta partida ya no está en este dispositivo" icon="games" actions={[{ label: 'Ir a Partidas', onClick: nav.onBack, primary: true }]}>
-        Puede que la borraras o que el enlace sea de otro dispositivo.
+      <Notice title={t('Esta partida ya no está en este dispositivo')} icon="games" actions={[{ label: t('Ir a Partidas'), onClick: nav.onBack, primary: true }]}>
+        {t('Puede que la borraras o que el enlace sea de otro dispositivo.')}
       </Notice>
     )
 
@@ -135,14 +136,14 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-        <button className="btn min-h-10" onClick={nav.onBack}>← Partidas</button>
+        <button className="btn min-h-10" onClick={nav.onBack}>← {t('Partidas')}</button>
         <button className="btn btn-ghost min-h-10" onClick={() => nav.onScout(rival, game.source)}>
-          Estudiar a {rival}
+          {t('Estudiar a {name}', { name: rival })}
         </button>
         <span className="min-w-0 text-sm text-gray-400">
           <b className={RESULT[outcomeOf(game)].text}>{RESULT[outcomeOf(game)].label}</b> · {speedName(game.speed)} ·{' '}
           {new Date(game.playedAt).toLocaleDateString('es', { day: 'numeric', month: 'short', year: 'numeric' })}
-          {game.opening ? ` · ${openingNameEs(game.opening)}` : ''}
+          {game.opening ? ` · ${openingName(game.opening)}` : ''}
         </span>
       </div>
 
@@ -159,8 +160,8 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
           />
           <PlayerLine name={userIsWhite ? game.white : game.black} rating={userIsWhite ? game.whiteRating : game.blackRating} />
           <div className="flex gap-2">
-            <button className="btn flex-1 px-1" onClick={() => go(-1)} aria-label="Inicio de la partida"><Icon name="first" size={20} /></button>
-            <button className="btn flex-1 px-1" onClick={() => go(ply - 1)} aria-label="Jugada anterior"><Icon name="prev" size={20} /></button>
+            <button className="btn flex-1 px-1" onClick={() => go(-1)} aria-label={t('Inicio de la partida')}><Icon name="first" size={20} /></button>
+            <button className="btn flex-1 px-1" onClick={() => go(ply - 1)} aria-label={t('Jugada anterior')}><Icon name="prev" size={20} /></button>
             {review && (
               <button
                 className={`btn flex-[1.8] px-2 ${playing ? '' : 'btn-primary'}`}
@@ -170,25 +171,25 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
                   setStoppedAt(null)
                   setPlaying(!playing)
                 }}
-                aria-label={playing ? 'Pausar' : 'Reproducir la partida'}
+                aria-label={playing ? t('Pausar') : t('Reproducir la partida')}
               >
-                <Icon name={playing ? 'pause' : 'play'} size={18} /> {playing ? 'Pausa' : 'Play'}
+                <Icon name={playing ? 'pause' : 'play'} size={18} /> {playing ? t('Pausa') : t('Play')}
               </button>
             )}
-            <button className="btn flex-1 px-1" onClick={() => go(ply + 1)} aria-label="Jugada siguiente"><Icon name="next" size={20} /></button>
-            <button className="btn flex-1 px-1" onClick={() => go(total - 1)} aria-label="Final de la partida"><Icon name="last" size={20} /></button>
+            <button className="btn flex-1 px-1" onClick={() => go(ply + 1)} aria-label={t('Jugada siguiente')}><Icon name="next" size={20} /></button>
+            <button className="btn flex-1 px-1" onClick={() => go(total - 1)} aria-label={t('Final de la partida')}><Icon name="last" size={20} /></button>
           </div>
         </div>
 
         <div className="min-w-0 space-y-3">
           {!review && (
             <div className="card">
-              <p>Esta partida aún no está analizada.</p>
+              <p>{t('Esta partida aún no está analizada.')}</p>
               {analysing ? (
-                <Progress value={queue.partial} label="Analizando con Stockfish…" />
+                <Progress value={queue.partial} label={t('Analizando con Stockfish…')} />
               ) : (
                 <button className="btn btn-primary mt-2" disabled={queue.running} onClick={() => runAnalysis([gameId])}>
-                  {queue.running ? 'Hay otro análisis en marcha…' : 'Analizar ahora'}
+                  {queue.running ? t('Hay otro análisis en marcha…') : t('Analizar ahora')}
                 </button>
               )}
             </div>
@@ -200,7 +201,7 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
                 <>
                   {stoppedAt === ply && !playing && (
                     <p className="mb-2 flex animate-pop items-center gap-2 rounded-[10px] bg-[#ffd25c]/15 px-3 py-1.5 text-sm font-bold text-gray-100">
-                      <Icon name="pause" size={16} /> Momento importante: dale a Play para seguir
+                      <Icon name="pause" size={16} /> {t('Momento importante: dale a Play para seguir')}
                     </p>
                   )}
                   <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
@@ -208,25 +209,25 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
                     <p className="min-w-0 flex-1 text-[17px] font-extrabold leading-tight" style={{ color: CLASS_INFO[m.cls].color }}>
                       <span className="text-gray-100">
                         {Math.floor(m.ply / 2) + 1}
-                        {m.color === 'w' ? '.' : '…'} {sanToSpanish(m.san)}
+                        {m.color === 'w' ? '.' : '…'} {localSan(m.san)}
                       </span>{' '}
                       {CLASS_INFO[m.cls].name.toLowerCase()}
                     </p>
                     <span
                       className={`whitespace-nowrap rounded-[8px] px-2 py-1 text-sm font-bold tabular-nums ${verdict.side === 'you' ? 'bg-ok-soft text-ok' : verdict.side === 'rival' ? 'bg-coral-soft text-coral' : 'bg-gray-900 text-gray-200'}`}
-                      title="Quién va mejor después de la jugada"
+                      title={t('Quién va mejor después de la jugada')}
                     >
                       {verdict.text}
                     </span>
                   </div>
                   <p className="mt-2 leading-snug text-gray-200">{explain(m, game.opening, (m.color === 'w') === userIsWhite)}</p>
                   <p className="mt-1 text-xs text-gray-400">
-                    Precisión {percent(m.accuracy, 0)}{m.clock !== undefined && ` · reloj ${fmtClock(m.clock)}${m.timeTrouble ? ' (apuros)' : ''}`}
+                    {t('Precisión')} {percent(m.accuracy, 0)}{m.clock !== undefined && ` · ${t('reloj')} ${fmtClock(m.clock)}${m.timeTrouble ? ` (${t('apuros')})` : ''}`}
                   </p>
                   <div className="mt-2.5 flex flex-wrap gap-2">
                     {best && (
                       <button className={`btn min-h-10 ${showBest ? '' : 'btn-primary'}`} onClick={() => setShowBest(!showBest)}>
-                        {showBest ? 'Volver a la partida' : 'Ver la mejor'}
+                        {showBest ? t('Volver a la partida') : t('Ver la mejor')}
                       </button>
                     )}
                     <button
@@ -234,11 +235,11 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
                       // Siempre con tu color: si la jugada es del rival, se practica desde la posición resultante.
                       onClick={() => nav.onPlay((m.color === 'w') === userIsWhite ? m.fenBefore : fens[ply + 1], game.userColor, ply)}
                     >
-                      Practicar desde aquí
+                      {t('Practicar desde aquí')}
                     </button>
                     {practiceTheme && ERROR_CLASSES.includes(m.cls) && (
                       <button className="btn min-h-10" onClick={() => nav.onPractice(practiceTheme)}>
-                        Puzzles: {themeName(practiceTheme).toLowerCase()}
+                        {t('Puzzles: {theme}', { theme: themeName(practiceTheme).toLowerCase() })}
                       </button>
                     )}
                   </div>
@@ -246,14 +247,13 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
                 </>
               ) : (
                 <p className="text-gray-300">
-                  Dale a <b>Play</b>: la partida avanza sola y se para en los momentos importantes. O ve jugada a jugada con las
-                  flechas.
+                  {t('Dale a')} <b>{t('Play')}</b>{t(': la partida avanza sola y se para en los momentos importantes. O ve jugada a jugada con las flechas.')}
                 </p>
               )}
             </div>
           )}
 
-          <ol className="grid max-h-44 grid-cols-[auto_1fr_1fr] gap-x-2 overflow-y-auto rounded-[12px] bg-gray-800 p-2 text-sm" aria-label="Jugadas">
+          <ol className="grid max-h-44 grid-cols-[auto_1fr_1fr] gap-x-2 overflow-y-auto rounded-[12px] bg-gray-800 p-2 text-sm" aria-label={t('Jugadas')}>
             {pairs.map((i) => (
               <li key={i} className="contents">
                 <span className="text-gray-400">{i / 2 + 1}.</span>
@@ -267,7 +267,7 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
                       className={`flex items-center gap-1 rounded-lg px-1 text-left ${j === ply ? 'bg-gray-600' : 'hover:bg-gray-700'}`}
                     >
                       {review?.moves[j] && <MoveBadge cls={review.moves[j].cls} size={14} />}
-                      {sanToSpanish(game.moves[j])}
+                      {localSan(game.moves[j])}
                     </button>
                   ) : (
                     <span key={j} />
@@ -286,18 +286,18 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
                   </button>
                 )}
                 {review.keyMoments.map((i) => (
-                  <button key={i} className="btn min-h-10" onClick={() => go(i)} title="Momento clave">
+                  <button key={i} className="btn min-h-10" onClick={() => go(i)} title={t('Momento clave')}>
                     <span className="inline-flex items-center gap-1">
                       <MoveBadge cls={review.moves[i].cls} size={14} />
                       {Math.floor(i / 2) + 1}
                       {i % 2 ? '…' : '.'}
-                      {sanToSpanish(review.moves[i].san)}
+                      {localSan(review.moves[i].san)}
                     </span>
                   </button>
                 ))}
               </div>
               <EvalGraph moves={review.moves} current={ply} onSelect={go} />
-              <CoachCard summary={summarizeGame(game, review, sanToSpanish)} current={ply} onGo={go} />
+              <CoachCard summary={summarizeGame(game, review, localSan)} current={ply} onGo={go} />
               <Summary review={review} game={game} />
             </>
           )}
@@ -344,7 +344,7 @@ function Summary({ review, game }: { review: GameReview; game: ImportedGame }) {
     <div className="card">
       <div className="grid grid-cols-[1fr_auto_1fr] items-end gap-2 text-center">
         <Acc {...cols[0]} />
-        <span className="pb-2 text-xs text-gray-400">Precisión</span>
+        <span className="pb-2 text-xs text-gray-400">{t('Precisión')}</span>
         <Acc {...cols[1]} />
       </div>
       <table className="mt-2 w-full text-sm">
@@ -361,10 +361,10 @@ function Summary({ review, game }: { review: GameReview; game: ImportedGame }) {
         </tbody>
       </table>
       <p className="mt-2 text-center text-sm text-gray-300">
-        En esta partida jugaste como alguien de <b>≈{mine.performance}</b> y tu rival como alguien de <b>≈{theirs.performance}</b>.
+        {t('En esta partida jugaste como alguien de')} <b>≈{mine.performance}</b> {t('y tu rival como alguien de')} <b>≈{theirs.performance}</b>.
       </p>
-      <p className="mt-1 text-center text-xs text-gray-400">Estimado por la precisión · Stockfish prof. {review.depth}
-        {review.deepDepth && ` (${review.deepDepth} en las jugadas clave)`}
+      <p className="mt-1 text-center text-xs text-gray-400">{t('Estimado por la precisión · Stockfish prof. {depth}', { depth: review.depth })}
+      {review.deepDepth && ` (${t('{depth} en las jugadas clave', { depth: review.deepDepth })})`}
       </p>
     </div>
   )
@@ -390,7 +390,7 @@ function CoachCard({ summary, current, onGo }: { summary: GameSummary; current: 
   return (
     <section className="card space-y-3" aria-labelledby="coach-title">
       <div>
-        <p className="eyebrow">Resumen de la partida</p>
+        <p className="eyebrow">{t('Resumen de la partida')}</p>
         <h2 id="coach-title" className="text-2xl font-extrabold">
           {summary.headline}
         </h2>

@@ -7,6 +7,7 @@ import type { GuessStep } from '../../../content/schema'
 import { CoachText, Feedback } from '../visual'
 import { buzz } from '../../../lib/haptics'
 import Layout from './Layout'
+import { t } from '../../../i18n'
 
 const sideOf = (fen: string): Color => (fen.split(' ')[1] === 'w' ? 'white' : 'black')
 
@@ -35,7 +36,7 @@ export default function Guess({
   const [wrongMove, setWrongMove] = useState<WrongMove | null>(null)
   const solved = ply >= step.solution.length
   const revealed = wrong >= 3
-  const success = (wrong > 0 ? 'Ahora sí. ' : '') + step.success
+  const success = (wrong > 0 ? t('Ahora sí.') + ' ' : '') + step.success
   const user = sideOf(step.fen)
 
   function onMove(uci: string) {
@@ -79,10 +80,10 @@ export default function Guess({
         ok: false,
         text:
           n >= 3
-            ? (step.failure ?? 'Mira la flecha: esa es la jugada. Hazla en el tablero.')
+            ? (step.failure ?? t('Mira la flecha: esa es la jugada. Hazla en el tablero.'))
             : n === 2 && step.hint
-              ? 'Tampoco. Te dejo una pista.'
-              : 'No es la jugada que buscamos aquí. Piensa en la idea de la lección e inténtalo otra vez.',
+              ? t('Tampoco. Te dejo una pista.')
+              : t('No es la jugada que buscamos aquí. Piensa en la idea de la lección e inténtalo otra vez.'),
       })
       setTick((t) => t + 1)
       return
@@ -104,7 +105,7 @@ export default function Guess({
       buzz()
       onResult(wrong === 0 && !hint)
       onDone()
-    } else setMsg({ ok: true, text: '¡Bien! Sigue.' })
+    } else setMsg({ ok: true, text: t('¡Bien! Sigue.') })
   }
 
   const expectedUci = !solved ? moveToUci(new Chess(fen).move(step.solution[ply])) : undefined
@@ -124,7 +125,7 @@ export default function Guess({
       }
     >
       <CoachText text={step.text} tone="question" />
-      {!msg && !solved && <p className="text-center text-sm font-semibold text-gray-400">👆 Haz tu jugada en el tablero</p>}
+      {!msg && !solved && <p className="text-center text-sm font-semibold text-gray-400">👆 {t('Haz tu jugada en el tablero')}</p>}
       {msg && <Feedback key={`${ply}:${tick}:${msg.ok}`} ok={msg.ok} text={msg.text} />}
       {msg && !msg.ok && <WhyWrong move={wrongMove} showIdea={false} />}
       {!solved && step.hint && (
@@ -133,7 +134,7 @@ export default function Guess({
             <p className="animate-rise rounded-[16px] bg-[#ffd25c]/15 p-3 text-gray-100">💡 {step.hint}</p>
           ) : (
             <button className="btn btn-ghost" onClick={() => setHint(true)}>
-              💡 Pista
+              💡 {t('Pista')}
             </button>
           )}
         </div>

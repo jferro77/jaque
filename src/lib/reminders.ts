@@ -1,3 +1,4 @@
+import { t } from '../i18n/index.ts'
 /**
  * Recordatorios (lógica pura): decide qué notificaciones programar y cuándo.
  * Lo usan las notificaciones locales de Capacitor (se programan varios días), la PWA (temporizadores y
@@ -52,16 +53,16 @@ export function reminderText(kind: ReminderKind, s: Pick<ReminderState, 'streak'
     case 'streak':
       return s.streak > 0
         ? {
-            title: `🔥 No pierdas tu racha de ${s.streak} ${s.streak === 1 ? 'día' : 'días'}`,
-            body: s.freezes > 0 && today ? 'Tienes un congelador, pero mejor no gastarlo: haz un puzzle.' : 'Un puzzle o una lección bastan para mantenerla.',
+            title: `🔥 ${s.streak === 1 ? t('No pierdas tu racha de 1 día') : t('No pierdas tu racha de {n} días', { n: s.streak })}`,
+            body: s.freezes > 0 && today ? t('Tienes un congelador, pero mejor no gastarlo: haz un puzzle.') : t('Un puzzle o una lección bastan para mantenerla.'),
           }
-        : { title: '♞ Hora de entrenar', body: 'Cinco minutos al día marcan la diferencia. Empieza una racha hoy.' }
+        : { title: `♞ ${t('Hora de entrenar')}`, body: t('Cinco minutos al día marcan la diferencia. Empieza una racha hoy.') }
     case 'daily':
-      return { title: '🧩 Nuevo puzzle del día', body: '¿Lo resuelves a la primera?' }
+      return { title: `🧩 ${t('Nuevo puzzle del día')}`, body: t('¿Lo resuelves a la primera?') }
     case 'reviews':
       return {
-        title: '🔁 Tienes repasos pendientes',
-        body: s.due > 0 && today ? `${s.due} ${s.due === 1 ? 'tarjeta espera' : 'tarjetas esperan'} tu repaso.` : 'Repasa ahora para no olvidarlo.',
+        title: `🔁 ${t('Tienes repasos pendientes')}`,
+        body: s.due > 0 && today ? (s.due === 1 ? t('1 tarjeta espera tu repaso.') : t('{n} tarjetas esperan tu repaso.', { n: s.due })) : t('Repasa ahora para no olvidarlo.'),
       }
   }
 }

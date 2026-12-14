@@ -22,6 +22,7 @@ import { focusables, trapFocus } from './ui/focus'
 import AnalyzedToast from './features/review/AnalyzedToast'
 import UpdateToast from './ui/UpdateToast'
 import { historyStep, isOnboarded } from './features/onboarding/state'
+import { t } from './i18n'
 
 // Pantallas menos usadas o pesadas (motor, informes): se descargan al abrirlas.
 const PuzzleTrainer = lazy(() => import('./features/puzzles/PuzzleTrainer'))
@@ -45,15 +46,15 @@ const Onboarding = lazy(() => import('./features/onboarding/Onboarding'))
 const PrivacyPage = lazy(() => import('./features/account/PrivacyPage'))
 
 const TABS: { name: View['name']; label: string; icon: IconName; primary?: boolean; hint: string }[] = [
-  { name: 'home', label: 'Inicio', icon: 'home', primary: true, hint: 'Tu día y tus partidas' },
-  { name: 'review', label: 'Partidas', icon: 'games', primary: true, hint: 'Tus partidas analizadas' },
-  { name: 'puzzles', label: 'Puzzles', icon: 'puzzles', primary: true, hint: 'Táctica a tu nivel' },
-  { name: 'lessons', label: 'Lecciones', icon: 'lessons', primary: true, hint: 'El curso por niveles' },
-  { name: 'openings', label: 'Aperturas', icon: 'openings', hint: 'Tu repertorio' },
-  { name: 'analysis', label: 'Análisis', icon: 'analysis', hint: 'Tablero con Stockfish' },
-  { name: 'progress', label: 'Progreso', icon: 'progress', hint: 'Racha, calendario y XP' },
-  { name: 'achievements', label: 'Logros', icon: 'trophy', hint: 'Tu colección de medallas' },
-  { name: 'account', label: 'Cuenta', icon: 'account', hint: 'Sesión, cuentas y ajustes' },
+  { name: 'home', label: t('Inicio'), icon: 'home', primary: true, hint: t('Tu día y tus partidas') },
+  { name: 'review', label: t('Partidas'), icon: 'games', primary: true, hint: t('Tus partidas analizadas') },
+  { name: 'puzzles', label: t('Puzzles'), icon: 'puzzles', primary: true, hint: t('Táctica a tu nivel') },
+  { name: 'lessons', label: t('Lecciones'), icon: 'lessons', primary: true, hint: t('El curso por niveles') },
+  { name: 'openings', label: t('Aperturas'), icon: 'openings', hint: t('Tu repertorio') },
+  { name: 'analysis', label: t('Análisis'), icon: 'analysis', hint: t('Tablero con Stockfish') },
+  { name: 'progress', label: t('Progreso'), icon: 'progress', hint: t('Racha, calendario y XP') },
+  { name: 'achievements', label: t('Logros'), icon: 'trophy', hint: t('Tu colección de medallas') },
+  { name: 'account', label: t('Cuenta'), icon: 'account', hint: t('Sesión, cuentas y ajustes') },
 ]
 
 /** Color de la ficha de cada sección en el menú «Más» del móvil. */
@@ -108,15 +109,15 @@ function initialView(): View {
 const routeIdx = () => (isRouteState(history.state) ? history.state.idx : 0)
 
 const PUZZLE_MODES: { label: string; view: View }[] = [
-  { label: 'Entrenar', view: { name: 'puzzles' } },
-  { label: 'Puzzle del día', view: { name: 'daily' } },
-  { label: 'Retos', view: { name: 'run' } },
+  { label: t('Entrenar'), view: { name: 'puzzles' } },
+  { label: t('Puzzle del día'), view: { name: 'daily' } },
+  { label: t('Retos'), view: { name: 'run' } },
 ]
 
 function SyncStatus() {
   const sync = useSyncState()
   if (!sync.configured || !sync.user) return null
-  const text = sync.status === 'syncing' ? 'Sincronizando…' : sync.status === 'idle' ? 'Sincronizado' : sync.status === 'offline' ? 'Sin conexión' : 'Sin sincronizar'
+  const text = sync.status === 'syncing' ? t('Sincronizando…') : sync.status === 'idle' ? t('Sincronizado') : sync.status === 'offline' ? t('Sin conexión') : t('Sin sincronizar')
   const warn = sync.status !== 'idle' && sync.status !== 'syncing'
   return (
     <span className={`flex shrink-0 items-center gap-1.5 text-xs ${warn ? 'text-coral' : 'text-gray-400'}`} title={sync.error}>
@@ -196,9 +197,9 @@ export default function App() {
   }, [])
   const puzzleArea = view.name === 'puzzles' || view.name === 'daily' || view.name === 'run'
   const current = tabOf(view.name)
-  const currentTab = TABS.find((t) => t.name === current)
+  const currentTab = TABS.find((tab) => tab.name === current)
   useEffect(() => {
-    document.title = currentTab && current !== 'home' ? `${currentTab.label} · Jaque` : 'Jaque — Aprende ajedrez'
+    document.title = currentTab && current !== 'home' ? `${currentTab.label} · Jaque` : t('Jaque — Aprende ajedrez')
   }, [current, currentTab])
   // Menú «Más»: modal; el foco entra en él, no sale con Tab y vuelve al botón «Más» al cerrar.
   const sheetRef = useRef<HTMLDivElement>(null)
@@ -310,14 +311,14 @@ export default function App() {
   return (
     <div className="min-h-dvh lg:grid lg:grid-cols-[248px_minmax(0,1fr)]">
       <a href="#main" className="sr-only z-50 rounded bg-brand px-3 py-2 text-on-brand focus:not-sr-only focus:fixed focus:left-3 focus:top-3">
-        Saltar al contenido
+        {t('Saltar al contenido')}
       </a>
       <aside className="sticky top-0 hidden h-dvh flex-col gap-1 border-r border-gray-700 bg-gray-800 px-3 py-5 lg:flex">
-        <button className="mb-5 flex items-center gap-2.5 px-2" onClick={() => go({ name: 'home' })} aria-label="Jaque, ir a Inicio">
+        <button className="mb-5 flex items-center gap-2.5 px-2" onClick={() => go({ name: 'home' })} aria-label={t('Jaque, ir a Inicio')}>
           <Logo size={34} />
           <span className="figure text-[22px]">Jaque</span>
         </button>
-        <nav aria-label="Principal" className="flex flex-col gap-1">
+        <nav aria-label={t('Principal')} className="flex flex-col gap-1">
           {TABS.map((t) => navButton(t, 'side'))}
         </nav>
         <div className="mt-auto space-y-2 border-t border-gray-700 px-1 pt-4">
@@ -328,7 +329,7 @@ export default function App() {
 
       <div className="min-w-0">
         <header className="sticky top-0 z-20 flex items-center gap-2 border-b border-gray-700 bg-gray-900/90 px-4 py-2 backdrop-blur pt-[max(0.5rem,env(safe-area-inset-top))] lg:hidden">
-          <button className="flex items-center gap-2" onClick={() => go({ name: 'home' })} aria-label="Jaque, ir a Inicio">
+          <button className="flex items-center gap-2" onClick={() => go({ name: 'home' })} aria-label={t('Jaque, ir a Inicio')}>
             <Logo size={28} />
             <span className="figure text-lg">Jaque</span>
           </button>
@@ -339,10 +340,10 @@ export default function App() {
         <main id="main" ref={mainRef} tabIndex={-1} className="mx-auto max-w-6xl px-4 pb-28 pt-4 outline-none sm:px-6 lg:px-10 lg:pb-12 lg:pt-8">
           <div key={current} className="view-enter">
           <ErrorBoundary key={viewToSearch(view)} onHome={() => go({ name: 'home' })}>
-          <Suspense fallback={<p className="text-gray-400">Cargando…</p>}>
+          <Suspense fallback={<p className="text-gray-400">{t(t('Cargando…'))}</p>}>
         {view.name === 'home' && (
           <div className="space-y-5">
-            <h1 className="sr-only">Inicio</h1>
+            <h1 className="sr-only">{t('Inicio')}</h1>
             <CoachGreeting />
             {/* M-13: el plan de hoy va primero (en móvil, sin tener que bajar); el nivel, al lado o al final. */}
             <div className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start">
@@ -373,7 +374,7 @@ export default function App() {
           </div>
         )}
         {puzzleArea && (
-          <div className="mb-4 flex flex-wrap gap-2" role="group" aria-label="Modos de puzzles">
+          <div className="mb-4 flex flex-wrap gap-2" role="group" aria-label={t('Modos de puzzles')}>
             {PUZZLE_MODES.map((m) => (
               <button key={m.label} className="chip" aria-pressed={m.view.name === view.name} onClick={() => go(m.view)}>
                 {m.label}
@@ -419,7 +420,7 @@ export default function App() {
           ))}
         {view.name === 'mistakes' && (
           <div className="space-y-3">
-            <h2 className="text-xl font-semibold">{view.gameId ? 'Reintentar errores de la partida' : 'Tus errores para repasar'}</h2>
+            <h2 className="text-xl font-semibold">{view.gameId ? t('Reintentar errores de la partida') : t('Tus errores para repasar')}</h2>
             <MistakeTrainer key={view.gameId ?? 'due'} gameId={view.gameId} onOpenGame={openGame} onGames={() => go({ name: 'review' })} />
           </div>
         )}
@@ -459,7 +460,7 @@ export default function App() {
       </div>
 
       <nav
-        aria-label="Principal"
+        aria-label={t('Principal')}
         className="fixed inset-x-0 bottom-0 z-30 flex border-t border-gray-700 bg-gray-800/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
       >
         {TABS.filter((t) => t.primary).map((t) => navButton(t, 'bottom'))}
@@ -473,7 +474,7 @@ export default function App() {
           <span className={`px-4 py-1 ${moreActive ? 'rounded-full bg-brand-soft' : ''}`}>
             <Icon name="more" size={22} />
           </span>
-          Más
+          {t('Más')}
         </button>
       </nav>
       {moreOpen && (
@@ -484,17 +485,17 @@ export default function App() {
             ref={sheetRef}
             role="dialog"
             aria-modal="true"
-            aria-label="Más secciones"
+            aria-label={t('Más secciones')}
             className="absolute inset-x-0 bottom-0 grid grid-cols-2 gap-2 rounded-t-[20px] bg-gray-800 px-4 pt-2 pb-[calc(5rem+env(safe-area-inset-bottom))] animate-rise"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="relative col-span-2 flex min-h-10 items-center justify-center">
               <span className="absolute top-0 h-1.5 w-11 rounded-full bg-gray-600" aria-hidden="true" />
-              <span className="mr-auto pt-2 text-lg font-black">Más</span>
+              <span className="mr-auto pt-2 text-lg font-black">{t('Más')}</span>
               <button
                 className="mt-2 grid h-9 w-9 place-items-center rounded-full bg-gray-700"
                 onClick={() => setMoreOpen(false)}
-                aria-label="Cerrar"
+                aria-label={t('Cerrar')}
               >
                 <Icon name="close" size={18} />
               </button>

@@ -8,6 +8,7 @@ import { themeName } from '../../lib/puzzles'
 import { PillarTile } from '../lessons/visual'
 import { currentLevel } from '../plan/level'
 import { available } from '../plan/todayPlan'
+import { t } from '../../i18n'
 
 const PILLARS = Object.keys(PILLAR_NAMES)
 
@@ -42,7 +43,7 @@ export default function LearningProgress() {
   }, [])
   if (!d) return <section className="card h-48 animate-pulse" aria-busy="true" />
   return (
-    <section className="grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-2" aria-label="Lo que has aprendido" data-testid="learning-progress">
+    <section className="grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-2" aria-label={t('Lo que has aprendido')} data-testid="learning-progress">
       <RatingCard curve={d.curve} />
       <ThemesCard mastered={d.mastered} learning={d.learning} />
       <LessonMapCard map={d.map} level={d.level} done={d.lessonsDone} />
@@ -53,16 +54,16 @@ export default function LearningProgress() {
 function RatingCard({ curve }: { curve: RatingCurve | null }) {
   return (
     <div className="card space-y-3">
-      <h2 className="flex items-center gap-2 text-lg">🧩 Rating de puzzles</h2>
+      <h2 className="flex items-center gap-2 text-lg">🧩 {t('Rating de puzzles')}</h2>
       {!curve || curve.points.length < 2 ? (
-        <p className="text-sm text-gray-400">Resuelve puzzles con rating para ver cómo sube tu curva.</p>
+        <p className="text-sm text-gray-400">{t('Resuelve puzzles con rating para ver cómo sube tu curva.')}</p>
       ) : (
         <>
           <div className="flex items-end gap-3">
             <span className="figure text-5xl leading-none tabular-nums">{curve.current}</span>
             {curve.delta30 !== null && curve.delta30 !== 0 && (
               <span className={`mb-1 rounded-full px-2 py-0.5 text-sm font-bold ${curve.delta30 > 0 ? 'bg-ok/20 text-ok' : 'bg-coral/20 text-coral'}`}>
-                {curve.delta30 > 0 ? '▲' : '▼'} {Math.abs(curve.delta30)} <span className="font-semibold opacity-80">en 30 días</span>
+                {curve.delta30 > 0 ? '▲' : '▼'} {Math.abs(curve.delta30)} <span className="font-semibold opacity-80">{t('en 30 días')}</span>
               </span>
             )}
           </div>
@@ -83,7 +84,7 @@ function Sparkline({ points }: { points: number[] }) {
   const y = (v: number) => H - ((v - min) / (max - min)) * H
   const line = points.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ')
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="h-20 w-full" preserveAspectRatio="none" role="img" aria-label={`Rating de ${points[0]} a ${points.at(-1)}`}>
+    <svg viewBox={`0 0 ${W} ${H}`} className="h-20 w-full" preserveAspectRatio="none" role="img" aria-label={t('Rating de {from} a {to}', { from: points[0], to: points.at(-1) ?? points[0] })}>
       <path d={`${line} L${W},${H} L0,${H} Z`} fill="var(--color-brand)" opacity="0.18" />
       <path d={line} fill="none" stroke="var(--color-brand)" strokeWidth="2.5" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
       <circle cx={x(points.length - 1)} cy={y(points.at(-1)!)} r="4" fill="var(--color-brand)" />
@@ -95,26 +96,26 @@ function ThemesCard({ mastered, learning }: { mastered: ThemeStat[]; learning: T
   const pct = (s: ThemeStat) => Math.round((s.solved / s.total) * 100)
   return (
     <div className="card space-y-3">
-      <h2 className="flex items-center gap-2 text-lg">🎯 Temas que ya dominas</h2>
+      <h2 className="flex items-center gap-2 text-lg">🎯 {t('Temas que ya dominas')}</h2>
       {mastered.length === 0 && learning.length === 0 ? (
-        <p className="text-sm text-gray-400">Resuelve {MASTERY.minAttempts} puzzles de un tema para saber si lo dominas.</p>
+        <p className="text-sm text-gray-400">{t('Resuelve {n} puzzles de un tema para saber si lo dominas.', { n: MASTERY.minAttempts })}</p>
       ) : (
         <>
           {mastered.length > 0 ? (
             <ul className="flex flex-wrap gap-2">
               {mastered.slice(0, 10).map((s) => (
-                <li key={s.theme} className="flex items-center gap-1.5 rounded-full bg-ok-soft px-3 py-1 text-sm font-bold text-ok" title={`${s.solved} de ${s.total}`}>
+                <li key={s.theme} className="flex items-center gap-1.5 rounded-full bg-ok-soft px-3 py-1 text-sm font-bold text-ok" title={t('{done} de {total}', { done: s.solved, total: s.total })}>
                   ✓ <span className="text-gray-100">{themeName(s.theme)}</span>
                   <span className="text-xs tabular-nums opacity-80">{pct(s)} %</span>
                 </li>
               ))}
             </ul>
           ) : (
-            <p className="text-sm text-gray-400">Aún ninguno: el primero llega con un {Math.round(MASTERY.rate * 100)} % de aciertos.</p>
+            <p className="text-sm text-gray-400">{t('Aún ninguno: el primero llega con un {pct} % de aciertos.', { pct: Math.round(MASTERY.rate * 100) })}</p>
           )}
           {learning.length > 0 && (
             <div className="space-y-1.5">
-              <p className="text-xs font-bold uppercase tracking-wide text-gray-400">En camino</p>
+              <p className="text-xs font-bold uppercase tracking-wide text-gray-400">{t('En camino')}</p>
               {learning.slice(0, 4).map((s) => (
                 <div key={s.theme} className="flex items-center gap-2 text-sm">
                   <span className="w-36 shrink-0 truncate">{themeName(s.theme)}</span>
@@ -136,7 +137,7 @@ function LessonMapCard({ map, level, done }: { map: ReturnType<typeof lessonMap>
   return (
     <div className="card space-y-3 md:col-span-2">
       <h2 className="flex items-center gap-2 text-lg">
-        🗺️ Mapa de lecciones <span className="ml-auto text-sm font-semibold text-gray-400 tabular-nums">{done} hechas</span>
+        🗺️ {t('Mapa de lecciones')} <span className="ml-auto text-sm font-semibold text-gray-400 tabular-nums">{t('{n} hechas', { n: done })}</span>
       </h2>
       <div className="overflow-x-auto">
         <table className="w-full min-w-[280px] border-separate border-spacing-1 text-center text-xs">
@@ -165,7 +166,7 @@ function LessonMapCard({ map, level, done }: { map: ReturnType<typeof lessonMap>
                     <td key={c.pillar} className="p-0">
                       <span
                         className={`relative block h-9 overflow-hidden rounded-[8px] ${c.total ? 'bg-gray-900' : 'bg-gray-900/40'} ${row.level === level ? 'ring-1 ring-brand/50' : ''}`}
-                        title={`${PILLAR_NAMES[c.pillar as keyof typeof PILLAR_NAMES]}: ${c.done} de ${c.total}`}
+                        title={`${PILLAR_NAMES[c.pillar as keyof typeof PILLAR_NAMES]}: ${t('{done} de {total}', { done: c.done, total: c.total })}`}
                       >
                         <span className={`absolute inset-x-0 bottom-0 ${full ? 'bg-ok' : 'bg-brand/70'}`} style={{ height: c.total ? `${(c.done / c.total) * 100}%` : 0 }} />
                         <span className={`relative grid h-full place-items-center font-bold tabular-nums ${full ? 'text-gray-900' : 'text-gray-200'}`}>

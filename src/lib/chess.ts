@@ -1,4 +1,6 @@
+import { inputLetters } from './notation.ts'
 import { Chess, SQUARES, type Move, type Square } from 'chess.js'
+import { getLang, t } from '../i18n/index.ts'
 
 export type Color = 'white' | 'black'
 
@@ -75,18 +77,15 @@ export function isValidFen(fen: string): boolean {
 
 // ── Accesibilidad: jugadas por teclado y descripción del tablero ──────────────────────────────
 
-/** Letra de pieza (español o inglés) → letra de chess.js. La R española es el rey; la inglesa, la torre. */
-const PIECE_ES: Record<string, string> = { C: 'N', A: 'B', T: 'R', D: 'Q', R: 'K' }
-const PIECE_EN = 'NBRQK'
 const PROMO_LETTER: Record<string, string> = { D: 'q', Q: 'q', T: 'r', R: 'r', A: 'b', B: 'b', C: 'n', N: 'n' }
 
 /**
  * Convierte lo que escribe el usuario en una jugada UCI legal en `fen`, o null si no lo es.
  * Acepta SAN en español (Cf3, Axb5, e8=D) o en inglés (Nf3, Bxb5, e8=Q), en minúsculas (cf3),
  * enroques con O o 0 (O-O, 0-0-0) y UCI (e2e4, e7e8q). Si una letra vale en los dos idiomas
- * (R = rey o torre), manda el español; una minúscula de columna se prueba antes como peón (cxd4).
+ * (R = rey o torre), manda el idioma de la interfaz; una minúscula de columna se prueba antes como peón (cxd4).
  */
-export function parseMoveInput(fen: string, input: string): string | null {
+export function parseMoveInput(fen: string, input: string, lang: string = getLang()): string | null {
   const s = input.trim().replace(/[\s+#!?]/g, '')
   if (!s) return null
   const tryMove = (m: string | { from: string; to: string; promotion?: string }): string | null => {
@@ -113,8 +112,7 @@ export function parseMoveInput(fen: string, input: string): string | null {
   const rest = body.slice(1).toLowerCase()
   const pieces: string[] = []
   const up = first.toUpperCase()
-  if (PIECE_ES[up]) pieces.push(PIECE_ES[up] + rest)
-  if (PIECE_EN.includes(up) && PIECE_ES[up] !== up) pieces.push(up + rest)
+  for (const map of inputLetters(lang)) if (map[up] && !pieces.includes(map[up] + rest)) pieces.push(map[up] + rest)
   const pawn = /[a-h]/i.test(first) ? [first.toLowerCase() + rest + promo] : []
   const candidates = /[a-h]/.test(first) ? [...pawn, ...pieces] : [...pieces, ...pawn]
   for (const c of candidates) {
@@ -124,23 +122,25 @@ export function parseMoveInput(fen: string, input: string): string | null {
   return null
 }
 
-const PIECE_NAME: Record<string, string> = { k: 'rey', q: 'dama', r: 'torre', b: 'alfil', n: 'caballo', p: 'peón' }
-const PIECE_PLURAL: Record<string, string> = { k: 'rey', q: 'damas', r: 'torres', b: 'alfiles', n: 'caballos', p: 'peones' }
+const pieceName = (p: string): string =>
+  ({ k: t('rey'), q: t('dama'), r: t('torre'), b: t('alfil'), n: t('caballo'), p: t('peón') })[p] ?? p
+const piecePlural = (p: string): string =>
+  ({ k: t('rey'), q: t('damas'), r: t('torres'), b: t('alfiles'), n: t('caballos'), p: t('peones') })[p] ?? p
 
 /** Una jugada SAN dicha en palabras: «Cxf3+» → «caballo captura en f3, jaque». */
 export function spokenMove(san: string): string {
-  if (san.startsWith('O-O-O')) return 'enroque largo' + checkSuffix(san)
-  if (san.startsWith('O-O')) return 'enroque corto' + checkSuffix(san)
+  if (san.startsWith('O-O-O')) return t('enroque largo') + checkSuffix(san)
+  if (san.startsWith('O-O')) return t('enroque corto') + checkSuffix(san)
   const m = /^([NBRQK])?([a-h]?[1-8]?)(x)?([a-h][1-8])(?:=([NBRQ]))?/.exec(san)
   if (!m) return san
-  const piece = PIECE_NAME[(m[1] ?? 'p').toLowerCase()]
-  const from = m[2] ? ` de ${m[2]}` : ''
-  const promo = m[5] ? `, corona ${PIECE_NAME[m[5].toLowerCase()]}` : ''
-  return `${piece}${from} ${m[3] ? 'captura en' : 'a'} ${m[4]}${promo}${checkSuffix(san)}`
+  const piece = pieceName((m[1] ?? 'p').toLowerCase())
+  const from = m[2] ? ` ${t('de {square}', { square: m[2] })}` : ''
+  const promo = m[5] ? `, ${t('corona {piece}', { piece: pieceName(m[5].toLowerCase()) })}` : ''
+  return `${piece}${from} ${m[3] ? t('captura en') : t('a')} ${m[4]}${promo}${checkSuffix(san)}`
 }
 
 function checkSuffix(san: string): string {
-  return san.endsWith('#') ? ', jaque mate' : san.endsWith('+') ? ', jaque' : ''
+  return san.endsWith('#') ? `, ${t('jaque mate')}` : san.endsWith('+') ? `, ${t('jaque')}` : ''
 }
 
 /**
@@ -154,25 +154,27 @@ export function describeBoard(fen: string, lastSan?: string): string {
     for (const row of chess.board())
       for (const sq of row) if (sq && sq.color === c) byType.set(sq.type, [...(byType.get(sq.type) ?? []), sq.square])
     return ['k', 'q', 'r', 'b', 'n', 'p']
-      .filter((t) => byType.has(t))
-      .map((t) => {
-        const squares = byType.get(t)!.sort()
-        return `${squares.length > 1 ? PIECE_PLURAL[t] : PIECE_NAME[t]} en ${squares.join(', ')}`
+      .filter((p) => byType.has(p))
+      .map((p) => {
+        const squares = byType.get(p)!.sort()
+        return t('{piece} en {squares}', { piece: squares.length > 1 ? piecePlural(p) : pieceName(p), squares: squares.join(', ') })
       })
       .join('; ')
   }
-  const turn = chess.turn() === 'w' ? 'blancas' : 'negras'
+  const white = chess.turn() === 'w'
   const state = chess.isCheckmate()
-    ? `Jaque mate: ganan las ${turn === 'blancas' ? 'negras' : 'blancas'}.`
+    ? white
+      ? t('Jaque mate: ganan las negras.')
+      : t('Jaque mate: ganan las blancas.')
     : chess.isStalemate()
-      ? 'Tablas por ahogado.'
-      : `Juegan las ${turn}${chess.inCheck() ? ', en jaque' : ''}.`
+      ? t('Tablas por ahogado.')
+      : (white ? t('Juegan las blancas') : t('Juegan las negras')) + (chess.inCheck() ? `, ${t('en jaque')}` : '') + '.'
   return [
-    'Tablero.',
+    t('Tablero.'),
     state,
-    `Blancas: ${side('w') || 'ninguna'}.`,
-    `Negras: ${side('b') || 'ninguna'}.`,
-    lastSan ? `Última jugada: ${spokenMove(lastSan)}.` : '',
+    t('Blancas: {list}.', { list: side('w') || t('ninguna') }),
+    t('Negras: {list}.', { list: side('b') || t('ninguna') }),
+    lastSan ? t('Última jugada: {move}.', { move: spokenMove(lastSan) }) : '',
   ]
     .filter(Boolean)
     .join(' ')

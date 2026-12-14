@@ -3,6 +3,7 @@ import { mySide } from '../../lib/highlights'
 import { LEVELS, levelForPuzzleRating } from '../../lib/levels'
 import { PUZZLE_OFFSET } from '../../lib/placement'
 import { estimateStrength, seedPuzzleRating, type GamePerformance, type Strength } from '../../lib/strength'
+import { t } from '../../i18n'
 
 export interface PlacementResult {
   rating: number
@@ -49,10 +50,10 @@ export async function currentLevel(): Promise<{ level: (typeof LEVELS)[number]; 
 }
 
 export const SOURCE_TEXT: Record<LevelSource, string> = {
-  elegido: 'elegido por ti',
-  partidas: 'según tus partidas',
-  test: 'según tu prueba de nivel',
-  puzzles: 'según tu rating de puzzles',
+  elegido: t('elegido por ti'),
+  partidas: t('según tus partidas'),
+  test: t('según tu prueba de nivel'),
+  puzzles: t('según tu rating de puzzles'),
 }
 
 /**

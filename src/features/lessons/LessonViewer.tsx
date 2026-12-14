@@ -14,6 +14,7 @@ import StepView from './steps/StepView'
 import { PILLAR_NAMES } from './look'
 import type { PlanTask } from '../../lib/plan'
 import { nextPlanTask } from '../plan/todayPlan'
+import { t } from '../../i18n'
 
 interface ViewerProps {
   onExit: () => void
@@ -44,18 +45,18 @@ export default function LessonViewer({ lessonId, ...props }: ViewerProps & { les
     setState(null)
     setAttempt((a) => a + 1)
   }
-  if (!state || state.id !== lessonId) return <p className="text-gray-400">Cargando lección…</p>
-  const back = { label: 'Volver a Lecciones', onClick: props.onExit }
+  if (!state || state.id !== lessonId) return <p className="text-gray-400">{t('Cargando lección…')}</p>
+  const back = { label: t('Volver a Lecciones'), onClick: props.onExit }
   if (state.error)
     return (
-      <Notice title="No se pudo cargar la lección" actions={[{ label: 'Reintentar', primary: true, onClick: retry }, back]}>
-        Comprueba la conexión e inténtalo de nuevo.
+      <Notice title={t('No se pudo cargar la lección')} actions={[{ label: t('Reintentar'), primary: true, onClick: retry }, back]}>
+        {t('Comprueba la conexión e inténtalo de nuevo.')}
       </Notice>
     )
   if (!state.lesson)
     return (
-      <Notice title="Lección no encontrada" icon="lessons" actions={[{ ...back, primary: true }]}>
-        Puede que el enlace sea antiguo o esté mal escrito.
+      <Notice title={t('Lección no encontrada')} icon="lessons" actions={[{ ...back, primary: true }]}>
+        {t('Puede que el enlace sea antiguo o esté mal escrito.')}
       </Notice>
     )
   return <LessonPlayer key={lessonId} lesson={state.lesson} {...props} />
@@ -132,7 +133,7 @@ function LessonPlayer({ lesson, onExit, onPractice, onTask }: ViewerProps & { le
     })
   }, [i, finished, lesson, earned])
 
-  if (!lesson) return <p>Lección no encontrada.</p>
+  if (!lesson) return <p>{t('Lección no encontrada.')}</p>
   const step = lesson.steps[cur]
   const pos = queue ? qi : i
   const total = queue ? queue.length : lesson.steps.length
@@ -162,13 +163,13 @@ function LessonPlayer({ lesson, onExit, onPractice, onTask }: ViewerProps & { le
         <button
           className="btn btn-ghost -ml-2 px-2"
           onClick={() => (started && !finished && (pos > 0 || stepDone) ? setLeaving(true) : onExit())}
-          aria-label="Volver a Lecciones"
+          aria-label={t('Volver a Lecciones')}
         >
           <Icon name="back" />
         </button>
         <div className="min-w-0 flex-1">
           <p className="text-sm text-gray-400">
-            Nivel {lesson.level} · {PILLAR_NAMES[lesson.pillar]}
+            {t('Nivel {id}', { id: lesson.level })} · {PILLAR_NAMES[lesson.pillar]}
           </p>
           <h1 className="text-2xl sm:text-[28px]">{lesson.title}</h1>
         </div>
@@ -181,17 +182,17 @@ function LessonPlayer({ lesson, onExit, onPractice, onTask }: ViewerProps & { le
       {leaving && (
         <div className="card animate-pop flex flex-wrap items-center gap-3" role="alertdialog" aria-labelledby="leave-text">
           <p id="leave-text" className="mr-auto font-semibold">
-            ¿Lo dejas aquí? Guardamos por qué paso vas.
+            {t('¿Lo dejas aquí? Guardamos por qué paso vas.')}
           </p>
           <button className="btn" onClick={onExit}>
-            Salir
+            {t('Salir')}
           </button>
           <button className="btn btn-primary" autoFocus onClick={() => setLeaving(false)}>
-            Seguir con la lección
+            {t('Seguir con la lección')}
           </button>
         </div>
       )}
-      <div className="flex gap-1" role="progressbar" aria-label="Progreso de la lección" aria-valuemin={0} aria-valuemax={total} aria-valuenow={Math.min(pos, total)}>
+      <div className="flex gap-1" role="progressbar" aria-label={t('Progreso de la lección')} aria-valuemin={0} aria-valuemax={total} aria-valuenow={Math.min(pos, total)}>
         {Array.from({ length: total }, (_, k) => (
           <span key={k} className={`h-2.5 flex-1 rounded-full transition-colors duration-500 ${k < pos ? 'bg-ok' : k === pos && started ? 'bg-brand' : 'bg-gray-700'}`} />
         ))}
@@ -206,13 +207,13 @@ function LessonPlayer({ lesson, onExit, onPractice, onTask }: ViewerProps & { le
             <p className="text-gray-300">{lesson.summary}</p>
           </div>
           <div className="flex justify-center gap-3 text-sm font-semibold">
-            <span className="flex items-center gap-1.5 rounded-full bg-gray-900 px-3 py-1.5"><Icon name="lessons" size={16} /> {lesson.steps.length} pasos</span>
+            <span className="flex items-center gap-1.5 rounded-full bg-gray-900 px-3 py-1.5"><Icon name="lessons" size={16} /> {t('{n} pasos', { n: lesson.steps.length })}</span>
             <span className="rounded-full bg-gray-900 px-3 py-1.5">⭐ +{maxXp} XP</span>
           </div>
           <button className="btn btn-primary min-h-13 w-full max-w-md rounded-full text-lg" onClick={() => setStarted(true)}>
-            Empezar
+            {t('Empezar')}
           </button>
-          <p className="pt-1 text-sm font-bold uppercase tracking-wide text-gray-400">Lo que aprenderás</p>
+          <p className="pt-1 text-sm font-bold uppercase tracking-wide text-gray-400">{t('Lo que aprenderás')}</p>
           <ul className="mx-auto grid max-w-md gap-2 text-left">
             {lesson.objectives.map((o) => (
               <li key={o} className="flex items-start gap-3 rounded-[14px] bg-gray-900 p-2.5 text-sm">
@@ -231,12 +232,12 @@ function LessonPlayer({ lesson, onExit, onPractice, onTask }: ViewerProps & { le
             <span className="success-check grid h-24 w-24 place-items-center rounded-full bg-gradient-to-br from-[#ffe17a] to-[#d99a12] text-5xl shadow-lg">🏆</span>
           </div>
           <div>
-            <p className="font-display text-3xl font-extrabold">¡Lección completada!</p>
+            <p className="font-display text-3xl font-extrabold">{t('¡Lección completada!')}</p>
             <p className="mt-1 inline-block rounded-full bg-[#ffd25c]/20 px-3 py-1 font-bold text-[#ffd25c]">+{earned} XP</p>
           </div>
           {outcome.played > 0 && (
             <p className="font-semibold text-gray-300" data-testid="lesson-first-try">
-              🎯 {outcome.firstTry}/{outcome.played} a la primera
+              🎯 {outcome.firstTry}/{outcome.played} {t('a la primera')}
             </p>
           )}
           <ul className="mx-auto grid max-w-md gap-2 text-left">
@@ -256,7 +257,7 @@ function LessonPlayer({ lesson, onExit, onPractice, onTask }: ViewerProps & { le
                 onClick={() => onTask(next)}
                 data-testid="lesson-next-task"
               >
-                Siguiente: {next.title.replace(/^Lección: /, '')} <Icon name="arrow" size={18} />
+                {t('Siguiente: {title}', { title: next.title.replace(t('Lección: {title}', { title: '' }), '') })} <Icon name="arrow" size={18} />
               </button>
             )}
             {lesson.puzzleThemes?.[0] && (
@@ -264,11 +265,11 @@ function LessonPlayer({ lesson, onExit, onPractice, onTask }: ViewerProps & { le
                 className={`btn min-h-12 w-full max-w-md rounded-full text-base ${outcome.failed.length || next ? '' : 'btn-primary'}`}
                 onClick={() => onPractice(lesson.puzzleThemes![0])}
               >
-                Practicar: {themeName(lesson.puzzleThemes[0])}
+                {t('Practicar: {theme}', { theme: themeName(lesson.puzzleThemes[0]) })}
               </button>
             )}
             <button className="btn btn-ghost" onClick={() => replay(null)}>
-              Repetir la lección
+              {t('Repetir la lección')}
             </button>
           </div>
         </div>
@@ -280,7 +281,7 @@ function LessonPlayer({ lesson, onExit, onPractice, onTask }: ViewerProps & { le
           onResult={onResult}
           footer={
             <div className="flex gap-2 pt-1">
-              <button className="btn min-h-12 px-4" disabled={pos === 0} onClick={() => (queue ? setQi(qi - 1) : setI(i - 1), setStepDone(false))} aria-label="Paso anterior">
+              <button className="btn min-h-12 px-4" disabled={pos === 0} onClick={() => (queue ? setQi(qi - 1) : setI(i - 1), setStepDone(false))} aria-label={t('Paso anterior')}>
                 <Icon name="back" size={18} />
               </button>
               <button
@@ -288,7 +289,7 @@ function LessonPlayer({ lesson, onExit, onPractice, onTask }: ViewerProps & { le
                 disabled={!stepDone}
                 onClick={() => (queue ? setQi(qi + 1) : setI(i + 1), setStepDone(false))}
               >
-                {pos === total - 1 ? 'Terminar' : 'Continuar'}
+                {pos === total - 1 ? t('Terminar') : t('Continuar')}
               </button>
             </div>
           }
@@ -301,10 +302,10 @@ function LessonPlayer({ lesson, onExit, onPractice, onTask }: ViewerProps & { le
 /** Objetivo en la pantalla final: logrado (verde), por repasar (ámbar) o sin datos (neutro). */
 function ObjectiveItem({ text, state, delay }: { text: string; state: ObjectiveState; delay: number }) {
   const look = {
-    ok: { box: 'bg-ok-soft', dot: 'bg-ok text-gray-900', icon: <Icon name="check" size={14} />, label: 'Logrado' },
-    review: { box: 'bg-[#ffd25c]/15', dot: 'bg-[#ffd25c] text-gray-900', icon: <span className="text-sm font-black">↻</span>, label: 'Por repasar' },
-    pending: { box: 'bg-gray-900', dot: 'text-brand', icon: <Icon name="target" size={18} />, label: 'Sin comprobar' },
-    mixed: { box: 'bg-gray-900', dot: 'text-brand', icon: <Icon name="target" size={18} />, label: 'Sin comprobar' },
+    ok: { box: 'bg-ok-soft', dot: 'bg-ok text-gray-900', icon: <Icon name="check" size={14} />, label: t('Logrado') },
+    review: { box: 'bg-[#ffd25c]/15', dot: 'bg-[#ffd25c] text-gray-900', icon: <span className="text-sm font-black">↻</span>, label: t('Por repasar') },
+    pending: { box: 'bg-gray-900', dot: 'text-brand', icon: <Icon name="target" size={18} />, label: t('Sin comprobar') },
+    mixed: { box: 'bg-gray-900', dot: 'text-brand', icon: <Icon name="target" size={18} />, label: t('Sin comprobar') },
   }[state]
   return (
     <li className={`flex animate-rise items-start gap-3 rounded-[14px] p-3 ${look.box}`} style={{ animationDelay: `${delay}ms` }} data-state={state}>

@@ -17,6 +17,7 @@ import { celebrate } from '../../ui/celebrate'
 import { loadStrength } from '../plan/level'
 import { pendingGames, resumeAnalyzeAll, REVIEWS_EVENT, runAnalysis } from '../review/analysisQueue'
 import { syncNow } from './syncStore'
+import { t } from '../../i18n'
 
 /**
  * Cuentas de Lichess y Chess.com: conectar, importar partidas y mantenerlas al día.
@@ -31,7 +32,7 @@ export const isLichessCallback = () => new URLSearchParams(location.search).get(
 export const GAMES_EVENT = 'jaque:games'
 
 const SITE: Record<LinkedAccount['id'], string> = { lichess: 'Lichess', chesscom: 'Chess.com' }
-const RATE_NAMES: Record<string, string> = { rapid: 'Rápidas', classical: 'Clásicas', blitz: 'Blitz', bullet: 'Bullet', daily: 'Diarias', correspondence: 'Correspondencia' }
+const RATE_NAMES: Record<string, string> = { rapid: t('Rápidas'), classical: t('Clásicas'), blitz: 'Blitz', bullet: 'Bullet', daily: t('Diarias'), correspondence: t('Correspondencia') }
 /** Partidas recientes que se analizan solas tras importar (E-02: 20, para que plan y nivel tengan datos fiables). */
 export const AUTO_ANALYZE = 20
 
@@ -73,20 +74,20 @@ async function linkAccount(acc: LinkedAccount) {
   const strength = await loadStrength()
   celebrate({
     title: `${SITE[acc.id]} conectado`,
-    subtitle: `Hola, ${acc.username}. Ya tenemos tus partidas.`,
+    subtitle: t('Hola, {name}. Ya tenemos tus partidas.', { name: acc.username }),
     icon: 'link',
     details: [
-      { label: 'Usuario', value: acc.username },
+      { label: t('Usuario'), value: acc.username },
       ...(r ? [{ label: `Rating (${RATE_NAMES[r.key] ?? r.key})`, value: String(r.original) }] : []),
-      { label: 'Partidas importadas', value: String(games.length) },
-      ...(strength ? [{ label: 'Nivel estimado (de momento)', value: `≈${strength.rating} · ${strength.level.name}` }] : []),
+      { label: t('Partidas importadas'), value: String(games.length) },
+      ...(strength ? [{ label: t('Nivel estimado (de momento)'), value: `≈${strength.rating} · ${strength.level.name}` }] : []),
     ],
     unlocks: [
-      'Tus últimas partidas aparecen en Inicio',
-      'Estamos analizando las más recientes: el nivel se afinará con ellas',
-      'Tu plan diario se adapta a tus errores reales',
+      t('Tus últimas partidas aparecen en Inicio'),
+      t('Estamos analizando las más recientes: el nivel se afinará con ellas'),
+      t('Tu plan diario se adapta a tus errores reales'),
     ],
-    action: { label: 'Ver mis partidas', view: { name: 'review' } },
+    action: { label: t('Ver mis partidas'), view: { name: 'review' } },
   })
 }
 

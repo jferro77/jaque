@@ -1285,3 +1285,52 @@ Con la app instalada (la de la tienda o `npx cap run android`) y, mejor, recién
    ~150 MB). Alternativa: `chrome://inspect` en el ordenador → la WebView → Memory.
 Con eso se decide: si a prof. 12 pasa de ~15 s/partida o calienta mucho, bajar la gama media a 10 o el tope del
 repaso; si el repaso se lleva > 30 % del tiempo, bajar `MAX_DEEP_PLIES`.
+
+## Auditoría 14-12 · Fase 6: idiomas (2026-12-14)
+Nada estaba hecho: todo el texto estaba escrito a mano en español y la notación española, fija.
+
+Hecho (6a–6c, y la infraestructura de 6d):
+- **i18n propia sin dependencias** (`src/i18n/`): el texto español es la clave, `t('Hola, {name}', { name })`;
+  `tk()` marca textos que se traducen después con `t(variable)`. El diccionario inglés (`src/i18n/en/*.ts`, ~1.210
+  textos) es un trozo aparte (≈95 KB) que solo se descarga en inglés; si falta una clave, sale el español.
+  `main.tsx` espera `loadLang()` antes de importar `App`, así que los `t()` de nivel de módulo ya salen traducidos.
+- **Idioma**: detección por `navigator.languages` (es/pt/it/ca/gl/eu → español; cualquier otro → inglés), selector en
+  **Cuenta → Apariencia → Idioma** y en la bienvenida; se guarda en `localStorage` (`jaque:lang`) y en `settings`
+  (`lang`, se sincroniza: otro dispositivo lo adopta al arrancar). Cambiarlo recarga la página. `<html lang>`, el
+  título, la descripción y el manifiesto (`public/manifest-en.webmanifest`, en el precache) siguen al idioma.
+  Fechas y números con `Intl` según el idioma (`locale()`, `decimal()`); plurales como claves separadas.
+- **Notación por idioma** (`lib/notation.ts`): letras EN/ES/FR/DE/IT/PT; `localSan()` sustituye al antiguo
+  `sanToSpanish` en toda la app. «Escribe tu jugada» acepta la notación del idioma, la española y la inglesa (la «R»
+  ambigua la decide el idioma). Los textos generados (por qué es un error, idea de la jugada, resúmenes, informe,
+  plan, voz del tablero) se reescribieron como frases completas traducibles, sin trocear «el/la».
+- **Inglés completo de la interfaz**: pantallas, avisos, logros, nombres de aperturas (los de Lichess en inglés),
+  temas de puzzles (`THEME_NAMES_EN`, los nombres de Lichess), errores de red. Incluye el panel de rendimiento de
+  Cuenta → Acerca de, «· recomendada» y «16 en las jugadas clave». Un test (`src/i18n/i18n.test.ts`) falla si un
+  `t('…')` no tiene traducción, si una traducción pierde `{parámetros}` o si queda texto suelto entre etiquetas JSX.
+- **Lecciones traducidas (6d, infraestructura)**: `src/content/lessons-<idioma>/<id>.json` con el mismo esquema; si
+  no existe, se enseña la española. El índice lleva los títulos traducidos. Las jugadas dentro del texto pueden ir
+  como `{Nf3}` y se muestran con las letras del idioma (`lib/lessonI18n.ts`, con tests). `npm run validate:content`
+  comprueba cada traducción contra su original: FEN, jugadas, respuesta, número de opciones y todo lo que no es texto
+  idéntico, y marcas `{…}` válidas. Una de muestra: `lessons-en/N1-MED-05.json`.
+- 273 tests; lint 0; build OK (precache 106 entradas / 1.190 KiB); `npm run e2e` 32/32; `validate:content` 242/242
+  lecciones, 1/1 traducción y 30/30 repertorios.
+- Comprobado con Chromium sin interfaz sobre el build (el panel del navegador de la app no estaba disponible):
+  navegador en inglés → bienvenida, Inicio, Puzzles, Lecciones, la lección traducida, Aperturas, Análisis, Progreso,
+  Logros, Partidas y Cuenta salen en inglés, sin errores de consola; el selector vuelve al español y lo guarda.
+
+Pendiente:
+- **`CLAUDE.md`**: cambiar la regla «Textos de la interfaz y del contenido en español» por «español como idioma
+  fuente + traducciones (`t('…')` en `src/i18n/`, lecciones en `src/content/lessons-<idioma>/`)». No se hizo: la
+  edición de ese fichero quedó bloqueada por permisos en esta sesión.
+- **6d, contenido**: solo hay 1 de 242 lecciones en inglés, y la traducción tiene que revisarla alguien que sepa
+  ajedrez y hable inglés. Los textos de los repertorios (nombres de línea, ideas) siguen en español.
+- **6e**: más idiomas (las letras de FR/DE/IT/PT ya están; falta su diccionario), ficha de la tienda, política de
+  privacidad en inglés (`content/privacy.ts` y `public/privacidad.html` siguen en español) y textos de
+  `send-reminders` (la función de Supabase manda los avisos push en español).
+- Mensajes para desarrolladores sin traducir a propósito: los del validador y del esquema (`lib/lesson.ts`,
+  `lessonRules.ts`, `repertoire.ts`), errores internos y el informe de errores.
+
+No comprobado:
+- La app Android (Capacitor) en inglés, el cambio de idioma sincronizado entre dos dispositivos reales y la
+  notificación push en inglés.
+- El inglés no lo ha revisado un nativo; los términos de ajedrez siguen el uso de Lichess (fork, pin, skewer…).

@@ -1,10 +1,11 @@
 import Icon from '../../ui/Icon'
+import { t } from '../../i18n'
 
 /** Pie común de los pasos de la introducción: siempre a la vista, con «Continuar» a la derecha. */
 export default function Footer({
   onNext,
   disabled,
-  label = 'Continuar',
+  label = t('Continuar'),
   secondary,
 }: {
   onNext: () => void

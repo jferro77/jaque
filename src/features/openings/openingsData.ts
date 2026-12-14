@@ -1,12 +1,13 @@
 import { fetchJson } from '../../lib/fetchJson'
 import { identifyOpening, parseOpening, type Opening, type OpeningTuple } from '../../lib/openings'
+import { t } from '../../i18n'
 
 let openingsP: Promise<Opening[]> | null = null
 
 /** Libro de aperturas (public/data/openings.json), descargado una vez. */
 export function loadOpenings(): Promise<Opening[]> {
   if (!openingsP) {
-    const p = fetchJson<{ openings: OpeningTuple[] }>(`${import.meta.env.BASE_URL}data/openings.json`, 'las aperturas').then((d) =>
+    const p = fetchJson<{ openings: OpeningTuple[] }>(`${import.meta.env.BASE_URL}data/openings.json`, t('las aperturas')).then((d) =>
       d.openings.map(parseOpening),
     )
     openingsP = p

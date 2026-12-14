@@ -3,7 +3,7 @@ import { Chess } from 'chess.js'
 import { uciLineToSan } from '../../lib/chess'
 import { db, setSetting, type ImportedGame } from '../../lib/db'
 import { buildReport } from '../../lib/insights'
-import { sanToSpanish } from '../../lib/openings'
+import { localSan } from '../../lib/openings'
 import type { GameReview } from '../../lib/review'
 import { buildTree, type TreeNode } from '../../lib/tree'
 import {
@@ -36,6 +36,7 @@ import { GAMES_EVENT, refreshLinkedGames } from '../account/links'
 import Icon from '../../ui/Icon'
 
 import type { ReviewTab } from '../../lib/route'
+import { t } from '../../i18n'
 export type { ReviewTab }
 
 /** Pestaña "Partidas": lista y análisis por lotes, informe y árbol de aperturas. */
@@ -99,18 +100,18 @@ export default function ReviewPage({
   }
 
   const tabs: [ReviewTab, string][] = [
-    ['games', 'Partidas'],
-    ['report', 'Tus puntos débiles'],
-    ['tree', 'Tus aperturas'],
-    ['scout', 'Estudia a un rival'],
+    ['games', t('Partidas')],
+    ['report', t('Tus puntos débiles')],
+    ['tree', t('Tus aperturas')],
+    ['scout', t('Estudia a un rival')],
   ]
 
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="page-title">Partidas</h1>
-          <p className="mt-1 text-gray-400">Tus partidas de Lichess y Chess.com, analizadas jugada a jugada.</p>
+          <h1 className="page-title">{t('Partidas')}</h1>
+          <p className="mt-1 text-gray-400">{t('Tus partidas de Lichess y Chess.com, analizadas jugada a jugada.')}</p>
         </div>
         <div className="flex w-full gap-2 sm:w-auto">
           {games.length > 0 && (
@@ -129,15 +130,15 @@ export default function ReviewPage({
               <span className={refreshing ? 'animate-spin' : ''}>
                 <Icon name="refresh" size={18} />
               </span>
-              {refreshing ? 'Buscando…' : 'Buscar nuevas'}
+              {refreshing ? t('Buscando…') : t('Buscar nuevas')}
             </button>
           )}
           <button className="btn btn-primary flex-1 whitespace-nowrap px-2 text-[13px] sm:flex-none sm:px-4 sm:text-[15px]" onClick={nav.onRetry}>
-            Entrenar mis errores
+            {t('Entrenar mis errores')}
           </button>
         </div>
       </div>
-      <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap" role="tablist" aria-label="Secciones">
+      <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap" role="tablist" aria-label={t('Secciones')}>
         {tabs.map(([t, label]) => (
           <button key={t} role="tab" aria-selected={tab === t} className="chip justify-center" aria-pressed={tab === t} onClick={() => setTab(t)}>
             {label}
@@ -154,86 +155,86 @@ export default function ReviewPage({
           <div className="flex flex-wrap items-center gap-3">
             <p className="min-w-[min(100%,15rem)] flex-1 text-sm">
               <span className="font-semibold" data-testid="analyzed-count">
-                {formatCount(analyzedNow)} de {formatCount(games.length)} analizadas
+                {t('{done} de {total} analizadas', { done: formatCount(analyzedNow), total: formatCount(games.length) })}
               </span>
               <span className="block text-gray-400">
                 {queue.running && queue.mode === 'all'
-                  ? `Analizando todas, de la más reciente a la más antigua · quedan ${formatDuration(estimateSeconds(queue.total - queue.done, settings.depth, queue.secPerGame))}`
+                  ? t('Analizando todas, de la más reciente a la más antigua · quedan {time}', { time: formatDuration(estimateSeconds(queue.total - queue.done, settings.depth, queue.secPerGame)) })
                   : queue.running
-                    ? 'Analizando con Stockfish en tu dispositivo…'
+                    ? t('Analizando con Stockfish en tu dispositivo…')
                     : all === 'paused' || all === 'battery'
-                      ? `«Analizar todas» en pausa · faltan ${formatCount(unanalyzed)}`
+                      ? t('«Analizar todas» en pausa · faltan {n}', { n: formatCount(unanalyzed) })
                       : pending
-                        ? `${pending} recientes sin analizar`
+                        ? t('{n} recientes sin analizar', { n: pending })
                         : unanalyzed
-                          ? 'Tus partidas recientes están analizadas'
-                          : 'Todas tus partidas están analizadas'}
+                          ? t('Tus partidas recientes están analizadas')
+                          : t('Todas tus partidas están analizadas')}
               </span>
             </p>
             {queue.running && queue.mode === 'all' ? (
               <button className="btn" onClick={pauseAll}>
-                Pausar
+                {t('Pausar')}
               </button>
             ) : queue.running ? (
               <button className="btn" onClick={cancelAnalysis}>
-                Detener
+                {t('Detener')}
               </button>
             ) : all === 'paused' || all === 'battery' ? (
               <>
                 <button className="btn btn-primary" onClick={analyzeAll}>
-                  Reanudar
+                  {t('Reanudar')}
                 </button>
                 <button className="btn btn-ghost" onClick={stopAll}>
-                  Cancelar
+                  {t('Cancelar')}
                 </button>
               </>
             ) : (
               <>
                 {pending > 0 && (
                   <button className="btn btn-primary" onClick={() => runAnalysis()}>
-                    Analizar {pending}
+                    {t('Analizar {n}', { n: pending })}
                   </button>
                 )}
                 {unanalyzed > pending && (
                   <button className={`btn ${pending > 0 ? '' : 'btn-primary'}`} onClick={() => setAskAll(true)}>
-                    Analizar todas
+                    {t('Analizar todas')}
                   </button>
                 )}
               </>
             )}
-            <button className={`btn btn-ghost px-2 ${showSettings ? 'btn-active' : ''}`} aria-expanded={showSettings} onClick={() => setShowSettings(!showSettings)} aria-label="Ajustes del análisis">
+            <button className={`btn btn-ghost px-2 ${showSettings ? 'btn-active' : ''}`} aria-expanded={showSettings} onClick={() => setShowSettings(!showSettings)} aria-label={t('Ajustes del análisis')}>
               ⚙
             </button>
           </div>
           {showSettings && (
             <div className="flex flex-wrap items-end gap-3 border-t border-gray-700 pt-3">
               <label className="text-sm">
-                <span className="block text-gray-400">Partidas a analizar</span>
+                <span className="block text-gray-400">{t('Partidas a analizar')}</span>
                 <select className="input" value={settings.limit} disabled={queue.running} onChange={(e) => save({ ...settings, limit: Number(e.target.value) })}>
                   {[10, 20, 50, 100, 200].map((n) => (
                     <option key={n} value={n}>
-                      Últimas {n}
+                      {t('Últimas {n}', { n })}
                     </option>
                   ))}
                 </select>
               </label>
               <label className="text-sm">
-                <span className="block text-gray-400">Profundidad</span>
+                <span className="block text-gray-400">{t('Profundidad')}</span>
                 <select className="input" value={settings.depth} disabled={queue.running} onChange={(e) => save({ ...settings, depth: Number(e.target.value) })}>
                   {[
-                    [10, 'Rápida (10)'],
-                    [12, 'Normal (12)'],
-                    [14, 'Precisa (14)'],
-                    [16, 'Muy precisa (16)'],
+                    [10, t('Rápida ({n})', { n: 10 })],
+                    [12, t('Normal ({n})', { n: 12 })],
+                    [14, t('Precisa ({n})', { n: 14 })],
+                    [16, t('Muy precisa ({n})', { n: 16 })],
                   ].map(([d, l]) => (
                     <option key={d} value={d}>
                       {l}
-                      {d === recommendedDepth && ' · recomendada'}
+                      {d === recommendedDepth && ` · ${t('recomendada')}`}
                     </option>
                   ))}
                 </select>
               </label>
-              <p className="text-xs text-gray-400">El análisis se guarda y no se repite.</p>
+              <p className="text-xs text-gray-400">{t('El análisis se guarda y no se repite.')}</p>
             </div>
           )}
           {queue.running && (
@@ -241,8 +242,8 @@ export default function ReviewPage({
               value={(queue.done + queue.partial) / Math.max(1, queue.total)}
               label={
                 queue.mode === 'all'
-                  ? `${formatCount(queue.done)} de ${formatCount(queue.total)}`
-                  : `Analizando partida ${queue.done + 1} de ${queue.total}…`
+                  ? t('{done} de {total}', { done: formatCount(queue.done), total: formatCount(queue.total) })
+                  : t('Analizando partida {n} de {total}…', { n: queue.done + 1, total: queue.total })
               }
             />
           )}
@@ -250,9 +251,9 @@ export default function ReviewPage({
           {queue.error && <p className="text-sm text-red-300">{queue.error}</p>}
           <ConfirmDialog
             open={askAll}
-            title={`¿Analizar tus ${formatCount(unanalyzed)} partidas?`}
+            title={t('¿Analizar tus {n} partidas?', { n: formatCount(unanalyzed) })}
             icon="games"
-            confirmLabel="Analizar todas"
+            confirmLabel={t('Analizar todas')}
             onClose={() => setAskAll(false)}
             onConfirm={() => {
               setAskAll(false)
@@ -261,16 +262,16 @@ export default function ReviewPage({
             extra={<BatteryOption />}
           >
             <p>
-              Una a una, de la más reciente a la más antigua. Tiempo estimado:{' '}
+              {t('Una a una, de la más reciente a la más antigua. Tiempo estimado:')}{' '}
               <strong>{formatDuration(estimateSeconds(unanalyzed, settings.depth, measured))}</strong>{' '}
               {measured
-                ? `(unos ${Math.round(measured)} s por partida, medido en este dispositivo).`
-                : `(unos ${secondsPerGame(settings.depth)} s por partida a profundidad ${settings.depth}; en el móvil puede tardar el doble).`}
+                ? t('(unos {s} s por partida, medido en este dispositivo).', { s: Math.round(measured) })
+                : t('(unos {s} s por partida a profundidad {depth}; en el móvil puede tardar el doble).', { s: secondsPerGame(settings.depth), depth: settings.depth })}
             </p>
             <p className="mt-2">
-              Puedes pausar cuando quieras y seguir usando la app. Si la cierras, sigue donde iba al volver a abrirla.
+              {t('Puedes pausar cuando quieras y seguir usando la app. Si la cierras, sigue donde iba al volver a abrirla.')}
             </p>
-            <p className="mt-2">En el móvil gasta batería y lo calienta: mejor con el cargador puesto.</p>
+            <p className="mt-2">{t('En el móvil gasta batería y lo calienta: mejor con el cargador puesto.')}</p>
           </ConfirmDialog>
         </div>
       )}
@@ -280,7 +281,7 @@ export default function ReviewPage({
           <Highlights items={items} onOpen={(id) => nav.onOpenGame(id)} />
           <section className="space-y-2" aria-labelledby="all-title">
             <h2 id="all-title" className="text-xl">
-              Todas tus partidas
+              {t('Todas tus partidas')}
             </h2>
             <GameList games={games} reviews={reviews} current={queue.running ? queue.current : undefined} onOpen={(id) => nav.onOpenGame(id)} />
           </section>
@@ -378,7 +379,7 @@ function OpeningTree({ games }: { games: ImportedGame[] }) {
   const myTurn = (sans.length % 2 === 0) === (color === 'white')
   return (
     <div className="space-y-2 card">
-      <p className="text-sm text-gray-400">Tus partidas reales jugada a jugada, con tus resultados. ★ = jugada de tu repertorio.</p>
+      <p className="text-sm text-gray-400">{t('Tus partidas reales jugada a jugada, con tus resultados. ★ = jugada de tu repertorio.')}</p>
       <div className="flex gap-2">
         {(['white', 'black'] as const).map((c) => (
           <button
@@ -389,35 +390,35 @@ function OpeningTree({ games }: { games: ImportedGame[] }) {
               setPath([])
             }}
           >
-            Con {c === 'white' ? 'blancas' : 'negras'}
+            {c === 'white' ? t('Con blancas') : t('Con negras')}
           </button>
         ))}
       </div>
       <p className="text-sm">
         <button className="text-blue-300 hover:underline" onClick={() => setPath([])}>
-          Inicio
+          {t('Inicio')}
         </button>
         {trail.map((n, i) => (
           <button key={i} className="ml-1 text-blue-300 hover:underline" onClick={() => setPath(path.slice(0, i + 1))}>
             {n.ply % 2 === 0 ? `${n.ply / 2 + 1}.` : ''}
-            {sanToSpanish(n.san)}
+            {localSan(n.san)}
           </button>
         ))}
       </p>
       {myTurn && expected.size > 0 && ![...expected].some((x) => node.children[0]?.san === x) && node.children.length > 0 && (
         <p className="text-sm text-amber-300">
-          Tu repertorio dice {[...expected].map(sanToSpanish).join(' o ')}, pero lo que más juegas aquí es {sanToSpanish(node.children[0].san)}.
+          {t('Tu repertorio dice {expected}, pero lo que más juegas aquí es {played}.', { expected: [...expected].map(localSan).join(t(' o ')), played: localSan(node.children[0].san) })}
         </p>
       )}
       {node.children.length === 0 ? (
-        <p className="text-sm text-gray-400">No hay más partidas por aquí.</p>
+        <p className="text-sm text-gray-400">{t('No hay más partidas por aquí.')}</p>
       ) : (
         <table className="w-full text-sm">
           <thead className="text-gray-400">
             <tr>
-              <th className="text-left">Jugada</th>
-              <th>Partidas</th>
-              <th>Tus puntos</th>
+              <th className="text-left">{t('Jugada')}</th>
+              <th>{t('Partidas')}</th>
+              <th>{t('Tus puntos')}</th>
             </tr>
           </thead>
           <tbody>
@@ -427,7 +428,7 @@ function OpeningTree({ games }: { games: ImportedGame[] }) {
                 <tr key={c.san} className="cursor-pointer text-center hover:bg-gray-700" onClick={() => setPath([...path, i])}>
                   <td className="text-left">
                     {c.ply % 2 === 0 ? `${c.ply / 2 + 1}. ` : `${Math.floor(c.ply / 2) + 1}… `}
-                    {sanToSpanish(c.san)}
+                    {localSan(c.san)}
                     {expected.has(c.san) && <span className="ml-1 text-amber-300">★</span>}
                   </td>
                   <td>{c.games}</td>

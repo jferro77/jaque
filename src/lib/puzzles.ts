@@ -1,6 +1,7 @@
 import { Chess } from 'chess.js'
 import { playUci, type Color } from './chess.ts'
-import { sanToSpanish } from './openings.ts'
+import { localSan } from './openings.ts'
+import { getLang, locale, t } from '../i18n/index.ts'
 
 /** Tupla tal como está en public/data/puzzles/rXXXX.json */
 export type PuzzleTuple = [id: string, fen: string, moves: string, rating: number, themes: string]
@@ -89,7 +90,7 @@ export function solutionText(p: Puzzle, fromPly = 1): string {
     const white = c.turn() === 'w'
     const mv = playUci(c, m)
     if (!mv || i < fromPly) return
-    const san = sanToSpanish(mv.san)
+    const san = localSan(mv.san)
     if (white) out.push(`${moveNo}. ${san}`)
     else out.push(out.length ? san : `${moveNo}… ${san}`)
   })
@@ -188,6 +189,30 @@ export const THEME_NAMES: Record<string, string> = {
   superGM: 'Grandes maestros',
 }
 
+/** Nombres en inglés de los temas (los de Lichess). Mismas claves que THEME_NAMES (lo comprueba un test). */
+export const THEME_NAMES_EN: Record<string, string> = {
+  mateIn1: 'Mate in 1', mateIn2: 'Mate in 2', mateIn3: 'Mate in 3', mate: 'Checkmate', fork: 'Fork', pin: 'Pin',
+  skewer: 'Skewer', hangingPiece: 'Hanging piece', discoveredAttack: 'Discovered attack', doubleCheck: 'Double check',
+  backRankMate: 'Back rank mate', sacrifice: 'Sacrifice', deflection: 'Deflection', attraction: 'Attraction',
+  trappedPiece: 'Trapped piece', promotion: 'Promotion', advancedPawn: 'Advanced pawn', endgame: 'Endgame',
+  middlegame: 'Middlegame', opening: 'Opening', defensiveMove: 'Defensive move', quietMove: 'Quiet move',
+  zugzwang: 'Zugzwang', kingsideAttack: 'Kingside attack', rookEndgame: 'Rook endgame', pawnEndgame: 'Pawn endgame',
+  intermezzo: 'Intermezzo', clearance: 'Clearance', interference: 'Interference', xRayAttack: 'X-ray attack',
+  capturingDefender: 'Capture the defender', exposedKing: 'Exposed king', smotheredMate: 'Smothered mate',
+  mateIn4: 'Mate in 4', mateIn5: 'Mate in 5 or more', discoveredCheck: 'Discovered check',
+  queensideAttack: 'Queenside attack', queenEndgame: 'Queen endgame', bishopEndgame: 'Bishop endgame',
+  knightEndgame: 'Knight endgame', queenRookEndgame: 'Queen and rook endgame', attackingF2F7: 'Attacking f2 or f7',
+  collinearMove: 'Collinear move', enPassant: 'En passant', castling: 'Castling', underPromotion: 'Underpromotion',
+  operaMate: 'Opera mate', pillsburysMate: "Pillsbury's mate", epauletteMate: 'Epaulette mate', cornerMate: 'Corner mate',
+  swallowstailMate: "Swallow's tail mate", hookMate: 'Hook mate', killBoxMate: 'Kill box mate', arabianMate: 'Arabian mate',
+  morphysMate: "Morphy's mate", triangleMate: 'Triangle mate', blindSwineMate: 'Blind swine mate',
+  anastasiaMate: "Anastasia's mate", dovetailMate: 'Dovetail mate', vukovicMate: 'Vuković mate',
+  balestraMate: 'Balestra mate', bodenMate: "Boden's mate", doubleBishopMate: 'Double bishop mate',
+  advantage: 'Advantage', crushing: 'Crushing', equality: 'Equality', short: 'Short puzzles', long: 'Long puzzles',
+  veryLong: 'Very long puzzles', oneMove: 'One-move puzzles', master: 'Master games', masterVsMaster: 'Master vs master',
+  superGM: 'Super GM games',
+}
+
 /**
  * Etiquetas de Lichess que no son temas de ajedrez (longitud, resultado u origen del puzzle):
  * no se ofrecen como tema ni se enseñan al usuario.
@@ -205,25 +230,26 @@ export const META_THEMES = new Set([
   'superGM',
 ])
 
-export const themeName = (t: string) => THEME_NAMES[t] ?? t
+/** Nombre del tema en el idioma de la interfaz (el id si no se conoce). */
+export const themeName = (id: string) => (getLang() === 'en' ? THEME_NAMES_EN[id] : THEME_NAMES[id]) ?? id
 
 /** Temas que se enseñan al usuario (sin las etiquetas internas), ya traducidos. */
 export const visibleThemes = (themes: string[]) => themes.filter((t) => !META_THEMES.has(t)).map(themeName)
 
 /** Grupos de temas para el selector (B-*: lista de ~60 temas sin orden). El orden de los grupos es el de la lista. */
 export const THEME_GROUPS: { name: string; test: (t: string) => boolean }[] = [
-  { name: 'Mates', test: (t) => /^mate|Mate$/.test(t) },
+  { name: t('Mates'), test: (t) => /^mate|Mate$/.test(t) },
   {
-    name: 'Tácticas',
+    name: t('Tácticas'),
     test: (t) =>
       [
         'fork', 'pin', 'skewer', 'hangingPiece', 'discoveredAttack', 'discoveredCheck', 'doubleCheck', 'sacrifice', 'deflection',
         'attraction', 'trappedPiece', 'intermezzo', 'clearance', 'interference', 'xRayAttack', 'capturingDefender', 'attackingF2F7',
       ].includes(t),
   },
-  { name: 'Finales', test: (t) => /Endgame$|^endgame$|^promotion$|^underPromotion$|^advancedPawn$|^zugzwang$/.test(t) },
-  { name: 'Ataque y defensa', test: (t) => ['kingsideAttack', 'queensideAttack', 'exposedKing', 'defensiveMove', 'quietMove'].includes(t) },
-  { name: 'Fase de la partida', test: (t) => ['opening', 'middlegame'].includes(t) },
+  { name: t('Finales'), test: (t) => /Endgame$|^endgame$|^promotion$|^underPromotion$|^advancedPawn$|^zugzwang$/.test(t) },
+  { name: t('Ataque y defensa'), test: (t) => ['kingsideAttack', 'queensideAttack', 'exposedKing', 'defensiveMove', 'quietMove'].includes(t) },
+  { name: t('Fase de la partida'), test: (t) => ['opening', 'middlegame'].includes(t) },
 ]
 
 /** Reparte los temas (con su número de puzzles) en grupos; lo que no encaja va a «Otros». Dentro, por nombre. */
@@ -234,7 +260,7 @@ export function groupThemes<T extends [string, number]>(themes: T[]): { name: st
     const i = THEME_GROUPS.findIndex((g) => g.test(x[0]))
     ;(i >= 0 ? out[i].themes : other).push(x)
   }
-  const sorted = [...out, { name: 'Otros', themes: other }].filter((g) => g.themes.length)
-  for (const g of sorted) g.themes.sort((a, b) => themeName(a[0]).localeCompare(themeName(b[0]), 'es'))
+  const sorted = [...out, { name: t('Otros'), themes: other }].filter((g) => g.themes.length)
+  for (const g of sorted) g.themes.sort((a, b) => themeName(a[0]).localeCompare(themeName(b[0]), locale()))
   return sorted
 }

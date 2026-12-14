@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { XP_EVENT, type XpAward } from './store'
 import { buzz } from '../../lib/haptics'
+import { t } from '../../i18n'
 
 interface Toast {
   id: number
@@ -31,7 +32,7 @@ export default function Toasts() {
       if (d.amount > 0) add.push({ id: nextId++, text: `+${d.amount} XP`, tone: 'xp' })
       // La racha no lleva aviso: se enciende la llama de la cabecera y el móvil vibra.
       if (d.streak || d.goalReached || d.achievements.length) buzz(d.streak ? 'success' : 'light')
-      if (d.goalReached) add.push({ id: nextId++, text: '¡Objetivo diario cumplido!', tone: 'goal', icon: '🎯' })
+      if (d.goalReached) add.push({ id: nextId++, text: t('¡Objetivo diario cumplido!'), tone: 'goal', icon: '🎯' })
       for (const a of d.achievements) add.push({ id: nextId++, text: a.name, tone: 'achievement', icon: a.icon })
       if (add.length) setQueue((q) => [...q, ...add])
     }
@@ -63,7 +64,7 @@ export default function Toasts() {
               {head.icon}
             </span>
             <span className="min-w-0 flex-1">
-              {head.tone === 'achievement' && <span className="block text-xs font-bold text-brand">¡Logro desbloqueado!</span>}
+              {head.tone === 'achievement' && <span className="block text-xs font-bold text-brand">{t('¡Logro desbloqueado!')}</span>}
               <span className="block text-base font-black text-gray-100">{head.text}</span>
             </span>
             {queue.length > 1 && <span className="shrink-0 rounded-full bg-gray-700 px-2 py-0.5 text-xs font-bold text-gray-200">+{queue.length - 1}</span>}

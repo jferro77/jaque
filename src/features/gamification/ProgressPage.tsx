@@ -20,13 +20,14 @@ import {
 import { setGoal, useGamiState } from './store'
 import Notice from '../../ui/Notice'
 import LearningProgress from './LearningProgress'
+import { t } from '../../i18n'
 
 
 /** Progreso: racha y calendario, XP y objetivo, récords, logros (resumen) y recordatorios. */
 export default function ProgressPage({ onAchievements }: { onAchievements: () => void }) {
   const { data: g, error, retry } = useGamiState()
-  if (!g && error) return <Notice title="No se pudo cargar tu progreso" actions={[{ label: 'Reintentar', onClick: retry, primary: true }]} />
-  if (!g) return <p className="text-gray-400">Cargando…</p>
+  if (!g && error) return <Notice title={t('No se pudo cargar tu progreso')} actions={[{ label: t('Reintentar'), onClick: retry, primary: true }]} />
+  if (!g) return <p className="text-gray-400">{t(t('Cargando…'))}</p>
   const s = g.streak
   const byDay = xpByDay(g.events)
   const active = new Set([...byDay].filter(([, xp]) => xp > 0).map(([d]) => d))
@@ -36,7 +37,7 @@ export default function ProgressPage({ onAchievements }: { onAchievements: () =>
 
   return (
     <div className="space-y-6">
-      <h1 className="page-title">Tu progreso</h1>
+      <h1 className="page-title">{t('Tu progreso')}</h1>
       <LearningProgress />
       <section className="grid gap-4 md:grid-cols-2">
         <div className="card space-y-5">
@@ -46,9 +47,9 @@ export default function ProgressPage({ onAchievements }: { onAchievements: () =>
             </span>
             <div className="min-w-0">
               <p className="figure text-5xl leading-none">{s.current}</p>
-              <p className="font-semibold text-gray-300">{s.current === 1 ? 'día de racha' : 'días de racha'}</p>
+              <p className="font-semibold text-gray-300">{s.current === 1 ? t('día de racha') : t('días de racha')}</p>
               <p className="text-sm text-gray-400">
-                {s.activeToday ? '¡Hoy ya está!' : s.current > 0 ? 'Practica hoy para mantenerla' : 'Resuelve un puzzle para encenderla'}
+                {s.activeToday ? t('¡Hoy ya está!') : s.current > 0 ? t('Practica hoy para mantenerla') : t('Resuelve un puzzle para encenderla')}
               </p>
             </div>
           </div>
@@ -58,11 +59,11 @@ export default function ProgressPage({ onAchievements }: { onAchievements: () =>
               <span className="text-2xl" aria-hidden="true">🏅</span>
               <span>
                 <span className="figure block text-xl leading-none">{s.longest}</span>
-                <span className="text-xs text-gray-400">mejor racha</span>
+                <span className="text-xs text-gray-400">{t('mejor racha')}</span>
               </span>
             </div>
-            <div className="flex items-center gap-2.5 rounded-[12px] bg-gray-900 p-3" title={`Cada ${FREEZE_EVERY} días seguidos ganas un congelador (máx. ${MAX_FREEZES}); si un día no practicas, se gasta solo.`}>
-              <span className="flex gap-0.5" aria-label={`${s.freezes} de ${MAX_FREEZES} congeladores`}>
+            <div className="flex items-center gap-2.5 rounded-[12px] bg-gray-900 p-3" title={t('Cada {every} días seguidos ganas un congelador (máx. {max}); si un día no practicas, se gasta solo.', { every: FREEZE_EVERY, max: MAX_FREEZES })}>
+              <span className="flex gap-0.5" aria-label={t('{n} de {max} congeladores', { n: s.freezes, max: MAX_FREEZES })}>
                 {Array.from({ length: MAX_FREEZES }, (_, i) => (
                   <span key={i} className={i < s.freezes ? 'text-sky-400' : 'text-gray-600'}>
                     <Icon name="snow" size={20} />
@@ -70,8 +71,8 @@ export default function ProgressPage({ onAchievements }: { onAchievements: () =>
                 ))}
               </span>
               <span>
-                <span className="block text-sm font-semibold leading-tight">Congeladores</span>
-                <span className="text-xs text-gray-400">{s.freezes >= MAX_FREEZES ? 'al máximo' : `otro en ${toNext} ${toNext === 1 ? 'día' : 'días'}`}</span>
+                <span className="block text-sm font-semibold leading-tight">{t('Congeladores')}</span>
+                <span className="text-xs text-gray-400">{s.freezes >= MAX_FREEZES ? t('al máximo') : toNext === 1 ? t('otro en 1 día') : t('otro en {n} días', { n: toNext })}</span>
               </span>
             </div>
           </div>
@@ -82,9 +83,9 @@ export default function ProgressPage({ onAchievements }: { onAchievements: () =>
           <button className="card flex w-full items-center gap-4 text-left transition-colors hover:bg-gray-700" onClick={onAchievements}>
             <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#ffe17a] to-[#d99a12] text-2xl shadow">🏆</span>
             <span className="min-w-0 flex-1">
-              <span className="block font-display text-lg font-bold">Logros</span>
+              <span className="block font-display text-lg font-bold">{t('Logros')}</span>
               <span className="block text-sm text-gray-400">
-                {got.length} de {ACHIEVEMENTS.length} medallas
+                {t('{done} de {total} medallas', { done: got.length, total: ACHIEVEMENTS.length })}
               </span>
               <span className="mt-1.5 flex gap-1 text-xl" aria-hidden="true">
                 {got.slice(0, 6).map((a) => (
@@ -99,22 +100,22 @@ export default function ProgressPage({ onAchievements }: { onAchievements: () =>
 
           <div className="card">
             <h2 className="flex items-center gap-2 text-lg">
-              <span className="text-brand"><Icon name="target" size={20} /></span> Experiencia
+              <span className="text-brand"><Icon name="target" size={20} /></span> {t('Experiencia')}
             </h2>
             {/* La XP de hoy ya se ve en la cabecera y en Inicio: aquí, la semana y el total. */}
             <div className="mt-2 grid grid-cols-2 gap-2 text-center">
-              <Stat label="XP en 7 días" value={g.xp.week} />
-              <Stat label="XP en total" value={g.xp.total} />
+              <Stat label={t('XP en 7 días')} value={g.xp.week} />
+              <Stat label={t('XP en total')} value={g.xp.total} />
             </div>
-            <p className="mt-4 text-sm text-gray-400">Objetivo diario</p>
-            <div className="mt-1.5 grid grid-cols-2 gap-2" role="radiogroup" aria-label="Objetivo diario">
+            <p className="mt-4 text-sm text-gray-400">{t('Objetivo diario')}</p>
+            <div className="mt-1.5 grid grid-cols-2 gap-2" role="radiogroup" aria-label={t('Objetivo diario')}>
               {GOALS.map((x) => (
-                <button key={x.xp} role="radio" aria-checked={g.goal === x.xp} aria-label={`${x.name}, ${x.xp} XP al día`} className="chip justify-center" onClick={() => setGoal(x.xp)}>
+                <button key={x.xp} role="radio" aria-checked={g.goal === x.xp} aria-label={t('{name}, {xp} XP al día', { name: x.name, xp: x.xp })} className="chip justify-center" onClick={() => setGoal(x.xp)}>
                   {x.name} · {x.xp} XP
                 </button>
               ))}
             </div>
-            <h3 className="mt-4 font-semibold">Récords</h3>
+            <h3 className="mt-4 font-semibold">{t('Récords')}</h3>
             <div className="mt-1 grid grid-cols-2 gap-2 text-sm">
               {(Object.keys(RUN_MODES) as RunMode[]).map((m) => (
                 <div key={m} className="flex items-baseline justify-between rounded-[10px] bg-gray-900 px-3 py-2">
@@ -141,9 +142,9 @@ function Stat({ label, value }: { label: string; value: string | number }) {
 }
 
 const KINDS: { kind: ReminderKind; label: string }[] = [
-  { kind: 'streak', label: 'Recordatorio de racha (si aún no has practicado)' },
-  { kind: 'daily', label: 'Puzzle del día' },
-  { kind: 'reviews', label: 'Repasos pendientes' },
+  { kind: 'streak', label: t('Recordatorio de racha (si aún no has practicado)') },
+  { kind: 'daily', label: t('Puzzle del día') },
+  { kind: 'reviews', label: t('Repasos pendientes') },
 ]
 
 function ReminderPanel() {
@@ -167,7 +168,7 @@ function ReminderPanel() {
       const ok = await requestPermission()
       setPerm(permissionState())
       if (!ok) {
-        setMsg('El navegador no dio permiso para notificar. Actívalo en los ajustes del sitio.')
+        setMsg(t('El navegador no dio permiso para notificar. Actívalo en los ajustes del sitio.'))
         return
       }
       setMsg('')
@@ -177,14 +178,14 @@ function ReminderPanel() {
 
   return (
     <section className="card">
-      <h2 className="text-lg">Recordatorios</h2>
+      <h2 className="text-lg">{t('Recordatorios')}</h2>
       {platform === 'none' ? (
-        <p className="text-sm text-gray-400">Este navegador no admite notificaciones.</p>
+        <p className="text-sm text-gray-400">{t('Este navegador no admite notificaciones.')}</p>
       ) : (
         <>
           <label className="mt-2 flex items-center gap-2">
             <input type="checkbox" checked={s.enabled} onChange={toggle} />
-            Activar recordatorios
+            {t('Activar recordatorios')}
           </label>
           <div className={`mt-2 space-y-2 ${s.enabled ? '' : 'opacity-50'}`}>
             {KINDS.map(({ kind, label }) => (
@@ -217,19 +218,19 @@ function ReminderPanel() {
             <button
               className="btn"
               disabled={perm !== 'granted' && platform === 'web'}
-              onClick={() => showNotification('♞ Jaque', 'Así se verán tus recordatorios.', 'home', 'jaque-test')}
+              onClick={() => showNotification('♞ Jaque', t('Así se verán tus recordatorios.'), 'home', 'jaque-test')}
             >
-              Probar notificación
+              {t('Probar notificación')}
             </button>
           </div>
           {msg && <p className="mt-2 text-sm text-red-300">{msg}</p>}
           <p className="mt-2 text-xs text-gray-400">
             {platform === 'native'
-              ? 'App móvil: los avisos se programan en el teléfono y llegan aunque la app esté cerrada.'
+              ? t('App móvil: los avisos se programan en el teléfono y llegan aunque la app esté cerrada.')
               : pushAvailable() && sync.user
-                ? 'Con tu cuenta, los avisos llegan por Web Push aunque cierres la app.'
-                : 'En el navegador los avisos llegan con la app abierta o instalada (PWA). ' +
-                  (pushAvailable() ? 'Entra en tu cuenta para recibirlos también con la app cerrada.' : 'Con cuenta y Web Push configurado llegarían también con la app cerrada.')}
+                ? t('Con tu cuenta, los avisos llegan por Web Push aunque cierres la app.')
+                : t('En el navegador los avisos llegan con la app abierta o instalada (PWA).') + ' ' +
+                  (pushAvailable() ? t('Entra en tu cuenta para recibirlos también con la app cerrada.') : t('Con cuenta y Web Push configurado llegarían también con la app cerrada.'))}
           </p>
         </>
       )}

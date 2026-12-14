@@ -11,6 +11,7 @@ import GameRow from '../review/GameRow'
 import { RESULT } from '../review/result'
 import { outcomeOf } from '../../lib/highlights'
 import ConnectAccounts from './ConnectAccounts'
+import { t } from '../../i18n'
 
 const SHOWN = 5
 
@@ -61,19 +62,19 @@ export default function RecentGames({ onOpen, onAll }: { onOpen: (gameId: string
       <div className="flex items-center gap-2 px-4 pb-2 pt-4 sm:px-5">
         <div className="min-w-0">
           <h2 id="recent-title" className="text-xl">
-            Tus últimas partidas
+            {t('Tus últimas partidas')}
           </h2>
           <p className="truncate text-xs text-gray-400">
             {data.links.map((l) => `${l.id === 'lichess' ? 'Lichess' : 'Chess.com'}: ${l.username}`).join(' · ')}
-            {data.refreshedAt > 0 && ` · actualizado ${timeAgo(data.refreshedAt)}`}
+            {data.refreshedAt > 0 && ` · ${t('actualizado {ago}', { ago: timeAgo(data.refreshedAt) })}`}
           </p>
         </div>
         <button
           className="btn btn-ghost ml-auto min-h-9 px-2"
           onClick={refresh}
           disabled={refreshing}
-          aria-label="Buscar partidas nuevas"
-          title={data.refreshedAt ? `Actualizado ${timeAgo(data.refreshedAt)}` : 'Buscar partidas nuevas'}
+          aria-label={t('Buscar partidas nuevas')}
+          title={data.refreshedAt ? t('Actualizado {ago}', { ago: timeAgo(data.refreshedAt) }) : t('Buscar partidas nuevas')}
         >
           <span className={refreshing ? 'animate-spin' : ''}>
             <Icon name="refresh" size={18} />
@@ -81,12 +82,12 @@ export default function RecentGames({ onOpen, onAll }: { onOpen: (gameId: string
         </button>
       </div>
       {data.games.length > 0 && (
-        <div className="flex items-center gap-1.5 px-4 pb-3 sm:px-5" aria-label="Resultados recientes">
+        <div className="flex items-center gap-1.5 px-4 pb-3 sm:px-5" aria-label={t('Resultados recientes')}>
           {/* Mismo orden que la lista: la más reciente, primero. */}
           {data.games.map((g, i) => {
             const r = RESULT[outcomeOf(g)]
             return (
-              <span key={g.id} title={i === 0 ? `${r.label} (la más reciente)` : r.label} className={`grid h-7 min-w-7 place-items-center rounded-full px-1.5 text-xs font-black animate-pop ${r.badge} ${i === 0 ? 'ring-2 ring-gray-100 ring-offset-2 ring-offset-gray-800' : ''}`} style={{ animationDelay: `${i * 60}ms` }}>
+              <span key={g.id} title={i === 0 ? `${r.label} (${t('la más reciente')})` : r.label} className={`grid h-7 min-w-7 place-items-center rounded-full px-1.5 text-xs font-black animate-pop ${r.badge} ${i === 0 ? 'ring-2 ring-gray-100 ring-offset-2 ring-offset-gray-800' : ''}`} style={{ animationDelay: `${i * 60}ms` }}>
                 {r.label[0]}
               </span>
             )
@@ -94,7 +95,7 @@ export default function RecentGames({ onOpen, onAll }: { onOpen: (gameId: string
         </div>
       )}
       {data.games.length === 0 ? (
-        <p className="px-5 pb-5 text-sm text-gray-400">Aún no hay partidas. Juega una en Lichess o Chess.com y aparecerá aquí.</p>
+        <p className="px-5 pb-5 text-sm text-gray-400">{t('Aún no hay partidas. Juega una en Lichess o Chess.com y aparecerá aquí.')}</p>
       ) : (
         <ul className="divide-y divide-gray-700 border-t border-gray-700">
           {data.games.map((g) => (

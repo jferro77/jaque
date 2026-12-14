@@ -2,6 +2,7 @@ import { db as defaultDb, type JaqueDB } from './db'
 import { reviveCard, type SrsCard } from './srs'
 import { SYNC_SPECS } from './sync'
 import { refreshGameStats } from './gameStatsCache'
+import { t } from '../i18n/index.ts'
 
 type Rec = Record<string, unknown>
 
@@ -31,7 +32,7 @@ export async function exportData(d: JaqueDB = defaultDb, now = new Date()): Prom
 export async function importData(data: unknown, d: JaqueDB = defaultDb): Promise<void> {
   const b = data as Backup
   if (!b || b.app !== 'jaque' || b.version !== 1 || typeof b.tables !== 'object') {
-    throw new Error('El fichero no es una copia de seguridad de Jaque.')
+    throw new Error(t('El fichero no es una copia de seguridad de Jaque.'))
   }
   const specs = new Map(SYNC_SPECS.map((s) => [s.name as string, s]))
   await d.transaction('rw', TABLES.map((t) => d.table(t)), async () => {

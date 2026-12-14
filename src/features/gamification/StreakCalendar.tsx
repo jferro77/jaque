@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { addDays } from '../../lib/xp'
 import Icon from '../../ui/Icon'
 import Flame from '../../ui/Flame'
+import { t } from '../../i18n'
 
 const WEEKDAYS = ['L', 'M', 'X', 'J', 'V', 'S', 'D']
 const MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
@@ -56,13 +57,13 @@ export default function StreakCalendar({ today, active, frozen }: { today: strin
   return (
     <div>
       <div className="mb-3 flex items-center gap-2">
-        <button className="btn btn-ghost min-h-9 px-2" onClick={() => setOffset(offset - 1)} aria-label="Mes anterior">
+        <button className="btn btn-ghost min-h-9 px-2" onClick={() => setOffset(offset - 1)} aria-label={t('Mes anterior')}>
           <Icon name="back" size={18} />
         </button>
         <p className="flex-1 text-center font-display text-lg font-bold capitalize">
           {MONTHS[m]} {y}
         </p>
-        <button className="btn btn-ghost min-h-9 px-2" onClick={() => setOffset(offset + 1)} disabled={offset >= 0} aria-label="Mes siguiente">
+        <button className="btn btn-ghost min-h-9 px-2" onClick={() => setOffset(offset + 1)} disabled={offset >= 0} aria-label={t('Mes siguiente')}>
           <Icon name="arrow" size={18} />
         </button>
       </div>
@@ -105,7 +106,7 @@ export default function StreakCalendar({ today, active, frozen }: { today: strin
         })}
       </div>
       <p className="mt-3 text-center text-sm text-gray-400">
-        <b className="text-gray-100">{practiced}</b> {practiced === 1 ? 'día' : 'días'} con práctica este mes
+        <b className="text-gray-100">{practiced}</b> {practiced === 1 ? t('día con práctica este mes') : t('días con práctica este mes')}
       </p>
     </div>
   )

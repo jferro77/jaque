@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import Icon, { type IconName } from './Icon'
 import { trapFocus } from './focus'
+import { t } from '../i18n'
 
 interface Props {
   open: boolean
@@ -33,7 +34,7 @@ function DialogBody({
   title,
   children,
   confirmLabel,
-  cancelLabel = 'Cancelar',
+  cancelLabel = t('Cancelar'),
   icon,
   destructive = false,
   typeToConfirm,
@@ -119,7 +120,7 @@ function DialogBody({
         {typeToConfirm && (
           <div className="mt-4 space-y-1">
             <label htmlFor={inputId} className="block text-sm font-semibold">
-              Escribe <strong className="text-coral">{typeToConfirm}</strong> para confirmar
+              {t('Escribe')} <strong className="text-coral">{typeToConfirm}</strong> {t('para confirmar')}
             </label>
             <input
               id={inputId}
@@ -138,7 +139,7 @@ function DialogBody({
             {cancelLabel}
           </button>
           <button className={destructive ? 'btn btn-danger' : 'btn btn-primary'} disabled={blocked} onClick={() => void confirm()}>
-            {busy ? 'Un momento…' : confirmLabel}
+            {busy ? t('Un momento…') : confirmLabel}
           </button>
         </div>
       </div>

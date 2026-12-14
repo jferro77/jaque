@@ -6,6 +6,7 @@ import { friendlyError } from '../../../lib/format'
 import { markLoginPending, replaceLocalWithAccount, signOut, syncNow, useSyncState } from '../syncStore'
 import { box, btn, primary, input } from './styles'
 import { PrivacyLink } from './AboutSection'
+import { locale, t } from '../../../i18n'
 
 function GoogleLogo() {
   return (
@@ -39,10 +40,9 @@ export default function SessionSection({ onPrivacy }: { onPrivacy: () => void })
   if (!s.configured) {
     return (
       <section className={box}>
-        <h2 className="text-lg">Modo local</h2>
+        <h2 className="text-lg">{t('Modo local')}</h2>
         <p className="text-sm text-gray-300">
-          Tu progreso se guarda solo en este dispositivo. La cuenta y la sincronización entre dispositivos se activan
-          cuando la app se configura con Supabase (ver <code>docs/supabase.md</code>).
+          {t('Tu progreso se guarda solo en este dispositivo. La cuenta y la sincronización entre dispositivos se activan cuando la app se configura con Supabase (ver')} <code>docs/supabase.md</code>).
         </p>
       </section>
     )
@@ -56,14 +56,13 @@ export default function SessionSection({ onPrivacy }: { onPrivacy: () => void })
         email,
         options: { emailRedirectTo: authReturnUrl() },
       })
-      setMsg(error ? friendlyError(error, { fallback: 'No se pudo enviar el enlace. Inténtalo de nuevo.' }) : 'Te hemos enviado un enlace. Ábrelo en este dispositivo para entrar.')
+      setMsg(error ? friendlyError(error, { fallback: t('No se pudo enviar el enlace. Inténtalo de nuevo.') }) : t('Te hemos enviado un enlace. Ábrelo en este dispositivo para entrar.'))
     }
     return (
       <section className={box}>
-        <h2 className="text-lg">Entra para guardar tu progreso en la nube</h2>
+        <h2 className="text-lg">{t('Entra para guardar tu progreso en la nube')}</h2>
         <p className="text-sm text-gray-300">
-          Con una cuenta, tu progreso se sincroniza entre el móvil y el ordenador. Lo que ya has hecho en este
-          dispositivo se añade a tu cuenta.
+          {t('Con una cuenta, tu progreso se sincroniza entre el móvil y el ordenador. Lo que ya has hecho en este dispositivo se añade a tu cuenta.')}
         </p>
         <form
           className="flex flex-wrap gap-2"
@@ -72,8 +71,8 @@ export default function SessionSection({ onPrivacy }: { onPrivacy: () => void })
             sendLink()
           }}
         >
-          <input className={`${input} flex-1`} type="email" required aria-label="Tu correo electrónico" autoComplete="email" name="email" placeholder="tu@correo.com" value={email} onChange={(e) => setEmail(e.target.value)} />
-          <button className={primary}>Enviar enlace de acceso</button>
+          <input className={`${input} flex-1`} type="email" required aria-label={t('Tu correo electrónico')} autoComplete="email" name="email" placeholder={t('tu@correo.com')} value={email} onChange={(e) => setEmail(e.target.value)} />
+          <button className={primary}>{t('Enviar enlace de acceso')}</button>
         </form>
         <button
           className={btn}
@@ -83,11 +82,11 @@ export default function SessionSection({ onPrivacy }: { onPrivacy: () => void })
           }}
         >
           <GoogleLogo />
-          Entrar con Google
+          {t('Entrar con Google')}
         </button>
         {msg && <p className="text-sm text-gray-300">{msg}</p>}
         <p className="text-xs text-gray-400">
-          Al entrar guardamos tu correo y tu progreso para sincronizarlo.{' '}
+          {t('Al entrar guardamos tu correo y tu progreso para sincronizarlo.')}{' '}
           <PrivacyLink onClick={onPrivacy} />
         </p>
       </section>
@@ -95,26 +94,26 @@ export default function SessionSection({ onPrivacy }: { onPrivacy: () => void })
   }
 
   const statusText = {
-    idle: s.lastSync ? `Sincronizado a las ${new Date(s.lastSync).toLocaleTimeString('es')}` : 'Listo',
-    syncing: 'Sincronizando…',
-    error: `Error al sincronizar: ${s.error}`,
-    offline: 'Sin conexión: los cambios se subirán al volver a conectarte.',
+    idle: s.lastSync ? t('Sincronizado a las {time}', { time: new Date(s.lastSync).toLocaleTimeString(locale()) }) : t('Listo'),
+    syncing: t('Sincronizando…'),
+    error: t('Error al sincronizar: {error}', { error: s.error ?? '' }),
+    offline: t('Sin conexión: los cambios se subirán al volver a conectarte.'),
     'other-account': '',
   }[s.status]
 
   return (
     <section className={box}>
-      <h2 className="text-lg">Tu cuenta</h2>
+      <h2 className="text-lg">{t('Tu cuenta')}</h2>
       <p className="text-sm text-gray-300">{s.user.email}</p>
       {s.status === 'other-account' ? (
         <div className="space-y-2 rounded-lg bg-amber-900/40 p-3 text-sm">
-          <p>Los datos de este dispositivo pertenecen a otra cuenta. Para usar esta, hay que borrarlos de aquí (siguen en la otra cuenta).</p>
+          <p>{t('Los datos de este dispositivo pertenecen a otra cuenta. Para usar esta, hay que borrarlos de aquí (siguen en la otra cuenta).')}</p>
           <div className="flex gap-2">
             <button className={primary} onClick={() => replaceLocalWithAccount()}>
-              Borrar de este dispositivo y descargar mi progreso
+              {t('Borrar de este dispositivo y descargar mi progreso')}
             </button>
             <button className={btn} onClick={() => leave(false)}>
-              Cerrar sesión
+              {t('Cerrar sesión')}
             </button>
           </div>
         </div>
@@ -123,27 +122,27 @@ export default function SessionSection({ onPrivacy }: { onPrivacy: () => void })
       )}
       <div className="flex flex-wrap gap-2">
         <button className={btn} disabled={s.status === 'syncing'} onClick={() => syncNow()}>
-          Sincronizar ahora
+          {t('Sincronizar ahora')}
         </button>
         <button className={btn} aria-expanded={askLeave} onClick={() => setAskLeave(!askLeave)}>
-          Cerrar sesión
+          {t('Cerrar sesión')}
         </button>
       </div>
       {askLeave && (
-        <div className="space-y-2 rounded-lg bg-gray-900 p-3 text-sm" role="group" aria-label="Cerrar sesión">
-          <p>Tu progreso ya está guardado en tu cuenta. ¿Qué hacemos con la copia de este dispositivo?</p>
+        <div className="space-y-2 rounded-lg bg-gray-900 p-3 text-sm" role="group" aria-label={t('Cerrar sesión')}>
+          <p>{t('Tu progreso ya está guardado en tu cuenta. ¿Qué hacemos con la copia de este dispositivo?')}</p>
           <div className="flex flex-wrap gap-2">
             <button className={btn} disabled={leaving} onClick={() => leave(false)}>
-              Mantenerla aquí
+              {t('Mantenerla aquí')}
             </button>
             <button className={btn} disabled={leaving} onClick={() => leave(true)}>
-              Borrarla de este dispositivo
+              {t('Borrarla de este dispositivo')}
             </button>
             <button className={btn} disabled={leaving} onClick={() => setAskLeave(false)}>
-              Cancelar
+              {t('Cancelar')}
             </button>
           </div>
-          <p className="text-xs text-gray-400">Bórrala si el dispositivo es compartido.</p>
+          <p className="text-xs text-gray-400">{t('Bórrala si el dispositivo es compartido.')}</p>
         </div>
       )}
     </section>

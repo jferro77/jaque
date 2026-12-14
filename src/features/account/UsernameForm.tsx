@@ -1,6 +1,7 @@
 import { useId, useState } from 'react'
 import { usernameProblem } from '../../lib/external'
 import { friendlyError } from '../../lib/format'
+import { t } from '../../i18n'
 
 const SITE_NAME = { lichess: 'Lichess', chesscom: 'Chess.com' } as const
 
@@ -55,8 +56,8 @@ export default function UsernameForm({
       <div className="flex flex-wrap gap-2">
         <input
           className="input min-w-0 flex-[1_1_13rem]"
-          placeholder={`Usuario de ${name}`}
-          aria-label={`Usuario de ${name}`}
+          placeholder={t('Usuario de {site}', { site: name })}
+          aria-label={t('Usuario de {site}', { site: name })}
           aria-invalid={!!error}
           aria-describedby={error ? errId : undefined}
           autoComplete="off"

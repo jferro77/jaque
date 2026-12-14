@@ -5,28 +5,40 @@ import { getBoardTheme, setBoardTheme, setThemePref, useThemePref, type BoardThe
 import { moveSound, setSoundEnabled, soundEnabled } from '../../../ui/sound'
 import MiniBoard from '../../board/MiniBoard'
 import { box } from './styles'
+import { getLang, LANGS, t } from '../../../i18n'
+import { setLang } from '../../../i18n/prefs'
 
 const THEMES: { id: ThemePref; label: string; icon: IconName }[] = [
-  { id: 'system', label: 'Como el sistema', icon: 'contrast' },
-  { id: 'light', label: 'Claro', icon: 'sun' },
-  { id: 'dark', label: 'Oscuro', icon: 'moon' },
+  { id: 'system', label: t('Como el sistema'), icon: 'contrast' },
+  { id: 'light', label: t('Claro'), icon: 'sun' },
+  { id: 'dark', label: t('Oscuro'), icon: 'moon' },
 ]
 
 const BOARDS: { id: BoardTheme; label: string; light: string; dark: string }[] = [
-  { id: 'slate', label: 'Pizarra', light: '#e9eaf1', dark: '#8796c4' },
-  { id: 'wood', label: 'Madera', light: '#edd6b0', dark: '#a97a52' },
-  { id: 'sea', label: 'Mar', light: '#e3f0ee', dark: '#5f9ea0' },
+  { id: 'slate', label: t('Pizarra'), light: '#e9eaf1', dark: '#8796c4' },
+  { id: 'wood', label: t('Madera'), light: '#edd6b0', dark: '#a97a52' },
+  { id: 'sea', label: t('Mar'), light: '#e3f0ee', dark: '#5f9ea0' },
 ]
 
-/** Apariencia: tema, colores del tablero, sonido y repetir la introducción. */
+/** Apariencia: idioma, tema, colores del tablero, sonido y repetir la introducción. */
 export default function AppearanceSection() {
   const pref = useThemePref()
+  const lang = getLang()
   const [board, setBoard] = useState(getBoardTheme)
   const [sound, setSound] = useState(soundEnabled)
   return (
     <section className={box}>
-      <h2 className="text-lg">Apariencia</h2>
-      <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Tema">
+      <h2 className="text-lg">{t('Apariencia')}</h2>
+      <h3 className="font-semibold">{t('Idioma')}</h3>
+      <div className="flex flex-wrap gap-2" role="radiogroup" aria-label={t('Idioma')}>
+        {LANGS.map((l) => (
+          <button key={l.id} role="radio" aria-checked={lang === l.id} lang={l.id} className="chip" onClick={() => l.id !== lang && void setLang(l.id)}>
+            {l.label}
+          </button>
+        ))}
+      </div>
+      <h3 className="font-semibold">{t('Tema')}</h3>
+      <div className="flex flex-wrap gap-2" role="radiogroup" aria-label={t('Tema')}>
         {THEMES.map((t) => (
           <button key={t.id} role="radio" aria-checked={pref === t.id} className="chip" onClick={() => setThemePref(t.id)}>
             <Icon name={t.icon} size={18} />
@@ -34,8 +46,8 @@ export default function AppearanceSection() {
           </button>
         ))}
       </div>
-      <h3 className="font-semibold">Tablero</h3>
-      <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Colores del tablero">
+      <h3 className="font-semibold">{t('Tablero')}</h3>
+      <div className="flex flex-wrap gap-2" role="radiogroup" aria-label={t('Colores del tablero')}>
         {BOARDS.map((b) => (
           <button
             key={b.id}
@@ -65,7 +77,7 @@ export default function AppearanceSection() {
             moveSound()
           }}
         />
-        Sonido de las jugadas
+        {t('Sonido de las jugadas')}
       </label>
       <button
         className="block text-left text-sm font-semibold text-brand underline-offset-4 hover:underline"

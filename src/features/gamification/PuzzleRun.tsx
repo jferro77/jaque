@@ -11,6 +11,7 @@ import PuzzleSolver from '../puzzles/PuzzleSolver'
 import { bandsByDistance, loadBand, PUZZLES_LOAD_ERROR } from '../puzzles/data'
 import Notice from '../../ui/Notice'
 import { saveRun, useGami } from './store'
+import { t } from '../../i18n'
 
 const fmt = (ms: number) => {
   const s = Math.ceil(ms / 1000)
@@ -141,8 +142,8 @@ export default function PuzzleRun({ initialMode }: { initialMode?: RunMode }) {
   if (!run) {
     return (
       <div className="space-y-3">
-        <h1 className="page-title">Modos de puzzles</h1>
-        <p className="text-sm text-gray-400">La dificultad sube con cada puzzle. No cambian tu rating; dan XP y récords. Elige uno para empezar.</p>
+        <h1 className="page-title">{t('Modos de puzzles')}</h1>
+        <p className="text-sm text-gray-400">{t('La dificultad sube con cada puzzle. No cambian tu rating; dan XP y récords. Elige uno para empezar.')}</p>
         <div className="grid gap-3 sm:grid-cols-2">
           {(Object.keys(RUN_MODES) as RunMode[]).map((m) => (
             <button key={m} className={`card flex gap-4 text-left transition-colors hover:bg-gray-700 ${m === mode ? 'ring-2 ring-brand' : ''}`} onClick={() => start(m)}>
@@ -152,11 +153,11 @@ export default function PuzzleRun({ initialMode }: { initialMode?: RunMode }) {
               <span className="min-w-0 flex-1">
                 <span className="block font-display text-lg font-bold">{RUN_MODES[m].name}</span>
                 <span className="block text-sm text-gray-400">{RUN_MODES[m].description}</span>
-                <span className="block text-xs text-gray-500">Empieza en puzzles de {startRating(m, baseShown)}</span>
+                <span className="block text-xs text-gray-500">{t('Empieza en puzzles de {rating}', { rating: startRating(m, baseShown) })}</span>
               </span>
               <span className="text-right">
                 <span className="figure block text-2xl leading-none">{g?.best[m] ?? 0}</span>
-                <span className="text-xs text-gray-400">récord</span>
+                <span className="text-xs text-gray-400">{t('récord')}</span>
               </span>
             </button>
           ))}
@@ -180,14 +181,14 @@ export default function PuzzleRun({ initialMode }: { initialMode?: RunMode }) {
             <Notice
               compact
               title={PUZZLES_LOAD_ERROR}
-              actions={[{ label: 'Reintentar', primary: true, onClick: () => runRef.current && loadNext(runRef.current) }]}
+              actions={[{ label: t('Reintentar'), primary: true, onClick: () => runRef.current && loadNext(runRef.current) }]}
             >
-              Comprueba la conexión e inténtalo de nuevo.
+              {t('Comprueba la conexión e inténtalo de nuevo.')}
             </Notice>
           </div>
         ) : (
           <div className="flex aspect-square w-full items-center justify-center rounded-[14px] bg-gray-800 text-gray-400">
-            {over ? `Fin: ${run.score} ${run.score === 1 ? 'puzzle' : 'puzzles'}` : 'Cargando…'}
+            {over ? `Fin: ${run.score} ${run.score === 1 ? 'puzzle' : 'puzzles'}` : t('Cargando…')}
           </div>
         )}
       </div>
@@ -201,13 +202,13 @@ export default function PuzzleRun({ initialMode }: { initialMode?: RunMode }) {
           <p className="mt-1 text-sm">
             {info.lives > 1 ? (
               <>
-                Vidas: {'❤'.repeat(Math.max(0, lives))}
+                {t('Vidas:')} {'❤'.repeat(Math.max(0, lives))}
                 <span className="text-gray-600">{'❤'.repeat(info.lives - Math.max(0, lives))}</span>
               </>
             ) : (
-              'Un fallo y se acaba'
+              t('Un fallo y se acaba')
             )}
-            {puzzle && !over && <span className="ml-2 text-gray-400">· puzzle {puzzle.rating}</span>}
+            {puzzle && !over && <span className="ml-2 text-gray-400">· {t('puzzle')} {puzzle.rating}</span>}
           </p>
         </div>
         <div className="flex flex-wrap gap-1">
@@ -229,7 +230,7 @@ export default function PuzzleRun({ initialMode }: { initialMode?: RunMode }) {
               </button>
             )}
             <button className="btn" onClick={() => setRun(end(run, Date.now()))}>
-              Terminar
+              {t('Terminar')}
             </button>
           </div>
         )}
@@ -238,20 +239,20 @@ export default function PuzzleRun({ initialMode }: { initialMode?: RunMode }) {
             {record && (
               <>
                 <p className="text-lg font-semibold">
-                  {run.score > record.best ? `🏆 ¡Nuevo récord! (antes ${record.best})` : `Récord: ${record.best}`}
+                  {run.score > record.best ? `🏆 ${t('¡Nuevo récord! (antes {n})', { n: record.best })}` : t('Récord: {n}', { n: record.best })}
                 </p>
                 <p className="text-sm text-gray-300">+{record.xp} XP</p>
               </>
             )}
             <div className="flex flex-wrap gap-2">
               <button className="btn btn-primary" onClick={() => start(run.mode)}>
-                Otra vez
+                {t('Otra vez')}
               </button>
               <button
                 className="btn"
                 onClick={() => setRun(null)}
               >
-                Elegir modo
+                {t('Elegir modo')}
               </button>
             </div>
           </div>

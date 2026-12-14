@@ -4,7 +4,7 @@ import {
   identifyOpening,
   lineSteps,
   parseOpening,
-  sanToSpanish,
+  localSan,
   searchOpenings,
   type OpeningTuple,
 } from './openings'
@@ -42,8 +42,8 @@ describe('openings', () => {
   })
 
   it('formatea en notación española', () => {
-    expect(sanToSpanish('Nxf7+')).toBe('Cxf7+')
-    expect(sanToSpanish('O-O')).toBe('O-O')
+    expect(localSan('Nxf7+')).toBe('Cxf7+')
+    expect(localSan('O-O')).toBe('O-O')
     expect(formatLine(lineSteps(list[0].uci, 'white'))).toBe('1. e4 e5 2. Cf3 Cc6 3. Ac4')
   })
 })

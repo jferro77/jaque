@@ -14,6 +14,8 @@ import Board from '../board/Board'
 import Icon from '../../ui/Icon'
 import Logo from '../../ui/Logo'
 import { historyStep, KEY, TEST_KEY } from './state'
+import { getLang, LANGS, t } from '../../i18n'
+import { setLang } from '../../i18n/prefs'
 
 /** M-08: sin paso de repertorio (se elegía sin saber el nivel); lo propone el plan cuando toca. */
 type Step = 'welcome' | 'level' | 'connect' | 'goal'
@@ -27,18 +29,18 @@ const savedStep = (): Step => {
 }
 
 const LEVEL_TEXT: Record<number, string> = {
-  1: 'Sabes mover las piezas o estás aprendiendo. Empezamos por el jaque mate y la táctica básica.',
-  2: 'Juegas partidas completas pero aún se escapan piezas. Táctica, aperturas sanas y finales esenciales.',
-  3: 'Ganas a menudo en tu club. Planes, estructuras de peones y cálculo más profundo.',
-  4: 'Torneos con rating. Estrategia fina, finales técnicos y preparación de aperturas.',
-  5: 'Juego fuerte. Cálculo exigente, profilaxis y finales de nivel maestro.',
+  1: t('Sabes mover las piezas o estás aprendiendo. Empezamos por el jaque mate y la táctica básica.'),
+  2: t('Juegas partidas completas pero aún se escapan piezas. Táctica, aperturas sanas y finales esenciales.'),
+  3: t('Ganas a menudo en tu club. Planes, estructuras de peones y cálculo más profundo.'),
+  4: t('Torneos con rating. Estrategia fina, finales técnicos y preparación de aperturas.'),
+  5: t('Juego fuerte. Cálculo exigente, profilaxis y finales de nivel maestro.'),
 }
 
 const GOAL_TEXT: Record<number, string> = {
-  30: 'unos 5 min al día',
-  50: 'unos 10 min al día',
-  100: 'unos 20 min al día',
-  150: 'unos 30 min al día',
+  30: t('unos {n} min al día', { n: 5 }),
+  50: t('unos {n} min al día', { n: 10 }),
+  100: t('unos {n} min al día', { n: 20 }),
+  150: t('unos {n} min al día', { n: 30 }),
 }
 
 /** Primer arranque: nivel (o test), cuentas de Lichess/Chess.com, repertorio y objetivo diario. */
@@ -134,7 +136,7 @@ export default function Onboarding({ onDone, onPrivacy }: { onDone: (next: 'home
             <div className="rounded-[8px] shadow-[0_24px_60px_-20px_rgb(5_10_50/0.7)]" aria-hidden="true">
               <Board fen="6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1" arrows={['a1a8']} />
             </div>
-            <figcaption className="mt-3 text-center text-sm font-medium text-white/85">Mate del pasillo: la torre sube a a8 y el rey no tiene escapatoria.</figcaption>
+            <figcaption className="mt-3 text-center text-sm font-medium text-white/85">{t('Mate del pasillo: la torre sube a a8 y el rey no tiene escapatoria.')}</figcaption>
           </figure>
         </div>
         <main className="flex flex-col justify-center gap-5 px-6 py-7 sm:gap-6 sm:px-12 sm:py-10">
@@ -142,22 +144,29 @@ export default function Onboarding({ onDone, onPrivacy }: { onDone: (next: 'home
             <Logo size={44} />
             <span className="figure text-3xl">Jaque</span>
           </div>
-          <h1 className="text-[34px] leading-[1.05] sm:text-[52px]">Mejora en ajedrez un poco cada día</h1>
+          <h1 className="text-[34px] leading-[1.05] sm:text-[52px]">{t('Mejora en ajedrez un poco cada día')}</h1>
           <p className="max-w-md text-lg text-gray-300">
-            Lecciones por niveles, puzzles que se adaptan a ti y un plan diario que aprende de tus propias partidas. Gratis y sin anuncios.
+            {t('Lecciones por niveles, puzzles que se adaptan a ti y un plan diario que aprende de tus propias partidas. Gratis y sin anuncios.')}
           </p>
           <div className="flex flex-wrap gap-3">
             <button className="btn btn-primary min-h-12 px-6 text-base" onClick={() => setStep('level')}>
-              Empezar
+              {t('Empezar')}
               <Icon name="arrow" size={20} />
             </button>
             <button className="btn btn-ghost min-h-12 text-base" onClick={skipAll}>
-              Saltar la introducción
+              {t('Saltar la introducción')}
             </button>
           </div>
           <p className="text-sm text-gray-400">
-            Tu progreso se guarda en tu dispositivo. <PrivacyLink onClick={onPrivacy} />
+            {t('Tu progreso se guarda en tu dispositivo.')} <PrivacyLink onClick={onPrivacy} />
           </p>
+          <div className="flex gap-2" role="radiogroup" aria-label={t('Idioma')}>
+            {LANGS.map((l) => (
+              <button key={l.id} role="radio" aria-checked={getLang() === l.id} lang={l.id} className="chip min-h-9 text-sm" onClick={() => l.id !== getLang() && void setLang(l.id)}>
+                {l.label}
+              </button>
+            ))}
+          </div>
         </main>
       </div>
     )
@@ -165,7 +174,7 @@ export default function Onboarding({ onDone, onPrivacy }: { onDone: (next: 'home
   return (
     <div className="mx-auto min-h-dvh max-w-3xl px-4 pb-16 pt-6 sm:px-6">
       <div className="mb-8 flex items-center gap-3">
-        <button className="btn btn-ghost px-2" onClick={back} aria-label="Paso anterior">
+        <button className="btn btn-ghost px-2" onClick={back} aria-label={t('Paso anterior')}>
           <Icon name="back" />
         </button>
         <div
@@ -174,7 +183,7 @@ export default function Onboarding({ onDone, onPrivacy }: { onDone: (next: 'home
           aria-valuemin={1}
           aria-valuemax={STEPS.length - 1}
           aria-valuenow={index}
-          aria-label={`Paso ${index} de ${STEPS.length - 1}`}
+          aria-label={t('Paso {n} de {total}', { n: index, total: STEPS.length - 1 })}
         >
           {STEPS.slice(1).map((s, i) => (
             <span key={s} className={`h-1.5 flex-1 rounded-full transition-colors duration-300 ${i < index ? 'bg-brand' : 'bg-gray-700'}`} />
@@ -188,8 +197,8 @@ export default function Onboarding({ onDone, onPrivacy }: { onDone: (next: 'home
       <div key={step} className="view-enter">
         {step === 'level' && (
           <>
-            {title('¿Cuál es tu nivel?', 'Elige el que más se parezca a ti. Puedes cambiarlo cuando quieras desde Inicio.')}
-            <div className="grid gap-2" role="radiogroup" aria-label="Nivel">
+            {title(t('¿Cuál es tu nivel?'), t('Elige el que más se parezca a ti. Puedes cambiarlo cuando quieras desde Inicio.'))}
+            <div className="grid gap-2" role="radiogroup" aria-label={t('Nivel')}>
               {LEVELS.map((l) => (
                 <OptionCard
                   key={l.id}
@@ -203,9 +212,9 @@ export default function Onboarding({ onDone, onPrivacy }: { onDone: (next: 'home
               <OptionCard
                 selected={chosenLevel === 'test'}
                 onSelect={() => setChosenLevel('test')}
-                title="No lo sé: hacer una prueba"
+                title={t('No lo sé: hacer una prueba')}
                 meta="12 puzzles · 5 min"
-                text="La prueba de nivel se adapta a tus respuestas. Se hace al terminar."
+                text={t('La prueba de nivel se adapta a tus respuestas. Se hace al terminar.')}
               />
             </div>
             <Footer
@@ -221,8 +230,8 @@ export default function Onboarding({ onDone, onPrivacy }: { onDone: (next: 'home
         {step === 'connect' && (
           <>
             {title(
-              'Conecta tus partidas',
-              'Opcional: así tu nivel y tus ejercicios salen de tus partidas reales.',
+              t('Conecta tus partidas'),
+              t('Opcional: así tu nivel y tus ejercicios salen de tus partidas reales.'),
             )}
             <LinksBox />
             <Footer onNext={() => setStep('goal')} />
@@ -231,8 +240,8 @@ export default function Onboarding({ onDone, onPrivacy }: { onDone: (next: 'home
 
         {step === 'goal' && (
           <>
-            {title('Tu objetivo diario', 'Cuánta XP quieres ganar cada día. Lo importante es la constancia: mejor poco y a diario.')}
-            <div className="grid gap-2 sm:grid-cols-2" role="radiogroup" aria-label="Objetivo diario">
+            {title(t('Tu objetivo diario'), t('Cuánta XP quieres ganar cada día. Lo importante es la constancia: mejor poco y a diario.'))}
+            <div className="grid gap-2 sm:grid-cols-2" role="radiogroup" aria-label={t('Objetivo diario')}>
               {GOALS.map((g) => (
                 <OptionCard
                   key={g.xp}
@@ -246,14 +255,14 @@ export default function Onboarding({ onDone, onPrivacy }: { onDone: (next: 'home
             </div>
             <Footer
               onNext={() => finish(needsTest ? 'placement' : 'home')}
-              label={needsTest ? 'Hacer la prueba de nivel' : 'Empezar a entrenar'}
-              secondary={chosenLevel === 'test' && !needsTest ? { label: 'Hacer la prueba de nivel (opcional)', onClick: () => finish('placement') } : undefined}
+              label={needsTest ? t('Hacer la prueba de nivel') : t('Empezar a entrenar')}
+              secondary={chosenLevel === 'test' && !needsTest ? { label: t('Hacer la prueba de nivel (opcional)'), onClick: () => finish('placement') } : undefined}
             />
           </>
         )}
       </div>
       <p className="mt-6 text-center text-xs text-gray-400">
-        <PrivacyLink onClick={onPrivacy} label="Privacidad" />
+        <PrivacyLink onClick={onPrivacy} label={t('Privacidad')} />
       </p>
     </div>
   )

@@ -1,7 +1,8 @@
 import type { ImportedGame, MistakePuzzle } from './types.ts'
 import { MIN_OWN_MOVES, ownPlayed } from './highlights.ts'
 import { ERROR_CLASSES, type GameReview, type MoveReview, type Phase } from './review.ts'
-import { openingNameEs } from './openingNames.ts'
+import { openingName } from './openingNames.ts'
+import { t } from '../i18n/index.ts'
 
 /**
  * Perfil de debilidades e informe a partir de las partidas revisadas del usuario
@@ -15,22 +16,22 @@ export interface ReviewedGame {
 
 export type Pillar = 'TAC' | 'CAL' | 'FIN' | 'EST' | 'MED' | 'ANA'
 export const PILLAR_NAMES: Record<Pillar, string> = {
-  TAC: 'Táctica',
-  CAL: 'Cálculo',
-  FIN: 'Finales',
-  EST: 'Estrategia',
-  MED: 'Medio juego',
-  ANA: 'Análisis de partidas',
+  TAC: t('Táctica'),
+  CAL: t('Cálculo'),
+  FIN: t('Finales'),
+  EST: t('Estrategia'),
+  MED: t('Medio juego'),
+  ANA: t('Análisis de partidas'),
 }
 
 export type SkillId = 'opening' | 'tactics' | 'endgame' | 'conversion' | 'defense' | 'time'
 export const SKILL_NAMES: Record<SkillId, string> = {
-  opening: 'Apertura',
-  tactics: 'Táctica',
-  endgame: 'Finales',
-  conversion: 'Aprovechar ventaja',
-  defense: 'Recursos defensivos',
-  time: 'Gestión del tiempo',
+  opening: t('Apertura'),
+  tactics: t('Táctica'),
+  endgame: t('Finales'),
+  conversion: t('Aprovechar ventaja'),
+  defense: t('Recursos defensivos'),
+  time: t('Gestión del tiempo'),
 }
 
 export interface Weakness {
@@ -117,13 +118,13 @@ export interface Report {
 }
 
 export const THEME_LABELS: Record<string, { allowed: string; missed: string; label: string }> = {
-  hangingPiece: { label: 'Piezas colgadas', allowed: 'Piezas que dejaste sin defensa', missed: 'Piezas sueltas que no capturaste' },
-  fork: { label: 'Ataques dobles', allowed: 'Ataques dobles que permitiste', missed: 'Ataques dobles que no viste' },
-  mate: { label: 'Mates', allowed: 'Mates que permitiste', missed: 'Mates que no viste' },
-  backRankMate: { label: 'Mate del pasillo', allowed: 'Mates del pasillo en contra', missed: 'Mates del pasillo no vistos' },
-  promotion: { label: 'Coronaciones', allowed: 'Coronaciones que permitiste', missed: 'Coronaciones no aprovechadas' },
-  material: { label: 'Material', allowed: 'Material perdido en combinaciones', missed: 'Combinaciones ganadoras no vistas' },
-  positional: { label: 'Juego posicional', allowed: 'Empeorar la posición sin táctica', missed: 'Mejores planes no encontrados' },
+  hangingPiece: { label: t('Piezas colgadas'), allowed: t('Piezas que dejaste sin defensa'), missed: t('Piezas sueltas que no capturaste') },
+  fork: { label: t('Ataques dobles'), allowed: t('Ataques dobles que permitiste'), missed: t('Ataques dobles que no viste') },
+  mate: { label: t('Mates'), allowed: t('Mates que permitiste'), missed: t('Mates que no viste') },
+  backRankMate: { label: t('Mate del pasillo'), allowed: t('Mates del pasillo en contra'), missed: t('Mates del pasillo no vistos') },
+  promotion: { label: t('Coronaciones'), allowed: t('Coronaciones que permitiste'), missed: t('Coronaciones no aprovechadas') },
+  material: { label: t('Material'), allowed: t('Material perdido en combinaciones'), missed: t('Combinaciones ganadoras no vistas') },
+  positional: { label: t('Juego posicional'), allowed: t('Empeorar la posición sin táctica'), missed: t('Mejores planes no encontrados') },
 }
 
 const pts = (g: ImportedGame) => {
@@ -167,20 +168,20 @@ export function openingFamily(name?: string): string | null {
 }
 
 const SPEED_NAMES: Record<string, string> = {
-  bullet: 'Bala',
+  bullet: t('Bala'),
   blitz: 'Blitz',
-  rapid: 'Rápidas',
-  classical: 'Clásicas',
-  correspondence: 'Por correspondencia',
-  daily: 'Diarias',
+  rapid: t('Rápidas'),
+  classical: t('Clásicas'),
+  correspondence: t('Por correspondencia'),
+  daily: t('Diarias'),
 }
 
 function hourBucket(ts: number): [string, string] {
   const h = new Date(ts).getHours()
-  if (h < 6) return ['0', 'Madrugada (0–6 h)']
-  if (h < 12) return ['1', 'Mañana (6–12 h)']
-  if (h < 18) return ['2', 'Tarde (12–18 h)']
-  return ['3', 'Noche (18–24 h)']
+  if (h < 6) return ['0', t('Madrugada (0–6 h)')]
+  if (h < 12) return ['1', t('Mañana (6–12 h)')]
+  if (h < 18) return ['2', t('Tarde (12–18 h)')]
+  return ['3', t('Noche (18–24 h)')]
 }
 
 /** Puntuación 0..100 de una proporción con pocos datos: se acerca a 50 si hay pocas muestras. */
@@ -324,7 +325,7 @@ export function buildReport(list: ReviewedGame[]): Report {
     themes,
     openings: bucketize(all, (r) => {
       const f = openingFamily(r.game.opening)
-      return f ? [`${r.game.userColor}:${f}`, `${openingNameEs(f)} (${r.game.userColor === 'white' ? 'blancas' : 'negras'})`] : null
+      return f ? [`${r.game.userColor}:${f}`, `${openingName(f)} (${r.game.userColor === 'white' ? t('blancas') : t('negras')})`] : null
     }),
     speeds: bucketize(all, (r) => (r.game.speed ? [r.game.speed, SPEED_NAMES[r.game.speed] ?? r.game.speed] : null)),
     hours: bucketize(all, (r) => hourBucket(r.game.playedAt)).sort((a, b) => a.key.localeCompare(b.key)),
@@ -352,35 +353,35 @@ export function findWeaknesses(r: Report): Weakness[] {
   if (!r.games) return []
   const out: Weakness[] = []
   const perGame = (n: number) => n / r.games
-  const t = (id: string) => r.themes.find((x) => x.theme === id)
-  const hang = t('hangingPiece')
+  const th = (id: string) => r.themes.find((x) => x.theme === id)
+  const hang = th('hangingPiece')
   if (hang && hang.allowed + hang.missed >= MIN.themeCases) {
     out.push({
       id: 'hangingPiece',
-      label: 'Piezas colgadas',
-      detail: 'Antes de mover, mira qué pieza tuya (o del rival) no está defendida.',
+      label: t('Piezas colgadas'),
+      detail: t('Antes de mover, mira qué pieza tuya (o del rival) no está defendida.'),
       severity: Math.min(1, perGame(hang.allowed + hang.missed) / 1.5),
       themes: ['hangingPiece'],
       pillar: 'TAC',
     })
   }
-  const fork = t('fork')
+  const fork = th('fork')
   if (fork && fork.allowed + fork.missed >= MIN.themeCases) {
     out.push({
       id: 'fork',
-      label: 'Ataques dobles',
-      detail: 'Vigila cuándo una sola pieza puede atacar dos a la vez, las tuyas y las del rival.',
+      label: t('Ataques dobles'),
+      detail: t('Vigila cuándo una sola pieza puede atacar dos a la vez, las tuyas y las del rival.'),
       severity: Math.min(1, perGame(fork.allowed + fork.missed) / 1),
       themes: ['fork'],
       pillar: 'TAC',
     })
   }
-  const mate = t('mate')
+  const mate = th('mate')
   if (mate && mate.missed >= MIN.mateCases) {
     out.push({
       id: 'mateMissed',
-      label: 'Mates que no ves',
-      detail: mate.missed === 1 ? 'Una vez tuviste mate y no lo diste.' : `${mate.missed} veces tuviste mate y no lo diste.`,
+      label: t('Mates que no ves'),
+      detail: mate.missed === 1 ? t('Una vez tuviste mate y no lo diste.') : t('{n} veces tuviste mate y no lo diste.', { n: mate.missed }),
       severity: Math.min(1, perGame(mate.missed) / 0.5),
       themes: ['mateIn2', 'mateIn1', 'mateIn3'],
       pillar: 'TAC',
@@ -389,19 +390,19 @@ export function findWeaknesses(r: Report): Weakness[] {
   if (mate && mate.allowed >= MIN.mateCases) {
     out.push({
       id: 'mateAllowed',
-      label: 'Amenazas de mate que no ves',
-      detail: `Permitiste mate ${mate.allowed === 1 ? 'una vez' : `${mate.allowed} veces`}.`,
+      label: t('Amenazas de mate que no ves'),
+      detail: mate.allowed === 1 ? t('Permitiste mate una vez.') : t('Permitiste mate {n} veces.', { n: mate.allowed }),
       severity: Math.min(1, perGame(mate.allowed) / 0.4),
       themes: ['defensiveMove', 'mateIn2'],
       pillar: 'CAL',
     })
   }
-  const mat = t('material')
+  const mat = th('material')
   if (mat && mat.allowed + mat.missed >= MIN.themeCases) {
     out.push({
       id: 'combinations',
-      label: 'Combinaciones',
-      detail: 'Se te escapan jugadas que ganan material: mira primero jaques, capturas y amenazas.',
+      label: t('Combinaciones'),
+      detail: t('Se te escapan jugadas que ganan material: mira primero jaques, capturas y amenazas.'),
       severity: Math.min(1, perGame(mat.allowed + mat.missed) / 1.5),
       themes: ['discoveredAttack', 'pin', 'skewer', 'deflection'],
       pillar: 'CAL',
@@ -414,8 +415,11 @@ export function findWeaknesses(r: Report): Weakness[] {
     const worst = r.openings.filter((o) => o.games >= 2).sort((a, b) => a.score - b.score)[0]
     out.push({
       id: 'opening',
-      label: 'Apertura',
-      detail: `Precisión en la apertura ${Math.round(op.accuracy)} %${worst ? `; tu peor apertura: ${worst.label} (${Math.round(worst.score * 100)} % de puntos)` : ''}.`,
+      label: t('Apertura'),
+      detail:
+        t('Precisión en la apertura {pct} %', { pct: Math.round(op.accuracy) }) +
+        (worst ? t('; tu peor apertura: {name} ({pct} % de puntos)', { name: worst.label, pct: Math.round(worst.score * 100) }) : '') +
+        '.',
       severity: Math.min(1, Math.max(0, (88 - op.accuracy) / 20) + op.errorRate / 4),
       themes: ['opening'],
       pillar: 'EST',
@@ -424,8 +428,8 @@ export function findWeaknesses(r: Report): Weakness[] {
   if (eg.moves >= MIN.phaseMoves && eg.accuracy < mg.accuracy - 3) {
     out.push({
       id: 'endgame',
-      label: 'Finales',
-      detail: `Precisión en finales ${Math.round(eg.accuracy)} % frente a ${Math.round(mg.accuracy)} % en el medio juego.`,
+      label: t('Finales'),
+      detail: t('Precisión en finales {eg} % frente a {mg} % en el medio juego.', { eg: Math.round(eg.accuracy), mg: Math.round(mg.accuracy) }),
       severity: Math.min(1, (mg.accuracy - eg.accuracy) / 15),
       themes: ['endgame', 'rookEndgame', 'pawnEndgame'],
       pillar: 'FIN',
@@ -434,8 +438,8 @@ export function findWeaknesses(r: Report): Weakness[] {
   if (r.conversion.chances >= MIN.conversion && r.conversion.won / r.conversion.chances < 0.8) {
     out.push({
       id: 'conversion',
-      label: 'Aprovechar la ventaja',
-      detail: `Ganaste ${Math.round(r.conversion.won)} de ${r.conversion.chances} partidas en las que ibas claramente mejor.`,
+      label: t('Aprovechar la ventaja'),
+      detail: t('Ganaste {won} de {n} partidas en las que ibas claramente mejor.', { won: Math.round(r.conversion.won), n: r.conversion.chances }),
       severity: Math.min(1, (0.9 - r.conversion.won / r.conversion.chances) * 1.5),
       themes: ['advantage', 'crushing'],
       pillar: 'MED',
@@ -444,8 +448,8 @@ export function findWeaknesses(r: Report): Weakness[] {
   if (r.defense.chances >= MIN.situations && r.defense.saved / r.defense.chances < 0.15) {
     out.push({
       id: 'defense',
-      label: 'Defensa en posiciones malas',
-      detail: `Salvaste ${r.defense.saved} de ${r.defense.chances} partidas en las que ibas claramente peor.`,
+      label: t('Defensa en posiciones malas'),
+      detail: t('Salvaste {saved} de {n} partidas en las que ibas claramente peor.', { saved: r.defense.saved, n: r.defense.chances }),
       severity: 0.35,
       themes: ['defensiveMove', 'equality'],
       pillar: 'CAL',
@@ -456,8 +460,11 @@ export function findWeaknesses(r: Report): Weakness[] {
     const share = tt.errors ? Math.round((100 * tt.errorsInTrouble) / tt.errors) : 0
     out.push({
       id: 'time',
-      label: 'Apuros de tiempo',
-      detail: `Te quedas sin tiempo en ${tt.games} de ${tt.withClock} partidas${tt.lostOnTime ? `, pierdes ${tt.lostOnTime} por tiempo` : ''}; ${share} % de tus errores llegan con poco reloj.`,
+      label: t('Apuros de tiempo'),
+      detail:
+        t('Te quedas sin tiempo en {games} de {clock} partidas', { games: tt.games, clock: tt.withClock }) +
+        (tt.lostOnTime ? t(', pierdes {n} por tiempo', { n: tt.lostOnTime }) : '') +
+        t('; {pct} % de tus errores llegan con poco reloj.', { pct: share }),
       severity: Math.min(1, tt.games / tt.withClock + tt.lostOnTime / tt.withClock),
       themes: ['short', 'oneMove'],
       pillar: 'ANA',

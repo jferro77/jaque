@@ -3,7 +3,7 @@ import { Chess } from 'chess.js'
 import Board from '../board/Board'
 import { playUci, uciLineToSan } from '../../lib/chess'
 import { db, dueCards, gradeCard, type MistakePuzzle } from '../../lib/db'
-import { sanToSpanish } from '../../lib/openings'
+import { localSan } from '../../lib/openings'
 import { acceptableAlternative, CLASS_INFO, type Score } from '../../lib/review'
 import { gradeFromResult, Rating } from '../../lib/srs'
 import { getEngine } from '../engine/engine'
@@ -11,6 +11,7 @@ import MoveBadge from './MoveBadge'
 import { XP } from '../../lib/xp'
 import { award } from '../gamification/store'
 import Notice from '../../ui/Notice'
+import { t } from '../../i18n'
 
 type Status = 'loading' | 'play' | 'checking' | 'solved' | 'failed' | 'empty' | 'missing' | 'error'
 
@@ -102,7 +103,7 @@ export default function MistakeTrainer({
     let ok = uci === p.best || after.isCheckmate()
     if (!ok && uci !== p.played) {
       setStatus('checking')
-      setMsg('Comprobando con el motor…')
+      setMsg(t('Comprobando con el motor…'))
       const engine = getEngine()
       const best = await engine.lines(p.fen, 12, 1)
       const alt = await engine.lines(after.fen(), 12, 1)
@@ -112,11 +113,11 @@ export default function MistakeTrainer({
     setLastMove(uci)
     if (ok) {
       setStatus('solved')
-      setMsg(uci === p.best ? '¡Correcto! Esa es la mejor jugada.' : '¡Bien! Es tan buena como la del motor.')
+      setMsg(uci === p.best ? t('¡Correcto! Esa es la mejor jugada.') : t('¡Bien! Es tan buena como la del motor.'))
       finish(true)
     } else {
       setStatus('failed')
-      setMsg(uci === p.played ? 'Es lo que jugaste en la partida: sigue siendo un error.' : 'No es suficiente. Mira la solución.')
+      setMsg(uci === p.played ? t('Es lo que jugaste en la partida: sigue siendo un error.') : t('No es suficiente. Mira la solución.'))
       finish(false)
     }
     setTick((t) => t + 1)
@@ -130,30 +131,30 @@ export default function MistakeTrainer({
 
   if (status === 'missing')
     return (
-      <Notice title="Esta partida ya no está en este dispositivo" icon="games" actions={[{ label: 'Ir a Partidas', onClick: onGames, primary: true }]}>
-        Puede que la borraras o que el enlace sea de otro dispositivo.
+      <Notice title={t('Esta partida ya no está en este dispositivo')} icon="games" actions={[{ label: t('Ir a Partidas'), onClick: onGames, primary: true }]}>
+        {t('Puede que la borraras o que el enlace sea de otro dispositivo.')}
       </Notice>
     )
   if (status === 'error')
-    return <Notice title="No se pudieron cargar tus errores" actions={[{ label: 'Reintentar', onClick: reload, primary: true }]} />
+    return <Notice title={t('No se pudieron cargar tus errores')} actions={[{ label: t('Reintentar'), onClick: reload, primary: true }]} />
   if (status === 'empty' || (!p && status !== 'loading'))
     return (
       <p className="card text-gray-300">
-        {gameId ? 'Esta partida no tiene errores graves ni oportunidades perdidas tuyas.' : 'No tienes errores pendientes de repaso. ¡Buen trabajo!'}
+        {gameId ? t('Esta partida no tiene errores graves ni oportunidades perdidas tuyas.') : t('No tienes errores pendientes de repaso. ¡Buen trabajo!')}
       </p>
     )
-  if (!p) return <p className="text-gray-400">Cargando…</p>
+  if (!p) return <p className="text-gray-400">{t(t('Cargando…'))}</p>
 
   const done = status === 'solved' || status === 'failed'
   let solution = ''
   try {
-    solution = uciLineToSan(p.fen, p.bestPv.slice(0, 5)).map(sanToSpanish).join(' ')
+    solution = uciLineToSan(p.fen, p.bestPv.slice(0, 5)).map(localSan).join(' ')
   } catch {
     solution = ''
   }
   const played = (() => {
     try {
-      return sanToSpanish(uciLineToSan(p.fen, [p.played])[0])
+      return localSan(uciLineToSan(p.fen, [p.played])[0])
     } catch {
       return p.played
     }
@@ -174,35 +175,35 @@ export default function MistakeTrainer({
       <div className="space-y-3">
         <div className="card">
           <p className="flex items-center gap-2 font-semibold">
-            <MoveBadge cls={p.cls} /> {CLASS_INFO[p.cls].name} en tu partida
+            <MoveBadge cls={p.cls} /> {t('{cls} en tu partida', { cls: CLASS_INFO[p.cls].name })}
           </p>
           <p className="mt-1 text-gray-200">
-            Juegan las {p.color === 'white' ? 'blancas' : 'negras'}. En la partida jugaste <b>{played}</b>. Encuentra una jugada mejor.
+            {p.color === 'white' ? t('Juegan las blancas.') : t('Juegan las negras.')} {t('En la partida jugaste')} <b>{played}</b>{t('. Encuentra una jugada mejor.')}
           </p>
           {msg && <p className={`mt-2 ${status === 'solved' ? 'text-green-400' : status === 'failed' ? 'text-red-300' : 'text-gray-300'}`}>{msg}</p>}
-          {done && solution && <p className="mt-1 font-mono text-sm text-green-300">Mejor línea: {solution}</p>}
+          {done && solution && <p className="mt-1 font-mono text-sm text-green-300">{t('Mejor línea:')} {solution}</p>}
         </div>
-        <p className="text-sm text-gray-400">{queue.length} en esta sesión</p>
+        <p className="text-sm text-gray-400">{t('{n} en esta sesión', { n: queue.length })}</p>
         <div className="flex flex-wrap gap-2">
           {status === 'play' && (
             <>
-              <button className="btn" onClick={() => setHint(true)}>Pista</button>
+              <button className="btn" onClick={() => setHint(true)}>{t('Pista')}</button>
               <button
                 className="btn"
                 onClick={() => {
                   setStatus('failed')
-                  setMsg('Esta era la solución:')
+                  setMsg(t('Esta era la solución:'))
                   finish(false, true)
                 }}
               >
-                Ver solución
+                {t('Ver solución')}
               </button>
             </>
           )}
           {done && (
             <>
-              <button className="btn btn-primary" onClick={next}>Siguiente</button>
-              <button className="btn" onClick={() => onOpenGame(p.gameId, p.ply)}>Ver en la partida</button>
+              <button className="btn btn-primary" onClick={next}>{t('Siguiente')}</button>
+              <button className="btn" onClick={() => onOpenGame(p.gameId, p.ply)}>{t('Ver en la partida')}</button>
             </>
           )}
         </div>

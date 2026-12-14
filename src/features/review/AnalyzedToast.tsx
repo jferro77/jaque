@@ -5,6 +5,7 @@ import Icon from '../../ui/Icon'
 import { permissionState, showNotification } from '../gamification/notify'
 import { announceAchievements } from '../gamification/store'
 import { ANALYZED_EVENT } from './analysisQueue'
+import { t } from '../../i18n'
 
 interface Done {
   ids: string[]
@@ -36,9 +37,9 @@ export default function AnalyzedToast({ onOpen }: { onOpen: (gameId?: string) =>
       if (!scored.length) return
       const best = scored.reduce((a, b) => (b.s.accuracy > a.s.accuracy ? b : a))
       const one = scored.length === 1
-      const text = one ? `Partida analizada: vs ${opponentOf(best.g).name}` : `${scored.length} partidas analizadas`
+      const text = one ? t('Partida analizada: vs {name}', { name: opponentOf(best.g).name }) : t('{n} partidas analizadas', { n: scored.length })
       const brill = scored.reduce((a, x) => a + x.s.counts.brilliant, 0)
-      const sub = `${one ? 'Tu precisión' : 'La mejor'}: ${best.s.accuracy.toFixed(0)} %${brill ? ` · ${brill} ${brill === 1 ? 'brillante' : 'brillantes'}` : ''}`
+      const sub = `${one ? t('Tu precisión') : t('La mejor')}: ${best.s.accuracy.toFixed(0)} %${brill ? ` · ${brill} ${brill === 1 ? t('brillante') : t('brillantes')}` : ''}`
       setDone({ ids: scored.map((x) => x.g.id), text, sub })
       window.clearTimeout(hide.current)
       hide.current = window.setTimeout(() => setDone(null), 9000)
@@ -80,9 +81,9 @@ export default function AnalyzedToast({ onOpen }: { onOpen: (gameId?: string) =>
           setDone(null)
         }}
       >
-        Ver
+        {t('Ver')}
       </button>
-      <button className="btn btn-ghost min-h-9 px-2" aria-label="Cerrar aviso" onClick={() => setDone(null)}>
+      <button className="btn btn-ghost min-h-9 px-2" aria-label={t('Cerrar aviso')} onClick={() => setDone(null)}>
         <Icon name="close" size={16} />
       </button>
     </div>

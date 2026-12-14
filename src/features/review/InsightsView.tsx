@@ -3,11 +3,12 @@ import curriculum from '../../content/curriculum.json'
 import { LESSONS } from '../../content/lessons'
 import { PILLAR_NAMES, SKILL_NAMES, THEME_LABELS, type Bucket, type Report, type SkillId } from '../../lib/insights'
 import { decimal, percent } from '../../lib/format'
-import { sanToSpanish } from '../../lib/openings'
+import { localSan } from '../../lib/openings'
 import { themeName } from '../../lib/puzzles'
 import { PHASE_NAMES } from '../../lib/review'
 import { RELIABLE_GAMES } from '../../lib/plan'
 import MoveBadge from './MoveBadge'
+import { t } from '../../i18n'
 
 export interface InsightsNav {
   onOpenGame: (gameId: string, ply?: number) => void
@@ -21,24 +22,24 @@ const available = new Set(LESSONS.map((l) => l.id))
 
 /** Informe "en qué fallas": radar de habilidades, debilidades, fases, temas, aperturas, tiempo, evolución y récords. */
 export default function InsightsView({ report: r, level, nav }: { report: Report; level: number; nav: InsightsNav }) {
-  if (!r.games) return <p className="card text-gray-300">Analiza algunas partidas para ver tu informe.</p>
+  if (!r.games) return <p className="card text-gray-300">{t('Analiza algunas partidas para ver tu informe.')}</p>
   return (
     <div className="space-y-4">
       {r.games < RELIABLE_GAMES && (
         <p className="rounded-[14px] bg-[#ffd25c]/15 p-3 text-sm text-gray-100" data-testid="report-tentative">
-          <span className="font-bold">Orientativo ({r.games} {r.games === 1 ? 'partida' : 'partidas'}).</span> Con pocas partidas
-          solo mostramos lo que se repite; a partir de {RELIABLE_GAMES} analizadas el informe es fiable.
+          <span className="font-bold">{r.games === 1 ? t('Orientativo (1 partida).') : t('Orientativo ({n} partidas).', { n: r.games })}</span>{' '}
+          {t('Con pocas partidas solo mostramos lo que se repite; a partir de {n} analizadas el informe es fiable.', { n: RELIABLE_GAMES })}
         </p>
       )}
       <div className="grid gap-4 md:grid-cols-[320px_1fr]">
-        <Card title="Tus habilidades">
+        <Card title={t('Tus habilidades')}>
           <Radar skills={r.skills} />
           <p className="mt-1 text-center text-xs text-gray-400">
-            {r.games} partidas · precisión media {percent(r.accuracy)} · {pct(r.score)} de los puntos
+            {t('{n} partidas · precisión media {acc} · {pct} de los puntos', { n: r.games, acc: percent(r.accuracy), pct: pct(r.score) })}
           </p>
         </Card>
-        <Card title="En qué fallas">
-          {r.weaknesses.length === 0 && <p className="text-gray-300">No vemos debilidades claras todavía. Analiza más partidas.</p>}
+        <Card title={t('En qué fallas')}>
+          {r.weaknesses.length === 0 && <p className="text-gray-300">{t('No vemos debilidades claras todavía. Analiza más partidas.')}</p>}
           <ul className="space-y-3">
             {r.weaknesses.map((w) => {
               const lesson =
@@ -55,18 +56,18 @@ export default function InsightsView({ report: r, level, nav }: { report: Report
                   </div>
                   <p className="text-sm text-gray-300">{w.detail}</p>
                   <div className="mt-1 flex flex-wrap gap-2">
-                    {w.themes.slice(0, 2).map((t) => (
-                      <button key={t} className="btn text-sm" onClick={() => nav.onPractice(t)}>
-                        Puzzles: {themeName(t).toLowerCase()}
+                    {w.themes.slice(0, 2).map((th) => (
+                      <button key={th} className="btn text-sm" onClick={() => nav.onPractice(th)}>
+                        {t('Puzzles: {theme}', { theme: themeName(th).toLowerCase() })}
                       </button>
                     ))}
                     {lesson &&
                       (available.has(lesson.id) ? (
                         <button className="btn text-sm" onClick={() => nav.onLesson(lesson.id)}>
-                          Lección: {lesson.title}
+                          {t('Lección: {title}', { title: lesson.title })}
                         </button>
                       ) : (
-                        <span className="self-center text-xs text-gray-400">Lección {lesson.id} «{lesson.title}» (próximamente)</span>
+                        <span className="self-center text-xs text-gray-400">{t('Lección {id} «{title}» (próximamente)', { id: lesson.id, title: lesson.title })}</span>
                       ))}
                   </div>
                 </li>
@@ -74,20 +75,20 @@ export default function InsightsView({ report: r, level, nav }: { report: Report
             })}
           </ul>
           <button className="btn btn-primary mt-3" onClick={nav.onRetry}>
-            Entrenar con mis errores
+            {t('Entrenar con mis errores')}
           </button>
         </Card>
       </div>
 
       <div className="grid gap-4 md:grid-cols-2">
-        <Card title="Por fase">
+        <Card title={t('Por fase')}>
           <table className="w-full text-sm">
             <thead className="text-gray-400">
               <tr>
-                <th className="text-left">Fase</th>
-                <th>Jugadas</th>
-                <th>Precisión</th>
-                <th>Errores / 10 jugadas</th>
+                <th className="text-left">{t('Fase')}</th>
+                <th>{t('Jugadas')}</th>
+                <th>{t('Precisión')}</th>
+                <th>{t('Errores / 10 jugadas')}</th>
               </tr>
             </thead>
             <tbody>
@@ -102,16 +103,16 @@ export default function InsightsView({ report: r, level, nav }: { report: Report
             </tbody>
           </table>
         </Card>
-        <Card title="Por tema táctico">
+        <Card title={t('Por tema táctico')}>
           {r.themes.length === 0 ? (
-            <p className="text-gray-300">Sin errores tácticos detectados.</p>
+            <p className="text-gray-300">{t('Sin errores tácticos detectados.')}</p>
           ) : (
             <table className="w-full text-sm">
               <thead className="text-gray-400">
                 <tr>
-                  <th className="text-left">Tema</th>
-                  <th>Permitidos</th>
-                  <th>No vistos</th>
+                  <th className="text-left">{t('Tema')}</th>
+                  <th>{t('Permitidos')}</th>
+                  <th>{t('No vistos')}</th>
                 </tr>
               </thead>
               <tbody>
@@ -128,64 +129,65 @@ export default function InsightsView({ report: r, level, nav }: { report: Report
             </table>
           )}
         </Card>
-        <Card title="Por apertura">
+        <Card title={t('Por apertura')}>
           <Buckets rows={r.openings.slice(0, 8)} />
         </Card>
-        <Card title="Por ritmo y reloj">
+        <Card title={t('Por ritmo y reloj')}>
           <Buckets rows={r.speeds} />
           <p className="mt-2 text-sm text-gray-300">
             {r.timeTrouble.withClock
-              ? `Apuros de tiempo en ${r.timeTrouble.games} de ${r.timeTrouble.withClock} partidas con reloj; ${r.timeTrouble.errorsInTrouble} de ${r.timeTrouble.errors} errores llegaron con poco tiempo${r.timeTrouble.lostOnTime ? `; ${r.timeTrouble.lostOnTime} derrotas por tiempo` : ''}.`
-              : 'Sin datos de reloj (reimporta las partidas para obtenerlos).'}
+              ? t('Apuros de tiempo en {games} de {clock} partidas con reloj; {inTrouble} de {errors} errores llegaron con poco tiempo', { games: r.timeTrouble.games, clock: r.timeTrouble.withClock, inTrouble: r.timeTrouble.errorsInTrouble, errors: r.timeTrouble.errors }) +
+  (r.timeTrouble.lostOnTime ? t('; {n} derrotas por tiempo', { n: r.timeTrouble.lostOnTime }) : '') + '.'
+              : t('Sin datos de reloj (reimporta las partidas para obtenerlos).')}
           </p>
         </Card>
-        <Card title="Ventajas y defensa">
+        <Card title={t('Ventajas y defensa')}>
           <p className="text-sm text-gray-200">
-            Aprovechar ventaja:{' '}
-            {r.conversion.chances ? `${Math.round(r.conversion.won)} de ${r.conversion.chances} partidas ganadas yendo claramente mejor.` : 'sin datos.'}
+            {t('Aprovechar ventaja:')}{' '}
+            {r.conversion.chances ? t('{won} de {n} partidas ganadas yendo claramente mejor.', { won: Math.round(r.conversion.won), n: r.conversion.chances }) : t('sin datos.')}
           </p>
           <p className="text-sm text-gray-200">
-            Recursos defensivos:{' '}
-            {r.defense.chances ? `salvaste ${r.defense.saved} de ${r.defense.chances} partidas que ibas perdiendo.` : 'sin datos.'}
+            {t('Recursos defensivos:')}{' '}
+            {r.defense.chances ? t('salvaste {saved} de {n} partidas que ibas perdiendo.', { saved: r.defense.saved, n: r.defense.chances }) : t('sin datos.')}
           </p>
         </Card>
-        <Card title="Por hora del día">
+        <Card title={t('Por hora del día')}>
           <Buckets rows={r.hours} />
         </Card>
       </div>
 
-      <Card title="Evolución">
+      <Card title={t('Evolución')}>
         <Trend points={r.trend} />
         {r.improved.length > 0 && (
           <p className="mt-2 text-sm text-green-300">
-            Has mejorado en: {r.improved.map((i) => i.label.toLowerCase()).join(', ')}.
+            {t('Has mejorado en: {list}.', { list: r.improved.map((i) => i.label.toLowerCase()).join(', ') })}
           </p>
         )}
       </Card>
 
       <div className="grid gap-4 md:grid-cols-2">
-        <Card title="Récords">
+        <Card title={t('Récords')}>
           <ul className="space-y-1 text-sm">
             {r.records.bestAccuracy && (
-              <Rec label="Tu mejor partida (precisión)" value={percent(r.records.bestAccuracy.accuracy)} onClick={() => nav.onOpenGame(r.records.bestAccuracy!.gameId)} />
+              <Rec label={t('Tu mejor partida (precisión)')} value={percent(r.records.bestAccuracy.accuracy)} onClick={() => nav.onOpenGame(r.records.bestAccuracy!.gameId)} />
             )}
             {r.records.mostBrilliants && (
-              <Rec label="Más brillantes en una partida" value={String(r.records.mostBrilliants.count)} onClick={() => nav.onOpenGame(r.records.mostBrilliants!.gameId)} />
+              <Rec label={t('Más brillantes en una partida')} value={String(r.records.mostBrilliants.count)} onClick={() => nav.onOpenGame(r.records.mostBrilliants!.gameId)} />
             )}
             {r.records.bestWinVs && (
-              <Rec label="Victoria contra el rival más fuerte" value={String(r.records.bestWinVs.rating)} onClick={() => nav.onOpenGame(r.records.bestWinVs!.gameId)} />
+              <Rec label={t('Victoria contra el rival más fuerte')} value={String(r.records.bestWinVs.rating)} onClick={() => nav.onOpenGame(r.records.bestWinVs!.gameId)} />
             )}
             {r.records.longestWin && (
-              <Rec label="Victoria más larga" value={`${r.records.longestWin.moves} jugadas`} onClick={() => nav.onOpenGame(r.records.longestWin!.gameId)} />
+              <Rec label={t('Victoria más larga')} value={t('{n} jugadas', { n: r.records.longestWin.moves })} onClick={() => nav.onOpenGame(r.records.longestWin!.gameId)} />
             )}
             {r.records.cleanest && (
-              <Rec label="Partida más limpia (30+ jugadas)" value={`${r.records.cleanest.errors} fallos`} onClick={() => nav.onOpenGame(r.records.cleanest!.gameId)} />
+              <Rec label={t('Partida más limpia (30+ jugadas)')} value={t('{n} fallos', { n: r.records.cleanest.errors })} onClick={() => nav.onOpenGame(r.records.cleanest!.gameId)} />
             )}
           </ul>
         </Card>
-        <Card title={`Tus brillantes (${r.brilliants.length})`}>
+        <Card title={t('Tus brillantes ({n})', { n: r.brilliants.length })}>
           {r.brilliants.length === 0 ? (
-            <p className="text-sm text-gray-300">Aún no tienes jugadas brillantes. Un sacrificio correcto aparecerá aquí.</p>
+            <p className="text-sm text-gray-300">{t('Aún no tienes jugadas brillantes. Un sacrificio correcto aparecerá aquí.')}</p>
           ) : (
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
               {r.brilliants
@@ -197,7 +199,7 @@ export default function InsightsView({ report: r, level, nav }: { report: Report
                       <Board fen={b.fenBefore} orientation={b.color === 'w' ? 'white' : 'black'} arrows={[b.uci]} />
                     </div>
                     <p className="mt-1 flex items-center gap-1 text-xs">
-                      <MoveBadge cls="brilliant" size={14} /> {sanToSpanish(b.san)} vs {b.opponent}
+                      <MoveBadge cls="brilliant" size={14} /> {localSan(b.san)} vs {b.opponent}
                     </p>
                   </button>
                 ))}
@@ -230,15 +232,15 @@ function Rec({ label, value, onClick }: { label: string; value: string; onClick:
 }
 
 function Buckets({ rows }: { rows: Bucket[] }) {
-  if (!rows.length) return <p className="text-sm text-gray-300">Sin datos.</p>
+  if (!rows.length) return <p className="text-sm text-gray-300">{t('Sin datos.')}</p>
   return (
     <table className="w-full text-sm">
       <thead className="text-gray-400">
         <tr>
           <th className="text-left" />
-          <th>Partidas</th>
-          <th>Puntos</th>
-          <th>Precisión</th>
+          <th>{t('Partidas')}</th>
+          <th>{t('Puntos')}</th>
+          <th>{t('Precisión')}</th>
         </tr>
       </thead>
       <tbody>
@@ -268,7 +270,7 @@ function Radar({ skills }: { skills: Record<SkillId, number | null> }) {
   }
   const poly = AXES.map((k, i) => pt(i, (skills[k] ?? 0) / 100).join(',')).join(' ')
   return (
-    <svg viewBox="0 0 300 300" className="mx-auto w-full max-w-72" role="img" aria-label="Radar de habilidades">
+    <svg viewBox="0 0 300 300" className="mx-auto w-full max-w-72" role="img" aria-label={t('Radar de habilidades')}>
       {[0.25, 0.5, 0.75, 1].map((f) => (
         <polygon key={f} points={AXES.map((_, i) => pt(i, f).join(',')).join(' ')} fill="none" stroke="#4b5563" />
       ))}
@@ -292,7 +294,7 @@ function Radar({ skills }: { skills: Record<SkillId, number | null> }) {
 }
 
 function Trend({ points }: { points: Report['trend'] }) {
-  if (points.length < 2) return <p className="text-sm text-gray-300">Hacen falta al menos dos partidas.</p>
+  if (points.length < 2) return <p className="text-sm text-gray-300">{t('Hacen falta al menos dos partidas.')}</p>
   const W = 600
   const H = 120
   const x = (i: number) => (i / (points.length - 1)) * W
@@ -308,12 +310,12 @@ function Trend({ points }: { points: Report['trend'] }) {
     : ''
   return (
     <div>
-      <svg viewBox={`0 0 ${W} ${H}`} className="h-32 w-full rounded-lg bg-gray-700" preserveAspectRatio="none" role="img" aria-label="Evolución de la precisión y el rating">
+      <svg viewBox={`0 0 ${W} ${H}`} className="h-32 w-full rounded-lg bg-gray-700" preserveAspectRatio="none" role="img" aria-label={t('Evolución de la precisión y el rating')}>
         <polyline points={acc} fill="none" stroke="#60a5fa" strokeWidth="2" vectorEffect="non-scaling-stroke" />
         {rating && <polyline points={rating} fill="none" stroke="#fbbf24" strokeWidth="2" vectorEffect="non-scaling-stroke" />}
       </svg>
       <p className="mt-1 text-xs text-gray-400">
-        <span className="text-blue-400">━</span> precisión por partida · <span className="text-amber-400">━</span> rating
+        <span className="text-blue-400">━</span> {t('precisión por partida ·')} <span className="text-amber-400">━</span> rating
         {rs.length ? ` (${Math.min(...rs)}–${Math.max(...rs)})` : ''}
       </p>
     </div>

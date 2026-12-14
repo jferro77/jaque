@@ -14,6 +14,7 @@ import Notice from '../../ui/Notice'
 import { award } from '../gamification/store'
 import { XP } from '../../lib/xp'
 import { seedPuzzleRatingIfNew } from '../plan/level'
+import { t } from '../../i18n'
 
 type Status = 'loading' | 'play' | 'solved' | 'failed' | 'empty' | 'error'
 type Mode = 'rated' | 'review'
@@ -197,7 +198,7 @@ export default function PuzzleTrainer({ initialTheme = '', initialMode = 'rated'
     if (!run || status !== 'play') return
     const verdict = checkPuzzleMove(run.puzzle, run.ply, uci, run.fen)
     if (verdict === 'wrong') {
-      setMessage('No es la jugada. Inténtalo otra vez.')
+      setMessage(t('No es la jugada. Inténtalo otra vez.'))
       setWrongMove({ fen: run.fen, wrong: uci, correct: run.puzzle.moves.slice(run.ply) })
       if (!failed) {
         setFailed(true)
@@ -215,15 +216,15 @@ export default function PuzzleTrainer({ initialTheme = '', initialMode = 'rated'
       setStatus(failed ? 'failed' : 'solved')
       setMessage(
         failed
-          ? 'Resuelto, pero con un error: irá a tu repaso.'
+          ? t('Resuelto, pero con un error: irá a tu repaso.')
           : usedHint.current && mode === 'rated'
-            ? 'Resuelto con pista: cuenta como fallo e irá a tu repaso.'
-            : '¡Correcto!',
+            ? t('Resuelto con pista: cuenta como fallo e irá a tu repaso.')
+            : t('¡Correcto!'),
       )
       if (!failed) finish(true)
       return
     }
-    setMessage('¡Bien! Sigue…')
+    setMessage(t('¡Bien! Sigue…'))
     setWrongMove(null)
     setRun(afterUser)
     const reply = run.puzzle.moves[run.ply + 1]
@@ -238,7 +239,7 @@ export default function PuzzleTrainer({ initialTheme = '', initialMode = 'rated'
     if (!failed) finish(false, true)
     setFailed(true)
     setStatus('failed')
-    setMessage(`Solución: ${solutionText(run.puzzle, run.ply)}`)
+    setMessage(t('Solución: {moves}', { moves: solutionText(run.puzzle, run.ply) }))
     const chess = new Chess(run.fen)
     const rest = run.puzzle.moves.slice(run.ply)
     rest.forEach((m, i) =>
@@ -271,7 +272,7 @@ export default function PuzzleTrainer({ initialTheme = '', initialMode = 'rated'
               title={PUZZLES_LOAD_ERROR}
               actions={[
                 {
-                  label: 'Reintentar',
+                  label: t('Reintentar'),
                   primary: true,
                   onClick: () => {
                     loadThemes()
@@ -280,16 +281,16 @@ export default function PuzzleTrainer({ initialTheme = '', initialMode = 'rated'
                 },
               ]}
             >
-              Comprueba la conexión e inténtalo de nuevo.
+              {t('Comprueba la conexión e inténtalo de nuevo.')}
             </Notice>
           </div>
         ) : (
           <div className="flex aspect-square w-full items-center justify-center rounded-[14px] bg-gray-800 text-gray-400">
             {status === 'empty'
               ? mode === 'review'
-                ? 'No tienes puzzles pendientes de repaso.'
-                : 'No quedan puzzles de este tema.'
-              : 'Cargando…'}
+                ? t('No tienes puzzles pendientes de repaso.')
+                : t('No quedan puzzles de este tema.')
+              : t('Cargando…')}
           </div>
         )}
       </div>
@@ -297,7 +298,7 @@ export default function PuzzleTrainer({ initialTheme = '', initialMode = 'rated'
       <div className="space-y-4">
         {unknownTheme && (
           <p role="status" className="rounded-[14px] bg-coral-soft p-3 text-sm font-semibold text-gray-100">
-            No hay ningún tema «{unknownTheme}». Te enseñamos puzzles de <strong>Mezcla</strong>; elige otro tema abajo.
+            {t('No hay ningún tema «{theme}». Te enseñamos puzzles de', { theme: unknownTheme })} <strong>{t('Mezcla')}</strong>{t('; elige otro tema abajo.')}
           </p>
         )}
         {run && (
@@ -307,12 +308,12 @@ export default function PuzzleTrainer({ initialTheme = '', initialMode = 'rated'
                 <KingChip color={run.userColor} />
               )}
               {status === 'play' || status === 'loading'
-                ? `Juegan las ${run.userColor === 'white' ? 'blancas' : 'negras'}`
-                : `Dificultad ${run.puzzle.rating}`}
+                ? run.userColor === 'white' ? t('Juegan las blancas') : t('Juegan las negras')
+                : t('Dificultad {rating}', { rating: run.puzzle.rating })}
             </p>
             {hint && status === 'play' && (
               <p className="mt-1 font-medium text-brand">
-                Pista: mueve la pieza marcada.{mode === 'rated' && ' Este puzzle ya no suma rating.'}
+                {t('Pista: mueve la pieza marcada.')}{mode === 'rated' && ' ' + t('Este puzzle ya no suma rating.')}
               </p>
             )}
             {message && (
@@ -327,7 +328,7 @@ export default function PuzzleTrainer({ initialTheme = '', initialMode = 'rated'
             )}
             {finished && (
               <p className="mt-1 text-sm text-gray-400">
-                Temas: {visibleThemes(run.puzzle.themes).join(', ')}
+                {t('Temas:')} {visibleThemes(run.puzzle.themes).join(', ')}
               </p>
             )}
           </div>
@@ -341,36 +342,36 @@ export default function PuzzleTrainer({ initialTheme = '', initialMode = 'rated'
                   setHint(true)
                   if (mode === 'rated') setHintCost(true)
                 }}>
-                Pista
+                {t('Pista')}
               </button>
               <button className="btn" onClick={showSolution}>
-                Ver solución
+                {t('Ver solución')}
               </button>
             </>
           )}
           {finished && (
             <>
               <button className="btn btn-primary" onClick={next}>
-                Siguiente
+                {t('Siguiente')}
               </button>
               <button className="btn" onClick={() => setAnalyse(!analyse)}>
-                {analyse ? 'Ocultar análisis' : 'Analizar'}
+                {analyse ? t('Ocultar análisis') : t('Analizar')}
               </button>
             </>
           )}
           {status === 'empty' && (
             <button className="btn" onClick={() => changeMode('rated')}>
-              Volver a entrenar
+              {t('Volver a entrenar')}
             </button>
           )}
         </div>
         <div className="card">
-          <p className="text-sm text-gray-400">Tu rating de puzzles</p>
+          <p className="text-sm text-gray-400">{t('Tu rating de puzzles')}</p>
           <p className="figure text-3xl">
             {rating ? Math.round(rating.rating) : '…'}
             {rating && isProvisional(rating) && (
               <span className="ml-2 inline-block rounded-full border-2 border-dashed border-gray-500 px-2.5 py-0.5 align-middle font-sans text-xs font-bold text-gray-400">
-                provisional
+                {t('provisional')}
               </span>
             )}
             {delta !== null && (
@@ -380,25 +381,25 @@ export default function PuzzleTrainer({ initialTheme = '', initialMode = 'rated'
             )}
           </p>
           <p className="mt-1 text-xs text-gray-400">
-            Escala de puzzles, distinta de tu nivel en partidas.
-            {rating && isProvisional(rating) && ' Se ajusta en los primeros intentos.'}
+            {t('Escala de puzzles, distinta de tu nivel en partidas.')}
+            {rating && isProvisional(rating) && ' ' + t('Se ajusta en los primeros intentos.')}
           </p>
         </div>
 
-        <div className="flex flex-wrap gap-2" role="group" aria-label="Modo">
+        <div className="flex flex-wrap gap-2" role="group" aria-label={t('Modo')}>
           <button className="chip" aria-pressed={mode === 'rated'} onClick={() => changeMode('rated')}>
-            Con rating
+            {t('Con rating')}
           </button>
           <button className="chip" aria-pressed={mode === 'review'} onClick={() => changeMode('review')}>
-            Repaso ({dueCount})
+            {t('Repaso ({n})', { n: dueCount })}
           </button>
         </div>
 
         {mode === 'rated' && (
           <label className="block text-sm">
-            <span className="text-gray-400">Tema</span>
+            <span className="text-gray-400">{t('Tema')}</span>
             <select className="input mt-1 w-full" value={theme} onChange={(e) => changeTheme(e.target.value)}>
-              <option value="">Mezcla</option>
+              <option value="">{t('Mezcla')}</option>
               {groupThemes(themes).map((g) => (
                 <optgroup key={g.name} label={g.name}>
                   {g.themes.map(([t, n]) => (

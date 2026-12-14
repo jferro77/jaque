@@ -19,6 +19,7 @@ import { Chess } from 'chess.js'
 import { assessGuessMove, engineScore, guessUserPositions, MATE_SCORE, unknownThemes, validateLesson } from '../src/lib/lesson.ts'
 import { parseInfo } from '../src/lib/uci.ts'
 import { practiceWarnings, quizLengthStats, quizLengthWarnings } from '../src/lib/lessonRules.ts'
+import { translationErrors } from '../src/lib/lessonI18n.ts'
 import type { Lesson } from '../src/content/schema.ts'
 import { assessRepMove, checkRepertoire, unknownLessons, type RepOption, type UserMove } from '../src/lib/repertoire.ts'
 
@@ -148,9 +149,36 @@ if (files.length) {
     )
   }
 }
+const trFailed = REP_ONLY ? 0 : validateTranslations()
 const repFailed = DO_REPS ? await validateRepertoires() : 0
 engine.terminate()
-process.exit(failed || repFailed ? 1 : 0)
+process.exit(failed || trFailed || repFailed ? 1 : 0)
+
+/**
+ * Traducciones (src/content/lessons-<idioma>/<id>.json, Fase 6d): cada una debe tener su lección española y
+ * coincidir con ella en todo salvo el texto (FEN, jugadas, respuestas, número de opciones…). Como las jugadas
+ * son las mismas, la comprobación con Stockfish de la original vale para la traducción. Devuelve los fallos.
+ */
+function validateTranslations() {
+  const CONTENT = join(ROOT, 'src', 'content')
+  let bad = 0
+  let total = 0
+  for (const d of readdirSync(CONTENT).filter((x) => x.startsWith('lessons-'))) {
+    for (const f of readdirSync(join(CONTENT, d)).filter((x) => x.endsWith('.json') && (!ONLY || x.startsWith(ONLY)))) {
+      total++
+      const tr = JSON.parse(readFileSync(join(CONTENT, d, f), 'utf8')) as Lesson
+      const errs = existsSync(join(DIR, f))
+        ? translationErrors(JSON.parse(readFileSync(join(DIR, f), 'utf8')) as Lesson, tr)
+        : ['no existe la lección original en src/content/lessons/']
+      if (errs.length) {
+        bad++
+        console.error(`✗ ${d}/${f}\n  ${errs.join('\n  ')}`)
+      } else console.log(`✓ ${d}/${f}`)
+    }
+  }
+  if (total) console.log(`${total - bad}/${total} traducciones coinciden con su lección`)
+  return bad
+}
 
 /** Repertorios: comprobaciones puras y, salvo --fast, cada jugada del alumno con el motor. Devuelve los fallos. */
 async function validateRepertoires() {

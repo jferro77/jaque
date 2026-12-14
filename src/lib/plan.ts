@@ -1,5 +1,6 @@
 import { PILLAR_NAMES, type Pillar, type Weakness } from './insights.ts'
 import { themeName } from './puzzles.ts'
+import { t } from '../i18n/index.ts'
 
 /**
  * Plan diario y curso adaptado. El núcleo del curso no cambia: solo el orden y el peso de los pilares,
@@ -75,6 +76,8 @@ export interface CourseItem {
   item: CurriculumItem
   score: number
   reason: string
+  /** Refuerzo: sale de un punto débil de tus partidas (no es solo la siguiente del temario). */
+  weak?: boolean
 }
 
 export type TaskKind = 'mistakes' | 'openings' | 'learnLine' | 'review' | 'lessonReview' | 'lesson' | 'puzzles' | 'analyze' | 'repertoire'
@@ -122,11 +125,11 @@ export function courseOrder(input: PlanInput, limit = 8): CourseItem[] {
       const match = item.themes.map((t) => themeSev.get(t)).find(Boolean)
       const score = w * (1 + 2 * (pillarSev[p] ?? 0)) + (match ? 2 * match.severity : 0) - 0.3 * pos
       const reason = match
-        ? `Trabaja tu debilidad: ${match.label.toLowerCase()}.`
+        ? t('Trabaja tu debilidad: {what}.', { what: match.label.toLowerCase() })
         : pillarSev[p]
-          ? `Refuerza ${PILLAR_NAMES[p].toLowerCase()}, donde fallas en tus partidas.`
-          : `Siguiente lección de ${PILLAR_NAMES[p].toLowerCase()}.`
-      out.push({ item, score, reason })
+          ? t('Refuerza {pillar}, donde fallas en tus partidas.', { pillar: PILLAR_NAMES[p].toLowerCase() })
+          : t('Siguiente lección de {pillar}.', { pillar: PILLAR_NAMES[p].toLowerCase() })
+      out.push({ item, score, reason, weak: !!(match || pillarSev[p]) })
     })
   }
   // Refuerzo del nivel anterior para debilidades graves.
@@ -134,7 +137,7 @@ export function courseOrder(input: PlanInput, limit = 8): CourseItem[] {
     const item = curriculum.find(
       (c) => c.level === level - 1 && !done.has(c.id) && c.themes.some((t) => w.themes.includes(t)) && !out.some((o) => o.item.id === c.id),
     )
-    if (item) out.push({ item, score: 1 + 4 * w.severity, reason: `Repaso de base para ${w.label.toLowerCase()}.` })
+    if (item) out.push({ item, score: 1 + 4 * w.severity, reason: t('Repaso de base para {what}.', { what: w.label.toLowerCase() }), weak: true })
   }
   return out.sort((a, b) => b.score - a.score).slice(0, limit)
 }
@@ -154,29 +157,29 @@ export function dailyPlan(input: PlanInput): DailyPlan {
 
   if (input.due.mistake > 0) {
     const n = Math.min(input.due.mistake, Math.max(2, Math.round(M * 0.3)))
-    take({ kind: 'mistakes', title: n === 1 ? 'Repasa 1 error de tus partidas' : `Repasa ${n} errores de tus partidas`, reason: 'Posiciones reales donde fallaste: lo que más rinde.', minutes: n, count: n })
+    take({ kind: 'mistakes', title: n === 1 ? t('Repasa 1 error de tus partidas') : t('Repasa {n} errores de tus partidas', { n }), reason: t('Posiciones reales donde fallaste: lo que más rinde.'), minutes: n, count: n })
   }
   if (input.due.opening > 0) {
     const n = Math.min(input.due.opening, Math.max(3, Math.round(M * 0.6)))
-    take({ kind: 'openings', title: `Repasa ${n} jugadas de tu repertorio`, reason: 'Toca repasarlas para no olvidarlas.', minutes: Math.ceil(n / 3), count: n })
+    take({ kind: 'openings', title: n === 1 ? t('Repasa 1 jugada de tu repertorio') : t('Repasa {n} jugadas de tu repertorio', { n }), reason: t('Toca repasarlas para no olvidarlas.'), minutes: Math.ceil(n / 3), count: n })
   }
   const dl = input.due.lesson ?? 0
   if (dl > 0) {
     const n = Math.min(dl, Math.max(2, Math.round(M * 0.3)))
     take({
       kind: 'lessonReview',
-      title: n === 1 ? 'Repasa 1 ejercicio de tus lecciones' : `Repasa ${n} ejercicios de tus lecciones`,
-      reason: 'Lo que aprendiste vuelve justo antes de olvidarlo.',
+      title: n === 1 ? t('Repasa 1 ejercicio de tus lecciones') : t('Repasa {n} ejercicios de tus lecciones', { n }),
+      reason: t('Lo que aprendiste vuelve justo antes de olvidarlo.'),
       minutes: Math.max(1, Math.ceil(n / 2)),
       count: n,
     })
   }
   // M-08: en Iniciación el repertorio espera a que haya algo de base (6 lecciones); antes, solo lecciones.
   if (!input.hasRepertoire && (input.level > 1 || input.done.size >= REPERTOIRE_AFTER)) {
-    take({ kind: 'repertoire', title: 'Elige tu repertorio de aperturas', reason: 'Opciones sanas para tu nivel.', minutes: 2 })
+    take({ kind: 'repertoire', title: t('Elige tu repertorio de aperturas'), reason: t('Opciones sanas para tu nivel.'), minutes: 2 })
   } else if (!input.due.opening && (input.unlearnedLines ?? 0) > 0) {
     const n = input.unlearnedLines!
-    take({ kind: 'learnLine', title: 'Aprende 1 línea nueva de tu repertorio', reason: `Te ${n === 1 ? 'queda 1 línea' : `quedan ${n} líneas`} por aprender.`, minutes: 2 })
+    take({ kind: 'learnLine', title: t('Aprende 1 línea nueva de tu repertorio'), reason: n === 1 ? t('Te queda 1 línea por aprender.') : t('Te quedan {n} líneas por aprender.', { n }), minutes: 2 })
   }
   // La lección del día acompaña al foco: primero una de sus temas, luego una de su pilar.
   const ordered = courseOrder(input, Infinity)
@@ -187,19 +190,19 @@ export function dailyPlan(input: PlanInput): DailyPlan {
     const base = input.curriculum
       .filter((c) => c.level < input.level && onTheme(c) && !input.done.has(c.id) && input.available.has(c.id))
       .sort((a, b) => b.level - a.level)[0]
-    if (base) next = { item: base, score: 0, reason: `Repaso de base para ${focus.label.toLowerCase()}.` }
+    if (base) next = { item: base, score: 0, reason: t('Repaso de base para {what}.', { what: focus.label.toLowerCase() }) }
   }
   next ??= ordered.find((c) => c.item.pillar === focus?.pillar) ?? ordered[0]
   if (next) {
     const lessonMin = M >= 10 ? 5 : 3
     if (input.available.has(next.item.id)) {
-      take({ kind: 'lesson', title: `Lección: ${next.item.title}`, reason: next.reason, minutes: lessonMin, lessonId: next.item.id })
+      take({ kind: 'lesson', title: t('Lección: {title}', { title: next.item.title }), reason: next.reason, minutes: lessonMin, lessonId: next.item.id })
     } else if (next.item.themes.length) {
       const n = lessonMin
       take({
         kind: 'puzzles',
         title: `${next.item.title}: ${n} puzzles`,
-        reason: `${next.reason} (lección en preparación; mientras, practica su tema).`,
+        reason: `${next.reason} ${t('(lección en preparación; mientras, practica su tema).')}`,
         minutes: n,
         count: n,
         theme: next.item.themes[0],
@@ -214,8 +217,8 @@ export function dailyPlan(input: PlanInput): DailyPlan {
     const k = total - (input.express ?? []).filter((l) => !input.done.has(l.id)).length + 1
     take({
       kind: 'lesson',
-      title: `Repaso exprés${total ? ` (${k}/${total})` : ''}: ${ex.title}`,
-      reason: `Base del nivel ${input.level - 1} que tu nivel da por sabida.`,
+      title: `${t('Repaso exprés')}${total ? ` (${k}/${total})` : ''}: ${ex.title}`,
+      reason: t('Base del nivel {n} que tu nivel da por sabida.', { n: input.level - 1 }),
       minutes: 3,
       lessonId: ex.id,
     })
@@ -223,11 +226,11 @@ export function dailyPlan(input: PlanInput): DailyPlan {
   // Lección de aperturas de tu repertorio, si queda tiempo tras la del curso.
   const ape = (input.openingLessons ?? []).find((l) => !input.done.has(l.id) && input.available.has(l.id))
   if (ape && left >= 3) {
-    take({ kind: 'lesson', title: `Apertura: ${ape.title}`, reason: 'Ideas, planes y trampas de tu repertorio.', minutes: 3, lessonId: ape.id })
+    take({ kind: 'lesson', title: t('Apertura: {title}', { title: ape.title }), reason: t('Ideas, planes y trampas de tu repertorio.'), minutes: 3, lessonId: ape.id })
   }
   if (input.due.puzzle > 0 && left > 1) {
     const n = Math.min(input.due.puzzle, Math.max(2, Math.round(left / 3)))
-    take({ kind: 'review', title: n === 1 ? 'Repasa 1 puzzle fallado' : `Repasa ${n} puzzles fallados`, reason: 'Para que no se te olvide.', minutes: n, count: n })
+    take({ kind: 'review', title: n === 1 ? t('Repasa 1 puzzle fallado') : t('Repasa {n} puzzles fallados', { n }), reason: t('Para que no se te olvide.'), minutes: n, count: n })
   }
   // Un minuto suelto no merece tarea propia: se suma a la última de puzzles.
   const lastPuzzles = tasks.findLast((t) => t.kind === 'puzzles' || t.kind === 'review')
@@ -242,8 +245,10 @@ export function dailyPlan(input: PlanInput): DailyPlan {
     const n = left
     take({
       kind: 'puzzles',
-      title: `${n} ${n === 1 ? 'puzzle' : 'puzzles'} ${theme ? `de ${themeName(theme).toLowerCase()}` : 'a tu nivel'}`,
-      reason: focus ? `Tu punto débil: ${focus.label.toLowerCase()}.` : 'Táctica variada a tu nivel.',
+      title: theme
+  ? n === 1 ? t('1 puzzle de {theme}', { theme: themeName(theme).toLowerCase() }) : t('{n} puzzles de {theme}', { n, theme: themeName(theme).toLowerCase() })
+  : n === 1 ? t('1 puzzle a tu nivel') : t('{n} puzzles a tu nivel', { n }),
+      reason: focus ? t('Tu punto débil: {what}.', { what: focus.label.toLowerCase() }) : t('Táctica variada a tu nivel.'),
       minutes: n,
       count: n,
       theme,
@@ -253,10 +258,10 @@ export function dailyPlan(input: PlanInput): DailyPlan {
     const n = input.importedGames ?? 0
     tasks.push({
       kind: 'analyze',
-      title: 'Analiza tus partidas',
+      title: t('Analiza tus partidas'),
       reason: n
-        ? `Ya tienes ${n} ${n === 1 ? 'partida' : 'partidas'}: analízalas para personalizar el plan.`
-        : 'Conecta Lichess o Chess.com y analiza tus partidas para personalizar el plan.',
+        ? n === 1 ? t('Ya tienes 1 partida: analízala para personalizar el plan.') : t('Ya tienes {n} partidas: analízalas para personalizar el plan.', { n })
+        : t('Conecta Lichess o Chess.com y analiza tus partidas para personalizar el plan.'),
       minutes: 0,
     })
   }

@@ -1,3 +1,4 @@
+import { t } from '../i18n/index.ts'
 /**
  * Contrarreloj (Puzzle Rush) y Sin fallos (Puzzle Streak): estado puro de una partida.
  * La dificultad sube con cada puzzle; los puzzles de estos modos no cambian el rating.
@@ -21,10 +22,10 @@ export interface RunModeInfo {
 }
 
 export const RUN_MODES: Record<RunMode, RunModeInfo> = {
-  rush3: { id: 'rush3', name: 'Contrarreloj 3 min', description: 'Resuelve todos los que puedas en 3 minutos. Tres fallos y se acaba.', timeMs: 180_000, lives: 3, start: 500, step: 40, skips: 0 },
-  rush5: { id: 'rush5', name: 'Contrarreloj 5 min', description: 'Cinco minutos, dificultad que sube. Tres fallos y se acaba.', timeMs: 300_000, lives: 3, start: 500, step: 35, skips: 0 },
-  survival: { id: 'survival', name: 'Supervivencia', description: 'Sin reloj: sigue hasta tu tercer fallo.', timeMs: null, lives: 3, start: 500, step: 45, skips: 0 },
-  streak: { id: 'streak', name: 'Sin fallos', description: 'Sin reloj y sin errores: un fallo y se acaba. Puedes saltar un puzzle.', timeMs: null, lives: 1, start: 600, step: 50, skips: 1 },
+  rush3: { id: 'rush3', name: t('Contrarreloj 3 min'), description: t('Resuelve todos los que puedas en 3 minutos. Tres fallos y se acaba.'), timeMs: 180_000, lives: 3, start: 500, step: 40, skips: 0 },
+  rush5: { id: 'rush5', name: t('Contrarreloj 5 min'), description: t('Cinco minutos, dificultad que sube. Tres fallos y se acaba.'), timeMs: 300_000, lives: 3, start: 500, step: 35, skips: 0 },
+  survival: { id: 'survival', name: t('Supervivencia'), description: t('Sin reloj: sigue hasta tu tercer fallo.'), timeMs: null, lives: 3, start: 500, step: 45, skips: 0 },
+  streak: { id: 'streak', name: t('Sin fallos'), description: t('Sin reloj y sin errores: un fallo y se acaba. Puedes saltar un puzzle.'), timeMs: null, lives: 1, start: 600, step: 50, skips: 1 },
 }
 
 export const MAX_TARGET = 2600

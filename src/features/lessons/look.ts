@@ -1,3 +1,4 @@
+import { t } from '../../i18n'
 /** Color y dibujo de cada pilar del temario. */
 export const PILLAR_LOOK: Record<string, { emoji: string; grad: string; soft: string }> = {
   TAC: { emoji: '⚔️', grad: 'from-[#ff8a5c] to-[#e0442a]', soft: 'bg-[#ff8a5c]/15' },
@@ -29,11 +30,11 @@ export function chunkText(text: string, max = 150): string[] {
 
 /** Nombre de cada pilar del temario. */
 export const PILLAR_NAMES: Record<string, string> = {
-  TAC: 'Táctica',
-  CAL: 'Cálculo',
-  FIN: 'Finales',
-  EST: 'Estrategia',
-  MED: 'Medio juego',
-  ANA: 'Análisis',
-  APE: 'Aperturas',
+  TAC: t('Táctica'),
+  CAL: t('Cálculo'),
+  FIN: t('Finales'),
+  EST: t('Estrategia'),
+  MED: t('Medio juego'),
+  ANA: t('Análisis'),
+  APE: t('Aperturas'),
 }

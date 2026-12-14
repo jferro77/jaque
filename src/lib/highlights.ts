@@ -1,15 +1,16 @@
 import type { GameReview, MoveReview, PlayerSummary } from './review.ts'
 import type { ImportedGame } from './types.ts'
+import { t } from '../i18n/index.ts'
 
 /** Partidas destacadas de un periodo: mejor precisión, más brillantes, mejor rendimiento, mejor victoria. */
 
 export type Period = 'week' | 'month' | 'year' | 'all'
 
 export const PERIOD_NAMES: Record<Period, string> = {
-  week: 'Semana',
-  month: 'Mes',
-  year: 'Año',
-  all: 'Siempre',
+  week: t('Semana'),
+  month: t('Mes'),
+  year: t('Año'),
+  all: t('Siempre'),
 }
 
 const DAY = 86_400_000
@@ -102,12 +103,12 @@ export function gameMerit(g: ImportedGame, r: GameReview): GameMerit | null {
   const score = Math.round(100 * (0.15 * parts.length + 0.2 * parts.complexity + 0.25 * parts.opponent + 0.25 * parts.critical + 0.15 * parts.result))
 
   const n = mine.length
-  const bits = [`${n} jugadas`]
-  if (comeback) bits.push(out === 'win' ? 'remontaste una posición peor' : 'salvaste una posición peor')
-  else if (critical === 0) bits.push('sin errores en los momentos clave')
-  else if (parts.complexity >= 0.7) bits.push('en una posición muy complicada')
-  else if (out === 'win') bits.push('victoria')
-  const vs = opp ? ` contra un ${opp}` : ''
+  const bits = [t('{n} jugadas', { n })]
+  if (comeback) bits.push(out === 'win' ? t('remontaste una posición peor') : t('salvaste una posición peor'))
+  else if (critical === 0) bits.push(t('sin errores en los momentos clave'))
+  else if (parts.complexity >= 0.7) bits.push(t('en una posición muy complicada'))
+  else if (out === 'win') bits.push(t('victoria'))
+  const vs = opp ? ` ${t('contra un {rating}', { rating: opp })}` : ''
   return { score, why: bits.join(', ') + vs, parts }
 }
 

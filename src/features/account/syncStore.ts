@@ -8,6 +8,8 @@ import { celebrate } from '../../ui/celebrate'
 import { friendlyError } from '../../lib/format'
 import { openedFromAuthRedirect } from '../../lib/supabase'
 import { readJson } from '../../lib/storage'
+import { t } from '../../i18n'
+import { adoptSyncedLang } from '../../i18n/prefs'
 
 /** Estado de cuenta y sincronización compartido por toda la app. */
 export interface SyncState {
@@ -57,9 +59,12 @@ async function doSync() {
   try {
     const r = await sync(supabaseRemote(supabase, user.id))
     set({ status: 'idle', lastSync: new Date().toISOString() })
-    if (r.applied > 0) window.dispatchEvent(new Event(SYNCED_EVENT))
+    if (r.applied > 0) {
+      window.dispatchEvent(new Event(SYNCED_EVENT))
+      void adoptSyncedLang()
+    }
   } catch (e) {
-    set({ status: 'error', error: syncErrorMessage(friendlyError(e, { fallback: 'No se pudo sincronizar. Se reintentará en un momento.' })) })
+    set({ status: 'error', error: syncErrorMessage(friendlyError(e, { fallback: t('No se pudo sincronizar. Se reintentará en un momento.') })) })
   }
 }
 
@@ -86,7 +91,7 @@ export function startSync() {
     listenAuth(supabase)
   }, (e) => {
     console.error('[jaque] No se pudo cargar Supabase:', e)
-    set({ status: 'error', error: 'No se pudo cargar la sincronización. Se reintentará al recargar.' })
+    set({ status: 'error', error: t('No se pudo cargar la sincronización. Se reintentará al recargar.') })
   })
   setInterval(() => document.visibilityState === 'visible' && syncNow(), INTERVAL_MS)
   document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && syncNow())
@@ -124,19 +129,19 @@ function consumeLoginPending(): boolean {
 }
 
 async function welcome(user: User) {
-  const provider = user.app_metadata?.provider === 'google' ? 'Google' : 'Enlace por correo'
+  const provider = user.app_metadata?.provider === 'google' ? 'Google' : t('Enlace por correo')
   const links = await db.links.count()
   celebrate({
-    title: 'Sesión iniciada',
-    subtitle: 'Tu progreso ya está a salvo en la nube.',
+    title: t('Sesión iniciada'),
+    subtitle: t('Tu progreso ya está a salvo en la nube.'),
     icon: 'cloud',
     details: [
-      { label: 'Cuenta', value: user.email ?? '—' },
-      { label: 'Método', value: provider },
-      { label: 'Sincronización', value: 'Activada' },
+      { label: t('Cuenta'), value: user.email ?? '—' },
+      { label: t('Método'), value: provider },
+      { label: t('Sincronización'), value: t('Activada') },
     ],
-    unlocks: ['Copia de seguridad automática de tu progreso', 'El mismo progreso en el móvil y en el ordenador', 'Racha y XP en todos tus dispositivos'],
-    action: links ? undefined : { label: 'Conectar Lichess o Chess.com', view: { name: 'home' } },
+    unlocks: [t('Copia de seguridad automática de tu progreso'), t('El mismo progreso en el móvil y en el ordenador'), t('Racha y XP en todos tus dispositivos')],
+    action: links ? undefined : { label: t('Conectar Lichess o Chess.com'), view: { name: 'home' } },
   })
 }
 

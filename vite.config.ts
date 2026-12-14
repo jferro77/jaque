@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { VitePWA } from 'vite-plugin-pwa'
 import { defineConfig, type Plugin } from 'vite'
-import { readdirSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 /**
@@ -19,12 +19,23 @@ function lessonIndex(): Plugin {
     load(s) {
       if (s !== '\0' + id) return
       this.addWatchFile(dir)
+      const translated = readdirSync(join(dir, '..'))
+        .filter((d) => d.startsWith('lessons-'))
+        .map((d) => d.slice('lessons-'.length))
       const index = readdirSync(dir)
         .filter((f) => f.endsWith('.json'))
         .map((f) => {
           this.addWatchFile(join(dir, f))
           const l = JSON.parse(readFileSync(join(dir, f), 'utf8'))
-          return { id: l.id, title: l.title, level: l.level, pillar: l.pillar, puzzleThemes: l.puzzleThemes }
+          // Títulos traducidos (src/content/lessons-<idioma>/<id>.json, Fase 6d).
+          const titles: Record<string, string> = {}
+          for (const lang of translated) {
+            const tr = join(dir + '-' + lang, f)
+            if (!existsSync(tr)) continue
+            this.addWatchFile(tr)
+            titles[lang] = JSON.parse(readFileSync(tr, 'utf8')).title
+          }
+          return { id: l.id, title: l.title, ...(Object.keys(titles).length && { titles }), level: l.level, pillar: l.pillar, puzzleThemes: l.puzzleThemes }
         })
         .sort((a, b) => a.id.localeCompare(b.id))
       // El resumen no va: solo lo enseña la portada de la lección, que ya tiene la lección completa.

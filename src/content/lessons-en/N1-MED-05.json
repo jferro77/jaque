@@ -1,0 +1,57 @@
+{
+  "id": "N1-MED-05",
+  "title": "Pushing the passed pawn",
+  "level": 1,
+  "pillar": "MED",
+  "summary": "A passed pawn has no enemy pawns to hold it back: every step forward forces your opponent to keep an eye on it.",
+  "objectives": [
+    "Recognize a passed pawn.",
+    "Push it when the enemy king can't catch it.",
+    "Support it with your pieces, above all with a rook behind it."
+  ],
+  "puzzleThemes": ["advancedPawn", "promotion"],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "8/5ppp/5k2/1P6/8/8/5PPP/6K1 w - - 0 1",
+      "text": "A PASSED PAWN is one with no enemy pawn in front of it, on its own file or the files next to it, that could block or capture it. The white pawn on b5 is passed: between it and b8, only a piece can stop it. The further it advances, the more dangerous it gets.",
+      "highlights": ["b5", "b8"]
+    },
+    {
+      "type": "quiz",
+      "objective": 0,
+      "fen": "8/5ppp/5k2/1P6/8/8/5PPP/6K1 w - - 0 1",
+      "text": "Which white pawns are passed in this position?",
+      "options": ["All of them.", "Only the b5 pawn.", "The f2, g2 and h2 pawns."],
+      "answer": 1,
+      "explanation": "The kingside pawns face the black pawns on f7, g7 and h7. The b5 pawn has no black pawn on the b-file or on the neighboring files (a and c).",
+      "why": ["The kingside pawns have black pawns in front that hold them back.", "", "Those have black pawns in front blocking their way."]
+    },
+    {
+      "type": "guess",
+      "objective": 1,
+      "fen": "8/5ppp/5k2/1P6/8/8/5PPP/6K1 w - - 0 1",
+      "text": "You're White. The black king is far away. Push the passed pawn before it arrives!",
+      "solution": ["b6"],
+      "hint": "Remember the rule of the square.",
+      "success": "Well done! With the pawn on b6, the black king can no longer catch it: it will promote.",
+      "failure": "{b6}: the pawn leaves the black king's square and nothing can stop it."
+    },
+    {
+      "type": "explain",
+      "fen": "1r4k1/5ppp/8/1P6/8/8/5PPP/1R4K1 w - - 0 1",
+      "text": "If your opponent has pieces to stop it, support your pawn. The best helper is usually a rook BEHIND the pawn: the further the pawn goes, the more squares the rook controls. The enemy rook in front of the pawn, on the other hand, has less and less room.",
+      "arrows": ["b1b5"],
+      "highlights": ["b5"]
+    },
+    {
+      "type": "quiz",
+      "objective": 2,
+      "text": "Where should you put your rook to support your passed pawn?",
+      "options": ["Behind the pawn, on the same file.", "In front of the pawn, to clear its way.", "On the next file, to protect it."],
+      "answer": 0,
+      "explanation": "From behind, the rook pushes and protects the pawn all the way, and never gets in its path.",
+      "why": ["", "In front, the rook blocks its own pawn's path.", "From another file, the rook doesn't follow the pawn's advance."]
+    }
+  ]
+}

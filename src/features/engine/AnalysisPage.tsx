@@ -6,8 +6,9 @@ import Icon from '../../ui/Icon'
 import { moveToUci, playUci } from '../../lib/chess'
 import { decimal } from '../../lib/format'
 import { navArrow } from '../../lib/keys'
-import { sanToSpanish } from '../../lib/openings'
+import { localSan } from '../../lib/openings'
 import { winProb, type Score } from '../../lib/review'
+import { t } from '../../i18n'
 
 const START = new Chess().fen()
 
@@ -46,7 +47,7 @@ function EvalBar({ score, flip }: { score: Score | null; flip: boolean }) {
     <div
       className={`relative flex w-7 shrink-0 overflow-hidden rounded-lg bg-[#2b2e3b] ring-1 ring-gray-600 ${flip ? 'flex-col' : 'flex-col-reverse'}`}
       role="img"
-      aria-label={score ? `Ventaja de las ${whiteAhead ? 'blancas' : 'negras'}: ${text}` : 'Sin evaluación'}
+      aria-label={score ? (whiteAhead ? t('Ventaja de las blancas: {score}', { score: text }) : t('Ventaja de las negras: {score}', { score: text })) : t('Sin evaluación')}
     >
       <div className="bg-[#f5f6fa] transition-[height] duration-500" style={{ height: `${white * 100}%` }} />
       <span className={`absolute inset-x-0 text-center text-xs font-bold tabular-nums ${whiteAhead !== flip ? 'bottom-1' : 'top-1'} ${whiteAhead ? 'text-[#161927]' : 'text-[#f5f6fa]'}`}>
@@ -96,7 +97,7 @@ export default function AnalysisPage() {
 
   return (
     <div className="space-y-3">
-      <h1 className="page-title">Análisis</h1>
+      <h1 className="page-title">{t('Análisis')}</h1>
       <div className="grid gap-4 md:grid-cols-[auto_minmax(0,1fr)] md:items-start">
         <div className="space-y-2 md:w-[clamp(300px,calc(100dvh-245px),min(560px,55vw))]">
           <div className="flex gap-2">
@@ -106,11 +107,11 @@ export default function AnalysisPage() {
             </div>
           </div>
           <div className="flex gap-2">
-            <button className="btn flex-1 px-1" onClick={() => go(0)} disabled={at === 0} aria-label="Primera posición"><Icon name="first" size={20} /></button>
-            <button className="btn flex-1 px-1" onClick={() => go(at - 1)} disabled={at === 0} aria-label="Jugada anterior"><Icon name="prev" size={20} /></button>
-            <button className="btn flex-1 px-1" onClick={() => go(at + 1)} disabled={at === history.length - 1} aria-label="Jugada siguiente"><Icon name="next" size={20} /></button>
-            <button className="btn flex-1 px-1" onClick={() => go(history.length - 1)} disabled={at === history.length - 1} aria-label="Última posición"><Icon name="last" size={20} /></button>
-            <button className="btn flex-1 px-1" onClick={() => setFlip(!flip)} aria-label="Girar el tablero"><Icon name="refresh" size={20} /></button>
+            <button className="btn flex-1 px-1" onClick={() => go(0)} disabled={at === 0} aria-label={t('Primera posición')}><Icon name="first" size={20} /></button>
+            <button className="btn flex-1 px-1" onClick={() => go(at - 1)} disabled={at === 0} aria-label={t('Jugada anterior')}><Icon name="prev" size={20} /></button>
+            <button className="btn flex-1 px-1" onClick={() => go(at + 1)} disabled={at === history.length - 1} aria-label={t('Jugada siguiente')}><Icon name="next" size={20} /></button>
+            <button className="btn flex-1 px-1" onClick={() => go(history.length - 1)} disabled={at === history.length - 1} aria-label={t('Última posición')}><Icon name="last" size={20} /></button>
+            <button className="btn flex-1 px-1" onClick={() => setFlip(!flip)} aria-label={t('Girar el tablero')}><Icon name="refresh" size={20} /></button>
           </div>
         </div>
 
@@ -123,20 +124,20 @@ export default function AnalysisPage() {
                 setAt(0)
               }}
             >
-              Reiniciar
+              {t('Reiniciar')}
             </button>
             <button className="btn" aria-pressed={engineOn} onClick={() => setEngineOn(!engineOn)}>
-              {engineOn ? 'Apagar motor' : 'Encender motor'}
+              {engineOn ? t('Apagar motor') : t('Encender motor')}
             </button>
           </div>
           {engineOn && <EvalPanel fen={cur.fen} onScore={setScore} />}
-          <ol className="flex max-h-44 flex-wrap content-start items-center gap-x-1 gap-y-0.5 overflow-y-auto rounded-[12px] bg-gray-800 p-2 text-sm" aria-label="Jugadas">
-            {history.length === 1 && <li className="px-1 text-gray-400">Mueve una pieza para empezar.</li>}
+          <ol className="flex max-h-44 flex-wrap content-start items-center gap-x-1 gap-y-0.5 overflow-y-auto rounded-[12px] bg-gray-800 p-2 text-sm" aria-label={t('Jugadas')}>
+            {history.length === 1 && <li className="px-1 text-gray-400">{t('Mueve una pieza para empezar.')}</li>}
             {history.slice(1).map((h, k) => (
               <li key={k} className="flex items-center gap-1">
                 {number(k + 1) && <span className="text-gray-400">{number(k + 1)}</span>}
                 <button className={`rounded-lg px-1.5 py-0.5 font-semibold ${at === k + 1 ? 'bg-gray-600' : 'hover:bg-gray-700'}`} aria-current={at === k + 1 ? 'step' : undefined} onClick={() => go(k + 1)}>
-                  {sanToSpanish(h.san!)}
+                  {localSan(h.san!)}
                 </button>
               </li>
             ))}
@@ -153,11 +154,11 @@ export default function AnalysisPage() {
               setInput('')
             }}
           >
-            <textarea className="input w-full font-mono text-sm" rows={3} aria-label="Pegar PGN o FEN" placeholder="Pega aquí un PGN o un FEN…" value={input} onChange={(e) => setInput(e.target.value)} />
+            <textarea className="input w-full font-mono text-sm" rows={3} aria-label={t('Pegar PGN o FEN')} placeholder={t('Pega aquí un PGN o un FEN…')} value={input} onChange={(e) => setInput(e.target.value)} />
             <button className="btn" disabled={!input.trim()}>
-              Cargar
+              {t('Cargar')}
             </button>
-            {error && <p className="text-sm text-coral" role="alert">No se ha podido leer: revisa que sea un PGN o un FEN válido.</p>}
+            {error && <p className="text-sm text-coral" role="alert">{t('No se ha podido leer: revisa que sea un PGN o un FEN válido.')}</p>}
           </form>
         </div>
       </div>

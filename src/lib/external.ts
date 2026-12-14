@@ -1,6 +1,7 @@
 import { Chess } from 'chess.js'
 import type { ImportedGame, LinkedAccount } from './db'
 import { levelForRating } from './levels.ts'
+import { t } from '../i18n/index.ts'
 
 /** Integración con Lichess (OAuth PKCE, sin registrar app) y Chess.com (API pública por usuario). */
 
@@ -16,12 +17,12 @@ export const USERNAME_RE = /^[A-Za-z0-9_-]{2,30}$/
 export function usernameProblem(raw: string): string | null {
   const u = raw.trim()
   if (USERNAME_RE.test(u)) return null
-  if (!u) return 'Escribe tu usuario.'
-  if (/\s/.test(u)) return 'El usuario no lleva espacios.'
-  if (u.includes('@')) return 'Es el nombre de usuario, no el correo.'
-  if (u.length < 2) return 'Demasiado corto: al menos 2 caracteres.'
-  if (u.length > 30) return 'Demasiado largo: como mucho 30 caracteres.'
-  return 'Solo letras sin tildes, números, «-» y «_».'
+  if (!u) return t('Escribe tu usuario.')
+  if (/\s/.test(u)) return t('El usuario no lleva espacios.')
+  if (u.includes('@')) return t('Es el nombre de usuario, no el correo.')
+  if (u.length < 2) return t('Demasiado corto: al menos 2 caracteres.')
+  if (u.length > 30) return t('Demasiado largo: como mucho 30 caracteres.')
+  return t('Solo letras sin tildes, números, «-» y «_».')
 }
 
 function checkUsername(raw: string): string {
@@ -71,7 +72,7 @@ export async function lichessExchangeCode(code: string, verifier: string, redire
       client_id: LICHESS_CLIENT_ID,
     }),
   })
-  if (!res.ok) throw new Error(`Lichess rechazó la autorización (${res.status}).`)
+  if (!res.ok) throw new Error(t('Lichess rechazó la autorización ({status}).', { status: res.status }))
   return (await res.json()).access_token as string
 }
 
@@ -79,7 +80,7 @@ export async function lichessExchangeCode(code: string, verifier: string, redire
 export async function lichessAccount(token: string, now = Date.now()): Promise<LinkedAccount> {
   const auth = { Authorization: `Bearer ${token}` }
   const res = await fetch(`${LICHESS}/api/account`, { headers: auth })
-  if (!res.ok) throw new Error(`No se pudo leer la cuenta de Lichess (${res.status}).`)
+  if (!res.ok) throw new Error(t('No se pudo leer la cuenta de Lichess ({status}).', { status: res.status }))
   const acc = await res.json()
   fetch(`${LICHESS}/api/token`, { method: 'DELETE', headers: auth }).catch(() => {})
   return { id: 'lichess', username: acc.username, ratings: lichessRatings(acc.perfs ?? {}), updatedAt: now }
@@ -98,8 +99,8 @@ export function lichessRatings(perfs: Record<string, { rating?: number; games?: 
 export async function lichessPublicAccount(username: string, now = Date.now()): Promise<LinkedAccount> {
   username = checkUsername(username)
   const res = await fetch(`${LICHESS}/api/user/${encodeURIComponent(username)}`)
-  if (res.status === 404) throw new Error('Ese usuario no existe en Lichess.')
-  if (!res.ok) throw new Error(`No se pudo leer la cuenta de Lichess (${res.status}).`)
+  if (res.status === 404) throw new Error(t('Ese usuario no existe en Lichess.'))
+  if (!res.ok) throw new Error(t('No se pudo leer la cuenta de Lichess ({status}).', { status: res.status }))
   const acc = await res.json()
   return { id: 'lichess', username: acc.username ?? username, ratings: lichessRatings(acc.perfs ?? {}), updatedAt: now }
 }
@@ -151,7 +152,7 @@ export async function lichessGames(username: string, max = 100): Promise<Importe
   const res = await fetch(`${LICHESS}/api/games/user/${encodeURIComponent(username)}?${q}`, {
     headers: { Accept: 'application/x-ndjson' },
   })
-  if (!res.ok) throw new Error(`No se pudieron descargar las partidas de Lichess (${res.status}).`)
+  if (!res.ok) throw new Error(t('No se pudieron descargar las partidas de Lichess ({status}).', { status: res.status }))
   const text = await res.text()
   return text
     .split('\n')
@@ -168,8 +169,8 @@ export async function chesscomAccount(username: string, now = Date.now()): Promi
   username = checkUsername(username)
   const u = encodeURIComponent(username.trim().toLowerCase())
   const res = await fetch(`${CHESSCOM}/${u}/stats`)
-  if (res.status === 404) throw new Error('Ese usuario no existe en Chess.com.')
-  if (!res.ok) throw new Error(`No se pudo leer Chess.com (${res.status}).`)
+  if (res.status === 404) throw new Error(t('Ese usuario no existe en Chess.com.'))
+  if (!res.ok) throw new Error(t('No se pudo leer Chess.com ({status}).', { status: res.status }))
   return { id: 'chesscom', username: username.trim(), ratings: chesscomRatings(await res.json()), updatedAt: now }
 }
 
@@ -252,7 +253,7 @@ export function parseChesscomGame(g: ChesscomGameJson, username: string): Import
 export async function chesscomGames(username: string, months = 2): Promise<ImportedGame[]> {
   const u = encodeURIComponent(username.trim().toLowerCase())
   const res = await fetch(`${CHESSCOM}/${u}/games/archives`)
-  if (!res.ok) throw new Error(`No se pudieron leer las partidas de Chess.com (${res.status}).`)
+  if (!res.ok) throw new Error(t('No se pudieron leer las partidas de Chess.com ({status}).', { status: res.status }))
   const archives: string[] = (await res.json()).archives ?? []
   const out: ImportedGame[] = []
   for (const url of archives.slice(-months).reverse()) {

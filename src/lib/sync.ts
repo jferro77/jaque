@@ -2,6 +2,7 @@ import { db as defaultDb, type JaqueDB, type Profile, type PuzzleAttempt } from 
 import { replayRating } from './glicko'
 import type { IndexableType } from 'dexie'
 import { MARK_PREFIX, SYNC_SPECS, type Rec, type Spec } from './syncSpecs'
+import { t } from '../i18n/index.ts'
 
 /**
  * Sincronización offline-first entre IndexedDB (Dexie) y un almacén remoto (Supabase).
@@ -300,8 +301,8 @@ export async function sync(remote: Remote, d: JaqueDB = defaultDb, now = Date.no
  */
 export function syncErrorMessage(message: string): string {
   if (/cuota de sincronizaci[oó]n superada/i.test(message)) {
-    const what = /20 MB/.test(message) ? 'el espacio máximo (20 MB)' : 'el máximo de registros (50 000)'
-    return `Tu cuenta ha llegado a ${what} y los cambios nuevos no se suben a la nube. Siguen guardados en este dispositivo.`
+    const what = /20 MB/.test(message) ? t('el espacio máximo (20 MB)') : t('el máximo de registros (50 000)')
+    return t('Tu cuenta ha llegado a {what} y los cambios nuevos no se suben a la nube. Siguen guardados en este dispositivo.', { what })
   }
   return message
 }

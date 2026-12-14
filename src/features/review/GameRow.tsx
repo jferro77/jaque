@@ -4,7 +4,8 @@ import type { ImportedGame } from '../../lib/db'
 import type { GameReview } from '../../lib/review'
 import MoveBadge from './MoveBadge'
 import { RESULT } from './result'
-import { openingNameEs } from '../../lib/openingNames'
+import { openingName } from '../../lib/openingNames'
+import { t } from '../../i18n'
 
 /** Fila de una partida: resultado bien visible, rival, ritmo, cuándo y la precisión si está analizada. */
 export default function GameRow({
@@ -34,7 +35,7 @@ export default function GameRow({
         {/* El nombre manda: hasta 2 líneas; el rating va en la línea de abajo, en pequeño. */}
         <span className="flex items-start gap-1.5 font-semibold leading-snug">
           <span
-            aria-label={game.userColor === 'white' ? 'Con blancas' : 'Con negras'}
+            aria-label={game.userColor === 'white' ? t('Con blancas') : t('Con negras')}
             className={`mt-[0.2em] h-3.5 w-3.5 shrink-0 rounded-full border border-gray-500 ${game.userColor === 'white' ? 'bg-white' : 'bg-gray-950'}`}
           />
           <span className="line-clamp-2 min-w-0 [overflow-wrap:anywhere]">{opp.name}</span>
@@ -42,7 +43,7 @@ export default function GameRow({
         <span className="block truncate text-xs text-gray-400">
           {opp.rating && <span className="font-semibold text-gray-300">{opp.rating} · </span>}
           {speedName(game.speed)} · {timeAgo(game.playedAt)} · {game.source === 'lichess' ? 'Lichess' : 'Chess.com'}
-          {game.opening ? ` · ${openingNameEs(game.opening)}` : ''}
+          {game.opening ? ` · ${openingName(game.opening)}` : ''}
         </span>
       </span>
       <span className="flex shrink-0 items-center gap-2 text-sm">
@@ -51,13 +52,13 @@ export default function GameRow({
             {/* En móvil van uno sobre otro: así los errores graves también se ven. */}
             <span className="flex flex-col items-end gap-0.5 sm:flex-row sm:items-center sm:gap-2">
             {me.counts.brilliant > 0 && (
-              <span className="flex items-center gap-1" title="Brillantes">
+              <span className="flex items-center gap-1" title={t('Brillantes')}>
                 <MoveBadge cls="brilliant" size={14} />
                 {me.counts.brilliant}
               </span>
             )}
             {me.counts.blunder > 0 && (
-              <span className="flex items-center gap-1" title="Errores graves">
+              <span className="flex items-center gap-1" title={t('Errores graves')}>
                 <MoveBadge cls="blunder" size={14} />
                 {me.counts.blunder}
               </span>
@@ -66,9 +67,9 @@ export default function GameRow({
             <AccuracyRing value={me.accuracy} />
           </>
         ) : analyzing ? (
-          <span className="animate-pulse text-xs text-brand">Analizando…</span>
+          <span className="animate-pulse text-xs text-brand">{t('Analizando…')}</span>
         ) : (
-          <span className="text-xs text-gray-400">Sin analizar</span>
+          <span className="text-xs text-gray-400">{t('Sin analizar')}</span>
         )}
       </span>
     </button>
@@ -81,12 +82,12 @@ export function AccuracyRing({ value, size = 40 }: { value: number; size?: numbe
   const c = 2 * Math.PI * r
   const color = value >= 85 ? 'var(--color-ok)' : value >= 70 ? 'var(--color-brand)' : 'var(--color-coral)'
   return (
-    <span className="relative grid shrink-0 place-items-center" style={{ width: size, height: size }} title="Tu precisión">
+    <span className="relative grid shrink-0 place-items-center" style={{ width: size, height: size }} title={t('Tu precisión')}>
       <svg viewBox="0 0 36 36" width={size} height={size} className="-rotate-90" aria-hidden="true">
         <circle cx="18" cy="18" r={r} fill="none" stroke="var(--color-gray-700)" strokeWidth="4" />
         <circle cx="18" cy="18" r={r} fill="none" stroke={color} strokeWidth="4" strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c * (1 - value / 100)} />
       </svg>
-      <span className="absolute text-xs font-bold tabular-nums" aria-label={`Precisión ${value.toFixed(0)} %`}>
+      <span className="absolute text-xs font-bold tabular-nums" aria-label={t('Precisión {pct} %', { pct: value.toFixed(0) })}>
         {value.toFixed(0)}
       </span>
     </span>

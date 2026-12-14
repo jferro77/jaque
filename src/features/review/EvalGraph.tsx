@@ -1,5 +1,6 @@
 import type { MoveReview } from '../../lib/review'
 import { CLASS_INFO } from '../../lib/review'
+import { t } from '../../i18n'
 
 /**
  * Gráfico de la probabilidad de victoria de las blancas a lo largo de la partida.
@@ -34,7 +35,7 @@ export default function EvalGraph({
         onSelect(Math.max(-1, Math.min(moves.length - 1, i)))
       }}
       role="img"
-      aria-label="Gráfico de evaluación"
+      aria-label={t('Gráfico de evaluación')}
     >
       <path d={area} fill="#e5e7eb" />
       <line x1="0" x2={W} y1={height / 2} y2={height / 2} stroke="#9ca3af" strokeWidth="1" strokeDasharray="4 4" />

@@ -2,6 +2,7 @@ import { percent } from './format.ts'
 import { outcomeOf } from './highlights.ts'
 import { PHASE_NAMES, type GameReview, type MoveReview, type Phase } from './review.ts'
 import type { ImportedGame } from './types.ts'
+import { t } from '../i18n/index.ts'
 
 /**
  * Resumen «de entrenador» de una partida analizada: un titular, dos o tres frases sobre cómo jugaste
@@ -37,9 +38,9 @@ export function summarizeGame(game: ImportedGame, review: GameReview, toSpanish:
   const name = (m: MoveReview) => `${Math.floor(m.ply / 2) + 1}${m.color === 'w' ? '.' : '…'} ${toSpanish(m.san)}`
 
   const tone: GameSummary['tone'] = acc >= 88 ? 'great' : acc >= 78 ? 'good' : acc >= 65 ? 'mixed' : 'bad'
-  const base = { great: '¡Partidaza!', good: 'Buena partida', mixed: 'Partida irregular', bad: 'Partida complicada' }[tone]
-  const result = { win: 'y victoria', draw: 'y tablas', loss: 'aunque se perdió', unknown: '' }[outcome]
-  const headline = tone === 'bad' && outcome === 'win' ? 'Victoria con apuros' : `${base} ${result}`.trim()
+  const base = { great: t('¡Partidaza!'), good: t('Buena partida'), mixed: t('Partida irregular'), bad: t('Partida complicada') }[tone]
+  const result = { win: t('y victoria'), draw: t('y tablas'), loss: t('aunque se perdió'), unknown: '' }[outcome]
+  const headline = tone === 'bad' && outcome === 'win' ? t('Victoria con apuros') : `${base} ${result}`.trim()
 
   // Precisión por fase (solo fases con al menos 3 jugadas tuyas).
   const phases = (['opening', 'middlegame', 'endgame'] as Phase[])
@@ -48,19 +49,31 @@ export function summarizeGame(game: ImportedGame, review: GameReview, toSpanish:
       return { p, n: ms.length, acc: ms.length ? ms.reduce((a, m) => a + m.accuracy, 0) / ms.length : 0 }
     })
     .filter((x) => x.n >= 3)
-  const sentences: string[] = [`Jugaste con un ${percent(acc)} de precisión.`]
+  const sentences: string[] = [t('Jugaste con un {pct} de precisión.', { pct: percent(acc) })]
   if (phases.length >= 2) {
     const sorted = [...phases].sort((a, b) => b.acc - a.acc)
     const top = sorted[0]
     const low = sorted[sorted.length - 1]
     if (top.acc - low.acc >= 8) {
-      sentences.push(`Lo mejor, ${PHASE_NAMES[top.p].toLowerCase()} (${Math.round(top.acc)} %); lo que más te costó, ${PHASE_NAMES[low.p].toLowerCase()} (${Math.round(low.acc)} %).`)
-    } else sentences.push('Jugaste parejo en todas las fases.')
+      sentences.push(
+        t('Lo mejor, {top} ({topPct} %); lo que más te costó, {low} ({lowPct} %).', {
+          top: PHASE_NAMES[top.p].toLowerCase(),
+          topPct: Math.round(top.acc),
+          low: PHASE_NAMES[low.p].toLowerCase(),
+          lowPct: Math.round(low.acc),
+        }),
+      )
+    } else sentences.push(t('Jugaste parejo en todas las fases.'))
   }
   const errors = mine.filter((m) => m.cls === 'blunder' || m.cls === 'miss').length
   if (errors === 0)
-    sentences.push(outcome === 'win' ? 'Sin errores graves: así se gana.' : outcome === 'loss' ? 'Sin errores graves: perdiste por detalles, no por un fallo.' : 'Sin errores graves.')
-  else sentences.push(`${errors} ${errors === 1 ? 'error grave u oportunidad perdida' : 'errores graves u oportunidades perdidas'}: entrénalos con «Reintentar errores».`)
+    sentences.push(outcome === 'win' ? t('Sin errores graves: así se gana.') : outcome === 'loss' ? t('Sin errores graves: perdiste por detalles, no por un fallo.') : t('Sin errores graves.'))
+  else
+    sentences.push(
+      errors === 1
+        ? t('1 error grave u oportunidad perdida: entrénalos con «Reintentar errores».')
+        : t('{n} errores graves u oportunidades perdidas: entrénalos con «Reintentar errores».', { n: errors }),
+    )
 
   const moments: Moment[] = []
   const used = new Set<number>()
@@ -75,11 +88,12 @@ export function summarizeGame(game: ImportedGame, review: GameReview, toSpanish:
     mine.find((m) => m.cls === 'brilliant') ??
     mine.find((m) => m.cls === 'great') ??
     [...mine].filter((m) => m.cls === 'best' && (m.gap ?? 0) > 0.1).sort((a, b) => (b.gap ?? 0) - (a.gap ?? 0))[0]
-  if (star) add(star, 'best', 'Tu mejor jugada', `${name(star)}: ${star.cls === 'brilliant' ? 'brillante' : star.cls === 'great' ? 'gran jugada' : 'la única buena'}.`)
+  if (star) add(star, 'best', t('Tu mejor jugada'), `${name(star)}: ${star.cls === 'brilliant' ? t('brillante') : star.cls === 'great' ? t('gran jugada') : t('la única buena')}.`)
 
   // Tu peor jugada: la que más probabilidad de ganar te costó (si de verdad costó algo).
   const worst = [...mine].sort((a, b) => loss(b) - loss(a))[0]
-  if (worst && loss(worst) >= 0.1) add(worst, 'worst', 'Tu momento difícil', `${name(worst)} te costó un ${Math.round(loss(worst) * 100)} % de opciones de ganar.`)
+  if (worst && loss(worst) >= 0.1)
+    add(worst, 'worst', t('Tu momento difícil'), t('{move} te costó un {pct} % de opciones de ganar.', { move: name(worst), pct: Math.round(loss(worst) * 100) }))
 
   // El giro: el mayor cambio de la evaluación en toda la partida (de cualquiera de los dos).
   let turn: MoveReview | undefined
@@ -94,7 +108,7 @@ export function summarizeGame(game: ImportedGame, review: GameReview, toSpanish:
   })
   if (turn && swing >= 0.15) {
     const theirs = turn.color !== me
-    add(turn, 'turn', 'El giro de la partida', theirs ? `Tu rival falló con ${name(turn)}. ¿Lo aprovechaste?` : `Con ${name(turn)} cambió la partida.`)
+    add(turn, 'turn', t('El giro de la partida'), theirs ? t('Tu rival falló con {move}. ¿Lo aprovechaste?', { move: name(turn) }) : t('Con {move} cambió la partida.', { move: name(turn) }))
   }
 
   return { headline, tone, sentences, moments: moments.sort((a, b) => a.ply - b.ply) }

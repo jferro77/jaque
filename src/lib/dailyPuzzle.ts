@@ -1,3 +1,4 @@
+import { t } from '../i18n/index.ts'
 /**
  * Puzzle del día: el mismo ese día para todos los usuarios de la misma franja (determinista a partir de la
  * fecha), sin depender de ningún servidor. M-12: tres franjas según el nivel, para que un Iniciación no reciba
@@ -16,9 +17,9 @@ export const DAILY_MAX = 1999
 export type DailyTier = 'easy' | 'medium' | 'hard'
 /** Franjas de rating de puzzle por tramo (los de Lichess van ~200 por encima del rating de partida). */
 export const DAILY_TIERS: Record<DailyTier, { min: number; max: number; name: string }> = {
-  easy: { min: 600, max: 1199, name: 'Asequible' },
-  medium: { min: 1200, max: 1799, name: 'Medio' },
-  hard: { min: 1800, max: 2399, name: 'Exigente' },
+  easy: { min: 600, max: 1199, name: t('Asequible') },
+  medium: { min: 1200, max: 1799, name: t('Medio') },
+  hard: { min: 1800, max: 2399, name: t('Exigente') },
 }
 /** Niveles 1–2 → asequible, 3 → medio, 4–5 → exigente. */
 export const tierForLevel = (level: number): DailyTier => (level <= 2 ? 'easy' : level === 3 ? 'medium' : 'hard')

@@ -3,6 +3,7 @@ import { Chess } from 'chess.js'
 import { playUci } from '../../lib/chess'
 import { explainWrong, type WrongExplanation } from '../../lib/whyWrong'
 import { getEngine } from './engine'
+import { t } from '../../i18n'
 
 /** Profundidad corta: la respuesta tiene que llegar en un segundo o dos, incluso en el móvil. */
 const DEPTH = 10
@@ -52,7 +53,7 @@ export default function WhyWrong({ move, showIdea = true }: { move: WrongMove | 
     <div role="status" className="animate-rise space-y-1 rounded-[14px] bg-coral-soft p-3 text-sm text-gray-100">
       {e.refutation && (
         <p>
-          <span className="font-bold text-coral">¿Por qué no? </span>
+          <span className="font-bold text-coral">{t('¿Por qué no?')} </span>
           {e.refutation}
         </p>
       )}

@@ -1,4 +1,5 @@
 import { isNative } from '../../lib/native'
+import { t } from '../../i18n'
 
 /**
  * «Descargar todo para usar sin conexión»: el precache del service worker solo lleva el armazón de la app;
@@ -16,7 +17,7 @@ export const offlineDownloadedAt = (): number | null => Number(localStorage.getI
 
 /** Descarga lecciones, repertorios y motor; `onProgress(hechos, total)`. Lanza si algo falla. */
 export async function downloadAll(onProgress: (done: number, total: number) => void): Promise<void> {
-  if (!navigator.serviceWorker.controller) throw new Error('Recarga la página y vuelve a intentarlo: el modo sin conexión aún no está activo.')
+  if (!navigator.serviceWorker.controller) throw new Error(t('Recarga la página y vuelve a intentarlo: el modo sin conexión aún no está activo.'))
   const { loaders } = await import('../../content/lessonLoaders')
   const tasks: (() => Promise<unknown>)[] = [
     ...Object.values(loaders),
@@ -44,6 +45,6 @@ export async function downloadAll(onProgress: (done: number, total: number) => v
       }
     }),
   )
-  if (failed) throw new Error(`No se pudieron descargar ${failed} de ${tasks.length} ficheros. Comprueba la conexión e inténtalo de nuevo.`)
+  if (failed) throw new Error(t('No se pudieron descargar {failed} de {total} ficheros. Comprueba la conexión e inténtalo de nuevo.', { failed, total: tasks.length }))
   localStorage.setItem(DONE_KEY, String(Date.now()))
 }

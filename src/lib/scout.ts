@@ -1,7 +1,8 @@
 import { outcomeOf } from './highlights.ts'
 import { openingFamily } from './insights.ts'
 import type { ImportedGame } from './types.ts'
-import { openingNameEs } from './openingNames.ts'
+import { openingName } from './openingNames.ts'
+import { t } from '../i18n/index.ts'
 
 /**
  * «Estudia a tu rival»: a partir de las partidas públicas de un jugador (importadas con su nombre, así que
@@ -50,11 +51,11 @@ export function familyOf(name?: string): string | null {
 function openings(games: ImportedGame[], top: number): OpeningUse[] {
   const by = new Map<string, ImportedGame[]>()
   for (const g of games) {
-    const name = familyOf(g.opening) ?? g.eco ?? 'Otras'
+    const name = familyOf(g.opening) ?? g.eco ?? t('Otras')
     by.set(name, [...(by.get(name) ?? []), g])
   }
   return [...by.entries()]
-    .map(([name, gs]) => ({ name: openingNameEs(name), games: gs.length, score: pct(gs.reduce((a, g) => a + points(g), 0), gs.length) }))
+    .map(([name, gs]) => ({ name: openingName(name), games: gs.length, score: pct(gs.reduce((a, g) => a + points(g), 0), gs.length) }))
     .sort((a, b) => b.games - a.games || b.score - a.score)
     .slice(0, top)
 }

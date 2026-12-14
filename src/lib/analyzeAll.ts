@@ -1,3 +1,4 @@
+import { t } from '../i18n/index.ts'
 /**
  * «Analizar todas» (petición del usuario): estimación de tiempo, formato y cuándo pausar por batería.
  * Lógica pura; la cola vive en features/review/analysisQueue.ts.
@@ -18,7 +19,7 @@ export function estimateSeconds(remaining: number, depth: number, measured?: num
 
 /** «~2 h 5 min», «~12 min», «menos de 1 min». */
 export function formatDuration(s: number): string {
-  if (s < 60) return 'menos de 1 min'
+  if (s < 60) return t('menos de 1 min')
   const min = Math.round(s / 60)
   if (min < 60) return `~${min} min`
   const h = Math.floor(min / 60)
@@ -46,7 +47,7 @@ export const LOW_BATTERY = 0.15
  */
 export function shouldPauseForBattery(b: BatteryInfo | null, saver: boolean): string | null {
   if (!b || b.charging) return null
-  if (saver) return 'Pausado: el móvil no está cargando. Se reanuda al enchufarlo.'
-  if (b.level <= LOW_BATTERY) return `Pausado: batería baja (${Math.round(b.level * 100)} %).`
+  if (saver) return t('Pausado: el móvil no está cargando. Se reanuda al enchufarlo.')
+  if (b.level <= LOW_BATTERY) return t('Pausado: batería baja ({pct} %).', { pct: Math.round(b.level * 100) })
   return null
 }

@@ -2,9 +2,10 @@ import { useEffect, useRef, useState } from 'react'
 import { Chess } from 'chess.js'
 import Board from '../board/Board'
 import { playUci, uciLineToSan } from '../../lib/chess'
-import { sanToSpanish } from '../../lib/openings'
+import { localSan } from '../../lib/openings'
 import { checkPuzzleMove, puzzleStart, type Puzzle } from '../../lib/puzzles'
 import type { WrongMove } from '../engine/WhyWrong'
+import { t } from '../../i18n'
 
 /**
  * Resuelve un único puzzle de Lichess y avisa del resultado (sin rating ni repaso: lo decide el padre).
@@ -67,8 +68,8 @@ function Solver({
     if (v === 'wrong' || !playUci(c, uci)) {
       done.current = true
       setOver(true)
-      const correct = sanToSpanish(uciLineToSan(fen, [puzzle.moves[ply]])[0])
-      setAnnounce(`Incorrecto. La jugada era ${correct}.`)
+      const correct = localSan(uciLineToSan(fen, [puzzle.moves[ply]])[0])
+      setAnnounce(t('Incorrecto. La jugada era {move}.', { move: correct }))
       const why: WrongMove = { fen, wrong: uci, correct: puzzle.moves.slice(ply) }
       if (revealOnFail) {
         setArrow(puzzle.moves[ply])
@@ -81,7 +82,7 @@ function Solver({
     if (v === 'solved') {
       done.current = true
       setOver(true)
-      setAnnounce('¡Correcto! Puzzle resuelto.')
+      setAnnounce(t('¡Correcto! Puzzle resuelto.'))
       onDone(true)
       return
     }
@@ -111,7 +112,7 @@ function Solver({
           aria-hidden="true"
           data-testid="puzzle-go-on"
         >
-          ✓ ¡Bien, sigue!
+          ✓ {t('¡Bien, sigue!')}
         </span>
       )}
       <Board

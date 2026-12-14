@@ -10,11 +10,12 @@ import type { LEVELS } from '../../lib/levels'
 
 type Level = (typeof LEVELS)[number]
 import { REVIEWS_EVENT } from '../review/analysisQueue'
+import { t } from '../../i18n'
 
 const CONFIDENCE: Record<Strength['confidence'], string> = {
-  baja: 'Orientativo: afina con más partidas',
-  media: 'Bastante fiable',
-  alta: 'Muy fiable',
+  baja: t('Orientativo: afina con más partidas'),
+  media: t('Bastante fiable'),
+  alta: t('Muy fiable'),
 }
 
 /** Inicio: tu nivel estimado a partir de tus partidas, cuentas y puzzles, con el detalle de cada fuente. */
@@ -47,11 +48,11 @@ export default function LevelCard({ onPlacement }: { onPlacement: () => void }) 
   if (s === null)
     return (
       <section className="card space-y-2">
-        <p className="eyebrow">Tu nivel</p>
+        <p className="eyebrow">{t('Tu nivel')}</p>
         <LevelBadge lv={lv} />
-        <p className="text-sm text-gray-400">Afínalo: conecta tu cuenta o haz la prueba (12 puzzles, 5 min).</p>
+        <p className="text-sm text-gray-400">{t('Afínalo: conecta tu cuenta o haz la prueba (12 puzzles, 5 min).')}</p>
         <button className="btn w-full" onClick={onPlacement}>
-          Hacer la prueba de nivel
+          {t('Hacer la prueba de nivel')}
         </button>
       </section>
     )
@@ -60,7 +61,7 @@ export default function LevelCard({ onPlacement }: { onPlacement: () => void }) 
   return (
     <section className="card space-y-3" aria-labelledby="level-title">
       <p id="level-title" className="eyebrow">
-        Tu nivel
+        {t('Tu nivel')}
       </p>
       <LevelBadge lv={lv} trend={s.trend} />
       {history.length >= 3 && <LevelChart points={history} level={s.rating} />}
@@ -70,7 +71,7 @@ export default function LevelCard({ onPlacement }: { onPlacement: () => void }) 
         setEditGoal(false)
       }} />
       <button className="flex w-full items-center justify-between text-sm font-semibold text-brand" aria-expanded={open} onClick={() => setOpen(!open)}>
-        ¿De dónde sale?
+        {t('¿De dónde sale?')}
         <span className={`transition-transform ${open ? 'rotate-90' : ''}`}>
           <Icon name="arrow" size={16} />
         </span>
@@ -79,7 +80,7 @@ export default function LevelCard({ onPlacement }: { onPlacement: () => void }) 
         <ul className="space-y-2.5">
           <li className="flex items-baseline justify-between gap-2 text-sm">
             <span>
-              Fuerza estimada <span className="text-gray-400">· {CONFIDENCE[s.confidence].toLowerCase()}</span>
+              {t('Fuerza estimada')} <span className="text-gray-400">· {CONFIDENCE[s.confidence].toLowerCase()}</span>
             </span>
             <span className="figure text-lg tabular-nums">≈{s.rating}</span>
           </li>
@@ -100,7 +101,7 @@ export default function LevelCard({ onPlacement }: { onPlacement: () => void }) 
               <p className="mt-0.5 text-xs text-gray-400">{p.detail}</p>
             </li>
           ))}
-          <li className="text-xs text-gray-400">Escala de la app (≈ Elo de club). Lichess suele dar unos 300 puntos más.</li>
+          <li className="text-xs text-gray-400">{t('Escala de la app (≈ Elo de club). Lichess suele dar unos 300 puntos más.')}</li>
         </ul>
       )}
     </section>
@@ -117,10 +118,10 @@ function LevelBadge({ lv, trend }: { lv: { level: Level; source: LevelSource }; 
         </span>
         <span className="min-w-0">
           <span className="block font-display text-2xl font-extrabold leading-tight">{lv.level.name}</span>
-          <span className="block text-sm text-gray-400">Nivel {lv.level.id} de 5 · {SOURCE_TEXT[lv.source]}</span>
+          <span className="block text-sm text-gray-400">{t('Nivel {id} de 5', { id: lv.level.id })} · {SOURCE_TEXT[lv.source]}</span>
         </span>
         {trend != null && trend !== 0 && (
-          <span className={`ml-auto self-start rounded-full px-2 py-0.5 text-sm font-semibold ${trend > 0 ? 'bg-ok/20 text-ok' : 'bg-coral/20 text-coral'}`} title="Tus últimas partidas frente a las anteriores">
+          <span className={`ml-auto self-start rounded-full px-2 py-0.5 text-sm font-semibold ${trend > 0 ? 'bg-ok/20 text-ok' : 'bg-coral/20 text-coral'}`} title={t('Tus últimas partidas frente a las anteriores')}>
             {trend > 0 ? '▲' : '▼'} {Math.abs(trend)}
           </span>
         )}
@@ -152,7 +153,7 @@ function GoalBox({
   if (editing)
     return (
       <div className="space-y-2 rounded-[12px] bg-gray-900 p-3">
-        <p className="text-sm font-semibold">¿A qué nivel quieres llegar?</p>
+        <p className="text-sm font-semibold">{t('¿A qué nivel quieres llegar?')}</p>
         <div className="flex flex-wrap gap-2">
           {[100, 200, 300, 500].map((d) => (
             <button key={d} className="chip" onClick={() => onSave(base + d)}>
@@ -161,7 +162,7 @@ function GoalBox({
           ))}
           {goal && (
             <button className="chip" onClick={() => onSave(null)}>
-              Quitar objetivo
+              {t('Quitar objetivo')}
             </button>
           )}
         </div>
@@ -170,16 +171,16 @@ function GoalBox({
   if (!goal)
     return (
       <button className="btn w-full" onClick={() => onEdit(true)}>
-        Ponerte un objetivo
+        {t('Ponerte un objetivo')}
       </button>
     )
   const left = goal - rating
   const pct = Math.max(0, Math.min(100, ((rating - (goal - 400)) / 400) * 100))
   return (
-    <button className="block w-full rounded-[12px] bg-gray-900 p-3 text-left hover:bg-gray-700" onClick={() => onEdit(true)} aria-label={`Objetivo ${goal}. Cambiar`}>
+    <button className="block w-full rounded-[12px] bg-gray-900 p-3 text-left hover:bg-gray-700" onClick={() => onEdit(true)} aria-label={t('Objetivo {goal}. Cambiar', { goal })}>
       <span className="flex justify-between text-sm">
-        <span className="font-semibold">Objetivo: {goal}</span>
-        <span className="text-gray-400">{left > 0 ? `te faltan ${left}` : '¡conseguido!'}</span>
+        <span className="font-semibold">{t('Objetivo: {goal}', { goal })}</span>
+        <span className="text-gray-400">{left > 0 ? t('te faltan {left}', { left }) : t('¡conseguido!')}</span>
       </span>
       <span className="mt-1.5 block h-2 overflow-hidden rounded-full bg-gray-700">
         <span className={`block h-full rounded-full ${left > 0 ? 'bg-brand' : 'bg-ok'}`} style={{ width: `${left > 0 ? pct : 100}%` }} />

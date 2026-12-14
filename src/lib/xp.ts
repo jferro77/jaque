@@ -1,3 +1,4 @@
+import { t } from '../i18n/index.ts'
 /** XP, días y objetivo diario (lógica pura). */
 
 export type XpSource =
@@ -54,10 +55,10 @@ export const openingXp = (correctMoves: number) => XP.openingLine + correctMoves
 export const runXp = (mode: 'rush' | 'streak', score: number) => (mode === 'rush' ? 2 : 3) * score
 
 export const GOALS = [
-  { xp: 30, name: 'Relajado' },
-  { xp: 50, name: 'Normal' },
-  { xp: 100, name: 'Serio' },
-  { xp: 150, name: 'Intenso' },
+  { xp: 30, name: t('Relajado') },
+  { xp: 50, name: t('Normal') },
+  { xp: 100, name: t('Serio') },
+  { xp: 150, name: t('Intenso') },
 ] as const
 export const DEFAULT_GOAL = 50
 

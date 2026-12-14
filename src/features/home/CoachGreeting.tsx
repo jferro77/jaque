@@ -1,17 +1,18 @@
 import { useGami } from '../gamification/store'
 import Mascot from '../../ui/Mascot'
+import { t } from '../../i18n'
 
 /** Lo que dice la mascota según cómo va el día (racha, XP y hora). */
 function message(g: NonNullable<ReturnType<typeof useGami>>): { text: string; mood: 'happy' | 'wow' | 'calm' } {
   const h = new Date().getHours()
-  const hola = h < 6 ? '¡Vaya horas! 🌙' : h < 13 ? '¡Buenos días!' : h < 21 ? '¡Buenas tardes!' : '¡Buenas noches!'
+  const hola = h < 6 ? t('¡Vaya horas! 🌙') : h < 13 ? t('¡Buenos días!') : h < 21 ? t('¡Buenas tardes!') : t('¡Buenas noches!')
   const s = g.streak
   const left = g.goal - g.xp.today
-  if (g.xp.goalMet) return { text: '¡Objetivo de hoy cumplido! Eres una máquina 💪 Si te apetece, otro puzzle no hace daño.', mood: 'wow' }
-  if (s.activeToday) return { text: `¡Racha a salvo! 🔥 Te faltan ${left} XP para el objetivo de hoy.`, mood: 'happy' }
-  if (s.current >= 3) return { text: `${hola} Llevas ${s.current} días seguidos 🔥 ¡No dejes que se apague la llama!`, mood: 'wow' }
-  if (s.current > 0) return { text: `${hola} Un puzzle rapidito y la racha sigue viva 😉`, mood: 'happy' }
-  return { text: `${hola} ¿Empezamos con el puzzle del día? 🧩`, mood: 'calm' }
+  if (g.xp.goalMet) return { text: t('¡Objetivo de hoy cumplido! Eres una máquina 💪 Si te apetece, otro puzzle no hace daño.'), mood: 'wow' }
+  if (s.activeToday) return { text: t('¡Racha a salvo! 🔥 Te faltan {left} XP para el objetivo de hoy.', { left }), mood: 'happy' }
+  if (s.current >= 3) return { text: `${hola} ${t('Llevas {n} días seguidos 🔥 ¡No dejes que se apague la llama!', { n: s.current })}`, mood: 'wow' }
+  if (s.current > 0) return { text: `${hola} ${t('Un puzzle rapidito y la racha sigue viva 😉')}`, mood: 'happy' }
+  return { text: `${hola} ${t('¿Empezamos con el puzzle del día? 🧩')}`, mood: 'calm' }
 }
 
 /** Inicio: la mascota saluda con un mensaje según tu día. */

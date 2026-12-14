@@ -1,6 +1,7 @@
 import Icon from '../../../ui/Icon'
 import { box } from './styles'
 import PerfDetails from './PerfDetails'
+import { t } from '../../../i18n'
 
 /**
  * Dirección pública del código fuente (`VITE_SOURCE_URL`). Chessground y Stockfish son GPL-3.0: al distribuir
@@ -9,7 +10,7 @@ import PerfDetails from './PerfDetails'
 const SOURCE_URL = import.meta.env.VITE_SOURCE_URL?.trim() || null
 
 /** Enlace a la pantalla Privacidad con aspecto de enlace (va por el historial de la app). */
-export function PrivacyLink({ onClick, label = 'Política de privacidad' }: { onClick: () => void; label?: string }) {
+export function PrivacyLink({ onClick, label = t('Política de privacidad') }: { onClick: () => void; label?: string }) {
   return (
     <a
       className="underline"
@@ -28,15 +29,15 @@ export function PrivacyLink({ onClick, label = 'Política de privacidad' }: { on
 const [VERSION, BUILT] = __APP_VERSION__.split('+')
 
 const CREDITS: { name: string; what: string; license: string; url: string }[] = [
-  { name: 'Stockfish', what: 'motor de análisis', license: 'GPL-3.0', url: 'https://github.com/official-stockfish/Stockfish' },
-  { name: 'Chessground', what: 'tablero', license: 'GPL-3.0', url: 'https://github.com/lichess-org/chessground' },
-  { name: 'chess.js', what: 'reglas del ajedrez', license: 'BSD-2-Clause', url: 'https://github.com/jhlywa/chess.js' },
-  { name: 'ts-fsrs', what: 'repaso espaciado', license: 'MIT', url: 'https://github.com/open-spaced-repetition/ts-fsrs' },
-  { name: 'Dexie', what: 'base de datos local', license: 'Apache-2.0', url: 'https://github.com/dexie/Dexie.js' },
-  { name: 'React, Supabase JS, Capacitor', what: 'interfaz, cuenta y app', license: 'MIT', url: 'https://github.com/facebook/react' },
-  { name: 'Nunito', what: 'tipografía', license: 'OFL-1.1', url: 'https://github.com/googlefonts/nunito' },
-  { name: 'Puzzles de Lichess', what: 'base de puzzles', license: 'CC0', url: 'https://database.lichess.org/#puzzles' },
-  { name: 'lichess-org/chess-openings', what: 'nombres de aperturas', license: 'CC0', url: 'https://github.com/lichess-org/chess-openings' },
+  { name: 'Stockfish', what: t('motor de análisis'), license: 'GPL-3.0', url: 'https://github.com/official-stockfish/Stockfish' },
+  { name: 'Chessground', what: t('tablero'), license: 'GPL-3.0', url: 'https://github.com/lichess-org/chessground' },
+  { name: 'chess.js', what: t('reglas del ajedrez'), license: 'BSD-2-Clause', url: 'https://github.com/jhlywa/chess.js' },
+  { name: 'ts-fsrs', what: t('repaso espaciado'), license: 'MIT', url: 'https://github.com/open-spaced-repetition/ts-fsrs' },
+  { name: 'Dexie', what: t('base de datos local'), license: 'Apache-2.0', url: 'https://github.com/dexie/Dexie.js' },
+  { name: 'React, Supabase JS, Capacitor', what: t('interfaz, cuenta y app'), license: 'MIT', url: 'https://github.com/facebook/react' },
+  { name: 'Nunito', what: t('tipografía'), license: 'OFL-1.1', url: 'https://github.com/googlefonts/nunito' },
+  { name: t('Puzzles de Lichess'), what: t('base de puzzles'), license: 'CC0', url: 'https://database.lichess.org/#puzzles' },
+  { name: 'lichess-org/chess-openings', what: t('nombres de aperturas'), license: 'CC0', url: 'https://github.com/lichess-org/chess-openings' },
 ]
 
 /** Acerca de: licencias, código fuente y enlace a Privacidad. */
@@ -44,27 +45,26 @@ export default function AboutSection({ onPrivacy }: { onPrivacy: () => void }) {
   return (
     <section className={box}>
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="text-lg">Acerca de y licencias</h2>
+        <h2 className="text-lg">{t('Acerca de y licencias')}</h2>
         <button className="btn btn-ghost min-h-9 px-2 text-sm" onClick={onPrivacy}>
           <Icon name="lock" size={16} />
-          Privacidad
+          {t('Privacidad')}
         </button>
       </div>
       <p className="text-sm text-gray-300">
-        Jaque usa software libre y datos abiertos. Stockfish y Chessground se distribuyen bajo la licencia GNU GPL v3,
-        que te da derecho a obtener, estudiar y modificar su código.
+        {t('Jaque usa software libre y datos abiertos. Stockfish y Chessground se distribuyen bajo la licencia GNU GPL v3, que te da derecho a obtener, estudiar y modificar su código.')}
         {SOURCE_URL ? (
           <>
             {' '}
             <a className="underline" href={SOURCE_URL} target="_blank" rel="noreferrer">
-              Código fuente de Jaque
+              {t('Código fuente de Jaque')}
             </a>
             .
           </>
         ) : (
           // TODO(legal): definir VITE_SOURCE_URL al publicar el repositorio. Mientras tanto, el código se ofrece a
           // petición por el correo de contacto de la ficha de la tienda (no hay correo propio en la app todavía).
-          ' Puedes pedirnos el código fuente completo de Jaque escribiendo al correo de contacto que aparece en la ficha de la app en la tienda.'
+          ' ' + t('Puedes pedirnos el código fuente completo de Jaque escribiendo al correo de contacto que aparece en la ficha de la app en la tienda.')
         )}
       </p>
       <ul className="space-y-1 text-sm">
@@ -81,7 +81,7 @@ export default function AboutSection({ onPrivacy }: { onPrivacy: () => void }) {
       </ul>
       <p className="text-xs text-gray-400">
         Jaque {VERSION}
-        {BUILT && ` · compilada el ${BUILT}`}
+        {BUILT && ` · ${t('compilada el {date}', { date: BUILT })}`}
       </p>
       <PerfDetails />
     </section>

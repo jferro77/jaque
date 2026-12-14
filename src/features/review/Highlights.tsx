@@ -3,6 +3,7 @@ import { percent, timeAgo } from '../../lib/format'
 import { MIN_OWN_MOVES, opponentOf, PERIOD_NAMES, periodSummary, type GameItem, type Highlight, type Period } from '../../lib/highlights'
 import Icon, { type IconName } from '../../ui/Icon'
 import MoveBadge from './MoveBadge'
+import { t } from '../../i18n'
 
 /** Cabecera de Partidas: resumen y mejores partidas de la semana, el mes, el año o de siempre. */
 export default function Highlights({ items, onOpen }: { items: GameItem[]; onOpen: (gameId: string) => void }) {
@@ -13,23 +14,23 @@ export default function Highlights({ items, onOpen }: { items: GameItem[]; onOpe
     // «Tu mejor partida» primero: cómo jugaste, no solo la precisión (y por qué se eligió).
     {
       icon: 'star',
-      title: 'Tu mejor partida',
+      title: t('Tu mejor partida'),
       h: s.bestGame,
       value: (h) => h.why ?? '',
-      empty: `Analiza partidas de al menos ${MIN_OWN_MOVES} jugadas tuyas fuera de teoría`,
+      empty: t('Analiza partidas de al menos {n} jugadas tuyas fuera de teoría', { n: MIN_OWN_MOVES }),
     },
-    { icon: 'target', title: 'Mejor precisión', h: s.bestAccuracy, value: (h) => percent(h.value), empty: `Ninguna analizada con ${MIN_OWN_MOVES}+ jugadas tuyas` },
-    { icon: 'brilliant', title: 'Más brillantes', h: s.mostBrilliants, value: (h) => `${h.value} ${h.value === 1 ? 'brillante' : 'brillantes'}` },
-    { icon: 'trophy', title: 'Mejor victoria', h: s.bestWin, value: (h) => `contra ${h.value}`, empty: 'Sin victorias en este periodo' },
+    { icon: 'target', title: t('Mejor precisión'), h: s.bestAccuracy, value: (h) => percent(h.value), empty: t('Ninguna analizada con {n}+ jugadas tuyas', { n: MIN_OWN_MOVES }) },
+    { icon: 'brilliant', title: t('Más brillantes'), h: s.mostBrilliants, value: (h) => `${h.value} ${h.value === 1 ? t('brillante') : t('brillantes')}` },
+    { icon: 'trophy', title: t('Mejor victoria'), h: s.bestWin, value: (h) => t('contra {name}', { name: h.value }), empty: t('Sin victorias en este periodo') },
   ]
 
   return (
     <section className="space-y-3" aria-labelledby="hl-title">
       <div className="flex flex-wrap items-center gap-2">
         <h2 id="hl-title" className="mr-auto text-xl">
-          Tus mejores partidas
+          {t('Tus mejores partidas')}
         </h2>
-        <div className="flex gap-1 rounded-full bg-gray-800 p-1" role="group" aria-label="Periodo">
+        <div className="flex gap-1 rounded-full bg-gray-800 p-1" role="group" aria-label={t('Periodo')}>
           {(Object.keys(PERIOD_NAMES) as Period[]).map((p) => (
             <button
               key={p}
@@ -44,14 +45,14 @@ export default function Highlights({ items, onOpen }: { items: GameItem[]; onOpe
       </div>
 
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-        <Stat label="Partidas" value={String(s.games)} />
-        <Stat label="Victorias" value={s.games ? `${Math.round((s.wins / s.games) * 100)} %` : '—'} sub={`${s.wins}V · ${s.draws}T · ${s.losses}D`} />
-        <Stat label="Precisión media" value={s.accuracy !== null ? percent(s.accuracy) : '—'} sub={`${s.analyzed} analizadas`} />
-        <Stat label="Mejor racha" value={s.winStreak ? `${s.winStreak} ${s.winStreak === 1 ? 'victoria' : 'victorias'}` : '—'} />
+        <Stat label={t('Partidas')} value={String(s.games)} />
+        <Stat label={t('Victorias')} value={s.games ? `${Math.round((s.wins / s.games) * 100)} %` : '—'} sub={t('{w}V · {d}T · {l}D', { w: s.wins, d: s.draws, l: s.losses })} />
+        <Stat label={t('Precisión media')} value={s.accuracy !== null ? percent(s.accuracy) : '—'} sub={t('{n} analizadas', { n: s.analyzed })} />
+        <Stat label={t('Mejor racha')} value={s.winStreak ? `${s.winStreak} ${s.winStreak === 1 ? t('victoria') : t('victorias')}` : '—'} />
       </div>
 
       {s.games === 0 ? (
-        <p className="card text-sm text-gray-400">No hay partidas en este periodo. Prueba con un periodo más largo.</p>
+        <p className="card text-sm text-gray-400">{t('No hay partidas en este periodo. Prueba con un periodo más largo.')}</p>
       ) : (
         <div className="grid gap-2 sm:grid-cols-2">
           {cards.map((c) => (
@@ -68,7 +69,7 @@ export default function Highlights({ items, onOpen }: { items: GameItem[]; onOpe
                 <span className="block text-xs font-semibold uppercase tracking-wide text-gray-400">{c.title}</span>
                 {c.h ? (
                   <>
-                    <span className="block font-semibold first-letter:uppercase" data-testid={c.title === 'Tu mejor partida' ? 'best-game-why' : undefined}>
+                    <span className="block font-semibold first-letter:uppercase" data-testid={c.title === t('Tu mejor partida') ? 'best-game-why' : undefined}>
                       {c.value(c.h)}
                     </span>
                     <span className="block truncate text-xs text-gray-400">
@@ -76,7 +77,7 @@ export default function Highlights({ items, onOpen }: { items: GameItem[]; onOpe
                     </span>
                   </>
                 ) : (
-                  <span className="block text-sm text-gray-400">{c.empty ?? 'Analiza partidas para verlo'}</span>
+                  <span className="block text-sm text-gray-400">{c.empty ?? t('Analiza partidas para verlo')}</span>
                 )}
               </span>
               {c.h && (

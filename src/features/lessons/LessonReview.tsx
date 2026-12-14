@@ -7,6 +7,7 @@ import type { GuessStep, Lesson } from '../../content/schema'
 import Notice from '../../ui/Notice'
 import { award } from '../gamification/store'
 import Guess from './steps/GuessStep'
+import { t } from '../../i18n'
 
 /** Ejercicios por sesión de repaso. */
 export const LESSON_REVIEW_MAX = 8
@@ -49,20 +50,20 @@ export default function LessonReview({ onExit, onLesson }: { onExit: () => void;
   }, [])
 
   if (error)
-    return <Notice title="No se pudo cargar el repaso" actions={[{ label: 'Volver', primary: true, onClick: onExit }]}>Comprueba la conexión e inténtalo de nuevo.</Notice>
-  if (!items) return <p className="text-gray-400">Preparando tu repaso…</p>
+    return <Notice title={t('No se pudo cargar el repaso')} actions={[{ label: t('Volver'), primary: true, onClick: onExit }]}>{t('Comprueba la conexión e inténtalo de nuevo.')}</Notice>
+  if (!items) return <p className="text-gray-400">{t('Preparando tu repaso…')}</p>
   if (k >= items.length)
     return (
       <div className="card animate-pop mx-auto max-w-md space-y-4 text-center">
         <p className="text-5xl" aria-hidden="true">🧠</p>
-        <h1 className="page-title">{items.length ? '¡Repaso hecho!' : 'Nada que repasar hoy'}</h1>
+        <h1 className="page-title">{items.length ? t('¡Repaso hecho!') : t('Nada que repasar hoy')}</h1>
         <p className="text-gray-300">
           {items.length
-            ? `${ok} de ${items.length} a la primera. Lo que fallaste volverá pronto; lo demás, más adelante.`
-            : 'Los ejercicios de tus lecciones volverán aquí cuando toque repasarlos.'}
+            ? t('{ok} de {total} a la primera. Lo que fallaste volverá pronto; lo demás, más adelante.', { ok, total: items.length })
+            : t('Los ejercicios de tus lecciones volverán aquí cuando toque repasarlos.')}
         </p>
         <button className="btn btn-primary min-h-12 w-full rounded-full" onClick={onExit}>
-          Volver
+          {t('Volver')}
         </button>
       </div>
     )
@@ -78,16 +79,16 @@ export default function LessonReview({ onExit, onLesson }: { onExit: () => void;
       <div className="flex items-start gap-3">
         <div className="min-w-0 flex-1">
           <p className="text-sm text-gray-400">
-            Repaso de lecciones · {k + 1} de {items.length}
+            {t('Repaso de lecciones')} · {t('{done} de {total}', { done: k + 1, total: items.length })}
           </p>
           <h1 className="text-2xl">
-            <button className="text-left hover:underline" onClick={() => onLesson(it.lesson.id)} title="Abrir la lección">
+            <button className="text-left hover:underline" onClick={() => onLesson(it.lesson.id)} title={t('Abrir la lección')}>
               {it.lesson.title}
             </button>
           </h1>
         </div>
         <button className="btn btn-ghost" onClick={onExit}>
-          Salir
+          {t('Salir')}
         </button>
       </div>
       <div className="flex gap-1" aria-hidden="true">
@@ -109,7 +110,7 @@ export default function LessonReview({ onExit, onLesson }: { onExit: () => void;
               setK(k + 1)
             }}
           >
-            {k === items.length - 1 ? 'Terminar' : 'Siguiente'}
+            {k === items.length - 1 ? t('Terminar') : t('Siguiente')}
           </button>
         }
       />

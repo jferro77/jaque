@@ -1,3 +1,4 @@
+import { t, tk } from '../i18n/index.ts'
 /** Logros: se desbloquean a partir de estadísticas derivadas del progreso (lógica pura). */
 
 export interface GamiStats {
@@ -37,89 +38,89 @@ const tiers = (
   icon: string,
   stat: keyof GamiStats,
   list: [number, string, string][],
-): Achievement[] => list.map(([goal, name, description], i) => ({ id: `${base}-${i + 1}`, icon, name, description, stat, goal }))
+): Achievement[] => list.map(([goal, name, description], i) => ({ id: `${base}-${i + 1}`, icon, name: t(name), description: t(description), stat, goal }))
 
 export const ACHIEVEMENTS: Achievement[] = [
   ...tiers('streak', '🔥', 'longestStreak', [
-    [3, 'Calentando', 'Racha de 3 días.'],
-    [7, 'Una semana', 'Racha de 7 días.'],
-    [30, 'Un mes sin fallar', 'Racha de 30 días.'],
-    [100, 'Centenario', 'Racha de 100 días.'],
-    [365, 'Un año de ajedrez', 'Racha de 365 días.'],
+    [3, tk('Calentando'), tk('Racha de 3 días.')],
+    [7, tk('Una semana'), tk('Racha de 7 días.')],
+    [30, tk('Un mes sin fallar'), tk('Racha de 30 días.')],
+    [100, tk('Centenario'), tk('Racha de 100 días.')],
+    [365, tk('Un año de ajedrez'), tk('Racha de 365 días.')],
   ]),
   ...tiers('xp', '⭐', 'totalXp', [
-    [100, 'Primeros pasos', 'Gana 100 XP.'],
-    [1000, 'Constante', 'Gana 1000 XP.'],
-    [5000, 'Dedicado', 'Gana 5000 XP.'],
-    [20000, 'Incansable', 'Gana 20 000 XP.'],
+    [100, tk('Primeros pasos'), tk('Gana 100 XP.')],
+    [1000, tk('Constante'), tk('Gana 1000 XP.')],
+    [5000, tk('Dedicado'), tk('Gana 5000 XP.')],
+    [20000, tk('Incansable'), tk('Gana 20 000 XP.')],
   ]),
   ...tiers('puzzles', '🧩', 'puzzlesSolved', [
-    [1, 'Primer puzzle', 'Resuelve tu primer puzzle.'],
-    [50, 'Ojo táctico', 'Resuelve 50 puzzles.'],
-    [250, 'Cazador de combinaciones', 'Resuelve 250 puzzles.'],
-    [1000, 'Máquina táctica', 'Resuelve 1000 puzzles.'],
+    [1, tk('Primer puzzle'), tk('Resuelve tu primer puzzle.')],
+    [50, tk('Ojo táctico'), tk('Resuelve 50 puzzles.')],
+    [250, tk('Cazador de combinaciones'), tk('Resuelve 250 puzzles.')],
+    [1000, tk('Máquina táctica'), tk('Resuelve 1000 puzzles.')],
   ]),
   ...tiers('lessons', '📘', 'lessonsCompleted', [
-    [1, 'Primera lección', 'Completa una lección.'],
-    [10, 'Buen alumno', 'Completa 10 lecciones.'],
-    [50, 'Estudioso', 'Completa 50 lecciones.'],
-    [150, 'Erudito', 'Completa 150 lecciones.'],
+    [1, tk('Primera lección'), tk('Completa una lección.')],
+    [10, tk('Buen alumno'), tk('Completa 10 lecciones.')],
+    [50, tk('Estudioso'), tk('Completa 50 lecciones.')],
+    [150, tk('Erudito'), tk('Completa 150 lecciones.')],
   ]),
   ...tiers('daily', '📅', 'dailyPuzzles', [
-    [1, 'Puzzle del día', 'Resuelve un puzzle del día.'],
-    [7, 'Cita diaria', 'Resuelve 7 puzzles del día.'],
-    [30, 'Coleccionista', 'Resuelve 30 puzzles del día.'],
+    [1, tk('Puzzle del día'), tk('Resuelve un puzzle del día.')],
+    [7, tk('Cita diaria'), tk('Resuelve 7 puzzles del día.')],
+    [30, tk('Coleccionista'), tk('Resuelve 30 puzzles del día.')],
   ]),
   ...tiers('goal', '🎯', 'goalDays', [
-    [1, 'Objetivo cumplido', 'Cumple tu objetivo diario.'],
-    [10, 'Disciplina', 'Cumple el objetivo 10 días.'],
-    [50, 'Hábito de hierro', 'Cumple el objetivo 50 días.'],
+    [1, tk('Objetivo cumplido'), tk('Cumple tu objetivo diario.')],
+    [10, tk('Disciplina'), tk('Cumple el objetivo 10 días.')],
+    [50, tk('Hábito de hierro'), tk('Cumple el objetivo 50 días.')],
   ]),
   ...tiers('openings', '♟', 'openingLines', [
-    [10, 'Teórico', 'Repasa 10 líneas de tu repertorio.'],
-    [100, 'Memoria de elefante', 'Repasa 100 líneas de tu repertorio.'],
+    [10, tk('Teórico'), tk('Repasa 10 líneas de tu repertorio.')],
+    [100, tk('Memoria de elefante'), tk('Repasa 100 líneas de tu repertorio.')],
   ]),
   ...tiers('mistakes', '🔁', 'mistakesFixed', [
-    [5, 'Aprender del error', 'Corrige 5 errores de tus partidas.'],
-    [50, 'Sin tropezar dos veces', 'Corrige 50 errores de tus partidas.'],
+    [5, tk('Aprender del error'), tk('Corrige 5 errores de tus partidas.')],
+    [50, tk('Sin tropezar dos veces'), tk('Corrige 50 errores de tus partidas.')],
   ]),
   ...tiers('rush', '⏱', 'bestRush', [
-    [10, 'Contrarreloj', 'Haz 10 en una contrarreloj.'],
-    [20, 'Rayo', 'Haz 20 en una contrarreloj.'],
-    [30, 'Relámpago', 'Haz 30 en una contrarreloj.'],
+    [10, tk('Contrarreloj'), tk('Haz 10 en una contrarreloj.')],
+    [20, tk('Rayo'), tk('Haz 20 en una contrarreloj.')],
+    [30, tk('Relámpago'), tk('Haz 30 en una contrarreloj.')],
   ]),
   ...tiers('survival', '🛡', 'bestSurvival', [
-    [15, 'Superviviente', 'Haz 15 en supervivencia.'],
-    [30, 'Inquebrantable', 'Haz 30 en supervivencia.'],
+    [15, tk('Superviviente'), tk('Haz 15 en supervivencia.')],
+    [30, tk('Inquebrantable'), tk('Haz 30 en supervivencia.')],
   ]),
   ...tiers('nofail', '💎', 'bestStreakRun', [
-    [10, 'Pulso firme', 'Encadena 10 puzzles sin fallos.'],
-    [25, 'Precisión', 'Encadena 25 puzzles sin fallos.'],
+    [10, tk('Pulso firme'), tk('Encadena 10 puzzles sin fallos.')],
+    [25, tk('Precisión'), tk('Encadena 25 puzzles sin fallos.')],
   ]),
   ...tiers('rating', '📈', 'puzzleRating', [
-    [1200, 'Club', 'Rating de puzzles 1200.'],
-    [1600, 'Fuerte', 'Rating de puzzles 1600.'],
-    [2000, 'Experto', 'Rating de puzzles 2000.'],
+    [1200, tk('Club'), tk('Rating de puzzles 1200.')],
+    [1600, tk('Fuerte'), tk('Rating de puzzles 1600.')],
+    [2000, tk('Experto'), tk('Rating de puzzles 2000.')],
   ]),
   ...tiers('games', '📊', 'gamesAnalyzed', [
-    [1, 'Primera revisión', 'Analiza tu primera partida.'],
-    [25, 'Autocrítico', 'Analiza 25 partidas tuyas.'],
-    [100, 'Archivo personal', 'Analiza 100 partidas tuyas.'],
+    [1, tk('Primera revisión'), tk('Analiza tu primera partida.')],
+    [25, tk('Autocrítico'), tk('Analiza 25 partidas tuyas.')],
+    [100, tk('Archivo personal'), tk('Analiza 100 partidas tuyas.')],
   ]),
   ...tiers('accuracy', '🎯', 'bestGameAccuracy', [
-    [85, 'Juego limpio', 'Una partida con un 85 % de precisión.'],
-    [92, 'Quirúrgico', 'Una partida con un 92 % de precisión.'],
-    [97, 'Como un motor', 'Una partida con un 97 % de precisión.'],
+    [85, tk('Juego limpio'), tk('Una partida con un 85 % de precisión.')],
+    [92, tk('Quirúrgico'), tk('Una partida con un 92 % de precisión.')],
+    [97, tk('Como un motor'), tk('Una partida con un 97 % de precisión.')],
   ]),
   ...tiers('brilliant', '‼️', 'brilliantsTotal', [
-    [1, 'Brillante', 'Haz tu primera jugada brillante en una partida.'],
-    [10, 'Artista', 'Suma 10 jugadas brillantes en tus partidas.'],
+    [1, tk('Brillante'), tk('Haz tu primera jugada brillante en una partida.')],
+    [10, tk('Artista'), tk('Suma 10 jugadas brillantes en tus partidas.')],
   ]),
   ...tiers('upset', '🏆', 'bestUpset', [
-    [100, 'David contra Goliat', 'Gana a alguien con 100 puntos más que tú.'],
-    [300, 'Matagigantes', 'Gana a alguien con 300 puntos más que tú.'],
+    [100, tk('David contra Goliat'), tk('Gana a alguien con 100 puntos más que tú.')],
+    [300, tk('Matagigantes'), tk('Gana a alguien con 300 puntos más que tú.')],
   ]),
-  { id: 'freeze-1', icon: '🧊', name: 'Salvado por el hielo', description: 'Un congelador salvó tu racha.', stat: 'freezesUsed', goal: 1 },
+  { id: 'freeze-1', icon: '🧊', name: t('Salvado por el hielo'), description: t('Un congelador salvó tu racha.'), stat: 'freezesUsed', goal: 1 },
 ]
 
 export function unlocked(stats: GamiStats): Set<string> {

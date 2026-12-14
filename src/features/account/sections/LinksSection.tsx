@@ -10,6 +10,7 @@ import { readJson } from '../../../lib/storage'
 import UsernameForm from '../UsernameForm'
 import { SYNCED_EVENT } from '../syncStore'
 import { box, btn } from './styles'
+import { t } from '../../../i18n'
 
 /** Cuentas externas (Lichess y Chess.com). También la usa la introducción. */
 export default function LinksSection() {
@@ -77,7 +78,7 @@ export default function LinksSection() {
     void Promise.resolve().then(() =>
       run('lichess', async () => {
         if (!saved || !code || params.get('state') !== saved.state)
-          throw new Error(params.get('error') === 'access_denied' ? 'Has cancelado la conexión con Lichess.' : 'La conexión con Lichess no se pudo completar.')
+          throw new Error(params.get('error') === 'access_denied' ? t('Has cancelado la conexión con Lichess.') : t('La conexión con Lichess no se pudo completar.'))
         await finishLichessConnect(code, saved.verifier)
       }),
     )
@@ -105,13 +106,13 @@ export default function LinksSection() {
 
   return (
     <section className={box}>
-      <h2 className="text-lg">Lichess y Chess.com</h2>
+      <h2 className="text-lg">{t('Lichess y Chess.com')}</h2>
       <p className="text-sm text-gray-300">
-        Con tu usuario importamos tu rating y tus partidas.
+        {t('Con tu usuario importamos tu rating y tus partidas.')}
       </p>
       {strength?.fromGames && (
         <p className="rounded-lg bg-gray-900 p-3">
-          Nivel estimado: <strong>{strength.level.name}</strong> <span className="text-sm text-gray-400">(≈{strength.rating})</span>
+          {t('Nivel estimado:')} <strong>{strength.level.name}</strong> <span className="text-sm text-gray-400">(≈{strength.rating})</span>
         </p>
       )}
 
@@ -125,14 +126,14 @@ export default function LinksSection() {
               <p className="text-gray-400">
                 {Object.entries(l.ratings)
                   .map(([k, v]) => `${RATING_NAMES[k] ?? k} ${v.rating}`)
-                  .join(' · ') || 'Sin rating todavía'}
+                  .join(' · ') || t('Sin rating todavía')}
               </p>
               <div className="flex gap-2 pt-1">
                 <button className={btn} disabled={!!busy} onClick={() => importGames(l)}>
-                  {busy === `games-${l.id}` ? 'Importando…' : 'Actualizar partidas'}
+                  {busy === `games-${l.id}` ? t('Importando…') : t('Actualizar partidas')}
                 </button>
                 <button className={btn} disabled={!!busy} onClick={() => unlink(l)}>
-                  Desconectar
+                  {t('Desconectar')}
                 </button>
               </div>
             </div>
@@ -141,14 +142,14 @@ export default function LinksSection() {
 
       {!lichess && (
         <div className="space-y-1.5">
-          <UsernameForm site="lichess" busy={busy === 'lichess'} disabled={!!busy} label="Conectar Lichess" onConnect={connectLi} />
+          <UsernameForm site="lichess" busy={busy === 'lichess'} disabled={!!busy} label={t('Conectar Lichess')} onConnect={connectLi} />
           <button className="text-sm font-semibold text-brand underline-offset-4 hover:underline" onClick={() => startLichessConnect()}>
-            O entrar con tu cuenta de Lichess
+            {t('O entrar con tu cuenta de Lichess')}
           </button>
         </div>
       )}
-      {!chesscom && <UsernameForm site="chesscom" busy={busy === 'chesscom'} disabled={!!busy} label="Conectar Chess.com" onConnect={connectCc} />}
-      {games > 0 && <p className="text-sm text-gray-400">{games} partidas importadas en este dispositivo.</p>}
+      {!chesscom && <UsernameForm site="chesscom" busy={busy === 'chesscom'} disabled={!!busy} label={t('Conectar Chess.com')} onConnect={connectCc} />}
+      {games > 0 && <p className="text-sm text-gray-400">{t('{n} partidas importadas en este dispositivo.', { n: games })}</p>}
       {error && <p className="text-sm text-red-400">{error}</p>}
     </section>
   )
@@ -157,9 +158,9 @@ export default function LinksSection() {
 const RATING_NAMES: Record<string, string> = {
   bullet: 'Bullet',
   blitz: 'Blitz',
-  rapid: 'Rápidas',
-  classical: 'Clásicas',
-  correspondence: 'Correspondencia',
-  daily: 'Diarias',
-  puzzle: 'Puzzles',
+  rapid: t('Rápidas'),
+  classical: t('Clásicas'),
+  correspondence: t('Correspondencia'),
+  daily: t('Diarias'),
+  puzzle: t('Puzzles'),
 }

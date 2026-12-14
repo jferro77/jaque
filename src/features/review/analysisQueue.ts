@@ -16,6 +16,7 @@ import { createEngine, type Engine } from '../engine/engine'
 import { currentDevice, DEEP_MOVETIME_MS, deepDepthFor, defaultDepth } from '../../lib/device'
 import { addGameTiming, heapMB, readPerf, writePerf } from '../../lib/perf'
 import type { ImportedGame } from '../../lib/db'
+import { t } from '../../i18n'
 
 /**
  * Análisis por lotes: una instancia propia de Stockfish (Web Worker) recorre las partidas pendientes,
@@ -105,7 +106,7 @@ export function useQueue(): QueueState {
 let bookP: Promise<Set<string>> | null = null
 export function loadBookEpds(): Promise<Set<string>> {
   if (!bookP) {
-    const p = fetchJson<{ openings: string[][] }>(`${import.meta.env.BASE_URL}data/openings.json`, 'las aperturas').then((d) =>
+    const p = fetchJson<{ openings: string[][] }>(`${import.meta.env.BASE_URL}data/openings.json`, t('las aperturas')).then((d) =>
       bookPositions(d.openings.map((o) => o[3].split(' '))),
     )
     bookP = p
@@ -253,7 +254,7 @@ async function runAll() {
   } catch (e) {
     if ((e as Error).name !== 'AbortError') {
       setAll('paused')
-      set({ error: friendlyError(e, { fallback: 'El análisis se detuvo por un error. Vuelve a intentarlo.' }) })
+      set({ error: friendlyError(e, { fallback: t('El análisis se detuvo por un error. Vuelve a intentarlo.') }) })
     }
     eng.stop()
   } finally {
@@ -287,7 +288,7 @@ export async function runAnalysis(ids?: string[]) {
       window.dispatchEvent(new Event(REVIEWS_EVENT))
     }
   } catch (e) {
-    if ((e as Error).name !== 'AbortError') set({ error: friendlyError(e, { fallback: 'El análisis se detuvo por un error. Vuelve a intentarlo.' }) })
+    if ((e as Error).name !== 'AbortError') set({ error: friendlyError(e, { fallback: t('El análisis se detuvo por un error. Vuelve a intentarlo.') }) })
     eng.stop()
   } finally {
     releaseEngine()

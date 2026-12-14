@@ -7,7 +7,8 @@
  * y las jugadas sueltas con letras españolas. Lo que no se sabe traducir (apellidos) se deja igual.
  */
 
-const sanEs = (san: string) => san.replace(/[NBRQK]/g, (c) => ({ N: 'C', B: 'A', R: 'T', Q: 'D', K: 'R' })[c]!)
+import { getLang } from '../i18n/index.ts'
+import { localSan } from './notation.ts'
 
 /** Familias con nombre propio en español (clave sin apóstrofos, en minúsculas). */
 const FAMILIES: [string, string][] = [
@@ -255,7 +256,7 @@ function translateSegment(words: string[]): string {
   const head = last ? HEADS[key(last)] : undefined
   if (!head) {
     return words
-      .map((w) => (isMove(w) ? sanEs(w) : (LOOSE[key(w)] ?? ADJ[key(w)]?.[0] ?? w)))
+      .map((w) => (isMove(w) ? localSan(w, 'es') : (LOOSE[key(w)] ?? ADJ[key(w)]?.[0] ?? w)))
       .join(' ')
   }
   const [noun, gender] = head
@@ -277,7 +278,7 @@ function translateSegment(words: string[]): string {
     }
     if (ADJ[k]) adjectives.push(ADJ[k][gender === 'm' ? 0 : 1])
     else if (COMPLEMENTS[k]) complements.push(COMPLEMENTS[k])
-    else if (isMove(mods[i])) names.push(sanEs(mods[i]))
+    else if (isMove(mods[i])) names.push(localSan(mods[i], 'es'))
     else names.push(mods[i])
   }
   return [noun, ...names, ...complements, ...adjectives].join(' ')
@@ -334,4 +335,13 @@ export function openingNameEs(name: string | undefined | null): string {
   const out = parts.length ? `${family}: ${parts.join(', ')}` : (family ?? trimmed)
   cache.set(name, out)
   return out
+}
+
+/**
+ * Nombre de apertura en el idioma de la interfaz: el dataset de Lichess ya está en inglés, así que en inglés se usa
+ * tal cual; en español se traduce con `openingNameEs`.
+ */
+export function openingName(name: string | undefined | null, lang: string = getLang()): string {
+  if (!name) return ''
+  return lang === 'es' ? openingNameEs(name) : name.trim()
 }

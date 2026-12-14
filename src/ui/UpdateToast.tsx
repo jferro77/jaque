@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import Icon from './Icon'
 import { applyUpdate, UPDATE_EVENT, updateReady } from '../lib/pwaUpdate'
+import { t } from '../i18n'
 
 /** Aviso de versión nueva: se aplica cuando el usuario quiere (o al volver a abrir la app). */
 export default function UpdateToast() {
@@ -22,13 +23,13 @@ export default function UpdateToast() {
         <Icon name="refresh" size={20} />
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block text-sm font-semibold">Hay una versión nueva</span>
-        <span className="block text-xs text-gray-400">Actualiza cuando acabes lo que estás haciendo.</span>
+        <span className="block text-sm font-semibold">{t('Hay una versión nueva')}</span>
+        <span className="block text-xs text-gray-400">{t('Actualiza cuando acabes lo que estás haciendo.')}</span>
       </span>
       <button className="btn btn-primary min-h-9 px-3" onClick={applyUpdate}>
-        Actualizar
+        {t('Actualizar')}
       </button>
-      <button className="btn btn-ghost min-h-9 px-2" aria-label="Cerrar aviso" onClick={() => setShow(false)}>
+      <button className="btn btn-ghost min-h-9 px-2" aria-label={t('Cerrar aviso')} onClick={() => setShow(false)}>
         <Icon name="close" size={16} />
       </button>
     </div>

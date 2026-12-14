@@ -6,6 +6,7 @@ import type { DrawShape } from 'chessground/draw'
 import type { Key } from 'chessground/types'
 import { describeBoard, isPromotion, legalDests, parseMoveInput, sanOf, spokenMove, turnColor, type Color } from '../../lib/chess'
 import { moveSound } from '../../ui/sound'
+import { t } from '../../i18n'
 
 export interface BoardProps {
   fen: string
@@ -109,8 +110,8 @@ export default function Board(props: BoardProps) {
     ownMove.current = null
     const chess = new Chess(fen)
     const parts: string[] = []
-    if (san && !mine) parts.push(`${chess.turn() === 'w' ? 'Negras' : 'Blancas'}: ${spokenMove(san)}.`)
-    else if (chess.isCheckmate()) parts.push('Jaque mate.')
+    if (san && !mine) parts.push(`${chess.turn() === 'w' ? t('Negras') : t('Blancas')}: ${spokenMove(san)}.`)
+    else if (chess.isCheckmate()) parts.push(t('Jaque mate.'))
     if (parts.length) setLive((l) => parts.join(' ') + (l.endsWith('\u00a0') ? '' : '\u00a0'))
   }, [fen, lastMove])
 
@@ -141,7 +142,7 @@ export default function Board(props: BoardProps) {
                 {x[color]}
               </button>
             ))}
-            <button className="px-2 text-gray-300" onClick={() => setPromo(null)} aria-label="Cancelar">
+            <button className="px-2 text-gray-300" onClick={() => setPromo(null)} aria-label={t('Cancelar')}>
               ✕
             </button>
           </div>
@@ -189,7 +190,7 @@ function MoveInput({ fen, myTurn, onMove }: { fen: string; myTurn: boolean; onMo
             requestAnimationFrame(() => input.current?.focus())
           }}
         >
-          ⌨️ Teclado
+          ⌨️ {t('Teclado')}
         </button>
       </div>
     )
@@ -200,12 +201,12 @@ function MoveInput({ fen, myTurn, onMove }: { fen: string; myTurn: boolean; onMo
         e.preventDefault()
         if (!text.trim()) return
         if (!myTurn) {
-          setError('Espera: ahora mueve el rival.')
+          setError(t('Espera: ahora mueve el rival.'))
           return
         }
         const uci = parseMoveInput(fen, text)
         if (!uci) {
-          setError(`«${text.trim()}» no es una jugada legal aquí. Ejemplos: Cf3, e4, O-O, e2e4.`)
+          setError(t('«{move}» no es una jugada legal aquí. Ejemplos: Cf3, e4, O-O, e2e4.', { move: text.trim() }))
           return
         }
         setError('')
@@ -216,13 +217,13 @@ function MoveInput({ fen, myTurn, onMove }: { fen: string; myTurn: boolean; onMo
     >
       <div className="flex gap-2">
         <label className="sr-only" htmlFor="move-input">
-          Escribe tu jugada
+          {t('Escribe tu jugada')}
         </label>
         <input
           ref={input}
           id="move-input"
           className="input min-w-0 flex-1"
-          placeholder="Tu jugada: Cf3, e4, O-O…"
+          placeholder={t('Tu jugada: Cf3, e4, O-O…')}
           autoComplete="off"
           autoCapitalize="off"
           spellCheck={false}
@@ -235,7 +236,7 @@ function MoveInput({ fen, myTurn, onMove }: { fen: string; myTurn: boolean; onMo
           }}
         />
         <button type="submit" className="btn">
-          Jugar
+          {t('Jugar')}
         </button>
       </div>
       {error && (

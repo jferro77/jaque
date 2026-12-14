@@ -8,6 +8,7 @@ import WhyWrong, { type WrongMove } from '../engine/WhyWrong'
 import { loadBand, loadPuzzleIndex, PUZZLES_LOAD_ERROR } from '../puzzles/data'
 import { award, useGamiState } from './store'
 import Notice from '../../ui/Notice'
+import { locale, t } from '../../i18n'
 
 /** Puzzle del día: el mismo para todos los de tu franja de nivel; un intento cuenta para la XP. */
 export default function DailyPuzzle() {
@@ -34,7 +35,7 @@ export default function DailyPuzzle() {
     ;(async () => {
       const idx = await loadPuzzleIndex()
       const pick = dailyPuzzlePick(today, idx.bands, tier)
-      if (!pick) return setError('No hay puzzles disponibles.')
+      if (!pick) return setError(t('No hay puzzles disponibles.'))
       const band = await loadBand(pick.file)
       setPuzzle(band[pick.index % band.length])
     })().catch((e) => {
@@ -47,8 +48,8 @@ export default function DailyPuzzle() {
     setError('')
     setAttempt((a) => a + 1)
   }
-  if (!g && gamiError) return <Notice title="No se pudo cargar tu progreso" actions={[{ label: 'Reintentar', onClick: retryGami, primary: true }]} />
-  if (!g) return <p className="text-gray-400">Cargando…</p>
+  if (!g && gamiError) return <Notice title={t('No se pudo cargar tu progreso')} actions={[{ label: t('Reintentar'), onClick: retryGami, primary: true }]} />
+  if (!g) return <p className="text-gray-400">{t(t('Cargando…'))}</p>
   const earlier = g.events.find((e) => e.source === 'daily' && e.day === g.today)
   const done = result !== null || !!earlier
   const solved = result ?? (earlier ? earlier.amount >= XP.daily : null)
@@ -68,35 +69,35 @@ export default function DailyPuzzle() {
         ) : (
           <div className="flex aspect-square w-full items-center justify-center rounded-[14px] bg-gray-800 text-gray-400">
             {error === PUZZLES_LOAD_ERROR ? (
-              <Notice compact title={error} actions={[{ label: 'Reintentar', primary: true, onClick: retry }]}>
-                Comprueba la conexión e inténtalo de nuevo.
+              <Notice compact title={error} actions={[{ label: t('Reintentar'), primary: true, onClick: retry }]}>
+                {t('Comprueba la conexión e inténtalo de nuevo.')}
               </Notice>
             ) : (
-              error || 'Cargando…'
+              error || t('Cargando…')
             )}
           </div>
         )}
       </div>
       <div className="space-y-3">
         <div className="card">
-          <h1 className="page-title">Puzzle del día</h1>
+          <h1 className="page-title">{t('Puzzle del día')}</h1>
           <p className="text-sm text-gray-400">
-            {new Date(`${g.today}T12:00`).toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' })} · el mismo para todos los de tu nivel{tier ? ` (franja ${DAILY_TIERS[tier].name.toLowerCase()})` : ''}. Solo cuenta el
-            primer intento: {XP.daily} XP si lo resuelves.
+            {new Date(`${g.today}T12:00`).toLocaleDateString(locale(), { weekday: 'long', day: 'numeric', month: 'long' })} · {t('el mismo para todos los de tu nivel')}
+            {tier ? ` (${t('franja {name}', { name: DAILY_TIERS[tier].name.toLowerCase() })})` : ''}. {t('Solo cuenta el primer intento: {xp} XP si lo resuelves.', { xp: XP.daily })}
           </p>
-          {puzzle && <p className="mt-2 font-semibold">Juegan las {puzzleStart(puzzle).userColor === 'white' ? 'blancas' : 'negras'}</p>}
+          {puzzle && <p className="mt-2 font-semibold">{puzzleStart(puzzle).userColor === 'white' ? t('Juegan las blancas') : t('Juegan las negras')}</p>}
         </div>
         {done && puzzle && (
           <div className="card">
             <p className={solved ? 'text-green-400' : 'text-red-300'}>
-              {solved ? '¡Resuelto! Vuelve mañana para el siguiente.' : 'Hoy no salió. Mañana hay otro.'}
+              {solved ? t('¡Resuelto! Vuelve mañana para el siguiente.') : t('Hoy no salió. Mañana hay otro.')}
             </p>
             {wrong && <div className="mt-2"><WhyWrong move={wrong} /></div>}
             <p className="mt-1 text-sm text-gray-300">
-              Solución: <span className="font-mono">{solutionText(puzzle)}</span>
+              {t('Solución:')} <span className="font-mono">{solutionText(puzzle)}</span>
             </p>
             <p className="mt-1 text-sm text-gray-400">
-              Rating {puzzle.rating} · {visibleThemes(puzzle.themes).join(', ')}
+              {t('Rating')} {puzzle.rating} · {visibleThemes(puzzle.themes).join(', ')}
             </p>
             <button className="btn mt-2" onClick={() => setReplay((r) => r + 1)}>
               Repetir (sin XP)

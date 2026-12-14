@@ -1,6 +1,7 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react'
 import { reportError } from '../lib/errorReport'
 import Icon from './Icon'
+import { t } from '../i18n'
 
 interface Props {
   children: ReactNode
@@ -36,14 +37,14 @@ export default class ErrorBoundary extends Component<Props, { error: Error | nul
         <span className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-gray-700 text-coral">
           <Icon name="close" size={24} />
         </span>
-        <h1 className="text-xl">Algo ha fallado en esta pantalla</h1>
-        <p className="text-sm text-gray-300">Tu progreso está a salvo. Vuelve a Inicio o recarga la página para intentarlo de nuevo.</p>
+        <h1 className="text-xl">{t('Algo ha fallado en esta pantalla')}</h1>
+        <p className="text-sm text-gray-300">{t('Tu progreso está a salvo. Vuelve a Inicio o recarga la página para intentarlo de nuevo.')}</p>
         <div className="flex flex-wrap justify-center gap-2">
           <button className="btn btn-primary" onClick={home}>
-            Volver a Inicio
+            {t('Volver a Inicio')}
           </button>
           <button className="btn" onClick={() => location.reload()}>
-            Recargar
+            {t('Recargar')}
           </button>
         </div>
       </div>

@@ -4,6 +4,7 @@ import type { QuizStep } from '../../../content/schema'
 import { CoachText, Feedback } from '../visual'
 import { buzz } from '../../../lib/haptics'
 import Layout from './Layout'
+import { t } from '../../../i18n'
 
 /** Paso «quiz»: pregunta con opciones; al fallar se explica por qué (`why`). */
 export default function Quiz({
@@ -65,7 +66,7 @@ export default function Quiz({
         })}
       </div>
       {picked !== null && (
-        <Feedback key={picked} ok={right} text={right ? step.explanation : step.why?.[picked]?.trim() || 'No es correcto. Piénsalo otra vez.'} />
+        <Feedback key={picked} ok={right} text={right ? step.explanation : step.why?.[picked]?.trim() || t('No es correcto. Piénsalo otra vez.')} />
       )}
       {footer}
     </Layout>

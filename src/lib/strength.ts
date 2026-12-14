@@ -2,6 +2,7 @@ import { accountRating } from './external.ts'
 import { isProvisional, SEED_RD, type Glicko } from './glicko.ts'
 import { levelForRating } from './levels.ts'
 import type { LinkedAccount } from './db.ts'
+import { t } from '../i18n/index.ts'
 
 /**
  * Fuerza estimada del jugador (escala de la app, ≈ Elo de club) combinando todo lo que sabemos:
@@ -35,11 +36,11 @@ export interface GamePerformance {
 }
 
 const RATE_NAMES: Record<string, string> = {
-  rapid: 'rápidas',
-  classical: 'clásicas',
+  rapid: t('rápidas'),
+  classical: t('clásicas'),
   blitz: 'blitz',
-  daily: 'diarias',
-  correspondence: 'correspondencia',
+  daily: t('diarias'),
+  correspondence: t('correspondencia'),
   bullet: 'bullet',
 }
 
@@ -75,7 +76,7 @@ export function estimateStrength(input: {
       rating: r.rating,
       // Una cuenta con muchas partidas en ese ritmo es la mejor señal.
       weight: r.games >= 30 ? 3 : r.games >= 10 ? 2 : 1,
-      detail: `${r.original} en ${name}${r.games ? ` (${r.games} partidas)` : ''}`,
+      detail: t('{rating} en {site}', { rating: r.original, site: name }) + (r.games ? ` (${t('{n} partidas', { n: r.games })})` : ''),
     })
   }
 
@@ -83,20 +84,20 @@ export function estimateStrength(input: {
   if (recent.length) {
     parts.push({
       kind: 'games',
-      label: 'Tus partidas analizadas',
+      label: t('Tus partidas analizadas'),
       rating: round10(trimmedMean(recent.map((g) => g.performance))),
       weight: (3 * recent.length) / GAMES_WINDOW,
-      detail: `rendimiento medio en ${recent.length} ${recent.length === 1 ? 'partida' : 'partidas'}`,
+      detail: recent.length === 1 ? t('rendimiento medio en 1 partida') : t('rendimiento medio en {n} partidas', { n: recent.length }),
     })
   }
 
   if (input.puzzle && !isProvisional(input.puzzle)) {
     parts.push({
       kind: 'puzzles',
-      label: 'Puzzles en Jaque',
+      label: t('Puzzles en Jaque'),
       rating: Math.round(input.puzzle.rating),
       weight: 1,
-      detail: 'tu rating de puzzles',
+      detail: t('tu rating de puzzles'),
     })
   }
 
@@ -104,10 +105,10 @@ export function estimateStrength(input: {
   if (input.placement && !parts.some((p) => p.kind === 'puzzles')) {
     parts.push({
       kind: 'placement',
-      label: 'Prueba de nivel',
+      label: t('Prueba de nivel'),
       rating: round10(input.placement.rating),
       weight: 1,
-      detail: '12 puzzles de la prueba',
+      detail: t('12 puzzles de la prueba'),
     })
   }
 

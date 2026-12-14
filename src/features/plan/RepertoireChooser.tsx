@@ -5,11 +5,12 @@ import { optionsFor, REPERTOIRES } from '../../content/repertoireData'
 import { sanLineToUci } from '../../lib/chess'
 import { db, getSetting, setSetting } from '../../lib/db'
 import { LEVELS } from '../../lib/levels'
-import { lineId, sanToSpanish } from '../../lib/openings'
+import { lineId, localSan } from '../../lib/openings'
 import MiniBoard from '../board/MiniBoard'
 import Footer from '../onboarding/Footer'
 import Icon from '../../ui/Icon'
 import { ecoForLine, loadOpenings } from '../openings/openingsData'
+import { t } from '../../i18n'
 
 type Choice = Partial<Record<RepSlot, string>>
 const SLOTS: RepSlot[] = ['white', 'vsE4', 'vsD4']
@@ -18,7 +19,7 @@ function pretty(san: string) {
   return san
     .split(' ')
     .slice(0, 6)
-    .map((m, i) => (i % 2 === 0 ? `${i / 2 + 1}.${sanToSpanish(m)}` : sanToSpanish(m)))
+    .map((m, i) => (i % 2 === 0 ? `${i / 2 + 1}.${localSan(m)}` : localSan(m)))
     .join(' ')
 }
 
@@ -83,17 +84,17 @@ export default function RepertoireChooser({ level: initialLevel, onDone, onboard
     setChoice(picked)
     setSaved(picked)
     if (onboarding) return onDone()
-    setMsg('Repertorio guardado: sus líneas ya están en Aperturas para aprenderlas y repasarlas, y sus lecciones en Lecciones › Aperturas.')
+    setMsg(t('Repertorio guardado: sus líneas ya están en Aperturas para aprenderlas y repasarlas, y sus lecciones en Lecciones › Aperturas.'))
   }
 
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center gap-3">
-        {!onboarding && <h1 className="page-title">Tu repertorio</h1>}
-        <select className="input" aria-label="Nivel de las opciones" value={level} onChange={(e) => setLevel(Number(e.target.value))}>
+        {!onboarding && <h1 className="page-title">{t('Tu repertorio')}</h1>}
+        <select className="input" aria-label={t('Nivel de las opciones')} value={level} onChange={(e) => setLevel(Number(e.target.value))}>
           {LEVELS.map((l) => (
             <option key={l.id} value={l.id}>
-              Opciones de nivel {l.id}: {l.name}
+              {t('Opciones de nivel {id}: {name}', { id: l.id, name: l.name })}
             </option>
           ))}
         </select>
@@ -129,14 +130,14 @@ export default function RepertoireChooser({ level: initialLevel, onDone, onboard
           </section>
         ))}
       {onboarding ? (
-        <Footer onNext={save} disabled={!loaded} secondary={{ label: 'Elegir más tarde', onClick: onDone }} />
+        <Footer onNext={save} disabled={!loaded} secondary={{ label: t('Elegir más tarde'), onClick: onDone }} />
       ) : (
         <div className="flex flex-wrap gap-2">
           <button className="btn btn-primary" onClick={save} disabled={!loaded}>
-            Guardar repertorio
+            {t('Guardar repertorio')}
           </button>
           <button className="btn" onClick={onDone}>
-            Volver
+            {t('Volver')}
           </button>
         </div>
       )}

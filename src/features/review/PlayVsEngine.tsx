@@ -4,6 +4,7 @@ import Board from '../board/Board'
 import { isValidFen, playUci, type Color } from '../../lib/chess'
 import Notice from '../../ui/Notice'
 import { getEngine } from '../engine/engine'
+import { t } from '../../i18n'
 
 /** Nivel de habilidad de Stockfish (0–20) que imita a un rival de cada nivel de la app. */
 const SKILL_BY_LEVEL: Record<number, number> = { 1: 0, 2: 3, 3: 6, 4: 10, 5: 15 }
@@ -15,8 +16,8 @@ const SKILL_BY_LEVEL: Record<number, number> = { 1: 0, 2: 3, 3: 6, 4: 10, 5: 15 
 export default function PlayVsEngine(props: Props) {
   if (!isValidFen(props.fen))
     return (
-      <Notice title="Esta posición no es válida" icon="games" actions={[{ label: 'Ir a Partidas', primary: true, onClick: props.onBack }]}>
-        Puede que el enlace esté incompleto o mal copiado.
+      <Notice title={t('Esta posición no es válida')} icon="games" actions={[{ label: t('Ir a Partidas'), primary: true, onClick: props.onBack }]}>
+        {t('Puede que el enlace esté incompleto o mal copiado.')}
       </Notice>
     )
   return <Game {...props} />
@@ -83,27 +84,27 @@ function Game({ fen, color, level, onBack }: Props) {
   const c = new Chess(pos)
   const status = c.isCheckmate()
     ? (c.turn() === 'w') === (color === 'white')
-      ? 'Te han dado mate.'
-      : '¡Jaque mate! Has ganado.'
+      ? t('Te han dado mate.')
+      : t('¡Jaque mate! Has ganado.')
     : c.isDraw()
-      ? 'Tablas.'
+      ? t('Tablas.')
       : thinking
-        ? 'El rival piensa…'
-        : 'Tu turno.'
+        ? t('El rival piensa…')
+        : t('Tu turno.')
   return (
     <div className="grid gap-4 md:grid-cols-[minmax(0,520px)_1fr]">
       <Board fen={pos} orientation={color} movable={thinking ? 'none' : color} lastMove={last} onMove={onMove} />
       <div className="space-y-3">
         <div className="card">
-          <p className="font-semibold">Practica contra un rival de tu nivel</p>
-          <p className="text-sm text-gray-300">Stockfish con habilidad {skill}/20. Juega la posición de tu partida hasta el final.</p>
+          <p className="font-semibold">{t('Practica contra un rival de tu nivel')}</p>
+          <p className="text-sm text-gray-300">{t('Stockfish con habilidad {skill}/20. Juega la posición de tu partida hasta el final.', { skill })}</p>
           <p className="mt-2">{status}</p>
         </div>
         <div className="flex gap-2">
           <button className="btn" disabled={thinking} onClick={reset}>
-            Reiniciar
+            {t('Reiniciar')}
           </button>
-          <button className="btn" onClick={onBack}>Volver</button>
+          <button className="btn" onClick={onBack}>{t('Volver')}</button>
         </div>
       </div>
     </div>

@@ -13,6 +13,7 @@ import type { PlacementResult } from './level'
 import { XP } from '../../lib/xp'
 import { readJson } from '../../lib/storage'
 import { award } from '../gamification/store'
+import { t } from '../../i18n'
 
 /** Respuestas a medias: se puede salir y retomar la prueba donde estaba. */
 const PROGRESS_KEY = 'jaque:placement'
@@ -96,14 +97,13 @@ export default function PlacementTest({ onFinish, onLesson }: { onFinish: () => 
   if (!started)
     return (
       <div className="max-w-2xl space-y-4">
-        <h1 className="page-title">Prueba de nivel</h1>
+        <h1 className="page-title">{t('Prueba de nivel')}</h1>
         <p className="text-lg text-gray-300">
-          {PLACEMENT_QUESTIONS} puzzles que se adaptan a ti. Mide tu táctica; el resultado es el punto de partida de tu
-          nivel y de tu rating de puzzles. Puedes dejarla a medias.
+          {t('{n} puzzles que se adaptan a ti. Mide tu táctica; el resultado es el punto de partida de tu nivel y de tu rating de puzzles. Puedes dejarla a medias.', { n: PLACEMENT_QUESTIONS })}
         </p>
         <div className="flex flex-wrap gap-2">
           <button className="btn btn-primary min-h-12 px-6 text-base" onClick={() => setStarted(true)}>
-            {resume ? `Continuar (puzzle ${state.answers.length + 1} de ${PLACEMENT_QUESTIONS})` : 'Empezar la prueba'}
+            {resume ? t('Continuar (puzzle {n} de {total})', { n: state.answers.length + 1, total: PLACEMENT_QUESTIONS }) : t('Empezar la prueba')}
           </button>
           {resume && (
             <button
@@ -114,11 +114,11 @@ export default function PlacementTest({ onFinish, onLesson }: { onFinish: () => 
                 setStarted(true)
               }}
             >
-              Empezar de nuevo
+              {t('Empezar de nuevo')}
             </button>
           )}
           <button className="btn min-h-12" onClick={onFinish}>
-            Ahora no
+            {t('Ahora no')}
           </button>
         </div>
       </div>
@@ -131,53 +131,51 @@ export default function PlacementTest({ onFinish, onLesson }: { onFinish: () => 
     return (
       <div className="card animate-pop max-w-xl space-y-4" data-testid="placement-result">
         <p className="text-gray-400">
-          Has resuelto {r.solved} de {state.answers.length}
+          {t('Has resuelto {n} de {total}', { n: r.solved, total: state.answers.length })}
         </p>
         <div>
-          <h1 className="page-title">Tu nivel: {r.level.name}</h1>
+          <h1 className="page-title">{t('Tu nivel: {name}', { name: r.level.name })}</h1>
           <p className="figure text-2xl text-brand">
             ≈ {r.rating} <span className="text-base font-semibold text-gray-400">± {r.margin}</span>
           </p>
           <p className="mt-1 text-sm text-gray-300">
             {r.low.id === r.high.id
-              ? `Con ${PLACEMENT_QUESTIONS} puzzles el margen es de unos ${r.margin} puntos, y aun así sigues en ${r.level.name}.`
-              : `Estás cerca de una frontera: tu nivel está entre ${r.low.name} y ${r.high.name}. Te ponemos en ${r.level.name}; tus partidas y puzzles lo irán afinando.`}
+              ? t('Con {n} puzzles el margen es de unos {margin} puntos, y aun así sigues en {level}.', { n: PLACEMENT_QUESTIONS, margin: r.margin, level: r.level.name })
+              : t('Estás cerca de una frontera: tu nivel está entre {low} y {high}. Te ponemos en {level}; tus partidas y puzzles lo irán afinando.', { low: r.low.name, high: r.high.name, level: r.level.name })}
           </p>
         </div>
         {(r.strong.length > 0 || r.weak.length > 0) && (
           <div className="grid gap-2 sm:grid-cols-2">
             {r.strong.length > 0 && (
               <div className="rounded-[14px] bg-ok/15 p-3 text-sm">
-                <p className="font-bold text-ok">💪 Fuerte en</p>
+                <p className="font-bold text-ok">💪 {t('Fuerte en')}</p>
                 <p className="text-gray-200">{r.strong.join(', ')}</p>
               </div>
             )}
             {r.weak.length > 0 && (
               <div className="rounded-[14px] bg-coral-soft p-3 text-sm">
-                <p className="font-bold text-coral">🎯 A mejorar</p>
+                <p className="font-bold text-coral">🎯 {t('A mejorar')}</p>
                 <p className="text-gray-200">{r.weak.join(', ')}</p>
               </div>
             )}
           </div>
         )}
         <p className="text-xs text-gray-400">
-          La prueba solo mide táctica. Sirve también como punto de partida de tu rating de puzzles. Puedes cambiar el nivel en los
-          ajustes del plan.
+          {t('La prueba solo mide táctica. Sirve también como punto de partida de tu rating de puzzles. Puedes cambiar el nivel en los ajustes del plan.')}
         </p>
         {express > 0 && (
           <p className="text-sm text-gray-300">
-            Como empiezas en el nivel {r.level.id}, tu plan incluirá un <span className="font-semibold">repaso exprés</span> de {express}{' '}
-            lecciones clave del nivel {r.level.id - 1}, una al día.
+            {t('Como empiezas en el nivel {level}, tu plan incluirá un repaso exprés de {n} lecciones clave del nivel {prev}, una al día.', { level: r.level.id, n: express, prev: r.level.id - 1 })}
           </p>
         )}
         <div className="flex flex-wrap gap-2">
           {lesson && onLesson && (
             <button className="btn btn-primary" onClick={() => onLesson(lesson.id)}>
-              Empezar: {lesson.title}
+              {t('Empezar: {title}', { title: lesson.title })}
             </button>
           )}
           <button className={`btn ${lesson && onLesson ? '' : 'btn-primary'}`} onClick={onFinish}>
-            Ver mi plan
+            {t('Ver mi plan')}
           </button>
         </div>
       </div>
@@ -211,17 +209,17 @@ export default function PlacementTest({ onFinish, onLesson }: { onFinish: () => 
       ) : (
         <div className="flex aspect-square items-center justify-center rounded-[14px] bg-gray-800 text-gray-400">
           {loadError ? (
-            <Notice compact title={PUZZLES_LOAD_ERROR} actions={[{ label: 'Reintentar', primary: true, onClick: retry }]}>
-              Comprueba la conexión e inténtalo de nuevo.
+            <Notice compact title={PUZZLES_LOAD_ERROR} actions={[{ label: t('Reintentar'), primary: true, onClick: retry }]}>
+              {t('Comprueba la conexión e inténtalo de nuevo.')}
             </Notice>
           ) : (
-            'Cargando…'
+            t('Cargando…')
           )}
         </div>
       )}
       <div className="space-y-3">
         <p className="font-display text-xl font-bold">
-          Puzzle {state.answers.length + 1} de {PLACEMENT_QUESTIONS}
+          {t('Puzzle {n} de {total}', { n: state.answers.length + 1, total: PLACEMENT_QUESTIONS })}
         </p>
         <div className="flex gap-1" aria-hidden="true">
           {Array.from({ length: PLACEMENT_QUESTIONS }, (_, i) => (
@@ -233,23 +231,23 @@ export default function PlacementTest({ onFinish, onLesson }: { onFinish: () => 
         </div>
         <p className="text-gray-300">
           {puzzle && ready
-            ? `Juegan las ${puzzleStart(puzzle).userColor === 'white' ? 'blancas' : 'negras'}. Encuentra la mejor jugada.`
-            : 'Mira la jugada del rival…'}
+            ? (puzzleStart(puzzle).userColor === 'white' ? t('Juegan las blancas. Encuentra la mejor jugada.') : t('Juegan las negras. Encuentra la mejor jugada.'))
+            : t('Mira la jugada del rival…')}
         </p>
         {feedback && (
           <p role="status" className={`font-semibold ${feedback.solved ? 'text-ok' : 'text-coral'}`}>
-            {feedback.solved ? '¡Correcto!' : `No es la jugada. Era ${feedback.correct}.`}
+            {feedback.solved ? t('¡Correcto!') : t('No es la jugada. Era {move}.', { move: feedback.correct ?? '' })}
           </p>
         )}
         {feedback && !feedback.solved && <WhyWrong move={feedback.wrong ?? null} />}
         <div className="flex flex-wrap gap-2">
           {feedback && !feedback.solved && (
             <button className="btn btn-primary" onClick={() => next(false)}>
-              Continuar
+              {t('Continuar')}
             </button>
           )}
-          <button className="btn" onClick={onFinish} title="Puedes retomarla después">
-            Salir y seguir luego
+          <button className="btn" onClick={onFinish} title={t('Puedes retomarla después')}>
+            {t('Salir y seguir luego')}
           </button>
         </div>
       </div>

@@ -1,8 +1,10 @@
 import { useState } from 'react'
 import { currentDevice, deviceTier } from '../../../lib/device'
 import { readPerf, summarize } from '../../../lib/perf'
+import { t } from '../../../i18n'
+import { decimal } from '../../../lib/format'
 
-const TIER: Record<string, string> = { low: 'gama baja', mid: 'gama media', high: 'potente' }
+const TIER: Record<string, string> = { low: t('gama baja'), mid: t('gama media'), high: t('potente') }
 const ms = (v?: number) => (v === undefined ? '—' : v >= 1000 ? `${(v / 1000).toFixed(1)} s` : `${v} ms`)
 
 /** Mediciones de este dispositivo (Fase 5 de la auditoría): para comprobar el rendimiento en un móvil sin herramientas. */
@@ -13,25 +15,25 @@ export default function PerfDetails() {
   const s = summarize(p.games)
   return (
     <details className="text-xs text-gray-400" onToggle={(e) => setOpen((e.target as HTMLDetailsElement).open)}>
-      <summary className="cursor-pointer">Rendimiento de este dispositivo</summary>
+      <summary className="cursor-pointer">{t('Rendimiento de este dispositivo')}</summary>
       {open && (
         <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1" data-testid="perf">
-          <dt>Dispositivo</dt>
+          <dt>{t('Dispositivo')}</dt>
           <dd>
-            {d.cores ?? '?'} núcleos · {d.memoryGB ? `${d.memoryGB} GB` : '? GB'} · {TIER[deviceTier(d)]}
+            {d.cores ?? '?'} {t('núcleos')} · {d.memoryGB ? `${d.memoryGB} GB` : '? GB'} · {TIER[deviceTier(d)]}
           </dd>
-          <dt>Arranque</dt>
+          <dt>{t('Arranque')}</dt>
           <dd>{ms(p.startupMs)}</dd>
-          <dt>Motor listo</dt>
+          <dt>{t('Motor listo')}</dt>
           <dd>{ms(p.engineReadyMs)}</dd>
-          <dt>Análisis</dt>
+          <dt>{t('Análisis')}</dt>
           <dd>
             {s
-              ? `${s.secondsPerGame.toFixed(1)} s/partida · ${Math.round(s.msPerPosition)} ms/posición · repaso ${Math.round(s.deepShare * 100)} % (${s.games} partidas)`
-              : 'aún sin partidas analizadas'}
+              ? t('{sec} s/partida · {ms} ms/posición · repaso {pct} % ({n} partidas)', { sec: decimal(s.secondsPerGame), ms: Math.round(s.msPerPosition), pct: Math.round(s.deepShare * 100), n: s.games })
+              : t('aún sin partidas analizadas')}
           </dd>
-          <dt>Memoria</dt>
-          <dd>{p.heapPeakMB ? `${p.heapPeakMB} MB (app; el motor aparte)` : '—'}</dd>
+          <dt>{t('Memoria')}</dt>
+          <dd>{p.heapPeakMB ? t('{mb} MB (app; el motor aparte)', { mb: p.heapPeakMB }) : '—'}</dd>
         </dl>
       )}
     </details>

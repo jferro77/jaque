@@ -63,6 +63,18 @@
       "objective": 1,
       "explanation": "Rey en el lado corto y torre en el largo: cada pieza en su flanco, sin estorbarse.",
       "why": ["", "En el lado largo el rey estorba a la torre.", "Lejos del peón, el rey no lo frena."]
+    },
+    {
+      "type": "guess",
+      "text": "Ta8+ amenaza mate. Con negras, salva las tablas con un jaque. Cuidado: la mayoría de jugadas pierden.",
+      "fen": "5k2/8/4PK2/8/8/8/R7/7r b - - 0 1",
+      "orientation": "black",
+      "solution": ["Rf1+"],
+      "alsoAccept": ["Rh6+"],
+      "hint": "Tu torre de h1 tiene dos jaques que sirven.",
+      "objective": 2,
+      "success": "¡Tablas! El rey blanco tiene que separarse de su peón y el tuyo sale de la esquina.",
+      "failure": "Solo salvan los jaques …Tf1+ y …Th6+; …Rg8 pierde por Ta8+ y e7."
     }
   ]
 }

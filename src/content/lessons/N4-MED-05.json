@@ -60,6 +60,17 @@
       "objective": 0,
       "explanation": "Si d5 funciona, el aislado desaparece y las piezas rivales se activan. Controlar d5 es la prioridad.",
       "why": ["Ignorar d5 deja que el aislado se libere.", "Atacar lejos deja que d5 funcione.", ""]
+    },
+    {
+      "type": "guess",
+      "text": "Juegas contra el aislado de d4. Con negras, presiónalo: lleva el alfil de e7 a una casilla desde donde ataque d4.",
+      "fen": "r1bq1rk1/pp2bppp/2n1p3/3n4/3P4/2NB1N2/PP3PPP/R1BQR1K1 b - - 5 10",
+      "orientation": "black",
+      "solution": ["Bf6"],
+      "exact": true,
+      "hint": "El alfil sube una casilla en la diagonal hacia a1.",
+      "success": "¡Bien! El aislado tiene que defenderse con piezas: cada pieza atada a d4 deja de atacar.",
+      "failure": "…Af6 suma un atacante sobre d4 y, de paso, defiende el enroque."
     }
   ]
 }

@@ -103,6 +103,17 @@
       "objective": 1,
       "explanation": "Es la misma maniobra que en el Pianissimo: el caballo apoya un ataque en el flanco de rey sin estorbar a las demás piezas.",
       "why": ["En la Breyer c3 lo ocupa un peón: el caballo no pasó por ahí.", "", "El caballo no pasó por b5.", "Ya no está en b1: mira dónde hay un caballo blanco."]
+    },
+    {
+      "type": "guess",
+      "text": "Variante Chigorin: …Ca5 ataca tu alfil de b3. Con blancas, consérvalo en la diagonal b1–h7, donde apoya e4 y mira al enroque negro.",
+      "fen": "r1bq1rk1/2p1bppp/p2p1n2/np2p3/4P3/1BP2N1P/PP1P1PP1/RNBQR1K1 w - - 1 10",
+      "solution": ["Bc2"],
+      "exact": true,
+      "hint": "c3 dejó libre una casilla de retirada.",
+      "objective": 0,
+      "success": "¡Correcto! El alfil español se retira a c2: sigue vivo y prepara d4.",
+      "failure": "La retirada típica es Ac2: el alfil español no se cambia por un caballo."
     }
   ]
 }

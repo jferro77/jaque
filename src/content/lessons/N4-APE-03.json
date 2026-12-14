@@ -86,6 +86,17 @@
       "objective": 2,
       "explanation": "e4 abre la diagonal del alfil de c1 y amplía el centro. Por eso la Nimzoindia es una lucha por e4.",
       "why": ["", "g4 debilita el rey blanco y no abre diagonales.", "a4 no libera al alfil de c1.", "h4 no abre ningún camino a los alfiles."]
+    },
+    {
+      "type": "guess",
+      "text": "Nimzoindia. Con blancas, elige el plan Rubinstein: abre el alfil de f1 para llevarlo a d3.",
+      "fen": "rnbqk2r/pppp1ppp/4pn2/8/1bPP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
+      "solution": ["e3"],
+      "exact": true,
+      "hint": "Un peón central avanza una casilla.",
+      "objective": 2,
+      "success": "¡Correcto! Con e3 llegan Ad3, Cf3 y el enroque; si …Axc3, recuperas la pareja de alfiles.",
+      "failure": "El plan Rubinstein empieza con e3, seguido de Ad3 y Cf3."
     }
   ]
 }

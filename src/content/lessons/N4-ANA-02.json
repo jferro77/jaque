@@ -67,6 +67,17 @@
       "objective": 0,
       "explanation": "La Lucena es teoría básica de finales de torres: se gana construyendo el puente. Si se repite, el área que hay que entrenar es la de finales.",
       "why": ["Aquí no hay combinación sorpresa: hay un método de final que se aprende.", "", "Si no conoces el método, el reloj no te lo da."]
+    },
+    {
+      "type": "guess",
+      "text": "Diagnóstico de finales: es la posición de Lucena. Con blancas, el primer paso: corta al rey negro con un jaque por la columna d.",
+      "fen": "1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1",
+      "solution": ["Rd1+"],
+      "exact": true,
+      "hint": "La torre de c1 se pasa a d1.",
+      "objective": 1,
+      "success": "¡Correcto! Con el rey negro lejos de c7, después llevarás la torre a la cuarta fila para construir el puente.",
+      "failure": "Primero Td1+: el rey negro queda cortado y el tuyo podrá salir de b8."
     }
   ]
 }

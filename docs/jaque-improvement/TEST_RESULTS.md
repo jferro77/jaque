@@ -52,3 +52,17 @@ app: partida contra el motor hasta triple repetición (cubierto con tests de `ga
 | Lecciones sin `guess` | 54 / 242 (N1 3, N2 9, **N3 0**, N4 22, N5 20) |
 
 No ejecutado: Stockfish sobre N1, N2, N4, N5 (sin cambios), `npm run e2e`.
+
+## 2026-12-14 · Fase 3b
+| Prueba | Resultado |
+|---|---|
+| `npm test` (Vitest) | ✅ 44 ficheros, 323 tests |
+| `npm run lint` (oxlint) | ✅ 0 avisos |
+| `npm run build` | ✅ |
+| `validate:content --level=4` (Stockfish) | ✅ 57/57, sin avisos |
+| `validate:content --repertoires` (Stockfish) | ✅ 30/30 (499 líneas, 2326 jugadas del alumno) |
+| `validate:content --no-engine` (todo) | ✅ 242/242, traducción 1/1 |
+| Lecciones sin `guess` | 32 / 242 (N1 3, N2 9, N3 0, **N4 0**, N5 20) |
+
+No ejecutado: Stockfish sobre N1, N2, N3, N5 (sin cambios), `npm run e2e`. No visto en la app: los ejercicios nuevos ni
+las notas N2 (mismo componente ya visto en 3a).

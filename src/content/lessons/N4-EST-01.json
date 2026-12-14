@@ -60,6 +60,17 @@
       "objective": 0,
       "explanation": "El aislado controla e5 y c5. Un caballo en e5 es el pilar del ataque típico contra el enroque.",
       "why": ["Un peón no controla la casilla de delante: ataca en diagonal.", "Sí gana casillas: mira las que ataca el peón.", ""]
+    },
+    {
+      "type": "guess",
+      "text": "Juegas con el peón aislado: tus piezas tienen espacio. Con blancas, forma la batería dama-alfil contra h7: primero el alfil a c2.",
+      "fen": "r1bq1rk1/pp2bppp/2n1p3/3n4/3P4/2NB1N2/PP3PPP/R1BQR1K1 w - - 5 10",
+      "solution": ["Bc2"],
+      "exact": true,
+      "hint": "El alfil retrocede una casilla en la misma diagonal.",
+      "objective": 0,
+      "success": "¡Correcto! Después llega Dd3: el aislado da actividad para atacar el rey.",
+      "failure": "Con el aislado se ataca: Ac2 seguido de Dd3 apunta a h7."
     }
   ]
 }

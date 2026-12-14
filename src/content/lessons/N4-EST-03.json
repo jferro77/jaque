@@ -65,6 +65,17 @@
       "objective": 1,
       "explanation": "f3 controla e4 y prepara el avance. El precio es debilitar algo e3 y la diagonal g1–a7, por eso hay que medir bien el momento.",
       "why": ["", "f3 no abre ninguna diagonal del alfil de rey.", "El blanco ya está enrocado."]
+    },
+    {
+      "type": "guess",
+      "text": "Carlsbad. Con la torre ya en b1, empieza el ataque de minorías.",
+      "fen": "r1bqrnk1/pp2bppp/2p2n2/3p2B1/3P4/2NBPN2/PPQ2PPP/1R3RK1 w - - 9 11",
+      "solution": ["b4"],
+      "exact": true,
+      "hint": "El peón de b va hacia b5.",
+      "objective": 1,
+      "success": "¡Correcto! b4–b5 contra c6 dejará al negro un peón débil en c6 o en d5.",
+      "failure": "El ataque de minorías empieza con b4, apoyado por la torre de b1."
     }
   ]
 }

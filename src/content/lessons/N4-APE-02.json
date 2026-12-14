@@ -91,6 +91,17 @@
       "objective": 2,
       "explanation": "Tras 4.O-O Cxe4 5.d4 se llega a un final muy sólido para el negro. Con 4.d3 el blanco mantiene las damas y un juego de maniobras.",
       "why": ["4.d3 no gana ningún peón.", "", "4.d3 no tiene que ver con el enroque largo.", "Nada de mate: es una jugada tranquila."]
+    },
+    {
+      "type": "guess",
+      "text": "Ataque Marshall: el negro sacrifica un peón con 8…d5. Con blancas, acepta el gambito.",
+      "fen": "r1bq1rk1/2p1bppp/p1n2n2/1p1pp3/4P3/1BP2N2/PP1P1PPP/RNBQR1K1 w - - 0 9",
+      "solution": ["exd5"],
+      "exact": true,
+      "hint": "Captura en d5 con el peón.",
+      "objective": 0,
+      "success": "¡Bien! Tras exd5 Cxd5 Cxe5 tienes un peón de más; ahora toca defenderse con d4, Te1 y g3.",
+      "failure": "El Marshall se acepta con exd5: el peón de más compensa el ataque si te defiendes bien."
     }
   ]
 }

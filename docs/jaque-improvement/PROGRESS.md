@@ -72,3 +72,12 @@
   repertorio» (la línea Evans salió del N1).
 - Visto en la vista previa: elegir repertorio N1 → 13 líneas; modo aprender con la nota del entrenador; sin errores de
   consola. No visto: el modo repaso con nota (mismo componente).
+
+## Fase 3b — Contenido: N4 con práctica de tablero y notas N2 ✅ (2026-12-14)
+- **JQ-001 (N4)**: un `guess` nuevo al final de cada una de las 22 lecciones N4 sin práctica de tablero (ANA-01…05,
+  APE-01…06, EST-01…05/09, FIN-01/06/07, MED-05/07), diseñados con `probe-position` (MultiPV, prof. 18–22) y
+  validados con Stockfish. Ajustes tras validar: ANA-01 pasa a la posición anterior (4.Cxd4 contra 3…Cd4, porque tras
+  …Dg5 enrocar perdía 106 cp); ANA-02 pide Td1+ (Tc4 perdía 68 cp); ANA-03 acepta d3, Cc3 y d4.
+  Ejercicios con varias jugadas buenas: `exact` con enunciado que pide la idea, o `alsoAccept` (ANA-04 Vancura: …Rh7,
+  …Tb6, …Te6, …Tf4+; FIN-06: …Tf1+ y …Th6+).
+- **JQ-003 (N2)**: 8 notas por jugada clave en cada uno de los 5 repertorios N2 (insertadas como texto; ficheros CRLF).

@@ -75,6 +75,18 @@
       "objective": 0,
       "explanation": "Cada vez que el rey bloquea su peón, el atacante gana un tiempo. Repitiendo el ciclo, el rey llega y el peón cae.",
       "why": ["El rey defensor protege el peón: la dama no puede comerlo.", "Si corona, la ventaja desaparece.", ""]
+    },
+    {
+      "type": "guess",
+      "text": "Peón de alfil: el truco del ahogado. La dama da jaque desde b3. Con negras, pon el rey en la esquina: si la dama come en c2, es ahogado.",
+      "fen": "7K/8/8/8/8/1Q6/2p5/1k6 b - - 0 1",
+      "orientation": "black",
+      "solution": ["Ka1"],
+      "exact": true,
+      "hint": "Ve hacia la esquina, no delante del peón.",
+      "objective": 1,
+      "success": "¡Tablas! Si Dxc2 es ahogado; el rey blanco está demasiado lejos para ayudar.",
+      "failure": "…Ra1 es el truco: tomar en c2 dejaría al negro ahogado."
     }
   ]
 }

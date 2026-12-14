@@ -54,5 +54,15 @@
  ],
  "lessons": [
   "N2-APE-04"
- ]
+ ],
+ "notes": {
+  "d4 d5": "Ocupa el centro y frena e4.",
+  "d4 d5 c4 e6": "Sostiene d5 con un peón: si el blanco cambia en d5, retomas con el peón de e y conservas el centro.",
+  "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7": "Rompe la clavada: el caballo de f6 vuelve a poder moverse.",
+  "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 Rc1 c6 Bd3 dxc4": "Cambia en c4 cuando el alfil blanco ya ha movido: el blanco gasta otro tiempo al retomar.",
+  "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 Rc1 c6 Bd3 dxc4 Bxc4 Nd5": "Ofrece cambios: con menos piezas, la falta de espacio pesa menos.",
+  "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 Rc1 c6 Bd3 dxc4 Bxc4 Nd5 Bxe7 Qxe7 O-O Nxc3 Rxc3 e5": "La ruptura liberadora: abre la diagonal del alfil de c8.",
+  "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5": "Retoma con el peón de e: el alfil de c8 queda libre. Es la estructura de Carlsbad.",
+  "d4 d5 c4 e6 Nc3 Nf6 Bf4 Be7 e3 O-O Nf3 c5": "Con el alfil blanco en f4 no hay presión sobre f6: rompe ya con …c5."
+ }
 }

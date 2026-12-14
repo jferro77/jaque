@@ -61,6 +61,18 @@
       "objective": 2,
       "explanation": "Toda ruptura cambia la estructura. Antes de jugarla, comprueba qué peones quedarán y qué casillas se debilitan.",
       "why": ["…c5 no tiene que ver con la columna h.", "Toda ruptura cambia la estructura y deja alguna debilidad.", ""]
+    },
+    {
+      "type": "guess",
+      "text": "El blanco amenaza e4, ganando tiempo sobre tu alfil. Con negras, retíralo ya a una casilla donde siga fuera de la cadena de peones.",
+      "fen": "r2qk2r/pp1n1ppp/2p1pn2/5b2/PbBP4/2N1PN2/1P2QPPP/R1B2RK1 b kq - 4 9",
+      "orientation": "black",
+      "solution": ["Bg6"],
+      "exact": true,
+      "hint": "Retrocede una casilla en la diagonal h7–b1.",
+      "objective": 0,
+      "success": "¡Bien! Tras e4 el alfil sigue activo en g6 y no lo pueden echar con ganancia de tiempo.",
+      "failure": "Lo preciso era …Ag6: el alfil sigue fuera de la cadena y e4 ya no gana tiempo."
     }
   ]
 }

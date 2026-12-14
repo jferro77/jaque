@@ -59,6 +59,17 @@
       "objective": 2,
       "explanation": "En los finales el rey activo es a menudo la pieza que inclina la balanza entre las dos debilidades.",
       "why": ["", "En los finales el rey es una pieza más: no debe esconderse.", "El rey es clave en los finales."]
+    },
+    {
+      "type": "guess",
+      "text": "Primera debilidad: el peón de b5. Con blancas, átala: ataca el peón con la torre para que la torre negra quede atada a su defensa.",
+      "fen": "1r4k1/5ppp/8/1p6/1P6/8/5PPP/2R3K1 w - - 0 1",
+      "solution": ["Rc5"],
+      "exact": true,
+      "hint": "La torre de c1 sube a la quinta fila.",
+      "objective": 0,
+      "success": "¡Bien! La torre negra queda atada a b5; ahora el rey y los peones del flanco de rey crearán la segunda debilidad.",
+      "failure": "Tc5 ataca b5 y ata la torre negra: es el primer paso."
     }
   ]
 }

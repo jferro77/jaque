@@ -60,6 +60,17 @@
       "objective": 0,
       "explanation": "Tras ...d4 la estructura se fija: c5 protege a d4, pero las casillas c4 y e4 quedan libres para las piezas rivales y el bloqueo se hace más fácil. Hay que avanzar solo si gana algo concreto.",
       "why": ["Siguen en columnas distintas: no hay peones doblados.", "", "Cambia mucho: se fija la estructura y se liberan casillas."]
+    },
+    {
+      "type": "guess",
+      "text": "El negro tiene peones colgantes en c5 y d5. Con blancas, pon un caballo justo delante de ellos para bloquearlos.",
+      "fen": "r1r3k1/p2nqpp1/4b2p/2pp4/8/Q3PN2/PP2BPPP/2R2RK1 w - - 1 16",
+      "solution": ["Nd4"],
+      "exact": true,
+      "hint": "El caballo de f3 tiene una casilla central.",
+      "objective": 2,
+      "success": "¡Bien! En d4 el caballo frena los peones y ataca e6; luego, presión en las columnas c y d.",
+      "failure": "La casilla clave es d4: Cd4 bloquea los colgantes delante de ellos."
     }
   ]
 }

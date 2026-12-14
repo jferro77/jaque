@@ -63,6 +63,18 @@
       "objective": 2,
       "explanation": "Un peón de más que inmoviliza tu posición vale menos que piezas activas. Los buenos defensores devuelven material en el momento justo.",
       "why": ["A veces devolver material es la mejor defensa.", "Devolverlo siempre regala la ventaja.", ""]
+    },
+    {
+      "type": "guess",
+      "text": "El rey blanco se acerca para apoyar el peón. Con negras, no esperes: dale jaque y échalo hacia atrás.",
+      "fen": "R7/6k1/P4r2/1K6/8/8/8/8 b - - 0 1",
+      "orientation": "black",
+      "solution": ["Rf5+"],
+      "exact": true,
+      "hint": "Un jaque lateral por la quinta fila.",
+      "objective": 1,
+      "success": "¡Bien! El rey blanco no encuentra refugio: los jaques laterales y …Tf6 mantienen las tablas.",
+      "failure": "Solo …Tf5+ salva la partida: la torre pasiva o lejos de a6 pierde."
     }
   ]
 }

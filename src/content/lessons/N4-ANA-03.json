@@ -67,6 +67,17 @@
       "objective": 1,
       "explanation": "La desviación que más se repite es la primera que hay que preparar: análisis, una línea en el repertorio y repaso.",
       "why": ["Sin análisis vuelves a improvisar: el fichero sirve para preparar.", "", "Una desviación se prepara; no hace falta tirar la apertura."]
+    },
+    {
+      "type": "guess",
+      "text": "Tu rival se desvía con 3…f5 (Schliemann). Encuentra una respuesta para tu fichero que mantenga tu peón en el centro.",
+      "fen": "r1bqkbnr/pppp2pp/2n5/1B2pp2/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+      "solution": ["d3"],
+      "alsoAccept": ["Nc3", "d4"],
+      "hint": "Sostén e4 o contraataca en el centro.",
+      "objective": 1,
+      "success": "¡Bien! d3, Cc3 o d4 mantienen el centro y el blanco queda algo mejor. Anótalo en tu fichero.",
+      "failure": "Las respuestas buenas son d3, Cc3 y d4: no ceden el centro."
     }
   ]
 }

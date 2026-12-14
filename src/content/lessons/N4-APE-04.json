@@ -81,6 +81,18 @@
       "explanation": "Sin …a6 el caballo podría saltar a b5 y d6. Por eso el negro juega …a6 enseguida o prepara …d6.",
       "why": ["", "d5 no la controla el peón de a6.", "f5 está lejos: el peón de a6 no la controla.", "El peón de a6 no controla b6."],
       "orientation": "black"
+    },
+    {
+      "type": "guess",
+      "text": "El blanco ha enrocado largo. Con negras, lanza el peón de b contra su rey.",
+      "fen": "r1b1kb1r/1pqp1ppp/p1n1pn2/8/3NP3/2N1B3/PPPQ1PPP/2KR1B1R b kq - 5 8",
+      "orientation": "black",
+      "solution": ["b5"],
+      "exact": true,
+      "hint": "El peón de a6 ya apoya el avance.",
+      "objective": 1,
+      "success": "¡Bien! …b5 abre líneas hacia c3 y el rey blanco: en enroques opuestos gana quien ataca antes.",
+      "failure": "Contra el enroque largo, …b5 (apoyado por a6) es la respuesta típica."
     }
   ]
 }

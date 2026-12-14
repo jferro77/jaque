@@ -67,6 +67,18 @@
       "objective": 1,
       "explanation": "Es la defensa de Vančura: con el peón de torre en sexta y la torre atacándolo de lado, son tablas. Anótalo como «tablas teóricas», no como un error tuyo.",
       "why": ["En la Lucena el peón está en séptima con su rey delante; aquí no.", "La torre negra no corta al rey en una fila: ataca el peón.", ""]
+    },
+    {
+      "type": "guess",
+      "text": "Identifica el final teórico: es la defensa Vancura. Con negras, haz una jugada que conserve las tablas. Ojo: …Tf5 y …Td6 pierden.",
+      "fen": "R7/6k1/P4r2/8/2K5/8/8/8 b - - 0 1",
+      "orientation": "black",
+      "solution": ["Kh7"],
+      "alsoAccept": ["Rb6", "Re6", "Rf4+"],
+      "hint": "La torre ya está bien: ataca a6 de lado. Una jugada de espera basta.",
+      "objective": 1,
+      "success": "¡Tablas! La torre sigue atacando a6 desde la sexta fila y el rey vigila g7 y h7.",
+      "failure": "En la defensa Vancura la torre se queda en la sexta atacando a6 de lado; …Rh7 espera sin estropear nada."
     }
   ]
 }

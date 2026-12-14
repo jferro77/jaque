@@ -65,6 +65,17 @@
       "objective": 0,
       "explanation": "En el final puro las tablas son muy probables. Con más piezas, los alfiles de distinto color favorecen al atacante, porque el defensor no puede cubrir las casillas del color del alfil rival.",
       "why": ["", "Con más piezas, los alfiles de distinto color ayudan al atacante.", "Cambiar tu alfil deja de lado el recurso que te salva."]
+    },
+    {
+      "type": "guess",
+      "text": "Alfiles de distinto color con peones separados. Tu peón de g4 está atacado. Con blancas, ponlo a salvo en una casilla que el alfil claro no controla.",
+      "fen": "8/8/2k5/8/1P4P1/3K1b2/8/4B3 w - - 0 1",
+      "solution": ["g5"],
+      "exact": true,
+      "hint": "Avanza el peón a una casilla oscura.",
+      "objective": 2,
+      "success": "¡Correcto! En g5 el alfil negro no puede atacarlo; con dos peones lejos, el rey negro no puede frenar los dos.",
+      "failure": "g5 salva el peón: en casilla oscura el alfil claro no lo toca. Las demás lo pierden y son tablas."
     }
   ]
 }

@@ -1430,3 +1430,7 @@ Las mediciones de rendimiento de la app (`jaque:perf`) se quedan con las de la p
 - Repertorio de Iniciación: de 64 a 22 líneas cortas (JQ-004). Repertorios con notas por jugada clave (`notes`,
   JQ-003): validadas y mostradas por el entrenador en aperturas; escritas las de N1.
 - `scripts/probe-position.ts` para diseñar ejercicios. 323 tests, lint 0, build ✅. Siguiente: 3b (N4 + notas N2).
+
+## Transformación integral · Fase 3b: contenido (2026-12-14)
+- Las 22 lecciones N4 sin ejercicio de tablero tienen ya uno (`guess` validados con Stockfish).
+- Notas por jugada clave en los 5 repertorios N2. 323 tests, lint 0, build ✅. Siguiente: 3c (N5 + N1/N2 + notas N3).

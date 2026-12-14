@@ -66,6 +66,18 @@
       "objective": 2,
       "explanation": "El peón de e5 es una cuña en el campo negro: sin un caballo en f6, el enroque negro tiene menos defensores.",
       "why": ["", "c4 no es un plan de flanco de rey.", "El peón de e5 es justo lo que da fuerza al ataque."]
+    },
+    {
+      "type": "guess",
+      "text": "Francesa del Avance: a3 prepara b4 para ganar espacio. Con negras, cierra el flanco de dama para frenar ese plan.",
+      "fen": "r1b1kbnr/pp3ppp/1qn1p3/2ppP3/3P4/P1P2N2/1P3PPP/RNBQKB1R b KQkq - 0 6",
+      "orientation": "black",
+      "solution": ["c4"],
+      "exact": true,
+      "hint": "El peón de c5 avanza una casilla.",
+      "objective": 2,
+      "success": "¡Correcto! Con …c4 el blanco ya no rompe con b4 cómodamente y tu caballo tiene b3 a la vista.",
+      "failure": "La idea era …c4: cierra el flanco de dama y deja sin sentido a3–b4."
     }
   ]
 }

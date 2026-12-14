@@ -54,5 +54,15 @@
  ],
  "lessons": [
   "N2-APE-02"
- ]
+ ],
+ "notes": {
+  "d4 d5 Nf3 Nf6 Bf4": "Saca el alfil antes de e3, que lo encerraría.",
+  "d4 d5 Nf3 Nf6 Bf4 c5 e3": "Refuerza d4 y abre la diagonal del alfil de f1.",
+  "d4 d5 Nf3 Nf6 Bf4 c5 e3 Nc6 Nbd2": "El caballo va a d2, no a c3: así queda libre c3 para el peón.",
+  "d4 d5 Nf3 Nf6 Bf4 c5 e3 Nc6 Nbd2 e6 c3": "Pirámide c3–d4–e3: d4 aguanta la presión de …c5 y …Db6.",
+  "d4 d5 Nf3 Nf6 Bf4 c5 e3 Nc6 Nbd2 e6 c3 Bd6 Bg3": "Contra …Ad6 no cambies: Ag3 conserva el alfil y, si …Axg3, hxg3 abre la columna h.",
+  "d4 d5 Nf3 Nf6 Bf4 c5 e3 Qb6 Qc1": "Defiende b2 sin complicaciones.",
+  "d4 Nf6 Nf3 g6 Bf4 Bg7 e3 O-O Be2 d6 h3": "Guarda el alfil de f4 de …Ch5 y de …Cg4.",
+  "d4 c5 d5": "Avanza y gana espacio: el caballo negro ya no tiene c6."
+ }
 }

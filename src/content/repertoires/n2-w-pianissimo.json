@@ -93,5 +93,15 @@
  "lessons": [
   "N2-APE-01",
   "N2-APE-05"
- ]
+ ],
+ "notes": {
+  "e4 e5 Nf3 Nc6 Bc4": "El alfil apunta a f7, el punto débil del negro.",
+  "e4 e5 Nf3 Nc6 Bc4 Bc5 d3": "Defiende e4 y abre el alfil de c1: juego lento, sin abrir aún el centro.",
+  "e4 e5 Nf3 Nc6 Bc4 Bc5 d3 Nf6 c3": "Prepara d4 y da al alfil una retirada en c2.",
+  "e4 e5 Nf3 Nc6 Bc4 Bc5 d3 Nf6 c3 d6 O-O O-O Re1": "La torre apoya e4 y estará lista cuando se abra la columna e.",
+  "e4 e5 Nf3 Nc6 Bc4 Bc5 d3 Nf6 c3 d6 O-O O-O Re1 a6 Bb3": "Se adelanta a …b5 o …Ca5 y conserva el alfil en la diagonal de f7.",
+  "e4 e5 Nf3 Nc6 Bc4 Bc5 d3 Nf6 c3 d6 O-O O-O Re1 a6 Bb3 Ba7 h3": "Quita la casilla g4 al alfil y al caballo negros.",
+  "e4 e5 Nf3 Nc6 Bc4 Bc5 d3 Nf6 c3 d6 O-O O-O Re1 a6 Bb3 Ba7 h3 h6 Nbd2": "Empieza la maniobra Cbd2–f1–g3: el caballo llega al flanco de rey.",
+  "e4 e5 Nf3 Nc6 Bc4 Nd4 Nxd4": "No caigas en 4.Cxe5?, que pierde por …Dg5: cambia en d4."
+ }
 }

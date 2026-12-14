@@ -49,5 +49,15 @@
  ],
  "lessons": [
   "N2-APE-03"
- ]
+ ],
+ "notes": {
+  "e4 d5": "Ataca e4 desde el primer momento: el blanco tiene que cambiar, avanzar o defender.",
+  "e4 d5 exd5 Qxd5": "Recupera el peón con la dama, aunque salga pronto.",
+  "e4 d5 exd5 Qxd5 Nc3 Qa5": "En a5 la dama está a salvo y mira a c3: si d2 queda vacía, el caballo está clavado.",
+  "e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6": "Desarrolla antes de volver a mover la dama.",
+  "e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 c6": "Da a la dama una retirada en c7 y refuerza d5.",
+  "e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 c6 Bc4 Bf5": "Saca el alfil antes de …e6, que lo encerraría.",
+  "e4 d5 e5 Bf5": "Como en la Caro-Kann del Avance: el alfil sale antes de cerrar con …e6.",
+  "e4 d5 Nc3 d4": "Gana espacio y echa al caballo."
+ }
 }

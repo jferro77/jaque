@@ -67,6 +67,17 @@
       "objective": 1,
       "explanation": "Fase: apertura. Tipo: táctico (una trampa conocida). Si se repite en tres partidas, anota la jugada 4.Cxe5? y entrena las trampas de esa línea.",
       "why": ["", "Es la jugada 4: aún estás en la apertura y el fallo es un golpe concreto.", "La apertura es buena; el error fue una captura concreta sin calcular."]
+    },
+    {
+      "type": "guess",
+      "text": "Este patrón sale en muchas partidas: 3…Cd4 invita a 4.Cxe5?, y tras …Dg5 caen e5 y g2. Con blancas, no muerdas el cebo: cambia los caballos.",
+      "fen": "r1bqkbnr/pppp1ppp/8/4p3/2BnP3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+      "solution": ["Nxd4"],
+      "alsoAccept": ["O-O"],
+      "hint": "Tu caballo de f3 puede capturar algo que no es el peón de e5.",
+      "objective": 2,
+      "success": "¡Bien! Tras …exd4 y el enroque vas por delante en desarrollo, sin regalar nada.",
+      "failure": "Lo seguro era Cxd4 (o enrocar). 4.Cxe5? pierde material por …Dg5."
     }
   ]
 }

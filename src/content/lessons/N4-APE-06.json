@@ -78,6 +78,18 @@
       "explanation": "Cada defensa tiene un pequeño inconveniente: b3 debilita c3 y la diagonal a1–h8, Cbd2 bloquea el alfil de c1…",
       "why": ["", "No hay ningún mate a la vista.", "…Aa6 no ataca la dama.", "El alfil de a6 no prepara el enroque largo."],
       "orientation": "black"
+    },
+    {
+      "type": "guess",
+      "text": "India de Dama con 4.g3. Con negras, ataca el peón de c4 con el alfil de dama.",
+      "fen": "rnbqkb1r/p1pp1ppp/1p2pn2/8/2PP4/5NP1/PP2PP1P/RNBQKB1R b KQkq - 0 4",
+      "orientation": "black",
+      "solution": ["Ba6"],
+      "exact": true,
+      "hint": "El alfil de c8 sale por la diagonal a6–f1.",
+      "objective": 1,
+      "success": "¡Bien! …Aa6 obliga al blanco a defender c4 (b3, Db3 o Dc2) y dificulta su desarrollo.",
+      "failure": "La idea es …Aa6: el alfil presiona c4 desde a6."
     }
   ]
 }

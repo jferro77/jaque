@@ -68,6 +68,18 @@
       "objective": 0,
       "explanation": "Una recaptura obligada se juega rápido. Guarda los minutos para las posiciones críticas.",
       "why": ["", "Las dos recapturas son jugables: un minuto de cinco aquí es sobrepensar.", "No hay jaques ni capturas útiles: si no recapturas, pierdes una pieza."]
+    },
+    {
+      "type": "guess",
+      "text": "Posición sencilla: no gastes tiempo aquí. Con negras, recaptura en c6 de la forma más natural, abriendo la diagonal de tu alfil de c8.",
+      "fen": "r1bqkbnr/1ppp1ppp/p1B5/4p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 0 4",
+      "orientation": "black",
+      "solution": ["dxc6"],
+      "alsoAccept": ["bxc6"],
+      "hint": "Toma con un peón.",
+      "objective": 2,
+      "success": "¡Rápido y bien! Guarda el tiempo para las posiciones críticas.",
+      "failure": "Lo natural era …dxc6: abre el alfil de c8 y no requiere cálculo."
     }
   ]
 }

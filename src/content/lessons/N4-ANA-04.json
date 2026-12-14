@@ -19,37 +19,54 @@
       "type": "quiz",
       "text": "En tu fichero aparecen muchos finales de torres con un peón de más que acabaron en tablas. ¿Qué repasas?",
       "options": [
-        "Las aperturas.",
-        "La técnica de ganar finales de torres (Lucena, cortar al rey, torre detrás del peón pasado) y las defensas típicas para saber evitarlas.",
-        "Los finales de dama contra torre."
+        "Las aperturas, para llegar a los finales con más ventaja todavía.",
+        "La técnica de ganar finales de torres y las defensas típicas del rival.",
+        "Los finales de dama contra torre, que son los más difíciles de ganar."
       ],
       "answer": 1,
+      "objective": 2,
       "explanation": "Los finales de torres son los más frecuentes. Saber ganar los ganados y salvar los perdidos da muchos puntos.",
-      "why": ["Los peones de más llegaron al final: la apertura no es el problema.", "", "Dama contra torre es otro final: tus tablas vienen de los de torres."]
+      "why": ["Los peones de más ya los tienes: el problema llega en el final.", "", "Dama contra torre es otro final: tus tablas vienen de los de torres."]
     },
     {
       "type": "quiz",
       "text": "¿Qué ganas al comparar tu final con la teoría?",
       "options": [
-        "Saber si la posición era ganada, tablas o perdida, y si el error fue de conocimiento o de cálculo.",
-        "Nada: cada final es distinto.",
-        "Solo saber el resultado."
+        "Saber si era ganada, tablas o perdida, y si fallaste por teoría o por cálculo.",
+        "Nada: cada final es distinto y la teoría casi nunca se repite exactamente igual.",
+        "Saber cuántas jugadas tardaste en perder y en qué momento abandonar."
       ],
       "answer": 0,
+      "objective": 1,
       "explanation": "Si el error fue no conocer la teoría, la solución es estudiarla; si fue de cálculo, la solución es practicar ese tipo de posición.",
-      "why": ["", "Los finales se repiten: la teoría te dice qué era cada posición.", "El resultado ya lo sabes: lo útil es saber qué tipo de error fue."]
+      "why": ["", "Los finales se repiten: la teoría te dice qué era cada posición.", "Lo útil no es el tiempo ni el abandono: es qué tipo de error fue."]
     },
     {
       "type": "quiz",
       "text": "¿Con qué frecuencia conviene repasar el fichero?",
       "options": [
-        "Nunca: basta con guardarlos.",
-        "Solo antes de un torneo importante, y entero.",
-        "De forma periódica (por ejemplo, cada mes), centrándote en los finales que más se repiten."
+        "Nunca: basta con guardarlos, porque al escribirlos ya los recuerdas.",
+        "Solo antes de un torneo importante, y entero de una sentada.",
+        "Cada mes, más o menos, empezando por los finales que más se repiten."
       ],
       "answer": 2,
+      "objective": 2,
       "explanation": "Un repaso breve y regular fija mejor que un atracón ocasional.",
       "why": ["Guardarlos sin repasar no los fija.", "Un atracón antes de un torneo se olvida pronto.", ""]
+    },
+    {
+      "type": "quiz",
+      "fen": "R7/6k1/P4r2/8/2K5/8/8/8 b - - 0 1",
+      "text": "Esta posición está en tu fichero: jugabas con blancas y no pudiste ganar. ¿Qué final teórico es el más cercano?",
+      "options": [
+        "Lucena: el blanco gana construyendo un puente con su torre.",
+        "Philidor: tablas con la torre negra cortando en la sexta fila.",
+        "Vančura: tablas con la torre negra atacando el peón de lado."
+      ],
+      "answer": 2,
+      "objective": 1,
+      "explanation": "Es la defensa de Vančura: con el peón de torre en sexta y la torre atacándolo de lado, son tablas. Anótalo como «tablas teóricas», no como un error tuyo.",
+      "why": ["En la Lucena el peón está en séptima con su rey delante; aquí no.", "La torre negra no corta al rey en una fila: ataca el peón.", ""]
     }
   ]
 }

@@ -33,7 +33,8 @@
       ],
       "hint": "Sacrifica el peón central del trío.",
       "success": "¡La ruptura! Si ...cxb6, a6! bxa6 c6 y el peón corona; si ...axb6, c6! bxc6 a6. Dos sacrificios abren paso al tercer peón, y el rey negro está demasiado lejos.",
-      "failure": "b6: sacrificas el peón de b para que, después de otro sacrificio, uno de los peones de a o c pase."
+      "failure": "b6: sacrificas el peón de b para que, después de otro sacrificio, uno de los peones de a o c pase.",
+      "objective": 0
     },
     {
       "type": "guess",
@@ -46,20 +47,22 @@
       ],
       "hint": "Ofrece el peón de b para que el de a quede libre.",
       "success": "¡Bien! b4 desvía el peón de a5: tras ...axb4, a5 y el peón corre hacia a8. El caballo de c5 cubre a6 y b7, y el rey negro está lejos.",
-      "failure": "b4 y luego a5: el peón de a se vuelve pasado y el rey negro no llega a tiempo."
+      "failure": "b4 y luego a5: el peón de a se vuelve pasado y el rey negro no llega a tiempo.",
+      "objective": 1
     },
     {
       "type": "quiz",
       "fen": "8/8/4k3/P7/8/8/8/7K b - - 0 1",
       "text": "Peón blanco en a5 que avanza; rey negro en e6; juegan las negras. ¿Llega el rey?",
       "options": [
-        "No, nunca llega.",
-        "Depende de si hay alfiles.",
-        "Sí: el cuadrado del peón va de a5 a d8 (a5–d5–d8–a8) y el rey, con su jugada, entra en d6/d7."
+        "No: el peón está a tres pasos y el rey, a cuatro columnas.",
+        "Solo si el blanco se equivoca y no avanza el peón.",
+        "Sí: con su jugada entra en el cuadrado a5–d5–d8–a8."
       ],
       "answer": 2,
+      "objective": 2,
       "explanation": "Regla del cuadrado: traza un cuadrado desde el peón hasta la fila de coronación. Si el rey puede entrar en él con su jugada, alcanza al peón. Si juegan las negras, ...Rd6 entra en el cuadrado a5–d5–d8–a8.",
-      "why": ["Cuenta el cuadrado del peón: ¿puede entrar el rey?", "Solo hay reyes y un peón.", ""],
+      "why": ["Cuenta el cuadrado del peón: ¿puede entrar el rey?", "Cuenta el cuadrado: no hace falta ningún error blanco.", ""],
       "orientation": "black"
     }
   ]

@@ -31,7 +31,8 @@
       "exact": true,
       "hint": "El peón de f7 contra e5.",
       "success": "¡Bien! ...f6 ataca e5. Tras exf6 Cxf6 las negras tienen piezas activas, la columna f semiabierta y presión sobre d4; el precio es el peón de e6, que habrá que vigilar.",
-      "failure": "...f6: con la base (d4) aislada del resto de peones, la cabeza (e5) cae o se cambia."
+      "failure": "...f6: con la base (d4) aislada del resto de peones, la cabeza (e5) cae o se cambia.",
+      "objective": 0
     },
     {
       "type": "demo",
@@ -54,15 +55,17 @@
     },
     {
       "type": "quiz",
-      "text": "Tras ...f6 exf6 Cxf6, ¿qué debilidad tiene el negro?",
+      "fen": "r1bqkb1r/pp4pp/2n1pn2/3p4/3P4/3B4/PP1NNPPP/R1BQK2R w KQkq - 0 10",
+      "text": "Tras …f6 exf6 Cxf6 se llega a esta posición. ¿Qué debilidad tiene el negro?",
       "options": [
-        "El rey en g8.",
-        "Ninguna.",
-        "El peón de e6, retrasado en una columna semiabierta, y la casilla e5."
+        "El rey en e8, que ya no puede enrocar.",
+        "Ninguna: el cambio en f6 lo ha resuelto todo y su posición es sana.",
+        "El peón de e6, retrasado en una columna semiabierta, y e5."
       ],
       "answer": 2,
+      "objective": 2,
       "explanation": "El negro lo compensa con actividad. Si sus piezas se vuelven pasivas, e6 y e5 pueden convertirse en un problema serio.",
-      "why": ["El rey en g8 no es la debilidad principal.", "Sí hay una: mira el peón que queda atrás.", ""]
+      "why": ["El negro aún puede enrocar corto: no es la debilidad principal.", "Sí hay una: mira el peón que queda atrás.", ""]
     }
   ]
 }

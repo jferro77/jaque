@@ -43,11 +43,12 @@
       "fen": "r1bqrnk1/pp2bppp/2p2n2/3p2B1/3P4/2NBPN2/PPQ2PPP/1R3RK1 b - - 9 11",
       "text": "¿Qué busca el ataque de minorías?",
       "options": [
-        "Ganar el peón de d5 enseguida.",
-        "Provocar un peón débil en c6 (o una casilla débil en c5/c4) tras b4–b5 y el cambio en c6.",
-        "Dar mate en el flanco de dama."
+        "Ganar el peón de d5 enseguida, atacándolo con varias piezas.",
+        "Dejar a las negras un peón débil en c6 tras b5 y el cambio.",
+        "Dar mate en el flanco de dama avanzando los peones a y b."
       ],
       "answer": 1,
+      "objective": 1,
       "explanation": "Tras b5 y bxc6, las negras recapturan con el peón b y quedan con c6 retrasado en una columna semiabierta, o dejan que b5 cambie y aparecen otras debilidades.",
       "why": ["d5 está bien defendido: el objetivo es crear otra debilidad.", "", "Con los peones del flanco de dama no se busca mate."]
     },
@@ -56,11 +57,12 @@
       "fen": "r1bqrnk1/pp2bppp/2p2n2/3p2B1/3P4/2NBPP2/PPQ1N1PP/R4RK1 b - - 0 11",
       "text": "¿Por qué f3 antes de e4 en el plan 2?",
       "options": [
-        "Para que e4 pueda jugarse sin que el caballo negro se instale en e4 y para apoyar el centro con peones.",
-        "Para abrir la diagonal del alfil de rey.",
-        "Para enrocar."
+        "Para jugar e4 sin dejar al caballo negro la casilla e4.",
+        "Para abrir la diagonal del alfil de rey hacia h7.",
+        "Para enrocar largo y atacar con los peones del flanco."
       ],
       "answer": 0,
+      "objective": 1,
       "explanation": "f3 controla e4 y prepara el avance. El precio es debilitar algo e3 y la diagonal g1–a7, por eso hay que medir bien el momento.",
       "why": ["", "f3 no abre ninguna diagonal del alfil de rey.", "El blanco ya está enrocado."]
     }

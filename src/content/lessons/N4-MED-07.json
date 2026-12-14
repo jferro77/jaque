@@ -25,13 +25,16 @@
     },
     {
       "type": "quiz",
-      "text": "Estás un peón abajo en un final de torres. ¿Qué es mejor en general?",
+      "fen": "R7/6k1/P4r2/8/2K5/8/8/8 b - - 0 1",
+      "text": "Juegas con negras, con un peón menos. En general, ¿qué es mejor en un final de torres así?",
+      "orientation": "black",
       "options": [
-        "Activar la torre (atacando peones o dando jaques) aunque cueste otro peón, en vez de defender pasivamente.",
-        "Defender el peón débil con la torre desde atrás, sin moverse.",
-        "Cambiar torres."
+        "Activar la torre (atacar peones o dar jaques), aunque cueste un peón.",
+        "Defender el peón débil con la torre desde atrás, sin moverla de su sitio.",
+        "Cambiar torres para quitarle al rival su pieza más activa."
       ],
       "answer": 0,
+      "objective": 1,
       "explanation": "Una torre activa crea problemas al rival; una pasiva lo deja jugar con calma. Cambiar torres suele llevar a un final de peones perdido.",
       "why": ["", "Una torre pasiva deja jugar al rival con calma.", "Cambiar torres suele llevar a un final de peones perdido."]
     },
@@ -39,11 +42,12 @@
       "type": "quiz",
       "text": "Tu rival ataca tu rey con varias piezas. ¿Qué es defensa activa?",
       "options": [
-        "Cambiar las piezas atacantes más peligrosas o crear un contraataque que obligue al rival a defenderse.",
+        "Cambiar sus atacantes más peligrosos o crear un contraataque.",
         "Poner todas las piezas alrededor del rey y esperar.",
-        "Mover el rey al centro."
+        "Llevar el rey al centro, lejos de las piezas rivales."
       ],
       "answer": 0,
+      "objective": 0,
       "explanation": "Cada pieza atacante cambiada reduce el ataque. Un contraataque serio obliga al rival a dividir sus fuerzas.",
       "why": ["", "Esperar con todo alrededor del rey es defensa pasiva.", "Llevar el rey al centro suele empeorar las cosas."]
     },
@@ -51,11 +55,12 @@
       "type": "quiz",
       "text": "¿Cuándo tiene sentido devolver material para defenderte?",
       "options": [
-        "Nunca.",
-        "Siempre que el rival ataque.",
-        "Cuando el material ganado deja tus piezas atadas y devolverlo las libera o apaga el ataque rival."
+        "Nunca: el material ganado hay que conservarlo siempre.",
+        "Siempre que el rival ataque, para no correr ningún riesgo.",
+        "Cuando te deja las piezas atadas y devolverlo las libera."
       ],
       "answer": 2,
+      "objective": 2,
       "explanation": "Un peón de más que inmoviliza tu posición vale menos que piezas activas. Los buenos defensores devuelven material en el momento justo.",
       "why": ["A veces devolver material es la mejor defensa.", "Devolverlo siempre regala la ventaja.", ""]
     }

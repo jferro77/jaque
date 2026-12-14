@@ -25,7 +25,8 @@
       ],
       "hint": "En vez de mover la dama, elimina la pieza que la ataca. Prepara la respuesta al jaque.",
       "success": "¡Bien! Txg5 elimina al atacante. Si ...The8+, Ce3 tapa el jaque y además defiende: las blancas quedan con una pieza de más.",
-      "failure": "Txg5 y, tras el jaque, Ce3. Mover la dama habría dejado al rey expuesto sin ganar nada."
+      "failure": "Txg5 y, tras el jaque, Ce3. Mover la dama habría dejado al rey expuesto sin ganar nada.",
+      "objective": 0
     },
     {
       "type": "guess",
@@ -38,17 +39,19 @@
       ],
       "hint": "Come el alfil y lleva el rey hacia el flanco de dama, donde no llegan los jaques.",
       "success": "¡Bien calculado! hxg3 Dxg3+ y Rd1: el rey se va al flanco de dama y las negras no tienen más jaques útiles. Tienes una pieza de más.",
-      "failure": "hxg3 y, tras el jaque, Rd1: el rey escapa hacia c2 y el sacrificio no compensa."
+      "failure": "hxg3 y, tras el jaque, Rd1: el rey escapa hacia c2 y el sacrificio no compensa.",
+      "objective": 1
     },
     {
       "type": "quiz",
       "text": "Estás perdido en material, pero tu dama puede dar jaques al rey rival, que no tiene escondite. ¿Qué buscas?",
       "options": [
-        "Abandonar.",
-        "Un jaque perpetuo: repetir jaques sin que el rey pueda escapar, para forzar tablas.",
-        "Cambiar damas cuanto antes."
+        "Abandonar: con tanto material de menos ya no hay nada que hacer.",
+        "Un jaque perpetuo, para forzar las tablas.",
+        "Cambiar damas cuanto antes para frenar el ataque rival."
       ],
       "answer": 1,
+      "objective": 2,
       "explanation": "El perpetuo es el recurso defensivo más común. Antes de rendirte, comprueba si el rey rival tiene refugio. Otros recursos: el ahogado (rey sin jugadas legales y sin estar en jaque) y las fortalezas.",
       "why": ["Antes de rendirte, mira si hay un recurso.", "", "Cambiar damas te deja sin tu única arma."]
     }

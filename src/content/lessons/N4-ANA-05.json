@@ -19,23 +19,25 @@
       "type": "quiz",
       "text": "Gastas 10 minutos en la jugada 8, todavía en tu teoría. ¿Qué indica?",
       "options": [
-        "Que no dominas bien tu repertorio o que dudas de más: conviene repasar esa línea para jugarla rápido.",
-        "Que estás jugando con mucha calidad.",
-        "Nada."
+        "Que dudas en tu propia teoría: repasa esa línea para jugarla rápido.",
+        "Que estás jugando con mucha calidad y conviene seguir pensando así.",
+        "Que el rival te ha sorprendido con una novedad que hay que refutar en casa."
       ],
       "answer": 0,
+      "objective": 1,
       "explanation": "El tiempo de la apertura debería ser el más barato. Si se te va ahí, faltará en el medio juego.",
-      "why": ["", "Gastar mucho en teoría no es calidad: es duda.", "Diez minutos en la jugada 8 sí dicen algo."]
+      "why": ["", "Gastar mucho en teoría no es calidad: es duda.", "Sigue siendo tu teoría: si la supieras, no te haría falta pensar."]
     },
     {
       "type": "quiz",
       "text": "¿Cuándo merece la pena pensar mucho?",
       "options": [
-        "En todas las jugadas por igual.",
-        "En las posiciones críticas: cuando hay tácticas, decisiones que cambian la estructura o cambios hacia un final.",
-        "En las recapturas obligadas."
+        "En todas las jugadas por igual, para no cometer ningún descuido.",
+        "En las críticas: tácticas, cambios de estructura o paso a un final.",
+        "En las recapturas, porque un cambio mal hecho no tiene arreglo."
       ],
       "answer": 1,
+      "objective": 2,
       "explanation": "Reconocer los momentos críticos es parte de la gestión del tiempo: ahí sí conviene invertir minutos.",
       "why": ["Pensar igual en todas te deja sin reloj para las difíciles.", "", "Una recaptura obligada no necesita pensarse mucho."]
     },
@@ -43,13 +45,29 @@
       "type": "quiz",
       "text": "Sueles quedarte con poco tiempo en posiciones ganadas y acabas en tablas. ¿Qué puedes hacer?",
       "options": [
-        "Simplificar: buscar jugadas seguras y cambios que reduzcan el riesgo, en vez de la jugada más brillante.",
-        "Buscar siempre la jugada más fuerte del motor.",
-        "Jugar más rápido en la apertura sin pensar."
+        "Simplificar: jugadas seguras y cambios que reduzcan el riesgo.",
+        "Buscar siempre la jugada más fuerte, la que elegiría el motor.",
+        "Jugar la apertura sin pensar para guardar tiempo para el final."
       ],
       "answer": 0,
+      "objective": 2,
       "explanation": "Con poco tiempo, la mejor jugada práctica es la que mantiene la ventaja con menos cálculo.",
       "why": ["", "Buscar la jugada perfecta con poco tiempo es lo que te lleva a las tablas.", "Jugar la apertura sin pensar crea errores nuevos."]
+    },
+    {
+      "type": "quiz",
+      "fen": "r1bqkbnr/1ppp1ppp/p1B5/4p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 0 4",
+      "text": "Juegas con negras una partida de 5 minutos. El blanco acaba de cambiar su alfil en c6. ¿Cuánto tiempo le dedicas a esta jugada?",
+      "orientation": "black",
+      "options": [
+        "Muy poco: hay que recapturar, y …dxc6 es lo habitual.",
+        "Un minuto largo, para comparar a fondo …dxc6 y …bxc6.",
+        "Bastante: antes de recapturar hay que buscar una intermedia."
+      ],
+      "answer": 0,
+      "objective": 0,
+      "explanation": "Una recaptura obligada se juega rápido. Guarda los minutos para las posiciones críticas.",
+      "why": ["", "Las dos recapturas son jugables: un minuto de cinco aquí es sobrepensar.", "No hay jaques ni capturas útiles: si no recapturas, pierdes una pieza."]
     }
   ]
 }

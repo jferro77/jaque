@@ -25,11 +25,12 @@
       "fen": "r1r3k1/p2nqpp1/4b2p/2pp4/8/Q3PN2/PP2BPPP/2R2RK1 b - - 1 16",
       "text": "¿Cuándo son fuertes los peones colgantes?",
       "options": [
-        "Solo en los finales.",
-        "Cuando las piezas que los apoyan están activas y uno de ellos puede avanzar con fuerza (por ejemplo ...d4) en el momento justo.",
-        "Siempre que están en la cuarta o quinta fila, pase lo que pase."
+        "Solo en los finales, cuando el rey puede apoyarlos.",
+        "Con piezas activas detrás y un avance listo (…d4) en el momento justo.",
+        "Siempre que estén en la cuarta o quinta fila, pase lo que pase en el tablero."
       ],
       "answer": 1,
+      "objective": 1,
       "explanation": "Su fuerza es dinámica: espacio y amenaza de avance. Si las piezas quedan reducidas a defenderlos, la balanza cambia.",
       "why": ["En los finales suelen ser débiles, no fuertes.", "", "No siempre: si las piezas quedan pasivas, se debilitan."],
       "orientation": "black"
@@ -38,11 +39,12 @@
       "type": "quiz",
       "text": "¿Cuál es la forma típica de atacarlos?",
       "options": [
-        "Atacar el rey contrario e ignorarlos.",
-        "Cambiar todas las torres.",
-        "Presionarlos de frente con torres y dama en las columnas c y d, y obligar a uno a avanzar para que el otro quede débil."
+        "Ignorarlos y atacar al rey contrario con todas las piezas.",
+        "Cambiar todas las torres para llegar cuanto antes al final.",
+        "Presionarlos de frente en las columnas c y d hasta que uno avance."
       ],
       "answer": 2,
+      "objective": 2,
       "explanation": "Si ...c4 o ...d4 se juegan a destiempo, aparecen un peón retrasado o uno aislado y casillas libres delante de ellos.",
       "why": ["Ignorarlos deja que avancen cuando les convenga.", "Cambiar torres quita las piezas que mejor los presionan.", ""]
     },
@@ -50,11 +52,12 @@
       "type": "quiz",
       "text": "Los peones colgantes en c5/d5 avanzan a d4. ¿Qué cambia?",
       "options": [
-        "Los peones pasan a estar doblados.",
-        "La estructura se fija: c5 protege a d4, pero c4 y e4 quedan libres para las piezas blancas.",
-        "Nada."
+        "Los peones pasan a estar doblados en la columna d.",
+        "Se fija la estructura: c5 protege d4, pero c4 y e4 quedan libres.",
+        "Nada importante: siguen siendo peones colgantes, igual que antes del avance."
       ],
       "answer": 1,
+      "objective": 0,
       "explanation": "Tras ...d4 la estructura se fija: c5 protege a d4, pero las casillas c4 y e4 quedan libres para las piezas rivales y el bloqueo se hace más fácil. Hay que avanzar solo si gana algo concreto.",
       "why": ["Siguen en columnas distintas: no hay peones doblados.", "", "Cambia mucho: se fija la estructura y se liberan casillas."]
     }

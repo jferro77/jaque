@@ -33,7 +33,8 @@
       ],
       "hint": "La torre quiere llegar a la octava fila para dar jaque en f8.",
       "success": "¡Jugada tranquila! Th8 amenaza Tf8#: el caballo de g6 cubre e7 y la torre en f8 estará defendida por él. Las negras no pueden impedirlo y Tf8# llega igualmente.",
-      "failure": "Th8: sin jaque, pero la amenaza Tf8# no tiene defensa."
+      "failure": "Th8: sin jaque, pero la amenaza Tf8# no tiene defensa.",
+      "objective": 1
     },
     {
       "type": "guess",
@@ -44,17 +45,19 @@
       ],
       "hint": "Una jugada de peón que corta la retirada del alfil.",
       "success": "¡Atrapado! b3 cierra la diagonal de vuelta (a2–b3) y el alfil no tiene casillas. Si ...Axb3, cxb3 y has ganado una pieza por un peón.",
-      "failure": "b3: el alfil de a2 se queda sin salida; el rey de c1 y el peón de c2 controlan b1 y b3."
+      "failure": "b3: el alfil de a2 se queda sin salida; el rey de c1 y el peón de c2 controlan b1 y b3.",
+      "objective": 0
     },
     {
       "type": "quiz",
       "text": "¿Por qué cuesta tanto ver las jugadas tranquilas?",
       "options": [
-        "Porque solo existen en los finales.",
-        "Porque no obligan al rival a una respuesta concreta: hay que imaginar todas sus defensas y ver que ninguna funciona.",
-        "Porque son siempre malas jugadas."
+        "Porque solo aparecen en los finales, cuando ya quedan muy pocas piezas.",
+        "No obligan a nada: hay que ver que ninguna defensa rival funciona.",
+        "Porque casi siempre son malas y por eso nadie las busca."
       ],
       "answer": 1,
+      "objective": 2,
       "explanation": "Con un jaque el árbol se estrecha; con una jugada tranquila se abre. Por eso el método es: buscar primero lo forzante y, si no basta, preguntarse qué amenaza imparable podría crear.",
       "why": ["Aparecen en cualquier fase.", "", "Pueden ser las mejores jugadas."]
     }

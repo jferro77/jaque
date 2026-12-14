@@ -19,11 +19,12 @@
       "type": "quiz",
       "text": "Tres rivales distintos se desviaron en la misma jugada de tu Española. ¿Qué haces?",
       "options": [
-        "Nada: fue casualidad.",
-        "Cambiar de apertura.",
-        "Preparar esa desviación con prioridad: análisis, una línea en el repertorio y repaso."
+        "Nada: tres partidas son pocas y pudo ser casualidad.",
+        "Cambiar de apertura para no volver a encontrarte nunca esa jugada.",
+        "Preparar esa desviación primero: analizarla y añadir una línea."
       ],
       "answer": 2,
+      "objective": 2,
       "explanation": "Las desviaciones frecuentes en tu nivel son las que más partidas deciden. Prepararlas es la inversión más rentable.",
       "why": ["Tres rivales en la misma jugada no es casualidad.", "Una desviación se prepara; no hace falta tirar la apertura.", ""]
     },
@@ -31,25 +32,41 @@
       "type": "quiz",
       "text": "¿Qué información es más útil anotar en el fichero?",
       "options": [
-        "La jugada concreta de la desviación, tu respuesta, la recomendada y la idea principal.",
-        "Solo el resultado de la partida.",
-        "Todas las jugadas de la partida."
+        "La jugada de la desviación, tu respuesta, la recomendada y la idea.",
+        "El resultado de la partida y el rating del rival, para ver el peligro.",
+        "Todas las jugadas de la partida, para tenerla completa en el fichero."
       ],
       "answer": 0,
+      "objective": 0,
       "explanation": "El resultado depende de muchas cosas. Lo útil es el punto exacto donde la apertura se te fue de las manos.",
-      "why": ["", "El resultado depende de muchas cosas: no dice qué falló en la apertura.", "Todas las jugadas esconden el punto que importa."]
+      "why": ["", "El resultado depende de muchas cosas: no dice qué falló en la apertura.", "Toda la partida esconde el punto que importa: la desviación."]
     },
     {
       "type": "quiz",
       "text": "Te desvías tú de tu repertorio porque no recordabas la línea. ¿Qué haces?",
       "options": [
+        "Quitar esa línea del repertorio: si la olvidas, es que no te sirve.",
         "Marcar esa jugada para repasarla con repetición espaciada.",
-        "Quitar la línea del repertorio.",
-        "Ignorarlo."
+        "Nada: la próxima vez te acordarás porque ya te ha pasado una vez."
       ],
-      "answer": 0,
+      "answer": 1,
+      "objective": 0,
       "explanation": "Olvidar una jugada es normal. La repetición espaciada (como en el entrenador de aperturas) la fija sin tener que memorizar todo de golpe.",
-      "why": ["", "Olvidar una jugada no es motivo para quitar la línea.", "Si lo ignoras, volverás a olvidarla."]
+      "why": ["Olvidar una jugada no es motivo para quitar la línea.", "", "Si no la repasas, lo normal es volver a olvidarla."]
+    },
+    {
+      "type": "quiz",
+      "fen": "r1bqkbnr/pppp2pp/2n5/1B2pp2/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+      "text": "Tres rivales te jugaron 3…f5 contra tu Española y en las tres partidas improvisaste. ¿Qué haces con esta posición?",
+      "options": [
+        "Jugar lo primero que se te ocurra y confiar en que salga bien.",
+        "Buscar la mejor respuesta, añadirla al repertorio y repasarla.",
+        "Cambiar a otra apertura con blancas para no ver más esta jugada."
+      ],
+      "answer": 1,
+      "objective": 1,
+      "explanation": "La desviación que más se repite es la primera que hay que preparar: análisis, una línea en el repertorio y repaso.",
+      "why": ["Sin análisis vuelves a improvisar: el fichero sirve para preparar.", "", "Una desviación se prepara; no hace falta tirar la apertura."]
     }
   ]
 }

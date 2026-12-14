@@ -41,19 +41,23 @@
       "exact": true,
       "hint": "El peón de d6 puede avanzar para abrir el juego.",
       "success": "¡Bien! ...d5 abre el centro: si exd5, ...Cxd5 y el alfil de g7 mira por la gran diagonal hacia b2, junto al rey blanco de c1. Es la reacción típica contra el ataque yugoslavo.",
-      "failure": "...d5: la ruptura central abre líneas hacia el enroque blanco antes de que el ataque de flanco llegue."
+      "failure": "...d5: la ruptura central abre líneas hacia el enroque blanco antes de que el ataque de flanco llegue.",
+      "objective": 1
     },
     {
       "type": "quiz",
-      "text": "¿Por qué la ruptura ...d5 es tan importante para el negro en la Siciliana?",
+      "fen": "r1bq1rk1/pp2ppbp/2np1np1/8/3NP3/2N1BP2/PPPQ2PP/2KR1B1R b - - 4 9",
+      "text": "En esta posición del Dragón, ¿por qué la ruptura …d5 es tan importante para el negro?",
+      "orientation": "black",
       "options": [
-        "Porque libera su posición y cambia el peón e4 blanco: el negro pasa a tener mayoría central y piezas activas.",
-        "Porque gana un peón siempre.",
-        "Porque impide el enroque blanco."
+        "Libera su juego y cambia el peón de e4: el centro pasa a ser suyo.",
+        "Porque gana el peón de e4, que ya no puede defender nadie.",
+        "Porque impide que el blanco enroque y lo deja en el centro."
       ],
       "answer": 0,
+      "objective": 2,
       "explanation": "Si ...d5 se puede jugar sin perder material, el negro suele igualar o más. Muchas líneas blancas buscan impedirla.",
-      "why": ["", "…d5 no gana un peón por sí misma.", "…d5 no impide el enroque."]
+      "why": ["", "…d5 no gana un peón por sí misma.", "El blanco ya ha enrocado largo: …d5 no tiene que ver con eso."]
     }
   ]
 }

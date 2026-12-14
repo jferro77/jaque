@@ -25,11 +25,12 @@
       "fen": "r1bq1rk1/pp2bppp/2n1p3/3n4/3P4/2NB1N2/PP3PPP/R1BQR1K1 b - - 5 10",
       "text": "¿Por qué el caballo es la pieza ideal para bloquear el aislado?",
       "options": [
-        "Porque desde la casilla de bloqueo sigue activo (controla casillas importantes) y no puede ser echado por peones.",
-        "Porque es la pieza más valiosa.",
-        "Porque no puede ser capturado."
+        "Desde d5 sigue activo y ningún peón puede echarlo.",
+        "Porque es la pieza que más vale de todas las menores.",
+        "Porque en d5 no puede ser capturado por ninguna pieza."
       ],
       "answer": 0,
+      "objective": 0,
       "explanation": "Un alfil o una torre también pueden bloquear, pero pierden alcance. El caballo en d5 es activo y estable.",
       "why": ["", "El caballo vale como un alfil.", "Cualquier pieza puede ser capturada."],
       "orientation": "black"
@@ -38,11 +39,12 @@
       "type": "quiz",
       "text": "¿Qué cambios favorecen al bando que juega contra el aislado?",
       "options": [
-        "Ninguno: conviene mantener todas las piezas.",
-        "Solo cambiar peones.",
-        "Los de piezas menores y damas, que reducen el ataque rival y acercan el final, donde el aislado es solo una debilidad."
+        "Ninguno: conviene mantener todas las piezas en juego.",
+        "Solo cambiar peones, para abrir columnas a las torres de los dos bandos.",
+        "Los de menores y damas: frenan el ataque y acercan el final."
       ],
       "answer": 2,
+      "objective": 1,
       "explanation": "Con menos piezas, la ventaja dinámica del aislado desaparece y su debilidad estática queda.",
       "why": ["Mantener piezas favorece al bando del aislado.", "Cambiar peones no reduce el ataque rival.", ""]
     },
@@ -50,11 +52,12 @@
       "type": "quiz",
       "text": "El bando con el aislado prepara d4–d5. ¿Qué haces?",
       "options": [
-        "Ignorarlo.",
-        "Atacar en el flanco opuesto.",
-        "Aumentar el control de d5 con piezas (caballo, alfil, dama, torre) para que la ruptura no funcione."
+        "Ignorarlo: si avanza, el peón quedará más débil todavía.",
+        "Atacar en el flanco opuesto para distraer al rival.",
+        "Reforzar el control de d5 con más piezas."
       ],
       "answer": 2,
+      "objective": 0,
       "explanation": "Si d5 funciona, el aislado desaparece y las piezas rivales se activan. Controlar d5 es la prioridad.",
       "why": ["Ignorar d5 deja que el aislado se libere.", "Atacar lejos deja que d5 funcione.", ""]
     }

@@ -21,7 +21,8 @@
       ],
       "hint": "Calcula el final de peones: ¿puede tu rey comerse d3?",
       "success": "¡Bien! Axg5 fxg5 y Re3: el rey blanco captura d3 y las negras no tienen jugadas útiles con los peones bloqueados. El final de peones está ganado.",
-      "failure": "Axg5 fxg5 Re3: el final de peones está ganado porque el rey blanco llega a d3 y el negro no puede crear contrajuego."
+      "failure": "Axg5 fxg5 Re3: el final de peones está ganado porque el rey blanco llega a d3 y el negro no puede crear contrajuego.",
+      "objective": 0
     },
     {
       "type": "guess",
@@ -35,17 +36,19 @@
       "orientation": "black",
       "hint": "Cambia la pieza y calcula la carrera del rey hacia b5.",
       "success": "¡Bien! ...Axb5+ axb5 Rd5: el rey negro llega a b5 antes que el blanco y tu peón de a5 se convierte en pasado. El de g4 fija el de g3.",
-      "failure": "...Axb5+ axb5 Rd5: el final de peones gana porque tu rey es más activo."
+      "failure": "...Axb5+ axb5 Rd5: el final de peones gana porque tu rey es más activo.",
+      "objective": 2
     },
     {
       "type": "quiz",
       "text": "Antes de cambiar la última pieza y pasar a un final de peones, ¿qué debes hacer?",
       "options": [
-        "Contar solo el número de peones.",
-        "Calcularlo hasta el final: en los finales de peones no hay margen para corregir.",
-        "Cambiar sin pensar: los finales de peones son tablas."
+        "Contar los peones de cada bando y comprobar quién tiene más.",
+        "Calcularlo hasta el final: en un final de peones no hay arreglo.",
+        "Nada: los finales de peones casi siempre acaban en tablas."
       ],
       "answer": 1,
+      "objective": 0,
       "explanation": "Un tiempo de rey decide. Calcula la oposición, las carreras y los peones pasados antes de entrar.",
       "why": ["Contar peones no basta: decide un tiempo de rey.", "", "Los finales de peones casi nunca son tablas."]
     }

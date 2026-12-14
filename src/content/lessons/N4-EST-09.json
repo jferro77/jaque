@@ -24,35 +24,39 @@
       "type": "quiz",
       "text": "¿Por qué no basta con atacar una sola debilidad?",
       "options": [
-        "Sí basta siempre.",
-        "Porque el defensor puede proteger un único punto con tantas piezas como el atacante lo ataca.",
-        "Porque las debilidades no se pueden ganar."
+        "Sí basta: con presión constante sobre él, el peón débil acaba cayendo.",
+        "Porque el defensor puede poner tantas piezas como tú en un solo punto.",
+        "Porque las debilidades solo se ganan con un sacrificio previo."
       ],
       "answer": 1,
+      "objective": 0,
       "explanation": "Una contra una, la defensa suele aguantar. Con dos objetivos alejados, el atacante cambia de flanco más rápido de lo que el defensor puede seguirle.",
-      "why": ["Una sola debilidad se defiende con tantas piezas como la atacan.", "", "Sí se ganan, pero a menudo hace falta una segunda."]
+      "why": ["Una sola debilidad se defiende con tantas piezas como la atacan.", "", "Se ganan sin sacrificios, pero a menudo hace falta una segunda."]
     },
     {
       "type": "quiz",
-      "text": "Tienes un final de torres con presión sobre un peón débil en b5. ¿Qué haces?",
+      "fen": "1r4k1/5ppp/8/1p6/1P6/8/5PPP/2R3K1 w - - 0 1",
+      "text": "Juegas con blancas. El peón de b5 es fijo y débil, pero la torre de b8 lo defiende. ¿Qué plan sigues?",
       "options": [
-        "Mantener la presión y crear otra debilidad en el flanco de rey, por ejemplo avanzando tus peones de ese flanco.",
-        "Atacar b5 una y otra vez con la torre, aunque esté bien defendido.",
-        "Cambiar las torres sin calcular."
+        "Atar la torre negra a b5 y crear otra debilidad en el flanco de rey.",
+        "Atacar b5 una y otra vez con la torre hasta que caiga.",
+        "Cambiar las torres y llevar la partida a un final de peones."
       ],
       "answer": 0,
+      "objective": 1,
       "explanation": "Fijar la primera debilidad ata al defensor; la segunda decide.",
-      "why": ["", "Atacar una y otra vez un peón bien defendido no gana nada.", "Cambiar torres sin calcular puede tirar la ventaja."]
+      "why": ["", "Un peón bien defendido no cae por atacarlo con una sola pieza.", "Sin calcularlo, el final de peones puede ser tablas."]
     },
     {
       "type": "quiz",
       "text": "¿Qué papel juega el rey en este plan, sobre todo en los finales?",
       "options": [
-        "Es una pieza más de ataque: se acerca a la debilidad que el rival no puede defender a tiempo.",
-        "Debe quedarse en el enroque.",
-        "Ninguno."
+        "Es una pieza de ataque más: va a la debilidad que no llegan a defender.",
+        "Debe quedarse junto al enroque para no recibir jaques de la torre rival.",
+        "Ninguno: en los finales de torres solo deciden las torres."
       ],
       "answer": 0,
+      "objective": 2,
       "explanation": "En los finales el rey activo es a menudo la pieza que inclina la balanza entre las dos debilidades.",
       "why": ["", "En los finales el rey es una pieza más: no debe esconderse.", "El rey es clave en los finales."]
     }

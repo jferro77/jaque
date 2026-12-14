@@ -3,7 +3,7 @@
   "title": "Ciclo Woodpecker II",
   "level": 4,
   "pillar": "CAL",
-  "summary": "El método Woodpecker consiste en resolver un conjunto fijo de ejercicios, y luego repetirlo en ciclos cada vez más cortos. En el nivel avanzado el conjunto es más difícil: no basta con reconocer el patrón, hay que calcular. La repetición fija el patrón y deja la energía para el cálculo.",
+  "summary": "El método Woodpecker consiste en resolver un conjunto fijo de ejercicios, y luego repetirlo en ciclos cada vez más cortos. En este ciclo el conjunto es más difícil: no basta con reconocer el patrón, hay que calcular. La repetición fija el patrón y deja la energía para el cálculo.",
   "objectives": [
     "Repetir un conjunto de ejercicios en ciclos cada vez más rápidos.",
     "Distinguir entre reconocer el patrón y calcularlo hasta el final.",
@@ -30,7 +30,8 @@
       "orientation": "black",
       "hint": "Jaques de caballo con la dama detrás en la diagonal: un patrón clásico.",
       "success": "¡El mate de la coz! ...Cf2+ Rg1 Ch3+ (jaque doble) Rh1 Dg1+ Txg1 Cf2#: el rey se ahoga entre sus propias piezas.",
-      "failure": "...Cf2+ Rg1 Ch3+ Rh1 Dg1+ Txg1 Cf2#."
+      "failure": "...Cf2+ Rg1 Ch3+ Rh1 Dg1+ Txg1 Cf2#.",
+      "objective": 0
     },
     {
       "type": "guess",
@@ -46,17 +47,19 @@
       "orientation": "black",
       "hint": "Abre la columna h con un sacrificio.",
       "success": "¡Mate! ...Txh2+ Rxh2 Th8+ Ch5 Txh5#. El caballo negro de e2 controla g1 y g3.",
-      "failure": "...Txh2+ Rxh2 Th8+ Ch5 Txh5#."
+      "failure": "...Txh2+ Rxh2 Th8+ Ch5 Txh5#.",
+      "objective": 0
     },
     {
       "type": "quiz",
       "text": "En el segundo ciclo resuelves los ejercicios más rápido. ¿Qué debes evitar?",
       "options": [
-        "Jugar la primera jugada de memoria sin comprobar la variante completa.",
-        "Ir más rápido que en el primer ciclo.",
-        "Repetir ejercicios."
+        "Jugar la primera jugada de memoria sin comprobar el resto.",
+        "Ir más rápido que en el primer ciclo, aunque aciertes igual.",
+        "Repetir los mismos ejercicios en lugar de buscar otros nuevos."
       ],
       "answer": 0,
+      "objective": 1,
       "explanation": "La velocidad viene del reconocimiento, pero cada ejercicio debe terminar con la variante comprobada. Si solo recuerdas la jugada, no entrenas el cálculo.",
       "why": ["", "Ir más rápido es justo el objetivo del segundo ciclo.", "Repetir ejercicios es la base del método."]
     }

@@ -38,17 +38,19 @@
       ],
       "hint": "Dg8+ obliga a tapar en d8 y deja la dama negra atacada por tu torre.",
       "success": "¡Bien! Dg8+ Td8 Txe7. Si ...Axe7, Dxh7 y tu dama se come los peones del flanco de rey: ventaja decisiva. Por eso la mejor defensa es ...Txg8; entonces Tc7+ Rd8 Txb7 y la torre domina la séptima, va a por a7 y tus peones de más deciden.",
-      "failure": "Dg8+ Td8 Txe7 Txg8 Tc7+ Rd8 Txb7."
+      "failure": "Dg8+ Td8 Txe7 Txg8 Tc7+ Rd8 Txb7.",
+      "objective": 0
     },
     {
       "type": "quiz",
       "text": "Calculas un ataque y la variante gana si el rival recaptura con la torre. ¿Qué debes comprobar?",
       "options": [
-        "Si la torre está bien colocada.",
-        "Qué pasa si recaptura con otra pieza o no recaptura y contraataca.",
-        "Nada más: ya está calculado."
+        "Si la torre queda bien colocada tras recapturar.",
+        "Qué pasa si recaptura con otra pieza o contraataca.",
+        "Nada más: si gana en la rama principal, ya está."
       ],
       "answer": 1,
+      "objective": 1,
       "explanation": "Las variantes esperanzadas fallan en la rama que no se miró. Comprueba todas las respuestas razonables, empezando por la que más te molesta.",
       "why": ["Lo importante es qué otras respuestas tiene el rival.", "", "Solo has calculado una rama: el rival puede elegir otra."]
     },
@@ -56,13 +58,29 @@
       "type": "quiz",
       "text": "¿Cuál de estas defensas suele olvidarse al calcular?",
       "options": [
-        "Devolver el material ganado para frenar el ataque o ganar tiempo.",
+        "Devolver el material ganado para frenar el ataque.",
         "Recapturar la pieza que se acaba de capturar.",
-        "Mover el rey cuando recibe jaque."
+        "Mover el rey cuando recibe un jaque directo."
       ],
       "answer": 0,
+      "objective": 2,
       "explanation": "Un defensor fuerte devuelve material si con eso apaga el ataque. Si tu variante solo funciona cuando el rival se aferra a todo, revisa esa posibilidad.",
       "why": ["", "Recapturar es lo primero que se mira: no suele olvidarse.", "Mover el rey al recibir jaque es lo más evidente."]
+    },
+    {
+      "type": "quiz",
+      "fen": "2k3Q1/pp1rq1pp/5b2/1P1p4/P1nP4/2P3BP/5PPK/4R3 b - - 4 24",
+      "text": "Has jugado Dg8+. Juegan las negras: ¿cuál es su defensa más dura, la que tu cálculo tiene que refutar?",
+      "options": [
+        "…Td8, tapando con la torre",
+        "…Dd8, tapando con la dama",
+        "…Df8, ofreciendo el cambio",
+        "…De8, ofreciendo el cambio"
+      ],
+      "answer": 0,
+      "objective": 0,
+      "explanation": "…Td8 es la más dura: tras Txe7 Txg8 hay que ver Tc7+ y Txb7. Las demás defensas pierden todavía más.",
+      "why": ["", "Tras Te8 la clavada gana todavía más material.", "Tras Dxf8+ las negras pierden mucho más material.", "Txe8+ gana la dama: la torre de e1 la ataca."]
     }
   ]
 }

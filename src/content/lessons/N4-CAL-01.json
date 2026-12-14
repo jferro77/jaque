@@ -34,7 +34,8 @@
       ],
       "hint": "El caballo de e3 está sin defensa y tu dama lo ataca.",
       "success": "¡Bien comparado! Con ...Dxe3+ Rh1 Txf6 recuperas la pieza y además te quedas con el caballo de e3: una pieza de ventaja. Con ...Txf6 directamente solo habrías igualado.",
-      "failure": "...Dxe3+ primero: tras Rh1 el alfil de f6 sigue colgando y ...Txf6 lo recupera. Final de la rama: una pieza de más."
+      "failure": "...Dxe3+ primero: tras Rh1 el alfil de f6 sigue colgando y ...Txf6 lo recupera. Final de la rama: una pieza de más.",
+      "objective": 2
     },
     {
       "type": "guess",
@@ -51,17 +52,19 @@
       ],
       "hint": "Tras Dxa5 Cxa5 tienes un jaque en d8 que atrae a la dama negra.",
       "success": "¡Bien calculado! Dxa5 Cxa5 Td8+ Dc8 Axa7+ Rxa7 Txc8. Cuenta: diste dama y alfil y recibiste torre, dama y peón. Al final de la rama tienes la calidad y un peón de ventaja; retirando la dama solo habrías conservado la igualdad.",
-      "failure": "Dxa5 Cxa5 Td8+ Dc8 Axa7+ Rxa7 Txc8: la posición final es mucho mejor que tras retirar la dama."
+      "failure": "Dxa5 Cxa5 Td8+ Dc8 Axa7+ Rxa7 Txc8: la posición final es mucho mejor que tras retirar la dama.",
+      "objective": 1
     },
     {
       "type": "quiz",
       "text": "¿Cuándo das por terminada una variante para compararla con otra?",
       "options": [
-        "En cuanto ganas algo de material, aunque el rival pueda recuperarlo.",
-        "Cuando llegas a una posición tranquila: sin capturas pendientes ni amenazas inmediatas, de forma que el recuento de material y la evaluación son fiables.",
-        "Siempre después de tres jugadas exactas."
+        "En cuanto ganas material, aunque el rival todavía pueda recuperarlo después.",
+        "Cuando la posición queda tranquila: sin capturas ni amenazas pendientes.",
+        "Siempre después de tres jugadas, para no perderte en el cálculo."
       ],
       "answer": 1,
+      "objective": 0,
       "explanation": "Si cortas la variante en medio de un cambio, comparas posiciones falsas. Aagaard insiste en evaluar la posición final de cada rama, no la intermedia.",
       "why": ["Si el rival puede recuperarlo, la cuenta aún no es real.", "", "El número de jugadas no dice si la posición está tranquila."]
     }

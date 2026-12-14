@@ -30,17 +30,20 @@
       "exact": true,
       "hint": "El peón de d4 puede avanzar.",
       "success": "¡Bien! d5 cierra el centro: ahora la estructura es fija y los planes van por los flancos (a4 y b3 en el flanco de dama, Cbd2–f1–g3 y el flanco de rey). El caballo negro de a5 queda algo apartado.",
-      "failure": "d5: con el centro cerrado, cada bando juega en los flancos y el espacio blanco pesa."
+      "failure": "d5: con el centro cerrado, cada bando juega en los flancos y el espacio blanco pesa.",
+      "objective": 2
     },
     {
       "type": "quiz",
-      "text": "¿Cuándo conviene cambiar la estructura con una ruptura?",
+      "fen": "r1b2rk1/2q1bppp/p2p1n2/npp1p3/3PP3/2P2N1P/PPB2PP1/RNBQR1K1 w - - 1 12",
+      "text": "Aquí el centro está tenso: d4 contra e5. ¿Cuándo conviene cambiar la estructura con una ruptura o un avance?",
       "options": [
-        "Cuando la nueva estructura favorece tus piezas y planes, o cuando mantener la actual te perjudica.",
-        "Siempre que sea posible, para complicar.",
-        "Nunca: la estructura de la apertura es la mejor."
+        "Cuando la nueva estructura favorece a tus piezas y a tus planes.",
+        "Siempre que sea posible, porque complicar favorece al que ataca.",
+        "Nunca: la estructura que sale de la apertura es la mejor."
       ],
       "answer": 0,
+      "objective": 1,
       "explanation": "Antes de cambiar, compara las dos estructuras: qué casillas se debilitan, qué columnas se abren y qué piezas mejoran o empeoran.",
       "why": ["", "Complicar sin motivo puede empeorar tu estructura.", "La estructura cambia a lo largo de la partida; a veces conviene."]
     },
@@ -48,11 +51,12 @@
       "type": "quiz",
       "text": "Cambias en d5 y el rival recaptura con un peón, quedando con un peón aislado. ¿Qué has hecho?",
       "options": [
-        "Regalar un peón.",
-        "Transformar la estructura: ahora puedes jugar contra el aislado (bloqueo y cambios).",
-        "Nada importante."
+        "Regalar un peón, porque el aislado ya no se puede ganar.",
+        "Transformar la estructura: ahora juegas contra el aislado.",
+        "Nada importante: el plan de la partida sigue siendo el mismo."
       ],
       "answer": 1,
+      "objective": 0,
       "explanation": "Muchas aperturas giran alrededor de estos cambios: quien decide la estructura decide también el tipo de partida.",
       "why": ["No pierdes nada: el material sigue igual.", "", "Has cambiado la estructura, y con ella el plan."]
     }

@@ -25,23 +25,25 @@
       "fen": "r1bq1rk1/pp2bppp/2n1p3/3n4/3P4/2NB1N2/PP3PPP/R1BQR1K1 b - - 5 10",
       "text": "¿Qué ruptura busca normalmente el bando que tiene el peón aislado en d4?",
       "options": [
-        "g2–g4 sin preparación.",
-        "d4–d5: abre el centro, cambia la debilidad y activa todas las piezas.",
-        "c4–c5."
+        "g2–g4, para atacar el enroque negro con los peones.",
+        "d4–d5: abre el centro y activa todas las piezas.",
+        "b2–b4, para ganar espacio en el flanco de dama."
       ],
       "answer": 1,
+      "objective": 1,
       "explanation": "Cuando d5 funciona tácticamente, el aislado desaparece y las piezas que estaban detrás cobran vida. Por eso el defensor vigila d5 con piezas.",
-      "why": ["g4 sin preparación debilita el rey y no usa el aislado.", "", "c4–c5 no es posible: no hay peón blanco en c4."]
+      "why": ["g4 sin preparación debilita el rey y no usa el aislado.", "", "b4 no tiene que ver con el aislado y debilita c3 y c4."]
     },
     {
       "type": "quiz",
       "text": "Juegas contra el aislado. ¿Qué plan general te conviene?",
       "options": [
-        "Abrir tu propio enroque para atacar.",
-        "Dejar que el peón avance para ganarlo más adelante.",
-        "Bloquear en d5 con una pieza (idealmente un caballo), cambiar piezas menores y llevar la partida hacia un final."
+        "Abrir tu propio enroque con …g5 para atacar al rey blanco.",
+        "Dejar que el peón avance a d5 para ganarlo más adelante.",
+        "Bloquear en d5 con un caballo, cambiar piezas e ir al final."
       ],
       "answer": 2,
+      "objective": 2,
       "explanation": "Cada cambio reduce el potencial de ataque del bando con el aislado y hace más evidente su debilidad estática.",
       "why": ["Abrir tu enroque da ataque al bando del aislado.", "Si el peón avanza, se cambia y desaparece la debilidad.", ""]
     },
@@ -50,13 +52,14 @@
       "fen": "r1bq1rk1/pp2bppp/2n1p3/3n4/3P4/2NB1N2/PP3PPP/R1BQR1K1 b - - 5 10",
       "text": "¿Qué casillas ganan las blancas gracias a su peón de d4?",
       "options": [
-        "d5 y d6.",
-        "Ninguna.",
-        "e5 y c5: puestos avanzados para sus piezas, porque ningún peón negro puede atacarlas."
+        "d5 y c6, las que tiene delante, porque el peón las vigila.",
+        "Ninguna: un peón aislado solo da debilidades, no casillas.",
+        "e5 y c5: casillas que el peón protege para sus caballos."
       ],
       "answer": 2,
+      "objective": 0,
       "explanation": "El aislado controla e5 y c5. Un caballo en e5 es el pilar del ataque típico contra el enroque.",
-      "why": ["Esas casillas están delante del peón y no las controla.", "Sí gana casillas: mira las que ataca el peón.", ""]
+      "why": ["Un peón no controla la casilla de delante: ataca en diagonal.", "Sí gana casillas: mira las que ataca el peón.", ""]
     }
   ]
 }

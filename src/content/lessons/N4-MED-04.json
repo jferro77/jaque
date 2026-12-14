@@ -39,19 +39,22 @@
       "exact": true,
       "hint": "Cxf7 y luego elimina los defensores: el caballo de f6 y el de d5.",
       "success": "¡Así ganó Botvinnik! Cxf7 Txf7, Axf6 Axf6 y Txd5 ataca la dama. Tras ...Dc6, Td6 la vuelve a atacar y destapa el alfil de b3: la torre de f7 queda clavada contra el rey. ...De8 Td7 y las negras abandonaron: la torre clavada cae.",
-      "failure": "Cxf7 Txf7 Axf6 Axf6 Txd5 Dc6 Td6 De8 Td7."
+      "failure": "Cxf7 Txf7 Axf6 Axf6 Txd5 Dc6 Td6 De8 Td7.",
+      "objective": 2
     },
     {
       "type": "quiz",
+      "fen": "2r2rk1/pp2bppp/3q1n2/3nNRB1/3P4/1B5Q/PP4PP/3R2K1 w - - 1 20",
       "text": "¿Qué papel tiene el peón aislado en este ataque?",
       "options": [
-        "Sostiene el caballo de e5 y da espacio a las piezas para concentrarse contra el rey.",
-        "Ninguno: el ataque se haría igual sin él.",
-        "Es el peón que da mate."
+        "Sostiene el caballo de e5 y da espacio a las piezas.",
+        "Ninguno: el ataque se haría igual sin ese peón.",
+        "Es el peón que avanzará a d5 para dar el mate."
       ],
       "answer": 0,
+      "objective": 0,
       "explanation": "El aislado es débil en el final pero fuerte en el medio juego: el bando que lo tiene debe usar la iniciativa antes de que los cambios lo dejen expuesto.",
-      "why": ["", "Sin él no habría apoyo para el caballo de e5.", "El aislado no da el mate: sostiene a las piezas."]
+      "why": ["", "Sin él no habría apoyo para el caballo de e5.", "El aislado no participa en el mate final."]
     }
   ]
 }

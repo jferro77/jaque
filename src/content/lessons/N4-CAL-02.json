@@ -37,7 +37,8 @@
       ],
       "hint": "Jaque con la torre y después el alfil de g5 se une con jaques por la diagonal h2–b8.",
       "success": "¡Mate! Tb8+ Rc7, Af4+ (el peón tapa) e5, Axe5+ (el alfil tapa) Ad6 y T1b7#. Cada jugada blanca fue jaque: el rival nunca tuvo tiempo de usar sus amenazas.",
-      "failure": "Tb8+ Rc7 Af4+ e5 Axe5+ Ad6 T1b7#. Las jugadas lentas se eliminaban porque las negras tienen amenazas propias."
+      "failure": "Tb8+ Rc7 Af4+ e5 Axe5+ Ad6 T1b7#. Las jugadas lentas se eliminaban porque las negras tienen amenazas propias.",
+      "objective": 2
     },
     {
       "type": "guess",
@@ -55,17 +56,19 @@
       "orientation": "black",
       "hint": "Solo una jugada del caballo da jaque. ¿Qué abre al irse?",
       "success": "¡Bien! ...Cg3+ es la única jugada del caballo con jaque: obliga a hxg3 y abre la columna f. ...Txf1+ Rh2 Tf2+ (ataca rey y alfil por la segunda fila) Rh3 Txd2: ganas una torre limpia.",
-      "failure": "...Cg3+: las demás jugadas del caballo dan tiempo a las blancas. Después ...Txf1+, ...Tf2+ y ...Txd2."
+      "failure": "...Cg3+: las demás jugadas del caballo dan tiempo a las blancas. Después ...Txf1+, ...Tf2+ y ...Txd2.",
+      "objective": 0
     },
     {
       "type": "quiz",
       "text": "¿Qué es un buen motivo para eliminar una candidata sin calcularla a fondo?",
       "options": [
-        "Que la jugó un rival en otra partida.",
-        "Que deja sin respuesta una amenaza concreta del rival, como un mate o una pieza colgando.",
-        "Que es una jugada poco habitual."
+        "Que la jugó un rival fuerte en otra partida parecida.",
+        "Que deja sin respuesta una amenaza concreta del rival.",
+        "Que es una jugada poco habitual en este tipo de posiciones."
       ],
       "answer": 1,
+      "objective": 1,
       "explanation": "La eliminación funciona con razones concretas. \"No me gusta\" no es una razón; \"permite ...Dxa2 con mate\" sí lo es.",
       "why": ["Que la jugara otro no dice si aquí es buena o mala.", "", "Las jugadas raras pueden ser las mejores."]
     }

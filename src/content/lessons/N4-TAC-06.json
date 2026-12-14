@@ -31,7 +31,8 @@
       ],
       "hint": "El peón tiene que avanzar ya; los jaques vendrán después.",
       "success": "¡Correcto! c7 es la única que gana. Las negras darán jaques hasta que el rey blanco se acerque a la torre y luego ...Td4!, preparando un truco.",
-      "failure": "c7: con cualquier otra jugada la torre negra se coloca detrás del peón o lo captura."
+      "failure": "c7: con cualquier otra jugada la torre negra se coloca detrás del peón o lo captura.",
+      "objective": 2
     },
     {
       "type": "demo",
@@ -73,7 +74,8 @@
       ],
       "hint": "Una pieza que no ahogue al rey de a1, pero que amenace mate por la columna o la fila.",
       "success": "¡Torre! c8=T amenaza Ta8# y ya no hay ahogado. Las negras solo pueden ...Ta4, y Rb3 ataca la torre y amenaza Tc1#: gana.",
-      "failure": "c8=T: amenaza el mate en la primera fila; tras ...Ta4, Rb3 gana (doble amenaza: Tc1# y Rxa4)."
+      "failure": "c8=T: amenaza el mate en la primera fila; tras ...Ta4, Rb3 gana (doble amenaza: Tc1# y Rxa4).",
+      "objective": 0
     },
     {
       "type": "guess",
@@ -88,7 +90,8 @@
       ],
       "hint": "Atrae al rey a g7 y piensa qué pieza coronada daría jaque y atacaría la dama de c7 a la vez.",
       "success": "¡Coronación de caballo! Dxg7+ atrae al rey; e8=C+ es jaque doble al rey y a la dama de c7, y Cxc7 deja a las blancas con una pieza de ventaja.",
-      "failure": "Dxg7+ Rxg7 y e8=C+: el caballo ataca g7 y c7 a la vez."
+      "failure": "Dxg7+ Rxg7 y e8=C+: el caballo ataca g7 y c7 a la vez.",
+      "objective": 1
     }
   ]
 }

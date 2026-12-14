@@ -36,7 +36,8 @@
       ],
       "hint": "Un jaque de dama que después permita atacar h7.",
       "success": "¡Bien! De5+ y tras ...Rc8, Df5+ (o similar) ataca rey y torre a la vez: Dxh7. La torre alejada del rey cae.",
-      "failure": "De5+, Dg3+ o Db1+: cualquier jaque que prepare atacar la torre de h7 con otro jaque."
+      "failure": "De5+, Dg3+ o Db1+: cualquier jaque que prepare atacar la torre de h7 con otro jaque.",
+      "objective": 2
     },
     {
       "type": "guess",
@@ -47,19 +48,21 @@
       ],
       "hint": "Una jugada tranquila que clava la torre contra el rey.",
       "success": "¡Bien! De5 clava la torre de c7 contra el rey de b8: no puede moverse. Al rey solo le queda la esquina, y el mate llega enseguida: ...Ra8 De8+ Tc8 Dxc8#.",
-      "failure": "De5: la torre clavada no puede moverse; el rey va a a8 y De8+ seguido de Dxc8# da mate."
+      "failure": "De5: la torre clavada no puede moverse; el rey va a a8 y De8+ seguido de Dxc8# da mate.",
+      "objective": 0
     },
     {
       "type": "quiz",
       "text": "¿Por qué el defensor intenta mantener la torre junto al rey?",
       "options": [
-        "Porque la torre no puede dar jaques.",
-        "Porque si se separa, la dama puede dar jaque y atacar la torre a la vez (ataque doble).",
-        "Porque la torre defiende mejor desde lejos."
+        "Porque la torre lejos del rey no puede dar jaques.",
+        "Si se separa, la dama da jaque y la ataca a la vez.",
+        "Porque así la torre puede dar mate al rey blanco."
       ],
       "answer": 1,
+      "objective": 1,
       "explanation": "La torre pegada al rey se defiende con él. Lejos, cualquier jaque con ataque doble la gana.",
-      "why": ["La torre sí puede dar jaques.", "", "Lejos del rey la torre queda expuesta."]
+      "why": ["La torre sí puede dar jaques.", "", "La torre sola no da mate: se queda cerca por otra razón."]
     }
   ]
 }

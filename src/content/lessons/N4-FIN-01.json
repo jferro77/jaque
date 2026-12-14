@@ -31,23 +31,25 @@
       "fen": "8/6b1/3k4/3P4/2B1P3/5K2/8/8 w - - 0 1",
       "text": "En la posición, ¿por qué no pueden ganar las blancas?",
       "options": [
-        "Porque el rey blanco está demasiado lejos.",
-        "Porque e5 es una casilla oscura que solo controla el alfil negro, y d6 la ocupa el rey: los peones no avanzan y el alfil blanco no puede ayudar.",
-        "Porque las blancas tienen pocas piezas."
+        "Porque el rey blanco está demasiado lejos para apoyar a los peones.",
+        "Porque el alfil negro controla e5 y el rey negro bloquea d6: no avanzan.",
+        "Porque con alfiles de distinto color siempre son tablas, sin ninguna excepción."
       ],
       "answer": 1,
+      "objective": 0,
       "explanation": "El motor da igualdad aunque haya dos peones de diferencia. El rey blanco puede intentar llegar a e5 o c5, pero el negro siempre mantiene el bloqueo.",
-      "why": ["El rey blanco está cerca de los peones.", "", "Material hay de sobra: el problema es otro."]
+      "why": ["El rey blanco está cerca de los peones.", "", "No siempre: con peones muy separados se puede ganar."]
     },
     {
       "type": "quiz",
       "text": "¿Qué estructura da más opciones de ganar al bando fuerte con alfiles de distinto color?",
       "options": [
-        "Dos peones pasados muy separados (por ejemplo en las columnas b y g): el rey defensor no puede bloquear los dos.",
+        "Dos peones pasados muy separados, por ejemplo en las columnas b y g.",
         "Dos peones unidos bloqueados en casillas del color del alfil rival.",
-        "Dos peones doblados."
+        "Dos peones doblados, porque uno protege el avance del otro."
       ],
       "answer": 0,
+      "objective": 2,
       "explanation": "Con peones lejanos, el rey defensor bloquea uno y el alfil debe frenar el otro solo. El atacante usa su rey para apoyar al peón que solo vigila el alfil.",
       "why": ["", "Bloqueados en el color del alfil rival, no avanzan.", "Los doblados no crean dos amenazas separadas."]
     },
@@ -55,11 +57,12 @@
       "type": "quiz",
       "text": "Vas perdiendo un peón en un final con alfiles de distinto color. ¿Qué te conviene?",
       "options": [
-        "Cambiar las demás piezas (torres, caballos) para quedarte en un final de alfiles de distinto color puro.",
-        "Mantener todas las piezas en el tablero.",
-        "Cambiar tu alfil por un caballo."
+        "Cambiar las demás piezas y quedarte en alfiles de distinto color puros.",
+        "Mantener las torres en el tablero para buscar contrajuego contra los peones.",
+        "Cambiar tu alfil por un caballo para tener piezas distintas."
       ],
       "answer": 0,
+      "objective": 0,
       "explanation": "En el final puro las tablas son muy probables. Con más piezas, los alfiles de distinto color favorecen al atacante, porque el defensor no puede cubrir las casillas del color del alfil rival.",
       "why": ["", "Con más piezas, los alfiles de distinto color ayudan al atacante.", "Cambiar tu alfil deja de lado el recurso que te salva."]
     }

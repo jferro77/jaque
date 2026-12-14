@@ -1,106 +1,108 @@
 {
- "id": "N4-APE-01",
- "title": "Española cerrada: planes del blanco",
- "level": 4,
- "pillar": "APE",
- "summary": "h3, d4 y la maniobra Cbd2–f1–g3: la Española como continuación del Pianissimo.",
- "objectives": [
-  "Entender el papel del alfil de b5–a4–b3",
-  "Conocer el plan d4 + Cbd2–f1–g3",
-  "Distinguir Chigorin, Breyer y Zaitsev"
- ],
- "steps": [
-  {
-   "type": "explain",
-   "fen": "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
-   "text": "El alfil ataca al defensor de e5. No hay amenaza inmediata (si Axc6 y Cxe5, …Dd4 recupera), pero la presión sobre e5 dura toda la partida.",
-   "arrows": [
-    "b5c6",
-    "c6e5"
-   ]
-  },
-  {
-   "type": "demo",
-   "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
-   "moves": [
-    "e4",
-    "e5",
-    "Nf3",
-    "Nc6",
-    "Bb5",
-    "a6",
-    "Ba4",
-    "Nf6",
-    "O-O",
-    "Be7",
-    "Re1",
-    "b5",
-    "Bb3",
-    "d6",
-    "c3",
-    "O-O",
-    "h3",
-    "Na5",
-    "Bc2",
-    "c5",
-    "d4",
-    "Qc7",
-    "Nbd2"
-   ],
-   "text": "Línea principal (Chigorin).",
-   "notes": [
-    "",
-    "",
-    "",
-    "",
-    "",
-    "…a6 pregunta al alfil.",
-    "Se mantiene la presión desde a4.",
-    "",
-    "",
-    "",
-    "Te1 defiende e4.",
-    "",
-    "El alfil sigue mirando f7.",
-    "",
-    "c3 prepara d4 y da casilla c2 al alfil.",
-    "",
-    "h3 evita …Ag4 antes de jugar d4.",
-    "…Ca5 echa al alfil.",
-    "",
-    "…c5 presiona d4.",
-    "d4: centro clásico.",
-    "",
-    "Cbd2 empieza el viaje hacia f1 y g3."
-   ]
-  },
-  {
-   "type": "quiz",
-   "fen": "r1bq1rk1/2p1bppp/p1np1n2/1p2p3/4P3/1BP2N1P/PP1P1PP1/RNBQR1K1 b - - 0 9",
-   "text": "¿Para qué sirve 9.h3?",
-   "options": [
-    "Para atacar con g4 enseguida",
-    "Para que d4 no permita …Ag4 clavando el caballo que defiende d4",
-    "Para enrocar largo",
-    "Para mover el rey a h2"
-   ],
-   "answer": 1,
-   "explanation": "Sin h3, tras d4 el negro juega …Ag4 y presiona d4 a través del caballo de f3. Es una jugada profiláctica.",
-   "why": ["h3 no prepara g4: el blanco no busca atacar así.", "", "Con el rey ya enrocado corto no hay enroque largo.", "El rey no tiene por qué ir a h2: h3 tiene otro motivo."]
-  },
-  {
-   "type": "quiz",
-   "fen": "r2qrbk1/1bpn1ppp/p2p1n2/1p2p3/3PP3/2P2NNP/PPB2PP1/R1BQR1K1 b - - 8 14",
-   "text": "En la Breyer, ¿qué hizo el caballo blanco de b1?",
-   "options": [
-    "Fue a c3",
-    "Viajó por d2 y f1 hasta g3, desde donde mira f5 y h5",
-    "Se cambió en b5",
-    "Sigue en b1"
-   ],
-   "answer": 1,
-   "explanation": "Es la misma maniobra que en el Pianissimo: el caballo apoya un ataque en el flanco de rey sin estorbar a las demás piezas.",
-   "why": ["En la Breyer el caballo no va a c3: c3 lo ocupa un peón.", "", "El caballo no pasó por b5.", "Ya no está en b1: mira dónde hay un caballo blanco."]
-  }
- ]
+  "id": "N4-APE-01",
+  "title": "Española cerrada: planes del blanco",
+  "level": 4,
+  "pillar": "APE",
+  "summary": "h3, d4 y la maniobra Cbd2–f1–g3: la Española como continuación del Pianissimo.",
+  "objectives": [
+    "Entender el papel del alfil de b5–a4–b3",
+    "Conocer el plan d4 + Cbd2–f1–g3",
+    "Distinguir Chigorin, Breyer y Zaitsev"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+      "text": "El alfil ataca al defensor de e5. No hay amenaza inmediata (si Axc6 y Cxe5, …Dd4 recupera), pero la presión sobre e5 dura toda la partida.",
+      "arrows": [
+        "b5c6",
+        "c6e5"
+      ]
+    },
+    {
+      "type": "demo",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "moves": [
+        "e4",
+        "e5",
+        "Nf3",
+        "Nc6",
+        "Bb5",
+        "a6",
+        "Ba4",
+        "Nf6",
+        "O-O",
+        "Be7",
+        "Re1",
+        "b5",
+        "Bb3",
+        "d6",
+        "c3",
+        "O-O",
+        "h3",
+        "Na5",
+        "Bc2",
+        "c5",
+        "d4",
+        "Qc7",
+        "Nbd2"
+      ],
+      "text": "Línea principal (Chigorin).",
+      "notes": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "…a6 pregunta al alfil.",
+        "Se mantiene la presión desde a4.",
+        "",
+        "",
+        "",
+        "Te1 defiende e4.",
+        "",
+        "El alfil sigue mirando f7.",
+        "",
+        "c3 prepara d4 y da casilla c2 al alfil.",
+        "",
+        "h3 evita …Ag4 antes de jugar d4.",
+        "…Ca5 echa al alfil.",
+        "",
+        "…c5 presiona d4.",
+        "d4: centro clásico.",
+        "",
+        "Cbd2 empieza el viaje hacia f1 y g3."
+      ]
+    },
+    {
+      "type": "quiz",
+      "fen": "r1bq1rk1/2p1bppp/p1np1n2/1p2p3/4P3/1BP2N1P/PP1P1PP1/RNBQR1K1 b - - 0 9",
+      "text": "¿Para qué sirve 9.h3?",
+      "options": [
+        "Para preparar g4 y atacar el enroque negro con los peones",
+        "Para que d4 no permita …Ag4, que clavaría el caballo de f3",
+        "Para dar al rey la casilla h2 y evitar mates en la primera fila",
+        "Para abrir la columna h a las torres blancas"
+      ],
+      "answer": 1,
+      "objective": 1,
+      "explanation": "Sin h3, tras d4 el negro juega …Ag4 y presiona d4 a través del caballo de f3. Es una jugada profiláctica.",
+      "why": ["h3 no prepara g4: el blanco no busca atacar así.", "", "No hay mate del pasillo que temer: h3 tiene otro motivo.", "h3 no abre ninguna columna: los peones siguen en su sitio."]
+    },
+    {
+      "type": "quiz",
+      "fen": "r2qrbk1/1bpn1ppp/p2p1n2/1p2p3/3PP3/2P2NNP/PPB2PP1/R1BQR1K1 b - - 8 14",
+      "text": "En la Breyer, ¿qué hizo el caballo blanco de b1?",
+      "options": [
+        "Fue a c3 y desde allí a e2 y g3",
+        "Viajó por d2 y f1 hasta g3, donde mira f5 y h5",
+        "Se cambió por el alfil negro en b5 al principio",
+        "Sigue en b1, esperando a que se abra el centro"
+      ],
+      "answer": 1,
+      "objective": 1,
+      "explanation": "Es la misma maniobra que en el Pianissimo: el caballo apoya un ataque en el flanco de rey sin estorbar a las demás piezas.",
+      "why": ["En la Breyer c3 lo ocupa un peón: el caballo no pasó por ahí.", "", "El caballo no pasó por b5.", "Ya no está en b1: mira dónde hay un caballo blanco."]
+    }
+  ]
 }

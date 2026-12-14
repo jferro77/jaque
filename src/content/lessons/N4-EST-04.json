@@ -26,11 +26,12 @@
       "fen": "r2qk2r/pp1n1ppp/2p1pn2/5b2/PbBP4/2N1PN2/1P2QPPP/R1B2RK1 b kq - 4 9",
       "text": "¿Por qué las negras sacan el alfil de casillas claras antes de ...e6?",
       "options": [
-        "Porque así enrocan antes.",
-        "Porque el alfil de casillas claras no sirve en esta apertura.",
-        "Porque después de ...e6 ese alfil quedaría encerrado detrás de sus peones."
+        "Porque así puede enrocar una jugada antes.",
+        "Porque ese alfil no tiene futuro en esta apertura y conviene cambiarlo.",
+        "Porque tras …e6 quedaría encerrado detrás de sus peones."
       ],
       "answer": 2,
+      "objective": 0,
       "explanation": "Es la diferencia con el Gambito de Dama Ortodoxo, donde el alfil de c8 sufre durante muchas jugadas.",
       "why": ["El orden del alfil no adelanta el enroque.", "Al contrario: es una pieza importante y por eso se saca pronto.", ""],
       "orientation": "black"
@@ -39,11 +40,12 @@
       "type": "quiz",
       "text": "Las blancas han jugado e4 y tienen peones en d4 y e4. ¿Qué ruptura suele usar el negro?",
       "options": [
-        "Ninguna: esperar.",
-        "...c5 o ...e5 para atacar el centro blanco antes de que avance y quede asfixiante.",
-        "...g5."
+        "Ninguna: esperar a que las blancas se pasen de la raya.",
+        "…c5 o …e5, para atacar el centro antes de que avance.",
+        "…g5, ganando espacio en el flanco de rey."
       ],
       "answer": 1,
+      "objective": 1,
       "explanation": "Sin rupturas, la estructura c6/e6 es pasiva. Atacar el centro con peones es lo que da contrajuego.",
       "why": ["Esperar deja que el centro blanco te ahogue.", "", "…g5 debilita tu rey y no ataca el centro."]
     },
@@ -51,13 +53,14 @@
       "type": "quiz",
       "text": "¿Qué debilidad aparece a menudo en el negro tras ...c5 si el centro se abre?",
       "options": [
-        "Un peón doblado en la columna h.",
-        "Ninguna nunca.",
-        "Un peón aislado o casillas débiles en d5/d6, según el tipo de cambio."
+        "Un peón doblado en la columna h tras el cambio de alfiles.",
+        "Ninguna: la ruptura …c5 nunca deja debilidades.",
+        "Un peón aislado o casillas débiles en d5/d6, según los cambios."
       ],
       "answer": 2,
+      "objective": 2,
       "explanation": "Toda ruptura cambia la estructura. Antes de jugarla, comprueba qué peones quedarán y qué casillas se debilitan.",
-      "why": ["…c5 no tiene nada que ver con la columna h.", "Toda ruptura cambia la estructura y deja alguna debilidad.", ""]
+      "why": ["…c5 no tiene que ver con la columna h.", "Toda ruptura cambia la estructura y deja alguna debilidad.", ""]
     }
   ]
 }

@@ -37,7 +37,8 @@
       ],
       "hint": "Un jaque que además gana material.",
       "success": "¡Intermedia! Dxe8+ cambia damas ganando una torre; tras ...Cxe8, Txb2 recupera la dama. Resultado: una torre de ventaja.",
-      "failure": "Dxe8+ primero: la dama negra de b2 no se escapa y la torre de e8 cae con jaque."
+      "failure": "Dxe8+ primero: la dama negra de b2 no se escapa y la torre de e8 cae con jaque.",
+      "objective": 1
     },
     {
       "type": "guess",
@@ -50,17 +51,19 @@
       ],
       "hint": "Tu alfil va a perderse de todas formas: que se lleve algo antes.",
       "success": "¡Bien! Axf8 usa el alfil atacado para llevarse una torre; tras ...Rxf8, gxh3 recupera la pieza. Ganas la calidad.",
-      "failure": "Axf8: antes de recapturar en h3, el alfil de g7 se cobra la torre de f8."
+      "failure": "Axf8: antes de recapturar en h3, el alfil de g7 se cobra la torre de f8.",
+      "objective": 2
     },
     {
       "type": "quiz",
       "text": "Has calculado un cambio: \"él come, yo como\". ¿Qué debes revisar antes de jugar?",
       "options": [
-        "Nada: los cambios siempre son forzados.",
-        "Si alguno de los dos puede insertar una jugada intermedia (jaque, captura o amenaza) en lugar de recapturar.",
-        "Solo el valor de las piezas que se cambian."
+        "Nada: si los cambios son forzados, no hay más que mirar.",
+        "Si alguien puede meter un jaque, una captura o una amenaza antes.",
+        "Solo el valor de las piezas que se cambian a lo largo de toda la secuencia."
       ],
       "answer": 1,
+      "objective": 0,
       "explanation": "La intermedia vale para los dos bandos. Muchos errores de cálculo vienen de suponer que el rival recapturará y no comprobar si tiene algo mejor.",
       "why": ["Los cambios no siempre son forzados.", "", "El valor importa, pero hay jugadas que cambian la cuenta."]
     }

@@ -40,11 +40,12 @@
       "type": "quiz",
       "text": "Peón negro en c2 apoyado por el rey en b2; dama blanca y rey blanco lejos. ¿Por qué suele ser tablas?",
       "options": [
-        "Porque el peón de alfil corona más rápido.",
-        "Porque cuando la dama ataca, el rey negro puede ir a a1: si la dama come el peón, es ahogado; y si no lo come, el peón corona.",
-        "Porque la dama no puede dar jaques."
+        "Porque el peón de alfil corona más rápido que los demás.",
+        "Porque el rey negro va a a1: si la dama come el peón, es ahogado.",
+        "Porque la dama no puede dar jaques al rey negro cuando está en esa zona."
       ],
       "answer": 1,
+      "objective": 1,
       "explanation": "Con el peón de alfil, el rey defensor se refugia en la esquina; capturar el peón ahoga. Solo gana si el rey atacante está ya cerca.",
       "why": ["Corona igual de rápido que otro peón.", "", "La dama puede dar jaques: lo que salva es otra cosa."]
     },
@@ -52,23 +53,26 @@
       "type": "quiz",
       "text": "Peón negro en a2, rey negro en b1. ¿Qué ocurre?",
       "options": [
-        "La dama gana fácilmente.",
-        "Gana el peón.",
-        "Suele ser tablas: el rey negro se mete en a1 y la dama no puede forzarlo a salir sin dar ahogado."
+        "La dama gana fácilmente: el peón de torre es el más lento.",
+        "Gana el peón: corona porque la dama no lo puede parar.",
+        "Suele ser tablas: el rey negro va a a1 y sale el ahogado."
       ],
       "answer": 2,
+      "objective": 1,
       "explanation": "El peón de torre, como el de alfil, tiene la defensa del ahogado.",
       "why": ["El peón de torre tiene la defensa del ahogado.", "La dama impide que el peón corone por sí solo.", ""]
     },
     {
       "type": "quiz",
-      "text": "¿Qué hace la dama para ganar contra un peón central en séptima?",
+      "fen": "K7/8/8/8/8/8/3pk3/7Q w - - 0 1",
+      "text": "Peón negro en d2, apoyado por su rey. ¿Cómo gana la dama?",
       "options": [
-        "Ir directamente a capturar el peón.",
-        "Esperar a que el peón corone y luego dar mate.",
-        "Dar jaques y clavadas hasta que el rey defensor tenga que ponerse delante de su peón; entonces acerca su rey una casilla."
+        "Comiendo el peón cuanto antes, aunque lo defienda el rey.",
+        "Dejando que corone y dando mate después con la dama.",
+        "Con jaques hasta que el rey tape su peón, y entonces acerca el suyo."
       ],
       "answer": 2,
+      "objective": 0,
       "explanation": "Cada vez que el rey bloquea su peón, el atacante gana un tiempo. Repitiendo el ciclo, el rey llega y el peón cae.",
       "why": ["El rey defensor protege el peón: la dama no puede comerlo.", "Si corona, la ventaja desaparece.", ""]
     }

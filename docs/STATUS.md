@@ -1076,3 +1076,21 @@ No comprobado en el navegador: el estado ámbar «Por repasar» (ninguna lecció
   N5-FIN-03 «pieza menor alejada», N5-FIN-07 «dama contra peón en séptima» (solo explicación).
 - Validación: `--level=5 --strict-rules` con Stockfish: 46/46, A-01 0 · A-04 0, sin avisos. `npm test` y lint en verde.
 - No revisado en el navegador.
+
+## Auditoría 14-12 · Fase 2 · N4 (contenido) (2026-12-14)
+- **A-01**: reescritos los distractores de los 109 quiz de N4 (los 95 avisados y el resto, para repartir largos):
+  errores típicos con la misma forma y largo, varias correctas acortadas y `why` a juego. La correcta es la más larga
+  en 33/109 (30 %, antes 97 %). Corregidos de paso: N4-EST-01 p.4 (e5/c5 no son casillas que «ningún peón negro pueda
+  atacar»: …f6 y …b6 sí) y N4-APE-04 p.4 (preguntaba qué impide …a6 con …a6 ya en el tablero; ahora: qué casilla quita).
+- **A-04**: las 23 lecciones avisadas ya tienen un quiz con `fen` y `why` en cada opción: 10 quiz nuevos (ANA-01…05,
+  CAL-05, FIN-02, FIN-03, FIN-04 y uno de reconocimiento por lección de análisis) y `fen` en 13 quiz que ya hablaban de una
+  posición (CAL-04, CAL-06, EST-06, EST-08, EST-09, EST-10, FIN-05, FIN-07, FIN-09, MED-01, MED-03, MED-04, MED-07,
+  MED-08). Las afirmaciones de jugadas (CAL-05 tras Dg8+, FIN-04 …c1=D?, FIN-06 …Rg8, APE-02 tras …Dh4) se comprobaron
+  con Stockfish a mano (el validador no evalúa quiz).
+- **M-10**: N4-CAL-08 ya no dice «en el nivel avanzado». El título «Ciclo Woodpecker II» se mantiene (está en
+  `docs/curriculum.md` y `curriculum.json`, compartidos).
+- **M-04**: `objective` en todos los `guess`/`quiz` de N4. Objetivos sin ejercicio (quedan «pendiente»), 30 en 24
+  lecciones, sobre todo en APE (p. ej. N4-APE-01 «papel del alfil» y «Chigorin, Breyer y Zaitsev»), FIN-10 y MED-08.
+- Validación: `--level=4 --strict-rules` con Stockfish: 57/57, A-01 0 · A-04 0, sin avisos de motor. Tests 218/218,
+  lint 0. Las respuestas siguen sin barajarse en la interfaz: en N4 la correcta es la opción 0 en 47/109. No revisado
+  en el navegador.

@@ -30,7 +30,8 @@
       ],
       "hint": "Tras Ce7+ y ...Rh8, la columna h está abierta y tienes dos torres.",
       "success": "¡Mate de Anastasia! Ce7+ lleva al rey a h8; Txh7+ Rxh7 y Th1+: el alfil se interpone, pero Txh3#. El caballo de e7 cubre g8 y g6.",
-      "failure": "Ce7+ Rh8 Txh7+ Rxh7 Th1+ Ah3 Txh3#."
+      "failure": "Ce7+ Rh8 Txh7+ Rxh7 Th1+ Ah3 Txh3#.",
+      "objective": 0
     },
     {
       "type": "guess",
@@ -47,17 +48,19 @@
       ],
       "hint": "Jaque con la torre de h4 por la columna f; después el caballo y la otra torre.",
       "success": "¡Bien! Tf4+ Rg7, Ce6+ Rh7, Tf7+ Rh6 y Th8#: el caballo de e6 cubre g5 y las torres cierran la jaula.",
-      "failure": "Tf4+ Rg7 Ce6+ Rh7 Tf7+ Rh6 Th8#."
+      "failure": "Tf4+ Rg7 Ce6+ Rh7 Tf7+ Rh6 Th8#.",
+      "objective": 1
     },
     {
       "type": "quiz",
       "text": "Has empezado una combinación larga y a mitad del cálculo ves que el rival tiene una respuesta que no esperabas. ¿Qué haces?",
       "options": [
-        "Volver al principio y comprobar si esa respuesta refuta la combinación; si no estás seguro, busca otra jugada.",
-        "Jugar igualmente: ya está calculada casi entera.",
-        "Ignorarla: el rival seguramente no la verá."
+        "Volver atrás y comprobar si esa respuesta refuta la combinación.",
+        "Jugarla igualmente: ya la tienes calculada casi entera y no hay tiempo.",
+        "Ignorarla: lo más probable es que el rival no la vea."
       ],
       "answer": 0,
+      "objective": 2,
       "explanation": "Una combinación vale lo que su peor rama. Si una sola defensa la refuta, no es una combinación, es una apuesta.",
       "why": ["", "Una combinación vale lo que su peor rama.", "No cuentes con que el rival falle."]
     }

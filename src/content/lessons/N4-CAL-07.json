@@ -40,7 +40,8 @@
       "orientation": "black",
       "hint": "Elimina el alfil, entra con la torre en la primera fila y busca un jaque descubierto.",
       "success": "¡Bien! ...Tcxc3 bxc3 Tb1+ Re2 Cc1+ Rd1 y ...Cxa2+ es jaque descubierto de la torre de b1: ganas la torre de a2. Al final tienes una pieza de más.",
-      "failure": "...Tcxc3 bxc3 Tb1+ Re2 Cc1+ Rd1 Cxa2+."
+      "failure": "...Tcxc3 bxc3 Tb1+ Re2 Cc1+ Rd1 Cxa2+.",
+      "objective": 0
     },
     {
       "type": "guess",
@@ -57,17 +58,19 @@
       ],
       "hint": "Jaque en e8 y después sacrifica la dama para abrir la columna d.",
       "success": "¡Mate! De8+ Cd8 Dxd8+ Rxd8 Af6+ (jaque doble de alfil y torre) Re8 Td8#.",
-      "failure": "De8+ Cd8 Dxd8+ Rxd8 Af6+ Re8 Td8#."
+      "failure": "De8+ Cd8 Dxd8+ Rxd8 Af6+ Re8 Td8#.",
+      "objective": 1
     },
     {
       "type": "quiz",
       "text": "Has resuelto un ejercicio con reloj y fallaste. ¿Qué es lo más útil?",
       "options": [
-        "Clasificar el error: ¿no viste la candidata, olvidaste una defensa o evaluaste mal el final?",
-        "Pasar al siguiente ejercicio sin mirar la solución.",
-        "Repetir el mismo ejercicio hasta memorizarlo."
+        "Clasificar el error: candidata no vista, defensa olvidada o mala evaluación.",
+        "Pasar al siguiente ejercicio sin mirar la solución, para no perder el ritmo de trabajo.",
+        "Repetir el mismo ejercicio hasta que te salga de memoria sin pensar."
       ],
       "answer": 0,
+      "objective": 2,
       "explanation": "Saber qué tipo de error cometes dice qué entrenar: más visión, más rigor con las defensas o mejor evaluación.",
       "why": ["", "Sin mirar la solución no sabes por qué fallaste.", "Memorizar un ejercicio no entrena tu forma de calcular."]
     }

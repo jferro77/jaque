@@ -33,7 +33,8 @@
       ],
       "hint": "La torre y el alfil atacan g7.",
       "success": "¡Eso es! Txg7+ obliga a ...Rh8 y el molino ya está montado. Míralo girar en el paso siguiente.",
-      "failure": "Txg7+: con la torre en g7 y el rey en h8, cada jugada de la torre por la séptima será jaque descubierto."
+      "failure": "Txg7+: con la torre en g7 y el rey en h8, cada jugada de la torre por la séptima será jaque descubierto.",
+      "objective": 0
     },
     {
       "type": "demo",
@@ -85,19 +86,21 @@
       ],
       "hint": "Primero el alfil da jaque en h7; después se aparta de la columna h y la dama da jaque.",
       "success": "¡Bien! Ah7+ Rh8 y Ag6+ es jaque descubierto de la dama. Con el alfil en g6, Dh7+ y Dxf7# (el alfil defiende f7).",
-      "failure": "Ah7+, Ag6+ (descubierto), Dh7+ y Dxf7#."
+      "failure": "Ah7+, Ag6+ (descubierto), Dh7+ y Dxf7#.",
+      "objective": 1
     },
     {
       "type": "quiz",
       "text": "¿Qué hace falta para que funcione un molino?",
       "options": [
-        "Una batería (pieza delantera y pieza trasera alineadas con el rey) y que el rey no pueda escapar de la línea de jaque entre giro y giro.",
-        "Tener dos damas.",
-        "Que el rival no tenga torres."
+        "Una batería apuntando al rey y que este no pueda salir de la línea.",
+        "Tener dos damas, o una dama y una torre en la misma columna.",
+        "Que el rival no tenga torres que puedan tapar los jaques."
       ],
       "answer": 0,
+      "objective": 0,
       "explanation": "Si el rey puede salir de la línea o interponer algo, el molino se detiene. Por eso suele combinarse con una clavada o un rey encerrado, como en Torre – Lasker, donde el rey negro solo podía oscilar entre g8 y h8.",
-      "why": ["", "Con una dama basta si hay batería.", "Las torres del rival no impiden un molino."]
+      "why": ["", "No hacen falta dos damas: basta con otras piezas.", "Las torres del rival no impiden un molino."]
     }
   ]
 }

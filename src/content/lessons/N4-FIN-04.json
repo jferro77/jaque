@@ -36,17 +36,19 @@
       "orientation": "black",
       "hint": "Si la torre blanca captura en f7, ya no vigila c1.",
       "success": "¡Desviación! ...Txf7 elimina el peón peligroso y, si Txf7, ...c1=D+ corona con jaque. Las negras quedan con dama contra torre.",
-      "failure": "...Txf7: la torre blanca tiene que elegir entre f7 y la columna c. Tras Txf7, c1=D+."
+      "failure": "...Txf7: la torre blanca tiene que elegir entre f7 y la columna c. Tras Txf7, c1=D+.",
+      "objective": 1
     },
     {
       "type": "quiz",
       "text": "Torre y dos peones unidos contra torre, con tu rey cerca de los peones. ¿Cuál es el plan?",
       "options": [
-        "Avanzar los peones juntos, protegidos por el rey, y usar la torre para cortar al rey rival.",
-        "Dejar los peones en su sitio y atacar con la torre sola.",
-        "Cambiar las torres cuanto antes, sin calcular."
+        "Avanzar los peones juntos con el rey y cortar al rival con la torre.",
+        "Dejar los peones quietos y atacar con la torre sola los del rival.",
+        "Cambiar las torres cuanto antes, aunque no lo hayas calculado."
       ],
       "answer": 0,
+      "objective": 0,
       "explanation": "Los peones unidos se protegen entre sí. Con el rey delante y la torre cortando al rey rival, la torre defensora sola no puede detenerlos.",
       "why": ["", "Sin avanzar los peones no se crea ninguna amenaza.", "Cambiar sin calcular puede regalar la ventaja."]
     },
@@ -54,13 +56,29 @@
       "type": "quiz",
       "text": "¿Cuál de estas parejas de peones da más opciones de tablas al defensor en un final de torres?",
       "options": [
-        "Peones unidos en f y g.",
+        "Peones unidos en f y g, con el rey defensor delante.",
         "Peones en f y h, con el rey defensor delante de ellos.",
-        "Peones unidos en d y e."
+        "Peones unidos en d y e, con el rey defensor delante."
       ],
       "answer": 1,
+      "objective": 2,
       "explanation": "Con f y h el atacante tiene problemas para crear un peón pasado sin exponer su rey. Es la excepción clásica; las demás parejas suelen ganar.",
       "why": ["Los peones unidos suelen ganar.", "", "Los peones unidos centrales suelen ganar."]
+    },
+    {
+      "type": "quiz",
+      "fen": "8/p1R2P2/1p6/6K1/1P4P1/P2k4/2p2r2/8 b - - 0 51",
+      "text": "Juegan las negras. ¿Por qué no sirve coronar ya con …c1=D?",
+      "orientation": "black",
+      "options": [
+        "Porque la torre de c7 vigila la columna c y come la dama.",
+        "Porque coronar ahora daría ahogado al rey blanco.",
+        "Porque el rey blanco llega a tiempo a c1 para comerse la dama."
+      ],
+      "answer": 0,
+      "objective": 1,
+      "explanation": "Txc1 se come la dama. Por eso primero hay que desviar esa torre: …Txf7 Txf7 y ahora sí c1=D+.",
+      "why": ["", "No hay ahogado: el rey blanco tiene jugadas.", "El rey de g5 está muy lejos de c1."]
     }
   ]
 }

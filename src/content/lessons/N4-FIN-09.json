@@ -55,17 +55,20 @@
       ],
       "hint": "El alfil tiene que llegar a la gran diagonal a1–h8.",
       "success": "¡Mate! Ab2#: el caballo de e7 cubre g8 y el rey de g6 cubre g7 y h7.",
-      "failure": "Ab2#: el alfil de c1 llega a la gran diagonal en una jugada."
+      "failure": "Ab2#: el alfil de c1 llega a la gran diagonal en una jugada.",
+      "objective": 2
     },
     {
       "type": "quiz",
-      "text": "Tienes alfil de casillas claras. ¿En qué esquina puedes dar mate?",
+      "fen": "8/8/8/3k4/8/2N2K2/8/5B2 w - - 0 1",
+      "text": "Tienes alfil de casillas claras (en f1). ¿En qué esquina puedes dar mate?",
       "options": [
-        "En cualquiera.",
-        "En a8 o h1, que son claras.",
-        "En a1 o h8."
+        "En cualquiera de las cuatro esquinas.",
+        "En a8 o h1, que son casillas claras.",
+        "En a1 o h8, las esquinas oscuras."
       ],
       "answer": 1,
+      "objective": 0,
       "explanation": "El alfil tiene que dar jaque en la esquina, así que esta debe ser de su color. Si el rey rival se refugia en una esquina del otro color, hay que sacarlo hacia la buena.",
       "why": ["El alfil debe dar jaque en la esquina, así que no vale cualquiera.", "", "Esas esquinas son oscuras: tu alfil no las ataca."]
     }

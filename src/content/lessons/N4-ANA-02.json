@@ -19,37 +19,54 @@
       "type": "quiz",
       "text": "Ganas muchas posiciones con ventaja clara, pero pierdes casi todas las que te van mal. ¿Qué área está más baja?",
       "options": [
-        "Recursos defensivos: saber resistir y buscar contrajuego en posiciones malas.",
-        "Convertir ventajas.",
-        "Apertura."
+        "Recursos defensivos: resistir y buscar contrajuego cuando la posición va mal.",
+        "Convertir ventajas: rematar mejor las partidas que ya tienes bien encarriladas.",
+        "Apertura: llegar con mejores posiciones para no tener que defender tanto."
       ],
       "answer": 0,
+      "objective": 1,
       "explanation": "Si conviertes bien pero no te defiendes, entrena defensa activa y tácticas defensivas (perpetuo, fortalezas, contraataque).",
-      "why": ["", "Convertir ventajas ya lo haces bien: ganas las posiciones buenas.", "El problema está en las posiciones malas, no en la apertura."]
+      "why": ["", "Las posiciones buenas ya las ganas: ahí no está el fallo.", "El problema está en cómo juegas las posiciones malas, no en llegar a ellas."]
     },
     {
       "type": "quiz",
       "text": "Llegas bien a la mitad de la partida, pero pierdes muchas por tiempo. ¿Qué área revisas?",
       "options": [
-        "Gestión del tiempo: dónde gastas los minutos y en qué tipo de posiciones sobrepiensas.",
-        "Finales.",
-        "Táctica."
+        "Finales: si llegas bien a la mitad de la partida, el resto se decide en la técnica.",
+        "Gestión del tiempo: dónde gastas los minutos y en qué posiciones dudas.",
+        "Táctica: calcular más rápido para no gastar tanto en cada jugada."
       ],
-      "answer": 0,
+      "answer": 1,
+      "objective": 2,
       "explanation": "La gestión del tiempo es una habilidad entrenable: repartir el reloj, decidir rápido en posiciones simples y pensar en las críticas.",
-      "why": ["", "Pierdes por tiempo, no por no saber finales.", "Llegas bien a la mitad: el problema es el reloj, no la táctica."]
+      "why": ["Pierdes por tiempo, no por no saber finales.", "", "El reloj se va por dudar en posiciones sencillas, no por falta de táctica."]
     },
     {
       "type": "quiz",
       "text": "¿Por qué compararte con jugadores de tu mismo rating?",
       "options": [
-        "No sirve de nada.",
-        "Porque así sabes qué área está por debajo de lo normal para tu nivel, que es donde más puedes ganar.",
-        "Porque así te sientes mejor."
+        "Para saber si tu rating es justo o si deberías estar más arriba.",
+        "Porque los rivales de tu nivel cometen los mismos errores que tú.",
+        "Para ver qué área tienes por debajo de lo normal y entrenar esa."
+      ],
+      "answer": 2,
+      "objective": 1,
+      "explanation": "Todos fallamos tácticas; lo importante es si fallas más que los demás de tu nivel.",
+      "why": ["El rating ya lo sabes: la comparación busca tu área más floja.", "No todos fallan en lo mismo: compararte muestra lo que es tuyo.", ""]
+    },
+    {
+      "type": "quiz",
+      "fen": "1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1",
+      "text": "En tres partidas tuviste esta posición con blancas (la posición de Lucena) y no supiste ganarla. ¿A qué área pertenece el fallo?",
+      "options": [
+        "Táctica: me faltó ver una combinación forzada en el momento justo.",
+        "Finales: es una posición teórica ganada y no conocía el método.",
+        "Gestión del tiempo: con más minutos la habría encontrado en la partida."
       ],
       "answer": 1,
-      "explanation": "Todos fallamos tácticas; lo importante es si fallas más que los demás de tu nivel.",
-      "why": ["Sí sirve: dice qué área está por debajo de tu nivel.", "", "No es por consuelo: es para saber dónde puedes mejorar más."]
+      "objective": 0,
+      "explanation": "La Lucena es teoría básica de finales de torres: se gana construyendo el puente. Si se repite, el área que hay que entrenar es la de finales.",
+      "why": ["Aquí no hay combinación sorpresa: hay un método de final que se aprende.", "", "Si no conoces el método, el reloj no te lo da."]
     }
   ]
 }

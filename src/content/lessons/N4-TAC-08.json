@@ -26,7 +26,8 @@
       ],
       "hint": "El alfil puede defender b6 y vigilar b8 a la vez.",
       "success": "¡Zugzwang! Ac7 defiende b6 y controla b8: la torre no puede moverse sin dejar coronar el peón. Las negras solo pueden mover peones o el rey, y cada jugada cede algo: ...g4 hxg4, ...Rxd4 y Rxf3 limpia el flanco de rey.",
-      "failure": "Ac7: protege b6, cubre b8 y espera. Las negras se quedan sin jugadas buenas."
+      "failure": "Ac7: protege b6, cubre b8 y espera. Las negras se quedan sin jugadas buenas.",
+      "objective": 1
     },
     {
       "type": "guess",
@@ -41,18 +42,20 @@
       ],
       "hint": "El rey debe quedarse a la vez cerca de a4 y del centro.",
       "success": "¡Bien! Rc3 deja al negro en zugzwang: si el rey se aparta de c5, Rb4 gana el peón de a4. Sus peones del flanco de rey están bloqueados, así que tiene que jugar ...b5. Tras cxb5 Rxb5, Rd4 y el rey blanco entra por e5.",
-      "failure": "Rc3: el rey negro no puede moverse sin perder a4 y las negras se quedan sin jugadas de espera."
+      "failure": "Rc3: el rey negro no puede moverse sin perder a4 y las negras se quedan sin jugadas de espera.",
+      "objective": 0
     },
     {
       "type": "quiz",
       "fen": "8/8/8/2pK4/1kP5/8/8/8 w - - 0 1",
       "text": "Peones en c4 (blanco) y c5 (negro), rey blanco en d5 y rey negro en b4. ¿Quién gana?",
       "options": [
-        "Pierde el que mueve: si mueve el rey blanco, pierde c4; si mueve el negro, pierde c5. Es un zugzwang mutuo (trébuchet).",
-        "Siempre ganan las blancas.",
-        "Siempre es tablas."
+        "Pierde el que mueve: es un zugzwang mutuo (trébuchet).",
+        "Ganan las blancas, porque su rey está más centralizado.",
+        "Son tablas: los dos peones están bloqueados y defendidos."
       ],
       "answer": 0,
+      "objective": 2,
       "explanation": "Cada rey ataca el peón del otro y defiende el suyo. Quien tenga que mover abandona su peón. Esta posición se llama trébuchet.",
       "why": ["", "Depende de quién mueve.", "No es tablas: el que mueve pierde su peón."]
     }

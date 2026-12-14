@@ -29,29 +29,33 @@
       "exact": true,
       "hint": "Un peón que controle b5.",
       "success": "¡Profilaxis! a4 impide ...b5. Sin esa expansión, las negras tienen menos contrajuego en el flanco de dama y tus planes en el centro y el flanco de rey ganan tiempo.",
-      "failure": "a4: frena la expansión del negro en una sola jugada."
+      "failure": "a4: frena la expansión del negro en una sola jugada.",
+      "objective": 0
     },
     {
       "type": "quiz",
       "text": "¿Qué es la sobreprotección?",
       "options": [
-        "Defender un punto fuerte con más piezas de las necesarias, porque esas piezas quedan bien situadas para cualquier plan.",
-        "Defender todos los peones con piezas.",
-        "Poner el rey detrás de muchos peones."
+        "Defender un punto fuerte con más piezas de las necesarias.",
+        "Defender con piezas todos los peones, aunque no estén atacados.",
+        "Poner el rey detrás de muchos peones para que no le den jaque."
       ],
       "answer": 0,
+      "objective": 1,
       "explanation": "Nimzowitsch decía que las piezas que sobreprotegen un punto fuerte (como un peón en e5) obtienen fuerza de él.",
       "why": ["", "Defender todos los peones no es la idea: es reforzar un punto fuerte.", "No tiene que ver con el rey."]
     },
     {
       "type": "quiz",
-      "text": "¿Cuál es la diferencia entre profilaxis y defensa pasiva?",
+      "fen": "rnb2rk1/1pq1bppp/p2ppn2/8/3NPP2/2N1B3/PPP1B1PP/R2Q1RK1 w - - 3 10",
+      "text": "Aquí a4 frena el plan …b5. ¿En qué se diferencia la profilaxis de una defensa pasiva?",
       "options": [
-        "Ninguna.",
-        "La profilaxis solo se hace con el rey.",
-        "La profilaxis frena el plan rival con una jugada útil y deja tus piezas listas; la pasividad solo reacciona y cede la iniciativa."
+        "En nada: las dos esperan a ver qué hace el rival.",
+        "La profilaxis solo se hace con peones, como a4.",
+        "Frena el plan rival y deja tus piezas libres para el tuyo."
       ],
       "answer": 2,
+      "objective": 2,
       "explanation": "Una buena jugada profiláctica cuesta poco y quita mucho al rival.",
       "why": ["Sí la hay: una es activa y la otra no.", "La profilaxis se hace con cualquier pieza.", ""]
     }

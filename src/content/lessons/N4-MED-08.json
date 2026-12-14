@@ -36,7 +36,8 @@
       "exact": true,
       "hint": "La casilla c3 está ocupada: el caballo sale por d2.",
       "success": "¡Bien! Cbd2 inicia el viaje: luego Cf1 y Cg3 o Ce3. El caballo apoya e4 y d5 y se une al flanco de rey.",
-      "failure": "Cbd2: el único camino del caballo de b1 es por d2 y después f1."
+      "failure": "Cbd2: el único camino del caballo de b1 es por d2 y después f1.",
+      "objective": 0
     },
     {
       "type": "demo",
@@ -63,15 +64,17 @@
     },
     {
       "type": "quiz",
-      "text": "¿Por qué es tan lenta la maniobra Cbd2–f1–g3?",
+      "fen": "r1b2rk1/2q1bppp/p2p1n2/npp1p3/3PP3/2P2N1P/PPB2PP1/RNBQR1K1 w - - 1 12",
+      "text": "Aquí el caballo de b1 empieza el viaje Cbd2–f1–g3. ¿Por qué se puede permitir algo tan lento?",
       "options": [
-        "No es lenta.",
-        "Porque la estructura es cerrada: no hay prisa y el caballo llega a una casilla mejor que cualquier otra disponible.",
-        "Porque el caballo es una pieza lenta y no hay más remedio."
+        "No es lenta: el caballo llega a g3 en dos jugadas.",
+        "La estructura es firme: no hay prisa y g3 es su mejor casilla.",
+        "El caballo es lento por naturaleza y en esta posición no hay otra jugada."
       ],
       "answer": 1,
+      "objective": 0,
       "explanation": "En posiciones cerradas los tiempos importan menos que la calidad de las casillas. El caballo en g3 apoya f5 y h5, y en e3 vigila d5 y f5.",
-      "why": ["Sí es lenta: son tres jugadas.", "", "Hay otras jugadas: esta se elige porque la posición lo permite."]
+      "why": ["Son tres jugadas: d2, f1 y g3.", "", "Hay otras jugadas: esta se elige porque la posición lo permite."]
     }
   ]
 }

@@ -36,31 +36,35 @@
       "orientation": "black",
       "hint": "Tras ...bxc3 Te1, ¿qué jaque descubierto prepara el caballo de e5?",
       "success": "¡Bien! ...bxc3 gana la pieza. Te1 amenaza Cxd7+ (jaque descubierto de la torre) con ataque a la dama. El enroque saca al rey de la columna y deja a las blancas sin descubierta.",
-      "failure": "Tras Te1, el caballo amenaza moverse con jaque descubierto. ...0-0 lo evita."
+      "failure": "Tras Te1, el caballo amenaza moverse con jaque descubierto. ...0-0 lo evita.",
+      "objective": 1
     },
     {
       "type": "quiz",
       "text": "Tienes una buena jugada de ataque. ¿Qué haces antes de jugarla?",
       "options": [
-        "Jugarla rápido para no perder la idea.",
-        "Buscar otra jugada de ataque aún mejor sin mirar al rival.",
-        "Preguntarme qué haría el rival si fuera su turno y comprobar que mi jugada no le deja hacerlo con ventaja."
+        "Jugarla rápido, antes de que se te olvide la idea.",
+        "Buscar otra jugada de ataque aún más fuerte, sin mirar lo que hace el rival.",
+        "Preguntarme qué quiere el rival y si mi jugada se lo permite."
       ],
       "answer": 2,
+      "objective": 0,
       "explanation": "La profilaxis no es jugar a la defensiva: es no olvidar que el rival también tiene planes.",
       "why": ["La prisa es justo lo que hace olvidar al rival.", "Si no miras al rival, cualquier ataque puede fallar.", ""]
     },
     {
       "type": "quiz",
-      "text": "Las negras preparan la ruptura ...b5 para ganar espacio en el flanco de dama. ¿Qué es una jugada profiláctica?",
+      "fen": "rnb2rk1/1pq1bppp/p2ppn2/8/3NPP2/2N1B3/PPP1B1PP/R2Q1RK1 w - - 3 10",
+      "text": "Juegas con blancas. Las negras preparan …b5 para ganar espacio en el flanco de dama. ¿Qué jugada es profiláctica?",
       "options": [
-        "a4, que impide ...b5 antes de que se juegue.",
-        "Atacar en el otro flanco sin mirar.",
-        "Cambiar damas."
+        "a4, que impide …b5 antes de que se juegue",
+        "g4, atacando ya en el otro flanco",
+        "Ad3, reforzando el peón de e4"
       ],
       "answer": 0,
+      "objective": 2,
       "explanation": "Un peón en a4 controla b5: la ruptura deja de ser posible sin preparación. Frenar el plan del rival suele costar una sola jugada.",
-      "why": ["", "Atacar sin mirar deja al rival jugar su plan.", "Cambiar damas no impide …b5."]
+      "why": ["", "g4 no frena …b5: el negro sigue con su plan.", "Ad3 defiende e4, pero no impide …b5."]
     }
   ]
 }

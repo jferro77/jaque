@@ -41,20 +41,22 @@
       "exact": true,
       "hint": "Un peón prepara c5.",
       "success": "¡Bien! b4 gana espacio y prepara c5 para abrir la columna c. Es el ataque de bayoneta: rápido y directo.",
-      "failure": "b4: el plan blanco está en el flanco de dama, hacia donde apuntan sus peones."
+      "failure": "b4: el plan blanco está en el flanco de dama, hacia donde apuntan sus peones.",
+      "objective": 1
     },
     {
       "type": "quiz",
       "fen": "rnbqk2r/pp4pp/2pbpn2/3p1p2/2PP4/5NP1/PP2PPBP/RNBQ1RK1 w kq - 2 7",
       "text": "En el Stonewall (peones negros c6, d5, e6, f5), ¿qué casilla queda débil?",
       "options": [
-        "e5: ningún peón negro puede controlarla y es ideal para un caballo blanco.",
-        "e4.",
-        "h7."
+        "e5: ningún peón negro la controla; es ideal para un caballo.",
+        "e4: el blanco puede ocuparla con un caballo desde d2.",
+        "c5: la casilla que deja libre el peón de c6."
       ],
       "answer": 0,
+      "objective": 2,
       "explanation": "El Stonewall controla e4 con firmeza, pero e5 es un agujero permanente. Las blancas buscan instalar un caballo allí.",
-      "why": ["", "e4 lo controlan los peones de d5 y f5.", "h7 no es un agujero de esta estructura."]
+      "why": ["", "e4 la controlan los peones de d5 y f5.", "c5 la puede vigilar …b6: el agujero está en otra columna."]
     }
   ]
 }

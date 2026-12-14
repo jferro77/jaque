@@ -30,7 +30,8 @@
       "exact": true,
       "hint": "El peón de b4 avanza contra c6.",
       "success": "¡Eso es! b5 culmina el plan. Tras ...axb5 axb5, la columna a se abre para tus torres y c6 queda bajo presión; si las negras cambian en b5 o permiten bxc6, aparece el peón débil.",
-      "failure": "b5: el golpe que crea la debilidad. Si esperas, las negras pueden reorganizarse con ...b5 o ...a5."
+      "failure": "b5: el golpe que crea la debilidad. Si esperas, las negras pueden reorganizarse con ...b5 o ...a5.",
+      "objective": 1
     },
     {
       "type": "demo",
@@ -51,13 +52,15 @@
     },
     {
       "type": "quiz",
-      "text": "Tras bxc6 bxc6, ¿cuál es el objetivo de las blancas?",
+      "fen": "r1bqr1k1/1p3ppp/p1pb1nn1/3p2B1/PP1P4/2NBPN2/2Q2PPP/1R3RK1 w - - 1 14",
+      "text": "Las blancas van a jugar b5. Si después llega bxc6 bxc6, ¿cuál será su objetivo?",
       "options": [
-        "El peón de h7.",
-        "El peón retrasado de c6 en la columna c semiabierta, y la casilla c5 para un caballo.",
-        "El rey negro."
+        "El peón de h7, con un ataque de piezas al enroque.",
+        "El peón retrasado de c6 en la columna c y la casilla c5.",
+        "El rey negro, abriendo la columna b para las torres."
       ],
       "answer": 1,
+      "objective": 2,
       "explanation": "Torres en la columna c, dama en a4 o c2 y un caballo hacia c5: el peón de c6 no puede avanzar sin quedar aislado y se convierte en un blanco permanente.",
       "why": ["h7 está lejos de donde juega el blanco.", "", "El plan es de estructura, no un ataque al rey."]
     }

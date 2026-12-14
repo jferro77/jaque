@@ -36,7 +36,8 @@
       "orientation": "black",
       "hint": "Tu dama puede llevarse algo con jaque antes de que la capturen.",
       "success": "¡Bien! ...Dxg2+ come el alfil que defendía e4, con jaque. Tras Rxg2, ...Axe4 se lleva la dama y clava la torre de f3 contra el rey. Has ganado una pieza.",
-      "failure": "...Dxg2+: tu dama desaparece, pero se lleva el alfil con jaque y después ...Axe4 gana la dama blanca."
+      "failure": "...Dxg2+: tu dama desaparece, pero se lleva el alfil con jaque y después ...Axe4 gana la dama blanca.",
+      "objective": 2
     },
     {
       "type": "guess",
@@ -49,19 +50,21 @@
       ],
       "hint": "Tu dama tiene un jaque que además se lleva un peón.",
       "success": "¡Intermedia! Dxd5+ gana el peón con jaque y solo después axb4 recupera la dama. Un peón más que con la recaptura inmediata.",
-      "failure": "Dxd5+ primero: la dama negra de b4 sigue atacada por el peón de a3."
+      "failure": "Dxd5+ primero: la dama negra de b4 sigue atacada por el peón de a3.",
+      "objective": 1
     },
     {
       "type": "quiz",
       "text": "Calculas: \"yo cambio en e5, él recaptura y quedo bien\". ¿Qué pregunta te falta?",
       "options": [
-        "¿Recapturará con el peón o con la pieza?",
-        "¿Puede el rival, en vez de recapturar, dar un jaque o comer otra pieza primero?",
-        "¿Cuántas jugadas dura la partida?"
+        "¿Recapturará con el peón o con la pieza, y cuál de las dos es mejor?",
+        "¿Puede el rival dar un jaque o comer otra pieza en vez de recapturar?",
+        "¿Cuántas piezas quedarán en el tablero cuando acabe el cambio?"
       ],
       "answer": 1,
+      "objective": 0,
       "explanation": "La última pregunta también importa, pero la que más errores evita es la primera: la intermedia del rival.",
-      "why": ["Importa, pero hay una pregunta que evita más errores.", "", "La duración de la partida no cambia este cálculo."]
+      "why": ["Importa, pero hay una pregunta que evita más errores.", "", "Contar piezas no te dice si el cambio es forzado."]
     }
   ]
 }

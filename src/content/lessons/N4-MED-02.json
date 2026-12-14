@@ -38,7 +38,8 @@
       ],
       "hint": "Sacrifica la dama en h5 para abrir la columna.",
       "success": "¡Mate! Dxh5+ gxh5 Txh5+ Th7 Txh7#. El caballo de f6 cubre g8 y h7: la columna abierta decide la carrera.",
-      "failure": "Dxh5+ gxh5 Txh5+ Th7 Txh7#."
+      "failure": "Dxh5+ gxh5 Txh5+ Th7 Txh7#.",
+      "objective": 2
     },
     {
       "type": "guess",
@@ -52,17 +53,19 @@
       "orientation": "black",
       "hint": "La columna c y la casilla c1.",
       "success": "¡Mate! ...Dc1+ Txc1 Txc1#: el alfil de a3 cubre b2 y el rey no tiene escapatoria.",
-      "failure": "...Dc1+ y ...Txc1#."
+      "failure": "...Dc1+ y ...Txc1#.",
+      "objective": 2
     },
     {
       "type": "quiz",
       "text": "Enroques opuestos. Tu rival ataca tu rey y tú el suyo. ¿Qué suele ser lo correcto?",
       "options": [
-        "Acelerar tu propio ataque y solo defender cuando su amenaza llegue antes que la tuya.",
-        "Defender pasivamente con todas las piezas.",
-        "Cambiar damas siempre."
+        "Acelerar tu ataque y defender solo si el suyo llega antes.",
+        "Defender con todas las piezas y esperar a que se le acabe.",
+        "Cambiar damas para quitarle fuerza a cualquier ataque."
       ],
       "answer": 0,
+      "objective": 1,
       "explanation": "En las carreras, un tiempo de defensa innecesario es un tiempo menos de ataque. Cuenta cuántas jugadas necesita cada uno para abrir líneas.",
       "why": ["", "Defender pasivamente da tiempo al ataque rival.", "Cambiar damas no siempre es posible ni bueno."]
     }

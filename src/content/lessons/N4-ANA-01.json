@@ -19,37 +19,54 @@
       "type": "quiz",
       "text": "En 15 partidas, 9 de tus errores graves fueron en finales de torres. ¿Qué conclusión sacas?",
       "options": [
-        "Que fue mala suerte.",
-        "Que debes evitar cambiar piezas siempre.",
-        "Que los finales de torres son una prioridad de entrenamiento, por encima de lo que no se repite."
+        "Que fue mala suerte: en otro bloque de partidas saldrán errores distintos.",
+        "Que debes evitar los cambios de piezas para no llegar nunca a esos finales.",
+        "Que los finales de torres son tu prioridad de entrenamiento ahora mismo."
       ],
       "answer": 2,
+      "objective": 2,
       "explanation": "Un patrón repetido vale más que un error espectacular aislado. Entrena lo que más se repite.",
-      "why": ["Nueve de quince no es suerte: es un patrón.", "Cambiar piezas no es el problema; lo es jugar mal esos finales.", ""]
+      "why": ["Nueve de quince no es suerte: es un patrón que se repite.", "Huir de los finales te limita: el problema es cómo los juegas.", ""]
     },
     {
       "type": "quiz",
       "text": "¿Por qué conviene analizar partidas del mismo ritmo?",
       "options": [
-        "No importa el ritmo.",
-        "Porque los errores en bala o blitz suelen ser de tiempo y prisa; mezclar ritmos confunde los patrones.",
-        "Porque así hay menos partidas."
+        "No importa el ritmo: un error es un error, sea en bala o en clásicas.",
+        "Porque en bala o blitz los errores suelen venir de la prisa y el reloj.",
+        "Porque las partidas lentas tienen más jugadas y dan más datos que analizar."
       ],
       "answer": 1,
+      "objective": 0,
       "explanation": "Un error en una partida de 3 minutos no significa lo mismo que en una de 30. Compara lo comparable.",
-      "why": ["Sí importa: en bala y en clásicas se falla por motivos distintos.", "", "El motivo no es tener menos partidas, sino compararlas bien."]
+      "why": ["Sí importa: en bala y en clásicas se falla por motivos distintos.", "", "El motivo no es la cantidad de jugadas, sino comparar errores parecidos."]
     },
     {
       "type": "quiz",
       "text": "Has encontrado tu patrón principal. ¿Qué haces después?",
       "options": [
-        "Seguir jugando igual.",
-        "Analizar las mismas partidas otra vez.",
-        "Entrenarlo de forma concreta (lecciones, puzzles del tema) y volver a medir dentro de unas semanas."
+        "Seguir jugando muchas partidas: el patrón se corrige solo con la práctica.",
+        "Volver a analizar las mismas partidas con el motor hasta entenderlas todas bien.",
+        "Entrenarlo con lecciones y puzzles del tema, y volver a medir en unas semanas."
       ],
       "answer": 2,
+      "objective": 2,
       "explanation": "Diagnóstico, entrenamiento y nueva medida: un ciclo cerrado es lo que convierte el análisis en mejora.",
       "why": ["Si juegas igual, el patrón seguirá apareciendo.", "Reanalizar no cambia nada si no entrenas el patrón.", ""]
+    },
+    {
+      "type": "quiz",
+      "fen": "r1b1kbnr/pppp1ppp/8/4N1q1/2BnP3/8/PPPP1PPP/RNBQK2R w KQkq - 1 5",
+      "text": "En tres de tus partidas llegaste a esta posición tras 4.Cxe5?, comiendo el peón de e5. La dama negra ataca tu caballo y g2. ¿Cómo anotas el error?",
+      "options": [
+        "Apertura · táctica: comí un peón envenenado sin mirar la respuesta del rival.",
+        "Medio juego · estrategia: coloqué mal las piezas y perdí la iniciativa.",
+        "Apertura · conocimiento: elegí una apertura que no conviene a mi estilo."
+      ],
+      "answer": 0,
+      "objective": 1,
+      "explanation": "Fase: apertura. Tipo: táctico (una trampa conocida). Si se repite en tres partidas, anota la jugada 4.Cxe5? y entrena las trampas de esa línea.",
+      "why": ["", "Es la jugada 4: aún estás en la apertura y el fallo es un golpe concreto.", "La apertura es buena; el error fue una captura concreta sin calcular."]
     }
   ]
 }

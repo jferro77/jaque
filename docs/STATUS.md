@@ -1410,3 +1410,11 @@ Las mediciones de rendimiento de la app (`jaque:perf`) se quedan con las de la p
 - Recorrido de las 17 vistas con perfil limpio y atrás/adelante, sin errores; corregido el título de pestaña de la
   prueba de nivel y del repertorio (JQ-019). 280 tests, lint 0, build y e2e 32/32 ✅.
 - Sin probar: PWA sin conexión, login real y dos dispositivos reales (JQ-014). Siguiente: fase 2 (motor y puzzles).
+
+## Transformación integral · Fase 2: motor y puzzles (2026-12-14)
+- 33 tests de reglas (`lib/chessRules.test.ts`); `gameStatus` con motivo de tablas. «Practica contra un rival» ya
+  detecta la triple repetición y dice por qué son tablas (JQ-020).
+- `npm run check:puzzles`: 0 errores nuestros en 66 985 puzzles; 67 posiciones repetidas (se deduplican al generar)
+  y 20 ratings < 400 en la franja extrema, por diseño (JQ-005).
+- Selector de temas con «Más comunes» y sin recuentos (JQ-008); el repaso de puzzles no se queda vacío por una
+  tarjeta sin puzzle (JQ-021). 319 tests, lint 0, build ✅. Siguiente: fase 6a (propuestas de entrenador y paleta).

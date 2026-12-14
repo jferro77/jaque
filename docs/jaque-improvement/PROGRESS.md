@@ -31,3 +31,17 @@
   navegar con el menú (Inicio → Puzzles → Lecciones → lección y vuelta), sin errores de consola. Hallazgo: JQ-019
   (título de pestaña), corregido.
 - No hecho: PWA sin conexión y aviso de versión (subfase 1c) sin probar; login real y dos dispositivos reales (JQ-014).
+
+## 2026-12-14 · Fase 2 — motor y puzzles ✅ (2a–2c)
+- **2a**: `src/lib/chessRules.test.ts` (33 tests): enroque (derechos, en jaque, a través de jaque), al paso (solo
+  justo después), coronación a las 4 piezas e input español/inglés, jaque, mate, ahogado, triple repetición,
+  50 jugadas, material insuficiente, FEN/PGN (con FEN inicial, comentarios, variantes), SAN↔UCI y SAN español↔inglés.
+  Nuevo `gameStatus(fen, historial)` + `drawText` en `lib/chess.ts`; lo usan `describeBoard` y `PlayVsEngine` (JQ-020).
+- **2b**: `npm run check:puzzles` (`scripts/check-puzzles.ts` + `scripts/lib/checkPuzzles.ts`, 5 tests): forma,
+  FEN, legalidad, mate/mateInN, franja/fichero, ids y posiciones repetidas, temas sin traducir, índice. 0 errores
+  nuestros en 66 985; datos de Lichess: 67 posiciones repetidas, 20 ratings < 400 (JQ-005). `dedupeByPosition` en
+  `fetch-puzzles.ts` para la próxima regeneración.
+- **2c**: selector de temas con «Más comunes» (JQ-008); repaso FSRS que no se queda vacío por una tarjeta huérfana
+  (JQ-021). Puzzle del día y retos ya tenían tests (`gamification.test.ts`); sin cambios de lógica. `t(t('Cargando…'))`
+  corregido en 6 pantallas.
+- No hecho: regenerar los datos de puzzles (decisión, ver JQ-005); probar el repaso con una tarjeta huérfana en la app.

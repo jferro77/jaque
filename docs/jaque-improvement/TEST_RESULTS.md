@@ -27,3 +27,15 @@ aún no se ha probado en ningún dispositivo.
 
 No probado: PWA sin conexión y aviso de versión; login real, sync con Supabase real y dos dispositivos (JQ-014);
 JQ-012 en Android (la API de batería solo da datos reales en el móvil).
+
+## 2026-12-14 · Fase 2
+| Prueba | Resultado |
+|---|---|
+| `npm test` (Vitest) | ✅ 43 ficheros, 319 tests (+39: 33 de reglas, 5 del comprobador de puzzles, 1 del selector de temas) |
+| `npm run lint` (oxlint) | ✅ 0 avisos |
+| `npm run build` (tsc + vite + PWA) | ✅ (precache 106 entradas, 1,19 MB) |
+| `npm run check:puzzles` (66 985 puzzles) | ✅ 0 errores nuestros; 67 posiciones repetidas y 20 ratings < 400 (datos de Lichess). `puzzle-check.md` |
+| Vista previa: selector de temas | ✅ «Más comunes» (10) primero, 8 grupos, sin recuentos |
+
+No ejecutado: `npm run e2e` (sin cambios de navegación), `validate:content` (sin cambios de lecciones). No probado en la
+app: partida contra el motor hasta triple repetición (cubierto con tests de `gameStatus`), repaso con tarjeta huérfana.

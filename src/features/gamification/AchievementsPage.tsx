@@ -82,7 +82,7 @@ export default function AchievementsPage() {
   const { data: g, error, retry } = useGamiState()
   const [sel, setSel] = useState<Achievement | null>(null)
   if (!g && error) return <Notice title={t('No se pudo cargar tu progreso')} actions={[{ label: t('Reintentar'), onClick: retry, primary: true }]} />
-  if (!g) return <p className="text-gray-400">{t(t('Cargando…'))}</p>
+  if (!g) return <p className="text-gray-400">{t('Cargando…')}</p>
   const got = ACHIEVEMENTS.filter((a) => g.unlocked.has(a.id))
   const families = [...new Set(ACHIEVEMENTS.map(familyOf))]
   const recent = [...got].sort((a, b) => (g.unlocked.get(b.id) ?? 0) - (g.unlocked.get(a.id) ?? 0)).slice(0, 3)

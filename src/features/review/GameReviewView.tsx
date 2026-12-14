@@ -106,7 +106,7 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
     return () => window.removeEventListener('keydown', onKey)
   }, [total])
 
-  if (game === undefined) return <p className="text-gray-400">{t(t('Cargando…'))}</p>
+  if (game === undefined) return <p className="text-gray-400">{t('Cargando…')}</p>
   if (game === null)
     return (
       <Notice title={t('Esta partida ya no está en este dispositivo')} icon="games" actions={[{ label: t('Ir a Partidas'), onClick: nav.onBack, primary: true }]}>

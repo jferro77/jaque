@@ -49,7 +49,7 @@ export default function DailyPuzzle() {
     setAttempt((a) => a + 1)
   }
   if (!g && gamiError) return <Notice title={t('No se pudo cargar tu progreso')} actions={[{ label: t('Reintentar'), onClick: retryGami, primary: true }]} />
-  if (!g) return <p className="text-gray-400">{t(t('Cargando…'))}</p>
+  if (!g) return <p className="text-gray-400">{t('Cargando…')}</p>
   const earlier = g.events.find((e) => e.source === 'daily' && e.day === g.today)
   const done = result !== null || !!earlier
   const solved = result ?? (earlier ? earlier.amount >= XP.daily : null)

@@ -3,6 +3,8 @@ import { describe, expect, it } from 'vitest'
 import {
   bandFor,
   checkPuzzleMove,
+  COMMON_THEMES,
+  themeMenu,
   groupThemes,
   parsePuzzle,
   puzzleStart,
@@ -94,10 +96,21 @@ describe('temas agrupados', () => {
     const all = Object.entries(puzzleIndex.themes as Record<string, number>).filter(([t]) => !META_THEMES.has(t))
     const g = groupThemes(all)
     const names = (n: string) => g.find((x) => x.name === n)?.themes.map(([t]) => t) ?? []
-    expect(names('Mates')).toEqual(expect.arrayContaining(['mateIn1', 'backRankMate', 'smotheredMate']))
+    expect(names('Mates')).toEqual(expect.arrayContaining(['mateIn1', 'mateIn2', 'mate']))
+    expect(names('Mates con nombre')).toEqual(expect.arrayContaining(['backRankMate', 'smotheredMate', 'anastasiaMate']))
     expect(names('Tácticas')).toEqual(expect.arrayContaining(['fork', 'pin']))
     expect(names('Finales')).toEqual(expect.arrayContaining(['rookEndgame', 'endgame']))
     expect(names('Otros').length).toBeLessThanOrEqual(4)
     expect(g.flatMap((x) => x.themes).length).toBe(all.length)
+  })
+  it('el selector pone primero los 10 temas comunes, sin repetirlos abajo (JQ-008)', () => {
+    const all = Object.entries(puzzleIndex.themes as Record<string, number>).filter(([t]) => !META_THEMES.has(t))
+    const menu = themeMenu(all)
+    expect(menu[0].themes.map(([t]) => t)).toEqual(COMMON_THEMES)
+    const ids = menu.flatMap((g) => g.themes.map(([t]) => t))
+    expect(new Set(ids).size).toBe(all.length)
+    expect(ids.length).toBe(all.length)
+    expect(menu.at(-1)?.name).not.toBe('Mates')
+    expect(themeMenu([['fork', 3]])[0]).toEqual({ name: 'Más comunes', themes: [['fork', 3]] })
   })
 })

@@ -15,6 +15,7 @@
     "predev": "node scripts/copy-engine.ts",
     "prebuild": "node scripts/copy-engine.ts",
     "validate:content": "node scripts/validate-content.ts",
+    "check:puzzles": "node scripts/check-puzzles.ts",
     "data:curriculum": "node scripts/build-curriculum.ts",
     "analyze:user": "node scripts/analyze-user.ts",
     "e2e": "playwright test"

@@ -27,7 +27,7 @@ import { t } from '../../i18n'
 export default function ProgressPage({ onAchievements }: { onAchievements: () => void }) {
   const { data: g, error, retry } = useGamiState()
   if (!g && error) return <Notice title={t('No se pudo cargar tu progreso')} actions={[{ label: t('Reintentar'), onClick: retry, primary: true }]} />
-  if (!g) return <p className="text-gray-400">{t(t('Cargando…'))}</p>
+  if (!g) return <p className="text-gray-400">{t('Cargando…')}</p>
   const s = g.streak
   const byDay = xpByDay(g.events)
   const active = new Set([...byDay].filter(([, xp]) => xp > 0).map(([d]) => d))

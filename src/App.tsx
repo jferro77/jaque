@@ -348,7 +348,7 @@ export default function App() {
         <main id="main" ref={mainRef} tabIndex={-1} className="mx-auto max-w-6xl px-4 pb-28 pt-4 outline-none sm:px-6 lg:px-10 lg:pb-12 lg:pt-8">
           <div key={current} className="view-enter">
           <ErrorBoundary key={viewToSearch(view)} onHome={() => go({ name: 'home' })}>
-          <Suspense fallback={<p className="text-gray-400">{t(t('Cargando…'))}</p>}>
+          <Suspense fallback={<p className="text-gray-400">{t('Cargando…')}</p>}>
         {view.name === 'home' && (
           <div className="space-y-5">
             <h1 className="sr-only">{t('Inicio')}</h1>

@@ -37,7 +37,7 @@ fijarlo **antes** de tocar mucho la UI de lecciones (fase 3) y del plan (fase 5)
 - 1c. PWA sin conexión y aviso de versión; pausa por batería que pierde el motivo al recargar (JQ-012).
 - Bloqueos externos: login real Supabase/Google y dos dispositivos (JQ-014) → documentar, no inventar.
 
-**Fase 2 — Motor y puzzles** (1–2 sesiones)
+**Fase 2 — Motor y puzzles** ✅ 2026-12-14 (2a–2c en una sesión)
 - 2a. Tests de reglas sobre `lib/chess.ts`/`Board.tsx`: enroque, al paso, coronación (incl. a pieza menor), jaque,
   mate, ahogado, triple repetición, 50 jugadas, material insuficiente, FEN/PGN/SAN español↔inglés.
 - 2b. Script reproducible `scripts/check-puzzles.ts` (el de la auditoría era `.mjs` fuera del repo): legalidad, mates,

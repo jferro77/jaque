@@ -9,7 +9,7 @@ import { createInterface } from 'node:readline'
 import { createZstdDecompress } from 'node:zlib'
 import {
   MAX_BAND, MIN_BAND, BAND_WIDTH, QUALITY,
-  StratifiedSampler, fnv1a, isQualityPuzzle, parsePuzzleRow, ratingBand, stratifyThemes, toTuple,
+  StratifiedSampler, dedupeByPosition, fnv1a, isQualityPuzzle, parsePuzzleRow, ratingBand, stratifyThemes, toTuple,
 } from './lib/puzzles.ts'
 
 const URL_DB = 'https://database.lichess.org/lichess_db_puzzle.csv.zst'
@@ -53,7 +53,7 @@ async function main() {
     if (total % 1_000_000 === 0) console.log(`  ${total.toLocaleString()} leídos…`)
   }
 
-  const picked = sampler.result().sort((a, b) => a.rating - b.rating || a.id.localeCompare(b.id))
+  const picked = dedupeByPosition(sampler.result()).sort((a, b) => a.rating - b.rating || a.id.localeCompare(b.id))
   rmSync(OUT, { recursive: true, force: true })
   mkdirSync(OUT, { recursive: true })
 

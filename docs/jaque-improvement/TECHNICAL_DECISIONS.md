@@ -11,3 +11,6 @@ Las decisiones de base (stack, datos, sync genérica, Stockfish lite, FSRS, Glic
 | 2026-12-14 | Las comprobaciones de catálogo (puzzles, lecciones) se harán con scripts versionados en `scripts/`, no con ficheros sueltos | La auditoría usó `.mjs` fuera del repo y no se pueden repetir |
 | 2026-12-14 | `Spec.merge` puede devolver null (regla general) y solo se aplica si los dos lados cambiaron desde la base; `mergeOnImport: false` para las copias | Fusionar con la base (filas repetidas por el margen del cursor) o con una copia antigua deshacía progreso en tarjetas FSRS |
 | 2026-12-14 | Tarjetas FSRS en conflicto: gana la que vence antes, entera | El estado de FSRS no se combina por campos; perder un repaso «bien» es menos grave que perder un fallo |
+| 2026-12-14 | Puzzles repetidos: se deduplican al generar, no en los datos ya publicados | Quitar filas cambia el índice del puzzle del día y deja tarjetas FSRS sin puzzle; 67 de 66 985 no molestan |
+| 2026-12-14 | La franja extrema de puzzles es nominal (`r0400` admite < 400 y `r2800` lo que pase de 2800) | Es como lo genera `ratingBand`; el comprobador lo informa como dato de Lichess, no como error |
+| 2026-12-14 | Triple repetición con historial de FEN propio (`gameStatus`), no con `Chess.history` | Las pantallas guardan FEN sueltos; comparar piezas/turno/enroques/al paso es la regla FIDE |

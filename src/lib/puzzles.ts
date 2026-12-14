@@ -238,7 +238,7 @@ export const visibleThemes = (themes: string[]) => themes.filter((t) => !META_TH
 
 /** Grupos de temas para el selector (B-*: lista de ~60 temas sin orden). El orden de los grupos es el de la lista. */
 export const THEME_GROUPS: { name: string; test: (t: string) => boolean }[] = [
-  { name: t('Mates'), test: (t) => /^mate|Mate$/.test(t) },
+  { name: t('Mates'), test: (t) => /^mate(In\d)?$/.test(t) },
   {
     name: t('Tácticas'),
     test: (t) =>
@@ -250,7 +250,22 @@ export const THEME_GROUPS: { name: string; test: (t: string) => boolean }[] = [
   { name: t('Finales'), test: (t) => /Endgame$|^endgame$|^promotion$|^underPromotion$|^advancedPawn$|^zugzwang$/.test(t) },
   { name: t('Ataque y defensa'), test: (t) => ['kingsideAttack', 'queensideAttack', 'exposedKing', 'defensiveMove', 'quietMove'].includes(t) },
   { name: t('Fase de la partida'), test: (t) => ['opening', 'middlegame'].includes(t) },
+  // Patrones de mate con nombre propio (Anastasia, Boden…): raros para quien empieza, van al final (JQ-008).
+  { name: t('Mates con nombre'), test: (t) => /.Mate$/.test(t) },
 ]
+
+/** Los temas que más se entrenan al empezar: salen primero en el selector, en este orden (JQ-008). */
+export const COMMON_THEMES = [
+  'mateIn1', 'mateIn2', 'fork', 'pin', 'hangingPiece', 'skewer', 'discoveredAttack', 'backRankMate', 'sacrifice', 'promotion',
+]
+
+/** Selector de temas: «Más comunes» primero y el resto agrupado, sin repetir. Solo temas que existen en `themes`. */
+export function themeMenu<T extends [string, number]>(themes: T[]): { name: string; themes: T[] }[] {
+  const byId = new Map(themes.map((x) => [x[0], x]))
+  const common = COMMON_THEMES.flatMap((id) => (byId.has(id) ? [byId.get(id)!] : []))
+  const rest = groupThemes(themes.filter((x) => !COMMON_THEMES.includes(x[0])))
+  return common.length ? [{ name: t('Más comunes'), themes: common }, ...rest] : rest
+}
 
 /** Reparte los temas (con su número de puzzles) en grupos; lo que no encaja va a «Otros». Dentro, por nombre. */
 export function groupThemes<T extends [string, number]>(themes: T[]): { name: string; themes: T[] }[] {

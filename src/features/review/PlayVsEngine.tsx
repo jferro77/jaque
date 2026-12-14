@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Chess } from 'chess.js'
 import Board from '../board/Board'
-import { isValidFen, playUci, type Color } from '../../lib/chess'
+import { drawText, gameStatus, isValidFen, playUci, type Color } from '../../lib/chess'
 import Notice from '../../ui/Notice'
 import { getEngine } from '../engine/engine'
 import { t } from '../../i18n'
@@ -32,6 +32,8 @@ interface Props {
 
 function Game({ fen, color, level, onBack }: Props) {
   const [pos, setPos] = useState(fen)
+  // FEN de la partida hasta aquí: un FEN suelto no sabe de repeticiones.
+  const [history, setHistory] = useState<string[]>([fen])
   const [last, setLast] = useState<string>()
   const [thinking, setThinking] = useState(false)
   const [, setTick] = useState(0)
@@ -46,20 +48,26 @@ function Game({ fen, color, level, onBack }: Props) {
     }
   }, [])
 
+  function advance(f: string) {
+    setHistory((h) => [...h, f])
+    setPos(f)
+  }
+
   async function engineMove(f: string) {
     const c = new Chess(f)
-    if (c.isGameOver()) return
+    if (gameStatus(f, history).over) return
     setThinking(true)
     const uci = await getEngine().play(f, skill)
     if (!alive.current) return
     setThinking(false)
     if (uci && playUci(c, uci)) {
-      setPos(c.fen())
+      advance(c.fen())
       setLast(uci)
     }
   }
 
   function reset() {
+    setHistory([fen])
     setPos(fen)
     setLast(undefined)
     const turn = new Chess(fen).turn() === 'w' ? 'white' : 'black'
@@ -76,24 +84,24 @@ function Game({ fen, color, level, onBack }: Props) {
   function onMove(uci: string) {
     const c = new Chess(pos)
     if (!playUci(c, uci)) return setTick((t) => t + 1)
-    setPos(c.fen())
+    advance(c.fen())
     setLast(uci)
     engineMove(c.fen())
   }
 
-  const c = new Chess(pos)
-  const status = c.isCheckmate()
-    ? (c.turn() === 'w') === (color === 'white')
-      ? t('Te han dado mate.')
-      : t('¡Jaque mate! Has ganado.')
-    : c.isDraw()
-      ? t('Tablas.')
-      : thinking
+  const end = gameStatus(pos, history)
+  const status = end.over
+    ? end.reason === 'checkmate'
+      ? end.winner === color
+        ? t('¡Jaque mate! Has ganado.')
+        : t('Te han dado mate.')
+      : drawText(end.reason)
+    : thinking
         ? t('El rival piensa…')
         : t('Tu turno.')
   return (
     <div className="grid gap-4 md:grid-cols-[minmax(0,520px)_1fr]">
-      <Board fen={pos} orientation={color} movable={thinking ? 'none' : color} lastMove={last} onMove={onMove} />
+      <Board fen={pos} orientation={color} movable={thinking || end.over ? 'none' : color} lastMove={last} onMove={onMove} />
       <div className="space-y-3">
         <div className="card">
           <p className="font-semibold">{t('Practica contra un rival de tu nivel')}</p>

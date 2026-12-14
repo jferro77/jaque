@@ -6,7 +6,7 @@ import KingChip from '../../ui/KingChip'
 import EvalPanel from '../engine/EvalPanel'
 import { playUci } from '../../lib/chess'
 import { db, dueCards, getProfile, gradeCard, recordPuzzleAttempt, seenPuzzleIds } from '../../lib/db'
-import { checkPuzzleMove, groupThemes, META_THEMES, puzzleStart, selectPuzzle, solutionText, themeName, visibleThemes, type Puzzle } from '../../lib/puzzles'
+import { checkPuzzleMove, META_THEMES, themeMenu, puzzleStart, selectPuzzle, solutionText, themeName, visibleThemes, type Puzzle } from '../../lib/puzzles'
 import { isProvisional } from '../../lib/glicko'
 import { gradeFromResult, Rating } from '../../lib/srs'
 import { bandsByDistance, findPuzzle, loadBand, loadPuzzleIndex, PUZZLES_LOAD_ERROR } from './data'
@@ -42,11 +42,12 @@ async function pickPuzzle(mode: Mode, theme: string): Promise<Pick> {
     await seedPuzzleRatingIfNew()
     const prof = await getProfile()
     if (mode === 'review') {
-      const due = await dueCards('puzzle')
-      if (due.length) {
-        const c = due[Math.floor(Math.random() * due.length)]
+      // En orden aleatorio; si un puzzle ya no está en los datos (p. ej. tras regenerarlos), se prueba el siguiente.
+      const due = [...(await dueCards('puzzle'))].sort(() => Math.random() - 0.5)
+      for (const c of due) {
         const att = await db.puzzleAttempts.where('puzzleId').equals(c.ref).first()
         puzzle = await findPuzzle(c.ref, att?.puzzleRating ?? prof.puzzle.rating)
+        if (puzzle) break
       }
     } else {
       if (theme && !(await loadPuzzleIndex()).themes[theme]) return { kind: 'unknownTheme' }
@@ -400,11 +401,11 @@ export default function PuzzleTrainer({ initialTheme = '', initialMode = 'rated'
             <span className="text-gray-400">{t('Tema')}</span>
             <select className="input mt-1 w-full" value={theme} onChange={(e) => changeTheme(e.target.value)}>
               <option value="">{t('Mezcla')}</option>
-              {groupThemes(themes).map((g) => (
+              {themeMenu(themes).map((g) => (
                 <optgroup key={g.name} label={g.name}>
-                  {g.themes.map(([t, n]) => (
+                  {g.themes.map(([t]) => (
                     <option key={t} value={t}>
-                      {themeName(t)} ({n})
+                      {themeName(t)}
                     </option>
                   ))}
                 </optgroup>

@@ -166,8 +166,8 @@ export function describeBoard(fen: string, lastSan?: string): string {
     ? white
       ? t('Jaque mate: ganan las negras.')
       : t('Jaque mate: ganan las blancas.')
-    : chess.isStalemate()
-      ? t('Tablas por ahogado.')
+    : chess.isDraw()
+      ? drawText(chess.isStalemate() ? 'stalemate' : chess.isInsufficientMaterial() ? 'insufficient' : 'fifty')
       : (white ? t('Juegan las blancas') : t('Juegan las negras')) + (chess.inCheck() ? `, ${t('en jaque')}` : '') + '.'
   return [
     t('Tablero.'),
@@ -187,4 +187,40 @@ export function sanOf(fenBefore: string, uci: string): string | undefined {
   } catch {
     return undefined
   }
+}
+
+// ── Fin de partida ─────────────────────────────────────────────────────────────────────────
+
+export type GameEnd =
+  | { over: false }
+  | { over: true; reason: 'checkmate'; winner: Color }
+  | { over: true; reason: 'stalemate' | 'threefold' | 'fifty' | 'insufficient'; winner?: undefined }
+
+/** Clave de posición para repeticiones: piezas, turno, enroques y al paso (sin relojes). */
+export const positionKey = (fen: string): string => fen.split(' ').slice(0, 4).join(' ')
+
+/**
+ * ¿Ha terminado la partida en `fen` y por qué? Un FEN suelto no sabe de repeticiones: para la triple
+ * repetición hay que pasar `history`, los FEN anteriores de la partida (el actual puede ir o no al final).
+ */
+export function gameStatus(fen: string, history: readonly string[] = []): GameEnd {
+  const chess = new Chess(fen)
+  if (chess.isCheckmate()) return { over: true, reason: 'checkmate', winner: chess.turn() === 'w' ? 'black' : 'white' }
+  if (chess.isStalemate()) return { over: true, reason: 'stalemate' }
+  if (chess.isInsufficientMaterial()) return { over: true, reason: 'insufficient' }
+  const key = positionKey(fen)
+  const past = history.at(-1) === fen ? history.slice(0, -1) : history
+  if (past.filter((f) => positionKey(f) === key).length >= 2) return { over: true, reason: 'threefold' }
+  if (chess.isDrawByFiftyMoves()) return { over: true, reason: 'fifty' }
+  return { over: false }
+}
+
+/** Texto corto del motivo de tablas («Tablas por repetición.»). */
+export function drawText(reason: 'stalemate' | 'threefold' | 'fifty' | 'insufficient'): string {
+  return {
+    stalemate: t('Tablas por ahogado.'),
+    threefold: t('Tablas por triple repetición.'),
+    fifty: t('Tablas por la regla de las 50 jugadas.'),
+    insufficient: t('Tablas por material insuficiente.'),
+  }[reason]
 }

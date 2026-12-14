@@ -1,6 +1,9 @@
 // Lógica pura para filtrar la base de puzzles de Lichess (CC0).
 // Formato CSV: PuzzleId,FEN,Moves,Rating,RatingDeviation,Popularity,NbPlays,Themes,GameUrl,OpeningTags
 
+import { Chess } from 'chess.js'
+import { positionKey } from '../../src/lib/chess.ts'
+
 export interface Puzzle {
   id: string
   fen: string
@@ -117,4 +120,21 @@ export class StratifiedSampler {
 
 export function toTuple(p: Puzzle): PuzzleTuple {
   return [p.id, p.fen, p.moves, p.rating, p.themes.join(' ')]
+}
+
+/**
+ * Lichess repite a veces la misma posición con otro id (JQ-005). Deja uno por posición de partida (la que ve el
+ * usuario tras la jugada del rival, sin relojes): el de id menor, para que sea reproducible.
+ */
+export function dedupeByPosition(list: Puzzle[]): Puzzle[] {
+  const best = new Map<string, Puzzle>()
+  for (const p of list) {
+    const chess = new Chess(p.fen)
+    const u = p.moves.split(' ')[0]
+    chess.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] })
+    const key = positionKey(chess.fen())
+    const prev = best.get(key)
+    if (!prev || p.id < prev.id) best.set(key, p)
+  }
+  return [...best.values()]
 }

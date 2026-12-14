@@ -143,7 +143,7 @@ export default function MistakeTrainer({
         {gameId ? t('Esta partida no tiene errores graves ni oportunidades perdidas tuyas.') : t('No tienes errores pendientes de repaso. ¡Buen trabajo!')}
       </p>
     )
-  if (!p) return <p className="text-gray-400">{t(t('Cargando…'))}</p>
+  if (!p) return <p className="text-gray-400">{t('Cargando…')}</p>
 
   const done = status === 'solved' || status === 'failed'
   let solution = ''

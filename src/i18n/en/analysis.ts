@@ -26,6 +26,8 @@ export default {
   "Ataques dobles que permitiste": "Forks you allowed",
   "Ataques dobles que no viste": "Forks you missed",
   "Mates": "Mates",
+  "Más comunes": "Most common",
+  "Mates con nombre": "Named mates",
   "Mates que permitiste": "Mates you allowed",
   "Mates que no viste": "Mates you missed",
   "Mate del pasillo": "Back-rank mate",

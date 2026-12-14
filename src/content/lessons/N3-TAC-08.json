@@ -34,7 +34,8 @@
       ],
       "hint": "El alfil puede volver a casa atacando a la dama.",
       "success": "¡Bien! Af3 ataca a la dama con tiempo: si cambia en f3 (Dxf3+ Rxf3) te quedas con dama y torre contra dos torres; si se retira, tu alfil está a salvo.",
-      "failure": "Af3: salva el alfil atacando a la dama, que no tiene buenas casillas."
+      "failure": "Af3: salva el alfil atacando a la dama, que no tiene buenas casillas.",
+      "objective": 1
     },
     {
       "type": "guess",
@@ -47,7 +48,8 @@
       ],
       "hint": "Primero come la torre que está en tu diagonal.",
       "success": "¡Bien! Axe5 gana una torre; tras Te8, que clava el alfil contra tu rey, O-O lo pone a salvo y deshace la clavada.",
-      "failure": "Axe5 Te8 O-O: primero el material, después el rey a salvo."
+      "failure": "Axe5 Te8 O-O: primero el material, después el rey a salvo.",
+      "objective": 1
     },
     {
       "type": "guess",
@@ -60,19 +62,21 @@
       ],
       "hint": "¿La dama blanca está realmente protegida?",
       "success": "¡Bien visto! Dxc6 elimina a la atacante. Tras Txe5+ el rey va a d8 y tienes dama por torre.",
-      "failure": "Dxc6: la dama blanca no estaba bien defendida; tras Txe5+ Rd8 quedas con ventaja."
+      "failure": "Dxc6: la dama blanca no estaba bien defendida; tras Txe5+ Rd8 quedas con ventaja.",
+      "objective": 2
     },
     {
       "type": "quiz",
       "text": "Tu rival amenaza mate en una. Tienes una jugada que gana su dama. ¿Qué haces?",
       "options": [
-        "Primero compruebo si ganar la dama también para el mate (con jaque, por ejemplo). Si no, defiendo.",
-        "Gano la dama: siempre es lo más importante.",
-        "Ofrezco tablas."
+        "Compruebo si ganar la dama para también el mate; si no, defiendo.",
+        "Gano la dama: con tanta ventaja, el mate ya no importa.",
+        "Ofrezco tablas: con la amenaza de mate encima no se puede hacer nada más."
       ],
       "answer": 0,
       "explanation": "El mate decide la partida; la dama no. Una captura que no para la amenaza solo vale si es con jaque o si deja al rival sin tiempo.",
-      "why": ["", "El mate acaba la partida: la dama no.", "Ofrecer tablas no para el mate."]
+      "why": ["", "Si te dan mate, la dama de más no sirve de nada.", "Aún hay defensas: primero hay que buscarlas."],
+      "objective": 0
     }
   ]
 }

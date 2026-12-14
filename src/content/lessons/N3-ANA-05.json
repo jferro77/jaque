@@ -19,37 +19,54 @@
       "type": "quiz",
       "text": "¿Por qué los errores propios son mejores ejercicios que los puzzles al azar?",
       "options": [
-        "Porque son más bonitos.",
-        "Porque salen de tus aperturas y tus hábitos: son justo los patrones que no ves en tus partidas.",
-        "Porque son más fáciles."
+        "Porque son más fáciles: ya conoces la posición y recuerdas la solución.",
+        "Porque salen de tus aperturas y tus hábitos: son los patrones que no ves.",
+        "Porque los puzzles al azar tienen soluciones raras que nunca salen en partidas."
       ],
       "answer": 1,
       "explanation": "Un puzzle al azar entrena un patrón cualquiera; tu error entrena el patrón que te está costando puntos.",
-      "why": ["La belleza no es el motivo: lo es que son tuyos.", "", "No tienen por qué ser fáciles; lo importante es de dónde salen."]
+      "why": ["Si recuerdas la solución no aprendes nada; su valor es que salen de tus hábitos.", "", "Los puzzles salen de partidas reales; el problema es que no están elegidos según tus fallos."],
+      "objective": 0
     },
     {
       "type": "quiz",
       "text": "Al repasar una tarjeta de error la resuelves bien a la primera y muy rápido. ¿Qué pasará con ella?",
       "options": [
-        "El sistema de repetición espaciada la volverá a mostrar dentro de más tiempo.",
-        "Desaparece para siempre.",
-        "Se repetirá mañana igual."
+        "Volverá a salir, pero dentro de más tiempo que la última vez.",
+        "Desaparece del mazo para siempre, porque ya has demostrado que la sabes.",
+        "Saldrá otra vez mañana, como todas las tarjetas del mazo."
       ],
       "answer": 0,
       "explanation": "Con FSRS, cada acierto aleja la siguiente revisión y cada fallo la acerca. Repasas más lo que más te cuesta.",
-      "why": ["", "No desaparece: vuelve, solo que más tarde.", "Con un acierto rápido el repaso se aleja, no se repite igual."]
+      "why": ["", "No desaparece: la repetición espaciada la vuelve a mostrar, cada vez más tarde.", "Si la resolviste bien y rápido, el intervalo crece: no vuelve mañana."],
+      "objective": 2
     },
     {
       "type": "quiz",
       "text": "¿Qué etiqueta pondrías a un error en el que no viste que el rival podía dar mate en la primera fila porque tu rey no tenía casillas de escape?",
       "options": [
-        "Horquilla.",
-        "Final de torres.",
+        "Horquilla (fork), porque la pieza atacaba dos cosas a la vez.",
+        "Rey expuesto (exposedKing), porque el rey estaba sin defensa.",
         "Mate del pasillo (backRankMate)."
       ],
       "answer": 2,
       "explanation": "Usar los mismos nombres que los temas de puzzles de Lichess permite entrenar después ese tema concreto en la app.",
-      "why": ["En una horquilla una pieza ataca dos cosas: aquí el problema era el rey.", "No hace falta que sea un final: el patrón aparece con muchas piezas.", ""]
+      "why": ["No hubo ataque doble: el mate llegó por la primera fila.", "El rey estaba resguardado tras sus peones; justo eso lo encerró: es un mate del pasillo.", ""],
+      "objective": 1
+    },
+    {
+      "type": "quiz",
+      "fen": "4r1k1/5ppp/1q6/8/8/8/PPQ2PPP/6K1 b - - 0 1",
+      "text": "Un momento de una partida tuya, con negras. Antes de etiquetarlo, resuélvelo: ¿qué jugada ganaba?",
+      "options": [
+        "…Dxf2+: entras con jaque y ganas un peón del enroque.",
+        "…Te1#: mate del pasillo, y esa es su etiqueta.",
+        "…h6: das aire a tu rey antes de pensar en atacar."
+      ],
+      "answer": 1,
+      "explanation": "…Te1#: el rey blanco no tiene casillas porque sus propios peones de f2, g2 y h2 se las quitan. Etiqueta: mate del pasillo (backRankMate).",
+      "why": ["La dama de c2 defiende f2 por la segunda fila: tras Dxf2 pierdes la dama.", "", "Prudente, pero dejas escapar un mate en una: …Te1#."],
+      "objective": 1
     }
   ]
 }

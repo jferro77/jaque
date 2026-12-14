@@ -24,7 +24,8 @@
       "solution": ["Qxc8+", "Rxc8", "Rxc8+"],
       "hint": "Empieza cambiando la dama por la torre de c8.",
       "success": "¡Rayos X! Dxc8+ Txc8 Txc8+: la torre de c1 actuaba «a través» de la c7. Has ganado dos torres por la dama y además das jaque.",
-      "failure": "Dxc8+ Txc8 Txc8+: tras el cambio, tu torre de c1 llega hasta c8."
+      "failure": "Dxc8+ Txc8 Txc8+: tras el cambio, tu torre de c1 llega hasta c8.",
+      "objective": 2
     },
     {
       "type": "guess",
@@ -33,19 +34,21 @@
       "solution": ["Qxf8+", "Rxf8", "Rxf8#"],
       "hint": "La dama se entrega en f8.",
       "success": "¡Mate! Dxf8+ Txf8 Txf8#: la torre de f1 atraviesa la columna y remata en la última fila.",
-      "failure": "Dxf8+! Txf8 Txf8#."
+      "failure": "Dxf8+! Txf8 Txf8#.",
+      "objective": 2
     },
     {
       "type": "quiz",
       "text": "Tus torres están dobladas en la columna d (d1 y d2) y una torre rival en d8 está defendida por otra en d7. ¿Cuántos atacantes tienes sobre d7?",
       "options": [
-        "Ninguno.",
-        "Dos: la de d2 directamente y la de d1 por rayos X, detrás de ella.",
-        "Uno: la de d1 está tapada."
+        "Uno solo: la de d1 no cuenta porque está tapada.",
+        "Dos: la de d2 directamente y la de d1 por rayos X.",
+        "Tres, contando también la torre rival de d8 que está detrás."
       ],
       "answer": 1,
       "explanation": "Al contar atacantes, las piezas alineadas detrás también cuentan: en cuanto la primera captura, la segunda entra en acción.",
-      "why": ["La torre de d2 ve d7 directamente.", "", "Cuando la de d2 captura, la de d1 entra: también cuenta."]
+      "why": ["Cuenta por rayos X: si la de d2 captura, la de d1 la respalda.", "", "La torre rival no es atacante tuya: defiende d7."],
+      "objective": 1
     }
   ]
 }

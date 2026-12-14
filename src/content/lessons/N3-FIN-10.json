@@ -35,31 +35,48 @@
       "exact": true,
       "hint": "Primero el peón, luego la torre a la columna a.",
       "success": "¡Bien! a5 y Ta1: la torre empuja desde atrás y la negra queda atada a a8. Mientras tanto, tu rey podrá ir a por los peones del flanco de rey.",
-      "failure": "a5 y Ta1: torre detrás del pasado."
+      "failure": "a5 y Ta1: torre detrás del pasado.",
+      "objective": 1
     },
     {
       "type": "quiz",
       "text": "Capablanca, en su famosa partida contra Tartakower (Nueva York, 1924), entregó peones para meter la torre en la séptima y activar el rey. ¿Qué principio ilustra?",
       "options": [
-        "En los finales de torres, la actividad de las piezas vale a menudo más que un peón.",
-        "Que conviene cambiar torres cuanto antes.",
-        "Que el rey debe quedarse en la primera fila."
+        "En los finales de torres, la actividad vale a menudo más que un peón.",
+        "Que conviene cambiar torres en cuanto se tiene más espacio.",
+        "Que el rey debe quedarse en la primera fila hasta el final."
       ],
       "answer": 0,
       "explanation": "Una torre activa ata a las piezas rivales y amenaza peones; una pasiva solo defiende. Muchos finales de torres se ganan o se salvan por la actividad, no por el material.",
-      "why": ["", "Capablanca buscó actividad, no cambios.", "Al contrario: activó el rey."]
+      "why": ["", "Capablanca no cambió torres: activó la suya en la séptima.", "Al contrario: activó el rey además de la torre."],
+      "objective": 0
     },
     {
       "type": "quiz",
       "text": "El rival tiene un pasado en la columna d. ¿Dónde pones tu torre?",
       "options": [
-        "En la séptima fila, ignorando el peón.",
-        "Detrás del peón: si el peón negro baja hacia d1, tu torre va a d8. Cuanto más avance, más espacio tendrá tu torre.",
-        "Justo delante del peón, siempre."
+        "En la séptima fila, atacando peones e ignorando el pasado.",
+        "Detrás del peón: cuanto más avance, más espacio tiene tu torre.",
+        "Justo delante del peón, para frenarlo en su camino."
       ],
       "answer": 1,
       "explanation": "Detrás del pasado rival, tu torre lo frena y a la vez gana actividad a medida que avanza. Delante, la torre se vuelve pasiva y el rey rival puede apoyarse en ella.",
-      "why": ["Ignorar el pasado le deja avanzar demasiado.", "", "Delante del peón la torre se vuelve pasiva."]
+      "why": ["Ignorar un pasado es peligroso: puede coronar mientras comes peones.", "", "Delante lo frena, pero la torre queda pasiva y cada avance le quita sitio."],
+      "objective": 2
+    },
+    {
+      "type": "quiz",
+      "fen": "6k1/R4pp1/7p/8/8/3p3P/1r3PP1/6K1 w - - 0 1",
+      "text": "Juegas con blancas. El peón negro de d3 está pasado y su torre lo apoya desde b2. ¿Dónde va tu torre?",
+      "options": [
+        "Ta3: ataca el peón de lado y lo gana enseguida.",
+        "Td7: detrás del peón, desde donde lo frena sin quedar pasiva.",
+        "Rf1: acercas el rey para bloquear el peón en d1."
+      ],
+      "answer": 1,
+      "explanation": "Td7: desde detrás, cada avance del peón le da más espacio a tu torre, y la primera fila sigue cubierta.",
+      "why": ["Llega tarde: …Tb1+ y …d2 dejan el peón a punto de coronar; el motor la da perdida.", "", "Deja la primera fila sin salida: …Tb1# es mate."],
+      "objective": 2
     }
   ]
 }

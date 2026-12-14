@@ -23,7 +23,8 @@
       "solution": ["Qxf7+", "Kh8", "Qf8+", "Rxf8", "Rxf8#"],
       "hint": "Empieza por la captura con jaque en f7.",
       "success": "¡Bien! Dxf7+ Rh8 Df8+! Txf8 Txf8#: mate del pasillo.",
-      "failure": "Dxf7+ Rh8 Df8+ Txf8 Txf8#."
+      "failure": "Dxf7+ Rh8 Df8+ Txf8 Txf8#.",
+      "objective": 0
     },
     {
       "type": "guess",
@@ -32,7 +33,8 @@
       "solution": ["Ne7+", "Kh8", "Rxh7+", "Kxh7", "Qh5#"],
       "hint": "Un jaque de caballo deja al rey sin g8 ni g6.",
       "success": "¡Mate de Anastasia! Ce7+ Rh8 Txh7+ Rxh7 Dh5#.",
-      "failure": "Ce7+ Rh8 Txh7+! Rxh7 Dh5#."
+      "failure": "Ce7+ Rh8 Txh7+! Rxh7 Dh5#.",
+      "objective": 1
     },
     {
       "type": "guess",
@@ -41,7 +43,8 @@
       "solution": ["Ra1+", "Ra2", "Rb3+", "Kxa4", "Rxa2#"],
       "hint": "Empieza con un jaque de la torre de g1 por la primera fila.",
       "success": "¡Bien! Ta1+ Ta2 (forzado) Tb3+ Rxa4 Txa2#.",
-      "failure": "Ta1+ Ta2 Tb3+ Rxa4 Txa2#."
+      "failure": "Ta1+ Ta2 Tb3+ Rxa4 Txa2#.",
+      "objective": 2
     }
   ]
 }

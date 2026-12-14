@@ -26,7 +26,8 @@
       "hint": "El peón de la columna c.",
       "success": "¡Bien! …c5 golpea d4, la base. El negro seguirá con …Cc6 y …Db6 para sumar presión.",
       "failure": "…c5: ataca d4, el peón de la base, que no tiene protección de peones.",
-      "orientation": "black"
+      "orientation": "black",
+      "objective": 0
     },
     {
       "type": "explain",
@@ -43,19 +44,21 @@
       "hint": "El peón de f.",
       "success": "¡Bien! …f5 ataca e4, base de la cadena d5–e4. Es el plan típico de la India de Rey: ataque en el flanco de rey.",
       "failure": "…f5: golpea e4, la base de la cadena blanca.",
-      "orientation": "black"
+      "orientation": "black",
+      "objective": 1
     },
     {
       "type": "quiz",
       "text": "¿En qué flanco suele atacar cada bando cuando hay cadenas enfrentadas?",
       "options": [
-        "En el centro.",
-        "En el flanco hacia el que apunta su propia cadena (donde tiene más espacio).",
-        "Siempre en el flanco de rey."
+        "En el centro, abriendo líneas para las torres.",
+        "Hacia donde apunta su propia cadena: ahí tiene más espacio.",
+        "Siempre en el flanco de rey, donde están los reyes enrocados."
       ],
       "answer": 1,
       "explanation": "La cadena gana espacio hacia un lado. Ese es el flanco natural para atacar; la ruptura contra la base rival suele ir en ese mismo sentido.",
-      "why": ["Con cadenas enfrentadas el centro está bloqueado.", "", "No siempre: depende de hacia dónde apunte tu cadena."]
+      "why": ["Con cadenas enfrentadas el centro está cerrado: el juego va a los flancos.", "", "Cada bando ataca donde apunta su cadena; para uno de los dos es el flanco de dama."],
+      "objective": 2
     }
   ]
 }

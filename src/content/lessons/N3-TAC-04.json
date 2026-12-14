@@ -32,7 +32,8 @@
       ],
       "hint": "La dama se entrega en h7.",
       "success": "¡El famoso sacrificio! Dxh7+ Rxh7 y empieza una caza del rey por todo el tablero.",
-      "failure": "Dxh7+!! Rxh7: el rey sale a h7 y los caballos y peones lo persiguen hasta el mate."
+      "failure": "Dxh7+!! Rxh7: el rey sale a h7 y los caballos y peones lo persiguen hasta el mate.",
+      "objective": 1
     },
     {
       "type": "demo",
@@ -84,7 +85,8 @@
       ],
       "hint": "Cambia en f8 para que el rey tenga que capturar.",
       "success": "¡Bien! Txf8+ Rxf8 y Df7# (protegida por el caballo de g5).",
-      "failure": "Txf8+ Rxf8 Df7#: el rey, atraído a f8, no tiene salida."
+      "failure": "Txf8+ Rxf8 Df7#: el rey, atraído a f8, no tiene salida.",
+      "objective": 0
     },
     {
       "type": "guess",
@@ -97,7 +99,8 @@
       ],
       "hint": "La torre se ofrece en h8.",
       "success": "¡Imán! Th8+ Rxh8 y Dh7# con el apoyo del alfil de b1.",
-      "failure": "Th8+! Rxh8 Dh7#: el rey, atraído a h8, recibe mate en h7."
+      "failure": "Th8+! Rxh8 Dh7#: el rey, atraído a h8, recibe mate en h7.",
+      "objective": 2
     }
   ]
 }

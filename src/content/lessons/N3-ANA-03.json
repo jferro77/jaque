@@ -19,37 +19,54 @@
       "type": "quiz",
       "text": "Dejaste una pieza colgando en una posición tranquila, sin presión de tiempo. ¿Qué tipo de error es?",
       "options": [
-        "Error de apertura.",
-        "Visión táctica: no hiciste la revisión de seguridad.",
-        "Error de cálculo."
+        "De cálculo: no calculaste bastante lejos las variantes.",
+        "De visión táctica: te saltaste la revisión de seguridad.",
+        "De evaluación: creíste que la pieza estaba bien defendida."
       ],
       "answer": 1,
       "explanation": "No había nada que calcular: simplemente no miraste qué atacaba el rival. Remedio: la rutina de «jaques, capturas y amenazas» en cada jugada.",
-      "why": ["El momento de la partida no explica el fallo: fue no mirar.", "", "No había nada que calcular: bastaba con mirar qué estaba atacado."]
+      "why": ["No hacía falta calcular lejos: la pieza estaba colgando en una sola jugada.", "", "No es un juicio sobre la posición: es no haber mirado qué quedaba atacado."],
+      "objective": 0
     },
     {
       "type": "quiz",
       "text": "Calculaste bien una variante de 6 medias jugadas, llegaste a la posición que esperabas, pero resultó que era mala para ti. ¿Qué tipo de error es?",
       "options": [
-        "De evaluación: el cálculo era correcto, pero valoraste mal la posición final.",
-        "De visión táctica.",
-        "De tiempo."
+        "De evaluación: el cálculo era bueno, pero valoraste mal el final.",
+        "De visión táctica: se te escapó una jugada del rival en la variante.",
+        "De cálculo: deberías haber calculado dos o tres jugadas más."
       ],
       "answer": 0,
       "explanation": "Mejorar la evaluación pasa por estudiar estructuras, desequilibrios y finales: saber qué posiciones son buenas.",
-      "why": ["", "La táctica la viste y la calculaste bien: el fallo vino al final.", "No había presión de reloj en el enunciado: el problema fue otro."]
+      "why": ["", "Llegaste a la posición que esperabas: no se te escapó ninguna jugada.", "El cálculo fue correcto hasta el final; el fallo fue juzgar la posición a la que llegaste."],
+      "objective": 0
     },
     {
       "type": "quiz",
       "text": "En tus últimas diez partidas, la mitad de los errores graves fueron con menos de un minuto en el reloj. ¿Qué entrenas primero?",
       "options": [
-        "La gestión del tiempo: jugar más rápido las jugadas fáciles y reservar tiempo para los momentos críticos.",
-        "Más táctica.",
-        "Otra apertura."
+        "La gestión del reloj: jugar rápido lo fácil y guardar tiempo para lo crítico.",
+        "Más táctica, porque con poco tiempo en el reloj solo se ven las jugadas más sencillas.",
+        "Partidas de bala, para acostumbrarte a jugar bien con poco tiempo."
       ],
       "answer": 0,
       "explanation": "Si la causa es el reloj, más puzzles no lo arreglarán. El informe «en qué fallas» de la app te muestra cuántos errores cometes en apuros de tiempo.",
-      "why": ["", "Si fallas por el reloj, más táctica no lo arregla.", "La apertura no tiene que ver con quedarte sin tiempo."]
+      "why": ["", "El patrón es el reloj: con más tiempo esos errores no aparecerían.", "La bala refuerza la prisa; lo que falla es cómo repartes el tiempo en partidas lentas."],
+      "objective": 2
+    },
+    {
+      "type": "quiz",
+      "fen": "rn1qkbnr/ppp2p1p/3p2p1/4p3/2B1P1b1/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 0 5",
+      "text": "Las negras acaban de jugar 4…g6?: un error de visión táctica, porque no revisaron qué quedaba sin defender. Juegas con blancas: ¿qué jugada lo castiga?",
+      "options": [
+        "5.h3: preguntas al alfil de g4 antes de decidir nada.",
+        "5.d3: refuerzas e4 y terminas el desarrollo con calma.",
+        "5.Cxe5: el alfil de g4 se queda sin defensa."
+      ],
+      "answer": 2,
+      "explanation": "5.Cxe5! ataca el alfil de g4 y f7. Si 5…Axd1??, 6.Axf7+ Re7 7.Cd5# (el mate de Légal); si 5…dxe5, 6.Dxg4 y el blanco gana un peón.",
+      "why": ["Es útil, pero deja pasar la táctica: 5.Cxe5 ganaba material enseguida.", "Sólido pero pasivo: no aprovecha que el alfil de g4 está sin defender.", ""],
+      "objective": 1
     }
   ]
 }

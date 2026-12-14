@@ -24,31 +24,44 @@
       "solution": ["Nd3+", "Kxe4", "Nxf2+", "Kf3", "Nd1"],
       "hint": "Un jaque de caballo que, además, vigila la casilla de coronación.",
       "success": "¡Salvado! Cd3+ ataca al rey y controla c1... Tras Rxe4, Cxf2+ se come la torre con jaque y Cd1 frena el peón. Recursos forzantes del defensor.",
-      "failure": "Cd3+! Rxe4 Cxf2+ Rf3 Cd1: el caballo gana la torre con jaque y vuelve a tiempo."
+      "failure": "Cd3+! Rxe4 Cxf2+ Rf3 Cd1: el caballo gana la torre con jaque y vuelve a tiempo.",
+      "objective": 2
+    },
+    {
+      "type": "guess",
+      "fen": "5rk1/1Q3Rpp/1p6/4P3/3P4/4P3/r5PP/6K1 b - - 0 25",
+      "text": "Juegas con negras. Si tomas ya en f7, la dama de b7 recupera. Antes de capturar, busca una jugada intermedia.",
+      "solution": ["Ra1+", "Kf2", "Rxf7+"],
+      "hint": "Un jaque en la primera fila.",
+      "success": "¡Eso es! …Ta1+ echa al rey a f2 y ahora …Txf7 llega con jaque: si la dama recaptura, tu rey la toma.",
+      "failure": "…Ta1+! Rf2 …Txf7+: la jugada intermedia cambia el resultado y quedas con una torre de más.",
+      "objective": 1
     },
     {
       "type": "quiz",
       "text": "Has encontrado un sacrificio que da mate si el rival captura. ¿Qué te falta comprobar?",
       "options": [
-        "Si el sacrificio es bonito.",
-        "Qué pasa si NO captura: si puede rechazar el sacrificio, dar un jaque intermedio o contraatacar.",
-        "Nada más: si captura, gano."
+        "Cuántos puntos de material entregas exactamente en el sacrificio.",
+        "Qué pasa si NO captura: jaque intermedio, contraataque o rechazo.",
+        "Nada más: si hay mate cuando captura, el sacrificio es correcto."
       ],
       "answer": 1,
       "explanation": "El defensor elige su respuesta. Revisa capturas, rechazos y jugadas intermedias antes de entregar material.",
-      "why": ["Bonito o no, el rival puede no aceptarlo.", "", "El rival no está obligado a capturar."]
+      "why": ["Si hay mate, el material da igual; lo que falta es ver qué pasa si no captura.", "", "El rival no está obligado a capturar: busca su mejor respuesta, no la que te conviene."],
+      "objective": 0
     },
     {
       "type": "quiz",
       "text": "¿Qué es una jugada intermedia?",
       "options": [
-        "Una jugada forzante (jaque, captura o amenaza) que se intercala antes de la respuesta esperada y cambia el resultado.",
-        "Una jugada de desarrollo en la apertura.",
-        "Una jugada que no hace nada."
+        "Una jugada forzante intercalada antes de la respuesta esperada.",
+        "Una jugada de espera que no cambia nada, para pasar el turno.",
+        "Un cambio de piezas a mitad de una combinación, para simplificar."
       ],
       "answer": 0,
       "explanation": "Es el recurso favorito del defensor: en lugar de recapturar, da un jaque o ataca algo más valioso, y luego recaptura en mejores condiciones.",
-      "why": ["", "No tiene que ver con el desarrollo: es una jugada que interrumpe una secuencia.", "Al contrario: es una jugada muy forzante."]
+      "why": ["", "Eso es una jugada de espera; la intermedia es forzante y cambia el resultado.", "Puede ser una captura, pero lo que la define es que es forzante y se intercala."],
+      "objective": 1
     }
   ]
 }

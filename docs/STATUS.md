@@ -1094,3 +1094,18 @@ No comprobado en el navegador: el estado ámbar «Por repasar» (ninguna lecció
 - Validación: `--level=4 --strict-rules` con Stockfish: 57/57, A-01 0 · A-04 0, sin avisos de motor. Tests 218/218,
   lint 0. Las respuestas siguen sin barajarse en la interfaz: en N4 la correcta es la opción 0 en 47/109. No revisado
   en el navegador.
+
+## Auditoría 14-12 · Fase 2 · N3 (contenido) (2026-12-14)
+- **A-01**: reescritos los distractores de 94 quiz de N3 (los 93 avisados y uno más): errores típicos con la misma
+  forma y largo, varias correctas acortadas y `why` a juego. La correcta es la más larga en 29/106 (27 %, antes 97 %).
+- **A-04**: las 18 lecciones avisadas tienen ya práctica suficiente. 7 ejercicios `guess` nuevos validados por el motor
+  (ANA-02 …d5 en la Dos Caballos; CAL-03, CAL-05, FIN-02 y FIN-04 con puzzles CC0 de Lichess; MED-04 Cg3; MED-06 a4),
+  9 quiz «elige la jugada / el plan» con `fen` y `why` (ANA-01, ANA-03, ANA-04, ANA-05, EST-04, EST-06, EST-07, EST-08,
+  FIN-10) y `fen` en 2 quiz que ya hablaban de una posición (FIN-06 p.3, MED-05 p.3). Las jugadas de las opciones de
+  los quiz nuevos se comprobaron con Stockfish a mano (el validador no evalúa quiz).
+- **M-10**: N3 no tenía referencias a niveles anteriores; nada que cambiar.
+- **M-04**: `objective` en todos los `guess`/`quiz` de N3. Objetivos sin ejercicio (quedan neutros), 15: p. ej.
+  N3-APE-01 «valorar desarrollo frente a material», N3-FIN-02 «triangulación», N3-MED-05 «alfil a f5 antes de …e6».
+- Validación: `--level=3 --strict-rules` con Stockfish: 52/52, A-01 0 · A-04 0. Quedan 2 avisos de motor en guess
+  nuevos de plan (MED-04 p.3: Ae3 ≈ Cg3; MED-06 p.3: h3 ≈ a4); el enunciado dice qué pieza o peón mover. Tests
+  218/218, lint 0. No revisado en el navegador.

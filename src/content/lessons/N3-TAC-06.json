@@ -24,7 +24,8 @@
       "solution": ["Qg8+", "Rxg8", "fxg8=Q#"],
       "hint": "Ofrece la dama en la casilla de coronación.",
       "success": "¡Perfecto! Dg8+ obliga a Txg8 y fxg8=D es mate: el peón corona capturando.",
-      "failure": "Dg8+! Txg8 fxg8=D#: la dama se sacrifica para que el peón corone con mate."
+      "failure": "Dg8+! Txg8 fxg8=D#: la dama se sacrifica para que el peón corone con mate.",
+      "objective": 0
     },
     {
       "type": "guess",
@@ -33,20 +34,22 @@
       "solution": ["Rf3+", "Rxf3", "e1=Q"],
       "hint": "Un jaque que la torre blanca tiene que capturar.",
       "success": "¡Bien! Tf3+ obliga a Txf3 (si el rey se mueve, Txe3) y el peón corona.",
-      "failure": "Tf3+: la torre blanca deja la columna e para capturar y el peón corona."
+      "failure": "Tf3+: la torre blanca deja la columna e para capturar y el peón corona.",
+      "objective": 1
     },
     {
       "type": "quiz",
       "fen": "6k1/1R3ppp/8/8/8/8/5PPP/1r4K1 w - - 0 1",
       "text": "¿Por qué se dice que una torre en la séptima fila es tan fuerte?",
       "options": [
-        "Porque desde ahí puede coronar.",
-        "Porque protege a su propio rey.",
-        "Ataca los peones que aún no se han movido y encierra al rey rival en la última fila."
+        "Porque desde la séptima la torre puede coronar como un peón.",
+        "Porque desde ahí protege a su propio rey de los jaques de la dama rival.",
+        "Ataca los peones sin mover y encierra al rey en la última fila."
       ],
       "answer": 2,
       "explanation": "Desde la séptima la torre ataca peones que solo pueden defenderse con piezas y corta al rey. Con un peón pasado avanzado, además, apoya su coronación.",
-      "why": ["La torre no corona: eso lo hacen los peones.", "En séptima la torre ataca; tu rey queda lejos.", ""]
+      "why": ["Las torres no coronan.", "Lejos de su rey, la torre en séptima ataca; no defiende.", ""],
+      "objective": 2
     }
   ]
 }

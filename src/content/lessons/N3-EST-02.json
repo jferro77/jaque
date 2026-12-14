@@ -21,37 +21,40 @@
       "fen": "rnbq1rk1/1p2bppp/p2p1n2/4p3/4P3/1NN5/PPP1BPPP/R1BQ1RK1 w - - 4 9",
       "text": "¿Qué plan encaja con el puesto avanzado de d5?",
       "options": [
-        "Cambiar el caballo de f6 (por ejemplo con Ag5xf6) y llevar un caballo a d5.",
-        "Jugar c4–c5 para abrir la columna c.",
-        "Avanzar e4–e5 cuanto antes."
+        "Cambiar el caballo de f6 (Ag5xf6) y llevar un caballo a d5.",
+        "Jugar c4 y c5 para abrir la columna c contra el rey negro.",
+        "Avanzar e4–e5 cuanto antes para ganar espacio en el centro."
       ],
       "answer": 0,
       "explanation": "Primero se eliminan los defensores de la casilla, luego se ocupa con un caballo. Avanzar e5 regalaría la casilla d5 y abriría el juego del negro.",
-      "why": ["", "c4–c5 no ayuda a ocupar d5: el puesto pide otra cosa.", "e5 regala d5 al negro y le abre el juego."]
+      "why": ["", "Abre líneas en un flanco sin objetivo y no aprovecha d5.", "e5 deja que el negro cambie peones y la casilla d5 deja de ser un puesto avanzado."],
+      "objective": 2
     },
     {
       "type": "quiz",
       "text": "¿Por qué el caballo es la pieza ideal para un puesto avanzado?",
       "options": [
-        "Porque las torres no pueden ocupar casillas centrales.",
-        "Porque necesita casillas cercanas al enemigo para ser útil y desde un puesto fijo controla muchas casillas importantes sin poder ser expulsado.",
-        "Porque es la pieza que más vale."
+        "Porque desde un puesto avanzado el caballo da más jaques.",
+        "Necesita estar cerca del enemigo, y desde una casilla fija nadie lo echa.",
+        "Porque el caballo vale más que el alfil en cualquier posición."
       ],
       "answer": 1,
       "explanation": "Un alfil o una torre trabajan bien desde lejos; el caballo, en cambio, rinde al máximo cuando está anclado cerca del campo rival.",
-      "why": ["Las torres pueden ocupar cualquier casilla.", "", "El caballo vale lo mismo que un alfil."]
+      "why": ["Los jaques no son la razón: lo importante es que controla casillas sin que lo echen.", "", "Valen parecido; lo que importa es que el caballo necesita casillas cercanas y fijas."],
+      "objective": 1
     },
     {
       "type": "quiz",
       "text": "Una casilla del campo rival está protegida por tu peón, pero el rival aún puede atacarla con un peón dentro de dos jugadas. ¿Es ya un puesto avanzado?",
       "options": [
-        "Solo si hay un caballo encima.",
-        "No del todo: si un peón rival puede echar a tu pieza, el puesto es provisional.",
-        "Sí, siempre que tu peón la proteja."
+        "Sí, en cuanto pongas un caballo en ella, aunque luego lo echen.",
+        "No del todo: si un peón rival puede echarte, es provisional.",
+        "Sí: basta con que tu propio peón la proteja desde atrás."
       ],
       "answer": 1,
       "explanation": "La condición clave es que ningún peón rival pueda atacarla. Si puede, la pieza será expulsada (aunque a veces ese avance crea otras debilidades).",
-      "why": ["Que haya un caballo encima no cambia que pueda ser echado.", "", "La protección de tu peón no basta si un peón rival puede atacarla."]
+      "why": ["Si un peón puede echar al caballo, la casilla no es un puesto avanzado estable.", "", "Además de protegida, la casilla no debe poder ser atacada por peones rivales."],
+      "objective": 0
     }
   ]
 }

@@ -86,7 +86,8 @@
    ],
    "text": "El negro jugó 5…Cgf6??. Con blancas, ¿cómo terminas?",
    "success": "6.Cd6#: el peón de e7 no puede capturar porque está clavado y el rey no tiene casillas.",
-   "hint": "El peón de e7 está clavado por la dama."
+   "hint": "El peón de e7 está clavado por la dama.",
+   "objective": 2
   },
   {
    "type": "quiz",
@@ -101,7 +102,8 @@
    "answer": 0,
    "explanation": "…c5 ataca d4, el peón que da espacio al blanco. Con …e6 y …c5 el negro iguala en el centro.",
    "why": ["", "…g5 no ataca el centro, que es donde el blanco tiene el espacio.", "…f5 deja débil e5 y no ataca d4.", "…b5 no presiona el centro blanco y debilita tu flanco de dama."],
-   "orientation": "black"
+   "orientation": "black",
+   "objective": 0
   }
  ]
 }

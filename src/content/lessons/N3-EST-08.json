@@ -20,37 +20,54 @@
       "type": "quiz",
       "text": "Tienes la pareja de alfiles en una posición todavía cerrada. ¿Qué plan general sigues?",
       "options": [
-        "Preparar rupturas de peón que abran diagonales y cambien peones.",
-        "Cerrar aún más la posición avanzando peones.",
-        "Cambiar uno de los alfiles cuanto antes."
+        "Preparar rupturas de peón que abran diagonales.",
+        "Avanzar peones para cerrar aún más el centro.",
+        "Cambiar uno de los alfiles por un caballo pronto."
       ],
       "answer": 0,
       "explanation": "Los alfiles necesitan líneas abiertas. Cada cambio de peones les da más alcance.",
-      "why": ["", "Cerrar la posición encierra tus propios alfiles.", "Cambiar un alfil tira justo la ventaja que tienes."]
+      "why": ["", "Cerrar la posición es lo que quiere el bando de los caballos.", "Cambiar un alfil regala la ventaja de la pareja."],
+      "objective": 1
     },
     {
       "type": "quiz",
       "text": "El rival tiene los dos alfiles y tú dos caballos. ¿Qué te conviene?",
       "options": [
-        "Cambiar tus caballos por sus peones.",
-        "Mantener la posición cerrada y fijar casillas para tus caballos, o cambiar uno de sus alfiles.",
-        "Abrir la posición para que todos jueguen."
+        "Abrir el centro para que tus caballos encuentren casillas.",
+        "Cerrar la posición y fijar casillas, o cambiar uno de sus alfiles.",
+        "Cambiar tus caballos por peones para romper su estructura."
       ],
       "answer": 1,
       "explanation": "En posiciones cerradas los caballos saltan por encima de los peones y los alfiles chocan contra ellos. Si consigues cambiar un alfil, la ventaja desaparece.",
-      "why": ["Dar caballos por peones te deja con mucho menos material.", "", "Abrir la posición favorece a los alfiles."]
+      "why": ["Abrir la posición favorece a los alfiles, no a los caballos.", "", "Un caballo vale tres peones: entregarlo por uno te deja con menos material."],
+      "objective": 2
     },
     {
       "type": "quiz",
       "text": "¿Por qué la pareja de alfiles se considera una ventaja «duradera»?",
       "options": [
-        "Porque los alfiles no pueden ser capturados.",
-        "Porque siempre da ataque al rey.",
-        "Porque no desaparece con el tiempo: suele crecer al simplificarse la posición y llegar al final."
+        "Porque los alfiles son difíciles de atacar con peones y con caballos.",
+        "Porque en el medio juego siempre dan ataque al rey.",
+        "No desaparece: suele crecer al simplificarse la posición."
       ],
       "answer": 2,
       "explanation": "A diferencia de una ventaja de desarrollo, la pareja de alfiles sigue ahí jugada tras jugada. En los finales abiertos es especialmente fuerte.",
-      "why": ["Los alfiles se capturan como cualquier otra pieza.", "No siempre da ataque: su fuerza se nota sobre todo en el final.", ""]
+      "why": ["Se pueden atacar como cualquier pieza; lo duradero es que su ventaja no se va.", "No siempre dan ataque; su ventaja es que dura hasta el final.", ""],
+      "objective": 0
+    },
+    {
+      "type": "quiz",
+      "fen": "4k3/pp3ppp/2n1pn2/8/8/2B1PB2/PP3PPP/4K3 w - - 0 1",
+      "text": "Material igualado: dos alfiles contra dos caballos, peones en los dos flancos y posición abierta. ¿Cómo valoras la posición?",
+      "options": [
+        "Igualada: un alfil y un caballo valen lo mismo, unos 3 puntos.",
+        "Mejor el blanco: posición abierta y peones en los dos flancos.",
+        "Mejor el negro: sus caballos ya están en casillas centrales."
+      ],
+      "answer": 1,
+      "explanation": "Con peones en los dos flancos y líneas abiertas, los alfiles barren el tablero. El motor da ventaja clara al blanco.",
+      "why": ["Contando puntos sí, pero en posición abierta la pareja de alfiles es una ventaja real: el motor da ventaja al blanco.", "", "Están bien puestos, pero sin puestos fijos y tardan en cruzar el tablero; los alfiles dominan."],
+      "objective": 0
     }
   ]
 }

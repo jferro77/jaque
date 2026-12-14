@@ -24,7 +24,8 @@
       "solution": ["Qxc6+", "bxc6", "Ba6#"],
       "hint": "Sacrifica la dama en c6 para mover el peón de b7.",
       "success": "¡Boden! Dxc6+ bxc6 Aa6#: los dos alfiles se cruzan (a6–c8 y e5–b8) y el rey no tiene escapatoria.",
-      "failure": "Dxc6+! bxc6 Aa6#."
+      "failure": "Dxc6+! bxc6 Aa6#.",
+      "objective": 2
     },
     {
       "type": "guess",
@@ -33,7 +34,8 @@
       "solution": ["Rd8+", "Ke7", "Re8#"],
       "hint": "Primero un jaque de torre en la última fila.",
       "success": "¡Gancho! Td8+ Re7 Te8#: la torre en e8 la protege el caballo de f6, el caballo lo protege el peón de e5 y el propio peón de f7 tapa la salida.",
-      "failure": "Td8+ Re7 Te8#."
+      "failure": "Td8+ Re7 Te8#.",
+      "objective": 0
     },
     {
       "type": "guess",
@@ -42,19 +44,21 @@
       "solution": ["R1h6+", "Kf5", "Rf7#"],
       "hint": "Empieza con el jaque de la torre de h1 en la sexta fila.",
       "success": "¡Mate! T1h6+ empuja al rey a f5 y Tf7# lo cierra: las torres se reparten la sexta y la séptima filas, y los peones de e5 y g5 le quitan casillas.",
-      "failure": "T1h6+ Rf5 Tf7#."
+      "failure": "T1h6+ Rf5 Tf7#.",
+      "objective": 0
     },
     {
       "type": "quiz",
       "text": "En el MATE DE LAS CHARRETERAS el rey está en el borde con una pieza propia a cada lado (como las hombreras de un uniforme). En la COLA DE MILANO la dama da mate pegada al rey en diagonal. ¿Qué tienen en común todos estos patrones?",
       "options": [
         "Las propias piezas del rey le quitan las casillas de escape.",
-        "Siempre se necesitan dos torres.",
-        "Solo ocurren con el rey enrocado corto."
+        "Hacen falta siempre dos torres, o dama y torre, para el mate.",
+        "Solo ocurren con el rey enrocado corto y sus peones sin mover."
       ],
       "answer": 0,
       "explanation": "En casi todos los mates con nombre el rey está bloqueado por sus propios peones o piezas: al atacante le basta con cubrir pocas casillas.",
-      "why": ["", "Ninguno de estos mates necesita dos torres.", "Aparecen con el rey en muchos sitios."]
+      "why": ["", "Boden se da con dos alfiles y el gancho con torre y caballo.", "El mate de Boden suele darse contra un rey enrocado largo."],
+      "objective": 1
     }
   ]
 }

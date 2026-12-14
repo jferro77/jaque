@@ -99,14 +99,15 @@
    "fen": "r1bqrnk1/pp2bppp/2p2n2/3p2B1/3P4/2NBPN2/PPQ2PPP/R4RK1 w - - 7 11",
    "text": "¿Por qué se llama \"ataque de minorías\"?",
    "options": [
-    "Porque se juega en el flanco de rey",
-    "Porque se sacrifica la dama",
-    "Porque ataca con menos piezas",
-    "Porque dos peones blancos (a y b) avanzan contra tres negros para crear una debilidad"
+    "Porque solo intervienen las piezas menores: caballos y alfiles",
+    "Porque el blanco ataca con menos piezas de las que defienden",
+    "Porque se juega en el flanco donde el blanco tiene menos espacio",
+    "Dos peones (a y b) avanzan contra tres para crear una debilidad"
    ],
    "answer": 3,
    "explanation": "El bando con menos peones en un flanco los avanza para provocar cambios y dejar al rival con peones débiles.",
-   "why": ["El ataque de minorías se juega en el flanco de dama.", "En el ataque de minorías no se sacrifica nada.", "No se trata de piezas: el nombre habla de peones.", ""]
+   "why": ["Los protagonistas son los peones a y b, apoyados por las torres y la dama.", "El nombre no habla de piezas sino de peones: dos contra tres.", "El nombre se refiere a los peones a y b, en minoría frente a a, b y c negros.", ""],
+   "objective": 1
   },
   {
    "type": "quiz",
@@ -114,14 +115,15 @@
    "text": "Con negras, ¿qué contrajuego típico tienes?",
    "options": [
     "Atacar en el flanco de rey con …Ce4, …Cg6 y piezas",
-    "Ganar el peón de a2",
-    "Enrocar largo",
-    "Cambiar damas en la jugada 12"
+    "Ganar el peón de a2 en cuanto la dama blanca se aparte",
+    "Jugar …b5 para frenar en seco los peones blancos",
+    "Cambiar damas pronto para llegar a un final tranquilo"
    ],
    "answer": 0,
    "explanation": "Mientras el blanco juega en el flanco de dama, el negro lleva piezas hacia el rey blanco (…Cf8–g6, …Ce4, …Ad6) o refuerza c6 con …a5 y …b6.",
-   "why": ["", "La torre de a1 defiende a2 y tus piezas están lejos de él.", "Con el rey negro ya enrocado corto, el enroque largo no es posible.", "Cambiar damas sin más no crea contrajuego."],
-   "orientation": "black"
+   "why": ["", "No es un plan: el peón de a2 se defiende fácil y el blanco sigue con b4–b5.", "…b5 frena el avance, pero deja un agujero en c5 y el peón de c6 retrasado.", "En el final, el peón débil de c6 o d5 pesa todavía más."],
+   "orientation": "black",
+   "objective": 2
   }
  ]
 }

@@ -34,21 +34,23 @@
       "hint": "La dama busca la primera fila.",
       "success": "¡Bien! De3+ Rb1 Dg1+ Ae1 Dxe1#. Fotografía la posición final: el rey en b1 está encerrado por sus propios peones de a2, b2 y c2, y tu dama domina toda la primera fila.",
       "failure": "De3+ Rb1 Dg1+ Ae1 Dxe1#.",
-      "orientation": "black"
+      "orientation": "black",
+      "objective": 0
     },
     {
       "type": "quiz",
       "fen": "4q2k/pp4p1/2bp3p/5Q2/5P1P/2B3P1/PPP5/2K5 b - - 0 1",
       "text": "En la posición final de esa variante (dama negra en e1, rey blanco en b1), ¿por qué es mate?",
       "options": [
-        "Porque el alfil de c6 controla a2.",
-        "Porque el rey no puede capturar la dama.",
-        "Los peones blancos de a2, b2 y c2 le quitan las casillas de escape y la dama controla toda la primera fila."
+        "Porque el alfil de c6 controla a2 y la casilla b1 a la vez.",
+        "Porque la dama está protegida y el rey no puede capturarla.",
+        "Sus peones a2, b2 y c2 le tapan la salida y la dama barre la fila."
       ],
       "answer": 2,
       "explanation": "Es un mate del pasillo en la primera fila. Si en tu foto mental hubieras dejado un peón fuera de sitio (por ejemplo, en b3), creerías que es mate y el rey escaparía.",
-      "why": ["a2 está ocupada por un peón blanco: el alfil no hace falta ahí.", "El rey ni siquiera está al lado de la dama: mira sus casillas de escape.", ""],
-      "orientation": "black"
+      "why": ["El alfil de c6 no llega a a2: su diagonal va por b5 y a4.", "El rey de b1 ni siquiera toca e1; el mate es por la fila y las casillas tapadas.", ""],
+      "orientation": "black",
+      "objective": 0
     },
     {
       "type": "guess",
@@ -64,7 +66,8 @@
       "hint": "Primero un jaque en la primera fila.",
       "success": "¡Bien! Db1+ Ae1 Dxe1+ Txe1 Txe1#. Al final quedan tu torre en e1 y tu alfil en c6: ¿quién cubre g2? Exacto, el alfil por la diagonal larga.",
       "failure": "Db1+ Ae1 Dxe1+ Txe1 Txe1#.",
-      "orientation": "black"
+      "orientation": "black",
+      "objective": 2
     }
   ]
 }

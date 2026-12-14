@@ -26,31 +26,35 @@
       "hint": "La casilla h8 es tu refugio.",
       "success": "¡Exacto! Rg7 y después Rh8. Desde la esquina nadie te echa: el alfil es del color equivocado. Tablas.",
       "failure": "Rg7, camino de h8: con el rey en la esquina el final es tablas.",
-      "orientation": "black"
+      "orientation": "black",
+      "objective": 1
     },
     {
       "type": "quiz",
+      "fen": "7k/8/8/7P/8/4B3/8/6K1 w - - 0 1",
       "text": "Mismo final pero con el alfil blanco de casillas OSCURAS. ¿Qué cambia?",
       "options": [
-        "Nada: sigue siendo tablas.",
-        "Gana el negro.",
-        "El alfil controla h8 y puede echar al rey de la esquina: normalmente gana el blanco."
+        "Nada: el rey negro sigue en la esquina y es tablas igual.",
+        "Gana el negro, porque el peón de h acaba cayendo solo.",
+        "El alfil controla h8 y echa al rey: normalmente gana el blanco."
       ],
       "answer": 2,
       "explanation": "Con el alfil del color de la casilla de coronación, el rey defensor no puede quedarse en la esquina y el peón corona.",
-      "why": ["Cambia el color del alfil, y eso es decisivo.", "El negro solo tiene rey: no puede ganar.", ""]
+      "why": ["Con alfil de oscuras, h8 se puede atacar: el rey no aguanta en la esquina.", "El negro no tiene nada con qué ganar: solo le queda el rey.", ""],
+      "objective": 0
     },
     {
       "type": "quiz",
       "text": "Tienes torre y alfil de casillas claras contra torre; te queda un peón de h. ¿Te conviene cambiar torres?",
       "options": [
-        "Nunca se cambian torres en un final.",
-        "Cuidado: si el rey rival llega a h8, el final de alfil y peón de h es tablas.",
-        "Siempre: menos piezas, más fácil ganar."
+        "No: en los finales las torres no se cambian nunca.",
+        "Cuidado: si su rey llega a h8, alfil y peón de h es tablas.",
+        "Sí: con menos piezas sobre el tablero, la ventaja se convierte más fácil."
       ],
       "answer": 1,
       "explanation": "Antes de simplificar, piensa en el final que queda. Con alfil del color equivocado y peón de torre, el cambio puede regalar medio punto.",
-      "why": ["Se pueden cambiar; la pregunta es qué final queda.", "", "No siempre: con alfil del color equivocado puede ser tablas."]
+      "why": ["Las torres se cambian a menudo; aquí el problema es el alfil del color equivocado.", "", "Normalmente sí, pero con alfil de claras y peón de h, cambiar torres puede regalar las tablas."],
+      "objective": 2
     }
   ]
 }

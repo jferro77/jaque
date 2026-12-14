@@ -19,37 +19,54 @@
       "type": "quiz",
       "text": "En tres partidas seguidas te olvidaste de tu jugada 7 en la misma línea. ¿Qué haces?",
       "options": [
-        "Cambiar de apertura.",
-        "Nada: es mala suerte.",
-        "Repasar esa línea en el entrenador de aperturas hasta que salga sola, y entender la idea de la jugada."
+        "Cambiar de apertura por otra con menos teoría que recordar.",
+        "Nada: con más partidas, la jugada acabará saliendo sola.",
+        "Repasarla en el entrenador hasta que salga sola y entender su idea."
       ],
       "answer": 2,
       "explanation": "Un olvido repetido es un hueco de memoria o de comprensión. Entender el porqué de la jugada la fija mucho mejor que repetirla.",
-      "why": ["Cambiar de apertura no arregla el hueco: tendrás otros en la nueva.", "Fallar tres veces en lo mismo no es suerte.", ""]
+      "why": ["El problema es una jugada concreta: cambiar de apertura no lo arregla y te obliga a empezar de cero.", "Llevas tres partidas fallándola: sin repasarla, el olvido se repetirá.", ""],
+      "objective": 1
     },
     {
       "type": "quiz",
       "text": "Un rival juega una jugada rara en la jugada 4 que no está en tu repertorio. Ganas igualmente. ¿Merece la pena prepararla?",
       "options": [
-        "Si aparece a menudo en tu nivel, sí: añade una respuesta sencilla con un plan claro.",
-        "No, porque ganaste.",
-        "Sí: aprende 20 jugadas de teoría contra ella."
+        "Si sale a menudo en tu nivel, sí: una respuesta sencilla con un plan claro.",
+        "No: si ganaste sin prepararla, tu repertorio ya la cubre.",
+        "Sí: aprende a fondo su línea principal, unas veinte jugadas de teoría con sus ideas."
       ],
       "answer": 0,
       "explanation": "Prepara lo que te encuentras de verdad. Para jugadas raras basta una respuesta sana y una idea de plan.",
-      "why": ["", "Ganar no significa que la jugaste bien: puede volver a salir.", "Veinte jugadas de teoría para una jugada rara es demasiado."]
+      "why": ["", "Ganar una vez no significa que la juegues bien; si sale a menudo, merece una respuesta preparada.", "Demasiada teoría para una jugada rara: basta una respuesta sencilla con un plan claro."],
+      "objective": 2
     },
     {
       "type": "quiz",
       "text": "¿Qué te dice el árbol de tu repertorio real con resultados (en «Partidas»)?",
       "options": [
-        "En qué líneas sacas buenos o malos resultados y dónde sueles jugar algo distinto de tu repertorio.",
-        "Qué aperturas juegan los grandes maestros.",
-        "Cuánto tiempo tardas por jugada."
+        "En qué líneas sacas buenos o malos resultados y dónde te sales del repertorio.",
+        "Qué jugadas recomiendan los grandes maestros en cada posición de tus aperturas.",
+        "Cuánto tiempo de reloj gastas de media en cada jugada de la apertura."
       ],
       "answer": 0,
       "explanation": "Una línea con malos resultados repetidos merece estudio: puede que no entiendas el plan del medio juego que sale de ella.",
-      "why": ["", "Ese árbol sale de tus partidas, no de las de los grandes maestros.", "El árbol muestra jugadas y resultados, no tiempos."]
+      "why": ["", "El árbol sale de tus partidas, no de las de los maestros.", "El árbol muestra jugadas y resultados, no el reloj."],
+      "objective": 0
+    },
+    {
+      "type": "quiz",
+      "fen": "r1bqkbnr/pppp1ppp/8/4p3/2BnP3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+      "text": "Tu repertorio con blancas es la Italiana y el rival se desvía con 3…Cd4, que no tenías preparada. ¿Qué respuesta sencilla añades al repertorio?",
+      "options": [
+        "4.Cxe5: el peón de e5 se ha quedado sin defensa.",
+        "4.O-O: sigues desarrollando; el caballo no amenaza nada.",
+        "4.Axf7+: el rey negro pierde el enroque y queda expuesto."
+      ],
+      "answer": 1,
+      "explanation": "4.O-O (o 4.Cxd4) es la respuesta tranquila. La idea de 3…Cd4 es tentarte con 4.Cxe5?, que pierde material tras 4…Dg5.",
+      "why": ["Es la trampa: 4…Dg5! ataca el caballo de e5 y el peón de g2, y el negro gana material.", "", "Entregas el alfil por un peón; aunque recuperes otro con Cxe5+, el motor da ventaja al negro."],
+      "objective": 2
     }
   ]
 }

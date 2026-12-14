@@ -24,7 +24,8 @@
       "solution": ["Bxh7+", "Kxh7", "Ng5+", "Kg8", "Qh5"],
       "hint": "Alfil a h7, caballo a g5, dama a h5.",
       "success": "¡El griego! Axh7+ Rxh7 Cg5+ Rg8 Dh5: amenaza Dh7# y el negro no puede defender h7 a tiempo (…Te8 Dxf7+ y el ataque sigue).",
-      "failure": "Axh7+ Rxh7 Cg5+ Rg8 Dh5: la dama y el caballo amenazan mate en h7."
+      "failure": "Axh7+ Rxh7 Cg5+ Rg8 Dh5: la dama y el caballo amenazan mate en h7.",
+      "objective": 0
     },
     {
       "type": "guess",
@@ -33,19 +34,21 @@
       "solution": ["Bxh7+", "Kxh7", "Ng5+", "Kg8", "Qh5"],
       "hint": "El mismo trío: alfil, caballo, dama.",
       "success": "¡Bien! Axh7+ Rxh7 Cg5+ Rg8 Dh5 y el mate en h7 solo se para con pérdidas.",
-      "failure": "Axh7+ Rxh7 Cg5+ Rg8 Dh5."
+      "failure": "Axh7+ Rxh7 Cg5+ Rg8 Dh5.",
+      "objective": 2
     },
     {
       "type": "quiz",
       "text": "¿Qué detalle suele hacer FALLAR el sacrificio griego?",
       "options": [
-        "Que el blanco tenga la dama en d1.",
-        "Que el negro haya enrocado corto.",
-        "Que el negro tenga un caballo que llegue a f6 o un alfil que pueda tapar en f5, o que el rey pueda escapar por g6–f5 sin peligro."
+        "Que el blanco tenga la dama todavía en d1, lejos de h5.",
+        "Que el negro haya enrocado corto con los peones sin mover.",
+        "Un defensor a tiempo: …Cf6, …Af5 o el rey que escapa por g6–f5."
       ],
       "answer": 2,
       "explanation": "El sacrificio necesita que h7 caiga. Si el negro puede defender h7 con una pieza o su rey escapa hacia el centro, el blanco se queda con una pieza menos.",
-      "why": ["La dama en d1 suele llegar a h5 a tiempo: no es lo que lo hace fallar.", "Que el negro haya enrocado corto es justo la condición del sacrificio.", ""]
+      "why": ["Desde d1 la dama llega a h5 de un salto: es la posición típica del sacrificio.", "Eso es justo lo que permite el sacrificio, no lo que lo hace fallar.", ""],
+      "objective": 1
     }
   ]
 }

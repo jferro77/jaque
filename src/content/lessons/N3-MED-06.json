@@ -25,31 +25,44 @@
       "exact": true,
       "hint": "El peón que tiene detrás la torre de b1.",
       "success": "¡Bien! b4, y pronto b5. Si el negro juega …a6, a4 apoya el avance.",
-      "failure": "b4: el primer paso del ataque de minorías."
+      "failure": "b4: el primer paso del ataque de minorías.",
+      "objective": 1
+    },
+    {
+      "type": "guess",
+      "fen": "r1bqr1k1/1p2bppp/p1p2nn1/3p2B1/1P1P4/2NBPN2/P1Q2PPP/1R3RK1 w - - 0 13",
+      "text": "El negro frenó con …a6. Apoya el avance b5 con otro peón.",
+      "solution": ["a4"],
+      "hint": "El peón de a también participa en el ataque de minorías.",
+      "success": "¡Eso es! a4 prepara b5: si …axb5, axb5 y la columna a se abre para tus torres.",
+      "failure": "a4: con dos peones, b5 llega con apoyo.",
+      "objective": 1
     },
     {
       "type": "quiz",
       "text": "Tras b5 y bxc6 bxc6, ¿qué ha conseguido el blanco?",
       "options": [
-        "Nada: la estructura es simétrica.",
-        "El negro tiene un peón retrasado en c6 en una columna semiabierta, fácil de atacar con torres y dama.",
-        "Ha ganado un peón."
+        "Nada: la estructura vuelve a ser simétrica tras los cambios.",
+        "Un peón retrasado en c6, en columna semiabierta, fácil de atacar.",
+        "Ha ganado un peón, porque el de c6 no se puede defender."
       ],
       "answer": 1,
       "explanation": "El peón de c6 no puede avanzar con facilidad (d5 lo bloquea) y está en la columna c abierta para las torres blancas. Es el objetivo del ataque.",
-      "why": ["No es simétrica: c6 queda retrasado.", "", "El material sigue igualado: la ganancia es de estructura."]
+      "why": ["No es simétrica: el negro queda con un peón retrasado en c6.", "", "El material sigue igual; lo que gana es un objetivo para atacar."],
+      "objective": 2
     },
     {
       "type": "quiz",
       "text": "¿Qué plan suele buscar el negro contra el ataque de minorías?",
       "options": [
-        "Avanzar también sus peones del flanco de dama.",
-        "Cambiar todas las piezas.",
-        "Contraatacar en el flanco de rey (…Ce4, …f5, piezas hacia el rey) o colocar un caballo en c4/e4."
+        "Avanzar también sus peones del flanco de dama para frenarlos.",
+        "Cambiar todas las piezas para llegar pronto a un final.",
+        "Contraatacar en el flanco de rey (…Ce4, …f5) o poner un caballo en c4."
       ],
       "answer": 2,
       "explanation": "Mientras el blanco gasta tiempo en el flanco de dama, el negro busca juego donde tiene más espacio: el flanco de rey y la casilla e4.",
-      "why": ["Así juegas donde el blanco es más fuerte.", "Cambiar todo no responde al plan del blanco.", ""]
+      "why": ["Avanzar sus peones crea más debilidades en ese flanco.", "En el final, el peón débil de c6 pesa todavía más.", ""],
+      "objective": 0
     }
   ]
 }

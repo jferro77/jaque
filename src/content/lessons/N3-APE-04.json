@@ -24,15 +24,16 @@
    "fen": "rn1qkbnr/pp3ppp/2p1p3/3pPb2/3P4/5N2/PPP1BPPP/RNBQK2R b KQkq - 1 5",
    "text": "¿Cuál es la ruptura que pide la estructura?",
    "options": [
-    "…f6 enseguida",
+    "…f6, contra la cabeza de la cadena",
     "…c5, contra la base de la cadena",
-    "…g5",
-    "…b5"
+    "…g5, ganando espacio en el flanco de rey",
+    "…b5, ganando espacio en el flanco de dama"
    ],
    "answer": 1,
    "explanation": "Una cadena de peones se ataca por la base: d4. Con …c5 (y …Cc6, …Db6) el negro presiona ese punto.",
-   "why": ["…f6 ataca la cabeza de la cadena y debilita e6 y tu rey.", "", "…g5 ataca lejos del centro y debilita tu flanco de rey.", "…b5 no toca la cadena de peones blanca."],
-   "orientation": "black"
+   "why": ["Atacar la cabeza tan pronto debilita e6 y tu enroque; primero va …c5 contra la base.", "", "Debilita tu propio enroque y no toca la cadena blanca.", "No ataca la cadena y deja casillas débiles en c5 y c6."],
+   "orientation": "black",
+   "objective": 0
   },
   {
    "type": "explain",
@@ -49,30 +50,32 @@
    "fen": "r1bq1rk1/pp2bppp/2n1p3/3n4/3P4/2NB1N2/PP3PPP/R1BQ1RK1 w - - 4 10",
    "text": "Con negras, ¿qué plan sigues contra el peón aislado?",
    "options": [
-    "Avanzar …e5 cuanto antes",
-    "Enrocar largo",
+    "Avanzar …e5 para abrir el centro cuanto antes",
+    "Presionar d4 con …Db6 y …Td8, sin cambiar nada",
     "Bloquear d5 con una pieza y cambiar piezas menores",
-    "Atacar al rey con peones"
+    "Lanzar los peones del flanco de rey contra el enroque"
    ],
    "answer": 2,
    "explanation": "Una pieza en d5 frena el peón; cada cambio de piezas menores reduce el ataque blanco y acerca un final donde d4 se puede ganar.",
-   "why": ["Abrir el centro favorece al bando más activo, que aquí es el blanco.", "Tu rey ya está enrocado corto.", "", "Avanzar los peones del enroque debilita tu rey sin atacar d4."],
-   "orientation": "black"
+   "why": ["Abrir el centro da vida a las piezas blancas, que es lo que busca el aislado.", "Presionar d4 está bien, pero sin cambios el aislado sigue dando actividad al blanco.", "", "Avanzar los peones de tu enroque te debilita; contra el aislado se juega con cambios."],
+   "orientation": "black",
+   "objective": 2
   },
   {
    "type": "quiz",
    "fen": "r1bqkb1r/pp2pppp/2n2n2/3p4/3P1B2/2PB4/PP3PPP/RN1QK1NR b KQkq - 2 6",
    "text": "En la variante del Cambio, ¿qué ventaja tiene el negro?",
    "options": [
-    "Gana un peón",
-    "Su rey está más seguro siempre",
-    "Ninguna",
+    "Un peón de más, porque el de d4 acaba cayendo",
+    "Un rey más seguro, porque el blanco no puede atacar",
+    "Un alfil mejor: el de c8 sale fuera y el blanco no",
     "Puede hacer él el ataque de minorías (…b5–b4)"
    ],
    "answer": 3,
    "explanation": "Es la Carlsbad con colores invertidos: ahora el negro tiene la minoría en el flanco de dama y puede avanzar …b5–b4.",
-   "why": ["El material está igualado.", "No siempre: depende de la posición, no de la estructura.", "La estructura sí da al negro una idea concreta.", ""],
-   "orientation": "black"
+   "why": ["El material está igualado y d4 está bien protegido por c3.", "Los dos reyes están igual de seguros; la diferencia está en el flanco de dama.", "Los dos bandos tienen alfiles activos; eso no es lo que define la variante.", ""],
+   "orientation": "black",
+   "objective": 1
   }
  ]
 }

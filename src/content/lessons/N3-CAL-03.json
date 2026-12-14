@@ -26,31 +26,44 @@
       "hint": "Txf1+, y después un jaque de caballo que despeja la columna.",
       "success": "¡Forzante tras forzante! Txf1+ Txf1 Ce2+ Rh1 Txf1#. Cada jugada fue jaque: el blanco nunca tuvo tiempo para su ataque.",
       "failure": "Txf1+ Txf1 Ce2+ Rh1 Txf1#: jaques y capturas, en ese orden.",
-      "orientation": "black"
+      "orientation": "black",
+      "objective": 0
+    },
+    {
+      "type": "guess",
+      "fen": "r5r1/pp3p1k/2pp1p1p/4p2q/3nP1N1/3P4/PPPK2Q1/6R1 w - - 0 22",
+      "text": "Juegas con blancas. Tu rey está incómodo, pero antes de defenderte revisa tus jugadas forzantes. Mate en 3.",
+      "solution": ["Nxf6+", "Kh8", "Qxg8+", "Rxg8", "Rxg8#"],
+      "hint": "Empieza por la captura con jaque.",
+      "success": "¡Mate! Cxf6+ deja al rey una sola casilla y Dxg8+ abre la columna g para la torre.",
+      "failure": "Cxf6+ Rh8 Dxg8+ Txg8 Txg8#: dos capturas con jaque y el rival no tiene opciones.",
+      "objective": 0
     },
     {
       "type": "quiz",
       "text": "¿Por qué conviene calcular primero las jugadas forzantes?",
       "options": [
-        "Porque el rival tiene pocas respuestas y el árbol es pequeño y fácil de calcular.",
-        "Porque siempre son las mejores.",
-        "Porque las jugadas tranquilas nunca ganan."
+        "Porque el rival tiene pocas respuestas y el árbol queda pequeño.",
+        "Porque son siempre las mejores jugadas de la posición.",
+        "Porque con jugadas tranquilas no se puede ganar nunca."
       ],
       "answer": 0,
       "explanation": "No siempre son las mejores, pero se calculan rápido. Si una gana, has terminado; si no, has gastado poco tiempo.",
-      "why": ["", "No siempre son las mejores: lo que las hace prácticas es otra cosa.", "Las jugadas tranquilas también pueden ganar."]
+      "why": ["", "No siempre son las mejores; se miran primero porque se calculan rápido.", "Muchas partidas se ganan con jugadas tranquilas; las forzantes solo se calculan antes."],
+      "objective": 2
     },
     {
       "type": "quiz",
       "text": "¿Qué jugadas forzantes del RIVAL debes revisar antes de mover?",
       "options": [
-        "Ninguna: si yo ataco, él no tiene tiempo.",
-        "Solo los jaques a mi rey.",
-        "Sus jaques, capturas y amenazas, sobre todo los que aparecen tras tu jugada."
+        "Ninguna: si yo ataco primero, él no tiene tiempo de nada.",
+        "Solo sus jaques: las capturas y amenazas pueden esperar.",
+        "Sus jaques, capturas y amenazas tras tu jugada."
       ],
       "answer": 2,
       "explanation": "Muchas combinaciones fallan por un jaque intermedio del rival. Haz la revisión de seguridad en las dos direcciones.",
-      "why": ["El rival siempre tiene tiempo para un jaque o una captura.", "Las capturas y amenazas del rival también cambian el cálculo.", ""]
+      "why": ["Si tu jugada no es forzante, el rival siempre tiene tiempo de responder.", "Una captura o una amenaza tras tu jugada puede costarte tanto como un jaque.", ""],
+      "objective": 1
     }
   ]
 }

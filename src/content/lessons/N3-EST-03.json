@@ -22,38 +22,41 @@
       "fen": "rnbqkbnr/ppp2ppp/4p3/3pP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3",
       "text": "¿Qué plan habitual tiene el negro con su alfil malo de c8?",
       "options": [
-        "Sacarlo fuera de la cadena (por ejemplo …b6 y …Aa6) para cambiarlo por el alfil bueno del blanco.",
-        "Dejarlo en c8 toda la partida.",
-        "Cambiar el alfil de f8 cuanto antes."
+        "Sacarlo fuera de la cadena (…b6 y …Aa6) para cambiarlo.",
+        "Dejarlo en c8 defendiendo e6 y b7 durante toda la partida.",
+        "Cambiar el alfil de f8 cuanto antes por un caballo blanco."
       ],
       "answer": 0,
       "explanation": "Si no puedes cambiar la estructura, cambia la pieza: el alfil malo se intercambia por el bueno rival o se activa por fuera de los peones.",
-      "why": ["", "Dejarlo en c8 es jugar casi con una pieza menos.", "El alfil de f8 es el bueno: el problema está en el de c8."],
-      "orientation": "black"
+      "why": ["", "Así se queda malo para siempre; conviene activarlo o cambiarlo.", "El de f8 es el alfil bueno: cambiarlo deja al negro solo con el malo."],
+      "orientation": "black",
+      "objective": 2
     },
     {
       "type": "quiz",
       "text": "Tienes alfil de casillas oscuras. ¿En qué color conviene poner tus peones centrales?",
       "options": [
-        "En casillas oscuras, para protegerlos con el alfil.",
-        "Da igual.",
-        "En casillas claras: así el alfil controla las oscuras y los peones las claras."
+        "En casillas oscuras, para que el alfil pueda protegerlos.",
+        "En el mismo color que los peones rivales, para bloquearlos mejor en el centro.",
+        "En claras: el alfil cubre las oscuras y los peones, las claras."
       ],
       "answer": 2,
       "explanation": "Alfil y peones se reparten el trabajo. Si todo va en el mismo color, las casillas del otro color quedan débiles.",
-      "why": ["Si todo va en oscuras, las casillas claras quedan sin defensa.", "No da igual: alfil y peones deben repartirse los colores.", ""]
+      "why": ["Así el alfil choca con sus peones y las casillas claras quedan sin control.", "El color de los peones rivales no decide esto; lo decide el color de tu alfil.", ""],
+      "objective": 1
     },
     {
       "type": "quiz",
       "text": "En un final, tu alfil es «malo» pero está fuera de la cadena, atacando peones rivales. ¿Es un problema?",
       "options": [
-        "Sí, porque no puede defender sus peones.",
-        "No necesariamente: lo que importa es su actividad. Un alfil malo pero activo puede ser una buena pieza.",
-        "Sí, siempre hay que cambiarlo."
+        "Sí: un alfil malo no puede defender bien a sus propios peones.",
+        "No necesariamente: un alfil malo pero activo puede ser buena pieza.",
+        "Sí: hay que cambiarlo siempre, aunque esté activo y fuera de la cadena."
       ],
       "answer": 1,
       "explanation": "«Malo» describe la relación con la estructura, no su utilidad. Fuera de la cadena, ataca; dentro, sufre.",
-      "why": ["Fuera de la cadena el alfil está activo: puede atacar y defender.", "", "No siempre: lo que cuenta es si la pieza está activa."]
+      "why": ["Lo que importa es su actividad: si ataca peones rivales, cumple su función.", "", "Si está activo fuera de la cadena, no hay motivo para cambiarlo."],
+      "objective": 0
     }
   ]
 }

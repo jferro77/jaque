@@ -20,38 +20,41 @@
       "fen": "r2qkbnr/pp1b1ppp/2n1p3/2ppP3/3P4/2P2N2/PP2BPPP/RNBQK2R b KQkq - 4 6",
       "text": "¿Qué desequilibrio favorece claramente a las negras en esta posición?",
       "options": [
-        "Tienen más material.",
-        "La presión sobre d4, la base de la cadena blanca: el negro puede atacarla con varias piezas.",
-        "Su ventaja de espacio en el flanco de rey."
+        "Más material: el negro tiene un peón de más en el centro.",
+        "La presión sobre d4, base de la cadena blanca, con varias piezas.",
+        "Más espacio en el flanco de rey gracias al peón de e6."
       ],
       "answer": 1,
       "explanation": "El negro tiene menos espacio pero un objetivo concreto: d4. Su plan sale de ese desequilibrio (…Db6, …Cge7–f5, …cxd4).",
-      "why": ["El material está igualado.", "", "El espacio en el flanco de rey es del blanco, gracias a e5."],
-      "orientation": "black"
+      "why": ["El material está igualado.", "", "El espacio en el flanco de rey es del blanco, gracias al peón de e5."],
+      "orientation": "black",
+      "objective": 1
     },
     {
       "type": "quiz",
       "text": "¿Cuál de estos NO es un desequilibrio de la lista?",
       "options": [
-        "El color de las piezas con que juega cada uno.",
-        "Alfil contra caballo.",
-        "Una columna abierta controlada por un bando."
+        "El color con el que juega cada uno.",
+        "Alfil contra caballo, o la pareja de alfiles.",
+        "Una columna abierta que controla solo un bando."
       ],
       "answer": 0,
       "explanation": "Los desequilibrios son diferencias en el tablero: piezas, peones, casillas, espacio, desarrollo, rey. Jugar con blancas o negras no es un rasgo de la posición.",
-      "why": ["", "Alfil contra caballo es una diferencia clara en el tablero.", "Una columna abierta controlada por un bando sí es un desequilibrio."]
+      "why": ["", "Sí lo es: piezas menores distintas.", "Sí lo es: control de líneas."],
+      "objective": 0
     },
     {
       "type": "quiz",
       "text": "Tienes más desarrollo pero el rival tiene la pareja de alfiles. ¿Qué tipo de plan te conviene?",
       "options": [
-        "Actuar rápido (abrir líneas, atacar) antes de que su ventaja duradera, los alfiles, pese más.",
-        "Cerrar la posición y esperar.",
+        "Actuar rápido y abrir líneas antes de que pesen sus alfiles.",
+        "Esperar a terminar del todo el desarrollo y solo entonces decidir un plan.",
         "Cambiar piezas para llegar al final cuanto antes."
       ],
       "answer": 0,
       "explanation": "El desarrollo es una ventaja temporal: se pierde si no se usa. La pareja de alfiles es duradera y crece en el final. Quien tiene la ventaja temporal debe darse prisa.",
-      "why": ["", "Cerrar y esperar da tiempo al rival para que sus alfiles pesen.", "Cambiar hacia el final favorece justo a la pareja de alfiles."]
+      "why": ["", "Ya vas más desarrollado: si esperas, el rival se desarrolla y pesan sus alfiles.", "En el final, la pareja de alfiles suele pesar todavía más."],
+      "objective": 2
     }
   ]
 }

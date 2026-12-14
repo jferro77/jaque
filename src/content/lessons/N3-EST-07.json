@@ -20,37 +20,54 @@
       "type": "quiz",
       "text": "Tienes ventaja de espacio. El rival ofrece cambiar un par de caballos. En general…",
       "options": [
-        "…conviene cambiar: menos piezas, más fácil.",
-        "…da igual.",
-        "…conviene evitar el cambio: con menos piezas, al rival le sobra sitio y su problema desaparece."
+        "…conviene cambiar: con menos piezas es más fácil jugar.",
+        "…da igual: el espacio no depende de cuántas piezas queden en el tablero.",
+        "…conviene evitarlo: con menos piezas al rival le sobra sitio."
       ],
       "answer": 2,
       "explanation": "El espacio es valioso mientras haya muchas piezas que necesitan casillas. Cada cambio alivia al bando apretado.",
-      "why": ["Con menos piezas, al rival le sobra sitio y su problema desaparece.", "No da igual: cada cambio alivia al bando con poco espacio.", ""]
+      "why": ["Cada cambio alivia al bando apretado; con más espacio te conviene mantener piezas.", "Sí depende: con menos piezas, el bando apretado ya no sufre la falta de sitio.", ""],
+      "objective": 2
     },
     {
       "type": "quiz",
       "text": "Estás con poco espacio y las piezas se estorban. ¿Qué dos recursos son típicos?",
       "options": [
-        "Avanzar todos los peones del enroque.",
-        "Cambiar piezas y buscar rupturas de peón que ataquen los peones avanzados rivales.",
-        "Esperar sin hacer nada."
+        "Avanzar todos los peones del enroque para ganar sitio.",
+        "Cambiar piezas y buscar rupturas contra sus peones avanzados.",
+        "Esperar sin mover ningún peón hasta que el rival se precipite y falle."
       ],
       "answer": 1,
       "explanation": "Cambiar quita presión y las rupturas (…f5, …c6, …b5 en la India de Rey, por ejemplo) discuten el espacio del rival.",
-      "why": ["Avanzar los peones del enroque debilita tu rey sin ganar sitio.", "", "Esperar deja que el rival siga ganando espacio."]
+      "why": ["Debilita tu rey y no ataca los peones avanzados rivales.", "", "Esperando, el bando con más espacio prepara su plan con calma."],
+      "objective": 1
     },
     {
       "type": "quiz",
       "text": "¿Qué riesgo tiene una ventaja de espacio muy grande?",
       "options": [
-        "Los peones avanzados pueden convertirse en objetivos si no se sostienen con piezas.",
-        "Ninguno.",
-        "Que el rey queda ahogado."
+        "Los peones avanzados pueden volverse objetivos si no se apoyan.",
+        "Que las piezas propias se estorban detrás de los peones.",
+        "Que el rey propio queda ahogado detrás de tantos peones."
       ],
       "answer": 0,
       "explanation": "Cuanto más lejos está un peón, más difícil es defenderlo. Una ventaja de espacio mal sostenida se transforma en debilidades.",
-      "why": ["", "Sí lo tiene: los peones avanzados necesitan apoyo.", "El ahogado no tiene nada que ver con tener espacio."]
+      "why": ["", "Eso le pasa al bando con menos espacio, no al que tiene más.", "El rey no se ahoga por tener peones delante; el riesgo son los peones adelantados."],
+      "objective": 0
+    },
+    {
+      "type": "quiz",
+      "fen": "r1bq1rk1/ppp1npbp/3p1np1/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQ1RK1 w - - 1 9",
+      "text": "Juegas con blancas y tienes más espacio, sobre todo en el flanco de dama. ¿Qué plan lo aprovecha?",
+      "options": [
+        "g4 y h4: ganar también espacio en el flanco de rey.",
+        "Ag5 y Axf6: cambiar piezas para simplificar el juego.",
+        "Ce1 y c4–c5: abrir el flanco hacia el que apunta tu cadena."
+      ],
+      "answer": 2,
+      "explanation": "Tu cadena c4–d5 apunta al flanco de dama: allí atacas la base d6 con c5 (o con b4 y c5), mientras mantienes las piezas.",
+      "why": ["Debilita tu propio rey y abre el juego donde el negro es fuerte; el motor la da mucho peor.", "Cada cambio alivia al bando con menos espacio; no aprovechas tu ventaja.", ""],
+      "objective": 1
     }
   ]
 }

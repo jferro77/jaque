@@ -24,31 +24,44 @@
       "solution": ["b6", "cxb6", "a6"],
       "hint": "El peón central se sacrifica primero.",
       "success": "¡La ruptura! b6 amenaza bxa7 o bxc7. Si cxb6, a6! y tras bxa6, c6 corona; si axb6, c6! y tras bxc6, a6. Un peón siempre pasa.",
-      "failure": "b6! cxb6 a6!: el peón de a o el de c se cuela y corona."
+      "failure": "b6! cxb6 a6!: el peón de a o el de c se cuela y corona.",
+      "objective": 0
+    },
+    {
+      "type": "guess",
+      "fen": "8/pp5p/5p2/PpP1p1k1/8/6K1/8/8 w - - 0 43",
+      "text": "Otra posición. Los dos reyes están lejos del flanco de dama. Juegas con blancas: rompe y crea un pasado.",
+      "solution": ["a6", "bxa6", "c6"],
+      "hint": "Sacrifica el peón de a para abrir paso al de c.",
+      "success": "¡Ruptura! a6 bxa6 c6: el peón de c corona y el rey negro no llega.",
+      "failure": "a6! bxa6 c6 y el peón de c no se puede parar.",
+      "objective": 0
     },
     {
       "type": "quiz",
       "text": "En la posición de la ruptura, ¿qué pasaría si le tocara mover a las negras?",
       "options": [
-        "Las negras ganarían con su propia ruptura inmediatamente.",
-        "Las negras podrían evitarla con ...b6, que bloquea; no siempre hay ruptura si el rival mueve primero.",
-        "La ruptura seguiría funcionando igual."
+        "Las negras ganarían con su propia ruptura, que funciona igual.",
+        "Podrían evitarla con …b6: no siempre hay ruptura si el rival mueve.",
+        "Nada: la ruptura funcionaría igual, mueva quien mueva."
       ],
       "answer": 1,
       "explanation": "El defensor puede prevenir la ruptura colocando sus peones a tiempo. Por eso hay que contar tiempos: la ruptura funciona cuando tus peones ya están avanzados y el rey rival está lejos.",
-      "why": ["Las negras no tienen una ruptura propia que gane antes.", "", "Si el rival mueve primero, puede colocar sus peones a tiempo."]
+      "why": ["Los peones negros aún están en la séptima: no tienen ruptura inmediata.", "", "Si mueve el negro, …b6 bloquea y la ruptura ya no funciona."],
+      "objective": 2
     },
     {
       "type": "quiz",
       "text": "¿Qué condición es clave para que una ruptura de peones funcione?",
       "options": [
-        "Que el rey rival esté lejos de la casilla de coronación del nuevo pasado.",
-        "Tener más peones que el rival.",
-        "Que tu rey esté cerca de los peones rivales."
+        "Que el rey rival esté lejos de la casilla de coronación.",
+        "Tener más peones que el rival en ese flanco.",
+        "Que tu rey esté cerca para apoyar a los peones."
       ],
       "answer": 0,
       "explanation": "Si el rey defensor está cerca, se come el pasado y habrás perdido dos peones. Aplica la regla del cuadrado al peón que va a coronar.",
-      "why": ["", "No hace falta tener más peones: la ruptura crea un pasado.", "Lo que cuenta es dónde está el rey rival, no el tuyo."]
+      "why": ["", "En la ruptura clásica son tres contra tres: no hace falta tener más.", "La ruptura funciona sola si el rey rival está lejos; tu rey no hace falta."],
+      "objective": 1
     }
   ]
 }

@@ -36,7 +36,8 @@
       ],
       "hint": "El alfil de d3 se entrega en h7.",
       "success": "Axh7+ Rxh7 Dxh5+: el blanco recupera la pieza de h5 y la dama ya está pegada al rey. Tras …Rg8 llega el segundo sacrificio.",
-      "failure": "Axh7+! Rxh7 Dxh5+."
+      "failure": "Axh7+! Rxh7 Dxh5+.",
+      "objective": 1
     },
     {
       "type": "guess",
@@ -47,7 +48,8 @@
       ],
       "hint": "El otro alfil se entrega en g7.",
       "success": "¡El doble sacrificio! Axg7 Rxg7 Dg4+ Rh7 Tf3 y la torre llega a h3: el negro tiene que entregar la dama para evitar el mate.",
-      "failure": "Axg7!: tras Rxg7, Dg4+ y Tf3–h3 deciden."
+      "failure": "Axg7!: tras Rxg7, Dg4+ y Tf3–h3 deciden.",
+      "objective": 1
     },
     {
       "type": "demo",
@@ -88,13 +90,14 @@
       "type": "quiz",
       "text": "¿Por qué la torre que llega por la tercera fila es parte esencial del ataque?",
       "options": [
-        "No es esencial: los alfiles bastan.",
-        "Porque tras los sacrificios hace falta otra pieza pesada para dar mate por la columna h o g; sin ella, el rey escapa.",
-        "Porque defiende al rey blanco."
+        "No es esencial: los dos alfiles bastan para dar mate.",
+        "Hace falta otra pieza pesada para el mate; sin ella el rey escapa.",
+        "Porque defiende a su propio rey del contraataque negro."
       ],
       "answer": 1,
       "explanation": "Después de entregar dos alfiles, el atacante necesita refuerzos. Comprueba siempre que la torre llega a tiempo antes de sacrificar.",
-      "why": ["Los alfiles ya se han entregado: hace falta otra pieza.", "", "Esa torre va al ataque, no a defender."]
+      "why": ["Tras los sacrificios ya no quedan alfiles: hace falta otra pieza que dé mate.", "", "La torre sube para atacar, no para defender."],
+      "objective": 2
     }
   ]
 }

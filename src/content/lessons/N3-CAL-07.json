@@ -23,7 +23,8 @@
       "solution": ["Qxf8+", "Kxf8", "Rh8#"],
       "hint": "La dama se entrega para atraer al rey.",
       "success": "Atracción: Dxf8+ Rxf8 Th8#, con el alfil de f6 cubriendo g7 (mate de Pillsbury).",
-      "failure": "Dxf8+ Rxf8 Th8#."
+      "failure": "Dxf8+ Rxf8 Th8#.",
+      "objective": 1
     },
     {
       "type": "guess",
@@ -32,7 +33,8 @@
       "solution": ["Qxh7+", "Kxh7", "Rh3#"],
       "hint": "El caballo de e7 ya quita g8 y g6.",
       "success": "Mate de Anastasia: Dxh7+ Rxh7 Th3#.",
-      "failure": "Dxh7+ Rxh7 Th3#."
+      "failure": "Dxh7+ Rxh7 Th3#.",
+      "objective": 1
     },
     {
       "type": "guess",
@@ -41,19 +43,21 @@
       "solution": ["Rh5+", "gxh5", "Qxh5#"],
       "hint": "La torre se ofrece en la columna h.",
       "success": "Desviación: Th5+ gxh5 Dxh5#, la dama llega por la columna abierta.",
-      "failure": "Th5+ gxh5 Dxh5#."
+      "failure": "Th5+ gxh5 Dxh5#.",
+      "objective": 1
     },
     {
       "type": "quiz",
       "text": "¿Cuál es la clave del método Woodpecker?",
       "options": [
-        "Hacer muchos ejercicios distintos cada día.",
-        "Resolver solo ejercicios muy difíciles.",
-        "Repetir el MISMO conjunto de ejercicios en ciclos cada vez más cortos."
+        "Hacer cada día muchos ejercicios distintos, sin repetir ninguno.",
+        "Resolver solo ejercicios muy difíciles, aunque tardes mucho.",
+        "Repetir el MISMO conjunto en ciclos cada vez más cortos."
       ],
       "answer": 2,
       "explanation": "La repetición fija los patrones en la memoria. Haz un primer ciclo con calma (por ejemplo, 50 puzzles de tu franja) y repítelo en la mitad de tiempo.",
-      "why": ["Cambiar de ejercicios cada día no fija los patrones.", "Los muy difíciles cansan y no automatizan los patrones.", ""]
+      "why": ["Sin repetir no se automatizan los patrones, que es la idea del método.", "La dificultad no es la clave: lo es repetir el mismo conjunto cada vez más rápido.", ""],
+      "objective": 0
     }
   ]
 }

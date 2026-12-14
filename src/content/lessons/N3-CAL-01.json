@@ -22,13 +22,14 @@
       "fen": "4rrk1/pp3pp1/2p1b3/1P6/q2Pp2Q/4P2P/4K3/1R4R1 w - - 0 1",
       "text": "¿Cuál de estas listas de candidatas es la más útil?",
       "options": [
-        "Txg7+ (sacrificio con jaque), Dh8+?? (pierde la dama) y bxc6 (captura).",
-        "Solo Rd2, porque mi rey está en peligro.",
-        "a3, h4, Rf2: jugadas tranquilas."
+        "Txg7+, Dh8+ y bxc6: jaques y capturas primero.",
+        "Rd2 y Rf2, porque mi rey está en peligro y hay que esconderlo.",
+        "a3, h4 y Rf2: jugadas tranquilas que no arriesgan nada."
       ],
       "answer": 0,
       "explanation": "La lista empieza por las jugadas forzantes. Incluir una mala (Dh8+) no es un problema: al calcularla la descartas enseguida. Lo grave es no ver Txg7+.",
-      "why": ["", "Tu rey no está en peligro inmediato: empieza por las jugadas forzantes.", "Las jugadas tranquilas van después de los jaques y las capturas."]
+      "why": ["", "Mirar solo la defensa te hace pasar por alto que tienes mate.", "Las jugadas tranquilas dan tiempo al rival; aquí hay jaques que ganan."],
+      "objective": 0
     },
     {
       "type": "guess",
@@ -37,19 +38,21 @@
       "solution": ["Rxg7+", "Kxg7", "Rg1+", "Bg4+", "Rxg4#"],
       "hint": "Empieza por el jaque más violento.",
       "success": "¡Bien! Txg7+ Rxg7 Tg1+ y el alfil tapa en g4 (con jaque a tu rey, pero no importa): Txg4# es mate.",
-      "failure": "Txg7+! Rxg7 Tg1+ Ag4+ Txg4#."
+      "failure": "Txg7+! Rxg7 Tg1+ Ag4+ Txg4#.",
+      "objective": 1
     },
     {
       "type": "quiz",
       "text": "Llevas diez minutos calculando una candidata y no encuentras nada claro. ¿Qué haces?",
       "options": [
-        "Sigo con la misma variante hasta que salga algo.",
-        "Juego la primera jugada que vi.",
-        "Paso a la siguiente candidata de la lista; si ninguna gana, elijo la jugada más sólida."
+        "Sigo con la misma variante: si la dejo, habré perdido esos diez minutos.",
+        "Juego la primera jugada que vi, porque ya no me queda más tiempo.",
+        "Paso a la siguiente candidata; si ninguna gana, juego la más sólida."
       ],
       "answer": 2,
       "explanation": "La lista te protege de quedarte atascado. Si ninguna candidata es claramente mejor, decide por criterios generales y guarda tiempo de reloj.",
-      "why": ["Insistir en una variante sin salida te come el reloj.", "La primera idea no tiene por qué ser la mejor.", ""]
+      "why": ["El tiempo gastado no vuelve: insistir en una variante que no da nada solo gasta más.", "La primera jugada no es mejor por ser la primera; revisa las demás candidatas.", ""],
+      "objective": 2
     }
   ]
 }

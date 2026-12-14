@@ -25,32 +25,35 @@
       "alsoAccept": ["Kf1"],
       "hint": "La torre ya hace bien su trabajo desde la primera fila.",
       "success": "¡Bien! Acerca el rey: Rf2–e1–d1 llega a tiempo de ayudar a la torre y el peón cae. Las jugadas de torre (Ta6, Ta8…) solo empatan.",
-      "failure": "Rf2 (o Rf1): el rey tiene que venir ya. Con la torre sola, el peón y su rey consiguen las tablas."
+      "failure": "Rf2 (o Rf1): el rey tiene que venir ya. Con la torre sola, el peón y su rey consiguen las tablas.",
+      "objective": 1
     },
     {
       "type": "quiz",
       "fen": "R7/8/8/8/4pk2/8/8/2K5 w - - 0 1",
       "text": "Peón negro en e4 con su rey en f4; rey blanco en c1. ¿Qué idea ayuda más a la torre?",
       "options": [
-        "Ponerse detrás o delante del peón (Td8/Te8) y acercar el rey por el lado contrario al rey rival.",
-        "Dar jaques sin parar desde lejos.",
-        "Llevar la torre a la columna a."
+        "Td8 o Te8 (detrás o delante) y acercar el rey por el otro lado.",
+        "Dar jaques sin parar desde lejos hasta que el rey se aleje del peón.",
+        "Llevar la torre a la primera fila para frenar el peón allí."
       ],
       "answer": 0,
       "explanation": "La torre frena el peón desde atrás o delante; el rey blanco se acerca por d1–e2 y, como el rey negro está al otro lado, el peón cae.",
-      "why": ["", "Los jaques sueltos no frenan el peón y el rey negro los esquiva.", "La torre ya está en la columna a y desde ahí no frena el peón."]
+      "why": ["", "Los jaques solos no cortan al rey; se acerca al peón entre jaque y jaque.", "Esperar en la primera fila deja al rey negro acompañar el peón; hay que actuar ya."],
+      "objective": 1
     },
     {
       "type": "quiz",
       "text": "¿Qué significa «cortar al rey» con la torre?",
       "options": [
-        "Capturar el peón que protege al rey.",
-        "Colocar la torre en una fila o columna que el rey rival no puede cruzar, para separarlo de su peón o de la zona importante.",
-        "Dar jaque al rey."
+        "Capturar el peón que protege al rey rival para dejarlo solo.",
+        "Poner la torre en una fila o columna que el rey rival no puede cruzar.",
+        "Dar jaque al rey una y otra vez para que se aleje del peón."
       ],
       "answer": 1,
       "explanation": "Una torre en la columna d, por ejemplo, impide que un rey en la columna f llegue a ayudar a un peón en la b. Cortar es la mitad del trabajo en casi todos los finales de torre.",
-      "why": ["Cortar no es capturar: es una cuestión de líneas.", "", "Dar jaque no es lo mismo: cortar limita al rey sin jaque."]
+      "why": ["Cortar no es capturar: es levantar una barrera con la torre.", "", "Los jaques no levantan una barrera; la torre en una fila o columna sí."],
+      "objective": 0
     }
   ]
 }

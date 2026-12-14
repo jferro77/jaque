@@ -33,7 +33,8 @@
       ],
       "hint": "f7 solo lo defiende el rey.",
       "success": "Atracción: Axf7+ Rxf7 Cxe5+. El rey, atraído a f7, recibe un jaque de caballo; tienes dos peones por la pieza y el rey negro queda al descubierto ante Dh5+ y compañía.",
-      "failure": "Axf7+! Rxf7 Cxe5+: el rey sale de su casa y queda expuesto."
+      "failure": "Axf7+! Rxf7 Cxe5+: el rey sale de su casa y queda expuesto.",
+      "objective": 0
     },
     {
       "type": "guess",
@@ -46,7 +47,8 @@
       ],
       "hint": "El peón de f7 es la llave.",
       "success": "Dxf7+ Rd8 Cxe6#: el caballo da jaque desde e6 y la dama de f7 cierra e8 y e7.",
-      "failure": "Dxf7+ Rd8 Cxe6#."
+      "failure": "Dxf7+ Rd8 Cxe6#.",
+      "objective": 1
     },
     {
       "type": "guess",
@@ -59,7 +61,8 @@
       ],
       "hint": "Tus dos piezas en la columna c trabajan juntas.",
       "success": "Rayos X: Dxc3+ Txc3 Txc3+ y ganas una torre con jaque.",
-      "failure": "Dxc3+ Txc3 Txc3+: la torre de c8 ve a través de la columna."
+      "failure": "Dxc3+ Txc3 Txc3+: la torre de c8 ve a través de la columna.",
+      "objective": 0
     },
     {
       "type": "guess",
@@ -74,19 +77,21 @@
       ],
       "hint": "Primero un jaque de caballo que encierra al rey.",
       "success": "Mate de Anastasia: Ce7+ Rh8 Txh7+! Rxh7 Th1#. El caballo de e7 quita g6 y g8.",
-      "failure": "Ce7+ Rh8 Txh7+ Rxh7 Th1#."
+      "failure": "Ce7+ Rh8 Txh7+ Rxh7 Th1#.",
+      "objective": 1
     },
     {
       "type": "quiz",
       "text": "¿Qué es un ciclo Woodpecker?",
       "options": [
-        "Jugar partidas rápidas sin pensar.",
-        "Resolver el mismo conjunto fijo de ejercicios varias veces, cada vez más rápido, para automatizar los patrones.",
-        "Resolver ejercicios siempre nuevos."
+        "Jugar muchas partidas rápidas seguidas sin pararse a pensar.",
+        "Repetir el mismo conjunto de ejercicios, cada vez más rápido.",
+        "Resolver cada día ejercicios nuevos para no memorizar soluciones."
       ],
       "answer": 1,
       "explanation": "Repetir los mismos ejercicios convierte el cálculo en reconocimiento: en la partida el patrón salta a la vista. Las tarjetas de repaso de la app hacen algo parecido.",
-      "why": ["Jugar sin pensar no fija patrones.", "", "Resolver siempre ejercicios nuevos es justo lo contrario."]
+      "why": ["El método trabaja con ejercicios, no con partidas.", "", "Al revés: repetir los mismos ejercicios es lo que automatiza los patrones."],
+      "objective": 2
     }
   ]
 }

@@ -33,7 +33,8 @@
       ],
       "hint": "Un jaque de peón que el rey tiene que capturar (o esquivar).",
       "success": "¡Desviación! d7+ obliga al rey a ir a d7 o d8, lejos de f8, y Txf8 gana una torre entera a cambio de un peón.",
-      "failure": "d7+: el rey se aparta para comer el peón y la torre de f8 se queda sin defensor."
+      "failure": "d7+: el rey se aparta para comer el peón y la torre de f8 se queda sin defensor.",
+      "objective": 1
     },
     {
       "type": "guess",
@@ -46,19 +47,21 @@
       ],
       "hint": "Un jaque de alfil que, además, mira hacia e5.",
       "success": "¡Bien! Ag7+ echa al rey de f6; como el alfil sigue en la gran diagonal, Axe5 se come el caballo sin defensa.",
-      "failure": "Ag7+: el rey tiene que apartarse de f6 y el caballo de e5 se queda colgando."
+      "failure": "Ag7+: el rey tiene que apartarse de f6 y el caballo de e5 se queda colgando.",
+      "objective": 2
     },
     {
       "type": "quiz",
       "text": "¿En qué se diferencian la desviación y la atracción?",
       "options": [
-        "En la desviación apartas a una pieza de su tarea; en la atracción la obligas a ir a una casilla concreta y mala para ella.",
-        "Son lo mismo con distinto nombre.",
-        "La desviación solo se hace con la dama."
+        "Desviar aparta a un defensor; atraer lleva una pieza a una casilla mala.",
+        "Son lo mismo con dos nombres: en ambas se sacrifica material.",
+        "La desviación se hace con jaque y la atracción sin jaque."
       ],
       "answer": 0,
       "explanation": "Muchas combinaciones mezclan las dos ideas, pero el foco es distinto: en la desviación importa de dónde sale la pieza; en la atracción, a dónde llega.",
-      "why": ["", "Se parecen, pero el foco es distinto.", "Cualquier pieza puede desviar."]
+      "why": ["", "Se parecen, pero la desviación aparta a una pieza y la atracción la lleva a una casilla.", "Las dos pueden hacerse con o sin jaque."],
+      "objective": 0
     }
   ]
 }

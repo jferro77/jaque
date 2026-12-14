@@ -27,31 +27,35 @@
       "hint": "El peón que ya está en c6 avanza una casilla.",
       "success": "¡Bien! …c5 ataca d4 y abre la columna c, justo donde está el rey blanco enrocado largo.",
       "failure": "…c5: ruptura contra d4 y juego contra el rey blanco en el flanco de dama.",
-      "orientation": "black"
+      "orientation": "black",
+      "objective": 2
     },
     {
       "type": "quiz",
+      "fen": "r2qk2r/pp1nbpp1/2p1pn1p/7P/3P4/3Q1NN1/PPPB1PP1/2KR3R w kq - 4 13",
       "text": "¿Por qué el peón blanco de h5 es a la vez una ventaja y un objetivo?",
       "options": [
-        "Solo es una ventaja.",
-        "Solo es una debilidad.",
-        "Gana espacio y fija g6, pero está lejos de casa y en el final puede convertirse en un peón débil."
+        "Solo es una ventaja: gana espacio y nunca podrá ser atacado.",
+        "Solo es un problema: el blanco lo adelantó demasiado pronto.",
+        "Gana espacio y fija g6, pero en el final puede ser un peón débil."
       ],
       "answer": 2,
       "explanation": "Típico de la Caro-Kann: el blanco tiene espacio; el negro, una estructura sólida. Si el negro llega a un final sano, h5 puede caer.",
-      "why": ["Si está lejos de casa, también puede ser un objetivo.", "También gana espacio y fija peones negros.", ""]
+      "why": ["En el final se le puede atacar: está lejos de casa y sin apoyo de peones.", "También gana espacio y fija el flanco de rey negro.", ""],
+      "objective": 1
     },
     {
       "type": "quiz",
       "text": "Si el blanco enroca largo, ¿dónde busca juego el negro?",
       "options": [
-        "En ningún sitio: defiende y espera.",
+        "En ningún sitio: defiende bien sus casillas y espera el error del blanco.",
         "En el flanco de dama, con …c5, …Da5 o …b5, contra el rey blanco.",
-        "En el flanco de rey, avanzando …g5."
+        "En el flanco de rey, avanzando …g5 contra el peón de h5."
       ],
       "answer": 1,
       "explanation": "Con enroques opuestos o un rey en c1, las rupturas negras del flanco de dama ganan fuerza.",
-      "why": ["Con el rey rival en c1 hay contraataque posible.", "", "…g5 está lejos del rey blanco y debilita el tuyo."]
+      "why": ["Esperar sin plan deja la iniciativa al blanco; el rey blanco en c1 es un objetivo.", "", "…g5 permite hxg6 al paso y abre la columna h contra tu propio rey."],
+      "objective": 2
     }
   ]
 }

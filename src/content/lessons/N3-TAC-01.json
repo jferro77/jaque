@@ -40,7 +40,8 @@
       "alsoAccept": [
         "Bd3+",
         "Bc4+"
-      ]
+      ],
+      "objective": 1
     },
     {
       "type": "guess",
@@ -54,31 +55,34 @@
       ],
       "hint": "¿Desde qué casillas ataca un caballo a b5?",
       "success": "¡Bien! El caballo salta a una casilla desde la que ataca b5 y la torre da jaque. Las negras atienden al jaque y en la jugada siguiente el caballo se come la dama.",
-      "failure": "Cd4+ (o Cc3+): el caballo ataca la dama de b5 mientras la torre da jaque por la columna e."
+      "failure": "Cd4+ (o Cc3+): el caballo ataca la dama de b5 mientras la torre da jaque por la columna e.",
+      "objective": 1
     },
     {
       "type": "quiz",
       "text": "¿Por qué el jaque a la descubierta suele ganar material?",
       "options": [
-        "Porque el rival tiene que responder al jaque y no puede atender a la vez a la amenaza de la pieza que se movió.",
-        "Porque la pieza que da jaque no puede ser capturada nunca.",
-        "Porque obliga al rival a enrocar."
+        "El rival debe atender al jaque y no puede salvar también lo atacado.",
+        "La pieza que da jaque no se puede capturar mientras el rey siga en jaque.",
+        "Obliga al rival a mover el rey y a perder el derecho a enrocar."
       ],
       "answer": 0,
       "explanation": "Son dos amenazas a la vez: el jaque de la pieza de detrás y lo que haga la pieza que se mueve. Una sola respuesta no arregla las dos.",
-      "why": ["", "Puede ser capturada; el problema es que hay dos amenazas.", "El enroque no es una respuesta al jaque."]
+      "why": ["", "La pieza que da jaque sí se puede capturar si alguna pieza llega.", "A veces basta tapar el jaque; lo que gana material es la doble amenaza."],
+      "objective": 2
     },
     {
       "type": "quiz",
       "text": "Antes de jugar una descubierta, ¿qué conviene comprobar?",
       "options": [
         "Que la pieza que se mueve vaya a una casilla defendida.",
-        "Nada: la descubierta siempre gana.",
-        "Que la respuesta al jaque (tapar, capturar o mover el rey) no salve también la pieza atacada."
+        "Nada: la descubierta gana siempre material, sea cual sea.",
+        "Que tapar, capturar o mover el rey no salve también lo atacado."
       ],
       "answer": 2,
       "explanation": "A veces el rival tapa el jaque con la pieza amenazada, o el rey captura algo al salir. Mira las tres formas de responder al jaque antes de jugar.",
-      "why": ["Ayuda, pero lo decisivo es cómo puede responder el rival al jaque.", "No siempre gana: hay que mirar cómo responde el rival.", ""]
+      "why": ["No siempre hace falta: mientras el rival atiende al jaque, no puede capturarla.", "Si la respuesta al jaque salva también la pieza atacada, no ganas nada.", ""],
+      "objective": 0
     }
   ]
 }

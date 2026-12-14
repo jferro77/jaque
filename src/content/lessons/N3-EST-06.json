@@ -20,37 +20,54 @@
       "type": "quiz",
       "text": "¿Por qué el caballo bloquea mejor que el alfil o la torre?",
       "options": [
-        "Porque vale más.",
-        "Porque puede capturar al peón hacia delante.",
-        "Porque su actividad no depende de las líneas: delante del peón sigue atacando casillas, mientras que la torre o el alfil se quedan atados y con menos alcance."
+        "Porque el caballo vale más que el alfil en los finales.",
+        "Porque desde delante el caballo puede capturar al peón.",
+        "Su actividad no depende de líneas: sigue atacando casillas desde ahí."
       ],
       "answer": 2,
       "explanation": "Un alfil delante de un peón puede seguir siendo útil por su diagonal, pero la torre bloqueando es una pieza desperdiciada. El caballo, en cambio, no pierde nada.",
-      "why": ["Caballo y alfil valen lo mismo; la torre vale más.", "El caballo no come hacia delante: su ventaja al bloquear es otra.", ""]
+      "why": ["Valen parecido; la razón es que el caballo sigue activo aunque esté bloqueando.", "El caballo que bloquea no ataca al peón que tiene delante.", ""],
+      "objective": 1
     },
     {
       "type": "quiz",
       "text": "El rival tiene un peón pasado en d4 que tú no puedes ganar. ¿Cuál es la casilla de bloqueo?",
       "options": [
-        "d3 si el peón es negro (avanza hacia d1); d5 si es blanco (avanza hacia d8).",
-        "Siempre la casilla de coronación.",
-        "Una casilla al lado del peón."
+        "d3 si el peón es negro; d5 si es blanco.",
+        "La casilla de coronación: d1 o d8, según el color.",
+        "Una casilla al lado del peón, como c4 o e4."
       ],
       "answer": 0,
       "explanation": "Se bloquea justo delante, en el sentido en que avanza. Cuanto antes, mejor: un peón bloqueado en su casilla de partida es menos peligroso.",
-      "why": ["", "Bloquear tan lejos deja avanzar al peón.", "Al lado del peón no lo detienes."]
+      "why": ["", "Desde la casilla de coronación el peón puede seguir avanzando hasta ella.", "Desde el lado no impides que el peón avance."],
+      "objective": 0
     },
     {
       "type": "quiz",
       "text": "¿Qué ocurre con un peón pasado bien bloqueado?",
       "options": [
-        "Puede convertirse en un peón débil: está fijo y el bloqueador lo vigila mientras otras piezas lo atacan.",
-        "Se vuelve más fuerte.",
-        "Desaparece del tablero."
+        "Puede volverse débil: está fijo y el bloqueador lo vigila.",
+        "Se vuelve más fuerte, porque el rival gasta una pieza en él.",
+        "Deja de importar: ya no puede avanzar en toda la partida."
       ],
       "answer": 0,
       "explanation": "Un pasado sin movilidad pierde su fuerza y queda como objetivo. Por eso el bando del pasado intenta echar al bloqueador.",
-      "why": ["", "Bloqueado pierde casi toda su fuerza.", "El peón sigue ahí: solo deja de avanzar."]
+      "why": ["", "Gastar una pieza en vigilarlo es un coste, pero el peón fijo pasa a ser un objetivo.", "Sigue importando: puede ser atacado, y si el bloqueador se va, vuelve a avanzar."],
+      "objective": 2
+    },
+    {
+      "type": "quiz",
+      "fen": "6k1/5ppp/8/1n1P4/2P5/8/5PPP/6K1 b - - 0 1",
+      "text": "Juegas con negras. Tu caballo está atacado por el peón de c4 y el pasado de d5 quiere avanzar. ¿Adónde va el caballo?",
+      "options": [
+        "…Cc7: ataca el peón de d5 desde el lado.",
+        "…Cd6: delante del peón, desde donde ataca además c4.",
+        "…Cd4: centralizas el caballo y vigilas el flanco de rey."
+      ],
+      "answer": 1,
+      "explanation": "…Cd6: el bloqueador ideal. El peón ya no avanza, el caballo ataca c4 y nadie puede echarlo con un peón.",
+      "why": ["El peón avanza a d6 y echa al caballo; el motor la da mucho peor que …Cd6.", "", "El peón sigue su camino hacia d8 y tu caballo llega tarde a frenarlo."],
+      "objective": 0
     }
   ]
 }

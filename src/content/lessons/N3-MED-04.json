@@ -26,31 +26,44 @@
       "exact": true,
       "hint": "El caballo de d2 busca el camino hacia g3.",
       "success": "¡Bien! Cf1 libera el alfil de c1 y prepara Cg3 o Ce3. Si el negro cambia en b3, la dama recaptura y la columna a se abre a tu favor.",
-      "failure": "Cf1: el caballo va camino de g3 o e3, y el alfil de c1 respira."
+      "failure": "Cf1: el caballo va camino de g3 o e3, y el alfil de c1 respira.",
+      "objective": 0
+    },
+    {
+      "type": "guess",
+      "fen": "r2q1rk1/bpp2pp1/p1npbn1p/4p3/4P3/1BPP1N2/PP3PPP/R1BQRNK1 w - - 0 11",
+      "text": "El negro respondió …h6. Sigue la maniobra: ¿adónde va ahora el caballo de f1?",
+      "solution": ["Ng3"],
+      "hint": "Desde allí apuntará a f5 y h5.",
+      "success": "¡Bien! Cg3 completa la maniobra Cd2–f1–g3: el caballo vigila f5 y h5, cerca del rey negro.",
+      "failure": "Cg3: el caballo llega a su casilla y apunta a f5.",
+      "objective": 0
     },
     {
       "type": "quiz",
       "text": "¿Cuándo conviene la ruptura d3–d4 en el Pianissimo?",
       "options": [
-        "Nunca: es contraria al espíritu de la apertura.",
-        "Cuando las piezas blancas están colocadas (Te1, caballos activos) y el negro no puede castigar el centro abierto.",
-        "En la jugada 4, siempre."
+        "Nunca: d4 va contra la idea de la apertura, que es maniobrar despacio.",
+        "Con las piezas listas (Te1, caballos activos) y sin castigo táctico.",
+        "En la jugada 4 o 5, antes de que el negro se desarrolle."
       ],
       "answer": 1,
       "explanation": "El Pianissimo retrasa d4 para jugarlo en buenas condiciones. Con c3 ya jugado, d4 crea un centro fuerte si el negro no tiene contragolpe.",
-      "why": ["d4 es la ruptura natural del plan: llega su momento.", "", "En la jugada 4 las piezas aún no están colocadas."]
+      "why": ["d3 prepara d4 para el momento justo; la ruptura es parte del plan.", "", "Tan pronto, el centro se abre antes de que tus piezas estén listas."],
+      "objective": 1
     },
     {
       "type": "quiz",
       "text": "¿Para qué sirve la jugada a4 en esta estructura?",
       "options": [
-        "Prepara el enroque largo.",
-        "Ataca al rey negro.",
-        "Frena …b5 y da al alfil una retirada en a2, para que no lo encierren ni lo cambien con …Ca5."
+        "Prepara b4 y b5 para ganar espacio en el flanco de dama.",
+        "Abre la columna a para la torre y presiona el peón de a6.",
+        "Frena …b5 y deja al alfil la retirada a a2 ante …Ca5."
       ],
       "answer": 2,
       "explanation": "El alfil italiano es una pieza clave. a4 y Aa2 lo mantienen apuntando a f7.",
-      "why": ["a4 no tiene nada que ver con el enroque.", "a4 está en el flanco de dama, lejos del rey negro.", ""]
+      "why": ["No es un avance de espacio: a4 impide …b5 y protege al alfil.", "La columna a no se abre con a4 solo; su función es frenar …b5.", ""],
+      "objective": 2
     }
   ]
 }

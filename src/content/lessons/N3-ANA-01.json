@@ -19,37 +19,54 @@
       "type": "quiz",
       "text": "¿Por qué conviene analizar sin motor primero?",
       "options": [
-        "Porque está prohibido usar el motor.",
-        "Porque así descubres cómo piensas y dónde falla tu razonamiento; el motor solo te dice qué jugada era mejor, no por qué no la viste.",
-        "Porque el motor se equivoca a menudo."
+        "Porque el motor solo es fiable en la apertura; en el medio juego y en los finales da evaluaciones dudosas.",
+        "Para descubrir cómo pensaste y dónde falló tu razonamiento: el motor no sabe por qué no la viste.",
+        "Para ahorrar tiempo: el análisis con motor es lento y casi siempre dice lo mismo que tú."
       ],
       "answer": 1,
       "explanation": "El objetivo del análisis es mejorar tu forma de pensar. Si no sabes qué pensabas, el motor no puede corregirlo.",
-      "why": ["No está prohibido: el motor se usa, pero después.", "", "El motor rara vez se equivoca; el problema es que no explica tu fallo."]
+      "why": ["El motor es fiable en todas las fases; se deja para después porque no sabe qué pensabas tú.", "", "El motor es rápido. Se deja para el final por cómo aprendes, no por el tiempo."],
+      "objective": 0
     },
     {
       "type": "quiz",
       "text": "¿Qué dato es MÁS útil apuntar junto a cada momento crítico?",
       "options": [
-        "Las candidatas que consideraste y por qué elegiste la jugada.",
-        "La hora del día.",
-        "El nombre de la apertura."
+        "Las candidatas que viste y por qué elegiste la jugada.",
+        "La evaluación que creías que tenía la posición, en centésimas de peón.",
+        "El nombre de la apertura y en qué jugada salió del libro."
       ],
       "answer": 0,
       "explanation": "Si la buena jugada no estaba entre tus candidatas, el fallo es de visión; si estaba y la descartaste, el fallo es de cálculo o evaluación. Esa diferencia orienta el entrenamiento.",
-      "why": ["", "La hora no dice nada sobre cómo pensaste la jugada.", "El nombre de la apertura no explica por qué elegiste esa jugada."]
+      "why": ["", "Nadie piensa en centésimas durante la partida; lo útil es qué jugadas viste y por qué elegiste una.", "Eso sirve para el repertorio, pero no explica por qué elegiste esa jugada en el momento crítico."],
+      "objective": 1
     },
     {
       "type": "quiz",
       "text": "El motor dice que tu jugada 18 fue un error grave, pero tú pensabas que era buena. ¿Qué haces?",
       "options": [
-        "Ignorarlo: el motor no entiende la posición.",
-        "Apuntar solo «error» y seguir.",
-        "Buscar la refutación (la jugada que el motor propone para el rival) y entender qué no viste."
+        "Ignorarlo: el motor no entiende bien las posiciones cerradas y lentas.",
+        "Apuntar «error» en la jugada 18 y pasar a la siguiente partida.",
+        "Buscar su refutación en el tablero hasta entender qué no viste."
       ],
       "answer": 2,
       "explanation": "Juega la línea del motor en el tablero hasta entenderla. Una lección aprendida vale más que diez marcadas en rojo.",
-      "why": ["Si el motor la marca como grave, casi siempre hay algo concreto que no viste.", "Marcarla sin entenderla no te enseña nada para la próxima vez.", ""]
+      "why": ["Si el motor la marca como error grave, casi siempre hay algo concreto que no viste.", "Marcarla sin entenderla no te enseña nada para la próxima vez.", ""],
+      "objective": 2
+    },
+    {
+      "type": "quiz",
+      "fen": "r1bqkb1r/pppn1ppp/5n2/3N2B1/3P4/8/PP2PPPP/R2QKBNR b KQkq - 0 6",
+      "text": "Momento crítico de una partida tuya, con negras: el blanco acaba de jugar 6.Cxd5, contando con que tu caballo de f6 está clavado. Antes de abrir el motor, decide tú: ¿qué juegas?",
+      "options": [
+        "…Cxd5: la clavada es falsa; si 7.Axd8, …Ab4+ recupera la dama.",
+        "…h6: echas antes al alfil de g5 y luego ya tomas en d5.",
+        "…Ae7: deshaces la clavada con calma y das por perdido el peón."
+      ],
+      "answer": 0,
+      "explanation": "6…Cxd5! 7.Axd8 Ab4+ 8.Dd2 Axd2+ 9.Rxd2 Rxd8 y el negro queda con una pieza de más. En tu análisis, este es el tipo de momento que hay que apuntar y comprobar.",
+      "why": ["", "Pierdes el momento: el alfil se retira o cambia y te quedas con un peón menos. …Cxd5 ganaba una pieza.", "Es sólido, pero regalas un peón cuando podías ganar una pieza con …Cxd5."],
+      "objective": 0
     }
   ]
 }

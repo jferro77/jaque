@@ -20,26 +20,28 @@
       "fen": "rn3rk1/pbppq1pp/1p2pb2/4N2Q/3PN3/3B4/PPP2PPP/R3K2R w KQ - 6 11",
       "text": "Pregunta 2: ¿cuál es el desequilibrio que más pesa aquí?",
       "options": [
-        "La seguridad del rey negro: cinco piezas blancas apuntan al enroque y casi ninguna negra lo defiende.",
-        "La estructura de peones del flanco de dama.",
-        "El material."
+        "La seguridad del rey negro: cinco piezas blancas apuntan al enroque.",
+        "La estructura: el negro tiene peones débiles en el flanco de dama y en el centro.",
+        "El material: el blanco tiene un peón más que el negro."
       ],
       "answer": 0,
       "explanation": "Las piezas negras de b7 y b8 están lejos. Cuando hay tanta diferencia de fuerzas cerca del rey, el plan es el ataque directo.",
-      "why": ["", "La estructura del flanco de dama pesa poco ahora.", "El material está igualado."]
+      "why": ["", "La estructura negra está sana; lo que decide es el ataque al rey.", "El material está igualado."],
+      "objective": 0
     },
     {
       "type": "quiz",
       "fen": "rn3rk1/pbppq1pp/1p2pb2/4N2Q/3PN3/3B4/PPP2PPP/R3K2R w KQ - 6 11",
       "text": "Pregunta 4: ¿por qué candidata empieza un maestro su cálculo?",
       "options": [
-        "Por el enroque, porque es lo más seguro.",
-        "Por una jugada de peón en el flanco de dama.",
-        "Por la más forzante: Dxh7+, porque si funciona termina la partida y si no, se descarta rápido."
+        "Por el enroque largo, que pone el rey a salvo primero.",
+        "Por Cxf6+, que cambia un defensor del enroque negro.",
+        "Por la más forzante, Dxh7+: si funciona, gana; si no, se descarta."
       ],
       "answer": 2,
       "explanation": "El orden importa: primero las forzantes. Aquí Dxh7+ lleva a mate. Enrocar sería razonable, pero dejaría escapar la oportunidad.",
-      "why": ["Enrocar es razonable, pero no es lo más forzante.", "Una jugada de peón lejos del rey negro no es forzante.", ""]
+      "why": ["Es una jugada tranquila: se mira después de las forzantes.", "Es forzante, pero Dxh7+ lo es aún más y gana: se calcula primero.", ""],
+      "objective": 0
     },
     {
       "type": "guess",
@@ -48,19 +50,21 @@
       "solution": ["Qxh7+"],
       "hint": "La candidata más forzante.",
       "success": "Dxh7+! El razonamiento llevó a la jugada: el rey estaba indefenso y la candidata forzante funcionaba.",
-      "failure": "Dxh7+: la candidata más forzante, coherente con el plan de ataque."
+      "failure": "Dxh7+: la candidata más forzante, coherente con el plan de ataque.",
+      "objective": 0
     },
     {
       "type": "quiz",
       "text": "Al repasar una partida comentada, ¿cuál es la mejor forma de aprender?",
       "options": [
-        "Leer las jugadas deprisa hasta el final.",
-        "Mirar solo la posición final.",
-        "Tapar la jugada siguiente, intentar adivinarla y explicar por qué, y solo después leer el comentario."
+        "Leer las jugadas deprisa hasta el final para ver el resultado.",
+        "Reproducirla entera en el tablero y fijarse en la posición final.",
+        "Tapar cada jugada, adivinarla, explicar por qué y luego leer."
       ],
       "answer": 2,
       "explanation": "Adivinar la jugada te obliga a pensar como el maestro. Compara tu razonamiento con el suyo: ahí está el aprendizaje.",
-      "why": ["Leer deprisa no te hace pensar.", "La posición final no muestra el camino.", ""]
+      "why": ["Leer deprisa no te obliga a pensar.", "Reproducirla sin pensar las jugadas tampoco te entrena.", ""],
+      "objective": 2
     }
   ]
 }

@@ -34,7 +34,8 @@
       "exact": true,
       "hint": "Pon tu rey en la columna d con tres casillas entre los dos reyes.",
       "success": "¡Exacto! Rd4: entre d4 y d8 hay tres casillas (impar) y les toca a las negras. Tras Rd7, Re5 y el rey blanco entra hacia f5. Cualquier otra jugada blanca solo empata.",
-      "failure": "Rd4: con tres casillas entre los reyes y turno negro, la oposición es tuya y el rey entra por e5."
+      "failure": "Rd4: con tres casillas entre los reyes y turno negro, la oposición es tuya y el rey entra por e5.",
+      "objective": 1
     },
     {
       "type": "guess",
@@ -47,19 +48,21 @@
       ],
       "hint": "Primero acerca el rey al centro; luego ponte frente al rey negro.",
       "success": "¡Bien! Rd4 y, tras Rd7, Rd5 toma la oposición directa: el rey negro tiene que ceder paso y el blanco entra en c6 o e6.",
-      "failure": "Rd4 Rd7 Rd5: oposición directa, y el rey negro debe apartarse."
+      "failure": "Rd4 Rd7 Rd5: oposición directa, y el rey negro debe apartarse.",
+      "objective": 2
     },
     {
       "type": "quiz",
       "text": "Rey blanco en e1, rey negro en e7, le toca mover a las blancas. ¿Quién tiene la oposición?",
       "options": [
-        "Las blancas, porque mueven.",
-        "Nadie: están demasiado lejos.",
-        "Las negras: hay cinco casillas entre ellos (impar) y les toca a las blancas."
+        "Las blancas, porque son las que tienen el turno.",
+        "Nadie: con cinco casillas en medio aún no cuenta.",
+        "Las negras: cinco casillas (impar) y mueven las blancas."
       ],
       "answer": 2,
       "explanation": "Entre e1 y e7 están e2, e3, e4, e5 y e6: cinco casillas. Con número impar, tiene la oposición el bando que NO mueve.",
-      "why": ["Tener el turno no da la oposición: la tiene quien no mueve.", "La oposición también se da a distancia.", ""]
+      "why": ["Tener el turno es una desventaja con un número impar de casillas en medio.", "La oposición a distancia cuenta igual: lo que importa es que el número sea impar.", ""],
+      "objective": 0
     }
   ]
 }

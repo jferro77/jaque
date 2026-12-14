@@ -24,14 +24,15 @@
       "fen": "r1b2rk1/pp4pp/1bq5/4Q2n/5p2/P1NB1P2/1PPB2PP/R4R1K b - - 0 1",
       "text": "Tras ...Cg3+, ¿qué puede hacer el rey blanco?",
       "options": [
-        "Ir a g1.",
-        "Tapar el jaque.",
-        "Solo capturar: hxg3. La casilla g1 la controla tu alfil de b6."
+        "Ir a g1, porque ahí ya no le alcanza el caballo.",
+        "Tapar el jaque con el alfil de d2 o con una torre.",
+        "Solo capturar con hxg3: g1 la vigila tu alfil."
       ],
       "answer": 2,
       "explanation": "Un jaque de caballo no se puede tapar, y g1 está atacada por el alfil de b6. La rama tiene una sola respuesta: hxg3.",
-      "why": ["g1 la controla el alfil de b6.", "Un jaque de caballo no se puede tapar.", ""],
-      "orientation": "black"
+      "why": ["g1 la controla tu alfil de b6.", "Un jaque de caballo no se puede tapar.", ""],
+      "orientation": "black",
+      "objective": 1
     },
     {
       "type": "guess",
@@ -41,19 +42,21 @@
       "hint": "Tras hxg3 se abre la columna h para tu dama.",
       "success": "¡Bien! Cg3+ hxg3 Dh6+ (la dama llega por la columna abierta) Dh5 Dxh5#. Una rama forzada de principio a fin.",
       "failure": "Cg3+ hxg3 Dh6+ Dh5 Dxh5#.",
-      "orientation": "black"
+      "orientation": "black",
+      "objective": 2
     },
     {
       "type": "quiz",
       "text": "Estás calculando la rama A y a mitad se te ocurre la idea B. ¿Qué haces?",
       "options": [
-        "Termino la rama A con una evaluación y luego empiezo B desde el principio.",
-        "Salto a B inmediatamente para no olvidarla.",
-        "Mezclo las dos ideas en la misma variante."
+        "Termino la rama A con una evaluación y luego empiezo B.",
+        "Salto a B enseguida, para no olvidarla, y vuelvo luego a A.",
+        "Juego la idea B en mitad de la rama A, mezclando las dos."
       ],
       "answer": 0,
       "explanation": "Saltar de una rama a otra hace que repitas cálculos y confundas posiciones. Apunta mentalmente la idea B y vuelve a ella cuando acabes A.",
-      "why": ["", "Saltar a mitad de rama te obliga a repetir cálculos.", "Mezclar ideas confunde las posiciones que tienes en la cabeza."]
+      "why": ["", "Al volver a A ya no recordarás dónde estabas: termina cada rama antes de empezar otra.", "Mezclar ideas en una misma variante produce cálculos confusos y errores."],
+      "objective": 0
     }
   ]
 }

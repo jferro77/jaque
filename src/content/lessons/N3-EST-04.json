@@ -20,37 +20,54 @@
       "type": "quiz",
       "text": "¿Por qué una casilla débil en tu campo es un problema duradero?",
       "options": [
-        "Porque las piezas no pueden defender casillas.",
-        "No lo es: se arregla moviendo una pieza.",
-        "Porque los peones no retroceden: una vez que ningún peón puede protegerla, será débil hasta el final de la partida."
+        "Porque las piezas nunca pueden defender bien una casilla.",
+        "No lo es: basta con poner una pieza encima para que deje de ser débil.",
+        "Porque los peones no retroceden: seguirá débil toda la partida."
       ],
       "answer": 2,
       "explanation": "Las piezas pueden defenderla un tiempo, pero tienen otras tareas. Los peones, que son la defensa natural, ya no pueden volver atrás.",
-      "why": ["Las piezas sí pueden defenderla, pero tienen otras tareas.", "Una pieza la tapa un tiempo; la debilidad sigue ahí.", ""]
+      "why": ["Las piezas sí defienden casillas, pero se las puede echar o cambiar; un peón no vuelve.", "La pieza puede ser cambiada o echada; la casilla sigue siendo débil.", ""],
+      "objective": 0
     },
     {
       "type": "quiz",
       "text": "El rival tiene casillas claras débiles en su campo y le falta el alfil de casillas claras. ¿Qué pieza tuya querrás conservar?",
       "options": [
-        "Tu alfil de casillas claras: dominará esas casillas sin que nadie lo dispute.",
-        "Tu alfil de casillas oscuras.",
-        "Ninguna en especial: cambia todo."
+        "Tu alfil de casillas claras: dominará esas casillas sin rival.",
+        "Tu alfil de casillas oscuras, para atacar desde lejos los peones rivales.",
+        "Ninguna en especial: cambia piezas para llegar al final."
       ],
       "answer": 0,
       "explanation": "El alfil del color de las casillas débiles es la pieza ideal para explotarlas. Cambiarlo regalaría parte de tu ventaja.",
-      "why": ["", "Las casillas débiles son claras: un alfil de oscuras nunca las pisa.", "Cambiar todo desperdicia la ventaja de esas casillas."]
+      "why": ["", "Las casillas débiles son claras: el alfil de oscuras no llega a ellas.", "Si cambias el alfil de claras, desaparece la pieza que mejor aprovecha esas casillas."],
+      "objective": 1
     },
     {
       "type": "quiz",
       "text": "¿Qué jugada de peón crea casillas débiles con más facilidad en el enroque?",
       "options": [
-        "Enrocar.",
-        "Avanzar los peones del enroque (g6, h6, f6) sin necesidad.",
-        "Desarrollar los caballos."
+        "Enrocar demasiado pronto, antes de desarrollar las piezas.",
+        "Avanzar sin necesidad los peones del enroque (g6, h6, f6).",
+        "Desarrollar los caballos a f6 o c6 delante de los peones."
       ],
       "answer": 1,
       "explanation": "Cada avance de peón deja atrás casillas que ya no podrá proteger. Delante del rey, esas casillas son puertas para el ataque rival.",
-      "why": ["Enrocar no mueve los peones del enroque.", "", "Los caballos no crean casillas débiles: eso lo hacen los peones."]
+      "why": ["Enrocar no crea casillas débiles; las crean los avances de peones.", "", "Desarrollar caballos no debilita casillas; los peones avanzados sí."],
+      "objective": 0
+    },
+    {
+      "type": "quiz",
+      "fen": "r1bq1rk1/pp2ppbp/2np1np1/8/2PNP3/2N1B3/PP2BPPP/R2QK2R w KQ - 0 1",
+      "text": "Juegas con blancas. Si desapareciera el alfil de g7, f6 y h6 quedarían débiles. ¿Qué plan apunta a esas casillas?",
+      "options": [
+        "Ah6 enseguida: cambias el alfil de g7 sin perder un solo tiempo.",
+        "Dd2 y luego Ah6: cambias el alfil que defiende esas casillas.",
+        "Cd5: cambias el caballo de f6 que defiende el enroque."
+      ],
+      "answer": 1,
+      "explanation": "Con Dd2 la dama apoya h6; después Ah6 cambia el alfil de g7 y f6 y h6 se quedan sin defensor.",
+      "why": ["Pierde una pieza: …Axh6 y nada recupera. Primero hay que apoyar h6 con la dama.", "", "Deja el caballo de d4 sin apoyo y el negro sale mejor de los cambios; el motor lo da como error."],
+      "objective": 1
     }
   ]
 }

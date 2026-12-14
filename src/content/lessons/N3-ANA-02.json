@@ -22,31 +22,44 @@
       "solution": ["Bh4+", "Kg6", "Bxe7"],
       "hint": "Un jaque de alfil que echa al rey de la defensa del caballo.",
       "success": "¡Bien! Ah4+ y Axe7: el rey tuvo que abandonar al caballo. Una jugada así decide un final; si la dejas pasar, el momento desaparece.",
-      "failure": "Ah4+! El rey se aparta y Axe7 gana una pieza."
+      "failure": "Ah4+! El rey se aparta y Axe7 gana una pieza.",
+      "objective": 0
+    },
+    {
+      "type": "guess",
+      "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R b KQkq - 5 4",
+      "text": "Otra posición, ahora con negras. El caballo de g5 y el alfil de c4 atacan f7 a la vez: es un momento crítico. ¿Qué juegas?",
+      "solution": ["d5"],
+      "hint": "Corta la diagonal del alfil de c4 con un peón.",
+      "success": "¡Bien! …d5 tapa la diagonal del alfil y abre la tuya. Defender f7 con calma (…De7, …h6) llega tarde.",
+      "failure": "…d5: corta la diagonal del alfil hacia f7. Con …h6 o …De7 el blanco gana material en f7.",
+      "objective": 0
     },
     {
       "type": "quiz",
       "text": "En el gráfico de evaluación de tu partida, ¿dónde están normalmente los momentos críticos?",
       "options": [
-        "Donde la línea da un salto grande: alguien cometió un error o dejó pasar una oportunidad.",
-        "En las primeras diez jugadas siempre.",
-        "Donde la línea está plana."
+        "Donde la línea da un salto grande: alguien falló o dejó pasar algo.",
+        "En las diez primeras jugadas, que es donde se decide la apertura.",
+        "Donde la línea está plana durante mucho rato: nadie supo qué plan seguir."
       ],
       "answer": 0,
       "explanation": "Un salto indica que la evaluación cambió de golpe. Mira la posición justo ANTES del salto: ahí había que pensar más.",
-      "why": ["", "No siempre: los errores pueden llegar en cualquier fase.", "Una línea plana indica que nada cambió."]
+      "why": ["", "En la apertura la evaluación suele moverse poco; los saltos grandes llegan después.", "Una línea plana indica que nadie se equivocó gravemente; los momentos críticos son los saltos."],
+      "objective": 1
     },
     {
       "type": "quiz",
       "text": "Durante la partida, ¿cuándo merece la pena gastar mucho tiempo?",
       "options": [
-        "Solo en la apertura.",
-        "Cuando la decisión es irreversible (cambio de estructura, sacrificio, cambio de piezas que lleva a un final) o hay táctica en el aire.",
-        "En cada jugada por igual."
+        "En la apertura, para salir con ventaja y no tener que pensar tanto después.",
+        "Ante una decisión irreversible (estructura, sacrificio, paso a un final) o con táctica en el aire.",
+        "En todas las jugadas por igual, para no cometer nunca un descuido por ir rápido."
       ],
       "answer": 1,
       "explanation": "Las jugadas rutinarias se juegan rápido para guardar tiempo para los momentos críticos.",
-      "why": ["La apertura suele ser lo más conocido; los momentos difíciles llegan después.", "", "Repartir el tiempo por igual te deja sin reloj cuando más lo necesitas."]
+      "why": ["La apertura se juega con principios o de memoria; el tiempo hace más falta en las decisiones irreversibles.", "", "Si repartes el reloj por igual, te faltará justo en las jugadas que deciden la partida."],
+      "objective": 2
     }
   ]
 }

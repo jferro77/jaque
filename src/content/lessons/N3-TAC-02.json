@@ -24,7 +24,8 @@
       "solution": ["Qd8+", "Kxd8", "Bg5+", "Kc7", "Bd8#"],
       "hint": "Después de Dd8+ Rxd8, el alfil de d2 da jaque y destapa la torre a la vez.",
       "success": "¡La combinación de Réti! Dd8+ Rxd8 Ag5++ es jaque doble (alfil y torre). Si Re8, Td8#; tras Rc7, Ad8# es mate.",
-      "failure": "Dd8+! Rxd8 y Ag5+ da jaque doble: el rey debe moverse y Ad8# remata."
+      "failure": "Dd8+! Rxd8 y Ag5+ da jaque doble: el rey debe moverse y Ad8# remata.",
+      "objective": 2
     },
     {
       "type": "explain",
@@ -39,7 +40,8 @@
       "solution": ["Nxg6+", "Kg8", "Rg7#"],
       "hint": "Al capturar la dama, el caballo da jaque y destapa el alfil.",
       "success": "¡Mate! Cxg6+ es jaque doble (caballo y alfil): el rey solo puede ir a g8 y Tg7# lo remata.",
-      "failure": "Cxg6+ es jaque doble y gana la dama; después Tg7 es mate."
+      "failure": "Cxg6+ es jaque doble y gana la dama; después Tg7 es mate.",
+      "objective": 0
     },
     {
       "type": "quiz",
@@ -51,7 +53,8 @@
       ],
       "answer": 2,
       "explanation": "Capturar o tapar elimina un jaque, pero el otro sigue. La única jugada legal es mover el rey a una casilla segura; si no la hay, es mate.",
-      "why": ["Al capturar una, la otra sigue dando jaque.", "Tapando uno, el otro sigue dando jaque.", ""]
+      "why": ["Al capturar una, la otra sigue dando jaque.", "Tapando uno, el otro sigue dando jaque.", ""],
+      "objective": 1
     }
   ]
 }

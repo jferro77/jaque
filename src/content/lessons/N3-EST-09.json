@@ -21,38 +21,41 @@
       "fen": "r1bq1rk1/pp2bppp/2n1p3/3n4/3P4/2NB1N2/PP3PPP/R1BQR1K1 b - - 5 10",
       "text": "Juegas con negras contra el aislado. ¿Qué estrategia encaja?",
       "options": [
-        "Dejar que el blanco juegue d4–d5 cuanto antes.",
-        "Bloquear en d5, cambiar piezas (sobre todo las de ataque blancas) y presionar d4 en el final.",
-        "Atacar al rey blanco con todos los peones."
+        "Dejar que el blanco juegue d4–d5 para cambiar el aislado.",
+        "Bloquear en d5, cambiar piezas y atacar d4 en el final.",
+        "Atacar al rey blanco avanzando los peones del enroque."
       ],
       "answer": 1,
       "explanation": "Cada cambio reduce la actividad que compensa el aislado. En el final, d4 será un objetivo fijo.",
-      "why": ["d5 es la liberación del blanco: no conviene permitirla.", "", "Lanzar los peones debilita tu rey sin atacar el aislado."],
-      "orientation": "black"
+      "why": ["d4–d5 es justo la ruptura que libera al blanco: hay que impedirla.", "", "Debilita tu rey cuando el blanco tiene las piezas apuntando a él."],
+      "orientation": "black",
+      "objective": 2
     },
     {
       "type": "quiz",
       "text": "Juegas con el aislado. ¿Qué ruptura libera tu posición y suele ser la idea táctica clave?",
       "options": [
         "d4–d5, que abre líneas para tus piezas activas.",
-        "a2–a4.",
-        "f2–f4 en todos los casos."
+        "a2–a4, para ganar espacio en el flanco de dama.",
+        "f2–f4–f5, para lanzar los peones contra el rey."
       ],
       "answer": 0,
       "explanation": "Cuando las piezas están bien colocadas, d5 cambia el peón débil y abre diagonales y columnas en el momento justo.",
-      "why": ["", "a4 no toca el centro ni libera tus piezas.", "f4 no siempre encaja y deja débil e4 y tu rey."]
+      "why": ["", "No toca el centro ni libera tus piezas.", "Debilita tu propio rey y la casilla e4; la ruptura liberadora es d5."],
+      "objective": 1
     },
     {
       "type": "quiz",
       "text": "¿Cuándo es más débil el peón aislado?",
       "options": [
-        "En el final, con pocas piezas: ya no da actividad y es fácil de atacar.",
-        "En la apertura.",
-        "Nunca es débil."
+        "En el final: ya no da actividad y es fácil de atacar.",
+        "En la apertura, antes de que las piezas lo defiendan.",
+        "En el medio juego, cuando hay más piezas para atacarlo."
       ],
       "answer": 0,
       "explanation": "Regla práctica: con muchas piezas, el aislado da dinamismo; con pocas, es una debilidad.",
-      "why": ["", "En la apertura el aislado da espacio y casillas a las piezas.", "Sí puede ser débil: depende de cuántas piezas queden."]
+      "why": ["", "En la apertura todavía no es un objetivo: el rival no ha colocado piezas contra él.", "Con muchas piezas es cuando más actividad da; su debilidad pesa en el final."],
+      "objective": 0
     }
   ]
 }

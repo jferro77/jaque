@@ -47,29 +47,31 @@
    "fen": "r1bqk1nr/pppp1ppp/2n5/b3p3/2BPP3/2P2N2/P4PPP/RNBQK2R b KQkq - 0 6",
    "text": "Con blancas, ¿qué has conseguido a cambio del peón?",
    "options": [
-    "El enroque largo",
-    "Nada",
+    "La columna b semiabierta para la torre y presión sobre b7",
+    "Que el negro ya no pueda enrocar corto en la apertura",
     "Centro con c3–d4 y tiempos de desarrollo",
-    "Un final mejor"
+    "Un final mejor gracias a los peones centrales"
    ],
    "answer": 2,
    "explanation": "Cada jugada blanca ha atacado algo: el negro ha gastado tiempos con el alfil. Si el blanco no aprovecha la iniciativa rápido, el peón de menos se notará en el final.",
-   "why": ["El enroque largo no tiene que ver con el peón entregado.", "Sí hay compensación: mira el centro y el desarrollo.", "", "Con un peón menos, el final suele ser peor, no mejor."]
+   "why": ["La columna b ayuda poco aquí; lo importante son el centro y los tiempos ganados.", "El negro puede enrocar sin problemas; lo que ganas es centro y desarrollo.", "", "Con un peón menos el final no te favorece: tu compensación es dinámica, para el medio juego."],
+   "objective": 0
   },
   {
    "type": "quiz",
    "fen": "r1bqk1nr/ppp2ppp/2np4/b3p3/2BPP3/1QP2N2/P4PPP/RNB1K2R b KQkq - 1 7",
    "text": "¿Qué ataca 7.Db3?",
    "options": [
-    "Solo f7",
+    "Solo f7, con la ayuda del alfil de c4",
     "f7 (con el alfil) y b7",
-    "El alfil de a5",
-    "El caballo de c6"
+    "El alfil de a5, que se ha quedado sin defensa",
+    "El caballo de c6, clavado contra el rey"
    ],
    "answer": 1,
    "explanation": "La dama y el alfil de c4 apuntan a f7, y la dama también mira b7. …Dd7 cubre f7 y deja b7 defendido por el alfil de c8.",
-   "why": ["La dama ataca f7, pero no solo eso.", "", "La dama de b3 no llega a a5.", "La dama de b3 no ataca c6."],
-   "orientation": "black"
+   "why": ["También apunta a b7: la dama ataca dos objetivos a la vez.", "", "La dama de b3 no llega a a5: no hay línea entre las dos casillas.", "La dama de b3 no ataca c6 y el caballo no está clavado."],
+   "orientation": "black",
+   "objective": 1
   }
  ]
 }

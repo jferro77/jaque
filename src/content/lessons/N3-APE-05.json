@@ -56,15 +56,16 @@
    "fen": "rnbqkb1r/pp2pppp/2p2n2/8/2pP4/2N2N2/PP2PPPP/R1BQKB1R w KQkq - 0 5",
    "text": "¿Por qué el blanco suele jugar 5.a4?",
    "options": [
-    "Para sacar la torre por a3",
-    "Para nada concreto",
+    "Para sacar la torre por a3 y llevarla al centro",
+    "Para ganar espacio y jugar después b4 y b5",
     "Para impedir …b5, que defendería el peón de c4",
-    "Para atacar al rey"
+    "Para recuperar el peón de c4 en la jugada siguiente"
    ],
    "answer": 2,
    "explanation": "Si el negro juega …b5 sostiene el peón de más. a4 lo evita, aunque deja la casilla b4 al alfil negro.",
-   "why": ["a4 no busca sacar la torre: mira qué jugada negra impide.", "Sí tiene un motivo concreto: mira el peón de c4.", "", "a4 está lejos del rey negro."],
-   "orientation": "black"
+   "why": ["Esa maniobra es rara y lenta; a4 sirve para impedir …b5.", "No es un plan de espacio: con a4 se impide …b5, que sostendría el peón de c4.", "", "a4 no ataca c4; el peón se recupera después con e3 y Axc4."],
+   "orientation": "black",
+   "objective": 1
   },
   {
    "type": "quiz",
@@ -79,7 +80,8 @@
    "answer": 1,
    "explanation": "Pierdes la pareja de alfiles, pero la columna h abierta y una estructura sana compensan.",
    "why": ["Tras …Dc7, Cxf5 te quita el alfil y dobla tus peones.", "", "…g6 debilita las casillas negras y, tras f3, el alfil sigue sin sitio cómodo.", "Retomar con el peón de e6 dobla tus peones y no abre la columna h."],
-   "orientation": "black"
+   "orientation": "black",
+   "objective": 2
   }
  ]
 }

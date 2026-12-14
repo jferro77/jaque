@@ -27,7 +27,8 @@
       "hint": "La fila que el rey blanco quiere pisar.",
       "success": "¡Bien! Tb6: el rey blanco ya no puede ir a la sexta fila. Si avanza e5, tu torre seguirá ahí hasta que el peón llegue a e6.",
       "failure": "Tb6: la torre en la tercera fila corta al rey blanco.",
-      "orientation": "black"
+      "orientation": "black",
+      "objective": 0
     },
     {
       "type": "guess",
@@ -38,19 +39,21 @@
       "hint": "Lleva la torre lo más lejos posible del rey blanco.",
       "success": "¡Exacto! Tb1 y jaques desde atrás: el peón ya no tapa al rey y este no puede acercarse a la torre sin abandonar el peón. Tablas.",
       "failure": "Tb1: torre al fondo y jaques desde atrás. El peón en e6 ya no protege al rey de los jaques verticales.",
-      "orientation": "black"
+      "orientation": "black",
+      "objective": 2
     },
     {
       "type": "quiz",
       "text": "¿Por qué la torre espera en la tercera fila y no se va a dar jaques desde el principio?",
       "options": [
-        "Porque las torres no pueden dar jaques desde lejos.",
-        "Es indiferente.",
-        "Porque con el peón en la cuarta o la quinta, el rey blanco se escondería delante de él; cuando el peón llega a la sexta, ese escondite desaparece."
+        "Porque desde lejos sus jaques no molestan al rey blanco.",
+        "Da igual: dar jaques desde el principio también hace tablas en esta posición.",
+        "Con el peón en la 4.ª o 5.ª, el rey se escondería delante de él."
       ],
       "answer": 2,
       "explanation": "El orden importa: primero impedir que el rey avance; solo cuando el peón pisa la sexta (y le quita el refugio a su propio rey) empiezan los jaques desde atrás.",
-      "why": ["Las torres dan jaque desde cualquier distancia.", "No es indiferente: el orden decide si son tablas.", ""]
+      "why": ["Los jaques de lejos sí molestan; el problema es que el rey encuentra refugio delante del peón.", "Con el peón en la cuarta o quinta, el rey se esconde delante y los jaques se acaban.", ""],
+      "objective": 1
     }
   ]
 }

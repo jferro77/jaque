@@ -25,7 +25,8 @@
       "exact": true,
       "hint": "Jaque por la columna d; luego la torre sube a d4.",
       "success": "¡Bien! Td1+ aleja al rey a la columna e y Td4 prepara el puente: cuando el rey blanco salga y reciba jaques, la torre se interpondrá en b4.",
-      "failure": "Td1+ Re7 Td4: cortar y preparar el puente."
+      "failure": "Td1+ Re7 Td4: cortar y preparar el puente.",
+      "objective": 0
     },
     {
       "type": "demo",
@@ -41,19 +42,21 @@
       "solution": ["Rb4"],
       "hint": "La torre tapa el jaque en la columna b.",
       "success": "¡El puente! Tb4 tapa el jaque; si Txb4, Rxb4 y el peón corona. Se acabaron los jaques.",
-      "failure": "Tb4: la torre de la cuarta fila se interpone y el peón corona."
+      "failure": "Tb4: la torre de la cuarta fila se interpone y el peón corona.",
+      "objective": 1
     },
     {
       "type": "quiz",
       "text": "¿Por qué la torre sube precisamente a la CUARTA fila?",
       "options": [
-        "Para defender el peón desde atrás.",
-        "Para poder interponerse en la columna del rey cuando este salga y reciba jaques desde abajo.",
-        "Para atacar a la torre rival."
+        "Para defender el peón de b7 desde atrás si la torre rival llega a atacarlo.",
+        "Para taparse en la columna del rey cuando este salga y reciba jaques.",
+        "Para atacar a la torre rival desde lejos y obligarla a cambiarse."
       ],
       "answer": 1,
       "explanation": "El rey blanco sale hacia la quinta fila; desde la cuarta, la torre puede tapar el jaque vertical justo debajo de él. Es el «puente» por el que el rey cruza a salvo.",
-      "why": ["La cuarta fila no está detrás del peón.", "", "La torre rival no es el objetivo de esa maniobra."]
+      "why": ["El peón no necesita esa defensa; la torre sube para tapar los jaques.", "", "La torre no busca cambiar: sube para interponerse ante los jaques."],
+      "objective": 2
     }
   ]
 }

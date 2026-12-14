@@ -64,5 +64,7 @@ describe('Profundidad adaptativa', () => {
     expect(deepCandidates(review, 9)).toEqual([0, 1, 3, 5, 6])
     expect(deepCandidates(review)).toEqual([0, 1, 3, 6])
     expect(deepCandidates(review, 2)).toEqual([1, 3])
+    // Móvil: solo brillantes y grandes, como mucho 3.
+    expect(deepCandidates(review, 3, false)).toEqual([1, 3, 6])
   })
 })

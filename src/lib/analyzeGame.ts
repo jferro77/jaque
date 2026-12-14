@@ -14,6 +14,8 @@ export interface AnalyzeOptions {
    * (o si no supera `depth`), una sola pasada.
    */
   deepDepth?: number
+  /** Límites del repaso (por defecto, los de ordenador: 4 jugadas, incluidas las cercanas al umbral). */
+  deepLimits?: DeepLimits
   onProgress?: (done: number, total: number) => void
   signal?: AbortSignal
 }
@@ -23,17 +25,23 @@ export const MAX_DEEP_PLIES = 4
 /** Diferencia entre la 1.ª y la 2.ª línea a partir de la que una jugada «mejor» podría ser «Gran jugada» (umbral 0,15). */
 const NEAR_GREAT_GAP = 0.1
 
+export interface DeepLimits {
+  maxPlies: number
+  /** ¿Repasar también las «mejores» cerca del umbral? (en el móvil, no: son la mayoría y doblan el coste) */
+  nearGreat: boolean
+}
+
 /**
  * Jugadas que merece la pena repasar más hondo: las que salieron «Brillante» o «Gran jugada» (para quitar los
  * falsos positivos por ruido del motor) y las «mejores» que se quedaron cerca del umbral de «Gran jugada».
  * Primero las brillantes y grandes; como mucho `max`.
  */
-export function deepCandidates(review: GameReview, max = MAX_DEEP_PLIES): number[] {
+export function deepCandidates(review: GameReview, max = MAX_DEEP_PLIES, nearGreat = true): number[] {
   const rank = (i: number): number => {
     const m = review.moves[i]
     if (m.cls === 'brilliant') return 0
     if (m.cls === 'great') return 1
-    if (m.cls === 'best' && m.gap !== undefined && m.gap >= NEAR_GREAT_GAP) return 2
+    if (nearGreat && m.cls === 'best' && m.gap !== undefined && m.gap >= NEAR_GREAT_GAP) return 2
     return -1
   }
   return review.moves
@@ -90,7 +98,7 @@ export async function analyzeGame(game: ImportedGame, analyse: Analyser, opts: A
     )
   const first = build()
   if (!deep) return first
-  const plies = deepCandidates(first)
+  const plies = deepCandidates(first, opts.deepLimits?.maxPlies ?? MAX_DEEP_PLIES, opts.deepLimits?.nearGreat ?? true)
   // Solo la posición de antes: la diferencia entre sus dos líneas decide «Gran jugada» y, como la jugada es la
   // mejor, su línea da también la evaluación de después. Repasar la de después doblaría el coste sin cambiar la clase.
   const positions = plies.filter((i) => !over[i])

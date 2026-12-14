@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { deepDepthFor, defaultDepth, deviceTier } from './device'
+import { deepDepthFor, deepLimits, defaultDepth, deviceTier } from './device'
 import { addGameTiming, measuredSecondsPerGame, readPerf, summarize, writePerf, type GameTiming } from './perf'
 
 describe('Profundidad según el dispositivo', () => {
@@ -17,6 +17,10 @@ describe('Profundidad según el dispositivo', () => {
     expect(defaultDepth({ cores: 4, mobile: true })).toBe(10)
     expect(defaultDepth({ cores: 8, memoryGB: 4, mobile: true })).toBe(12)
     expect(defaultDepth({ cores: 16, memoryGB: 8, mobile: false })).toBe(12)
+  })
+  it('repasa menos en el móvil', () => {
+    expect(deepLimits({ cores: 8, memoryGB: 4, mobile: true })).toEqual({ maxPlies: 3, nearGreat: false })
+    expect(deepLimits({ cores: 8, mobile: false })).toEqual({ maxPlies: 4, nearGreat: true })
   })
   it('repasa a 16 solo si la base no llega', () => {
     expect(deepDepthFor(10)).toBe(16)

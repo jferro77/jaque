@@ -13,7 +13,7 @@ import { bookPositions, REVIEW_VERSION, type GameReview } from '../../lib/review
 import { newSrsCard, Rating } from '../../lib/srs'
 import { shouldPauseForBattery, type BatteryInfo } from '../../lib/analyzeAll'
 import { createEngine, type Engine } from '../engine/engine'
-import { currentDevice, DEEP_MOVETIME_MS, deepDepthFor, defaultDepth } from '../../lib/device'
+import { currentDevice, DEEP_MOVETIME_MS, deepDepthFor, deepLimits, defaultDepth } from '../../lib/device'
 import { addGameTiming, heapMB, readPerf, writePerf } from '../../lib/perf'
 import type { ImportedGame } from '../../lib/db'
 import { t } from '../../i18n'
@@ -62,7 +62,7 @@ async function analyzeOne(eng: Engine, g: ImportedGame, depth: number, bookEpds:
       }
       return r
     },
-    { bookEpds, depth, deepDepth, signal, onProgress: (d, t) => set({ partial: d / t }) },
+    { bookEpds, depth, deepDepth, deepLimits: deepLimits(currentDevice()), signal, onProgress: (d, t) => set({ partial: d / t }) },
   )
   const seconds = (performance.now() - t0) / 1000
   heapPeak = Math.max(heapPeak, heapMB() ?? 0)

@@ -42,6 +42,16 @@ export const DEEP_DEPTH = 16
 /** Tope de tiempo por posición del repaso (la prof. 16 tiene picos de segundos; en el móvil, más). */
 export const DEEP_MOVETIME_MS = 1500
 
+/**
+ * Cuánto se repasa por partida. Medido en un Poco F3 (Snapdragon 870; 49 partidas reales): prof. 12 ≈ 102 ms por
+ * posición (6,8 s por partida) y el repaso ≈ 1,1 s por posición. Con 4 candidatas y las «casi Gran jugada» el
+ * repaso añadía un 53 % (3,2 candidatas por partida; 26 de 49 llegaban al tope). En el móvil solo se repasan las
+ * «Brillante»/«Gran jugada» (lo que importa: quitar falsos positivos), como mucho 3.
+ */
+export function deepLimits(d: DeviceInfo): { maxPlies: number; nearGreat: boolean } {
+  return d.mobile ? { maxPlies: 3, nearGreat: false } : { maxPlies: 4, nearGreat: true }
+}
+
 /** Profundidad del repaso de las candidatas, o undefined si la base ya llega (no hace falta repasar). */
 export function deepDepthFor(base: number): number | undefined {
   return base < DEEP_DEPTH ? DEEP_DEPTH : undefined

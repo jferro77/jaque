@@ -1334,3 +1334,44 @@ No comprobado:
 - La app Android (Capacitor) en inglés, el cambio de idioma sincronizado entre dos dispositivos reales y la
   notificación push en inglés.
 - El inglés no lo ha revisado un nativo; los términos de ajedrez siguen el uso de Lichess (fork, pin, skewer…).
+
+## Fase 5 · mediciones en Android real (2026-12-14)
+Xiaomi Poco F3 (M2012K11AG): Snapdragon 870, 6 GB (la WebView ve 8 núcleos y `deviceMemory` 4 → gama media →
+prof. 12, bien detectado), Android 13, WebView 159. APK debug de `main` (fases 1–6) instalado con `adb install -r`
+(conserva los datos: 52 partidas, todas analizadas).
+
+| Medida | Resultado |
+|---|---|
+| Arranque nativo (`am start -W`, `TotalTime`) | 1,9 s en frío; 1,0–1,2 s después |
+| Arranque de la app (en la app, hasta el primer pintado) | 200–350 ms |
+| Motor listo | 3,7 s la primera vez (descarga y compilación del WASM); 0,3 s después |
+| Prof. 10 / 12 / 14 (233 posiciones de 3 partidas suyas) | 23 / 102 / 683 ms por posición de media (máx. 0,2 / 2,5 / 5,6 s) |
+| Prof. 16 con tope de 1,5 s | 1,13 s por posición; llega a prof. ≥ 14 |
+| Partida media (67 posiciones) a prof. 12 | ~6,8 s; el repaso (antes) +3,6 s (+53 %) |
+| Memoria (RSS) durante el análisis | proceso de la app ~117–127 MB; proceso de la WebView (renderer + worker) ~205–240 MB |
+| Temperatura de la batería | 30,0 °C sin cambios (no hubo análisis sostenido; ver abajo) |
+
+- **Ajuste hecho** (`deepLimits` en `lib/device.ts`, con tests): en sus 49 partidas había 3,2 candidatas al repaso por
+  partida y 26 llegaban al tope de 4; la mayoría eran «mejores» cerca del umbral, no «Gran jugada»/«Brillante»
+  (2,3 por partida). En el móvil solo se repasan las «Brillante»/«Gran jugada», como mucho 3 (≈ +30 % en vez de
+  +53 %). En el ordenador sigue igual. La profundidad por defecto **no cambia**: 6,8 s por partida a prof. 12 es
+  razonable (1 000 partidas ≈ 2 h) y la prof. 10 pierde precisión; el tope de gama baja (10) sigue igual.
+- **En segundo plano, «Analizar todas» no avanza.** Con la app en segundo plano (y luego con la pantalla bloqueada) se
+  analizaron 2 partidas en 10 min: Android congela la WebView y su worker (una búsqueda «de 1,5 s» midió 546 s). No
+  es un fallo de la cola: al volver a primer plano sigue donde iba. Para analizar en segundo plano haría falta un
+  servicio en primer plano nativo (Capacitor plugin + notificación persistente); queda como propuesta. Mientras, el
+  aviso de «Analizar todas» podría decir «con la app abierta».
+
+No se pudo medir (la pantalla se bloqueó y saltó una alarma; desbloquear el móvil le toca al usuario):
+- Análisis sostenido en primer plano (s/partida reales en la app, consumo de batería con `dumpsys batterystats` y
+  temperatura de la CPU bajo carga).
+- La pausa por batería (simulada con `dumpsys battery unplug` + `set level 10`) y la reanudación al «enchufar»
+  (`set usb 1`).
+
+Estado del móvil tras las pruebas: batería simulada restaurada (`dumpsys battery reset`), `svc power stayon false`, las
+52 revisiones devueltas desde una copia (para tener partidas pendientes se borraron 24; la app reanalizó 2 en ese
+tiempo, también devueltas) y «Analizar todas» desactivado.
+
+Para terminar, con el móvil en la mano: desbloquearlo, ajustes de desarrollador → «Pantalla activa» (no se apaga
+mientras carga), abrir Jaque en primer plano y avisar; la sesión repite la prueba (borrar revisiones con copia,
+«Analizar todas», batería simulada y pausa) y lo deja todo como estaba.

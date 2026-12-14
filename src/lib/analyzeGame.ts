@@ -2,14 +2,46 @@ import { Chess } from 'chess.js'
 import type { ImportedGame } from './types.ts'
 import { buildReview, countBookPlies, type GameReview, type PositionEval } from './review.ts'
 
-/** Evalúa una posición (FEN) con el motor y devuelve sus mejores líneas desde el bando que mueve. */
-export type Analyser = (fen: string) => Promise<PositionEval>
+/** Evalúa una posición (FEN) a la profundidad pedida y devuelve sus mejores líneas desde el bando que mueve. */
+export type Analyser = (fen: string, depth: number) => Promise<PositionEval>
 
 export interface AnalyzeOptions {
   bookEpds: Set<string>
   depth: number
+  /**
+   * Profundidad adaptativa: la posición de antes de cada jugada candidata a «Gran jugada»/«Brillante» se vuelve a
+   * analizar a esta profundidad (sus dos mejores líneas deciden la clase) y la partida se reclasifica. Sin ella
+   * (o si no supera `depth`), una sola pasada.
+   */
+  deepDepth?: number
   onProgress?: (done: number, total: number) => void
   signal?: AbortSignal
+}
+
+/** Máximo de jugadas que se repasan por partida (acota el coste: la prof. 16 es ~20 veces más cara que la 12). */
+export const MAX_DEEP_PLIES = 4
+/** Diferencia entre la 1.ª y la 2.ª línea a partir de la que una jugada «mejor» podría ser «Gran jugada» (umbral 0,15). */
+const NEAR_GREAT_GAP = 0.1
+
+/**
+ * Jugadas que merece la pena repasar más hondo: las que salieron «Brillante» o «Gran jugada» (para quitar los
+ * falsos positivos por ruido del motor) y las «mejores» que se quedaron cerca del umbral de «Gran jugada».
+ * Primero las brillantes y grandes; como mucho `max`.
+ */
+export function deepCandidates(review: GameReview, max = MAX_DEEP_PLIES): number[] {
+  const rank = (i: number): number => {
+    const m = review.moves[i]
+    if (m.cls === 'brilliant') return 0
+    if (m.cls === 'great') return 1
+    if (m.cls === 'best' && m.gap !== undefined && m.gap >= NEAR_GREAT_GAP) return 2
+    return -1
+  }
+  return review.moves
+    .map((_, i) => i)
+    .filter((i) => rank(i) >= 0)
+    .sort((a, b) => rank(a) - rank(b) || a - b)
+    .slice(0, max)
+    .sort((a, b) => a - b)
 }
 
 /** Analiza todas las posiciones de una partida (una búsqueda por posición) y construye su revisión. */
@@ -26,26 +58,52 @@ export async function analyzeGame(game: ImportedGame, analyse: Analyser, opts: A
     moves.push(san)
     fens.push(chess.fen())
   }
+  const checkAbort = () => {
+    if (opts.signal?.aborted) throw new DOMException('Análisis cancelado', 'AbortError')
+  }
+  const over = fens.map((f) => new Chess(f).isGameOver())
+  const deep = opts.deepDepth !== undefined && opts.deepDepth > opts.depth ? opts.deepDepth : undefined
+  // Con repaso, la primera pasada llega al 100 % menos un paso, que es el repaso.
+  const total = fens.length + (deep ? 1 : 0)
   const evals: PositionEval[] = []
   for (let i = 0; i < fens.length; i++) {
-    if (opts.signal?.aborted) throw new DOMException('Análisis cancelado', 'AbortError')
-    const c = new Chess(fens[i])
-    evals.push(c.isGameOver() ? { lines: [], depth: 0 } : await analyse(fens[i]))
-    opts.onProgress?.(i + 1, fens.length)
+    checkAbort()
+    evals.push(over[i] ? { lines: [], depth: 0 } : await analyse(fens[i], opts.depth))
+    opts.onProgress?.(i + 1, total)
   }
-  return buildReview(
-    {
-      gameId: game.id,
-      moves,
-      evals,
-      bookPlies: countBookPlies(moves, opts.bookEpds),
-      clocks: game.clocks,
-      initialTime: game.initialTime,
-      openingName: game.opening,
-      whiteRating: game.whiteRating,
-      blackRating: game.blackRating,
-      result: game.result,
-    },
-    opts.depth,
-  )
+  const bookPlies = countBookPlies(moves, opts.bookEpds)
+  const build = () =>
+    buildReview(
+      {
+        gameId: game.id,
+        moves,
+        evals,
+        bookPlies,
+        clocks: game.clocks,
+        initialTime: game.initialTime,
+        openingName: game.opening,
+        whiteRating: game.whiteRating,
+        blackRating: game.blackRating,
+        result: game.result,
+      },
+      opts.depth,
+    )
+  const first = build()
+  if (!deep) return first
+  const plies = deepCandidates(first)
+  // Solo la posición de antes: la diferencia entre sus dos líneas decide «Gran jugada» y, como la jugada es la
+  // mejor, su línea da también la evaluación de después. Repasar la de después doblaría el coste sin cambiar la clase.
+  const positions = plies.filter((i) => !over[i])
+  // Con tope de tiempo puede no llegar a `deep`: se anota la menor profundidad alcanzada.
+  let reached = deep
+  for (let k = 0; k < positions.length; k++) {
+    checkAbort()
+    const e = await analyse(fens[positions[k]], deep)
+    evals[positions[k]] = e
+    if (e.depth > 0) reached = Math.min(reached, e.depth)
+    opts.onProgress?.(fens.length + (k + 1) / positions.length, total)
+  }
+  if (!positions.length) opts.onProgress?.(total, total)
+  const review = build()
+  return positions.length ? { ...review, deepDepth: Math.max(reached, opts.depth), deepPlies: positions.length } : review
 }

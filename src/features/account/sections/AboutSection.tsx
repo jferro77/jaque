@@ -1,5 +1,6 @@
 import Icon from '../../../ui/Icon'
 import { box } from './styles'
+import PerfDetails from './PerfDetails'
 
 /**
  * Dirección pública del código fuente (`VITE_SOURCE_URL`). Chessground y Stockfish son GPL-3.0: al distribuir
@@ -82,6 +83,7 @@ export default function AboutSection({ onPrivacy }: { onPrivacy: () => void }) {
         Jaque {VERSION}
         {BUILT && ` · compilada el ${BUILT}`}
       </p>
+      <PerfDetails />
     </section>
   )
 }

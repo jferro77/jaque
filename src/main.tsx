@@ -6,6 +6,7 @@ import { initTheme } from './ui/theme'
 import { initNative, isNative } from './lib/native'
 import { reportError } from './lib/errorReport'
 import { registerPwa } from './lib/pwaUpdate'
+import { recordStartup } from './lib/perf'
 
 // Errores sin capturar: a la consola y, en producción, al registro (como mucho 5 por sesión, sin datos personales).
 window.addEventListener('error', (e) => {
@@ -26,3 +27,5 @@ createRoot(document.getElementById('root')!).render(
     <App />
   </StrictMode>,
 )
+// Tiempo de arranque (Cuenta → Acerca de → Rendimiento): tras el primer pintado de la app.
+requestAnimationFrame(() => setTimeout(recordStartup, 0))

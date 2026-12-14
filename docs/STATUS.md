@@ -1218,3 +1218,70 @@ Pendiente:
 - No comprobado: el plan fijo en dos dispositivos a la vez (se sincroniza como ajuste: gana el último), el aviso de
   nivel al conectar una cuenta real de Lichess (probado con la prueba de nivel), y la posición de los avisos con la
   muesca de un móvil real (usa `safe-area-inset-top`).
+
+## Auditoría 14-12 · Fase 5: rendimiento (2026-12-14)
+Nada estaba hecho: la profundidad era 12 fija, una sola pasada, y no había ninguna medición en la app.
+
+Medido aquí (ordenador de 16 núcleos, Chromium sin interfaz, `vite preview`, Stockfish 19 lite, MultiPV 2, partida
+de 33 posiciones con mucha táctica):
+
+| Profundidad | ms/posición (media) | peor posición |
+|---|---|---|
+| 10 | 15 | 39 ms |
+| 12 | 32 | 83 ms |
+| 14 | 146 | 0,9 s |
+| 16 | 646 | 11,8 s |
+| 16 con tope de 1,5 s | 338 | 1,5 s (llega a prof. ≥ 13) |
+
+- Motor listo (crear el worker → `readyok`): ~140 ms. Arranque de la app hasta el primer pintado: 66 ms (local, en
+  caliente: no representa un móvil).
+- **Memoria: cada worker de Stockfish ocupa ~160 MB** (memoria privada del navegador antes/después; el `Hash` 1/16/32
+  no cambia nada: es la memoria del WASM). Al cerrarlo se liberan.
+
+Hecho:
+- **Profundidad según el dispositivo** (`lib/device.ts`, con tests): gama baja (≤ 4 núcleos o ≤ 2 GB de
+  `deviceMemory`) → 10; el resto → 12. Un ordenador potente no sube a 14: cuesta ×4,5 y la profundidad adaptativa ya
+  afina lo que importa. Solo es el valor por defecto (`defaultAnalysis()` en `analysisQueue.ts`): quien eligió una
+  profundidad la conserva. En el selector, la de este dispositivo sale como «· recomendada».
+- **Profundidad adaptativa** (`lib/analyzeGame.ts`, con tests): tras la pasada normal se repasa a prof. 16 (tope de
+  1,5 s por posición, `DEEP_MOVETIME_MS`) la posición previa a las jugadas que salieron «Brillante»/«Gran jugada» y a
+  las «mejores» con diferencia ≥ 10 % entre las dos líneas (cerca del umbral del 15 %); como mucho 4 por partida, y se
+  reclasifica. Solo la de antes: sus dos líneas deciden la clase; repasar también la de después doblaba el coste.
+  `Engine.lines` acepta `movetime` (Stockfish para en el primer límite). La revisión guarda `deepDepth` (la menor
+  profundidad alcanzada) y `deepPlies`; el informe dice «Stockfish prof. 12 (16 en las jugadas clave)». Sin cambiar
+  `REVIEW_VERSION`: las partidas ya analizadas no se repiten. Coste estimado: 0–4 posiciones × ≤ 1,5 s por partida.
+- **El motor del análisis por lotes se cierra al acabar** la cola (o al pausarla), en lugar de quedarse vivo: ~160 MB
+  menos mientras no se analiza. Volver a crearlo cuesta ~140 ms.
+- **Mediciones en la app** (`lib/perf.ts`, con tests; solo en este dispositivo, `localStorage` `jaque:perf`, no se
+  envían): arranque (hasta el primer pintado) y DOMContentLoaded, motor listo, por partida analizada segundos,
+  posiciones, posiciones repasadas y su tiempo (las 20 últimas), y pico de memoria JS del hilo principal
+  (`performance.memory`, solo Chrome; no incluye el worker). Se ven en **Cuenta → Acerca de → «Rendimiento de este
+  dispositivo»** (desplegable). «Analizar todas» usa ya los s/partida medidos en este dispositivo (≥ 3 partidas a esa
+  profundidad) para la estimación del aviso.
+- 263 tests; lint 0; build OK (precache 78 entradas / 1.098 KiB, +4 KiB); `npm run e2e` 32/32.
+
+Pendiente / no comprobado:
+- No hay Android a mano: nada de lo anterior está medido en un móvil. Los umbrales de gama, el tope de 1,5 s y el
+  máximo de 4 jugadas salen de un ordenador; hay que confirmarlos con las mediciones de abajo.
+- No probado contra Stockfish a prof. 20 si el repaso reduce de verdad los falsos «Gran jugada» en partidas reales
+  (el test usa un motor falso).
+- El motor del tablero de análisis (`getEngine()`, también lo usan «¿Por qué es un error?» y los puzzles de tus
+  errores) sigue vivo toda la sesión una vez abierto (~160 MB). Cerrarlo al salir de esas pantallas sería el siguiente
+  ahorro; no se hizo para no tocar lo que funciona.
+- `secondsPerGame` (tabla de la estimación) no se ha recalibrado: en cuanto hay 3 partidas medidas manda lo medido.
+
+### Mediciones que tiene que hacer el usuario en el móvil (Android de gama media)
+Con la app instalada (la de la tienda o `npx cap run android`) y, mejor, recién abierta:
+1. **Arranque**: cierra la app del todo, ábrela, ve a Cuenta → Acerca de → «Rendimiento de este dispositivo» y anota
+   «Arranque» (repite 3 veces, en frío). Además, con el móvil por USB: `adb shell am start -W -n app.jaque/.MainActivity`
+   da `TotalTime` (arranque nativo + WebView).
+2. **Motor**: abre Análisis (tablero) una vez y vuelve al panel: «Motor listo».
+3. **Análisis por lotes**: con ~20 partidas importadas, «Analizar» (o «Analizar todas» unos 10 min). En el panel:
+   s/partida, ms/posición y % de repaso. Anota también la gama que detecta (núcleos, GB) y la profundidad recomendada.
+4. **Batería y temperatura**: antes y después de 10–15 min de «Analizar todas» sin cargador, Ajustes → Batería
+   (uso de Jaque, %) y la temperatura con `adb shell dumpsys battery` (campo `temperature`, en décimas de °C).
+5. **Memoria del worker**: durante el análisis, `adb shell dumpsys meminfo app.jaque` (o el proceso de WebView que
+   salga) y anota `TOTAL PSS`; repite con la app quieta en Inicio tras acabar (el worker se cierra: debería bajar
+   ~150 MB). Alternativa: `chrome://inspect` en el ordenador → la WebView → Memory.
+Con eso se decide: si a prof. 12 pasa de ~15 s/partida o calienta mucho, bajar la gama media a 10 o el tope del
+repaso; si el repaso se lleva > 30 % del tiempo, bajar `MAX_DEEP_PLIES`.

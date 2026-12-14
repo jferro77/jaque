@@ -1,5 +1,6 @@
 import type { EngineLine, PositionEval } from '../../lib/review'
 import { parseBestMove, parseInfo, type EngineInfo } from '../../lib/uci'
+import { writePerf } from '../../lib/perf'
 
 /**
  * Stockfish 19 lite single-thread en un Web Worker (no necesita COOP/COEP).
@@ -14,11 +15,16 @@ export class Engine {
   private searching = false
 
   constructor() {
+    const t0 = performance.now()
     this.worker = new Worker(`${import.meta.env.BASE_URL}engine/stockfish-19-lite-single.js`)
     this.worker.onmessage = (e) => this.onLine(String(e.data))
     this.ready = new Promise((resolve) => {
       this.onLine = (l) => {
-        if (l === 'readyok') resolve()
+        if (l === 'readyok') {
+          // Medición (Cuenta → Acerca de → Rendimiento): descarga + compilación del WASM + arranque.
+          writePerf({ engineReadyMs: Math.round(performance.now() - t0) })
+          resolve()
+        }
       }
       this.send('uci')
       this.send('setoption name Hash value 32')
@@ -38,11 +44,11 @@ export class Engine {
     this.worker.terminate()
   }
 
-  /** Mejores líneas de la posición (desde el bando que mueve) a la profundidad pedida. */
-  async lines(fen: string, depth: number, multipv = 2): Promise<PositionEval> {
+  /** Mejores líneas de la posición (desde el bando que mueve) a la profundidad pedida (con `movetime`, como mucho ese tiempo). */
+  async lines(fen: string, depth: number, multipv = 2, movetime?: number): Promise<PositionEval> {
     const lines: EngineLine[] = []
     let reached = 0
-    await this.analyse(fen, { depth, multipv }, (i) => {
+    await this.analyse(fen, { depth, multipv, movetime }, (i) => {
       lines[i.multipv - 1] = { cp: i.cp, mate: i.mate, pv: i.pv }
       reached = i.depth
     })
@@ -79,7 +85,9 @@ export class Engine {
       }
       this.send(`setoption name MultiPV value ${opts.multipv ?? 1}`)
       this.send(`position fen ${fen}`)
-      this.send(opts.movetime ? `go movetime ${opts.movetime}` : `go depth ${opts.depth ?? 18}`)
+      // Con los dos límites, Stockfish para en el primero que alcance.
+      const limits = [opts.depth && `depth ${opts.depth}`, opts.movetime && `movetime ${opts.movetime}`].filter(Boolean)
+      this.send(`go ${limits.length ? limits.join(' ') : 'depth 18'}`)
     })
     return this.current
   }

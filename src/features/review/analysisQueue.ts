@@ -13,6 +13,9 @@ import { bookPositions, REVIEW_VERSION, type GameReview } from '../../lib/review
 import { newSrsCard, Rating } from '../../lib/srs'
 import { shouldPauseForBattery, type BatteryInfo } from '../../lib/analyzeAll'
 import { createEngine, type Engine } from '../engine/engine'
+import { currentDevice, DEEP_MOVETIME_MS, deepDepthFor, defaultDepth } from '../../lib/device'
+import { addGameTiming, heapMB, readPerf, writePerf } from '../../lib/perf'
+import type { ImportedGame } from '../../lib/db'
 
 /**
  * Análisis por lotes: una instancia propia de Stockfish (Web Worker) recorre las partidas pendientes,
@@ -29,7 +32,43 @@ export interface AnalysisSettings {
   limit: number
   depth: number
 }
-export const DEFAULT_ANALYSIS: AnalysisSettings = { limit: 20, depth: 12 }
+/** Ajustes por defecto: la profundidad depende del dispositivo (10 en gama baja, 12 en el resto). */
+export function defaultAnalysis(): AnalysisSettings {
+  return { limit: 20, depth: defaultDepth(currentDevice()) }
+}
+export const analysisSettings = () => getSetting<AnalysisSettings>('analysis', defaultAnalysis())
+
+/**
+ * Analiza una partida con profundidad adaptativa (las candidatas a «Gran jugada»/«Brillante» se repasan a 16, con tope de tiempo)
+ * y guarda cuánto tardó en las mediciones de este dispositivo (Cuenta → Acerca de → Rendimiento).
+ */
+async function analyzeOne(eng: Engine, g: ImportedGame, depth: number, bookEpds: Set<string>, signal: AbortSignal) {
+  const deepDepth = deepDepthFor(depth)
+  const t0 = performance.now()
+  let positions = 0
+  let deepPositions = 0
+  let deepMs = 0
+  let heapPeak = readPerf().heapPeakMB ?? 0
+  const review = await analyzeGame(
+    g,
+    async (fen, d) => {
+      const t = performance.now()
+      const r = await eng.lines(fen, d, 2, d === depth ? undefined : DEEP_MOVETIME_MS)
+      if (d === depth) positions++
+      else {
+        deepPositions++
+        deepMs += performance.now() - t
+      }
+      return r
+    },
+    { bookEpds, depth, deepDepth, signal, onProgress: (d, t) => set({ partial: d / t }) },
+  )
+  const seconds = (performance.now() - t0) / 1000
+  heapPeak = Math.max(heapPeak, heapMB() ?? 0)
+  const stats = addGameTiming(readPerf(), { seconds, positions, deepPositions, deepSeconds: deepMs / 1000, depth, at: Date.now() })
+  writePerf({ ...stats, heapPeakMB: heapPeak || undefined })
+  return { review, seconds }
+}
 
 export interface QueueState {
   running: boolean
@@ -86,6 +125,15 @@ export async function pendingGames(limit: number) {
 
 let abort: AbortController | null = null
 let engine: Engine | null = null
+
+/**
+ * Cierra el motor del análisis por lotes al terminar: cada worker de Stockfish ocupa ~160 MB (medido; el Hash no
+ * influye) y volver a crearlo cuesta ~150 ms. Así no se queda ocupando memoria del móvil cuando no se usa.
+ */
+function releaseEngine() {
+  engine?.terminate()
+  engine = null
+}
 
 export function cancelAnalysis() {
   abort?.abort()
@@ -166,7 +214,7 @@ async function pendingIds(): Promise<{ ids: string[]; total: number }> {
 async function runAll() {
   if (state.running) return // al terminar el lote en marcha se retoma (ver `finally` de runAnalysis)
   void watchBattery()
-  const settings = await getSetting<AnalysisSettings>('analysis', DEFAULT_ANALYSIS)
+  const settings = await analysisSettings()
   let { ids, total } = await pendingIds()
   abort = new AbortController()
   set({ running: true, mode: 'all', total, done: total - ids.length, partial: 0, error: undefined, notice: undefined })
@@ -193,16 +241,10 @@ async function runAll() {
       }
       const g = await db.games.get(ids.shift()!)
       if (!g) continue
-      const t0 = performance.now()
       set({ current: g.id, partial: 0 })
-      const review = await analyzeGame(g, (fen) => eng.lines(fen, settings.depth, 2), {
-        bookEpds,
-        depth: settings.depth,
-        signal: abort.signal,
-        onProgress: (d, t) => set({ partial: d / t }),
-      })
+      const { review, seconds } = await analyzeOne(eng, g, settings.depth, bookEpds, abort.signal)
       await saveReview(g.id, review)
-      times.push((performance.now() - t0) / 1000)
+      times.push(seconds)
       const recent = times.slice(-10)
       set({ done: state.done + 1, secPerGame: recent.reduce((a, x) => a + x, 0) / recent.length })
       window.dispatchEvent(new CustomEvent<string>(ANALYZED_EVENT, { detail: g.id }))
@@ -215,6 +257,7 @@ async function runAll() {
     }
     eng.stop()
   } finally {
+    releaseEngine()
     set({ running: false, mode: undefined, current: undefined, partial: 0 })
     abort = null
     window.dispatchEvent(new Event(REVIEWS_EVENT))
@@ -224,7 +267,7 @@ async function runAll() {
 /** Analiza las partidas indicadas (o las pendientes según los ajustes). */
 export async function runAnalysis(ids?: string[]) {
   if (state.running) return
-  const settings = await getSetting<AnalysisSettings>('analysis', DEFAULT_ANALYSIS)
+  const settings = await analysisSettings()
   const games = ids
     ? ((await db.games.bulkGet(ids)).filter(Boolean) as Awaited<ReturnType<typeof pendingGames>>)
     : await pendingGames(settings.limit)
@@ -237,12 +280,7 @@ export async function runAnalysis(ids?: string[]) {
     const bookEpds = await loadBookEpds()
     for (const g of games) {
       set({ current: g.id, partial: 0 })
-      const review = await analyzeGame(g, (fen) => eng.lines(fen, settings.depth, 2), {
-        bookEpds,
-        depth: settings.depth,
-        signal: abort.signal,
-        onProgress: (d, t) => set({ partial: d / t }),
-      })
+      const { review } = await analyzeOne(eng, g, settings.depth, bookEpds, abort.signal)
       await saveReview(g.id, review)
       set({ done: state.done + 1 })
       window.dispatchEvent(new CustomEvent<string>(ANALYZED_EVENT, { detail: g.id }))
@@ -252,6 +290,7 @@ export async function runAnalysis(ids?: string[]) {
     if ((e as Error).name !== 'AbortError') set({ error: friendlyError(e, { fallback: 'El análisis se detuvo por un error. Vuelve a intentarlo.' }) })
     eng.stop()
   } finally {
+    releaseEngine()
     set({ running: false, mode: undefined, current: undefined, partial: 0 })
     abort = null
     window.dispatchEvent(new Event(REVIEWS_EVENT))

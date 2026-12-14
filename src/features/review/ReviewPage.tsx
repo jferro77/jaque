@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Chess } from 'chess.js'
 import { uciLineToSan } from '../../lib/chess'
-import { db, getSetting, setSetting, type ImportedGame } from '../../lib/db'
+import { db, setSetting, type ImportedGame } from '../../lib/db'
 import { buildReport } from '../../lib/insights'
 import { sanToSpanish } from '../../lib/openings'
 import type { GameReview } from '../../lib/review'
@@ -11,7 +11,8 @@ import {
   analyzeAll,
   batterySaver,
   cancelAnalysis,
-  DEFAULT_ANALYSIS,
+  analysisSettings,
+  defaultAnalysis,
   pauseAll,
   pendingGames,
   REVIEWS_EVENT,
@@ -22,6 +23,7 @@ import {
   type AnalysisSettings,
 } from './analysisQueue'
 import { estimateSeconds, formatCount, formatDuration, secondsPerGame } from '../../lib/analyzeAll'
+import { measuredSecondsPerGame, readPerf } from '../../lib/perf'
 import { REVIEW_VERSION } from '../../lib/review'
 import ConfirmDialog from '../../ui/ConfirmDialog'
 import { Progress } from './GameReviewView'
@@ -54,13 +56,14 @@ export default function ReviewPage({
 }) {
   const [games, setGames] = useState<ImportedGame[]>([])
   const [reviews, setReviews] = useState<Map<string, GameReview>>(new Map())
-  const [settings, setSettings] = useState<AnalysisSettings>(DEFAULT_ANALYSIS)
+  const [settings, setSettings] = useState<AnalysisSettings>(defaultAnalysis)
   const [pending, setPending] = useState(0)
   const queue = useQueue()
+  const recommendedDepth = useMemo(() => defaultAnalysis().depth, [])
 
   useEffect(() => {
     const load = async () => {
-      const s = await getSetting<AnalysisSettings>('analysis', DEFAULT_ANALYSIS)
+      const s = await analysisSettings()
       setSettings(s)
       setGames(await db.games.orderBy('playedAt').reverse().toArray())
       setReviews(new Map((await db.reviews.toArray()).map((r) => [r.gameId, r])))
@@ -80,6 +83,8 @@ export default function ReviewPage({
   const all = allStatus()
   const analyzedNow = useMemo(() => [...reviews.values()].filter((r) => r.version === REVIEW_VERSION).length, [reviews])
   const unanalyzed = Math.max(0, games.length - analyzedNow)
+  // Lo medido aquí manda sobre la tabla (se lee al abrir el aviso: depende de `askAll`).
+  const measured = useMemo(() => (askAll ? measuredSecondsPerGame(readPerf().games, settings.depth) : undefined), [askAll, settings.depth])
   const items = useMemo(() => games.map((game) => ({ game, review: reviews.get(game.id) })), [games, reviews])
 
   const report = useMemo(
@@ -223,6 +228,7 @@ export default function ReviewPage({
                   ].map(([d, l]) => (
                     <option key={d} value={d}>
                       {l}
+                      {d === recommendedDepth && ' · recomendada'}
                     </option>
                   ))}
                 </select>
@@ -256,8 +262,10 @@ export default function ReviewPage({
           >
             <p>
               Una a una, de la más reciente a la más antigua. Tiempo estimado:{' '}
-              <strong>{formatDuration(estimateSeconds(unanalyzed, settings.depth))}</strong> (unos {secondsPerGame(settings.depth)} s por partida
-              a profundidad {settings.depth}; en el móvil puede tardar el doble).
+              <strong>{formatDuration(estimateSeconds(unanalyzed, settings.depth, measured))}</strong>{' '}
+              {measured
+                ? `(unos ${Math.round(measured)} s por partida, medido en este dispositivo).`
+                : `(unos ${secondsPerGame(settings.depth)} s por partida a profundidad ${settings.depth}; en el móvil puede tardar el doble).`}
             </p>
             <p className="mt-2">
               Puedes pausar cuando quieras y seguir usando la app. Si la cierras, sigue donde iba al volver a abrirla.

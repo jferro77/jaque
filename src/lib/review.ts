@@ -290,6 +290,10 @@ export interface GameReview {
   /** Índices de las jugadas con mayores cambios de evaluación. */
   keyMoments: number[]
   analyzedAt: number
+  /** Profundidad (la menor alcanzada) con la que se repasaron las candidatas a «Gran jugada»/«Brillante». */
+  deepDepth?: number
+  /** Cuántas jugadas se repasaron a `deepDepth`. */
+  deepPlies?: number
 }
 
 const START = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1'

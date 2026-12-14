@@ -363,7 +363,9 @@ function Summary({ review, game }: { review: GameReview; game: ImportedGame }) {
       <p className="mt-2 text-center text-sm text-gray-300">
         En esta partida jugaste como alguien de <b>≈{mine.performance}</b> y tu rival como alguien de <b>≈{theirs.performance}</b>.
       </p>
-      <p className="mt-1 text-center text-xs text-gray-400">Estimado por la precisión · Stockfish prof. {review.depth}</p>
+      <p className="mt-1 text-center text-xs text-gray-400">Estimado por la precisión · Stockfish prof. {review.depth}
+        {review.deepDepth && ` (${review.deepDepth} en las jugadas clave)`}
+      </p>
     </div>
   )
 }

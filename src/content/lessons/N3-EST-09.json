@@ -56,6 +56,17 @@
       "explanation": "Regla práctica: con muchas piezas, el aislado da dinamismo; con pocas, es una debilidad.",
       "why": ["", "En la apertura todavía no es un objetivo: el rival no ha colocado piezas contra él.", "Con muchas piezas es cuando más actividad da; su debilidad pesa en el final."],
       "objective": 0
+    },
+    {
+      "type": "guess",
+      "text": "Con negras, contra el peón aislado de d4. Coloca el alfil de e7 donde ataque el peón.",
+      "fen": "r1bq1rk1/pp2bppp/2n1p3/3n4/3P4/2NB1N2/PP3PPP/R1BQR1K1 b - - 5 10",
+      "solution": ["Bf6"],
+      "exact": true,
+      "hint": "Busca la diagonal que pasa por d4.",
+      "objective": 2,
+      "success": "¡Bien! Desde f6 el alfil presiona d4 junto al caballo de c6; con el bloqueo en d5, el aislado sufre.",
+      "failure": "…Af6 ataca d4 por la diagonal: más presión sobre el peón aislado."
     }
   ]
 }

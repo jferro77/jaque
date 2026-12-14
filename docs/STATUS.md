@@ -1424,3 +1424,9 @@ Las mediciones de rendimiento de la app (`jaque:perf`) se quedan con las de la p
   Space Grotesk + Inter. Detalle en `docs/jaque-improvement/DESIGN_SYSTEM.md`.
 - Adiós al caballo: `Coach` con tres entrenadores elegibles en Apariencia (Vera, Marco, Alex) y 7 expresiones.
   321 tests, lint 0, build ✅. Siguiente: fase 3.
+
+## Transformación integral · Fase 3a: contenido (2026-12-14)
+- Las 17 lecciones N3 sin ejercicio de tablero tienen ya uno (18 `guess` nuevos, validados con Stockfish).
+- Repertorio de Iniciación: de 64 a 22 líneas cortas (JQ-004). Repertorios con notas por jugada clave (`notes`,
+  JQ-003): validadas y mostradas por el entrenador en aperturas; escritas las de N1.
+- `scripts/probe-position.ts` para diseñar ejercicios. 323 tests, lint 0, build ✅. Siguiente: 3b (N4 + notas N2).

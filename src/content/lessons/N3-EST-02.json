@@ -55,6 +55,17 @@
       "explanation": "La condición clave es que ningún peón rival pueda atacarla. Si puede, la pieza será expulsada (aunque a veces ese avance crea otras debilidades).",
       "why": ["Si un peón puede echar al caballo, la casilla no es un puesto avanzado estable.", "", "Además de protegida, la casilla no debe poder ser atacada por peones rivales."],
       "objective": 0
+    },
+    {
+      "type": "guess",
+      "text": "Con blancas. La casilla d5 es un puesto avanzado: ningún peón negro puede atacarla. Ocúpala con el caballo.",
+      "fen": "5rk1/1pr1bppp/p2p4/4p3/4P3/2N5/PPP2PPP/2KR3R w - - 0 1",
+      "solution": ["Nd5"],
+      "exact": true,
+      "hint": "El caballo de c3 llega a d5 en un salto.",
+      "objective": 1,
+      "success": "¡Eso es! Desde d5 el caballo ataca c7 y e7 y nadie puede echarlo con un peón.",
+      "failure": "Cd5: el caballo se instala en el puesto avanzado y ataca la torre de c7."
     }
   ]
 }

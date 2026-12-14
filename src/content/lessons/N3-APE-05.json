@@ -82,6 +82,17 @@
    "why": ["Tras …Dc7, Cxf5 te quita el alfil y dobla tus peones.", "", "…g6 debilita las casillas negras y, tras f3, el alfil sigue sin sitio cómodo.", "Retomar con el peón de e6 dobla tus peones y no abre la columna h."],
    "orientation": "black",
    "objective": 2
+  },
+  {
+    "type": "guess",
+    "text": "Eslava con 5.a4. Con negras, antes de jugar …e6 saca el alfil de c8 a su mejor casilla.",
+    "fen": "rnbqkb1r/pp2pppp/2p2n2/8/P1pP4/2N2N2/1P2PPPP/R1BQKB1R b KQkq - 0 5",
+    "solution": ["Bf5"],
+    "exact": true,
+    "hint": "Es la idea que da nombre a la lección: el alfil antes que …e6.",
+    "objective": 2,
+    "success": "¡Correcto! …Af5 deja el alfil activo fuera de la cadena; después …e6 ya no lo encierra.",
+    "failure": "…Af5: el alfil sale antes de …e6, que lo dejaría encerrado."
   }
  ]
 }

@@ -67,6 +67,16 @@
       "explanation": "4.O-O (o 4.Cxd4) es la respuesta tranquila. La idea de 3…Cd4 es tentarte con 4.Cxe5?, que pierde material tras 4…Dg5.",
       "why": ["Es la trampa: 4…Dg5! ataca el caballo de e5 y el peón de g2, y el negro gana material.", "", "Entregas el alfil por un peón; aunque recuperes otro con Cxe5+, el motor da ventaja al negro."],
       "objective": 2
+    },
+    {
+      "type": "guess",
+      "text": "Ahora al revés: el rival se sale de la teoría y comete un error. Con negras, tras 1.e4 e5 2.Cf3 Cc6 3.Ac4 Cd4 el blanco cogió el peón con 4.Cxe5?. Castígalo.",
+      "fen": "r1bqkbnr/pppp1ppp/8/4N3/2BnP3/8/PPPP1PPP/RNBQK2R b KQkq - 0 4",
+      "solution": ["Qg5"],
+      "hint": "Tu dama puede atacar dos piezas blancas a la vez.",
+      "objective": 2,
+      "success": "¡Correcto! …Dg5 ataca el caballo de e5 y el peón de g2. Añade esta respuesta a tu repertorio: es la que castiga 4.Cxe5.",
+      "failure": "…Dg5 era la respuesta: ataca el caballo de e5 y amenaza …Dxg2. Apúntala en tu repertorio."
     }
   ]
 }

@@ -28,6 +28,20 @@ export interface RepOption {
   lines: RepLine[]
   /** Lecciones de ideas, planes y trampas de esta apertura. */
   lessons?: string[]
+  /**
+   * Notas por jugada clave (JQ-003): la clave son las jugadas en SAN inglesa desde el inicio hasta la jugada
+   * del alumno incluida ("e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5"); el texto dice el porqué de esa jugada. Valen para
+   * todas las líneas que pasan por ahí. Sin nota, el entrenador explica la jugada con `moveIdea`.
+   */
+  notes?: Record<string, string>
+}
+
+/** Longitud máxima de una nota por jugada (se lee en el móvil mientras se juega). */
+export const MOVE_NOTE_MAX = 160
+
+/** Nota de la jugada que cierra `sans` (SAN inglesa desde el inicio), si la opción tiene una. */
+export function moveNote(o: Pick<RepOption, 'notes'> | undefined, sans: string[]): string | undefined {
+  return o?.notes?.[sans.join(' ')]
 }
 
 /** Posición sin contadores de jugadas: dos órdenes de jugadas que transponen dan la misma clave. */
@@ -96,6 +110,16 @@ export function checkRepertoire(o: RepOption): { errors: string[]; userMoves: Ma
       if (!lastByUser) errors.push(`${tag}: debe acabar en jugada del alumno`)
       seqs.push(played)
     }
+  }
+  for (const [key, text] of Object.entries(o.notes ?? {})) {
+    const k = key.trim().split(/\s+/)
+    const tag = `${o.id}: nota "${key}"`
+    if (key !== k.join(' ')) errors.push(`${tag}: separa las jugadas con un solo espacio`)
+    else if (!seqs.some((seq) => k.length <= seq.length && k.every((m, i) => seq[i] === m)))
+      errors.push(`${tag} no es el principio de ninguna línea`)
+    else if ((k.length % 2 === 1) !== (user === 'w')) errors.push(`${tag} debe acabar en jugada del alumno`)
+    if (!text?.trim()) errors.push(`${tag} está vacía`)
+    else if (text.length > MOVE_NOTE_MAX) errors.push(`${tag} pasa de ${MOVE_NOTE_MAX} caracteres (${text.length})`)
   }
   for (const [i, a] of seqs.entries())
     for (const [j, b] of seqs.entries())

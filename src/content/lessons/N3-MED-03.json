@@ -51,6 +51,18 @@
       "explanation": "Nimzowitsch lo llamaba juego de restricción: antes de atacar, quítale al rival sus jugadas buenas.",
       "why": ["El zugzwang no viene del ataque al rey sino de quitar jugadas útiles.", "", "Con pocas piezas es más fácil quedarse sin jugadas, pero en el medio juego hace falta restringir."],
       "objective": 0
+    },
+    {
+      "type": "guess",
+      "text": "Sämisch – Nimzowitsch, un momento antes del final. Las piezas blancas no tienen jugadas útiles. Con negras, haz una jugada de espera con un peón del flanco de rey para que el blanco tenga que empeorar su posición.",
+      "fen": "6k1/3q2pp/p2bp3/3p1r2/1p1Pp3/3bQ1PP/PP1B1rB1/1N2R1RK b - - 0 25",
+      "solution": ["h6"],
+      "alsoAccept": ["h5"],
+      "exact": true,
+      "hint": "No hace falta atacar: basta con pasar el turno sin estropear nada.",
+      "objective": 2,
+      "success": "¡Zugzwang! Nimzowitsch jugó …h6 y el blanco abandonó: cualquier jugada suya pierde material.",
+      "failure": "Una jugada de espera como …h6 basta: el blanco está en zugzwang."
     }
   ]
 }

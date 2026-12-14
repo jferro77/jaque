@@ -72,6 +72,7 @@ describe('repertorios en el entrenador', () => {
         n++
       }
     expect(REPERTOIRES.length).toBe(30)
-    expect(n).toBeGreaterThan(500)
+    // Fase 3 (JQ-004): el repertorio de Iniciación pasó de 64 a 22 líneas cortas.
+    expect(n).toBeGreaterThan(450)
   })
 })

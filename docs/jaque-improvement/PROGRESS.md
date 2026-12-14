@@ -55,3 +55,20 @@
   lecciones. 321 tests, lint 0, build ✅. Visto en el navegador (móvil, oscuro): Inicio y Ajustes.
 - No hecho: logo/icono (sigue el caballo de `src/ui/logo.png`; el usuario tiene `docs/iconos/final.png` sin
   seguimiento — preguntarle); revisar el modo claro con la lima oscura; tableros con la paleta nueva.
+
+## Fase 3a — Contenido: N3 con práctica de tablero, repertorio N1 corto y notas por jugada ✅ (2026-12-14)
+- **JQ-003**: campo `notes` en los repertorios (clave = jugadas SAN desde el inicio hasta la del alumno; ≤ 160
+  caracteres) validado en `checkRepertoire` (prefijo de alguna línea, jugada del alumno, no vacía, espacios) +
+  `moveNote` + 2 tests. El entrenador de aperturas usa la nota del autor en lugar de la idea automática (aprender:
+  «Juega X: …» con `<Coach mood="pista">`; repaso: tras acertar, `acierto`); la nota de la línea pasa a `<Coach>`
+  (sin 💡). Notas escritas para los 5 repertorios N1 (55 jugadas clave).
+- **JQ-004**: repertorio de Iniciación de 64 a 22 líneas (4–5 por opción, ≤ 12 medias jugadas); fuera …Ca5 largo,
+  Evans, Ponziani, Vienesa, etc.; dentro el mate del pastor (2.Dh5). Quien ya eligió el repertorio N1 conserva sus
+  líneas antiguas (están en su IndexedDB); las nuevas llegan al volver a elegirlo.
+- **JQ-001 (N3)**: 18 ejercicios `guess` nuevos en las 17 lecciones N3 que no tenían ninguno (ANA ×4, APE ×4,
+  EST ×8, MED-03); cada posición se diseñó con `scripts/probe-position.ts` (nuevo: MultiPV de Stockfish para una FEN
+  o `moves:…`) y pasa `validate:content --level=3` (52/52; 3 avisos antiguos en FIN-04, MED-04, MED-06). Los
+  estratégicos van con `exact` (el enunciado pide una jugada concreta). N3-APE-01: el demo ya no dice «tu
+  repertorio» (la línea Evans salió del N1).
+- Visto en la vista previa: elegir repertorio N1 → 13 líneas; modo aprender con la nota del entrenador; sin errores de
+  consola. No visto: el modo repaso con nota (mismo componente).

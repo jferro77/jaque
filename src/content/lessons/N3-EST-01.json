@@ -55,6 +55,17 @@
       "explanation": "El desarrollo es una ventaja temporal: se pierde si no se usa. La pareja de alfiles es duradera y crece en el final. Quien tiene la ventaja temporal debe darse prisa.",
       "why": ["", "Ya vas más desarrollado: si esperas, el rival se desarrolla y pesan sus alfiles.", "En el final, la pareja de alfiles suele pesar todavía más."],
       "objective": 2
+    },
+    {
+      "type": "guess",
+      "text": "Francesa del Avance. Con negras, la presión sobre d4 es tu desequilibrio. Lleva el caballo de g8 hacia f5, desde donde ataca d4.",
+      "fen": "r2qkbnr/pp1b1ppp/2n1p3/2ppP3/3P4/2P2N2/PP2BPPP/RNBQK2R b KQkq - 4 6",
+      "solution": ["Nge7", "O-O", "Nf5"],
+      "exact": true,
+      "hint": "El caballo pasa por e7 de camino a f5.",
+      "objective": 2,
+      "success": "¡Bien! Con …Cf5, …Cc6 y el peón de c5, tres piezas atacan d4: el plan nace del desequilibrio.",
+      "failure": "El camino es …Cge7 y …Cf5, para sumar otro atacante contra d4."
     }
   ]
 }

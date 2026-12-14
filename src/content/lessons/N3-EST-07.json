@@ -68,6 +68,17 @@
       "explanation": "Tu cadena c4–d5 apunta al flanco de dama: allí atacas la base d6 con c5 (o con b4 y c5), mientras mantienes las piezas.",
       "why": ["Debilita tu propio rey y abre el juego donde el negro es fuerte; el motor la da mucho peor.", "Cada cambio alivia al bando con menos espacio; no aprovechas tu ventaja.", ""],
       "objective": 1
+    },
+    {
+      "type": "guess",
+      "text": "India de Rey cerrada. Con blancas tienes más espacio en el flanco de dama. Retira el caballo de f3 para preparar f3 y el avance c4–c5.",
+      "fen": "r1bq1rk1/ppp1npbp/3p1np1/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQ1RK1 w - - 1 9",
+      "solution": ["Ne1"],
+      "exact": true,
+      "hint": "Desde e1 el caballo puede ir a d3, donde apoya c5.",
+      "objective": 1,
+      "success": "¡Bien! Ce1 abre paso al peón f y lleva el caballo a d3 para apoyar c5.",
+      "failure": "Ce1: el caballo va a d3 para apoyar c5 y deja libre el peón f."
     }
   ]
 }

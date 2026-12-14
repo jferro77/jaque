@@ -68,6 +68,17 @@
       "explanation": "…Cd6: el bloqueador ideal. El peón ya no avanza, el caballo ataca c4 y nadie puede echarlo con un peón.",
       "why": ["El peón avanza a d6 y echa al caballo; el motor la da mucho peor que …Cd6.", "", "El peón sigue su camino hacia d8 y tu caballo llega tarde a frenarlo."],
       "objective": 0
+    },
+    {
+      "type": "guess",
+      "text": "Con blancas. El peón negro de d4 es pasado y está defendido por el alfil. Bloquéalo con el caballo justo delante de él.",
+      "fen": "6k1/5ppp/8/2b5/3p4/8/1N3PPP/6K1 w - - 0 1",
+      "solution": ["Nd3"],
+      "exact": true,
+      "hint": "La casilla de bloqueo es la de delante del peón.",
+      "objective": 0,
+      "success": "¡Eso es! En d3 el caballo frena el peón y además ataca el alfil de c5.",
+      "failure": "La casilla de bloqueo es d3: Cd3 para el peón y ataca el alfil."
     }
   ]
 }

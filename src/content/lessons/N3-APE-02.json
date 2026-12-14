@@ -124,6 +124,17 @@
    "why": ["", "No es un plan: el peón de a2 se defiende fácil y el blanco sigue con b4–b5.", "…b5 frena el avance, pero deja un agujero en c5 y el peón de c6 retrasado.", "En el final, el peón débil de c6 o d5 pesa todavía más."],
    "orientation": "black",
    "objective": 2
+  },
+  {
+    "type": "guess",
+    "text": "Con blancas, estructura Carlsbad. Prepara el ataque de minorías: coloca la torre en la columna que va a abrirse con b4–b5.",
+    "fen": "r1bqrnk1/pp2bppp/2p2n2/3p2B1/3P4/2NBPN2/PPQ2PPP/R4RK1 w - - 7 11",
+    "solution": ["Rab1"],
+    "exact": true,
+    "hint": "¿Qué torre está más cerca de la columna b?",
+    "objective": 1,
+    "success": "¡Eso es! Tab1 apoya b4–b5. Cuando el peón llegue a b5 y cambie, la torre ya estará en la columna abierta.",
+    "failure": "La torre de a1 va a b1 para apoyar el avance b4–b5."
   }
  ]
 }

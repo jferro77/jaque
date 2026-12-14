@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { assessRepMove, checkRepertoire, fenKey, unknownLessons, type RepOption } from './repertoire'
+import { assessRepMove, checkRepertoire, fenKey, MOVE_NOTE_MAX, moveNote, unknownLessons, type RepOption } from './repertoire'
 
 const base: RepOption = {
   id: 'n1-w-test',
@@ -58,6 +58,33 @@ describe('checkRepertoire', () => {
   it('comprueba la primera jugada según la casilla', () => {
     const r = checkRepertoire({ ...base, id: 'n1-e4-x', slot: 'vsE4', lines: [{ name: 'A', san: 'd4 d5' }] })
     expect(r.errors).toContain('n1-e4-x/A: debe empezar por e4')
+  })
+})
+
+describe('notas por jugada (JQ-003)', () => {
+  it('acepta notas en jugadas del alumno que están en alguna línea', () => {
+    const o = { ...base, notes: { 'e4 e5 Nf3': 'Ataca e5 y desarrolla.', 'e4 d6 d4': 'Toma el centro.' } }
+    expect(checkRepertoire(o).errors).toEqual([])
+    expect(moveNote(o, ['e4', 'e5', 'Nf3'])).toBe('Ataca e5 y desarrolla.')
+    expect(moveNote(o, ['e4', 'e5'])).toBeUndefined()
+    expect(moveNote(undefined, ['e4'])).toBeUndefined()
+  })
+  it('rechaza notas fuera de línea, en jugada del rival, vacías, largas o mal espaciadas', () => {
+    const errs = checkRepertoire({
+      ...base,
+      notes: {
+        'e4 c5 Nf3': 'x',
+        'e4 e5': 'del rival',
+        'e4 e5 Nf3 Nc6 Bc4': ' ',
+        e4: 'y'.repeat(MOVE_NOTE_MAX + 1),
+        'e4  d6 d4': 'z',
+      },
+    }).errors.join('\n')
+    expect(errs).toMatch(/"e4 c5 Nf3" no es el principio/)
+    expect(errs).toMatch(/"e4 e5" debe acabar en jugada del alumno/)
+    expect(errs).toMatch(/"e4 e5 Nf3 Nc6 Bc4" está vacía/)
+    expect(errs).toMatch(/"e4" pasa de 160/)
+    expect(errs).toMatch(/un solo espacio/)
   })
 })
 

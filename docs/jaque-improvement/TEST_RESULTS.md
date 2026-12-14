@@ -39,3 +39,16 @@ JQ-012 en Android (la API de batería solo da datos reales en el móvil).
 
 No ejecutado: `npm run e2e` (sin cambios de navegación), `validate:content` (sin cambios de lecciones). No probado en la
 app: partida contra el motor hasta triple repetición (cubierto con tests de `gameStatus`), repaso con tarjeta huérfana.
+
+## 2026-12-14 · Fase 3a
+| Prueba | Resultado |
+|---|---|
+| `npm test` (Vitest) | ✅ 44 ficheros, 323 tests (+2 de notas por jugada; umbral de líneas de `placement.test` 500 → 450) |
+| `npm run lint` (oxlint) | ✅ 0 avisos |
+| `npm run build` | ✅ |
+| `validate:content --level=3` (Stockfish prof. 14) | ✅ 52/52 (3 con avisos previos) |
+| `validate:content --repertoires` (Stockfish) | ✅ 30/30 (499 líneas, 2326 jugadas del alumno) |
+| `validate:content --no-engine` (todo) | ✅ estructura, reglas A-01/A-04 y traducción |
+| Lecciones sin `guess` | 54 / 242 (N1 3, N2 9, **N3 0**, N4 22, N5 20) |
+
+No ejecutado: Stockfish sobre N1, N2, N4, N5 (sin cambios), `npm run e2e`.

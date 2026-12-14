@@ -8,71 +8,47 @@
  "lines": [
   {
    "name": "Principal",
-   "san": "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O Re1 a6 Bb3",
-   "note": "El alfil de c4 apunta a f7. c3 y d3 forman un centro sólido; tras enrocar, Te1 y Ab3 preparan d4."
+   "san": "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O",
+   "note": "Piano tranquilo: c3 y d3 sujetan el centro; tras el enroque llegan Te1, Ab3 y Cbd2."
   },
   {
    "name": "3…Cf6: Dos Caballos",
-   "san": "e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Be7 O-O O-O Re1 d6 c3",
-   "note": "Con d3 defiendes e4 y evitas complicaciones; el plan es el mismo: c3, Te1 y d4 más tarde."
-  },
-  {
-   "name": "3…Ae7: Húngara",
-   "san": "e4 e5 Nf3 Nc6 Bc4 Be7 d4 d6 Nc3 Nf6 O-O O-O h3",
-   "note": "Si el negro juega pasivo, ocupa el centro con d4 enseguida."
-  },
-  {
-   "name": "3…Ae7 4…exd4",
-   "san": "e4 e5 Nf3 Nc6 Bc4 Be7 d4 exd4 Nxd4 Nf6 Nc3"
-  },
-  {
-   "name": "3…Cd4: Blackburne-Kostić",
-   "san": "e4 e5 Nf3 Nc6 Bc4 Nd4 Nxd4 exd4 O-O",
-   "note": "No comas en e5: 4.Cxe5? Dg5 es una trampa. Cambia en d4 y enroca con ventaja de desarrollo."
+   "san": "e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Be7 O-O",
+   "note": "Contra …Cf6, d3 defiende e4 sin complicaciones: no hace falta meterse en 4.Cg5."
   },
   {
    "name": "2…d6: Philidor",
-   "san": "e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3 Be7 Bf4 O-O Qd2",
-   "note": "Contra la Philidor, d4 abre el centro: más espacio y desarrollo fácil; enroque largo posible."
+   "san": "e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3",
+   "note": "Contra la defensa pasiva, d4 abre el centro y tus piezas salen más rápido."
   },
   {
-   "name": "2…Cf6: Petrov",
-   "san": "e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d4 d5 Bd3",
-   "note": "Ojo con el orden: primero 4.Cf3 y luego d4. Si comes en e4 con 3…Cxe4?? antes, De2 gana material."
-  },
-  {
-   "name": "1…c5: Alapin 2…d5",
-   "san": "e4 c5 c3 d5 exd5 Qxd5 d4 Nf6 Nf3",
-   "note": "c3 prepara d4 sin permitir el cambio de peones: centro clásico y poca teoría contra la Siciliana."
-  },
-  {
-   "name": "1…c5: Alapin 2…Cf6",
-   "san": "e4 c5 c3 Nf6 e5 Nd5 d4 cxd4 Nf3 Nc6 cxd4",
-   "note": "El caballo negro ya no tiene e4: empuja e5 y ocupa el centro con peones."
-  },
-  {
-   "name": "1…e6: Francesa, Cambio",
-   "san": "e4 e6 d4 d5 exd5 exd5 Bd3 Nf6 Nf3 Bd6 O-O",
-   "note": "El Cambio da una posición simétrica y abierta: desarrolla y enroca sin complicaciones."
-  },
-  {
-   "name": "1…c6: Caro-Kann, Cambio",
-   "san": "e4 c6 d4 d5 exd5 cxd5 Bd3 Nc6 c3 Nf6 Bf4",
-   "note": "Estructura de Carlsbad invertida: alfil activo en d3 y f4, ataque en el flanco de rey."
+   "name": "1…c5: Alapin",
+   "san": "e4 c5 c3 d5 exd5 Qxd5 d4",
+   "note": "Contra la Siciliana, c3 prepara d4 y evita sus líneas más afiladas."
   },
   {
    "name": "1…d5: Escandinava",
-   "san": "e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3",
-   "note": "Ganas tiempos atacando a la dama con Cc3."
-  },
-  {
-   "name": "1…d6: Pirc",
-   "san": "e4 d6 d4 Nf6 Nc3 g6 Nf3 Bg7 Be2 O-O O-O",
-   "note": "Contra la Pirc, centro grande y desarrollo clásico; el negro tendrá que romper con …c5 o …e5."
+   "san": "e4 d5 exd5 Qxd5 Nc3",
+   "note": "Cambia y desarrolla atacando a la dama: cada vez que se mueve, ganas un tiempo."
   }
  ],
  "lessons": [
   "N1-APE-01",
   "N1-APE-05"
- ]
+ ],
+ "notes": {
+  "e4": "Ocupa el centro y abre camino al alfil y a la dama.",
+  "e4 e5 Nf3": "Desarrolla atacando el peón de e5: el negro tiene que defenderlo.",
+  "e4 e5 Nf3 d6 d4": "El negro se defiende de forma pasiva: abre el centro ya, cuando tienes más piezas fuera.",
+  "e4 e5 Nf3 d6 d4 exd4 Nxd4": "Recupera el peón con el caballo, que queda en el centro.",
+  "e4 c5 c3": "Prepara d4: si el negro cambia en d4, retomarás con el peón y tendrás dos peones en el centro.",
+  "e4 c5 c3 d5 exd5 Qxd5 d4": "Ocupa el centro ahora que la dama negra, desde d5, no puede impedirlo.",
+  "e4 d5 exd5": "Cambia: el negro tendrá que recuperar el peón con la dama, que sale demasiado pronto.",
+  "e4 d5 exd5 Qxd5 Nc3": "Desarrolla atacando a la dama: cada vez que tenga que moverse, ganas un tiempo.",
+  "e4 e5 Nf3 Nc6 Bc4": "El alfil apunta a f7, la casilla más débil del negro al principio de la partida.",
+  "e4 e5 Nf3 Nc6 Bc4 Bc5 c3": "Prepara d4 para más adelante; de momento, desarrollo y enroque.",
+  "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3": "Defiende e4 con calma. El centro con c3 y d3 es sólido: ya habrá tiempo para d4.",
+  "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O": "Rey a salvo antes de abrir el juego; después vienen Te1, Ab3 y Cbd2.",
+  "e4 e5 Nf3 Nc6 Bc4 Nf6 d3": "Defiende e4 sin riesgos. 4.Cg5 es más agudo, pero exige saber mucha teoría."
+ }
 }

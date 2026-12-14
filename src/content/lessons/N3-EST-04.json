@@ -68,6 +68,17 @@
       "explanation": "Con Dd2 la dama apoya h6; después Ah6 cambia el alfil de g7 y f6 y h6 se quedan sin defensor.",
       "why": ["Pierde una pieza: …Axh6 y nada recupera. Primero hay que apoyar h6 con la dama.", "", "Deja el caballo de d4 sin apoyo y el negro sale mejor de los cambios; el motor lo da como error."],
       "objective": 1
+    },
+    {
+      "type": "guess",
+      "text": "Con blancas. Si desaparece el alfil de g7, f6 y h6 quedan débiles. Prepara Ah6 para cambiarlo.",
+      "fen": "r1bq1rk1/pp2ppbp/2np1np1/8/2PNP3/2N1B3/PP2BPPP/R2QK2R w KQ - 0 1",
+      "solution": ["Qd2"],
+      "exact": true,
+      "hint": "Ah6 necesita que otra pieza defienda h6.",
+      "objective": 2,
+      "success": "¡Correcto! Con Dd2, Ah6 cambia el alfil que defiende las casillas oscuras del enroque negro.",
+      "failure": "Dd2 prepara Ah6: la dama defiende h6 y el alfil de g7 desaparece."
     }
   ]
 }

@@ -68,6 +68,17 @@
       "explanation": "Con peones en los dos flancos y líneas abiertas, los alfiles barren el tablero. El motor da ventaja clara al blanco.",
       "why": ["Contando puntos sí, pero en posición abierta la pareja de alfiles es una ventaja real: el motor da ventaja al blanco.", "", "Están bien puestos, pero sin puestos fijos y tardan en cruzar el tablero; los alfiles dominan."],
       "objective": 0
+    },
+    {
+      "type": "guess",
+      "text": "Con blancas tienes la pareja de alfiles. El caballo de d5 ataca tu alfil de c3 para cambiarlo. Retíralo sin dejar que te quiten la pareja.",
+      "fen": "4k3/pp3p1p/2n1p1p1/3n4/8/2B1PB2/PP3PPP/4K3 w - - 0 1",
+      "solution": ["Bd2"],
+      "exact": true,
+      "hint": "Busca una casilla de la misma diagonal larga… o una cercana donde no lo alcance el caballo.",
+      "objective": 0,
+      "success": "¡Correcto! Ad2 conserva los dos alfiles, que valdrán más cuando se abra el juego.",
+      "failure": "Ad2 guarda el alfil; cambiarlo regala la ventaja duradera de la pareja."
     }
   ]
 }

@@ -67,6 +67,16 @@
       "explanation": "…Te1#: el rey blanco no tiene casillas porque sus propios peones de f2, g2 y h2 se las quitan. Etiqueta: mate del pasillo (backRankMate).",
       "why": ["La dama de c2 defiende f2 por la segunda fila: tras Dxf2 pierdes la dama.", "", "Prudente, pero dejas escapar un mate en una: …Te1#."],
       "objective": 1
+    },
+    {
+      "type": "guess",
+      "text": "Otra tarjeta de tu mazo. Con blancas: tu torre puede ganar la dama negra. Encuentra la jugada y piensa qué etiqueta le pondrías.",
+      "fen": "R7/8/8/3k4/8/7K/6PP/3q4 w - - 0 1",
+      "solution": ["Rd8+"],
+      "hint": "El rey y la dama negros están en la misma columna.",
+      "objective": 1,
+      "success": "¡Eso es! Td8+ es una enfilada (skewer): el rey se aparta y la torre toma la dama.",
+      "failure": "Td8+ da jaque por la columna d: el rey se aparta y cae la dama de d1. Etiqueta: enfilada."
     }
   ]
 }

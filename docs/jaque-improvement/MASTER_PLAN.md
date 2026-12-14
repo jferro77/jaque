@@ -16,7 +16,7 @@ Base medida hoy: 274 tests ✅ · lint 0 · `tsc` 0. Por eso cada fase de este p
 | 0 | Reconocimiento, inventario y plan | ✅ 2026-12-14 | — | — |
 | 1 | Estabilidad y funcionalidad (navegación, datos, sync, PWA, Android) | ✅ 2026-12-14 (PWA sin conexión sin probar) | Alta | 0 |
 | 2 | Motor ajedrecístico y puzzles (reglas, catálogo de 67k) | ⏳ siguiente | Alta | 0 |
-| 3 | Lecciones, aperturas y pedagogía (contenido) | pendiente | Alta | 2 |
+| 3 | Lecciones, aperturas y pedagogía (contenido) | 🔶 3a ✅ 2026-12-14 (N3, N1 rep., notas) | Alta | 2 |
 | 4 | Análisis de partidas y Stockfish | pendiente | Media | 2 |
 | 5 | Onboarding, plan diario y gamificación | pendiente | Media | 1 |
 | 6 | Nueva identidad visual + entrenador nuevo (sustituye al caballo) | pendiente | **Alta (petición explícita)** | 1, 5 |
@@ -47,6 +47,9 @@ fijarlo **antes** de tocar mucho la UI de lecciones (fase 3) y del plan (fase 5)
 **Fase 3 — Contenido** (varias sesiones; por nivel N1…N5 + aperturas)
 - Práctica en N3–N5 (JQ-001: 71 lecciones sin ejercicio de tablero), distractores de quiz (JQ-002),
   notas por jugada en repertorios (JQ-003), repertorio de Iniciación corto (JQ-004). Siempre con `validate:content`.
+- 3a ✅ N3 con `guess` en todas, JQ-004, campo `notes` + notas N1. 3b: N4 (22 sin `guess`) + notas N2.
+  3c: N5 (20) + N1/N2 (12) + notas N3. 3d: JQ-002 (distractores por lotes, N5 y N1–N2 primero) + notas N4–N5.
+  Herramienta: `node scripts/probe-position.ts "<fen>" | "moves:e4 e5…" [--multipv=8]` antes de escribir cada guess.
 
 **Fase 4 — Análisis** (1 sesión): JQ-009, JQ-010, JQ-011; importación Chess.com (no probada en la auditoría);
 mínimo de partidas en rivales (JQ-006).

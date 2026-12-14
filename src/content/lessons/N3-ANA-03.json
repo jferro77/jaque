@@ -67,6 +67,16 @@
       "explanation": "5.Cxe5! ataca el alfil de g4 y f7. Si 5…Axd1??, 6.Axf7+ Re7 7.Cd5# (el mate de Légal); si 5…dxe5, 6.Dxg4 y el blanco gana un peón.",
       "why": ["Es útil, pero deja pasar la táctica: 5.Cxe5 ganaba material enseguida.", "Sólido pero pasivo: no aprovecha que el alfil de g4 está sin defender.", ""],
       "objective": 1
+    },
+    {
+      "type": "guess",
+      "text": "Un error típico de visión táctica: no ver que una pieza que se mueve destapa el ataque de otra. Con blancas, ¿qué jugada gana la dama negra?",
+      "fen": "6k1/4qppp/8/8/4B3/8/5PPP/4R1K1 w - - 0 1",
+      "solution": ["Bxh7+"],
+      "hint": "El alfil tapa la columna de tu torre. Muévelo con jaque.",
+      "objective": 0,
+      "success": "¡Bien! Axh7+ es un ataque a la descubierta con jaque: tras mover el rey, la torre toma la dama.",
+      "failure": "El alfil de e4 tapaba la columna e. Axh7+ da jaque y destapa la torre contra la dama."
     }
   ]
 }

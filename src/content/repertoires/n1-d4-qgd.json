@@ -8,51 +8,36 @@
  "lines": [
   {
    "name": "Principal: 4.Ag5 (Ortodoxa)",
-   "san": "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7",
-   "note": "Esquema ortodoxo: …Ae7, enroque y …Cbd7. Con …dxc4 y …Cd5 cambias piezas y luego liberas con …e5."
+   "san": "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O",
+   "note": "Desarrollo clásico: …Ae7 rompe la clavada y el rey se enroca pronto."
   },
   {
    "name": "4.cxd5: Cambio",
-   "san": "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O",
-   "note": "Estructura de Carlsbad: desarrollo normal; el alfil de c8 saldrá a f5 o g4 cuando pueda."
-  },
-  {
-   "name": "4.Cf3",
-   "san": "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 Bg5 O-O e3 Nbd7"
-  },
-  {
-   "name": "4.Af4",
-   "san": "d4 d5 c4 e6 Nc3 Nf6 Bf4 Be7 e3 O-O Nf3 c5",
-   "note": "Contra Af4, la ruptura …c5 es la más activa."
-  },
-  {
-   "name": "3.Cf3 4.g3: Catalana",
-   "san": "d4 d5 c4 e6 Nf3 Nf6 g3 Be7 Bg2 O-O O-O dxc4",
-   "note": "Toma en c4 y procura conservar el peón o devolverlo a cambio de desarrollo."
-  },
-  {
-   "name": "3.cxd5",
-   "san": "d4 d5 c4 e6 cxd5 exd5 Nc3 Nf6 Bg5 Be7"
+   "san": "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5",
+   "note": "Retoma con el peón de e: mantienes un peón en el centro y abres la diagonal de tu alfil de c8."
   },
   {
    "name": "2.Cf3",
-   "san": "d4 d5 Nf3 Nf6 c4 e6"
-  },
-  {
-   "name": "2.Cf3 3.Af4: Londres",
-   "san": "d4 d5 Nf3 Nf6 Bf4 e6 e3 c5 c3 Nc6 Nbd2 Bd6",
-   "note": "Contra el Londres, …c5 y …Ad6 para cambiar el alfil de f4; vigila la casilla e5."
+   "san": "d4 d5 Nf3 Nf6 c4 e6",
+   "note": "Si el blanco juega c4 más tarde, llegas a la misma estructura del Gambito de Dama Rehusado."
   },
   {
    "name": "2.Af4: Londres",
-   "san": "d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Nbd2 Bd6"
-  },
-  {
-   "name": "2.e3: Colle",
-   "san": "d4 d5 e3 Nf6 Nf3 e6 Bd3 c5 c3 Nc6 Nbd2 Bd6"
+   "san": "d4 d5 Bf4 Nf6 e3 e6 Nf3 c5",
+   "note": "Contra el Londres, …c5 golpea el centro: es la ruptura que da juego al negro."
   }
  ],
  "lessons": [
   "N1-APE-04"
- ]
+ ],
+ "notes": {
+  "d4 d5": "Responde en el centro: el peón de d5 impide que el blanco juegue e4.",
+  "d4 d5 c4 e6": "Sostén d5 con otro peón. Tu alfil de c8 queda encerrado de momento, pero el centro aguanta.",
+  "d4 d5 c4 e6 Nc3 Nf6": "Desarrolla y añade otro defensor a d5.",
+  "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7": "Rompe la clavada del caballo y prepara el enroque.",
+  "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O": "Rey a salvo. Después, …Cbd7 y …c6 o …b6 para liberar tu juego.",
+  "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5": "Retoma con el peón: el centro sigue firme y tu alfil de c8 ya tiene diagonal.",
+  "d4 d5 Nf3 Nf6": "Desarrolla y vigila e4, la casilla a la que quiere ir el peón blanco.",
+  "d4 d5 Bf4 Nf6 e3 e6 Nf3 c5": "Ruptura …c5: atacas la base del centro blanco y abres juego para tus piezas."
+ }
 }

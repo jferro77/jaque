@@ -8,75 +8,39 @@
  "lines": [
   {
    "name": "Principal: 4.d3",
-   "san": "e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Be7 O-O O-O Re1 d6",
-   "note": "Contra el plan tranquilo, …Ae7, enroque y …d6. Si el blanco pierde tiempo, …Ca5 cambia su alfil bueno."
+   "san": "e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Be7 O-O O-O",
+   "note": "Contra el plan tranquilo, …Ae7 y enroque: primero el rey a salvo y después …d6."
   },
   {
    "name": "4.Cg5: defiende f7 con …d5",
-   "san": "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5 Bb5+ c6 dxc6 bxc6 Be2 h6 Nf3 e4 Ne5 Bd6",
-   "note": "Tras 4.Cg5 d5 5.exd5, retoma con …Ca5 (no 5…Cxd5?, que permite 6.Cxf7). Das un peón a cambio de desarrollo."
+   "san": "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5",
+   "note": "Tras 4.Cg5 d5 5.exd5, retoma con …Ca5, no con …Cxd5?, que permite Cxf7. Das un peón a cambio de desarrollo."
   },
   {
-   "name": "4.d4",
-   "san": "e4 e5 Nf3 Nc6 Bc4 Nf6 d4 exd4 e5 d5 Bb5 Ne4 Nxd4 Bd7",
-   "note": "Contra e5, el golpe central …d5 activa las piezas."
-  },
-  {
-   "name": "4.d4 5.O-O",
-   "san": "e4 e5 Nf3 Nc6 Bc4 Nf6 d4 exd4 O-O Nxe4 Re1 d5 Bxd5 Qxd5 Nc3 Qa5"
-  },
-  {
-   "name": "4.Cc3: truco de la horquilla",
-   "san": "e4 e5 Nf3 Nc6 Bc4 Nf6 Nc3 Nxe4 Nxe4 d5",
-   "note": "Toma en e4: si 5.Cxe4, …d5 ataca a la vez el alfil y el caballo y recupera la pieza."
-  },
-  {
-   "name": "3.Ab5: Española",
-   "san": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O",
-   "note": "Contra la Española, …a6 y …b5 echan al alfil; la Española cerrada es sólida y conocida."
-  },
-  {
-   "name": "3.d4: Escocesa",
-   "san": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2 Nd5 c4 Nb6",
-   "note": "Desarrolla atacando e4; tras e5, la dama en e7 clava el peón y …Cd5–b6 es la retirada normal."
-  },
-  {
-   "name": "3.Cc3: Cuatro Caballos",
-   "san": "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bb4 O-O O-O d3 d6",
-   "note": "Posición simétrica: copia el desarrollo y enroca."
-  },
-  {
-   "name": "3.c3: Ponziani",
-   "san": "e4 e5 Nf3 Nc6 c3 Nf6 d4 Nxe4 d5 Ne7 Nxe5 Ng6",
-   "note": "c3 quita la casilla al caballo blanco: aprovecha para atacar e4 de inmediato."
-  },
-  {
-   "name": "2.Cc3: Vienesa",
-   "san": "e4 e5 Nc3 Nf6 f4 d5 fxe5 Nxe4 Nf3 Be7",
-   "note": "Contra f4, el contragolpe …d5 abre el centro antes de que el blanco ataque."
-  },
-  {
-   "name": "2.Ac4",
-   "san": "e4 e5 Bc4 Nf6 d3 Bc5 Nf3 d6"
+   "name": "4.d4: golpe …d5",
+   "san": "e4 e5 Nf3 Nc6 Bc4 Nf6 d4 exd4 e5 d5",
+   "note": "Si el blanco ataca tu caballo con e5, contraataca con …d5: el alfil de c4 queda atacado."
   },
   {
    "name": "2.Dh5: el mate del pastor",
    "san": "e4 e5 Qh5 Nc6 Bc4 g6 Qf3 Nf6",
-   "note": "Defiende f7: …g6 echa a la dama y …Cf6 tapa f3–f7. Luego desarrollo normal, ganando tiempos sobre la dama."
-  },
-  {
-   "name": "2.d4: Apertura del Centro",
-   "san": "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Nf6 Nc3 Bb4",
-   "note": "La dama blanca sale pronto: desarrolla con tiempo (…Cc6, …Ab4)."
-  },
-  {
-   "name": "2.f4: Gambito de Rey",
-   "san": "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6",
-   "note": "Acepta el peón y devuélvelo con …d5: desarrollo rápido y rey blanco expuesto."
+   "note": "La dama blanca busca f7 desde el principio: tápala con …g6 y …Cf6 y desarrolla con tiempo."
   }
  ],
  "lessons": [
   "N1-APE-03",
   "N1-APE-05"
- ]
+ ],
+ "notes": {
+  "e4 e5": "Ocupa el centro igual que el blanco y abre paso al alfil y a la dama.",
+  "e4 e5 Nf3 Nc6": "Defiende el peón de e5 y desarrolla una pieza a la vez.",
+  "e4 e5 Qh5 Nc6": "Defiende e5 desarrollando. La dama blanca sale pronto y te dará tiempos para atacarla.",
+  "e4 e5 Qh5 Nc6 Bc4 g6": "Ahora sí amenaza mate en f7: …g6 echa a la dama de h5. ¡Nunca …Cf6??, que permite Dxf7 mate!",
+  "e4 e5 Qh5 Nc6 Bc4 g6 Qf3 Nf6": "Vuelve a mirar a f7: …Cf6 tapa la columna y desarrolla. La dama blanca ha movido dos veces para nada.",
+  "e4 e5 Nf3 Nc6 Bc4 Nf6": "Contraataque: en vez de cubrirte, atacas e4. Es la respuesta más activa al alfil de c4.",
+  "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5": "Caballo y alfil atacan f7. …d5 corta la diagonal del alfil: aquí la mejor defensa es contraatacar.",
+  "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5": "¡No retomes con el caballo! Tras …Cxd5? llega Cxf7. …Ca5 ataca al alfil, que es quien mira a f7.",
+  "e4 e5 Nf3 Nc6 Bc4 Nf6 d4 exd4": "Cambia el peón del centro: el blanco no puede recuperarlo enseguida sin perder tiempo.",
+  "e4 e5 Nf3 Nc6 Bc4 Nf6 d4 exd4 e5 d5": "El caballo atacado no se esconde: …d5 ataca al alfil y deja e4 libre para tu caballo."
+ }
 }

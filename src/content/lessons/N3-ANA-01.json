@@ -67,6 +67,16 @@
       "explanation": "6…Cxd5! 7.Axd8 Ab4+ 8.Dd2 Axd2+ 9.Rxd2 Rxd8 y el negro queda con una pieza de más. En tu análisis, este es el tipo de momento que hay que apuntar y comprobar.",
       "why": ["", "Pierdes el momento: el alfil se retira o cambia y te quedas con un peón menos. …Cxd5 ganaba una pieza.", "Es sólido, pero regalas un peón cuando podías ganar una pieza con …Cxd5."],
       "objective": 0
+    },
+    {
+      "type": "guess",
+      "text": "Otro momento crítico que marcaste sin motor: con blancas jugaste deprisa una jugada de espera. Antes de mirar el análisis, busca tú la jugada que ganaba material.",
+      "fen": "2q2rk1/5ppp/8/3N4/8/8/5PPP/3Q2K1 w - - 0 1",
+      "solution": ["Ne7+"],
+      "hint": "Busca un jaque que ataque a la vez otra pieza grande.",
+      "objective": 2,
+      "success": "¡Eso es! Ce7+ es una horquilla al rey y a la dama. Si la encuentras tú antes que el motor, el patrón se te queda.",
+      "failure": "Había una horquilla: Ce7+ da jaque y ataca la dama de c8. Apúntalo como «visión táctica»."
     }
   ]
 }

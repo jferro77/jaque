@@ -57,6 +57,17 @@
       "explanation": "«Malo» describe la relación con la estructura, no su utilidad. Fuera de la cadena, ataca; dentro, sufre.",
       "why": ["Lo que importa es su actividad: si ataca peones rivales, cumple su función.", "", "Si está activo fuera de la cadena, no hay motivo para cambiarlo."],
       "objective": 0
+    },
+    {
+      "type": "guess",
+      "text": "Francesa del Avance. Con negras, tu alfil de c8 es el malo: sus peones están en casillas claras. Empieza a sacarlo por d7 camino de b5, donde puede cambiarse.",
+      "fen": "rnbqkbnr/ppp2ppp/4p3/3pP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3",
+      "solution": ["Bd7"],
+      "exact": true,
+      "hint": "La diagonal hacia b5 pasa por d7.",
+      "objective": 2,
+      "success": "¡Bien! Desde d7 el alfil puede ir a b5 y cambiarse por el alfil bueno del blanco.",
+      "failure": "…Ad7 prepara …Ab5: cambiar el alfil malo es uno de los planes clásicos."
     }
   ]
 }

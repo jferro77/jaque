@@ -30,7 +30,7 @@
     "Qb3",
     "Qd7"
    ],
-   "text": "La línea de tu repertorio con negras.",
+   "text": "La defensa clásica con negras.",
    "notes": [
     "El peón se acepta.",
     "c3 echa al alfil y prepara d4.",
@@ -72,6 +72,28 @@
    "why": ["También apunta a b7: la dama ataca dos objetivos a la vez.", "", "La dama de b3 no llega a a5: no hay línea entre las dos casillas.", "La dama de b3 no ataca c6 y el caballo no está clavado."],
    "orientation": "black",
    "objective": 1
+  },
+  {
+    "type": "guess",
+    "text": "Con negras: acepta el gambito y, cuando 5.c3 ataque tu alfil, retíralo a a5, desde donde sigue mirando a c3 y e1.",
+    "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/1PB1P3/5N2/P1PP1PPP/RNBQK2R b KQkq - 0 4",
+    "solution": ["Bxb4", "c3", "Ba5"],
+    "exact": true,
+    "hint": "Primero toma el peón de b4 con el alfil.",
+    "objective": 1,
+    "success": "¡Bien! Has cogido el peón y has puesto el alfil a salvo en a5. Ahora toca …d6 y defender f7 con cuidado.",
+    "failure": "La defensa clásica es …Axb4 y, tras c3, …Aa5."
+  },
+  {
+    "type": "guess",
+    "text": "7.Db3 ataca f7 con la dama y el alfil. Con negras, defiende f7 con una jugada que además conecta tu desarrollo.",
+    "fen": "r1bqk1nr/ppp2ppp/2np4/b3p3/2BPP3/1QP2N2/P4PPP/RNB1K2R b KQkq - 1 7",
+    "solution": ["Qd7"],
+    "alsoAccept": ["Qe7"],
+    "hint": "Tu dama puede cubrir f7 desde la segunda fila.",
+    "objective": 2,
+    "success": "¡Correcto! La dama defiende f7 desde d7 (o e7) y el negro conserva el peón de más.",
+    "failure": "Hacía falta cubrir f7: …Dd7 lo defiende por la séptima fila. Jugadas como …Rf8 pierden el enroque."
   }
  ]
 }

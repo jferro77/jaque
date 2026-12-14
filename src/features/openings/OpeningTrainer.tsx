@@ -1,4 +1,6 @@
 import Icon from '../../ui/Icon'
+import Coach from '../../ui/Coach'
+import type { CoachMood } from '../../ui/coachPrefs'
 import Notice from '../../ui/Notice'
 import { useEffect, useRef, useState } from 'react'
 import { Chess } from 'chess.js'
@@ -20,6 +22,7 @@ import {
 } from '../../lib/openings'
 import { gradeFromResult, Rating } from '../../lib/srs'
 import { REPERTOIRES } from '../../content/repertoireData'
+import { moveNote } from '../../lib/repertoire'
 import { openingName } from '../../lib/openingNames'
 import { ecoForLine, loadOpenings } from './openingsData'
 import { moveIdea } from '../../lib/moveIdea'
@@ -39,6 +42,16 @@ function lineNote(line: RepertoireLine): string | undefined {
   const o = REPERTOIRES.find((r) => r.id === line.repId)
   const start = new Chess().fen()
   return o?.lines.find((l) => sanLineToUci(start, l.san.split(' ')).join(' ') === line.uci.join(' '))?.note
+}
+
+/** El entrenador cuenta el porqué de una jugada o de la línea (sustituye al 💡). */
+function CoachTip({ text, mood = 'explica', testId }: { text: string; mood?: CoachMood; testId?: string }) {
+  return (
+    <div className="flex items-start gap-2" data-testid={testId}>
+      <Coach mood={mood} size={40} />
+      <p className="rounded-[14px] bg-brand-soft p-3 text-sm text-gray-100">{text}</p>
+    </div>
+  )
 }
 
 /** `learned`: tiene tarjetas (se estudió al menos una vez). Las nuevas salen «por aprender» (M-06). */
@@ -329,6 +342,9 @@ function TrainSession({ line, learn, onExit, onLesson }: { line: RepertoireLine;
   const [steps] = useState<LineStep[]>(() => lineSteps(line.uci, line.color))
   const [note] = useState(() => lineNote(line))
   const [lesson] = useState(() => lineLesson(line))
+  /** Nota del autor para la jugada `i` (JQ-003), si la tiene; si no, se explica con `moveIdea`. */
+  const [rep] = useState(() => REPERTOIRES.find((r) => r.id === line.repId))
+  const keyNote = (i: number) => moveNote(rep, steps.slice(0, i + 1).map((x) => x.san))
   /** Idea de la última jugada tuya (M-07): se cuenta en el momento de jugarla. */
   const [idea, setIdea] = useState<string | null>(null)
   /** Jugada fuera del repertorio (A-03): si pierde algo, se dice qué. */
@@ -382,7 +398,7 @@ function TrainSession({ line, learn, onExit, onLesson }: { line: RepertoireLine;
       setShowAnswer(false)
       setMessage('')
       setOffBook(null)
-      const why = moveIdea(s.fen, s.uci)
+      const why = keyNote(ply) ?? moveIdea(s.fen, s.uci)
       setIdea(why ? `${localSan(s.san)}: ${why}` : null)
       setPly(ply + 1)
     } else {
@@ -417,13 +433,16 @@ function TrainSession({ line, learn, onExit, onLesson }: { line: RepertoireLine;
           {learn ? t('Modo aprender: juega la jugada de la flecha.') : t('Modo repaso: recuerda tu jugada.')}
         </p>
         <p className="font-mono text-gray-200">{formatLine(steps, ply) || '—'}</p>
-        {learn && !done && current?.byUser && (
-          <p className="text-sm text-gray-300">
-            {t('Juega')} <span className="font-semibold">{localSan(current.san)}</span>: {moveIdea(current.fen, current.uci).toLowerCase()}
-          </p>
-        )}
-        {idea && !learn && !message && !done && <p className="rounded-[14px] bg-brand-soft p-3 text-sm text-gray-100" data-testid="move-idea">💡 {idea}</p>}
-        {note && (learn || done) && <p className="card text-sm text-gray-200">💡 {note}</p>}
+        {learn && !done && current?.byUser &&
+          (keyNote(ply) ? (
+            <CoachTip mood="pista" testId="move-note" text={`${t('Juega')} ${localSan(current.san)}: ${keyNote(ply)}`} />
+          ) : (
+            <p className="text-sm text-gray-300">
+              {t('Juega')} <span className="font-semibold">{localSan(current.san)}</span>: {moveIdea(current.fen, current.uci).toLowerCase()}
+            </p>
+          ))}
+        {idea && !learn && !message && !done && <CoachTip mood="acierto" testId="move-idea" text={idea} />}
+        {note && (learn || done) && <CoachTip text={note} />}
         {message && <p className="text-red-300">{message}</p>}
         {message && <WhyWrong move={offBook} showIdea={false} />}
         {lesson && onLesson && (learn || done) && (

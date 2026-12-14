@@ -76,6 +76,17 @@
    "why": ["El material está igualado y d4 está bien protegido por c3.", "Los dos reyes están igual de seguros; la diferencia está en el flanco de dama.", "Los dos bandos tienen alfiles activos; eso no es lo que define la variante.", ""],
    "orientation": "black",
    "objective": 1
+  },
+  {
+    "type": "guess",
+    "text": "Caro-Kann del Avance. Con negras, tu alfil ya salió por f5 y jugaste …e6. Ahora ataca la base de la cadena blanca.",
+    "fen": "rn1qkbnr/pp3ppp/2p1p3/3pPb2/3P4/5N2/PPP1BPPP/RNBQK2R b KQkq - 1 5",
+    "solution": ["c5"],
+    "exact": true,
+    "hint": "La base de la cadena e5–d4 es d4.",
+    "objective": 0,
+    "success": "¡Bien! …c5 golpea d4, la base de la cadena: si cae d4, el peón de e5 se queda sin apoyo.",
+    "failure": "La ruptura es …c5, contra d4, la base de la cadena."
   }
  ]
 }

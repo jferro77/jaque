@@ -33,7 +33,8 @@ Raíz: `src/App.tsx` (513 líneas).
 
 ## Calidad y scripts
 - Tests: 41 ficheros, 274 tests (`*.test.ts` junto a la lógica). E2E: `e2e/` (views, play, offline).
-- `npm run validate:content` (estructura + legalidad + Stockfish prof. 14), `scripts/a11y-audit.js`, `bundle-size.ts`,
+- `npm run validate:content` (estructura + legalidad + Stockfish prof. 14), `scripts/probe-position.ts` (MultiPV para
+  diseñar ejercicios), `scripts/a11y-audit.js`, `bundle-size.ts`,
   `fetch-puzzles.ts`, `fetch-openings.ts`, `build-curriculum.ts`, `make-icons.ts`.
 - Sistemas críticos (riesgo de pérdida de progreso): `lib/db.ts`, `lib/sync.ts` + `syncSpecs.ts`, `lib/backup.ts`,
   `lib/storage.ts`, service worker / `pwaUpdate.ts`.

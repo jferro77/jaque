@@ -1,0 +1,71 @@
+# Transformación integral de Jaque — plan maestro
+
+Objetivo: llevar Jaque 1.0.0 a una app de ajedrez profesional, atractiva, estable y pedagógicamente excelente,
+por fases independientes (una por sesión, o subfase si es grande). Memoria entre sesiones: esta carpeta.
+
+## Punto de partida (fase 0, 2026-12-14)
+Jaque **no parte de cero**: 66 commits, 8 fases de construcción y una auditoría completa del 14-12
+(`docs/auditoria-2026-12-14.md`, sin commitear, del usuario) cuyas fases 1–6 ya se aplicaron (ver `docs/STATUS.md`).
+Base medida hoy: 274 tests ✅ · lint 0 · `tsc` 0. Por eso cada fase de este plan **empieza por lo que quedó abierto**
+(ver `ISSUES.md`) y no repite auditorías ya hechas: solo verifica por muestreo que siguen siendo ciertas.
+
+## Fases
+
+| Fase | Objetivo | Estado | Prioridad | Depende de |
+|---|---|---|---|---|
+| 0 | Reconocimiento, inventario y plan | ✅ 2026-12-14 | — | — |
+| 1 | Estabilidad y funcionalidad (navegación, datos, sync, PWA, Android) | ⏳ siguiente | Alta | 0 |
+| 2 | Motor ajedrecístico y puzzles (reglas, catálogo de 67k) | pendiente | Alta | 0 |
+| 3 | Lecciones, aperturas y pedagogía (contenido) | pendiente | Alta | 2 |
+| 4 | Análisis de partidas y Stockfish | pendiente | Media | 2 |
+| 5 | Onboarding, plan diario y gamificación | pendiente | Media | 1 |
+| 6 | Nueva identidad visual + entrenador nuevo (sustituye al caballo) | pendiente | **Alta (petición explícita)** | 1, 5 |
+| 7 | Seguridad, rendimiento y accesibilidad | pendiente | Media | 6 |
+| 8 | Integración y auditoría final | pendiente | Alta | todas |
+
+Orden recomendado: 1 → 2 → 6a (sistema de diseño + entrenador) → 3 → 4 → 5 → 6b (resto de pantallas) → 7 → 8.
+Motivo: el rediseño es lo que más pide el usuario y el entrenador nuevo aparece en lecciones y correcciones; conviene
+fijarlo **antes** de tocar mucho la UI de lecciones (fase 3) y del plan (fase 5) para no rehacer pantallas dos veces.
+
+## Subfases previstas (alcance por sesión)
+
+**Fase 1 — Estabilidad** (1 sesión)
+- 1a. Recorrido real con la vista previa (perfil limpio): navegación de las 17 vistas de `lib/route.ts`, atrás/adelante,
+  errores de consola. Smoke de `npm run e2e`.
+- 1b. Persistencia: copia/restauración (`lib/backup.ts`), fusión de sync (`lib/sync.ts`, `syncSpecs.ts`), borrado.
+  Buscar más registros con el riesgo de M-15 (sobrescritura de registro entero) además de `lessons`.
+- 1c. PWA sin conexión y aviso de versión; pausa por batería que pierde el motivo al recargar (JQ-012).
+- Bloqueos externos: login real Supabase/Google y dos dispositivos (JQ-014) → documentar, no inventar.
+
+**Fase 2 — Motor y puzzles** (1–2 sesiones)
+- 2a. Tests de reglas sobre `lib/chess.ts`/`Board.tsx`: enroque, al paso, coronación (incl. a pieza menor), jaque,
+  mate, ahogado, triple repetición, 50 jugadas, material insuficiente, FEN/PGN/SAN español↔inglés.
+- 2b. Script reproducible `scripts/check-puzzles.ts` (el de la auditoría era `.mjs` fuera del repo): legalidad, mates,
+  duplicados por FEN (JQ-005), rating fuera de franja, temas. Separar «error nuestro» de «dato de Lichess».
+- 2c. Puzzle del día, retos, repaso FSRS, temas (JQ-008).
+
+**Fase 3 — Contenido** (varias sesiones; por nivel N1…N5 + aperturas)
+- Práctica en N3–N5 (JQ-001: 71 lecciones sin ejercicio de tablero), distractores de quiz (JQ-002),
+  notas por jugada en repertorios (JQ-003), repertorio de Iniciación corto (JQ-004). Siempre con `validate:content`.
+
+**Fase 4 — Análisis** (1 sesión): JQ-009, JQ-010, JQ-011; importación Chess.com (no probada en la auditoría);
+mínimo de partidas en rivales (JQ-006).
+
+**Fase 5 — Onboarding/plan/gamificación** (1 sesión): recorrido de usuario casual con perfil limpio; JQ-007, JQ-016.
+
+**Fase 6 — Identidad visual** (3–4 sesiones)
+- 6a. `DESIGN_SYSTEM.md` definitivo + tokens en `src/index.css` + componente `Coach` con expresiones; retirar
+  `src/ui/Mascot.tsx` (JQ-013). Revisar también logo/icono (`docs/iconos/`, `scripts/make-icons.ts`).
+- 6b. Inicio, Plan, Lecciones. 6c. Puzzles, Aperturas, Partidas. 6d. Progreso, Logros, Cuenta/Ajustes, Onboarding.
+
+**Fase 7 — Seguridad/rendimiento/a11y** (1 sesión): CSP, RLS y funciones de Supabase, `npm audit`, privacidad/RGPD
+(textos solo en español, JQ-015), memoria del motor, `scripts/a11y-audit.js`, contraste de la paleta nueva.
+
+**Fase 8 — Integración** (1 sesión): tests + e2e + build, recorrido visual móvil/escritorio, consola, regresiones.
+
+## Reglas de trabajo
+- Al empezar: `NEXT_SESSION.md` → este plan → `ISSUES.md` → `git status` → solo los ficheros necesarios.
+- Al acabar: actualizar `ISSUES.md`, `PROGRESS.md`, `TEST_RESULTS.md`, `NEXT_SESSION.md`, este plan y `docs/STATUS.md`
+  (regla de `CLAUDE.md`), y commit.
+- No tocar `docs/auditoria-2026-12-14.md` ni `docs/iconos/final.png` (son del usuario, sin seguimiento).
+- Las reglas de `CLAUDE.md` mandan: textos en `t('…')` en español + `src/i18n/en/`; contenido original; validador.

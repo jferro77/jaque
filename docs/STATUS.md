@@ -1393,3 +1393,10 @@ Estado del móvil tras las pruebas: el usuario lo reinició (eso deshizo la bate
 Datos de Jaque devueltos desde la copia: las 52 revisiones; fuera las 13 tarjetas y los 13 puzzles de errores que
 creó el reanálisis, y las 7 tarjetas de apertura que marcó para repaso, como estaban. «Analizar todas» desactivado.
 Las mediciones de rendimiento de la app (`jaque:perf`) se quedan con las de la prueba.
+
+## Transformación integral · Fase 0: reconocimiento y plan (2026-12-14)
+- Nueva carpeta `docs/jaque-improvement/` (plan maestro, inventario, incidencias `JQ-nnn`, sistema de diseño,
+  decisiones, pruebas, progreso y `NEXT_SESSION.md`). Es la memoria de la transformación; aquí solo el resumen.
+- Línea base: 274 tests, lint 0, `tsc` 0. Siguen abiertas: 71 lecciones sin ejercicio de tablero, 40 % de quiz con la
+  correcta como opción más larga, notas por jugada en repertorios, sustituir la mascota del caballo.
+- Siguiente: Fase 1 (estabilidad), empezando por revisar la fusión de cada registro sincronizado (JQ-018).

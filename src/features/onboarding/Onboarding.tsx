@@ -5,8 +5,7 @@ import { DEFAULT_GOAL, GOALS } from '../../lib/xp'
 import LinksBox from '../account/sections/LinksSection'
 import { PrivacyLink } from '../account/sections/AboutSection'
 import { getGoal, setGoal } from '../gamification/store'
-import RepertoireChooser from '../plan/RepertoireChooser'
-import { currentLevel, loadStrength } from '../plan/level'
+import { loadStrength } from '../plan/level'
 import { GAMES_EVENT } from '../account/links'
 import { REVIEWS_EVENT } from '../review/analysisQueue'
 import type { Strength } from '../../lib/strength'
@@ -16,11 +15,14 @@ import Icon from '../../ui/Icon'
 import Logo from '../../ui/Logo'
 import { historyStep, KEY, TEST_KEY } from './state'
 
-type Step = 'welcome' | 'level' | 'connect' | 'repertoire' | 'goal'
-const STEPS: Step[] = ['welcome', 'level', 'connect', 'repertoire', 'goal']
+/** M-08: sin paso de repertorio (se elegía sin saber el nivel); lo propone el plan cuando toca. */
+type Step = 'welcome' | 'level' | 'connect' | 'goal'
+const STEPS: Step[] = ['welcome', 'level', 'connect', 'goal']
 
 const savedStep = (): Step => {
   const s = localStorage.getItem(KEY) as Step | null
+  // Quien se quedó en el antiguo paso de repertorio sigue en el objetivo.
+  if ((s as string) === 'repertoire') return 'goal'
   return s && STEPS.includes(s) ? s : 'welcome'
 }
 
@@ -51,7 +53,6 @@ export default function Onboarding({ onDone, onPrivacy }: { onDone: (next: 'home
   const [goal, setGoalState] = useState(DEFAULT_GOAL)
   const [strength, setStrength] = useState<Strength | null>(null)
   /** Nivel con el que abre el repertorio: el elegido o, si no, el de las partidas conectadas. */
-  const [repLevel, setRepLevel] = useState<number | null>(null)
   const heading = useRef<HTMLHeadingElement>(null)
   const index = STEPS.indexOf(step)
 
@@ -91,7 +92,6 @@ export default function Onboarding({ onDone, onPrivacy }: { onDone: (next: 'home
   }, [])
   useEffect(() => {
     if (step !== 'welcome') heading.current?.focus()
-    if (step === 'repertoire') currentLevel().then((l) => setRepLevel(l.level.id))
   }, [step])
   useEffect(() => {
     const load = () => loadStrength().then(setStrength)
@@ -225,14 +225,7 @@ export default function Onboarding({ onDone, onPrivacy }: { onDone: (next: 'home
               'Opcional: así tu nivel y tus ejercicios salen de tus partidas reales.',
             )}
             <LinksBox />
-            <Footer onNext={() => setStep('repertoire')} />
-          </>
-        )}
-
-        {step === 'repertoire' && (
-          <>
-            {title('Elige tu repertorio', 'Una apertura con blancas y dos defensas con negras. Ya hay una marcada en cada una.')}
-            {repLevel !== null && <RepertoireChooser key={repLevel} level={repLevel} onboarding onDone={() => setStep('goal')} />}
+            <Footer onNext={() => setStep('goal')} />
           </>
         )}
 

@@ -5,7 +5,10 @@ import LevelChart from './LevelChart'
 import Icon from '../../ui/Icon'
 import { GAMES_EVENT } from '../account/links'
 import { SYNCED_EVENT } from '../account/syncStore'
-import { loadGamePerformances, loadStrength } from '../plan/level'
+import { currentLevel, loadGamePerformances, SOURCE_TEXT, type LevelSource } from '../plan/level'
+import type { LEVELS } from '../../lib/levels'
+
+type Level = (typeof LEVELS)[number]
 import { REVIEWS_EVENT } from '../review/analysisQueue'
 
 const CONFIDENCE: Record<Strength['confidence'], string> = {
@@ -17,6 +20,8 @@ const CONFIDENCE: Record<Strength['confidence'], string> = {
 /** Inicio: tu nivel estimado a partir de tus partidas, cuentas y puzzles, con el detalle de cada fuente. */
 export default function LevelCard({ onPlacement }: { onPlacement: () => void }) {
   const [s, setS] = useState<Strength | null | undefined>(undefined)
+  /** Nivel del curso (el mismo que usa el plan): la cifra protagonista (M-01). */
+  const [lv, setLv] = useState<{ level: Level; source: LevelSource } | null>(null)
   const [open, setOpen] = useState(false)
   const [history, setHistory] = useState<StrengthPoint[]>([])
   const [goal, setGoal] = useState<number | null>(null)
@@ -24,7 +29,10 @@ export default function LevelCard({ onPlacement }: { onPlacement: () => void }) 
 
   useEffect(() => {
     const load = () => {
-      loadStrength().then(setS)
+      currentLevel().then((c) => {
+        setS(c.strength)
+        setLv({ level: c.level, source: c.source })
+      })
       loadGamePerformances().then((g) => setHistory(strengthHistory(g)))
       getSetting<number | null>('ratingGoal', null).then(setGoal)
     }
@@ -34,14 +42,14 @@ export default function LevelCard({ onPlacement }: { onPlacement: () => void }) 
     return () => evs.forEach((e) => window.removeEventListener(e, load))
   }, [])
 
-  if (s === undefined) return <section className="card h-40 animate-pulse" aria-busy="true" />
+  if (s === undefined || !lv) return <section className="card h-40 animate-pulse" aria-busy="true" />
 
   if (s === null)
     return (
       <section className="card space-y-2">
         <p className="eyebrow">Tu nivel</p>
-        <p className="text-lg font-semibold">Aún no sabemos cómo juegas</p>
-        <p className="text-sm text-gray-400">Conecta tu cuenta o haz la prueba de nivel (12 puzzles, 5 minutos).</p>
+        <LevelBadge lv={lv} />
+        <p className="text-sm text-gray-400">Afínalo: conecta tu cuenta o haz la prueba (12 puzzles, 5 min).</p>
         <button className="btn w-full" onClick={onPlacement}>
           Hacer la prueba de nivel
         </button>
@@ -52,22 +60,9 @@ export default function LevelCard({ onPlacement }: { onPlacement: () => void }) 
   return (
     <section className="card space-y-3" aria-labelledby="level-title">
       <p id="level-title" className="eyebrow">
-        Tu nivel estimado
+        Tu nivel
       </p>
-      <div className="flex items-end gap-3">
-        <span className="figure text-5xl leading-none">≈{s.rating}</span>
-        {s.trend !== null && s.trend !== 0 && (
-          <span className={`mb-1 rounded-full px-2 py-0.5 text-sm font-semibold ${s.trend > 0 ? 'bg-ok/20 text-ok' : 'bg-coral/20 text-coral'}`} title="Tus últimas partidas frente a las anteriores">
-            {s.trend > 0 ? '▲' : '▼'} {Math.abs(s.trend)}
-          </span>
-        )}
-      </div>
-      <p>
-        <span className="font-semibold">
-          Nivel {s.level.id}: {s.level.name}
-        </span>
-        <span className="block text-sm text-gray-400">{CONFIDENCE[s.confidence]}</span>
-      </p>
+      <LevelBadge lv={lv} trend={s.trend} />
       {history.length >= 3 && <LevelChart points={history} level={s.rating} />}
       <GoalBox rating={s.rating} goal={goal} editing={editGoal} onEdit={setEditGoal} onSave={async (g) => {
         await setSetting('ratingGoal', g)
@@ -82,6 +77,17 @@ export default function LevelCard({ onPlacement }: { onPlacement: () => void }) 
       </button>
       {open && (
         <ul className="space-y-2.5">
+          <li className="flex items-baseline justify-between gap-2 text-sm">
+            <span>
+              Fuerza estimada <span className="text-gray-400">· {CONFIDENCE[s.confidence].toLowerCase()}</span>
+            </span>
+            <span className="figure text-lg tabular-nums">≈{s.rating}</span>
+          </li>
+          {lv.source === 'elegido' && lv.level.id !== s.level.id && (
+            <li className="text-xs text-gray-400">
+              Has fijado el nivel a mano; por tu fuerza te tocaría {s.level.name}.
+            </li>
+          )}
           {s.parts.map((p) => (
             <li key={p.label} className="text-sm">
               <div className="flex justify-between gap-2">
@@ -98,6 +104,33 @@ export default function LevelCard({ onPlacement }: { onPlacement: () => void }) 
         </ul>
       )}
     </section>
+  )
+}
+
+/** Nivel del curso (1–5 con nombre): la cifra protagonista de Inicio (M-01). */
+function LevelBadge({ lv, trend }: { lv: { level: Level; source: LevelSource }; trend?: number | null }) {
+  return (
+    <div className="space-y-2.5" data-testid="level-badge">
+      <div className="flex items-center gap-3">
+        <span className="figure grid h-16 w-16 shrink-0 place-items-center rounded-[18px] bg-brand text-4xl leading-none text-on-brand" aria-hidden="true">
+          {lv.level.id}
+        </span>
+        <span className="min-w-0">
+          <span className="block font-display text-2xl font-extrabold leading-tight">{lv.level.name}</span>
+          <span className="block text-sm text-gray-400">Nivel {lv.level.id} de 5 · {SOURCE_TEXT[lv.source]}</span>
+        </span>
+        {trend != null && trend !== 0 && (
+          <span className={`ml-auto self-start rounded-full px-2 py-0.5 text-sm font-semibold ${trend > 0 ? 'bg-ok/20 text-ok' : 'bg-coral/20 text-coral'}`} title="Tus últimas partidas frente a las anteriores">
+            {trend > 0 ? '▲' : '▼'} {Math.abs(trend)}
+          </span>
+        )}
+      </div>
+      <div className="flex gap-1" aria-hidden="true">
+        {[1, 2, 3, 4, 5].map((n) => (
+          <span key={n} className={`h-2 flex-1 rounded-full ${n <= lv.level.id ? 'bg-brand' : 'bg-gray-700'}`} />
+        ))}
+      </div>
+    </div>
   )
 }
 

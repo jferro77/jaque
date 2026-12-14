@@ -15,8 +15,9 @@ const DURATION: Record<Toast['tone'], number> = { xp: 1800, goal: 3200, achievem
 let nextId = 1
 
 /**
- * Avisos de XP, objetivo y logros. Se enseñan de uno en uno (en cola), arriba y por encima de las
- * ventanas, para que dé tiempo a leerlos; tocar un aviso pasa al siguiente.
+ * Avisos de XP, objetivo y logros. Se enseñan de uno en uno (en cola), por encima de las ventanas, para que dé
+ * tiempo a leerlos; tocar un aviso pasa al siguiente. B-11: bajo la cabecera tapaban el título de la lección recién
+ * terminada (y abajo, los botones). En móvil van sobre la propia cabecera, compactos; en escritorio, arriba a la derecha.
  */
 export default function Toasts() {
   const [queue, setQueue] = useState<Toast[]>([])
@@ -46,7 +47,7 @@ export default function Toasts() {
 
   const next = () => setQueue((q) => q.slice(1))
   return (
-    <div className="pointer-events-none fixed inset-x-4 top-[calc(4rem+env(safe-area-inset-top))] z-[70] flex justify-center lg:top-6" aria-live="polite">
+    <div className="pointer-events-none fixed inset-x-3 top-[calc(0.25rem+env(safe-area-inset-top))] z-[70] flex justify-center lg:inset-x-auto lg:right-6 lg:top-6" aria-live="polite">
       {head &&
         (head.tone === 'xp' ? (
           <button key={head.id} className="pointer-events-auto animate-pop rounded-full bg-gray-100 px-4 py-2 text-base font-black text-gray-900 shadow-xl" onClick={next}>
@@ -55,10 +56,10 @@ export default function Toasts() {
         ) : (
           <button
             key={head.id}
-            className="pointer-events-auto flex w-full max-w-sm animate-pop items-center gap-3 rounded-[18px] border-2 border-brand bg-gray-800 p-3 text-left shadow-2xl"
+            className="pointer-events-auto flex w-full max-w-sm animate-pop items-center gap-3 rounded-[16px] border-2 border-brand bg-gray-800 px-3 py-1.5 text-left shadow-2xl lg:p-3"
             onClick={next}
           >
-            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-brand-soft text-2xl" aria-hidden="true">
+            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-brand-soft text-xl lg:h-12 lg:w-12 lg:text-2xl" aria-hidden="true">
               {head.icon}
             </span>
             <span className="min-w-0 flex-1">

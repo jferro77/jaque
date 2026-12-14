@@ -40,6 +40,8 @@ function Solver({
   const [over, setOver] = useState(false)
   const [arrow, setArrow] = useState<string>()
   const [announce, setAnnounce] = useState('')
+  /** B-06: «¡Bien, sigue!» visible (no solo para el lector de pantalla) en puzzles de varias jugadas. */
+  const [goOn, setGoOn] = useState(0)
   const done = useRef(false)
   const onReadyRef = useRef(onReady)
   useEffect(() => {
@@ -84,6 +86,7 @@ function Solver({
       return
     }
     setAnnounce('Bien, sigue.')
+    setGoOn((n) => n + 1)
     const reply = puzzle.moves[ply + 1]
     window.setTimeout(() => {
       playUci(c, reply)
@@ -93,8 +96,25 @@ function Solver({
     }, 350)
   }
 
+  useEffect(() => {
+    if (!goOn) return
+    const t = window.setTimeout(() => setGoOn(0), 1600)
+    return () => clearTimeout(t)
+  }, [goOn])
+
   return (
-    <Board
+    <div className="relative">
+      {goOn > 0 && !over && (
+        <span
+          key={goOn}
+          className="pointer-events-none absolute left-1/2 top-3 z-40 -translate-x-1/2 animate-pop whitespace-nowrap rounded-full bg-ok px-4 py-1.5 font-display text-base font-extrabold text-gray-900 shadow-lg"
+          aria-hidden="true"
+          data-testid="puzzle-go-on"
+        >
+          ✓ ¡Bien, sigue!
+        </span>
+      )}
+      <Board
       fen={fen}
       orientation={start.userColor}
       movable={ply > 0 && !over ? start.userColor : 'none'}
@@ -103,5 +123,6 @@ function Solver({
       onMove={onMove}
       announce={announce}
     />
+    </div>
   )
 }

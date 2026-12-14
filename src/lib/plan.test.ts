@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import curriculum from '../content/curriculum.json'
 import type { Weakness } from './insights'
-import { courseOrder, dailyPlan, DEFAULT_PLAN_SETTINGS, EXPRESS_REVIEW, expressPending, type PlanInput } from './plan'
+import { courseOrder, dailyPlan, DEFAULT_PLAN_SETTINGS, EXPRESS_REVIEW, expressPending, nextTask, planComplete, planProgress, REPERTOIRE_AFTER, samePlanDay, type PlanInput, type PlanTask } from './plan'
 
 const hanging: Weakness = { id: 'hangingPiece', label: 'Piezas colgadas', detail: '', severity: 0.9, themes: ['hangingPiece'], pillar: 'TAC' }
 const endgame: Weakness = { id: 'endgame', label: 'Finales', detail: '', severity: 0.6, themes: ['endgame'], pillar: 'FIN' }
@@ -107,5 +107,57 @@ describe('Fase 3: repasos de lección, líneas nuevas y repaso exprés', () => {
     expect(t?.title).toBe('Repaso exprés (2/6): N1-TAC-05')
     expect(t?.lessonId).toBe('N1-TAC-05')
     for (const ids of Object.values(EXPRESS_REVIEW)) for (const id of ids) expect(all.has(id), id).toBe(true)
+  })
+})
+
+describe('plan fijo del día (M-11)', () => {
+  const tasks: PlanTask[] = [
+    { kind: 'mistakes', title: 'Repasa 2 errores', reason: '', minutes: 2, count: 2 },
+    { kind: 'lesson', title: 'Lección', reason: '', minutes: 5, lessonId: 'N2-TAC-01' },
+    { kind: 'puzzles', title: '3 puzzles', reason: '', minutes: 3, count: 3 },
+    { kind: 'puzzles', title: '2 puzzles', reason: '', minutes: 2, count: 2 },
+    { kind: 'analyze', title: 'Analiza', reason: '', minutes: 0 },
+  ]
+  const act = (events: { source: string; ref?: string }[], done: string[] = []) => ({ events, done: new Set(done), hasRepertoire: true, reviewedGames: 0 })
+  it('marca lo hecho y reparte los eventos entre tareas del mismo tipo', () => {
+    const p = planProgress(tasks, act([{ source: 'mistake' }, { source: 'puzzle' }, { source: 'puzzle' }, { source: 'puzzle' }, { source: 'puzzle' }]))
+    expect(p.map((x) => x.done)).toEqual([1, 0, 3, 1, 0])
+    expect(p[2].complete).toBe(true)
+    expect(p[3].complete).toBe(false)
+    expect(planComplete(tasks, p)).toBe(false)
+    expect(nextTask(tasks, p)?.kind).toBe('mistakes')
+  })
+  it('termina sin «Analiza» (opcional) y la lección cuenta al completarla', () => {
+    const ev = [{ source: 'mistake' }, { source: 'mistake' }, ...Array.from({ length: 5 }, () => ({ source: 'puzzle' }))]
+    const p = planProgress(tasks, act(ev, ['N2-TAC-01']))
+    expect(planComplete(tasks, p)).toBe(true)
+    expect(nextTask(tasks, p)).toBeUndefined()
+  })
+  it('los repasos de lecciones no cuentan como puzzles fallados', () => {
+    const t: PlanTask[] = [
+      { kind: 'review', title: '', reason: '', minutes: 1, count: 1 },
+      { kind: 'lessonReview', title: '', reason: '', minutes: 1, count: 1 },
+    ]
+    const p = planProgress(t, act([{ source: 'review', ref: 'lesson:N1-TAC-01#3' }]))
+    expect(p.map((x) => x.complete)).toEqual([false, true])
+  })
+  it('la siguiente tarea salta la lección recién terminada', () => {
+    const p = planProgress(tasks, act([{ source: 'mistake' }, { source: 'mistake' }]))
+    expect(nextTask(tasks, p, 'N2-TAC-01')?.kind).toBe('puzzles')
+  })
+  it('el plan guardado solo vale el mismo día, nivel y duración', () => {
+    const saved = { day: '2026-12-14', level: 2, minutes: 10, plan: { tasks, minutes: 10 } }
+    expect(samePlanDay(saved, '2026-12-14', 2, 10)).toBe(true)
+    expect(samePlanDay(saved, '2026-12-15', 2, 10)).toBe(false)
+    expect(samePlanDay(saved, '2026-12-14', 3, 10)).toBe(false)
+    expect(samePlanDay(null, '2026-12-14', 2, 10)).toBe(false)
+  })
+  it('en Iniciación el repertorio espera a tener base (M-08); el repaso dice «para que no se te olvide» (B-12)', () => {
+    const kinds = (o: Partial<PlanInput>) => dailyPlan(base({ hasRepertoire: false, ...o })).tasks.map((t) => t.kind)
+    expect(kinds({ level: 1 })).not.toContain('repertoire')
+    const done = new Set(curriculum.filter((c) => c.level === 1).slice(0, REPERTOIRE_AFTER).map((c) => c.id))
+    expect(kinds({ level: 1, done })).toContain('repertoire')
+    const r = dailyPlan(base({ due: { puzzle: 3, opening: 0, mistake: 0 } })).tasks.find((t) => t.kind === 'review')
+    expect(r?.reason).toBe('Para que no se te olvide.')
   })
 })

@@ -74,7 +74,7 @@ export default function AppearanceSection() {
           location.reload()
         }}
       >
-        Repetir la introducción (nivel, cuentas, repertorio y objetivo)
+        Repetir la introducción (nivel, cuentas y objetivo)
       </button>
     </section>
   )

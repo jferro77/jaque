@@ -6,7 +6,7 @@ import KingChip from '../../ui/KingChip'
 import EvalPanel from '../engine/EvalPanel'
 import { playUci } from '../../lib/chess'
 import { db, dueCards, getProfile, gradeCard, recordPuzzleAttempt, seenPuzzleIds } from '../../lib/db'
-import { checkPuzzleMove, META_THEMES, puzzleStart, selectPuzzle, solutionText, themeName, visibleThemes, type Puzzle } from '../../lib/puzzles'
+import { checkPuzzleMove, groupThemes, META_THEMES, puzzleStart, selectPuzzle, solutionText, themeName, visibleThemes, type Puzzle } from '../../lib/puzzles'
 import { isProvisional } from '../../lib/glicko'
 import { gradeFromResult, Rating } from '../../lib/srs'
 import { bandsByDistance, findPuzzle, loadBand, loadPuzzleIndex, PUZZLES_LOAD_ERROR } from './data'
@@ -308,7 +308,7 @@ export default function PuzzleTrainer({ initialTheme = '', initialMode = 'rated'
               )}
               {status === 'play' || status === 'loading'
                 ? `Juegan las ${run.userColor === 'white' ? 'blancas' : 'negras'}`
-                : `Puzzle ${run.puzzle.rating}`}
+                : `Dificultad ${run.puzzle.rating}`}
             </p>
             {hint && status === 'play' && (
               <p className="mt-1 font-medium text-brand">
@@ -399,10 +399,14 @@ export default function PuzzleTrainer({ initialTheme = '', initialMode = 'rated'
             <span className="text-gray-400">Tema</span>
             <select className="input mt-1 w-full" value={theme} onChange={(e) => changeTheme(e.target.value)}>
               <option value="">Mezcla</option>
-              {themes.map(([t, n]) => (
-                <option key={t} value={t}>
-                  {themeName(t)} ({n})
-                </option>
+              {groupThemes(themes).map((g) => (
+                <optgroup key={g.name} label={g.name}>
+                  {g.themes.map(([t, n]) => (
+                    <option key={t} value={t}>
+                      {themeName(t)} ({n})
+                    </option>
+                  ))}
+                </optgroup>
               ))}
             </select>
           </label>

@@ -12,10 +12,14 @@ import type { Lesson } from '../../content/schema'
 import { PillarTile } from './visual'
 import StepView from './steps/StepView'
 import { PILLAR_NAMES } from './look'
+import type { PlanTask } from '../../lib/plan'
+import { nextPlanTask } from '../plan/todayPlan'
 
 interface ViewerProps {
   onExit: () => void
   onPractice: (theme: string) => void
+  /** Abre una tarea del plan de hoy (B-10: «Siguiente: …» al terminar). */
+  onTask?: (t: PlanTask) => void
 }
 
 /** Carga la lección (cada una es un fichero aparte) y la muestra. */
@@ -57,7 +61,7 @@ export default function LessonViewer({ lessonId, ...props }: ViewerProps & { les
   return <LessonPlayer key={lessonId} lesson={state.lesson} {...props} />
 }
 
-function LessonPlayer({ lesson, onExit, onPractice }: ViewerProps & { lesson: Lesson }) {
+function LessonPlayer({ lesson, onExit, onPractice, onTask }: ViewerProps & { lesson: Lesson }) {
   const [i, setI] = useState(0)
   const [started, setStarted] = useState(false)
   const [stepDone, setStepDone] = useState(false)
@@ -68,6 +72,8 @@ function LessonPlayer({ lesson, onExit, onPractice }: ViewerProps & { lesson: Le
   const finished = queue ? qi >= queue.length : i >= lesson.steps.length
   const cur = queue ? (queue[qi] ?? lesson.steps.length) : i
   const awarded = useRef(new Set<string>())
+  /** Siguiente tarea pendiente del plan de hoy (B-10). */
+  const [next, setNext] = useState<PlanTask>()
   // Ejercicios (quiz y guess) de esta lección: ¿resueltos a la primera? (solo cuenta el primer intento de cada uno).
   const [first, setFirst] = useState<Record<number, boolean>>({})
   // Al repetir la lección o repasar lo fallado, el nuevo resultado sustituye al anterior (solo para los objetivos).
@@ -78,6 +84,28 @@ function LessonPlayer({ lesson, onExit, onPractice }: ViewerProps & { lesson: Le
   // Los quiz anteriores a una lección retomada a medias cuentan como acertados.
   const earned = lessonXp(quizIdx.map((k) => first[k] ?? true))
   const maxXp = lessonXp(quizIdx.map(() => true))
+
+  // M-13: cada paso empieza arriba, con el tablero entero a la vista (no a media página bajo la cabecera).
+  const firstStep = useRef(true)
+  useEffect(() => {
+    if (firstStep.current) {
+      firstStep.current = false
+      return
+    }
+    if (window.scrollY > 0) window.scrollTo(0, 0)
+  }, [cur, finished, started])
+
+  useEffect(() => {
+    if (!finished || !onTask) return
+    let alive = true
+    nextPlanTask(lesson.id).then(
+      (t) => alive && setNext(t),
+      () => {},
+    )
+    return () => {
+      alive = false
+    }
+  }, [finished, lesson.id, onTask])
 
   useEffect(() => {
     if (!lesson) return
@@ -222,9 +250,18 @@ function LessonPlayer({ lesson, onExit, onPractice }: ViewerProps & { lesson: Le
                 Repasar lo fallado ({outcome.failed.length})
               </button>
             )}
+            {next && onTask && (
+              <button
+                className={`btn min-h-12 w-full max-w-md gap-1.5 rounded-full text-base ${outcome.failed.length ? '' : 'btn-primary'}`}
+                onClick={() => onTask(next)}
+                data-testid="lesson-next-task"
+              >
+                Siguiente: {next.title.replace(/^Lección: /, '')} <Icon name="arrow" size={18} />
+              </button>
+            )}
             {lesson.puzzleThemes?.[0] && (
               <button
-                className={`btn min-h-12 w-full max-w-md rounded-full text-base ${outcome.failed.length ? '' : 'btn-primary'}`}
+                className={`btn min-h-12 w-full max-w-md rounded-full text-base ${outcome.failed.length || next ? '' : 'btn-primary'}`}
                 onClick={() => onPractice(lesson.puzzleThemes![0])}
               >
                 Practicar: {themeName(lesson.puzzleThemes[0])}

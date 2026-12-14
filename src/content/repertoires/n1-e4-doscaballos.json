@@ -4,7 +4,7 @@
  "slot": "vsE4",
  "name": "1…e5: Dos Caballos",
  "eco": "C55",
- "idea": "Contraataque a e4 con …Cf6; conoce el Fried Liver.",
+ "idea": "Contraataque a e4 con …Cf6; aprende a defender f7.",
  "lines": [
   {
    "name": "Principal: 4.d3",
@@ -12,7 +12,7 @@
    "note": "Contra el plan tranquilo, …Ae7, enroque y …d6. Si el blanco pierde tiempo, …Ca5 cambia su alfil bueno."
   },
   {
-   "name": "4.Cg5: no permitas el Fried Liver",
+   "name": "4.Cg5: defiende f7 con …d5",
    "san": "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5 Bb5+ c6 dxc6 bxc6 Be2 h6 Nf3 e4 Ne5 Bd6",
    "note": "Tras 4.Cg5 d5 5.exd5, retoma con …Ca5 (no 5…Cxd5?, que permite 6.Cxf7). Das un peón a cambio de desarrollo."
   },

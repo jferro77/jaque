@@ -209,3 +209,32 @@ export const themeName = (t: string) => THEME_NAMES[t] ?? t
 
 /** Temas que se enseñan al usuario (sin las etiquetas internas), ya traducidos. */
 export const visibleThemes = (themes: string[]) => themes.filter((t) => !META_THEMES.has(t)).map(themeName)
+
+/** Grupos de temas para el selector (B-*: lista de ~60 temas sin orden). El orden de los grupos es el de la lista. */
+export const THEME_GROUPS: { name: string; test: (t: string) => boolean }[] = [
+  { name: 'Mates', test: (t) => /^mate|Mate$/.test(t) },
+  {
+    name: 'Tácticas',
+    test: (t) =>
+      [
+        'fork', 'pin', 'skewer', 'hangingPiece', 'discoveredAttack', 'discoveredCheck', 'doubleCheck', 'sacrifice', 'deflection',
+        'attraction', 'trappedPiece', 'intermezzo', 'clearance', 'interference', 'xRayAttack', 'capturingDefender', 'attackingF2F7',
+      ].includes(t),
+  },
+  { name: 'Finales', test: (t) => /Endgame$|^endgame$|^promotion$|^underPromotion$|^advancedPawn$|^zugzwang$/.test(t) },
+  { name: 'Ataque y defensa', test: (t) => ['kingsideAttack', 'queensideAttack', 'exposedKing', 'defensiveMove', 'quietMove'].includes(t) },
+  { name: 'Fase de la partida', test: (t) => ['opening', 'middlegame'].includes(t) },
+]
+
+/** Reparte los temas (con su número de puzzles) en grupos; lo que no encaja va a «Otros». Dentro, por nombre. */
+export function groupThemes<T extends [string, number]>(themes: T[]): { name: string; themes: T[] }[] {
+  const out = THEME_GROUPS.map((g) => ({ name: g.name, themes: [] as T[] }))
+  const other: T[] = []
+  for (const x of themes) {
+    const i = THEME_GROUPS.findIndex((g) => g.test(x[0]))
+    ;(i >= 0 ? out[i].themes : other).push(x)
+  }
+  const sorted = [...out, { name: 'Otros', themes: other }].filter((g) => g.themes.length)
+  for (const g of sorted) g.themes.sort((a, b) => themeName(a[0]).localeCompare(themeName(b[0]), 'es'))
+  return sorted
+}

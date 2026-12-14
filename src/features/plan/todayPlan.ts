@@ -1,0 +1,185 @@
+import curriculum from '../../content/curriculum.json'
+import { LESSONS } from '../../content/lessons'
+import { loadRepertoires, type RepSlot } from '../../content/repertoires'
+import { db, dueCards, getSetting, setSetting } from '../../lib/db'
+import { buildReport, type Weakness } from '../../lib/insights'
+import { LEVELS } from '../../lib/levels'
+import {
+  courseOrder,
+  dailyPlan,
+  DEFAULT_PLAN_SETTINGS,
+  expressPending,
+  nextTask,
+  planComplete,
+  planProgress,
+  samePlanDay,
+  type CourseItem,
+  type DailyPlan,
+  type DayPlan,
+  type PlanSettings,
+  type PlanTask,
+  type TaskProgress,
+} from '../../lib/plan'
+import { dayKey } from '../../lib/xp'
+import { celebrate } from '../../ui/celebrate'
+import { currentLevel, type LevelSource } from './level'
+
+export const available = new Set(LESSONS.map((l) => l.id))
+const lessonTitle = new Map(LESSONS.map((l) => [l.id, l.title]))
+
+/** Lecciones de aperturas de las opciones de repertorio elegidas (blancas, contra 1.e4, contra 1.d4). */
+async function openingLessonsFor(choice: Partial<Record<RepSlot, string>>) {
+  if (!Object.values(choice).some(Boolean)) return []
+  const REPERTOIRES = await loadRepertoires()
+  const ids = (['white', 'vsE4', 'vsD4'] as RepSlot[]).flatMap((s) => REPERTOIRES.find((o) => o.id === choice[s])?.lessons ?? [])
+  return [...new Set(ids)].filter((id) => lessonTitle.has(id)).map((id) => ({ id, title: lessonTitle.get(id)! }))
+}
+
+export interface TodayPlan {
+  level: (typeof LEVELS)[number]
+  source: LevelSource
+  /** Plan fijo de hoy (M-11). */
+  plan: DailyPlan
+  progress: TaskProgress[]
+  complete: boolean
+  course: CourseItem[]
+  weaknesses: Weakness[]
+  settings: PlanSettings
+  chosen: number | null
+  /** Partidas analizadas en las que se basa el foco (M-02: «orientativo» con pocas). */
+  reviewedGames: number
+}
+
+/** Clave del plan guardado. Va en ajustes: se sincroniza, así el plan es el mismo en todos tus dispositivos. */
+const PLAN_KEY = 'dayPlan'
+/** Último día en que se celebró terminar el plan. */
+const DONE_KEY = 'dayPlanDone'
+/** Último nivel visto, para avisar cuando cambia solo (M-01). */
+const LEVEL_KEY = 'lastLevel'
+
+/**
+ * Plan de hoy: el guardado si es de hoy (y del mismo nivel y duración); si no, uno nuevo que se guarda.
+ * `force` lo rehace (al cambiar los ajustes del plan). Cada llamada lee de nuevo: tras un XP, el progreso es el real.
+ */
+export function loadTodayPlan(force = false): Promise<TodayPlan> {
+  return build(force)
+}
+
+async function build(force: boolean): Promise<TodayPlan> {
+  const today = dayKey()
+  const [{ level, source }, settings, chosen, games, reviews, dp, dop, dm, dl, lessons, repLines, openingCards, repChoice, saved, events] = await Promise.all([
+    currentLevel(),
+    getSetting<PlanSettings>('plan', DEFAULT_PLAN_SETTINGS),
+    getSetting<number | null>('level', null),
+    db.games.toArray(),
+    db.reviews.toArray(),
+    dueCards('puzzle'),
+    dueCards('opening'),
+    dueCards('mistake'),
+    dueCards('lesson'),
+    db.lessons.toArray(),
+    db.repertoire.toArray(),
+    db.cards.where('kind').equals('opening').toArray(),
+    getSetting<Partial<Record<RepSlot, string>>>('repertoireChoice', {}),
+    getSetting<DayPlan | null>(PLAN_KEY, null),
+    db.xp.where('day').equals(today).toArray(),
+  ])
+  void noticeLevelChange(level, source)
+  const byId = new Map(reviews.map((r) => [r.gameId, r]))
+  const reviewed = games.filter((g) => byId.has(g.id)).map((g) => ({ game: g, review: byId.get(g.id)! }))
+  const report = buildReport(reviewed)
+  const done = new Set(lessons.filter((l) => l.completedAt).map((l) => l.lessonId))
+  const learned = new Set(openingCards.map((c) => c.ref))
+  const merged: PlanSettings = { ...DEFAULT_PLAN_SETTINGS, ...settings, weights: { ...DEFAULT_PLAN_SETTINGS.weights, ...settings.weights } }
+  const input = {
+    level: level.id,
+    settings: merged,
+    weaknesses: report.weaknesses,
+    due: { puzzle: dp.length, opening: dop.length, mistake: dm.length, lesson: dl.length },
+    done,
+    available,
+    curriculum,
+    hasRepertoire: repLines.length > 0,
+    unlearnedLines: repLines.filter((l) => !learned.has(l.id)).length,
+    // M-10: quien entra en un nivel 2+ sin haberlo elegido a mano repasa antes la base del anterior.
+    express: source === 'elegido' ? [] : expressPending(level.id, done, available).map((id) => ({ id, title: lessonTitle.get(id)! })),
+    reviewedGames: reviewed.length,
+    importedGames: games.length,
+    openingLessons: await openingLessonsFor(repChoice),
+  }
+  let plan: DailyPlan
+  if (!force && samePlanDay(saved, today, level.id, merged.minutes)) plan = saved.plan
+  else {
+    plan = dailyPlan(input)
+    await setSetting(PLAN_KEY, { day: today, level: level.id, minutes: merged.minutes, plan } satisfies DayPlan)
+  }
+  const progress = planProgress(plan.tasks, { events, done, hasRepertoire: input.hasRepertoire, reviewedGames: reviewed.length })
+  return {
+    level,
+    source,
+    plan,
+    progress,
+    complete: planComplete(plan.tasks, progress),
+    course: courseOrder(input, 6),
+    weaknesses: report.weaknesses,
+    settings: merged,
+    chosen,
+    reviewedGames: reviewed.length,
+  }
+}
+
+/** Siguiente tarea pendiente del plan de hoy (B-10), sin la lección que se acaba de terminar. */
+export async function nextPlanTask(skipLesson?: string): Promise<PlanTask | undefined> {
+  const t = await loadTodayPlan()
+  return nextTask(t.plan.tasks, t.progress, skipLesson)
+}
+
+let celebrating: Promise<void> = Promise.resolve()
+
+/** Celebra una vez al día terminar el plan (M-11). Se llama tras cada XP y al ver el plan; de una en una. */
+export function celebrateIfPlanDone(): Promise<void> {
+  celebrating = celebrating.then(checkPlanDone, checkPlanDone)
+  return celebrating
+}
+
+async function checkPlanDone(): Promise<void> {
+  const t = await loadTodayPlan()
+  if (!t.complete) return
+  const today = dayKey()
+  if ((await getSetting<string | null>(DONE_KEY, null)) === today) return
+  await setSetting(DONE_KEY, today)
+  celebrate({
+    title: '¡Plan de hoy terminado!',
+    subtitle: 'Mañana, uno nuevo.',
+    icon: 'trophy',
+    details: [{ label: 'Tareas', value: `${t.plan.tasks.filter((x) => x.kind !== 'analyze').length} de ${t.plan.tasks.filter((x) => x.kind !== 'analyze').length} ✓` }],
+  })
+}
+
+const SOURCE_WHY: Record<LevelSource, string> = {
+  elegido: '',
+  partidas: 'tus partidas',
+  test: 'tu prueba de nivel',
+  puzzles: 'tus puzzles',
+}
+
+let levelCheck: Promise<void> = Promise.resolve()
+
+/** Avisa cuando el nivel del curso cambia solo (no si lo eliges tú) (M-01). */
+function noticeLevelChange(level: (typeof LEVELS)[number], source: LevelSource): Promise<void> {
+  levelCheck = levelCheck.then(async () => {
+    const last = await getSetting<number | null>(LEVEL_KEY, null)
+    if (last === level.id) return
+    await setSetting(LEVEL_KEY, level.id)
+    if (last === null || source === 'elegido') return
+    const up = level.id > last
+    celebrate({
+      title: up ? `¡Subes a ${level.name}!` : `Tu curso pasa a ${level.name}`,
+      subtitle: `Según ${SOURCE_WHY[source]}, ${up ? 'juegas mejor' : 'este nivel te irá mejor'}: cambiamos tus lecciones.`,
+      icon: up ? 'star' : 'target',
+      details: [{ label: 'Antes', value: `Nivel ${last}: ${LEVELS.find((l) => l.id === last)?.name ?? ''}` }, { label: 'Ahora', value: `Nivel ${level.id}: ${level.name}` }],
+      unlocks: ['Puedes fijar el nivel a mano en «Ajustar plan».'],
+    })
+  })
+  return levelCheck
+}

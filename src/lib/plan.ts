@@ -65,6 +65,9 @@ export function expressPending(level: number, done: Set<string>, available: Set<
   return (EXPRESS_REVIEW[level] ?? []).filter((id) => available.has(id) && !done.has(id))
 }
 
+/** Lecciones terminadas tras las que el plan propone elegir repertorio en Iniciación (M-08). */
+export const REPERTOIRE_AFTER = 6
+
 /** Partidas analizadas a partir de las cuales el plan deja de ser «orientativo» (M-02). */
 export const RELIABLE_GAMES = 20
 
@@ -168,7 +171,8 @@ export function dailyPlan(input: PlanInput): DailyPlan {
       count: n,
     })
   }
-  if (!input.hasRepertoire) {
+  // M-08: en Iniciación el repertorio espera a que haya algo de base (6 lecciones); antes, solo lecciones.
+  if (!input.hasRepertoire && (input.level > 1 || input.done.size >= REPERTOIRE_AFTER)) {
     take({ kind: 'repertoire', title: 'Elige tu repertorio de aperturas', reason: 'Opciones sanas para tu nivel.', minutes: 2 })
   } else if (!input.due.opening && (input.unlearnedLines ?? 0) > 0) {
     const n = input.unlearnedLines!
@@ -223,7 +227,7 @@ export function dailyPlan(input: PlanInput): DailyPlan {
   }
   if (input.due.puzzle > 0 && left > 1) {
     const n = Math.min(input.due.puzzle, Math.max(2, Math.round(left / 3)))
-    take({ kind: 'review', title: n === 1 ? 'Repasa 1 puzzle fallado' : `Repasa ${n} puzzles fallados`, reason: 'Repetición espaciada (FSRS).', minutes: n, count: n })
+    take({ kind: 'review', title: n === 1 ? 'Repasa 1 puzzle fallado' : `Repasa ${n} puzzles fallados`, reason: 'Para que no se te olvide.', minutes: n, count: n })
   }
   // Un minuto suelto no merece tarea propia: se suma a la última de puzzles.
   const lastPuzzles = tasks.findLast((t) => t.kind === 'puzzles' || t.kind === 'review')
@@ -257,4 +261,77 @@ export function dailyPlan(input: PlanInput): DailyPlan {
     })
   }
   return { tasks, focus, minutes: M - left }
+}
+
+/**
+ * Plan fijo del día (M-11): se guarda al generarlo y no cambia hasta el día siguiente (o si cambian el nivel o la
+ * duración). Sus tareas se marcan con lo que se ha hecho hoy.
+ */
+export interface DayPlan {
+  day: string
+  level: number
+  minutes: number
+  plan: DailyPlan
+}
+
+/** Lo hecho hoy: eventos de XP del día, lecciones terminadas, repertorio y partidas analizadas. */
+export interface DayActivity {
+  events: { source: string; ref?: string }[]
+  done: Set<string>
+  hasRepertoire: boolean
+  reviewedGames: number
+}
+
+export interface TaskProgress {
+  done: number
+  total: number
+  complete: boolean
+}
+
+/** Qué evento de XP cuenta para cada tipo de tarea. */
+const POOL: Partial<Record<TaskKind, (e: { source: string; ref?: string }) => boolean>> = {
+  puzzles: (e) => e.source === 'puzzle',
+  review: (e) => e.source === 'review' && !e.ref?.startsWith('lesson:'),
+  lessonReview: (e) => e.source === 'review' && !!e.ref?.startsWith('lesson:'),
+  mistakes: (e) => e.source === 'mistake',
+  openings: (e) => e.source === 'opening',
+  learnLine: (e) => e.source === 'opening',
+}
+
+/** Cuánto lleva cada tarea; dos tareas del mismo tipo se reparten los eventos por orden (no cuentan dos veces). */
+export function planProgress(tasks: PlanTask[], a: DayActivity): TaskProgress[] {
+  const used = new Map<TaskKind | 'opening', number>()
+  return tasks.map((t) => {
+    let done = 0
+    let total = 1
+    if (t.kind === 'lesson') done = t.lessonId && a.done.has(t.lessonId) ? 1 : 0
+    else if (t.kind === 'repertoire') done = a.hasRepertoire ? 1 : 0
+    else if (t.kind === 'analyze') done = a.reviewedGames > 0 ? 1 : 0
+    else {
+      const match = POOL[t.kind]!
+      // Las tareas de aperturas cuentan líneas repasadas (unas 3 jugadas por línea).
+      total = t.kind === 'openings' ? Math.max(1, t.minutes) : t.kind === 'learnLine' ? 1 : Math.max(1, t.count ?? 1)
+      const key = t.kind === 'learnLine' ? 'openings' : t.kind
+      const have = a.events.filter(match).length - (used.get(key) ?? 0)
+      done = Math.max(0, Math.min(total, have))
+      used.set(key, (used.get(key) ?? 0) + done)
+    }
+    return { done, total, complete: done >= total }
+  })
+}
+
+/** El plan está terminado cuando lo están todas sus tareas con tiempo (analizar partidas es opcional). */
+export function planComplete(tasks: PlanTask[], progress: TaskProgress[]): boolean {
+  const req = tasks.map((t, i) => [t, progress[i]] as const).filter(([t]) => t.kind !== 'analyze')
+  return req.length > 0 && req.every(([, p]) => p.complete)
+}
+
+/** Primera tarea pendiente (sin contar `skipLesson`, la lección que se acaba de terminar). */
+export function nextTask(tasks: PlanTask[], progress: TaskProgress[], skipLesson?: string): PlanTask | undefined {
+  return tasks.find((t, i) => !progress[i]?.complete && t.kind !== 'analyze' && !(t.kind === 'lesson' && t.lessonId === skipLesson))
+}
+
+/** ¿Sirve el plan guardado para hoy? Solo si es de hoy, del mismo nivel y de la misma duración. */
+export function samePlanDay(saved: DayPlan | null, day: string, level: number, minutes: number): saved is DayPlan {
+  return !!saved && saved.day === day && saved.level === level && saved.minutes === minutes
 }

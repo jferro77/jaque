@@ -1166,3 +1166,55 @@ Pendiente:
   pausa sola), la velocidad real del análisis en Android y qué hace el WebView con la app en segundo plano (el análisis
   sigue mientras la app está abierta en cualquier pantalla; en segundo plano el sistema puede frenarlo y se retoma al
   volver), y la etiqueta «Orientativo» en pantalla (cubierta por la condición; en la prueba había 30 partidas).
+
+## Auditoría 14-12 · Fase 4: experiencia de usuario (2026-12-14)
+Todas las incidencias seguían existiendo (M-11 a medias: la Fase 1 ya refrescaba el plan con `GAMES_EVENT` y cambiaba
+el texto de «Analiza tus partidas»).
+- **M-11** · Plan fijo del día: `features/plan/todayPlan.ts` guarda el plan en ajustes (`dayPlan`, se sincroniza) y
+  solo lo rehace si cambia el día, el nivel o la duración (o al tocar «Ajustar plan»). `planProgress` (en
+  `lib/plan.ts`, con tests) marca cada tarea con los XP del día (puzzles, repasos, errores, aperturas; los repasos de
+  lecciones aparte) y las lecciones terminadas; dos tareas del mismo tipo se reparten los eventos. Inicio enseña
+  ✓, tachado, barra «2/5» por tarea, contador «1/3» y un banner «¡Plan de hoy terminado!»; la celebración (ventana
+  de éxito) sale una vez al día al terminar la última tarea, en cualquier pantalla, o al volver a Inicio si la última
+  no da XP (elegir repertorio). «Analiza tus partidas» es opcional: no cuenta para terminar.
+- **M-13** · Inicio: el plan va primero; luego racha y retos, tus partidas, y el nivel (a la derecha en escritorio, al
+  final en móvil). Lecciones: en móvil el tablero queda fijo bajo la cabecera (máx. 38 dvh) mientras salen los
+  bocadillos, y cada paso nuevo vuelve arriba (antes empezaba en `scrollY` ≈ 200 con la fila 8 tapada).
+- **M-01** · Tarjeta de nivel: la cifra protagonista es el nivel del curso (el mismo del plan) con su nombre y una
+  barra de 5; el ≈rating y su fiabilidad pasan a «¿De dónde sale?». Sin estimación también enseña el nivel. Aviso
+  al cambiar de nivel solo (`lastLevel`): «¡Subes a Club! Según tu prueba de nivel, juegas mejor…», con antes/ahora;
+  no avisa si lo eliges tú.
+- **M-08** · La introducción ya no tiene paso de repertorio (3 pasos: nivel, cuentas, objetivo; quien se quedó en el
+  paso antiguo sigue en el objetivo). El plan lo propone: en Iniciación tras 6 lecciones (`REPERTOIRE_AFTER`), en el
+  resto desde el principio. Jerga: «Fried Liver» fuera de la ficha y de la línea del repertorio de Iniciación
+  («aprende a defender f7», «4.Cg5: defiende f7 con …d5»); la lección N1-APE-03 sí lo explica.
+- **B-12** · «Repetición espaciada (FSRS)» → «Para que no se te olvide.»
+- **M-14** · Progreso: `lib/learning.ts` (con tests) y `gamification/LearningProgress.tsx`: curva del rating de
+  puzzles con el cambio en 30 días, «Temas que ya dominas» (≥6 intentos y ≥75 %) y «En camino», y mapa de lecciones
+  por nivel y pilar (hechas/total, ✓ al completar). Los intentos de puzzles guardan ahora sus temas (`themes`, campo
+  opcional: los anteriores no cuentan para los temas).
+- **B-03** · «Puzzle 1202» → «Dificultad 1202».
+- **B-04** · Campo de usuario de Lichess/Chess.com a todo el ancho con el botón debajo en pantallas estrechas.
+- **B-05** · El campo «Escribe tu jugada» recupera el foco en el puzzle siguiente si se jugó escribiendo hace menos de
+  un minuto y el foco no está en otro sitio.
+- **B-06** · «✓ ¡Bien, sigue!» visible sobre el tablero (1,6 s) en los puzzles de varias jugadas (`PuzzleSolver`).
+- **B-10** · Fin de lección: botón «Siguiente: …» con la primera tarea pendiente del plan de hoy.
+- **B-11** · Avisos de XP/objetivo/logros: en móvil sobre la propia cabecera (más compactos), en escritorio arriba a la
+  derecha; ya no tapan el título ni los botones de abajo.
+- Temas de puzzles agrupados en el selector (Mates, Tácticas, Finales, Ataque y defensa, Fase de la partida, Otros).
+- 253 tests; lint 0; build OK (precache 78 entradas / 1.094 KiB); `npm run validate:content` OK; `npm run e2e` 32/32.
+
+Comprobado en el navegador (375×812 y escritorio): introducción de 3 pasos y campo de Lichess entero; Inicio con el
+plan arriba; lección con el tablero fijo, vuelta arriba al cambiar de paso y «Siguiente: Elige tu repertorio…» al
+terminar; ✓ en la lección sin que el plan cambie; 3/3 con banner y celebración (una vez; no se repite al recargar);
+aviso de subida de nivel (Club bajo → Club por la prueba); tarjeta de nivel; Progreso con curva, temas y mapa (sin
+desbordar en móvil); «Dificultad 1448»; temas agrupados; en la prueba de nivel, «¡Bien, sigue!» y el foco del campo en
+el puzzle siguiente. Datos de prueba borrados después.
+
+Pendiente:
+- **M-08** contenido: el repertorio de Iniciación sigue con 13–15 líneas largas (Dos Caballos con …Ca5). La propuesta
+  de «3–4 líneas cortas con su porqué» es trabajo de contenido (los repertorios se validan con el motor).
+- Si el nivel cambia a mitad del día, el plan se rehace y su celebración ya no sale ese día (solo una al día).
+- No comprobado: el plan fijo en dos dispositivos a la vez (se sincroniza como ajuste: gana el último), el aviso de
+  nivel al conectar una cuenta real de Lichess (probado con la prueba de nivel), y la posición de los avisos con la
+  muesca de un móvil real (usa `safe-area-inset-top`).

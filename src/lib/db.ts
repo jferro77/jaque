@@ -28,6 +28,8 @@ export interface PuzzleAttempt {
   solved: boolean
   ratingAfter: number
   at: number
+  /** Temas del puzzle (M-14: «temas que ya dominas»). No está en los intentos anteriores a la versión 1.0.1. */
+  themes?: string[]
 }
 
 export interface RepertoireLine {
@@ -157,7 +159,7 @@ export async function getProfile(d: JaqueDB = db): Promise<Profile> {
 
 /** Registra un intento de puzzle: actualiza el rating y, si se falla, crea/repasa su tarjeta. */
 export async function recordPuzzleAttempt(
-  puzzle: { id: string; rating: number },
+  puzzle: { id: string; rating: number; themes?: string[] },
   solved: boolean,
   d: JaqueDB = db,
   now = new Date(),
@@ -177,6 +179,7 @@ export async function recordPuzzleAttempt(
       solved,
       ratingAfter: next.puzzle.rating,
       at: now.getTime(),
+      ...(puzzle.themes?.length ? { themes: puzzle.themes } : {}),
     })
     if (!solved) {
       const id = `puzzle:${puzzle.id}`

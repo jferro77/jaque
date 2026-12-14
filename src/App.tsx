@@ -6,6 +6,8 @@ import { currentLevel } from './features/plan/level'
 import { GO_EVENT, startReminders } from './features/gamification/notify'
 import Toasts from './features/gamification/Toasts'
 import TodayCard, { HeaderBadge } from './features/gamification/TodayCard'
+import { XP_EVENT } from './features/gamification/store'
+import { celebrateIfPlanDone } from './features/plan/todayPlan'
 import type { PlanTask } from './lib/plan'
 import { isRouteState, replaceRoute, urlFor, viewFromSearch, viewToSearch, type RouteState, type View } from './lib/route'
 import { exitApp, onBackButton } from './lib/native'
@@ -177,6 +179,13 @@ export default function App() {
     }
   })
   useEffect(() => onBackButton(() => backRef.current()), [])
+  // M-11: al terminar la última tarea del plan de hoy, celebración (una vez al día), en cualquier pantalla.
+  useEffect(() => {
+    if (!onboarded) return
+    const on = () => void celebrateIfPlanDone().catch(() => {})
+    window.addEventListener(XP_EVENT, on)
+    return () => window.removeEventListener(XP_EVENT, on)
+  }, [onboarded])
   useEffect(() => {
     const on = (e: Event) => {
       const v = viewFor((e as CustomEvent<string>).detail)
@@ -335,28 +344,31 @@ export default function App() {
           <div className="space-y-5">
             <h1 className="sr-only">Inicio</h1>
             <CoachGreeting />
-            <TodayCard
-              nav={{
-                onDaily: () => go({ name: 'daily' }),
-                onRun: (mode) => go({ name: 'run', mode }),
-                onProgress: () => go({ name: 'progress' }),
-              }}
-            />
+            {/* M-13: el plan de hoy va primero (en móvil, sin tener que bajar); el nivel, al lado o al final. */}
             <div className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start">
-              <RecentGames onOpen={(id) => openGame(id)} onAll={() => go({ name: 'review' })} />
-              <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:sticky lg:top-8">
+              <div className="min-w-0 space-y-5">
+                <DailyPlan
+                  onLevelChange={() => setLevelVersion((v) => v + 1)}
+                  nav={{
+                    onTask,
+                    onLesson: openLesson,
+                    onPractice: practice,
+                    onPlacement: () => go({ name: 'placement' }),
+                    onRepertoire: () => go({ name: 'repertoire' }),
+                  }}
+                />
+                <TodayCard
+                  nav={{
+                    onDaily: () => go({ name: 'daily' }),
+                    onRun: (mode) => go({ name: 'run', mode }),
+                    onProgress: () => go({ name: 'progress' }),
+                  }}
+                />
+                <RecentGames onOpen={(id) => openGame(id)} onAll={() => go({ name: 'review' })} />
+              </div>
+              <div className="lg:sticky lg:top-8">
                 <LevelCard onPlacement={() => go({ name: 'placement' })} />
               </div>
-              <DailyPlan
-                onLevelChange={() => setLevelVersion((v) => v + 1)}
-                nav={{
-                  onTask,
-                  onLesson: openLesson,
-                  onPractice: practice,
-                  onPlacement: () => go({ name: 'placement' }),
-                  onRepertoire: () => go({ name: 'repertoire' }),
-                }}
-              />
             </div>
           </div>
         )}
@@ -435,6 +447,7 @@ export default function App() {
               lessonId={view.lessonId}
               onExit={() => setView({ name: 'lessons' })}
               onPractice={(theme) => setView({ name: 'puzzles', theme })}
+              onTask={onTask}
             />
           ) : (
             <LessonList key={level} level={level} onOpen={(lessonId) => setView({ name: 'lessons', lessonId })} />

@@ -51,9 +51,10 @@ export default function UsernameForm({
         void submit()
       }}
     >
-      <div className="flex gap-2">
+      {/* B-04: en pantallas estrechas el campo ocupa todo el ancho y el botón pasa debajo. */}
+      <div className="flex flex-wrap gap-2">
         <input
-          className="input min-w-0 flex-1"
+          className="input min-w-0 flex-[1_1_13rem]"
           placeholder={`Usuario de ${name}`}
           aria-label={`Usuario de ${name}`}
           aria-invalid={!!error}
@@ -67,7 +68,7 @@ export default function UsernameForm({
             setError(null)
           }}
         />
-        <button className={`${buttonClass} shrink-0`} disabled={busy || !!disabled || !value.trim()}>
+        <button className={`${buttonClass} flex-[1_0_auto] sm:flex-none`} disabled={busy || !!disabled || !value.trim()}>
           {busy ? 'Conectando…' : label}
         </button>
       </div>

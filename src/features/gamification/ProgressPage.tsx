@@ -19,6 +19,7 @@ import {
 } from './notify'
 import { setGoal, useGamiState } from './store'
 import Notice from '../../ui/Notice'
+import LearningProgress from './LearningProgress'
 
 
 /** Progreso: racha y calendario, XP y objetivo, récords, logros (resumen) y recordatorios. */
@@ -36,6 +37,7 @@ export default function ProgressPage({ onAchievements }: { onAchievements: () =>
   return (
     <div className="space-y-6">
       <h1 className="page-title">Tu progreso</h1>
+      <LearningProgress />
       <section className="grid gap-4 md:grid-cols-2">
         <div className="card space-y-5">
           <div className="flex items-center gap-4">

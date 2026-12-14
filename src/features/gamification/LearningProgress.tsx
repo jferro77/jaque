@@ -1,0 +1,185 @@
+import { useEffect, useState } from 'react'
+import curriculum from '../../content/curriculum.json'
+import { db } from '../../lib/db'
+import { PILLAR_NAMES } from '../../lib/insights'
+import { lessonMap, MASTERY, ratingCurve, themeMastery, type RatingCurve, type ThemeStat } from '../../lib/learning'
+import { LEVELS } from '../../lib/levels'
+import { themeName } from '../../lib/puzzles'
+import { PillarTile } from '../lessons/visual'
+import { currentLevel } from '../plan/level'
+import { available } from '../plan/todayPlan'
+
+const PILLARS = Object.keys(PILLAR_NAMES)
+
+interface Data {
+  curve: RatingCurve | null
+  mastered: ThemeStat[]
+  learning: ThemeStat[]
+  map: ReturnType<typeof lessonMap>
+  level: number
+  lessonsDone: number
+}
+
+/** Progreso: lo aprendido, no solo la racha (M-14): rating de puzzles, temas que dominas y mapa de lecciones. */
+export default function LearningProgress() {
+  const [d, setD] = useState<Data | null>(null)
+  useEffect(() => {
+    let alive = true
+    Promise.all([db.puzzleAttempts.toArray(), db.lessons.toArray(), currentLevel()]).then(([att, lessons, lv]) => {
+      if (!alive) return
+      const done = new Set(lessons.filter((l) => l.completedAt).map((l) => l.lessonId))
+      setD({
+        curve: ratingCurve(att),
+        ...themeMastery(att),
+        map: lessonMap(curriculum, done, available, PILLARS),
+        level: lv.level.id,
+        lessonsDone: done.size,
+      })
+    })
+    return () => {
+      alive = false
+    }
+  }, [])
+  if (!d) return <section className="card h-48 animate-pulse" aria-busy="true" />
+  return (
+    <section className="grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-2" aria-label="Lo que has aprendido" data-testid="learning-progress">
+      <RatingCard curve={d.curve} />
+      <ThemesCard mastered={d.mastered} learning={d.learning} />
+      <LessonMapCard map={d.map} level={d.level} done={d.lessonsDone} />
+    </section>
+  )
+}
+
+function RatingCard({ curve }: { curve: RatingCurve | null }) {
+  return (
+    <div className="card space-y-3">
+      <h2 className="flex items-center gap-2 text-lg">🧩 Rating de puzzles</h2>
+      {!curve || curve.points.length < 2 ? (
+        <p className="text-sm text-gray-400">Resuelve puzzles con rating para ver cómo sube tu curva.</p>
+      ) : (
+        <>
+          <div className="flex items-end gap-3">
+            <span className="figure text-5xl leading-none tabular-nums">{curve.current}</span>
+            {curve.delta30 !== null && curve.delta30 !== 0 && (
+              <span className={`mb-1 rounded-full px-2 py-0.5 text-sm font-bold ${curve.delta30 > 0 ? 'bg-ok/20 text-ok' : 'bg-coral/20 text-coral'}`}>
+                {curve.delta30 > 0 ? '▲' : '▼'} {Math.abs(curve.delta30)} <span className="font-semibold opacity-80">en 30 días</span>
+              </span>
+            )}
+          </div>
+          <Sparkline points={curve.points.map((p) => p.rating)} />
+        </>
+      )}
+    </div>
+  )
+}
+
+/** Curva sencilla (área) del rating. */
+function Sparkline({ points }: { points: number[] }) {
+  const W = 300
+  const H = 80
+  const min = Math.min(...points) - 20
+  const max = Math.max(...points) + 20
+  const x = (i: number) => (i / (points.length - 1)) * W
+  const y = (v: number) => H - ((v - min) / (max - min)) * H
+  const line = points.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ')
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="h-20 w-full" preserveAspectRatio="none" role="img" aria-label={`Rating de ${points[0]} a ${points.at(-1)}`}>
+      <path d={`${line} L${W},${H} L0,${H} Z`} fill="var(--color-brand)" opacity="0.18" />
+      <path d={line} fill="none" stroke="var(--color-brand)" strokeWidth="2.5" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+      <circle cx={x(points.length - 1)} cy={y(points.at(-1)!)} r="4" fill="var(--color-brand)" />
+    </svg>
+  )
+}
+
+function ThemesCard({ mastered, learning }: { mastered: ThemeStat[]; learning: ThemeStat[] }) {
+  const pct = (s: ThemeStat) => Math.round((s.solved / s.total) * 100)
+  return (
+    <div className="card space-y-3">
+      <h2 className="flex items-center gap-2 text-lg">🎯 Temas que ya dominas</h2>
+      {mastered.length === 0 && learning.length === 0 ? (
+        <p className="text-sm text-gray-400">Resuelve {MASTERY.minAttempts} puzzles de un tema para saber si lo dominas.</p>
+      ) : (
+        <>
+          {mastered.length > 0 ? (
+            <ul className="flex flex-wrap gap-2">
+              {mastered.slice(0, 10).map((s) => (
+                <li key={s.theme} className="flex items-center gap-1.5 rounded-full bg-ok-soft px-3 py-1 text-sm font-bold text-ok" title={`${s.solved} de ${s.total}`}>
+                  ✓ <span className="text-gray-100">{themeName(s.theme)}</span>
+                  <span className="text-xs tabular-nums opacity-80">{pct(s)} %</span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="text-sm text-gray-400">Aún ninguno: el primero llega con un {Math.round(MASTERY.rate * 100)} % de aciertos.</p>
+          )}
+          {learning.length > 0 && (
+            <div className="space-y-1.5">
+              <p className="text-xs font-bold uppercase tracking-wide text-gray-400">En camino</p>
+              {learning.slice(0, 4).map((s) => (
+                <div key={s.theme} className="flex items-center gap-2 text-sm">
+                  <span className="w-36 shrink-0 truncate">{themeName(s.theme)}</span>
+                  <span className="h-2 flex-1 overflow-hidden rounded-full bg-gray-700">
+                    <span className="block h-full rounded-full bg-[#ffd25c]" style={{ width: `${(pct(s) / (MASTERY.rate * 100)) * 100}%` }} />
+                  </span>
+                  <span className="w-10 text-right text-xs tabular-nums text-gray-400">{pct(s)} %</span>
+                </div>
+              ))}
+            </div>
+          )}
+        </>
+      )}
+    </div>
+  )
+}
+
+function LessonMapCard({ map, level, done }: { map: ReturnType<typeof lessonMap>; level: number; done: number }) {
+  return (
+    <div className="card space-y-3 md:col-span-2">
+      <h2 className="flex items-center gap-2 text-lg">
+        🗺️ Mapa de lecciones <span className="ml-auto text-sm font-semibold text-gray-400 tabular-nums">{done} hechas</span>
+      </h2>
+      <div className="overflow-x-auto">
+        <table className="w-full min-w-[280px] border-separate border-spacing-1 text-center text-xs">
+          <thead>
+            <tr>
+              <th className="w-16" />
+              {PILLARS.map((p) => (
+                <th key={p} scope="col" className="font-normal" title={PILLAR_NAMES[p as keyof typeof PILLAR_NAMES]}>
+                  <span className="sr-only">{PILLAR_NAMES[p as keyof typeof PILLAR_NAMES]}</span>
+                  <span className="mx-auto block w-fit">
+                    <PillarTile pillar={p} size={26} />
+                  </span>
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {map.map((row) => (
+              <tr key={row.level}>
+                <th scope="row" className={`text-left text-[11px] font-bold leading-tight ${row.level === level ? 'text-brand' : 'text-gray-400'}`}>
+                  {LEVELS.find((l) => l.id === row.level)?.name}
+                </th>
+                {row.cells.map((c) => {
+                  const full = c.total > 0 && c.done === c.total
+                  return (
+                    <td key={c.pillar} className="p-0">
+                      <span
+                        className={`relative block h-9 overflow-hidden rounded-[8px] ${c.total ? 'bg-gray-900' : 'bg-gray-900/40'} ${row.level === level ? 'ring-1 ring-brand/50' : ''}`}
+                        title={`${PILLAR_NAMES[c.pillar as keyof typeof PILLAR_NAMES]}: ${c.done} de ${c.total}`}
+                      >
+                        <span className={`absolute inset-x-0 bottom-0 ${full ? 'bg-ok' : 'bg-brand/70'}`} style={{ height: c.total ? `${(c.done / c.total) * 100}%` : 0 }} />
+                        <span className={`relative grid h-full place-items-center font-bold tabular-nums ${full ? 'text-gray-900' : 'text-gray-200'}`}>
+                          {c.total ? (full ? '✓' : `${c.done}/${c.total}`) : '·'}
+                        </span>
+                      </span>
+                    </td>
+                  )
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  )
+}

@@ -159,12 +159,24 @@ export default function Board(props: BoardProps) {
 /** En pantallas táctiles el campo va plegado detrás del botón «Teclado»; en escritorio se ve siempre. */
 const touch = () => typeof window !== 'undefined' && !!window.matchMedia?.('(pointer: coarse)').matches
 
+/**
+ * B-05: última vez que se jugó escribiendo. Al pasar de puzzle el tablero se monta de nuevo y el campo perdía el
+ * foco; si se estaba usando hace poco y el foco no está en otro sitio, el campo nuevo lo recupera.
+ */
+let typedAt = 0
+const KEEP_TYPING_MS = 60_000
+
 /** Campo «Escribe tu jugada»: SAN en español o inglés, o UCI. */
 function MoveInput({ fen, myTurn, onMove }: { fen: string; myTurn: boolean; onMove: (uci: string) => void }) {
   const [open, setOpen] = useState(() => !touch() || sessionStorage.getItem('jaque:move-input') === '1')
   const [text, setText] = useState('')
   const [error, setError] = useState('')
   const input = useRef<HTMLInputElement>(null)
+  useEffect(() => {
+    const el = input.current
+    const idle = !document.activeElement || document.activeElement === document.body
+    if (el && idle && Date.now() - typedAt < KEEP_TYPING_MS) el.focus()
+  }, [open])
   if (!open)
     return (
       <div className="mt-2 flex justify-end">
@@ -198,6 +210,7 @@ function MoveInput({ fen, myTurn, onMove }: { fen: string; myTurn: boolean; onMo
         }
         setError('')
         setText('')
+        typedAt = Date.now()
         onMove(uci)
       }}
     >

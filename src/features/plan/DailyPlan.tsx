@@ -1,17 +1,16 @@
 import Icon from '../../ui/Icon'
 import { PillarTile } from '../lessons/visual'
 import { useEffect, useState } from 'react'
-import curriculum from '../../content/curriculum.json'
-import { LESSONS } from '../../content/lessons'
-import { loadRepertoires, type RepSlot } from '../../content/repertoires'
-import { db, dueCards, getSetting, setSetting } from '../../lib/db'
-import { buildReport, PILLAR_NAMES, type Pillar, type Weakness } from '../../lib/insights'
+import { setSetting } from '../../lib/db'
+import { PILLAR_NAMES, type Pillar } from '../../lib/insights'
 import { LEVELS } from '../../lib/levels'
-import { courseOrder, dailyPlan, DEFAULT_PLAN_SETTINGS, expressPending, RELIABLE_GAMES, type CourseItem, type DailyPlan as Plan, type PlanSettings, type PlanTask } from '../../lib/plan'
+import { RELIABLE_GAMES, type PlanSettings, type PlanTask } from '../../lib/plan'
 import { GAMES_EVENT } from '../account/links'
 import { SYNCED_EVENT } from '../account/syncStore'
+import { XP_EVENT } from '../gamification/store'
 import { REVIEWS_EVENT } from '../review/analysisQueue'
-import { currentLevel, SOURCE_TEXT, type LevelSource } from './level'
+import { SOURCE_TEXT } from './level'
+import { available, celebrateIfPlanDone, loadTodayPlan, type TodayPlan } from './todayPlan'
 
 export interface PlanNav {
   onTask: (t: PlanTask) => void
@@ -21,94 +20,36 @@ export interface PlanNav {
   onRepertoire: () => void
 }
 
-const available = new Set(LESSONS.map((l) => l.id))
-const lessonTitle = new Map(LESSONS.map((l) => [l.id, l.title]))
-
-/** Lecciones de aperturas de las opciones de repertorio elegidas (blancas, contra 1.e4, contra 1.d4). */
-async function openingLessonsFor(choice: Partial<Record<RepSlot, string>>) {
-  if (!Object.values(choice).some(Boolean)) return []
-  const REPERTOIRES = await loadRepertoires()
-  const ids = (['white', 'vsE4', 'vsD4'] as RepSlot[]).flatMap((s) => REPERTOIRES.find((o) => o.id === choice[s])?.lessons ?? [])
-  return [...new Set(ids)].filter((id) => lessonTitle.has(id)).map((id) => ({ id, title: lessonTitle.get(id)! }))
-}
-
-/** Inicio: plan diario y curso adaptados al nivel, a los ajustes y al análisis de tus partidas. */
+/** Inicio: plan fijo del día (con ✓ en lo hecho) y curso adaptados al nivel, a los ajustes y a tus partidas. */
 export default function DailyPlan({ nav, onLevelChange }: { nav: PlanNav; onLevelChange?: () => void }) {
-  const [data, setData] = useState<{
-    level: (typeof LEVELS)[number]
-    source: LevelSource
-    plan: Plan
-    course: CourseItem[]
-    weaknesses: Weakness[]
-    settings: PlanSettings
-    chosen: number | null
-    /** Partidas analizadas en las que se basa el foco (M-02: «orientativo» con pocas). */
-    reviewedGames: number
-  } | null>(null)
+  const [data, setData] = useState<TodayPlan | null>(null)
   const [showSettings, setShowSettings] = useState(false)
   const [version, setVersion] = useState(0)
 
   useEffect(() => {
-    const load = async () => {
-      const [{ level, source }, settings, chosen, games, reviews, dp, dop, dm, dl, lessons, repLines, openingCards, repChoice] = await Promise.all([
-        currentLevel(),
-        getSetting<PlanSettings>('plan', DEFAULT_PLAN_SETTINGS),
-        getSetting<number | null>('level', null),
-        db.games.toArray(),
-        db.reviews.toArray(),
-        dueCards('puzzle'),
-        dueCards('opening'),
-        dueCards('mistake'),
-        dueCards('lesson'),
-        db.lessons.toArray(),
-        db.repertoire.toArray(),
-        db.cards.where('kind').equals('opening').toArray(),
-        getSetting<Partial<Record<RepSlot, string>>>('repertoireChoice', {}),
-      ])
-      const byId = new Map(reviews.map((r) => [r.gameId, r]))
-      const reviewed = games.filter((g) => byId.has(g.id)).map((g) => ({ game: g, review: byId.get(g.id)! }))
-      const report = buildReport(reviewed)
-      const done = new Set(lessons.filter((l) => l.completedAt).map((l) => l.lessonId))
-      const learned = new Set(openingCards.map((c) => c.ref))
-      const input = {
-        level: level.id,
-        settings: { ...DEFAULT_PLAN_SETTINGS, ...settings, weights: { ...DEFAULT_PLAN_SETTINGS.weights, ...settings.weights } },
-        weaknesses: report.weaknesses,
-        due: { puzzle: dp.length, opening: dop.length, mistake: dm.length, lesson: dl.length },
-        done,
-        available,
-        curriculum,
-        hasRepertoire: repLines.length > 0,
-        unlearnedLines: repLines.filter((l) => !learned.has(l.id)).length,
-        // M-10: quien entra en un nivel 2+ sin haberlo elegido a mano repasa antes la base del anterior.
-        express:
-          source === 'elegido'
-            ? []
-            : expressPending(level.id, done, available).map((id) => ({ id, title: lessonTitle.get(id)! })),
-        reviewedGames: reviewed.length,
-        importedGames: games.length,
-        openingLessons: await openingLessonsFor(repChoice),
-      }
-      setData({
-        level,
-        source,
-        plan: dailyPlan(input),
-        course: courseOrder(input, 6),
-        weaknesses: report.weaknesses,
-        settings: input.settings,
-        chosen,
-        reviewedGames: reviewed.length,
-      })
+    let alive = true
+    const show = (d: TodayPlan) => {
+      if (!alive) return
+      setData(d)
+      // Tareas que no dan XP (elegir repertorio, p. ej.) también cierran el plan: se celebra al verlo (una vez al día).
+      if (d.complete) void celebrateIfPlanDone().catch(() => {})
     }
-    load()
+    loadTodayPlan(version > 0).then(show)
     // GAMES_EVENT: al conectar una cuenta o importar partidas, el plan (y su nivel) cambian sin recargar (M-11).
-    const evs = [GAMES_EVENT, REVIEWS_EVENT, SYNCED_EVENT]
-    evs.forEach((e) => window.addEventListener(e, load))
-    return () => evs.forEach((e) => window.removeEventListener(e, load))
+    // XP_EVENT: cada actividad marca su tarea.
+    const evs = [GAMES_EVENT, REVIEWS_EVENT, SYNCED_EVENT, XP_EVENT]
+    const reload = () => loadTodayPlan().then(show)
+    evs.forEach((e) => window.addEventListener(e, reload))
+    return () => {
+      alive = false
+      evs.forEach((e) => window.removeEventListener(e, reload))
+    }
   }, [version])
 
   if (!data) return <p className="text-gray-400">Preparando tu plan…</p>
-  const { level, source, plan, course, settings } = data
+  const { level, source, plan, course, settings, progress, complete } = data
+  const doneCount = plan.tasks.filter((t, i) => t.kind !== 'analyze' && progress[i]?.complete).length
+  const totalCount = plan.tasks.filter((t) => t.kind !== 'analyze').length
 
   const saveSettings = async (s: PlanSettings) => {
     await setSetting('plan', s)
@@ -124,9 +65,18 @@ export default function DailyPlan({ nav, onLevelChange }: { nav: PlanNav; onLeve
     <div className="space-y-4">
       <div className="flex flex-wrap items-end gap-3">
         <div>
-          <h2 className="text-2xl">Tu plan de hoy</h2>
+          <h2 className="flex items-center gap-2 text-2xl">
+            Tu plan de hoy
+            <span
+              className={`rounded-full px-2.5 py-0.5 text-sm font-black tabular-nums ${complete ? 'bg-ok text-gray-900' : 'bg-brand-soft text-brand-strong'}`}
+              data-testid="plan-count"
+              aria-label={`${doneCount} de ${totalCount} tareas hechas`}
+            >
+              {doneCount}/{totalCount}
+            </span>
+          </h2>
           <p className="mt-1 text-sm text-gray-400">
-            {plan.minutes} minutos · nivel {level.id}, {level.name} ({source === 'test' ? 'según tu prueba de nivel' : SOURCE_TEXT[source]})
+            {plan.minutes} min · nivel {level.id}, {level.name} ({SOURCE_TEXT[source]})
           </p>
         </div>
         <button className={`btn ml-auto ${showSettings ? 'btn-active' : 'btn-ghost'}`} aria-expanded={showSettings} onClick={() => setShowSettings(!showSettings)}>
@@ -196,20 +146,52 @@ export default function DailyPlan({ nav, onLevelChange }: { nav: PlanNav; onLeve
         </div>
       )}
 
+      {complete && (
+        <div className="relative flex items-center gap-4 overflow-hidden rounded-[18px] bg-ok-soft p-4 animate-pop" data-testid="plan-done">
+          <span className="success-burst !left-[44px] !top-[calc(50%-2.5rem)]" aria-hidden="true" />
+          <span className="success-check grid h-14 w-14 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#ffe17a] to-[#d99a12] text-3xl shadow-lg">🏆</span>
+          <div>
+            <p className="font-display text-xl font-extrabold">¡Plan de hoy terminado!</p>
+            <p className="text-sm font-semibold text-gray-300">Mañana, uno nuevo. ¿Quieres más? Abajo tienes tu curso.</p>
+          </div>
+        </div>
+      )}
+
       <ol className="space-y-2">
-        {plan.tasks.map((t, i) => (
-          <li key={i}>
-            <button className="card group flex w-full items-center gap-4 text-left transition-colors hover:bg-gray-700" onClick={() => nav.onTask(t)}>
-              <span className="figure grid h-10 w-10 shrink-0 place-items-center rounded-full bg-brand-soft text-lg text-brand-strong">{i + 1}</span>
-              <span className="flex-1">
-                <span className="block font-semibold">{t.title}</span>
-                <span className="block text-sm text-gray-400">{t.reason}</span>
-              </span>
-              {t.minutes > 0 && <span className="whitespace-nowrap text-sm text-gray-400">{t.minutes} min</span>}
-              <span className="text-gray-500 transition-transform group-hover:translate-x-0.5"><Icon name="arrow" size={20} /></span>
-            </button>
-          </li>
-        ))}
+        {plan.tasks.map((t, i) => {
+          const p = progress[i]
+          const ok = !!p?.complete
+          return (
+            <li key={i}>
+              <button
+                className={`card group flex w-full items-center gap-4 text-left transition-colors hover:bg-gray-700 ${ok ? 'opacity-75' : ''}`}
+                onClick={() => nav.onTask(t)}
+                aria-label={`${t.title}${ok ? '. Hecha' : ''}`}
+              >
+                <span
+                  className={`figure grid h-10 w-10 shrink-0 place-items-center rounded-full text-lg ${ok ? 'bg-ok text-gray-900 animate-pop' : 'bg-brand-soft text-brand-strong'}`}
+                  data-testid={ok ? 'task-done' : undefined}
+                >
+                  {ok ? <Icon name="check" size={22} /> : i + 1}
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className={`block font-semibold ${ok ? 'text-gray-300 line-through decoration-2 decoration-ok/70' : ''}`}>{t.title}</span>
+                  {ok ? null : <span className="block text-sm text-gray-400">{t.reason}</span>}
+                  {!ok && p && p.total > 1 && p.done > 0 && (
+                    <span className="mt-1.5 flex items-center gap-2">
+                      <span className="h-1.5 w-24 overflow-hidden rounded-full bg-gray-700">
+                        <span className="block h-full rounded-full bg-brand" style={{ width: `${(p.done / p.total) * 100}%` }} />
+                      </span>
+                      <span className="text-xs font-bold text-gray-400 tabular-nums">{p.done}/{p.total}</span>
+                    </span>
+                  )}
+                </span>
+                {t.minutes > 0 && !ok && <span className="whitespace-nowrap text-sm text-gray-400">{t.minutes} min</span>}
+                <span className="text-gray-500 transition-transform group-hover:translate-x-0.5"><Icon name="arrow" size={20} /></span>
+              </button>
+            </li>
+          )
+        })}
       </ol>
 
       <section className="card">

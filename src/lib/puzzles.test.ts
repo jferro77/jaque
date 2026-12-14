@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import {
   bandFor,
   checkPuzzleMove,
+  groupThemes,
   parsePuzzle,
   puzzleStart,
   selectPuzzle,
@@ -85,5 +86,18 @@ describe('puzzles', () => {
     expect(selectPuzzle(list, { rating: 1200, theme: 'fork' })?.id).toBe('2')
     expect(selectPuzzle(list, { rating: 1200, theme: 'mate', exclude: new Set(['3']) })?.id).toBe('1')
     expect(selectPuzzle(list, { rating: 1200, theme: 'pin' })).toBeUndefined()
+  })
+})
+
+describe('temas agrupados', () => {
+  it('reparte los temas del índice en grupos con pocos «Otros»', () => {
+    const all = Object.entries(puzzleIndex.themes as Record<string, number>).filter(([t]) => !META_THEMES.has(t))
+    const g = groupThemes(all)
+    const names = (n: string) => g.find((x) => x.name === n)?.themes.map(([t]) => t) ?? []
+    expect(names('Mates')).toEqual(expect.arrayContaining(['mateIn1', 'backRankMate', 'smotheredMate']))
+    expect(names('Tácticas')).toEqual(expect.arrayContaining(['fork', 'pin']))
+    expect(names('Finales')).toEqual(expect.arrayContaining(['rookEndgame', 'endgame']))
+    expect(names('Otros').length).toBeLessThanOrEqual(4)
+    expect(g.flatMap((x) => x.themes).length).toBe(all.length)
   })
 })

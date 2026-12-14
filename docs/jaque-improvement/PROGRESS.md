@@ -45,3 +45,13 @@
   (JQ-021). Puzzle del día y retos ya tenían tests (`gamification.test.ts`); sin cambios de lógica. `t(t('Cargando…'))`
   corregido en 6 pantallas.
 - No hecho: regenerar los datos de puzzles (decisión, ver JQ-005); probar el repaso con una tarjeta huérfana en la app.
+
+## Fase 6a — Sistema de diseño y entrenador ✅ (2026-12-14)
+- Propuestas renderizadas: 3 entrenadores × 3 expresiones y 3 paletas. Elección: paleta **Nocturno**; entrenador:
+  «haz varios para que se pueda elegir» y luego «más profesionales» → retratos rehechos con más detalle.
+- Tokens Nocturno en `src/index.css` (grises violáceos, lima, magenta, colores de pilar, radios), Space Grotesk +
+  Inter (Nunito desinstalada; créditos actualizados), `theme-color` oscuro `#14121f`.
+- `Coach` (3 personajes, 7 expresiones) + selector en Apariencia + `coachPrefs.test.ts`; `Mascot` retirada de Inicio y
+  lecciones. 321 tests, lint 0, build ✅. Visto en el navegador (móvil, oscuro): Inicio y Ajustes.
+- No hecho: logo/icono (sigue el caballo de `src/ui/logo.png`; el usuario tiene `docs/iconos/final.png` sin
+  seguimiento — preguntarle); revisar el modo claro con la lima oscura; tableros con la paleta nueva.

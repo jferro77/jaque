@@ -1,29 +1,30 @@
-# Sistema de diseño (borrador — se cierra en la fase 6a)
+# Sistema de diseño — «Nocturno» (definitivo desde la fase 6a, 2026-12-14)
 
-## Estado actual (2026-12-14)
-- Tokens en `src/index.css` (`@theme`): grises invertidos con `light-dark()`, marca azul `#2f43d0`/`#8d9bff`,
-  coral, ok verde, flame naranja; `--radius-card: 20px`; sombra «botón de juego» `0 4px 0`; animaciones
-  `rise`, `fade`, `pop`. Tableros: azul (por defecto), marrón, verde azulado (`--board-light/dark`).
-- Tipografía: Nunito Variable (redondeada) para todo; pesos 550–900.
-- Entrenador: caballo SVG (`src/ui/Mascot.tsx`) → **se elimina** (JQ-013).
-- Preferencias del usuario (memoria): muy visual, tipo juego móvil, poco texto, microanimaciones sutiles (llama de
-  racha), nada de pantallas enteras de felicitación. Ahora además: más color, contraste y energía, sin ser infantil.
+Elegido por el usuario entre 3 propuestas (Eléctrico, Nocturno, Deportivo). Tokens en `src/index.css` (`@theme`).
 
-## Dirección propuesta (a validar con el usuario al empezar la fase 6a)
-- **Paleta**: base oscura/clara neutra con un primario más vivo (violeta-índigo eléctrico) y acentos con función:
-  táctica = coral, finales = turquesa, estrategia = ámbar, cálculo = violeta, medio juego = verde, análisis = azul
-  (un color por pilar, usado en lecciones, plan y progreso). Contraste AA mínimo en texto.
-- **Tipografía**: titulares con una display geométrica con carácter (p. ej. una variable autoalojada vía
-  `@fontsource-variable`, licencia OFL) y cuerpo muy legible; conservar Nunito solo si gana en pruebas.
-- **Espaciado**: escala de 4 px (4/8/12/16/24/32/48). Radios 12/20/28.
-- **Componentes**: botón (primario, secundario, fantasma, peligro; estados hover/pressed/disabled/focus), tarjeta,
-  chip de pilar, barra de progreso con color de pilar, anillo de objetivo diario, toast, diálogo, pestañas.
-- **Movimiento**: 150–300 ms, `prefers-reduced-motion` respetado; celebraciones pequeñas (confeti breve, pop).
+## Color
+- **Oscuro es la firma**: fondo `#14121f` (gray-900), tarjetas `#211e34` (gray-800), rampa de grises violácea.
+  En claro la rampa se invierte (sin cambios de fase 0) y la lima se oscurece para dar 4,5:1.
+- **Marca** (`brand`): lima `#c6f432` en oscuro con texto `#14121f` (`on-brand`); `#4d7300` en claro con texto blanco.
+  `brand-field` (tarjeta héroe, onboarding): noche índigo `#1f1a3a` en ambos modos, texto blanco.
+- **Magenta** (`coral`, nombre conservado): jaque, error, borrar — `#ff4d94` / `#c0175d`. Racha: `flame` naranja.
+- **Un color por pilar**: `tactics` magenta, `endgames` cian, `strategy` ámbar, `calc` violeta, `middlegame` lima,
+  `analysis` azul (`--color-<pilar>`, ya definidos; se aplican en 6b).
 
-## Entrenador nuevo (concepto inicial)
-Mentor humano estilizado (no animal, no pieza): adulto/a de edad indefinida, rasgos geométricos simples, gafas o
-detalle reconocible, paleta propia de la marca. Maduro, cercano, profesional; nunca infantil.
-Expresiones/estados previstos: `explica` (neutral, mano abierta), `piensa` (mano en barbilla — cálculo), `acierto`
-(sonrisa, gesto de aprobación), `corrige` (serio y amable — fallo), `pista` (señala), `celebra` (logro/plan
-terminado), `anima` (racha en riesgo). Implementación: SVG por capas en un componente `Coach` con prop `mood`,
-tamaños 32–96 px, sin dependencias. Nombre: proponer 2–3 al usuario.
+## Tipografía
+- Titulares y cifras (`font-display`, `.figure`): **Space Grotesk Variable** (300–700; los pesos 800–900 de las
+  clases se quedan en 700). Texto (`font-sans`): **Inter Variable**. Autoalojadas con `@fontsource-variable`, OFL.
+
+## Forma y movimiento
+- Escala de 4 px; radios `--radius-sm` 12, `--radius-card` 20, `--radius-lg` 28. Botón «de juego» con canto
+  `0 4px 0` que se hunde. Animaciones `rise`, `fade`, `pop` (150–360 ms); parpadeo del entrenador desactivado con
+  `prefers-reduced-motion`.
+
+## Entrenador (`src/ui/Coach.tsx`)
+- Tres personajes originales elegibles en Ajustes → Apariencia (`src/ui/coachPrefs.ts`, `jaque:coach`, por defecto
+  Vera): **Vera** (melena, gafas redondas, americana turquesa), **Marco** (canas y barba, índigo), **Alex** (rizos,
+  gafas de pasta, naranja). Retrato de busto en SVG, estilo ilustración editorial, sin dependencias, 32–120 px.
+- `mood` según la función: `explica` (palma abierta) · `piensa` (índice en la barbilla, cálculo/pregunta) ·
+  `acierto` (pulgar) · `corrige` (serio y amable) · `pista` (índice arriba) · `celebra` (puño y confeti) ·
+  `anima` (puño al pecho, racha en riesgo). Uso: `<Coach mood="pista" size={52} />`; `who` lo fija.
+- La mascota del caballo (`Mascot.tsx`) se retiró.

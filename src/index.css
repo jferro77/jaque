@@ -1,11 +1,12 @@
-/* Sistema de diseño de Jaque
-   IDEA   un juego para aprender: letra redondeada, botones gorditos que se hunden al pulsar, colores vivos
-   COLOR  claro: papel blanco y tinta grafito; oscuro: grafito nocturno. Cobalto domina, coral para la racha y el jaque
-   TIPO   Nunito (redondeada): 800–900 para títulos y cifras, 500–700 para texto
-   ESPACIO escala de 4 px; tarjetas 16–20 px de relleno, radios 14/20/24
+/* Sistema de diseño de Jaque — «Nocturno» (fase 6a; detalle en docs/jaque-improvement/DESIGN_SYSTEM.md)
+   IDEA   juego móvil con energía, sin ser infantil: noche violácea, lima eléctrica y magenta
+   COLOR  oscuro es la firma (tinta #14121f, lima #c6f432); en claro la lima se oscurece para dar 4,5:1
+   TIPO   Space Grotesk (titulares y cifras) + Inter (texto)
+   ESPACIO escala de 4 px; radios 12/20/28
    NAVEGACIÓN barra lateral en PC (≥1024), barra inferior de 5 en móvil */
 @import 'tailwindcss';
-@import '@fontsource-variable/nunito/wght.css';
+@import '@fontsource-variable/space-grotesk/wght.css';
+@import '@fontsource-variable/inter/wght.css';
 @import 'chessground/assets/chessground.base.css';
 @import 'chessground/assets/chessground.cburnett.css';
 @import './styles/ramps.css';
@@ -14,37 +15,47 @@
 
 /* Neutros: la interfaz se escribió sobre fondo gray-900 y texto gray-100; en claro la rampa se invierte. */
 @theme {
-  --font-sans: 'Nunito Variable', ui-rounded, ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif;
-  --font-display: 'Nunito Variable', ui-rounded, ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Space Grotesk Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
 
-  --color-gray-50: light-dark(#0e1019, #f5f6fa);
-  --color-gray-100: light-dark(#161927, #e9ebf2);
-  --color-gray-200: light-dark(#262a3a, #d2d6e2);
-  --color-gray-300: light-dark(#3d4256, #b0b6c7);
-  --color-gray-400: light-dark(#5a6075, #9199ad);
-  --color-gray-500: light-dark(#676d82, #6c7387);
-  --color-gray-600: light-dark(#c3c8d6, #4b5165);
-  --color-gray-700: light-dark(#e4e7ef, #333849);
-  --color-gray-800: light-dark(#ffffff, #212533);
-  --color-gray-900: light-dark(#f2f3f8, #151822);
-  --color-gray-950: light-dark(#e6e8f0, #0d0f16);
+  --color-gray-50: light-dark(#0e1019, #f6f4ff);
+  --color-gray-100: light-dark(#161927, #ebe8f7);
+  --color-gray-200: light-dark(#262a3a, #d3cfe6);
+  --color-gray-300: light-dark(#3d4256, #b2adc9);
+  --color-gray-400: light-dark(#5a6075, #968fb0);
+  --color-gray-500: light-dark(#676d82, #716b8c);
+  --color-gray-600: light-dark(#c3c8d6, #4a4566);
+  --color-gray-700: light-dark(#e4e7ef, #322e49);
+  --color-gray-800: light-dark(#ffffff, #211e34);
+  --color-gray-900: light-dark(#f2f3f8, #14121f);
+  --color-gray-950: light-dark(#e6e8f0, #0c0b14);
 
-  /* Marca */
-  --color-brand: light-dark(#2f43d0, #8d9bff);
-  --color-brand-strong: light-dark(#2335b3, #aab4ff);
-  --color-brand-soft: light-dark(#e6e9ff, #262c5c);
-  --color-brand-field: light-dark(#2f43d0, #1d2459);
-  --color-brand-shade: light-dark(#1d2a8f, #5a68c9);
-  --color-on-brand: light-dark(#ffffff, #0f1330);
-  --color-coral: light-dark(#c0321c, #ff7a5c);
-  --color-coral-soft: light-dark(#ffe9e3, #44201a);
+  /* Marca: lima eléctrica sobre noche */
+  --color-brand: light-dark(#4d7300, #c6f432);
+  --color-brand-strong: light-dark(#3a5700, #dbff6e);
+  --color-brand-soft: light-dark(#eef8d2, #2b3312);
+  --color-brand-field: light-dark(#1f1a3a, #1f1a3a);
+  --color-brand-shade: light-dark(#334d00, #86a81c);
+  --color-on-brand: light-dark(#ffffff, #14121f);
+  /* Magenta: jaque, error, racha en riesgo (el token conserva el nombre «coral») */
+  --color-coral: light-dark(#c0175d, #ff4d94);
+  --color-coral-soft: light-dark(#fde6ef, #3d1328);
   --color-ok: light-dark(#11713f, #4fd58c);
   /* Racha: el naranja de la llama no llega a 4,5:1 sobre blanco; en claro se oscurece. */
-  --color-flame: light-dark(#b54208, #ff7a2e);
+  --color-flame: light-dark(#b54208, #ff8a3d);
   --color-ok-soft: light-dark(#e2f6ea, #173826);
+  /* Un color por pilar (lecciones, plan, progreso) */
+  --color-tactics: light-dark(#c0175d, #ff4d94);
+  --color-endgames: light-dark(#0e7490, #22d3ee);
+  --color-strategy: light-dark(#a35c00, #ffb020);
+  --color-calc: light-dark(#6d3fd9, #a78bfa);
+  --color-middlegame: light-dark(#4d7300, #c6f432);
+  --color-analysis: light-dark(#1d5fd1, #60a5fa);
 
   --radius-card: 20px;
-  --shadow-card: 0 4px 0 light-dark(#dfe2ec, #0c0e15);
+  --radius-sm: 12px;
+  --radius-lg: 28px;
+  --shadow-card: 0 4px 0 light-dark(#dfe2ec, #0a0911);
 
   --animate-rise: rise 260ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
   --animate-fade: fade 500ms ease-out both;
@@ -150,11 +161,11 @@
   /* Botón gordito: un canto inferior que se hunde al pulsar */
   .btn {
     @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-[14px] bg-gray-700 px-4 py-2 text-[15px] font-extrabold text-gray-100 transition-[background-color,transform,box-shadow] duration-100 hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-40;
-    box-shadow: 0 4px 0 var(--btn-shade, light-dark(#c9cdd9, #1c1f2b));
+    box-shadow: 0 4px 0 var(--btn-shade, light-dark(#c9cdd9, #0f0d1a));
   }
   .btn:active:not(:disabled) {
     transform: translateY(3px);
-    box-shadow: 0 1px 0 var(--btn-shade, light-dark(#c9cdd9, #1c1f2b));
+    box-shadow: 0 1px 0 var(--btn-shade, light-dark(#c9cdd9, #0f0d1a));
   }
   .btn-primary {
     @apply bg-brand text-on-brand;
@@ -473,20 +484,25 @@ cg-board square.current-premove {
   background-size: cover;
 }
 
-/* Mascota: parpadea de vez en cuando */
-.mascot-eye {
+/* Entrenador: parpadea de vez en cuando */
+.coach-eyes {
   transform-box: fill-box;
   transform-origin: center;
-  animation: blink 4.5s infinite;
+  animation: blink 5s infinite;
 }
 @keyframes blink {
   0%,
-  92%,
+  93%,
   100% {
     transform: scaleY(1);
   }
-  95% {
+  96% {
     transform: scaleY(0.1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .coach-eyes {
+    animation: none;
   }
 }
 

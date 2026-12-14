@@ -1,6 +1,7 @@
 // Traducciones al inglés: clave = texto original en español.
 export default {
   "Inicio": "Home",
+  "Entrenador": "Coach",
   "Tu día y tus partidas": "Your day and your games",
   "Partidas": "Games",
   "Tus partidas analizadas": "Your analyzed games",

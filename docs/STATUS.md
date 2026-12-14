@@ -1418,3 +1418,9 @@ Las mediciones de rendimiento de la app (`jaque:perf`) se quedan con las de la p
   y 20 ratings < 400 en la franja extrema, por diseño (JQ-005).
 - Selector de temas con «Más comunes» y sin recuentos (JQ-008); el repaso de puzzles no se queda vacío por una
   tarjeta sin puzzle (JQ-021). 319 tests, lint 0, build ✅. Siguiente: fase 6a (propuestas de entrenador y paleta).
+
+## Transformación integral · Fase 6a: sistema de diseño y entrenador (2026-12-14)
+- Paleta «Nocturno» elegida por el usuario: noche violácea, lima eléctrica, magenta y un color por pilar;
+  Space Grotesk + Inter. Detalle en `docs/jaque-improvement/DESIGN_SYSTEM.md`.
+- Adiós al caballo: `Coach` con tres entrenadores elegibles en Apariencia (Vera, Marco, Alex) y 7 expresiones.
+  321 tests, lint 0, build ✅. Siguiente: fase 3.

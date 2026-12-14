@@ -4,6 +4,8 @@ import Icon, { type IconName } from '../../../ui/Icon'
 import { getBoardTheme, setBoardTheme, setThemePref, useThemePref, type BoardTheme, type ThemePref } from '../../../ui/theme'
 import { moveSound, setSoundEnabled, soundEnabled } from '../../../ui/sound'
 import MiniBoard from '../../board/MiniBoard'
+import Coach from '../../../ui/Coach'
+import { COACHES, setCoach, useCoach } from '../../../ui/coachPrefs'
 import { box } from './styles'
 import { getLang, LANGS, t } from '../../../i18n'
 import { setLang } from '../../../i18n/prefs'
@@ -26,6 +28,7 @@ export default function AppearanceSection() {
   const lang = getLang()
   const [board, setBoard] = useState(getBoardTheme)
   const [sound, setSound] = useState(soundEnabled)
+  const coach = useCoach()
   return (
     <section className={box}>
       <h2 className="text-lg">{t('Apariencia')}</h2>
@@ -43,6 +46,21 @@ export default function AppearanceSection() {
           <button key={t.id} role="radio" aria-checked={pref === t.id} className="chip" onClick={() => setThemePref(t.id)}>
             <Icon name={t.icon} size={18} />
             {t.label}
+          </button>
+        ))}
+      </div>
+      <h3 className="font-semibold">{t('Entrenador')}</h3>
+      <div className="flex flex-wrap gap-2" role="radiogroup" aria-label={t('Entrenador')}>
+        {COACHES.map((id) => (
+          <button
+            key={id}
+            role="radio"
+            aria-checked={coach === id}
+            className={`flex flex-col items-center gap-1 rounded-[14px] border-2 p-2 text-sm font-bold capitalize ${coach === id ? 'border-brand bg-brand-soft' : 'border-gray-700'}`}
+            onClick={() => setCoach(id)}
+          >
+            <Coach who={id} mood={coach === id ? 'acierto' : 'explica'} size={72} />
+            {id}
           </button>
         ))}
       </div>

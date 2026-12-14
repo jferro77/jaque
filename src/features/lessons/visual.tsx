@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useState } from 'react'
 import Icon from '../../ui/Icon'
-import Mascot from '../../ui/Mascot'
+import Coach from '../../ui/Coach'
 import { chunkText, PILLAR_LOOK } from './look'
 import { t } from '../../i18n'
 
@@ -49,7 +49,7 @@ export function CoachText({ text, onAllShown, tone = 'normal' }: { text: string;
   }, [all])
   return (
     <div className="flex items-start gap-3">
-      <Mascot size={46} mood={tone === 'question' ? 'calm' : 'happy'} />
+      <Coach size={52} mood={tone === 'question' ? 'piensa' : 'explica'} />
       <div className="min-w-0 flex-1 space-y-2">
         {chunks.slice(0, n).map((c, i) => (
           <p

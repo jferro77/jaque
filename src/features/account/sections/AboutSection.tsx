@@ -35,7 +35,8 @@ const CREDITS: { name: string; what: string; license: string; url: string }[] = 
   { name: 'ts-fsrs', what: t('repaso espaciado'), license: 'MIT', url: 'https://github.com/open-spaced-repetition/ts-fsrs' },
   { name: 'Dexie', what: t('base de datos local'), license: 'Apache-2.0', url: 'https://github.com/dexie/Dexie.js' },
   { name: 'React, Supabase JS, Capacitor', what: t('interfaz, cuenta y app'), license: 'MIT', url: 'https://github.com/facebook/react' },
-  { name: 'Nunito', what: t('tipografía'), license: 'OFL-1.1', url: 'https://github.com/googlefonts/nunito' },
+  { name: 'Space Grotesk', what: t('tipografía'), license: 'OFL-1.1', url: 'https://github.com/floriankarsten/space-grotesk' },
+  { name: 'Inter', what: t('tipografía'), license: 'OFL-1.1', url: 'https://github.com/rsms/inter' },
   { name: t('Puzzles de Lichess'), what: t('base de puzzles'), license: 'CC0', url: 'https://database.lichess.org/#puzzles' },
   { name: 'lichess-org/chess-openings', what: t('nombres de aperturas'), license: 'CC0', url: 'https://github.com/lichess-org/chess-openings' },
 ]

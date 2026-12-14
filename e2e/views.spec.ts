@@ -37,6 +37,8 @@ test.describe('vistas', () => {
       await settled(page)
       await expect(page.getByRole('navigation', { name: 'Principal' }).first()).toBeAttached()
       await expect(page.getByText('Algo ha fallado')).toHaveCount(0)
+      // JQ-019: cada pantalla salvo Inicio dice en la pestaña del navegador dónde estás.
+      if (url !== '/') await expect(page).toHaveTitle(/ · Jaque$/)
       errors.check()
     })
   }

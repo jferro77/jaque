@@ -8,3 +8,26 @@
 - Línea base de calidad medida (ver `TEST_RESULTS.md`).
 - Creados los 8 documentos de seguimiento; 18 incidencias abiertas o por verificar (`ISSUES.md`).
 - Sin cambios de código.
+
+## 2026-12-14 · Fase 1 — estabilidad y funcionalidad ✅
+- **JQ-018 (sync)**: revisado cada `Spec` de `lib/syncSpecs.ts` con dos dispositivos que cambian lo mismo sin conexión:
+  - `profile` (rating de puzzles): ya cubierto; si los dos lados juegan, `sync.ts` rehace el rating con todos los
+    intentos. Queda un caso raro sin cubrir: sembrar el rating (prueba de nivel) en uno mientras el otro juega.
+  - `cards` (FSRS): **pérdida real** → `mergeCard`: se queda la tarjeta entera que vence antes (el estado de FSRS no se
+    combina por campos y sin historial no se rehace). Un fallo ya no lo borra un «bien» posterior del otro.
+  - `settings`: casi todo son preferencias (gana la última, correcto). **`dayPlan` perdía el plan en curso** (cada
+    dispositivo genera el suyo al abrirse antes de sincronizar) → `mergeSetting`: mismo día, nivel y minutos → el
+    primero; días distintos → el más reciente; si cambian nivel/minutos (ajustes) → regla general.
+  - `achievements`: la fecha pasaba a la más tardía → `mergeAchievement` (la primera).
+  - `lessons`: ya tenía `mergeLesson` (M-15). `puzzleAttempts`, `xp`, `runs`: solo añadir con id único (la racha,
+    los congeladores y el XP se derivan de `xp`), sin conflictos. `repertoire`, `links`, `mistakes`: gana el último,
+    sin pérdida de progreso.
+  - Arreglo de fondo: `merge` solo se aplica si el remoto **también** cambió desde la base (una fila repetida por el
+    margen del cursor es la base y no debe fusionarse). Las copias (`backup.ts`) no fusionan tarjetas
+    (`mergeOnImport: false`): sin base, una copia antigua «vencería antes» y desharía repasos.
+- **JQ-012**: el motivo de la pausa por batería se guarda (`jaque:analyzeAllBattery`) y se muestra al abrir; si al
+  abrir ya está cargando, se reanuda (antes solo lo hacía el evento `chargingchange`, que no llega con la app cerrada).
+- **Recorrido** con la vista previa y perfil limpio: las 17 vistas (22 URL con parámetros), atrás/adelante tras
+  navegar con el menú (Inicio → Puzzles → Lecciones → lección y vuelta), sin errores de consola. Hallazgo: JQ-019
+  (título de pestaña), corregido.
+- No hecho: PWA sin conexión y aviso de versión (subfase 1c) sin probar; login real y dos dispositivos reales (JQ-014).

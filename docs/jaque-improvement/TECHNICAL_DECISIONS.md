@@ -9,3 +9,5 @@ Las decisiones de base (stack, datos, sync genérica, Stockfish lite, FSRS, Glic
 | 2026-12-14 | Ids nuevos `JQ-nnn` en `ISSUES.md`, citando el id de la auditoría del 14-12 si existe | Trazabilidad sin redescubrir incidencias |
 | 2026-12-14 | Orden de fases 1 → 2 → 6a → 3 → 4 → 5 → 6b → 7 → 8 | Fijar sistema de diseño y entrenador antes de rehacer las pantallas de lecciones y plan |
 | 2026-12-14 | Las comprobaciones de catálogo (puzzles, lecciones) se harán con scripts versionados en `scripts/`, no con ficheros sueltos | La auditoría usó `.mjs` fuera del repo y no se pueden repetir |
+| 2026-12-14 | `Spec.merge` puede devolver null (regla general) y solo se aplica si los dos lados cambiaron desde la base; `mergeOnImport: false` para las copias | Fusionar con la base (filas repetidas por el margen del cursor) o con una copia antigua deshacía progreso en tarjetas FSRS |
+| 2026-12-14 | Tarjetas FSRS en conflicto: gana la que vence antes, entera | El estado de FSRS no se combina por campos; perder un repaso «bien» es menos grave que perder un fallo |

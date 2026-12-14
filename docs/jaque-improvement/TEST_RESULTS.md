@@ -14,3 +14,16 @@ No ejecutado en la fase 0 (coste alto, ya hecho el 14-12 en la auditoría): `npm
 Nunca probado (bloqueo externo, JQ-014): login real, sync entre dos dispositivos, push.
 Android: hay mediciones reales en un Poco F3 en `docs/STATUS.md` (sesión del usuario, 14-12); en esta transformación
 aún no se ha probado en ningún dispositivo.
+
+## 2026-12-14 · Fase 1
+| Prueba | Resultado |
+|---|---|
+| `npm test` (Vitest) | ✅ 41 ficheros, 280 tests (+6: 5 de sync/copias JQ-018, 1 de JQ-012) |
+| Tests JQ-018 sin la fusión nueva | ❌ los 3 de dos dispositivos fallan (reproducen la pérdida) → ✅ con ella |
+| `npm run lint` (oxlint) | ✅ 0 avisos |
+| `npm run build` (tsc + vite + PWA) | ✅ (precache 106 entradas, 1,19 MB) |
+| `npm run e2e` (Playwright) | ✅ 32/32 (ahora también comprueba el título de cada vista) |
+| Vista previa, perfil limpio: 22 URL de las 17 vistas, atrás/adelante | ✅ sin errores de consola; JQ-019 encontrado y corregido |
+
+No probado: PWA sin conexión y aviso de versión; login real, sync con Supabase real y dos dispositivos (JQ-014);
+JQ-012 en Android (la API de batería solo da datos reales en el móvil).

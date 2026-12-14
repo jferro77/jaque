@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { estimateSeconds, formatCount, formatDuration, secondsPerGame, shouldPauseForBattery } from './analyzeAll'
+import { batteryPause, batteryPauseMessage, estimateSeconds, formatCount, formatDuration, parseBatteryPause, secondsPerGame, shouldPauseForBattery } from './analyzeAll'
 
 describe('Analizar todas', () => {
   it('estima ~5 s por partida a profundidad 12 y usa lo medido si lo hay', () => {
@@ -25,5 +25,13 @@ describe('Analizar todas', () => {
     expect(shouldPauseForBattery({ charging: false, level: 0.9 }, true)).toMatch(/no está cargando/)
     expect(shouldPauseForBattery({ charging: false, level: 0.9 }, false)).toBeNull()
     expect(shouldPauseForBattery({ charging: false, level: 0.1 }, false)).toMatch(/batería baja \(10 %\)/)
+  })
+  it('el motivo de la pausa por batería se guarda y se recupera tras recargar (JQ-012)', () => {
+    const low = batteryPause({ charging: false, level: 0.1 }, false)!
+    expect(low).toEqual({ kind: 'low', pct: 10 })
+    const back = parseBatteryPause(JSON.stringify(low))!
+    expect(batteryPauseMessage(back)).toMatch(/batería baja \(10 %\)/)
+    expect(parseBatteryPause(JSON.stringify(batteryPause({ charging: false, level: 0.9 }, true)))).toEqual({ kind: 'saver' })
+    for (const bad of [null, '', 'battery', '{"kind":"low"}', '{"kind":"otro"}', '[1]']) expect(parseBatteryPause(bad)).toBeNull()
   })
 })

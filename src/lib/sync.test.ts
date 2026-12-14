@@ -8,6 +8,7 @@ import { exportData, importData } from './backup'
 import quotaSql from '../../supabase/migrations/0004_quota.sql?raw'
 import { claimDevice, hashString, memoryRemote, remoteStamp, stableStringify, sync, SYNC_SPECS, syncErrorMessage } from './sync'
 import { DEFAULT_GLICKO, replayRating, SEED_RD, updateGlicko } from './glicko'
+import { mergeAchievement, mergeCard, mergeSetting } from './syncSpecs'
 
 const t0 = new Date('2026-01-01T10:00:00Z')
 const later = (min: number) => new Date(t0.getTime() + min * 60_000)
@@ -143,6 +144,90 @@ describe('sync', () => {
     expect((remote.rows.get('lessons|L1')!.data as { completedAt?: number }).completedAt).toBe(later(3).getTime())
   })
 
+  /** Dos dispositivos con la misma cuenta, ya sincronizados una vez (base común). */
+  async function pair(name: string) {
+    const remote = memoryRemote()
+    const a = new JaqueDB(`${name}-a`)
+    const b = new JaqueDB(`${name}-b`)
+    await claimDevice('u1', a)
+    await claimDevice('u1', b)
+    return { remote, a, b }
+  }
+
+  it('JQ-018: un fallo de repaso en A no lo borra un «bien» posterior de B hecho desde un estado desfasado', async () => {
+    const { remote, a, b } = await pair('card')
+    await gradeCard('opening', 'opening:x#1', 'x', Rating.Good, a, t0)
+    await sync(remote, a, later(1).getTime())
+    await sync(remote, b, later(2).getTime())
+
+    // Días después, sin conexión: A falla la tarjeta; B, más tarde, la acierta desde el estado anterior.
+    const day = 24 * 60
+    const failed = await gradeCard('opening', 'opening:x#1', 'x', Rating.Again, a, later(3 * day))
+    const good = await gradeCard('opening', 'opening:x#1', 'x', Rating.Good, b, later(3 * day + 60))
+    expect(failed.due).toBeLessThan(good.due)
+    await sync(remote, a, later(3 * day + 61).getTime())
+    await sync(remote, b, later(3 * day + 62).getTime())
+    await sync(remote, a, later(3 * day + 63).getTime())
+
+    // Antes ganaba el repaso más reciente (el «bien» de B) y el fallo se perdía.
+    for (const d of [a, b]) expect((await d.cards.get('opening:x#1'))!.due).toBe(failed.due)
+  })
+
+  it('JQ-018: un logro desbloqueado sin conexión en los dos dispositivos conserva la primera fecha', async () => {
+    const { remote, a, b } = await pair('ach')
+    await sync(remote, a, t0.getTime())
+    await sync(remote, b, t0.getTime())
+    await a.achievements.put({ id: 'first-puzzle', at: later(1).getTime() })
+    await b.achievements.put({ id: 'first-puzzle', at: later(5).getTime() })
+    await sync(remote, a, later(6).getTime())
+    await sync(remote, b, later(7).getTime())
+    await sync(remote, a, later(8).getTime())
+    for (const d of [a, b]) expect((await d.achievements.get('first-puzzle'))!.at).toBe(later(1).getTime())
+  })
+
+  it('JQ-018: el plan de hoy que ya se está haciendo en A no lo sustituye el que B genera al abrirse', async () => {
+    const { remote, a, b } = await pair('plan')
+    const plan = (day: string, tag: string) => ({ day, level: 1, minutes: 15, plan: { tasks: [{ kind: 'lesson', id: tag }] } })
+    await setSetting('dayPlan', plan('2026-01-01', 'ayer'), a, t0.getTime())
+    await sync(remote, a, later(1).getTime())
+    await sync(remote, b, later(2).getTime())
+
+    // Día siguiente: A genera el plan por la mañana y sincroniza; B abre la app más tarde y genera el suyo antes de sincronizar.
+    const day = 24 * 60
+    await setSetting('dayPlan', plan('2026-01-02', 'de-A'), a, later(day).getTime())
+    await sync(remote, a, later(day + 1).getTime())
+    await setSetting('dayPlan', plan('2026-01-02', 'de-B'), b, later(day + 60).getTime())
+    await sync(remote, b, later(day + 61).getTime())
+    await sync(remote, a, later(day + 62).getTime())
+    for (const d of [a, b]) {
+      const v = (await d.settings.get('dayPlan'))!.value as ReturnType<typeof plan>
+      expect(v.plan.tasks[0].id).toBe('de-A')
+    }
+
+    // Un cambio de ajustes (otros minutos) sí rehace el plan: gana el más reciente, como el resto de ajustes.
+    await setSetting('dayPlan', { ...plan('2026-01-02', 'de-B-30'), minutes: 30 }, b, later(day + 90).getTime())
+    await setSetting('dailyGoal', 50, a, later(day + 80).getTime())
+    await setSetting('dailyGoal', 30, b, later(day + 85).getTime())
+    await sync(remote, b, later(day + 91).getTime())
+    await sync(remote, a, later(day + 92).getTime())
+    expect(((await a.settings.get('dayPlan'))!.value as ReturnType<typeof plan>).plan.tasks[0].id).toBe('de-B-30')
+    expect((await a.settings.get('dailyGoal'))!.value).toBe(30)
+  })
+
+  it('JQ-018: las fusiones son conmutativas', () => {
+    const card = (due: number, reps: number) => ({ id: 'c', card: { reps }, due })
+    expect(mergeCard(card(1, 1), card(2, 5))).toEqual(card(1, 1))
+    expect(mergeCard(card(2, 5), card(1, 1))).toEqual(card(1, 1))
+    expect(mergeCard(card(1, 1), card(1, 3))).toEqual(mergeCard(card(1, 3), card(1, 1)))
+    const ach = (at: number) => ({ id: 'x', at })
+    expect(mergeAchievement(ach(5), ach(3))).toEqual(mergeAchievement(ach(3), ach(5)))
+    const dp = (day: string, updatedAt: number, tag = 't') => ({ key: 'dayPlan', updatedAt, value: { day, level: 1, minutes: 15, tag } })
+    expect(mergeSetting(dp('2026-01-02', 1), dp('2026-01-03', 0))).toEqual(dp('2026-01-03', 0))
+    expect(mergeSetting(dp('2026-01-03', 0), dp('2026-01-02', 1))).toEqual(dp('2026-01-03', 0))
+    expect(mergeSetting(dp('2026-01-02', 7, 'a'), dp('2026-01-02', 7, 'b'))).toEqual(mergeSetting(dp('2026-01-02', 7, 'b'), dp('2026-01-02', 7, 'a')))
+    expect(mergeSetting({ key: 'dailyGoal', value: 1, updatedAt: 1 }, { key: 'dailyGoal', value: 2, updatedAt: 2 })).toBeNull()
+  })
+
   it('importar una copia con un registro más nuevo lo actualiza en la nube; uno más viejo no', async () => {
     const remote = memoryRemote()
     const a = new JaqueDB('imp-c')
@@ -166,6 +251,21 @@ describe('sync', () => {
     expect((remote.rows.get('lessons|N1-TAC-01')!.data as { step: number }).step).toBe(7)
     expect((remote.rows.get('lessons|N1-TAC-02')!.data as { step: number }).step).toBe(4)
     expect([...remote.rows.keys()].filter((k) => k.startsWith('puzzleAttempts|'))).toHaveLength(2)
+  })
+
+  it('JQ-018: importar una copia antigua no deshace repasos de tarjetas ni retrasa logros', async () => {
+    const old = new JaqueDB('imp-old')
+    await gradeCard('opening', 'opening:y#1', 'y', Rating.Good, old, t0)
+    await old.achievements.put({ id: 'first-puzzle', at: later(1).getTime() })
+    const backup = await exportData(old)
+
+    const a = new JaqueDB('imp-new')
+    await gradeCard('opening', 'opening:y#1', 'y', Rating.Good, a, t0)
+    const now = await gradeCard('opening', 'opening:y#1', 'y', Rating.Good, a, later(60))
+    await a.achievements.put({ id: 'first-puzzle', at: later(30).getTime() })
+    await importData(backup, a)
+    expect((await a.cards.get('opening:y#1'))!.due).toBe(now.due)
+    expect((await a.achievements.get('first-puzzle'))!.at).toBe(later(1).getTime())
   })
 
   it('la migración de cuota admite exactamente las tablas de SYNC_SPECS', () => {

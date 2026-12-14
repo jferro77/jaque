@@ -1,17 +1,21 @@
 # Siguiente sesión
 
-**Fase completada**: 0 (reconocimiento y planificación), 2026-12-14. Sin cambios de código.
+**Fase completada**: 1 (estabilidad y funcionalidad), 2026-12-14. Detalle en `PROGRESS.md` y `TEST_RESULTS.md`.
+Base: 280 tests, lint 0, build ✅, e2e 32/32.
 
-**Siguiente tarea concreta: Fase 1 — Estabilidad y funcionalidad** (ver subfases 1a–1c en `MASTER_PLAN.md`).
-1. `git status`; leer `ISSUES.md` filas de fase 1: JQ-012, JQ-014, JQ-018.
-2. Empezar por **JQ-018** (riesgo de pérdida de progreso): leer `src/lib/syncSpecs.ts` y `src/lib/sync.ts`; para cada
-   `Spec` decidir si «gana el registro más reciente» puede perder datos con dos dispositivos (perfil/rating de
-   puzzles, racha y congeladores, `dayPlan`, XP, logros, tarjetas FSRS). Añadir `merge` y un test por cada caso real,
-   siguiendo el patrón de `mergeLesson` y su test en `sync.test.ts`.
-3. JQ-012 (motivo de pausa por batería persistido).
-4. Recorrido con la vista previa (`npm run dev`, perfil limpio): las 17 vistas de `lib/route.ts`, atrás/adelante,
-   consola sin errores; y `npm run e2e`.
-5. Cerrar la sesión: actualizar los documentos de esta carpeta y una sección corta en `docs/STATUS.md`; commit.
+**Siguiente tarea concreta: Fase 2 — Motor y puzzles** (ver subfases 2a–2c en `MASTER_PLAN.md`).
+1. `git status`; leer en `ISSUES.md` las filas de fase 2: JQ-005, JQ-008.
+2. 2a: tests de reglas sobre `lib/chess.ts` / `Board.tsx` (enroque, al paso, coronación incl. a pieza menor, jaque,
+   mate, ahogado, triple repetición, 50 jugadas, material insuficiente, FEN/PGN/SAN español↔inglés).
+3. 2b: script versionado `scripts/check-puzzles.ts` (legalidad, mates, duplicados por FEN, rating fuera de franja,
+   temas); separar «error nuestro» de «dato de Lichess». No pegar los datos en el chat.
+4. 2c: puzzle del día, retos, repaso FSRS, temas (JQ-008).
+5. Cerrar: documentos de esta carpeta, sección corta en `docs/STATUS.md`, commit.
+
+**Quedó sin hacer de la fase 1** (hacerlo cuando toque, no bloquea la 2):
+- PWA sin conexión y aviso de versión nueva (subfase 1c): no probados.
+- JQ-012 en el Poco F3 (desenchufar con «solo con el cargador», recargar y ver el motivo).
+- JQ-014: login real y sync con dos dispositivos reales; pedirlo al usuario.
 
 **Pendiente al empezar la fase 6a**: enseñar al usuario 2–3 propuestas de entrenador y de paleta antes de implantar.
 

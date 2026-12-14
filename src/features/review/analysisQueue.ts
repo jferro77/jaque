@@ -11,7 +11,7 @@ import { mistakePuzzles } from '../../lib/insights'
 import { openingCardId } from '../../lib/openings'
 import { bookPositions, REVIEW_VERSION, type GameReview } from '../../lib/review'
 import { newSrsCard, Rating } from '../../lib/srs'
-import { shouldPauseForBattery, type BatteryInfo } from '../../lib/analyzeAll'
+import { batteryPause, batteryPauseMessage, parseBatteryPause, type BatteryInfo, type BatteryPause } from '../../lib/analyzeAll'
 import { createEngine, type Engine } from '../engine/engine'
 import { currentDevice, DEEP_MOVETIME_MS, deepDepthFor, deepLimits, defaultDepth } from '../../lib/device'
 import { addGameTiming, heapMB, readPerf, writePerf } from '../../lib/perf'
@@ -145,12 +145,26 @@ export function cancelAnalysis() {
 // usuario; 'battery' se reanuda sola al enchufar el móvil.
 const ALL_KEY = 'jaque:analyzeAll'
 const SAVER_KEY = 'jaque:analyzeAllSaver'
+/** Motivo de la pausa por batería (JQ-012): sin él, al recargar se veía «pausado» sin saber por qué. */
+const BATTERY_KEY = 'jaque:analyzeAllBattery'
 export type AllStatus = 'running' | 'paused' | 'battery' | null
 export const allStatus = (): AllStatus => (localStorage.getItem(ALL_KEY) as AllStatus) || null
-const setAll = (v: AllStatus) => {
+const setAll = (v: AllStatus, reason?: BatteryPause) => {
   if (v) localStorage.setItem(ALL_KEY, v)
   else localStorage.removeItem(ALL_KEY)
+  if (v === 'battery' && reason) localStorage.setItem(BATTERY_KEY, JSON.stringify(reason))
+  else localStorage.removeItem(BATTERY_KEY)
   set({}) // la interfaz vuelve a leer el estado
+}
+/** Aviso de la pausa por batería guardada (al abrir la app). */
+function savedBatteryNotice(): string | undefined {
+  try {
+    if (allStatus() !== 'battery') return undefined
+    const p = parseBatteryPause(localStorage.getItem(BATTERY_KEY))
+    return p ? batteryPauseMessage(p) : undefined
+  } catch {
+    return undefined // sin localStorage (tests, modo privado estricto)
+  }
 }
 /** Opción «solo con el cargador». */
 export const batterySaver = () => localStorage.getItem(SAVER_KEY) === '1'
@@ -196,9 +210,19 @@ export function stopAll() {
   cancelAnalysis()
 }
 
-/** Al abrir la app: si «Analizar todas» estaba en marcha, sigue donde iba. */
+/** Al abrir la app: si «Analizar todas» estaba en marcha, sigue donde iba; si se pausó por batería, dice por qué. */
 export function resumeAnalyzeAll() {
   if (allStatus() === 'running') void runAll()
+  else if (allStatus() === 'battery') {
+    set({ notice: savedBatteryNotice() })
+    // Si se enchufó con la app cerrada no llega `chargingchange`: se reanuda ya.
+    void battery().then((b) => {
+      if (b?.charging && allStatus() === 'battery') {
+        setAll('running')
+        void runAll()
+      }
+    })
+  }
   if (allStatus()) void watchBattery()
 }
 
@@ -234,10 +258,10 @@ async function runAll() {
           break
         }
       }
-      const pause = shouldPauseForBattery(await battery(), batterySaver())
+      const pause = batteryPause(await battery(), batterySaver())
       if (pause) {
-        setAll('battery')
-        set({ notice: pause })
+        setAll('battery', pause)
+        set({ notice: batteryPauseMessage(pause) })
         break
       }
       const g = await db.games.get(ids.shift()!)

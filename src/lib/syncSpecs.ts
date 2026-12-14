@@ -20,9 +20,14 @@ export interface Spec {
   find?(t: Table, key: string): Promise<Rec | undefined>
   /**
    * Fusión por campo cuando el registro ha cambiado en los dos lados (en vez de «gana la marca más reciente»).
-   * Debe ser conmutativa: los dos dispositivos llegan al mismo resultado.
+   * Debe ser conmutativa: los dos dispositivos llegan al mismo resultado. Si devuelve null se aplica la regla general.
    */
-  merge?(local: Rec, remote: Rec): Rec
+  merge?(local: Rec, remote: Rec): Rec | null
+  /**
+   * La importación de copias (backup.ts) no tiene base común: solo usa `merge` si es segura sin ella (por defecto,
+   * sí). Las tarjetas no: «la que vence antes» dejaría que una copia antigua deshiciera repasos.
+   */
+  mergeOnImport?: false
 }
 
 const num = (v: unknown) => (typeof v === 'number' ? v : 0)
@@ -39,6 +44,67 @@ export function mergeLesson(a: Rec, b: Rec): Rec {
   return out
 }
 
+/** Desempate conmutativo entre dos registros: el de JSON menor (orden de claves estable). */
+function tieBreak(a: Rec, b: Rec): Rec {
+  return stableStringify(a) <= stableStringify(b) ? a : b
+}
+
+/** JSON con claves ordenadas (los jsonb de Postgres no conservan el orden). */
+export function stableStringify(v: unknown): string {
+  if (v instanceof Date) return JSON.stringify(v.toISOString())
+  if (Array.isArray(v)) return `[${v.map((x) => (x === undefined ? 'null' : stableStringify(x))).join(',')}]`
+  if (v && typeof v === 'object') {
+    const o = v as Rec
+    const keys = Object.keys(o)
+      .filter((k) => o[k] !== undefined)
+      .sort()
+    return `{${keys.map((k) => `${JSON.stringify(k)}:${stableStringify(o[k])}`).join(',')}}`
+  }
+  return JSON.stringify(v) ?? 'null'
+}
+
+/**
+ * Tarjeta FSRS repasada en los dos dispositivos sin conexión: el estado de FSRS no se puede combinar campo a campo
+ * (y sin el historial de repasos no se puede rehacer), así que se queda la tarjeta entera que vence antes. Así un
+ * fallo en un dispositivo no lo borra un «bien» posterior hecho en el otro desde un estado desfasado (JQ-018).
+ */
+export function mergeCard(a: Rec, b: Rec): Rec {
+  const due = (r: Rec) => num(r.due)
+  if (due(a) !== due(b)) return due(a) < due(b) ? a : b
+  const reps = (r: Rec) => num((r as unknown as SrsCard).card?.reps)
+  if (reps(a) !== reps(b)) return reps(a) > reps(b) ? a : b
+  return tieBreak(a, b)
+}
+
+/** Logro desbloqueado en los dos dispositivos: cuenta la primera vez (si no, la fecha se movía a la más tardía). */
+export function mergeAchievement(a: Rec, b: Rec): Rec {
+  if (num(a.at) !== num(b.at)) return num(a.at) < num(b.at) ? a : b
+  return tieBreak(a, b)
+}
+
+interface DayPlanValue {
+  day: string
+  level: number
+  minutes: number
+}
+
+/**
+ * Ajustes. Solo el plan del día (`dayPlan`) necesita fusión: al abrir la app, cada dispositivo genera su plan
+ * de hoy antes de sincronizar, y antes ganaba el último generado, que sustituía al plan que ya se estaba haciendo
+ * en el otro (las tareas hechas dejaban de verse). Ahora, del mismo día, nivel y minutos se queda el primero; de días
+ * distintos, el más reciente. Si cambian el nivel o los minutos (cambio de ajustes) o es otro ajuste: regla general.
+ */
+export function mergeSetting(a: Rec, b: Rec): Rec | null {
+  if (a.key !== 'dayPlan' || b.key !== 'dayPlan') return null
+  const va = a.value as DayPlanValue | null
+  const vb = b.value as DayPlanValue | null
+  if (!va || !vb || typeof va.day !== 'string' || typeof vb.day !== 'string') return null
+  if (va.day !== vb.day) return va.day > vb.day ? a : b
+  if (va.level !== vb.level || va.minutes !== vb.minutes) return null
+  if (num(a.updatedAt) !== num(b.updatedAt)) return num(a.updatedAt) < num(b.updatedAt) ? a : b
+  return tieBreak(a, b)
+}
+
 export const SYNC_SPECS: Spec[] = [
   { name: 'profile', key: (r) => String(r.id), stamp: (r) => num(r.updatedAt) },
   {
@@ -49,6 +115,8 @@ export const SYNC_SPECS: Spec[] = [
       return lr ? new Date(lr).getTime() : 0
     },
     revive: (r) => reviveCard(r as unknown as SrsCard) as unknown as Rec,
+    merge: mergeCard,
+    mergeOnImport: false,
   },
   { name: 'repertoire', key: (r) => String(r.id), stamp: (r) => num(r.addedAt) },
   { name: 'lessons', key: (r) => String(r.lessonId), stamp: (r) => num(r.updatedAt), merge: mergeLesson },
@@ -66,12 +134,12 @@ export const SYNC_SPECS: Spec[] = [
     },
   },
   { name: 'links', key: (r) => String(r.id), stamp: (r) => num(r.updatedAt) },
-  { name: 'settings', key: (r) => String(r.key), stamp: (r) => num(r.updatedAt) },
+  { name: 'settings', key: (r) => String(r.key), stamp: (r) => num(r.updatedAt), merge: mergeSetting },
   { name: 'mistakes', key: (r) => String(r.id), stamp: (r) => num(r.createdAt) },
-  // Gamificación: registros de solo añadir (la racha y los totales se derivan de ellos).
+  // Gamificación: registros de solo añadir con id único (la racha, los congeladores y el XP se derivan de ellos).
   { name: 'xp', key: (r) => String(r.id), stamp: (r) => num(r.at) },
   { name: 'runs', key: (r) => String(r.id), stamp: (r) => num(r.at) },
-  { name: 'achievements', key: (r) => String(r.id), stamp: (r) => num(r.at) },
+  { name: 'achievements', key: (r) => String(r.id), stamp: (r) => num(r.at), merge: mergeAchievement },
 ]
 
 /** Marca de «cambio pendiente de subir» de un registro, en `syncMeta`. */

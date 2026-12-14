@@ -1400,3 +1400,13 @@ Las mediciones de rendimiento de la app (`jaque:perf`) se quedan con las de la p
 - Línea base: 274 tests, lint 0, `tsc` 0. Siguen abiertas: 71 lecciones sin ejercicio de tablero, 40 % de quiz con la
   correcta como opción más larga, notas por jugada en repertorios, sustituir la mascota del caballo.
 - Siguiente: Fase 1 (estabilidad), empezando por revisar la fusión de cada registro sincronizado (JQ-018).
+
+## Transformación integral · Fase 1: estabilidad (2026-12-14)
+- JQ-018: la sync perdía progreso con dos dispositivos en tarjetas FSRS (un fallo lo borraba un «bien» posterior),
+  en el plan de hoy (lo sustituía el que generaba el otro al abrirse) y en la fecha de los logros. Fusiones nuevas en
+  `lib/syncSpecs.ts` (`mergeCard`, `mergeSetting` para `dayPlan`, `mergeAchievement`), solo cuando los dos lados
+  cambiaron; las copias no fusionan tarjetas. Revisión de cada registro en `jaque-improvement/PROGRESS.md`.
+- JQ-012: el motivo de la pausa por batería se guarda y se ve tras recargar; si al abrir ya carga, se reanuda.
+- Recorrido de las 17 vistas con perfil limpio y atrás/adelante, sin errores; corregido el título de pestaña de la
+  prueba de nivel y del repertorio (JQ-019). 280 tests, lint 0, build y e2e 32/32 ✅.
+- Sin probar: PWA sin conexión, login real y dos dispositivos reales (JQ-014). Siguiente: fase 2 (motor y puzzles).

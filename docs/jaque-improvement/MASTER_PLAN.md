@@ -14,8 +14,8 @@ Base medida hoy: 274 tests ✅ · lint 0 · `tsc` 0. Por eso cada fase de este p
 | Fase | Objetivo | Estado | Prioridad | Depende de |
 |---|---|---|---|---|
 | 0 | Reconocimiento, inventario y plan | ✅ 2026-12-14 | — | — |
-| 1 | Estabilidad y funcionalidad (navegación, datos, sync, PWA, Android) | ⏳ siguiente | Alta | 0 |
-| 2 | Motor ajedrecístico y puzzles (reglas, catálogo de 67k) | pendiente | Alta | 0 |
+| 1 | Estabilidad y funcionalidad (navegación, datos, sync, PWA, Android) | ✅ 2026-12-14 (PWA sin conexión sin probar) | Alta | 0 |
+| 2 | Motor ajedrecístico y puzzles (reglas, catálogo de 67k) | ⏳ siguiente | Alta | 0 |
 | 3 | Lecciones, aperturas y pedagogía (contenido) | pendiente | Alta | 2 |
 | 4 | Análisis de partidas y Stockfish | pendiente | Media | 2 |
 | 5 | Onboarding, plan diario y gamificación | pendiente | Media | 1 |

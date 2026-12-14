@@ -1,7 +1,7 @@
 import { db as defaultDb, type JaqueDB, type Profile, type PuzzleAttempt } from './db'
 import { replayRating } from './glicko'
 import type { IndexableType } from 'dexie'
-import { MARK_PREFIX, SYNC_SPECS, type Rec, type Spec } from './syncSpecs'
+import { MARK_PREFIX, stableStringify, SYNC_SPECS, type Rec, type Spec } from './syncSpecs'
 import { t } from '../i18n/index.ts'
 
 /**
@@ -11,7 +11,8 @@ import { t } from '../i18n/index.ts'
  * Para saber qué ha cambiado se guarda, por registro, el hash del último estado sincronizado
  * ("base") en `syncMeta`. Reglas:
  * - Bajada: si el registro local no ha cambiado desde la base, se aplica el remoto.
- *   Si los dos han cambiado, gana el más reciente (`client_ts` frente a la marca local).
+ *   Si los dos han cambiado, gana el más reciente (`client_ts` frente a la marca local), salvo en los registros
+ *   con `merge` (ver syncSpecs.ts: lecciones, tarjetas FSRS, logros y el plan del día).
  *   Un borrado local gana frente a una edición remota.
  *   Un `client_ts` más de 24 h en el futuro (reloj del otro dispositivo mal puesto) no se cree: se usa
  *   la hora del servidor.
@@ -39,21 +40,7 @@ export interface Remote {
   push(rows: RemoteRow[]): Promise<void>
 }
 
-export { SYNC_SPECS }
-
-/** JSON con claves ordenadas (los jsonb de Postgres no conservan el orden). */
-export function stableStringify(v: unknown): string {
-  if (v instanceof Date) return JSON.stringify(v.toISOString())
-  if (Array.isArray(v)) return `[${v.map((x) => (x === undefined ? 'null' : stableStringify(x))).join(',')}]`
-  if (v && typeof v === 'object') {
-    const o = v as Rec
-    const keys = Object.keys(o)
-      .filter((k) => o[k] !== undefined)
-      .sort()
-    return `{${keys.map((k) => `${JSON.stringify(k)}:${stableStringify(o[k])}`).join(',')}}`
-  }
-  return JSON.stringify(v) ?? 'null'
-}
+export { stableStringify, SYNC_SPECS }
 
 /** Hash de 53 bits (cyrb53) en base 36. */
 export function hashString(s: string): string {
@@ -202,7 +189,9 @@ export async function sync(remote: Remote, d: JaqueDB = defaultDb, now = Date.no
         const localChanged = localHash !== baseHash
         const deletedLocally = localChanged && !cur
         // Cambiado en los dos lados y con fusión por campo: se combinan (y el resultado se sube en el paso 3).
-        const merge = localChanged && cur && incoming && spec.merge ? spec.merge(cur, incoming) : null
+        // Solo si el remoto también ha cambiado: una fila ya vista (margen del cursor) es la base, no un cambio.
+        // `merge` puede devolver null: entonces se aplica la regla general.
+        const merge = localChanged && remoteHash !== baseHash && cur && incoming && spec.merge ? spec.merge(cur, incoming) : null
         const apply = !!merge || !localChanged || (!deletedLocally && remoteStamp(row, now) > Math.min(spec.stamp(cur!), now))
         if (!apply) continue
         if (incoming) {

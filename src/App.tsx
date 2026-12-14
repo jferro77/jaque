@@ -67,6 +67,12 @@ const SHEET_COLORS: Partial<Record<View['name'], string>> = {
 }
 
 /** Pestaña a la que pertenece cada vista (para marcarla como actual). */
+/** Pantallas sin pestaña propia (o que no son la de su pestaña) con título de pestaña del navegador propio (JQ-019). */
+const OWN_TITLE: Partial<Record<View['name'], string>> = {
+  placement: t('Prueba de nivel'),
+  repertoire: t('Tu repertorio'),
+}
+
 function tabOf(v: View['name']): View['name'] {
   if (v === 'daily' || v === 'run') return 'puzzles'
   if (v === 'mistakes' || v === 'play') return 'review'
@@ -198,9 +204,11 @@ export default function App() {
   const puzzleArea = view.name === 'puzzles' || view.name === 'daily' || view.name === 'run'
   const current = tabOf(view.name)
   const currentTab = TABS.find((tab) => tab.name === current)
+  const ownTitle = OWN_TITLE[view.name]
   useEffect(() => {
-    document.title = currentTab && current !== 'home' ? `${currentTab.label} · Jaque` : t('Jaque — Aprende ajedrez')
-  }, [current, currentTab])
+    const label = ownTitle ?? (currentTab && current !== 'home' ? currentTab.label : null)
+    document.title = label ? `${label} · Jaque` : t('Jaque — Aprende ajedrez')
+  }, [current, currentTab, ownTitle])
   // Menú «Más»: modal; el foco entra en él, no sale con Tab y vuelve al botón «Más» al cerrar.
   const sheetRef = useRef<HTMLDivElement>(null)
   const moreBtnRef = useRef<HTMLButtonElement>(null)

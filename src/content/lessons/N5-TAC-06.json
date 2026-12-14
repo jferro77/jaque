@@ -34,41 +34,60 @@
       "success": "Correcto: ...b5. Tras cxb5 a6 bxa6, las negras tienen dos columnas semiabiertas y una presión que dura hasta el final. El motor considera esta entrega tan buena como las jugadas tranquilas.",
       "failure": "...b5: es la ruptura típica del gambito.",
       "orientation": "black",
-      "exact": true
+      "exact": true,
+      "objective": 0
+    },
+    {
+      "type": "quiz",
+      "fen": "rn1qkb1r/4pppp/b2p1n2/2pP4/8/2N5/PP2PPPP/R1BQKBNR w KQkq - 0 7",
+      "orientation": "black",
+      "text": "Gambito Benko tras 4.cxb5 a6 5.bxa6 Axa6 6.Cc3 d6. Las negras tienen un peón menos. ¿Qué compensación tienen?",
+      "options": [
+        "Columnas a y b abiertas para las torres y presión duradera.",
+        "Un ataque directo contra el rey blanco, que sigue en el centro.",
+        "Ventaja de material: recuperan el peón en pocas jugadas."
+      ],
+      "answer": 0,
+      "objective": 1,
+      "explanation": "Las torres negras usarán las columnas a y b, y el alfil de g7 (tras …g6) apuntará al flanco de dama. Es una compensación duradera: el motor da algo de ventaja a las blancas, pero el negro juega cómodo durante muchas jugadas.",
+      "why": ["", "No hay ataque al rey: la presión va contra el flanco de dama blanco.", "El peón no se recupera pronto: la compensación es posicional."]
     },
     {
       "type": "quiz",
       "text": "¿Qué diferencia un sacrificio posicional de uno táctico?",
       "options": [
-        "El táctico recupera el material (o da mate) en una línea forzada; el posicional se apoya en una compensación duradera sin línea forzada.",
-        "El posicional siempre es de dama.",
-        "No hay diferencia."
+        "El táctico recupera el material por fuerza; el posicional no.",
+        "El posicional se hace con la dama; el táctico, con piezas menores.",
+        "No hay diferencia: los dos buscan ganar material enseguida."
       ],
       "answer": 0,
+      "objective": 0,
       "explanation": "En el posicional no puedes \"probar\" con cálculo que recuperarás el material: valoras que tus factores (actividad, estructura, rey enemigo) pesan más que el peón o la calidad.",
-      "why": ["", "No depende de la pieza.", "Sí la hay: una tiene línea forzada."]
+      "why": ["", "No depende de la pieza que se entrega.", "Sí la hay: uno tiene línea forzada y el otro no."]
     },
     {
       "type": "quiz",
       "text": "Has sacrificado un peón por la iniciativa. Diez jugadas después, el rival ha completado su desarrollo y tu presión desaparece. ¿Qué indica?",
       "options": [
-        "Que el sacrificio fue un éxito.",
-        "Que hay que sacrificar más material para mantener la iniciativa.",
-        "Que la compensación era temporal (dinámica) y se ha agotado: ahora solo queda el peón de menos."
+        "Que el sacrificio funcionó: la iniciativa ya ha cumplido.",
+        "Que debes sacrificar más para mantener la iniciativa.",
+        "Que la compensación era temporal y se ha agotado."
       ],
       "answer": 2,
+      "objective": 2,
       "explanation": "La compensación dinámica se gasta con el tiempo; la estática (estructura, casillas, alfil malo del rival) dura. Antes de sacrificar, pregúntate de qué tipo es la tuya.",
-      "why": ["La presión ha desaparecido: no es un éxito.", "Sacrificar más no recupera la compensación.", ""]
+      "why": ["La presión ha desaparecido y sigues con un peón menos.", "Sacrificar más no recupera una compensación agotada.", ""]
     },
     {
       "type": "quiz",
       "text": "¿Cuál de estas es una compensación duradera por un peón?",
       "options": [
-        "Ganar un tiempo de desarrollo.",
-        "Un puesto fijo para el caballo que el rival no puede atacar con peones.",
+        "Ganar un tiempo de desarrollo en la apertura.",
+        "Un puesto fijo para el caballo que no se puede atacar.",
         "Una amenaza de mate en uno que el rival puede tapar."
       ],
       "answer": 1,
+      "objective": 1,
       "explanation": "Las casillas fuertes, las columnas abiertas y los peones débiles del rival no desaparecen solos: son compensaciones estáticas.",
       "why": ["Un tiempo se gasta pronto.", "", "Si el rival puede taparla, desaparece."]
     }

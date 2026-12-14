@@ -23,6 +23,20 @@
       ]
     },
     {
+      "type": "quiz",
+      "fen": "7k/8/7P/5K2/8/3B4/8/8 w - - 0 1",
+      "text": "El rey negro ya está en h8. ¿Por qué las blancas no pueden ganar?",
+      "options": [
+        "Porque el alfil no controla h8 y el rey no sale de la esquina.",
+        "Porque el peón de h6 está bloqueado y se perderá pronto.",
+        "Porque el rey blanco está demasiado lejos para ayudar."
+      ],
+      "answer": 0,
+      "objective": 0,
+      "explanation": "h8 es oscura y el alfil es de casillas claras: nunca podrá echar al rey de la esquina. Si el rey blanco se acerca demasiado, el negro queda ahogado.",
+      "why": ["", "El peón no se pierde: el problema es que no puede coronar.", "Aunque el rey blanco se acerque, el negro sigue en la esquina o queda ahogado."]
+    },
+    {
       "type": "guess",
       "fen": "8/5k2/7P/4K3/8/3B4/8/8 b - - 0 1",
       "text": "Juegas con negras. Solo una jugada salva la partida: construye la fortaleza.",
@@ -32,31 +46,34 @@
       "hint": "El rey debe llegar a la esquina de coronación.",
       "success": "¡Tablas! ...Rg8 y el rey alcanza h8. Las demás jugadas permiten que el rey blanco corte el camino y el peón corone.",
       "failure": "...Rg8: cualquier otra casilla aleja al rey de h8 y pierde.",
-      "orientation": "black"
+      "orientation": "black",
+      "objective": 1
     },
     {
       "type": "quiz",
       "text": "Con alfiles de distinto color y un peón de más, ¿qué suele construir el defensor?",
       "options": [
-        "Un ataque al rey.",
-        "Una carrera de peones.",
-        "Un bloqueo en casillas del color de su alfil, delante de los peones rivales."
+        "Un ataque a su rey con el alfil y el rey.",
+        "Un bloqueo en casillas del color de su alfil.",
+        "Una carrera de peones en el otro flanco."
       ],
-      "answer": 2,
+      "answer": 1,
+      "objective": 0,
       "explanation": "El alfil defensor controla casillas que el otro alfil no puede disputar. Si el rey bloquea delante de los peones, a menudo ni dos peones de ventaja bastan.",
-      "why": ["Con un peón menos, atacar no es lo habitual.", "Con un peón menos, una carrera suele perderse.", ""]
+      "why": ["Con un peón menos, atacar no es lo habitual.", "", "Con un peón menos, una carrera suele perderse."]
     },
     {
       "type": "quiz",
       "text": "¿Cómo se intenta romper una fortaleza?",
       "options": [
-        "Cambiando todas las piezas.",
-        "Creando una segunda debilidad, provocando zugzwang o con una ruptura de peones que abra una vía de entrada.",
-        "Repitiendo jugadas hasta que el rival se equivoque."
+        "Creando una segunda debilidad o una ruptura que abra paso.",
+        "Cambiando todas las piezas para llegar a un final de peones.",
+        "Repitiendo jugadas hasta que el rival cometa un error."
       ],
-      "answer": 1,
+      "answer": 0,
+      "objective": 2,
       "explanation": "Si la fortaleza es real, no se rompe; pero muchas \"fortalezas\" tienen un punto débil: una entrada por el otro flanco o un zugzwang que obligue al defensor a moverse.",
-      "why": ["Cambiar todo suele llevar a tablas.", "", "Repetir no rompe nada."]
+      "why": ["", "Cambiar todo suele dejar tablas: el defensor lo agradece.", "Repetir no rompe nada y acaba en tablas por repetición."]
     }
   ]
 }

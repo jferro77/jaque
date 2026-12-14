@@ -1,86 +1,88 @@
 {
- "id": "N5-APE-08",
- "title": "Siciliana abierta con blancas",
- "level": 5,
- "pillar": "APE",
- "summary": "Qué juega el blanco contra la Najdorf, el Dragón y la Sveshnikov: casillas clave y enroques opuestos.",
- "objectives": [
-  "Conocer el Ataque Inglés y el Yugoslavo",
-  "Entender la casilla d5 en la Sveshnikov",
-  "Elegir el plan según la estructura"
- ],
- "steps": [
-  {
-   "type": "explain",
-   "fen": "rnbqkbnr/pp2pppp/3p4/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4",
-   "text": "En la Siciliana abierta el blanco tiene ventaja de desarrollo y espacio; el negro, un peón central de más y la columna c.",
-   "highlights": [
-    "d6",
-    "e7"
-   ]
-  },
-  {
-   "type": "quiz",
-   "fen": "r1bq1rk1/pp2ppbp/2np1np1/8/3NP3/2N1BP2/PPPQ2PP/R3KB1R w KQ - 3 9",
-   "text": "Contra el Dragón, ¿cuál es el plan del blanco?",
-   "options": [
-    "Enroque largo, Ah6 para cambiar el alfil de g7 y h4–h5",
-    "Enroque corto y juego lento",
-    "a4–a5",
-    "Cambiar damas"
-   ],
-   "answer": 0,
-   "explanation": "Sin su alfil de g7 el rey negro queda débil, y la columna h abierta da el ataque.",
-   "why": ["", "Con enroque corto y juego lento, el Dragón está cómodo.", "a4–a5 no ataca al rey negro.", "Cambiar damas quita fuerza al ataque blanco."]
-  },
-  {
-   "type": "demo",
-   "fen": "r1bqkb1r/pp1p1ppp/2n2n2/4p3/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 6",
-   "moves": [
-    "Ndb5",
-    "d6",
-    "Bg5",
-    "a6",
-    "Na3",
-    "b5",
-    "Bxf6",
-    "gxf6",
-    "Nd5",
-    "f5",
-    "Bd3",
-    "Be6",
-    "O-O"
-   ],
-   "text": "Sveshnikov.",
-   "notes": [
-    "El caballo amenaza Cd6+.",
-    "",
-    "El alfil va a cambiar al defensor de d5.",
-    "",
-    "",
-    "",
-    "Cambio: d5 queda para el caballo.",
-    "",
-    "Un caballo inamovible en d5.",
-    "",
-    "",
-    "",
-    "Enroque; el plan es c3, Cc2–e3 y a4."
-   ]
-  },
-  {
-   "type": "quiz",
-   "fen": "r1bqkb1r/5p1p/p1np1p2/1p1Np3/4P3/N7/PPP2PPP/R2QKB1R b KQkq - 1 10",
-   "text": "¿Qué tiene el negro a cambio de su estructura rota?",
-   "options": [
-    "La pareja de alfiles y juego activo con …f5",
-    "Un peón de más",
-    "Mate en 3",
-    "Nada"
-   ],
-   "answer": 0,
-   "explanation": "El negro abre la columna g y ataca el centro con …f5. Es una lucha de casillas (d5) contra alfiles.",
-   "why": ["", "El material está igualado.", "No hay ningún mate a la vista.", "Sí tiene compensación: mira sus alfiles."]
-  }
- ]
+  "id": "N5-APE-08",
+  "title": "Siciliana abierta con blancas",
+  "level": 5,
+  "pillar": "APE",
+  "summary": "Qué juega el blanco contra la Najdorf, el Dragón y la Sveshnikov: casillas clave y enroques opuestos.",
+  "objectives": [
+    "Conocer el Ataque Inglés y el Yugoslavo",
+    "Entender la casilla d5 en la Sveshnikov",
+    "Elegir el plan según la estructura"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "rnbqkbnr/pp2pppp/3p4/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4",
+      "text": "En la Siciliana abierta el blanco tiene ventaja de desarrollo y espacio; el negro, un peón central de más y la columna c.",
+      "highlights": [
+        "d6",
+        "e7"
+      ]
+    },
+    {
+      "type": "quiz",
+      "fen": "r1bq1rk1/pp2ppbp/2np1np1/8/3NP3/2N1BP2/PPPQ2PP/R3KB1R w KQ - 3 9",
+      "text": "Contra el Dragón, ¿cuál es el plan del blanco?",
+      "options": [
+        "Enroque largo, Ah6 para cambiar el alfil de g7 y h4–h5",
+        "Enroque corto y maniobras lentas en el centro",
+        "a4–a5 para ganar espacio en el flanco de dama",
+        "Cambiar damas pronto y jugar el final"
+      ],
+      "answer": 0,
+      "objective": 0,
+      "explanation": "Sin su alfil de g7 el rey negro queda débil, y la columna h abierta da el ataque.",
+      "why": ["", "Con enroque corto y juego lento, el Dragón está cómodo.", "a4–a5 no ataca al rey negro.", "Cambiar damas quita fuerza al ataque blanco."]
+    },
+    {
+      "type": "demo",
+      "fen": "r1bqkb1r/pp1p1ppp/2n2n2/4p3/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 6",
+      "moves": [
+        "Ndb5",
+        "d6",
+        "Bg5",
+        "a6",
+        "Na3",
+        "b5",
+        "Bxf6",
+        "gxf6",
+        "Nd5",
+        "f5",
+        "Bd3",
+        "Be6",
+        "O-O"
+      ],
+      "text": "Sveshnikov.",
+      "notes": [
+        "El caballo amenaza Cd6+.",
+        "",
+        "El alfil va a cambiar al defensor de d5.",
+        "",
+        "",
+        "",
+        "Cambio: d5 queda para el caballo.",
+        "",
+        "Un caballo inamovible en d5.",
+        "",
+        "",
+        "",
+        "Enroque; el plan es c3, Cc2–e3 y a4."
+      ]
+    },
+    {
+      "type": "quiz",
+      "fen": "r1bqkb1r/5p1p/p1np1p2/1p1Np3/4P3/N7/PPP2PPP/R2QKB1R b KQkq - 1 10",
+      "text": "¿Qué tiene el negro a cambio de su estructura rota?",
+      "options": [
+        "La pareja de alfiles y juego activo con …f5",
+        "Un peón de más tras ganar el de e4",
+        "Un ataque de mate contra el rey blanco",
+        "La casilla d5 para su caballo"
+      ],
+      "answer": 0,
+      "objective": 1,
+      "explanation": "El negro abre la columna g y ataca el centro con …f5. Es una lucha de casillas (d5) contra alfiles.",
+      "why": ["", "El material está igualado.", "No hay ningún mate a la vista.", "d5 es de las blancas: su caballo ya está allí."]
+    }
+  ]
 }

@@ -27,15 +27,17 @@
     },
     {
       "type": "quiz",
-      "text": "En el trébuchet, si en la misma posición jugaran las blancas, ¿qué pasaría?",
+      "fen": "8/8/8/3Kp3/4Pk2/8/8/8 w - - 0 1",
+      "text": "Es la misma posición, pero ahora juegan las blancas. ¿Qué pasa?",
       "options": [
-        "Sería tablas por ahogado.",
-        "Las blancas perderían su peón de e4: el zugzwang es mutuo.",
-        "Ganarían igual."
+        "Tablas por ahogado: las blancas no tienen jugadas.",
+        "Las blancas pierden su peón de e4: el zugzwang es mutuo.",
+        "Las blancas ganan igual, porque llevan la iniciativa."
       ],
       "answer": 1,
+      "objective": 1,
       "explanation": "En un zugzwang mutuo, el resultado depende solo de quién tiene el turno. Por eso los tiempos de reserva (una jugada de peón libre) valen oro.",
-      "why": ["No hay ahogado: el rey tiene jugadas.", "", "En un zugzwang mutuo, quien mueve pierde."]
+      "why": ["No hay ahogado: el rey blanco tiene jugadas, todas malas.", "", "En un zugzwang mutuo pierde quien tiene que mover."]
     },
     {
       "type": "explain",
@@ -59,17 +61,19 @@
       "orientation": "black",
       "alsoAccept": [
         "Rf4+"
-      ]
+      ],
+      "objective": 0
     },
     {
       "type": "quiz",
       "text": "¿Qué técnica gana la posición de Lucena?",
       "options": [
         "Ofrecer el cambio de torres en la primera fila.",
-        "Construir un puente con la torre (llevarla a la cuarta fila) para cortar los jaques laterales.",
-        "Dar jaques desde lejos con la torre defensora."
+        "Construir un puente con la torre en la cuarta fila.",
+        "Dar jaques desde lejos con la torre por los lados."
       ],
       "answer": 1,
+      "objective": 0,
       "explanation": "En la Lucena, el rey atacante sale de delante del peón y la torre se interpone en la cuarta fila para frenar los jaques: el famoso puente.",
       "why": ["Ofrecer el cambio no gana la Lucena.", "", "Eso hace el defensor, no el que gana."]
     }

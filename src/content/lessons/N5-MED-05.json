@@ -25,7 +25,8 @@
       ],
       "hint": "El caballo cierra la red y amenaza mate.",
       "success": "¡Bien! Cb5 amenaza Ta7#. Las negras solo pueden entregar material con ...Txd4+; tras Cxd4, el resto es técnica.",
-      "failure": "Cb5: amenaza Ta7# y el negro tiene que devolver la torre."
+      "failure": "Cb5: amenaza Ta7# y el negro tiene que devolver la torre.",
+      "objective": 2
     },
     {
       "type": "guess",
@@ -39,31 +40,34 @@
       "hint": "Ofrece el cambio de damas: el final de peones es ganador.",
       "success": "¡Exacto! ...Dc2 ofrece cambiar damas y quita los jaques al blanco. Si evita el cambio con Da1, ...Rb5 y el peón b avanza.",
       "failure": "...Dc2: la simplificación es el camino más seguro.",
-      "orientation": "black"
+      "orientation": "black",
+      "objective": 1
     },
     {
       "type": "quiz",
       "text": "Tienes una posición mucho mejor y el rival tiene un solo recurso activo (una torre que da jaques). ¿Qué haces primero?",
       "options": [
-        "Ofrecer tablas.",
-        "Neutralizar ese recurso (cambiar o cortar la torre) antes de avanzar con tu plan.",
-        "Avanzar los peones sin mirar."
+        "Ofrecer tablas, porque el contrajuego puede salvarle.",
+        "Neutralizar ese recurso antes de seguir con tu plan.",
+        "Avanzar los peones deprisa antes de que dé jaques."
       ],
       "answer": 1,
+      "objective": 0,
       "explanation": "Restringir antes de forzar: sin contrajuego, el rival no puede hacer nada mientras ejecutas el plan.",
-      "why": ["Con una posición mucho mejor no hay motivo para tablas.", "", "Avanzar sin mirar deja los jaques en juego."]
+      "why": ["Con una posición mucho mejor no hay motivo para tablas.", "", "Avanzar deprisa deja los jaques en juego."]
     },
     {
       "type": "quiz",
       "text": "Estás ganando y ves una línea que gana material, pero deja tu rey expuesto a jaques perpetuos. ¿Qué es mejor?",
       "options": [
-        "Buscar una forma de ganar más sencilla, aunque sea más lenta, que no dé contrajuego.",
-        "Ganar el material sin pensar.",
-        "Ofrecer tablas para no arriesgar."
+        "Ganar el material: un jaque perpetuo es muy raro.",
+        "Ofrecer tablas para no correr ningún riesgo.",
+        "Buscar una forma más lenta que no dé contrajuego."
       ],
-      "answer": 0,
+      "answer": 2,
+      "objective": 1,
       "explanation": "En posiciones ganadas, la seguridad pesa más que la velocidad. Muchas partidas ganadas se tiran por un jaque perpetuo.",
-      "why": ["", "Ganar material sin pensar puede regalar un perpetuo.", "Estás ganando: no hay que ofrecer tablas."]
+      "why": ["No es raro si dejas tu rey expuesto: puede costarte medio punto.", "Estás ganando: no hay que ofrecer tablas.", ""]
     }
   ]
 }

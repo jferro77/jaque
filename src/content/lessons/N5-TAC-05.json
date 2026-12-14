@@ -26,7 +26,8 @@
       ],
       "hint": "La dama no da jaque desde f8... pero otra pieza sí, y además ataca algo.",
       "success": "¡Subpromoción! exf8=C+ da jaque y ataca la dama de d7 (horquilla). Tras ...Rg8, Txd7 gana la dama.",
-      "failure": "exf8=C+: el caballo da jaque al rey de h7 y ataca a la vez la dama de d7."
+      "failure": "exf8=C+: el caballo da jaque al rey de h7 y ataca a la vez la dama de d7.",
+      "objective": 0
     },
     {
       "type": "guess",
@@ -40,7 +41,8 @@
       "hint": "Corona en la pieza que da jaque al rey de h2.",
       "success": "¡Subpromoción! ...exf1=C+ corona con jaque (una dama en f1 no lo daría y la torre de g1 la comería). Tras Rh1, ...Cg3+ sigue con jaque y las blancas pierden material decisivo.",
       "failure": "...exf1=C+: el caballo de f1 da jaque al rey de h2.",
-      "orientation": "black"
+      "orientation": "black",
+      "objective": 0
     },
     {
       "type": "guess",
@@ -53,7 +55,8 @@
       ],
       "hint": "Come el alfil y sigue hacia los peones negros.",
       "success": "¡Exacto! Rxd4 y Rc5: mientras el rey negro va a por h5, el blanco ataca c6 y b5, que están más cerca; además su peón de e es un pasado central.",
-      "failure": "Rxd4 y luego Rc5: el rey blanco llega primero."
+      "failure": "Rxd4 y luego Rc5: el rey blanco llega primero.",
+      "objective": 2
     },
     {
       "type": "guess",
@@ -67,19 +70,21 @@
       "hint": "El rey se acerca a los peones blancos del flanco de dama.",
       "success": "¡Bien! ...Ra5 presiona a4: si axb5, ...Rxb5 y el rey negro entra en el flanco de dama. El blanco tiene sus peones de rey bloqueados y no puede ganar tiempos.",
       "failure": "...Ra5: el rey activo decide los finales de peones.",
-      "orientation": "black"
+      "orientation": "black",
+      "objective": 1
     },
     {
       "type": "quiz",
       "text": "¿Cuándo tiene sentido coronar en caballo?",
       "options": [
-        "Nunca: la dama siempre es mejor.",
-        "Solo en la columna a.",
-        "Cuando el caballo da jaque o una horquilla decisiva, o cuando la dama ahogaría al rival."
+        "Nunca: la dama hace todo lo que hace el caballo.",
+        "Cuando el caballo da un jaque decisivo o la dama ahogaría.",
+        "Solo cuando el peón corona en una columna de borde."
       ],
-      "answer": 2,
+      "answer": 1,
+      "objective": 0,
       "explanation": "La subpromoción es rara pero real: el caballo controla casillas que la dama no alcanza desde la misma casilla, y una torre o alfil evita ahogados.",
-      "why": ["A veces la dama ahoga o no da jaque.", "La columna no importa.", ""]
+      "why": ["La dama no salta: a veces ahoga o no da el jaque que hace falta.", "", "La columna no importa: importa lo que hace la pieza nueva."]
     }
   ]
 }

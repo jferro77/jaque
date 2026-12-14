@@ -14,49 +14,67 @@
       "type": "quiz",
       "text": "Tu informe muestra que pierdes muchos puntos en los finales. ¿Cómo repartes el tiempo semanal?",
       "options": [
-        "Todo a táctica, porque es lo más divertido.",
-        "La mayor parte a finales (teoría y práctica), con algo de táctica y apertura para mantener el nivel.",
-        "Todo a aperturas."
+        "Lo mismo a cada área, para no descuidar nada mientras mejoras.",
+        "La mayor parte a finales, con algo de táctica y apertura de mantenimiento.",
+        "Todo a táctica: en partidas rápidas decide más que los finales."
       ],
       "answer": 1,
+      "objective": 1,
       "explanation": "Concentrarse en la debilidad principal da el mayor progreso, pero abandonar del todo los demás pilares hace que se oxiden.",
-      "why": ["Si pierdes puntos en finales, más táctica no los recupera.", "", "Todo a aperturas deja sin tocar tu debilidad principal."]
+      "why": ["Repartir igual deja tu debilidad principal con poco tiempo.", "", "Si pierdes puntos en finales, más táctica no los recupera."]
     },
     {
       "type": "quiz",
       "text": "¿Cada cuánto conviene revisar el plan?",
       "options": [
-        "Cada pocas semanas, con nuevas partidas analizadas, para ver si la debilidad ha mejorado.",
-        "Nunca: el plan es fijo.",
-        "Cada día."
+        "Cada pocas semanas, con partidas nuevas analizadas.",
+        "Cada día, según cómo te haya ido la última partida.",
+        "Nunca: cambiar el plan a menudo impide ver resultados."
       ],
       "answer": 0,
+      "objective": 2,
       "explanation": "El diagnóstico cambia a medida que mejoras. Revisarlo con datos evita entrenar algo que ya no es tu problema.",
-      "why": ["", "Un plan fijo acaba entrenando lo que ya no es tu problema.", "A diario no da tiempo a que se note ningún cambio."]
+      "why": ["", "Una partida no dice nada: a diario no da tiempo a notar cambios.", "Un plan fijo acaba entrenando lo que ya no es tu problema."]
     },
     {
       "type": "quiz",
       "text": "¿Qué hace que un plan de entrenamiento sea realista?",
       "options": [
-        "Que tenga muchas horas aunque no puedas cumplirlas.",
-        "Que solo incluya partidas rápidas.",
-        "Que encaje en el tiempo que de verdad tienes y que incluya repasos periódicos de lo aprendido."
+        "Que tenga muchas horas, para avanzar rápido aunque cueste cumplirlo.",
+        "Que encaje en tu tiempo real e incluya repasos de lo aprendido.",
+        "Que se centre en partidas rápidas, porque es lo que más juegas."
       ],
-      "answer": 2,
+      "answer": 1,
+      "objective": 0,
       "explanation": "Un plan modesto que se cumple vale más que uno ambicioso que se abandona. El plan diario de la app sigue esa idea.",
-      "why": ["Un plan que no puedes cumplir se abandona.", "Solo partidas rápidas no entrena las áreas débiles.", ""]
+      "why": ["Un plan que no puedes cumplir se abandona en pocas semanas.", "", "Jugar más rápidas no entrena las áreas débiles del informe."]
     },
     {
       "type": "quiz",
       "text": "El informe dice que tu precisión cae mucho con poco tiempo en el reloj. ¿Qué incluyes en el plan?",
       "options": [
-        "Nada: el reloj no se entrena.",
-        "Gestión del tiempo: decidir antes en jugadas fáciles y practicar con incremento, además de problemas rápidos.",
-        "Solo más aperturas."
+        "Más aperturas, para salir de ellas con más tiempo en el reloj.",
+        "Nada: el reloj depende del carácter y no se puede entrenar.",
+        "Gestión del tiempo: decidir antes lo fácil y jugar con incremento."
       ],
-      "answer": 1,
+      "answer": 2,
+      "objective": 0,
       "explanation": "Los apuros de tiempo son una debilidad entrenable: se trabajan con disciplina en la apertura y en el medio juego para llegar con tiempo al final.",
-      "why": ["El reloj sí se entrena, como cualquier otra habilidad.", "", "Más aperturas no te dan más tiempo en el reloj."]
+      "why": ["Saber más teoría ahorra poco: el tiempo se pierde en el medio juego.", "El reloj se entrena, como cualquier otra habilidad.", ""]
+    },
+    {
+      "type": "quiz",
+      "fen": "8/1k6/p3p1p1/K4p1p/3PPP1P/6P1/8/8 w - - 0 39",
+      "text": "Tu informe dice que pierdes muchos finales de peones como este. ¿Qué metes en el plan de la semana?",
+      "options": [
+        "Problemas de mate en dos, que te salen bien y suben el ánimo.",
+        "Una apertura más cerrada, para no llegar nunca a estos finales.",
+        "Finales de peones (oposición, tiempos) y rejugar esta posición."
+      ],
+      "answer": 2,
+      "objective": 0,
+      "explanation": "El plan ataca la debilidad que marca el informe: teoría de finales de peones y práctica con tus propias posiciones. Aquí, por ejemplo, e5 deja al rey negro sin jugadas útiles y cae a6.",
+      "why": ["Entrenar lo que ya dominas no arregla tu punto débil.", "Los finales llegan con cualquier apertura: hay que saber jugarlos.", ""]
     }
   ]
 }

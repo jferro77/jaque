@@ -14,49 +14,67 @@
       "type": "quiz",
       "text": "¿Qué es lo más útil de las partidas del rival al prepararte?",
       "options": [
-        "Saber su rating exacto.",
-        "Saber cuántas partidas ha jugado.",
-        "Saber qué aperturas juega y en qué tipo de posiciones suele equivocarse."
+        "Su rating exacto y cómo ha cambiado en el último año.",
+        "Qué aperturas juega y en qué posiciones suele fallar.",
+        "Cuántas partidas juega y a qué ritmos prefiere jugar."
       ],
-      "answer": 2,
+      "answer": 1,
+      "objective": 0,
       "explanation": "La información útil es la que cambia tu elección de apertura y tu plan de partida.",
-      "why": ["El rating no te dice cómo juega.", "El número de partidas no cambia tu preparación.", ""]
+      "why": ["El rating no te dice cómo juega ni qué preparar.", "", "El número de partidas no cambia lo que debes preparar."]
     },
     {
       "type": "quiz",
       "text": "El motor dice que dos líneas son igual de buenas. Una lleva a posiciones tácticas, la otra a finales técnicos. Tu rival suele fallar en los finales. ¿Cuál eliges?",
       "options": [
-        "Cualquiera: da igual.",
-        "La que lleva a finales técnicos, si tú los juegas bien.",
-        "La táctica, porque es más divertida."
+        "La táctica: con complicaciones es más fácil que se equivoque.",
+        "La de finales técnicos, si tú los juegas bien.",
+        "Cualquiera: si el motor las iguala, da igual."
       ],
       "answer": 1,
+      "objective": 1,
       "explanation": "Con evaluaciones iguales, la elección práctica decide: llevar al rival a su terreno débil y al tuyo fuerte.",
-      "why": ["No da igual: puedes llevar al rival a su terreno débil.", "", "Divertida o no, el rival falla en otro tipo de posición."]
+      "why": ["Su historial dice que falla en finales, no en la táctica.", "", "No da igual: puedes llevar al rival a su terreno débil."]
     },
     {
       "type": "quiz",
       "text": "¿Qué error de preparación es más común?",
       "options": [
-        "Memorizar líneas largas en el último momento sin entender las ideas.",
-        "Repasar las ideas principales con tiempo.",
-        "Conocer los planes típicos."
+        "Repasar las ideas principales con varios días de margen.",
+        "Memorizar líneas largas la noche antes sin entender las ideas.",
+        "Estudiar los planes típicos de las estructuras que saldrán."
       ],
-      "answer": 0,
+      "answer": 1,
+      "objective": 2,
       "explanation": "Las líneas sin ideas se olvidan a la primera desviación. Prepara planes y estructuras, no solo jugadas.",
-      "why": ["", "Repasar las ideas con tiempo es buena preparación.", "Conocer los planes es lo que conviene."]
+      "why": ["Repasar con tiempo es justo lo que conviene hacer.", "", "Conocer los planes típicos es buena preparación, no un error."]
     },
     {
       "type": "quiz",
       "text": "¿Cómo ayuda tu propio historial de partidas a preparar la apertura?",
       "options": [
-        "No sirve para nada.",
-        "Solo sirve para ver tu rating.",
-        "Muestra en qué líneas de tu repertorio obtienes peores resultados y dónde te desvías de tu preparación."
+        "Muestra en qué líneas de tu repertorio puntúas peor.",
+        "Solo sirve para ver cómo evoluciona tu rating.",
+        "No sirve: la preparación sale solo de las partidas del rival."
       ],
-      "answer": 2,
+      "answer": 0,
+      "objective": 1,
       "explanation": "El árbol de tu repertorio real con resultados (en el informe de la app) señala qué líneas necesitan repaso antes de enfrentarte a un rival que las juegue.",
-      "why": ["Sí sirve: muestra tus líneas débiles.", "Dice mucho más que el rating.", ""]
+      "why": ["", "Dice mucho más que el rating: muestra tus líneas débiles.", "Tus partidas muestran tus líneas débiles y dónde te desvías."]
+    },
+    {
+      "type": "quiz",
+      "fen": "r1bq1rk1/pp2ppbp/2np1np1/8/3NP3/2N1BP2/PPPQ2PP/R3KB1R w KQ - 3 9",
+      "text": "Tu rival juega siempre el Dragón y en sus partidas defiende mal los ataques a su enroque. Llegas a esta posición con blancas. ¿Qué plan eliges?",
+      "options": [
+        "Enroque largo, Ah6 para cambiar el alfil de g7 y h4–h5.",
+        "Enroque corto y maniobras lentas en el flanco de dama.",
+        "Cambiar damas pronto para llegar a un final tranquilo."
+      ],
+      "answer": 0,
+      "objective": 1,
+      "explanation": "La preparación elige la línea que lleva la partida al punto débil del rival: aquí, el ataque directo contra su enroque con enroques opuestos.",
+      "why": ["", "Con juego lento el Dragón está cómodo y no pones a prueba su defensa.", "Sin damas desaparece el ataque, que es donde tu rival falla."]
     }
   ]
 }

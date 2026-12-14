@@ -28,40 +28,43 @@
     },
     {
       "type": "quiz",
+      "fen": "r1bq1rk1/ppp1n1bp/3p1n2/2PPp1p1/4Pp2/2NN1P2/PP1BB1PP/R2Q1RK1 w - - 0 14",
       "text": "¿Por qué el negro ataca en el flanco de rey en esta estructura?",
       "options": [
-        "Porque su rey está en el flanco de dama.",
+        "Porque su rey está más seguro en el flanco de dama.",
         "Porque el blanco no tiene piezas en ese flanco.",
-        "Porque sus peones (e5, f4) apuntan hacia ese flanco y le dan espacio allí."
+        "Porque sus peones (e5, f4) le dan espacio en ese flanco."
       ],
       "answer": 2,
+      "objective": 1,
       "explanation": "Regla clásica: ataca en el flanco hacia el que apunta tu cadena de peones. La cadena d6–e5–f4 apunta al rey blanco.",
-      "why": ["El rey negro está en g8.", "El blanco tiene piezas en ese flanco.", ""],
-      "fen": "r1bq1rk1/ppp1n1bp/3p1n2/2PPp1p1/4Pp2/2NN1P2/PP1BB1PP/R2Q1RK1 w - - 0 14"
+      "why": ["El rey negro está enrocado corto, en g8.", "El blanco tiene piezas en ese flanco.", ""]
     },
     {
       "type": "quiz",
       "text": "¿Qué busca el blanco con c5 y cxd6?",
       "options": [
-        "Defender el rey blanco.",
-        "Abrir la columna c para que sus torres entren en c7 y atacar el flanco de dama negro.",
-        "Cambiar damas."
+        "Cerrar el flanco de dama para que no entren las torres.",
+        "Abrir la columna c para entrar en c7 con las torres.",
+        "Llevar el caballo a e6 por la casilla c5."
       ],
       "answer": 1,
+      "objective": 0,
       "explanation": "El blanco no puede detener el ataque negro con piezas; debe ser más rápido en el otro flanco.",
-      "why": ["c5 y cxd6 no defienden al rey blanco.", "", "Cambiar damas no es el objetivo."]
+      "why": ["Al contrario: el blanco quiere abrir ese flanco.", "", "c5 la ocupa un peón: no sirve de camino al caballo."]
     },
     {
       "type": "quiz",
       "text": "En esta carrera, ¿qué pieza blanca es clave para defender el enroque?",
       "options": [
-        "El alfil de casillas claras (o el caballo de f2), que controla g4 y frena …g4.",
-        "La torre de a1.",
-        "El caballo de c3."
+        "El caballo de d3, que puede ir a f2 y vigilar g4.",
+        "La torre de a1, que puede pasar a la columna f.",
+        "El caballo de c3, que vigila d5 y e4."
       ],
       "answer": 0,
-      "explanation": "Las piezas que vigilan g4 y h3 retrasan la apertura de la columna g. Cambiarlas o desviarlas es el objetivo negro.",
-      "why": ["", "La torre de a1 está lejos del enroque.", "El caballo de c3 está en el otro flanco."]
+      "objective": 2,
+      "explanation": "Desde f2 el caballo controla g4 y h3: frena …g4 y sostiene el enroque mientras el blanco avanza en el flanco de dama.",
+      "why": ["", "La torre de a1 tiene trabajo en la columna c, no en el enroque.", "El caballo de c3 está en el otro flanco."]
     }
   ]
 }

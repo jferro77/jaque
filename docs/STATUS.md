@@ -1063,3 +1063,16 @@ No comprobado en el navegador: el estado ámbar «Por repasar» (ninguna lecció
   N2-APE-01 «h3 y Ab3», N2-FIN-08 «estudio de Réti».
 - Validación: `--level=2 --strict-rules` con Stockfish: 46/46, A-01 0 · A-04 0. `npm test` y `npm run lint` en verde.
 - Ojo: los quiz con `fen` no se comprueban con el motor (solo los `guess`); el fallo de N2-FIN-01 pasó por eso.
+
+## Auditoría 14-12 · Fase 2 · N5 (contenido) (2026-12-14)
+- **M-10**: N5 no tenía referencias a niveles anteriores («a nivel experto» no lo es); nada que cambiar.
+- **A-01**: reescritos los 89 quiz avisados (distractores con forma y largo parecidos, errores típicos reales; a veces
+  se acortó la correcta). N5 pasa de 91 % a 53 % de quiz con la correcta como opción más larga (60/113).
+- **A-04**: 15 lecciones sin práctica suficiente. 12 quiz nuevos «elige la jugada / el plan» sobre una posición, con
+  `why` en cada opción (ANA-01…05, CAL-03, EST-03, EST-04, EST-06, EST-07, FIN-05, TAC-06), y `fen` añadido a 3 quiz
+  que ya hablaban de una posición (FIN-02 p.2, FIN-03 p.5, FIN-07 p.2). Las afirmaciones de los quiz de jugadas se
+  comprobaron a mano con Stockfish (el validador no evalúa quiz). Se reutilizaron posiciones ya validadas de N5.
+- **M-04**: `objective` en todos los `guess`/`quiz` de N5. Objetivos sin ejercicio: p. ej. N5-CAL-01 «interposiciones»,
+  N5-FIN-03 «pieza menor alejada», N5-FIN-07 «dama contra peón en séptima» (solo explicación).
+- Validación: `--level=5 --strict-rules` con Stockfish: 46/46, A-01 0 · A-04 0, sin avisos. `npm test` y lint en verde.
+- No revisado en el navegador.

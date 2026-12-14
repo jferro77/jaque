@@ -18,13 +18,14 @@
       "type": "quiz",
       "text": "¿Cómo se organiza un ciclo Woodpecker?",
       "options": [
-        "Un único problema muy difícil al día.",
-        "Un conjunto fijo de problemas; primera vuelta en varias semanas y cada vuelta siguiente en la mitad de tiempo aproximadamente.",
-        "Problemas nuevos cada día sin repetir."
+        "Un único problema muy difícil al día, sin mirar la solución.",
+        "Un conjunto fijo, y cada vuelta en la mitad de tiempo.",
+        "Problemas nuevos cada día, para no repetir ninguno."
       ],
       "answer": 1,
+      "objective": 0,
       "explanation": "La repetición con tiempo decreciente convierte el cálculo en reconocimiento. Por eso el conjunto debe ser fijo.",
-      "why": ["Un problema al día no crea un ciclo.", "", "Sin repetir, no hay ciclo."]
+      "why": ["Un problema al día no crea un ciclo.", "", "Sin repetir no hay ciclo: el método se basa en volver."]
     },
     {
       "type": "guess",
@@ -36,7 +37,8 @@
         "Qg3#"
       ],
       "hint": "Jaque que deje al rey solo una casilla.",
-      "success": "¡Rápido! De5+ obliga a ...Rxf3 y Dg3# es mate."
+      "success": "¡Rápido! De5+ obliga a ...Rxf3 y Dg3# es mate.",
+      "objective": 1
     },
     {
       "type": "guess",
@@ -48,7 +50,8 @@
         "Rc8#"
       ],
       "hint": "Un caballo que se entrega para despejar la octava.",
-      "success": "¡Bien! Cd5+ desvía el alfil de c6 y Tc8# es mate: la dama de e6 cubre las casillas de huida."
+      "success": "¡Bien! Cd5+ desvía el alfil de c6 y Tc8# es mate: la dama de e6 cubre las casillas de huida.",
+      "objective": 1
     },
     {
       "type": "guess",
@@ -61,7 +64,8 @@
       ],
       "hint": "Elimina la torre que defiende la primera fila.",
       "success": "¡Exacto! ...Dxg2+ Cxg2 y ...Tf1#: mate del pasillo.",
-      "orientation": "black"
+      "orientation": "black",
+      "objective": 1
     },
     {
       "type": "guess",
@@ -74,17 +78,19 @@
       ],
       "hint": "La dama se entrega para desviar la torre de a1.",
       "success": "¡Bien! ...Da2+ Txa2 y ...Td1#: el caballo de e3 cubre las casillas de huida.",
-      "orientation": "black"
+      "orientation": "black",
+      "objective": 1
     },
     {
       "type": "quiz",
       "text": "En la tercera vuelta del ciclo fallas un problema que en la primera resolviste bien. ¿Qué haces?",
       "options": [
-        "Lo quito del conjunto.",
-        "Empiezo el ciclo de cero.",
-        "Lo marco y lo repaso aparte: es un patrón que no se ha fijado."
+        "Lo quito del conjunto, porque ya debería saberlo.",
+        "Empiezo el ciclo de cero con todos los problemas.",
+        "Lo marco y lo repaso aparte: no se ha fijado."
       ],
       "answer": 2,
+      "objective": 2,
       "explanation": "Los fallos de las vueltas rápidas son la información más valiosa del método: señalan los patrones que aún dependen del cálculo. En la app, las tarjetas FSRS cumplen esa función.",
       "why": ["Quitarlo esconde el patrón que falla.", "Empezar de cero desperdicia lo ya fijado.", ""]
     }

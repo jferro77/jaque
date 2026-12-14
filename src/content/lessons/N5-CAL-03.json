@@ -27,43 +27,63 @@
       ],
       "hint": "Una jugada de dama que ataca algo y ofrece cambios.",
       "success": "¡Bien! De4 ataca la torre de a8 por la diagonal y ofrece el cambio de damas. Tras ...Tb8, Txb1 cxb1=T Dxb1: el peón peligroso desaparece y te quedas con dama contra torre.",
-      "failure": "De4: con tempo sobre a8; luego cambias en b1 y eliminas el peón de c2."
+      "failure": "De4: con tempo sobre a8; luego cambias en b1 y eliminas el peón de c2.",
+      "objective": 1
     },
     {
       "type": "quiz",
       "text": "Has calculado tres candidatas y las tres terminan en \"posición poco clara\". ¿Qué haces?",
       "options": [
-        "Sigo calculando más profundo hasta encontrar certeza, aunque gaste media hora.",
-        "Juego la primera que calculé.",
-        "Comparo las posiciones finales con criterios concretos (seguridad del rey, material, actividad, estructura) y elijo la que deja al rival las decisiones más difíciles."
+        "Sigo calculando hasta tener certeza, aunque gaste media hora.",
+        "Juego la primera que calculé: las tres parecen igual de buenas.",
+        "Comparo los finales (rey, material, actividad) y elijo la más incómoda para él."
       ],
       "answer": 2,
+      "objective": 0,
       "explanation": "Cuando el cálculo no decide, decide la valoración. Gastar todo el reloj buscando una certeza que no existe es un error práctico tan grave como uno táctico.",
-      "why": ["Buscar una certeza que no existe te come el reloj.", "La primera no tiene por qué ser la mejor.", ""]
+      "why": ["Buscar una certeza que no existe te come el reloj.", "La primera no tiene por qué ser la mejor: compáralas.", ""]
     },
     {
       "type": "quiz",
       "text": "Entre dos jugadas de valor parecido, una lleva a una posición forzada que conoces mal y otra mantiene la tensión con un plan claro. ¿Qué criterio práctico aplica?",
       "options": [
-        "Siempre la más pasiva.",
-        "Prefiero la que me deja un plan claro y obliga al rival a encontrar jugadas precisas.",
-        "Siempre la más forzada."
+        "La forzada: si el rival tiene que acertar, mejor para mí.",
+        "La que mantiene la tensión con un plan claro para mí.",
+        "La más pasiva, para no arriesgar nada en la posición."
       ],
       "answer": 1,
+      "objective": 1,
       "explanation": "En posiciones difíciles, lo práctico es buscar posiciones en las que tú sabes qué hacer y el rival no. No es cobardía: es gestión del riesgo.",
-      "why": ["Lo pasivo regala la iniciativa.", "", "Lo forzado que no conoces bien es un riesgo."]
+      "why": ["Lo forzado que conoces mal es un riesgo para ti, no para él.", "", "Lo pasivo regala la iniciativa al rival."]
     },
     {
       "type": "quiz",
       "text": "¿Qué es el \"método de eliminación\" en posiciones difíciles?",
       "options": [
-        "Descartar las candidatas que tienen una refutación clara y elegir entre las que sobreviven, aunque no se pueda demostrar que sean buenas.",
-        "Cambiar todas las piezas posibles.",
-        "Jugar siempre la jugada del motor."
+        "Cambiar piezas hasta que solo queden las candidatas más simples.",
+        "Descartar las candidatas refutadas y elegir entre las que quedan.",
+        "Eliminar las jugadas de ataque y quedarte con las defensivas."
+      ],
+      "answer": 1,
+      "objective": 2,
+      "explanation": "A menudo es más fácil demostrar que una jugada es mala que demostrar que otra es buena. Si solo una sobrevive, esa es la jugada.",
+      "why": ["Cambiar piezas no es descartar candidatas.", "", "No se descarta por estilo: se descarta lo que tiene refutación."]
+    },
+    {
+      "type": "quiz",
+      "fen": "8/8/p7/3r4/8/2k2R2/2rp2PP/3Q3K b - - 1 48",
+      "orientation": "black",
+      "text": "Juegas con negras y estás en jaque: tu rey tiene cuatro casillas. Aplica el método de eliminación. ¿Cuál sobrevive?",
+      "options": [
+        "…Rb2",
+        "…Rd4",
+        "…Rb4",
+        "…Rc4"
       ],
       "answer": 0,
-      "explanation": "A menudo es más fácil demostrar que una jugada es mala que demostrar que otra es buena. Si solo una sobrevive, esa es la jugada.",
-      "why": ["", "Cambiar piezas no es descartar candidatas.", "En la partida no hay motor."]
+      "objective": 2,
+      "explanation": "Solo …Rb2 sigue defendiendo la torre de c2 y el peón de d2; las otras tres casillas tienen una refutación clara. No hace falta calcularlo todo: basta con descartar lo que falla.",
+      "why": ["", "…Rd4 deja de defender la torre de c2: Dxc2 y la pierdes.", "…Rb4 permite Db1+ y después Dxc2: pierdes la torre.", "…Rc4?? permite Dxc2 mate."]
     }
   ]
 }

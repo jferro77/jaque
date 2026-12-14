@@ -35,7 +35,8 @@
       ],
       "hint": "Bloquea el centro: las negras no tendrán jugadas de peón.",
       "success": "¡Zugzwang! e5 fija los peones negros: ...e6, ...f5 y ...h5 están bloqueados. El rey negro tiene que moverse y suelta a6.",
-      "failure": "e5: después las negras solo pueden mover el rey y pierden a6."
+      "failure": "e5: después las negras solo pueden mover el rey y pierden a6.",
+      "objective": 2
     },
     {
       "type": "guess",
@@ -49,7 +50,8 @@
       "hint": "Fija el flanco de rey para quitarle tiempos de reserva al blanco.",
       "success": "¡Bien! ...g5 fija el flanco de rey y conserva tiempos de reserva para las negras. El rey blanco no puede sostener b5: tras Rd7, ...Rxb5 decide.",
       "failure": "...g5: fija los peones del flanco de rey; luego el rey blanco tiene que moverse.",
-      "orientation": "black"
+      "orientation": "black",
+      "objective": 2
     },
     {
       "type": "guess",
@@ -63,19 +65,21 @@
       "hint": "Un tiempo de peón que deja al rey blanco en zugzwang.",
       "success": "¡Exacto! ...f5 es la jugada de reserva: ahora el rey blanco tiene que retroceder y el negro entra con ...Rd2 hacia los peones blancos.",
       "failure": "...f5: cambia el turno a favor de las negras.",
-      "orientation": "black"
+      "orientation": "black",
+      "objective": 1
     },
     {
       "type": "quiz",
       "text": "¿Qué son las casillas correspondientes?",
       "options": [
-        "Las casillas del mismo color que el alfil.",
-        "Pares de casillas: si el rey atacante está en una, el defensor debe estar en la que le corresponde para aguantar.",
-        "Las casillas de coronación de cada peón."
+        "Casillas del mismo color que el alfil, donde el rey está a salvo.",
+        "Pares de casillas: si el atacante pisa una, el defensor debe pisar la otra.",
+        "Las casillas a las que llega cada peón antes que el rey rival."
       ],
       "answer": 1,
+      "objective": 0,
       "explanation": "La oposición directa es el caso en que la casilla correspondiente está justo enfrente. En posiciones con peones bloqueados, la correspondencia puede ser menos evidente y se calcula desde las casillas clave hacia atrás.",
-      "why": ["No tiene que ver con el color del alfil.", "", "No tiene que ver con la coronación."]
+      "why": ["No tiene que ver con el color del alfil.", "", "Eso se parece a la regla del cuadrado, no a las casillas correspondientes."]
     }
   ]
 }

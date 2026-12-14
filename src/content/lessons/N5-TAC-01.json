@@ -38,7 +38,8 @@
       ],
       "hint": "La columna d está libre y lleva a la séptima fila.",
       "success": "¡Exacto! Td7 ataca por segunda vez la torre clavada. Las negras la defienden con ...De8, pero Te7 golpea a la dama defensora: la dama no puede a la vez quedarse en e8 y escapar. La torre de f7 cae.",
-      "failure": "Td7: la torre llega a la séptima y suma un atacante sobre f7; después Te7 desaloja a la defensora."
+      "failure": "Td7: la torre llega a la séptima y suma un atacante sobre f7; después Te7 desaloja a la defensora.",
+      "objective": 1
     },
     {
       "type": "guess",
@@ -52,7 +53,8 @@
       "hint": "Antes de comer, un jaque que además defienda e6.",
       "success": "¡Muy bien! ...Db6+ es una intermedia con doble función: da jaque y coloca la dama en la sexta fila, defendiendo el caballo de e6. Después ...fxg6 gana la pieza sin riesgo.",
       "failure": "...Db6+ primero: la dama protege e6 desde b6 y luego ...fxg6 gana el alfil.",
-      "orientation": "black"
+      "orientation": "black",
+      "objective": 2
     },
     {
       "type": "guess",
@@ -65,19 +67,21 @@
       ],
       "hint": "El peón de e5 ataca a la vez la torre de d7 y el peón de f7.",
       "success": "¡Bien! e6 ataca la torre de d7; tras ...fxe6, Txe6 entra con tempo: ataca a la vez la dama de b6 y el alfil de g6, y las negras no pueden cubrir las dos cosas.",
-      "failure": "e6: ruptura con ataque doble. Tras ...fxe6, Txe6 golpea la dama y el alfil de g6."
+      "failure": "e6: ruptura con ataque doble. Tras ...fxe6, Txe6 golpea la dama y el alfil de g6.",
+      "objective": 0
     },
     {
       "type": "quiz",
       "text": "En las posiciones de maestros, ¿qué suele delatar que hay una combinación?",
       "options": [
-        "Una desarmonía concreta: una pieza clavada, sobrecargada o sin defensa, o el rey con pocas casillas.",
-        "Que el rival tenga más material.",
-        "Que la posición sea abierta."
+        "Que el rival tenga más material y pocas piezas en juego.",
+        "Una pieza clavada, sobrecargada o sin defensa.",
+        "Que la posición sea abierta y haya muchas capturas."
       ],
-      "answer": 0,
+      "answer": 1,
+      "objective": 1,
       "explanation": "Las combinaciones no surgen de la nada: nacen de debilidades concretas. Hacer inventario de piezas sin defensa, clavadas y del rey enemigo te dice dónde buscar.",
-      "why": ["", "Tener más material no crea combinaciones.", "Una posición abierta no basta."]
+      "why": ["Tener más material no crea combinaciones.", "", "Una posición abierta no basta: hace falta una desarmonía concreta."]
     }
   ]
 }

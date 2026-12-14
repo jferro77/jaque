@@ -20,6 +20,7 @@
         "Un peón de más."
       ],
       "answer": 2,
+      "objective": 0,
       "explanation": "El desarrollo se iguala en pocas jugadas: es una ventaja temporal que hay que usar antes de que desaparezca.",
       "why": ["Un alfil bueno es una ventaja duradera.", "Una casilla fuerte dura toda la partida.", "", "Un peón de más dura hasta el final."]
     },
@@ -27,37 +28,54 @@
       "type": "quiz",
       "text": "Tienes un peón de más y el rival tiene iniciativa. ¿Qué plan general aplica?",
       "options": [
-        "Abrir el juego para complicar.",
-        "Neutralizar la iniciativa (cambiar piezas activas, consolidar) y luego hacer valer el peón.",
-        "Devolver el peón y atacar."
+        "Abrir el juego para complicar y no dejarle respirar.",
+        "Neutralizar su iniciativa y luego hacer valer el peón.",
+        "Devolver el peón enseguida y pasar al ataque."
       ],
       "answer": 1,
+      "objective": 2,
       "explanation": "La ventaja estática (el peón) seguirá ahí mañana; la iniciativa del rival, no, si la frenas. El tiempo juega a tu favor.",
-      "why": ["Abrir el juego favorece al bando con iniciativa.", "", "Devolver el peón tira tu ventaja."]
+      "why": ["Abrir el juego favorece al bando con iniciativa.", "", "Devolver el peón tira tu ventaja sin necesidad."]
     },
     {
       "type": "quiz",
       "text": "Tienes ventaja de desarrollo y el rey rival está en el centro. ¿Qué debes hacer?",
       "options": [
-        "Abrir el juego cuanto antes, incluso a costa de un peón, antes de que el rival enroque.",
-        "Esperar y mejorar lentamente.",
-        "Cambiar damas."
+        "Esperar y mejorar las piezas, porque la ventaja no se va.",
+        "Abrir el juego enseguida, aunque cueste un peón.",
+        "Cambiar damas para quitarle defensores al rey."
       ],
-      "answer": 0,
+      "answer": 1,
+      "objective": 1,
       "explanation": "La ventaja dinámica se usa o se pierde. Abrir líneas hacia el rey central convierte la ventaja temporal en algo concreto.",
-      "why": ["", "Esperar deja que el rival enroque.", "Cambiar damas quita fuerza al ataque."]
+      "why": ["La ventaja de desarrollo se va: el rival enrocará.", "", "Cambiar damas quita fuerza a tu ataque, no a su defensa."]
     },
     {
       "type": "quiz",
       "text": "¿Qué hace un buen jugador con una ventaja dinámica que no puede mantener?",
       "options": [
-        "Esperar a que crezca sola.",
-        "Ignorarla.",
-        "Convertirla en una ventaja estática (por ejemplo, forzar una debilidad en la estructura rival)."
+        "Esperar a que crezca: el rival acabará cometiendo un error.",
+        "Convertirla en estática, por ejemplo forzando una debilidad.",
+        "Cambiar todas las piezas para que no pueda devolvérsela."
       ],
-      "answer": 2,
+      "answer": 1,
+      "objective": 0,
       "explanation": "La iniciativa que no se convierte en algo duradero se esfuma. El objetivo es transformarla en material, estructura o casillas.",
-      "why": ["Una ventaja dinámica no crece: se gasta.", "Ignorarla es dejarla escapar.", ""]
+      "why": ["Una ventaja dinámica no crece: se gasta con cada jugada.", "", "Cambiarlo todo sin más suele apagar la ventaja dinámica."]
+    },
+    {
+      "type": "quiz",
+      "fen": "r1b1kb1r/ppp2ppp/2n5/3q4/3pn3/2N2N2/PPP2PPP/R1BQR1K1 b kq - 1 8",
+      "text": "Juegan las negras. Las blancas tienen menos material, pero todas sus piezas en juego, el caballo de e4 clavado y el rey negro en el centro. ¿Qué tipo de ventaja tienen las blancas?",
+      "options": [
+        "Estática: pueden mejorar sin prisa, porque no se gasta.",
+        "Dinámica: tienen que actuar ya, antes de que el negro enroque.",
+        "Material: recuperan la pieza clavada y quedan con ventaja."
+      ],
+      "answer": 1,
+      "objective": 1,
+      "explanation": "Es una ventaja dinámica: desarrollo, clavada en la columna e y rey negro en el centro. Si las blancas no actúan ya (Cxe4, Ag5…), el negro enroca y se queda con el peón de más.",
+      "why": ["El desarrollo y el rey en el centro se pierden en cuanto el negro enroca.", "", "Tras recuperar la pieza siguen con un peón menos: su baza es el ritmo."]
     }
   ]
 }

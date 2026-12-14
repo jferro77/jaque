@@ -25,41 +25,44 @@
     },
     {
       "type": "quiz",
+      "fen": "rn1q1rk1/1bp1bppp/p3pn2/1p6/3P4/5NP1/PPQBPPBP/RN3RK1 b - - 3 10",
+      "orientation": "black",
       "text": "¿Qué casillas del negro son los blancos habituales de la presión catalana?",
       "options": [
-        "e5 y d4.",
-        "c6 y c7 (y la columna c), a lo largo de la gran diagonal y del flanco de dama.",
-        "f7 y g7."
+        "e5 y d4: el centro, donde chocan los peones.",
+        "c6 y c7, por la gran diagonal y la columna c.",
+        "f7 y g7: el enroque negro, por la columna f."
       ],
       "answer": 1,
+      "objective": 1,
       "explanation": "El alfil de g2 y la torre en c1 apuntan al flanco de dama. Si el negro no consigue jugar …c5, el peón de c7 queda retrasado.",
-      "why": ["e5 y d4 no son los objetivos de la presión.", "", "f7 y g7 están lejos de la gran diagonal blanca."],
-      "orientation": "black",
-      "fen": "rn1q1rk1/1bp1bppp/p3pn2/1p6/3P4/5NP1/PPQBPPBP/RN3RK1 b - - 3 10"
+      "why": ["El centro no es el objetivo: la presión va al flanco de dama.", "", "f7 y g7 están lejos de la gran diagonal blanca."]
     },
     {
       "type": "quiz",
       "text": "¿Cuál es la ruptura liberadora más importante del negro en la Catalana?",
       "options": [
-        "…c5, que abre la columna c y libera el juego del negro.",
-        "…g5.",
-        "…h5."
+        "…c5, que abre la columna c y libera su juego.",
+        "…a5 y …b4, ganando espacio en el flanco de dama.",
+        "…h6 y …g5, ganando espacio en el flanco de rey."
       ],
       "answer": 0,
+      "objective": 2,
       "explanation": "Con …c5 el negro desafía el centro blanco y elimina la debilidad de c7. Si el blanco consigue impedirla, mantiene una presión duradera.",
-      "why": ["", "…g5 debilita tu rey y no libera nada.", "…h5 no libera tu juego."]
+      "why": ["", "Avanzar en el flanco no libera el alfil de c8 ni frena la presión.", "…g5 debilita tu rey y no libera nada."]
     },
     {
       "type": "quiz",
       "text": "¿Por qué la Catalana se juega muchas veces sin prisa por recuperar el peón?",
       "options": [
-        "Porque el peón no tiene valor.",
-        "Porque el blanco no puede recuperarlo nunca.",
-        "Porque la presión en la diagonal y el flanco de dama dura: el peón suele volver tarde o temprano."
+        "Porque el peón vale poco en esta estructura y no importa.",
+        "Porque la presión dura y el peón suele volver tarde o temprano.",
+        "Porque si lo recupera enseguida pierde la pareja de alfiles."
       ],
-      "answer": 2,
+      "answer": 1,
+      "objective": 0,
       "explanation": "Es un ejemplo de compensación duradera: el blanco cede el peón temporalmente a cambio de actividad, y el negro debe gastar tiempo en defenderlo.",
-      "why": ["El peón tiene valor: por eso se recupera.", "Suele recuperarlo tarde o temprano.", ""]
+      "why": ["El peón vale: por eso se acaba recuperando.", "", "Recuperarlo no cuesta los alfiles: no hay prisa porque la presión dura."]
     }
   ]
 }

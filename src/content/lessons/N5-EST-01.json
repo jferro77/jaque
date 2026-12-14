@@ -28,6 +28,8 @@
     },
     {
       "type": "quiz",
+      "fen": "r4rk1/1bqnbppp/pp1ppn2/8/2PQP3/1PN2NP1/PB3PBP/R2R2K1 w - - 3 13",
+      "orientation": "black",
       "text": "¿Cuáles son las rupturas típicas de las negras en el erizo?",
       "options": [
         "…a5 y …h5.",
@@ -35,34 +37,35 @@
         "…f5 y …g5."
       ],
       "answer": 1,
+      "objective": 1,
       "explanation": "Ambas atacan el centro blanco (c4 y e4). Cuando las piezas negras están listas, una de las dos abre la posición.",
-      "why": ["…a5 y …h5 no atacan el centro blanco.", "", "…f5 y …g5 debilitan tu rey."],
-      "fen": "r4rk1/1bqnbppp/pp1ppn2/8/2PQP3/1PN2NP1/PB3PBP/R2R2K1 w - - 3 13",
-      "orientation": "black"
+      "why": ["…a5 y …h5 no atacan el centro blanco.", "", "…f5 y …g5 debilitan tu rey."]
     },
     {
       "type": "quiz",
       "text": "¿Qué debe evitar el blanco en el erizo?",
       "options": [
-        "Que las negras rompan con …d5 o …b5 en buenas condiciones; por eso refuerza c4 y e4 y vigila esas casillas.",
-        "Enrocar.",
-        "Desarrollar los alfiles."
+        "Que las negras rompan con …b5 o …d5 en buenas condiciones.",
+        "Que las negras lleven una torre a c8 frente a su dama.",
+        "Que las negras jueguen …a6 y …b6 para completar la estructura."
       ],
       "answer": 0,
+      "objective": 2,
       "explanation": "Si las rupturas quedan bloqueadas, las negras se quedan sin plan y el espacio blanco pesa. Si llegan con las piezas preparadas, las negras toman la iniciativa.",
-      "why": ["", "Enrocar es normal para el blanco.", "Desarrollar los alfiles es normal."]
+      "why": ["", "La torre en c8 es normal y no amenaza nada por sí sola.", "…a6 y …b6 forman parte del erizo: ni se pueden evitar ni hace falta."]
     },
     {
       "type": "quiz",
       "text": "¿Por qué se dice que el erizo es una defensa \"elástica\"?",
       "options": [
+        "Porque cede espacio pero no tiene debilidades y contraataca.",
         "Porque las negras atacan desde la primera jugada.",
-        "Porque los peones avanzan muy rápido.",
-        "Porque cede espacio pero no tiene debilidades, y las negras pueden contraatacar en cuanto el blanco se sobreextiende."
+        "Porque sus peones avanzan rápido en cuanto pueden."
       ],
-      "answer": 2,
+      "answer": 0,
+      "objective": 0,
       "explanation": "Como un muelle comprimido: la posición parece pasiva, pero almacena energía. El blanco que ataca sin preparación suele encontrarse con …d5 o …b5 en el peor momento.",
-      "why": ["Al contrario: el negro empieza esperando.", "Los peones negros se quedan atrás.", ""]
+      "why": ["", "Al contrario: el negro empieza esperando.", "Los peones negros se quedan atrás hasta el momento de romper."]
     }
   ]
 }

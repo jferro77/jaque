@@ -18,13 +18,14 @@
       "type": "quiz",
       "text": "¿Qué indica una prueba en la que resuelves muy rápido pero fallas a menudo?",
       "options": [
-        "Que la prueba es demasiado fácil.",
-        "Que juegas por intuición sin comprobar: debes dedicar el tiempo disponible a verificar la defensa del rival.",
-        "Que tu nivel es muy alto."
+        "Que la prueba es demasiado fácil y debes subir de nivel.",
+        "Que juegas por intuición: dedica el tiempo a comprobar.",
+        "Que calculas muy rápido y solo te falta experiencia."
       ],
       "answer": 1,
+      "objective": 1,
       "explanation": "El objetivo es el acierto dentro del tiempo. Si te sobra tiempo y fallas, usa ese tiempo para buscar la mejor respuesta del rival.",
-      "why": ["Si fallas a menudo, no es fácil para ti.", "", "Fallar a menudo no indica un nivel alto."]
+      "why": ["Si fallas a menudo, no es fácil para ti.", "", "Fallar a menudo no es falta de experiencia: es no comprobar."]
     },
     {
       "type": "guess",
@@ -40,7 +41,8 @@
         "Rxg4#"
       ],
       "hint": "Sacrifica en h7 y caza al rey con las torres.",
-      "success": "¡Mate! Dxh7+ Rxh7, Th3+ Rg6, Tg1+ Cg4 y Txg4#: el alfil de e6 y el peón de d5 controlan las casillas de huida."
+      "success": "¡Mate! Dxh7+ Rxh7, Th3+ Rg6, Tg1+ Cg4 y Txg4#: el alfil de e6 y el peón de d5 controlan las casillas de huida.",
+      "objective": 0
     },
     {
       "type": "guess",
@@ -55,7 +57,8 @@
       ],
       "hint": "Un sacrificio con jaque que atrae al rey a la gran diagonal.",
       "success": "¡Bien! Txf6+ Rxf6 y Dc3+: dos jaques seguidos en los que la dama negra no puede moverse. Tras ...Rf7, Txh3: has ganado la dama y además el peón de f6, con el rey negro al descubierto.",
-      "failure": "Txf6+ primero: con jaques, la dama de h3 no se escapa."
+      "failure": "Txf6+ primero: con jaques, la dama de h3 no se escapa.",
+      "objective": 0
     },
     {
       "type": "guess",
@@ -71,7 +74,8 @@
       "hint": "El alfil se entrega en f2 para sacar al rey.",
       "success": "¡Correcto! ...Axf2+ Rxf2 Dh4+ y, tras Re2, ...Axe4: el rey blanco está en el centro y las amenazas no terminan.",
       "failure": "...Axf2+ Rxf2 Dh4+: atracción y jaque; luego el alfil de c6 entra en e4.",
-      "orientation": "black"
+      "orientation": "black",
+      "objective": 0
     },
     {
       "type": "guess",
@@ -86,7 +90,8 @@
       ],
       "hint": "Sacrificio en f7 y jaque a la descubierta.",
       "success": "¡Bien! Txf7 Rxf7 y Ag6+: el jaque descubre la torre de d1 sobre d7. Tras ...Rg8, Txd7 recupera el material con ataque.",
-      "failure": "Txf7 Rxf7 Ag6+: el alfil da jaque y la torre de d1 queda apuntando a d7."
+      "failure": "Txf7 Rxf7 Ag6+: el alfil da jaque y la torre de d1 queda apuntando a d7.",
+      "objective": 0
     }
   ]
 }

@@ -43,7 +43,8 @@
       ],
       "hint": "Primero un jaque que acerque la dama a f7.",
       "success": "¡Mate en cinco! Dd5+ y Df7 ofrecen la dama en f7: si la torre la come, se abre la octava. El jaque desesperado ...Dg1+ no cambia nada: tras Rxg1 Txf7, Te8+ y Txf8#.",
-      "failure": "Dd5+ Rh8 Df7: la dama ataca f8 y se ofrece; la torre negra no puede a la vez comerla y defender la octava."
+      "failure": "Dd5+ Rh8 Df7: la dama ataca f8 y se ofrece; la torre negra no puede a la vez comerla y defender la octava.",
+      "objective": 0
     },
     {
       "type": "guess",
@@ -63,7 +64,8 @@
       "hint": "La torre se sacrifica para atraer al rey a h1.",
       "success": "¡Excelente! ...Te1+ y ...Th1+ atraen al rey a la esquina; ...Dxd5+ entra con jaque en la gran diagonal y, apoyada por el peón de h3, la dama da mate en g2.",
       "failure": "...Te1+ Rh2 Th1+: sacrificio de atracción. Luego la dama entra por la diagonal d5–h1.",
-      "orientation": "black"
+      "orientation": "black",
+      "objective": 1
     },
     {
       "type": "guess",
@@ -82,19 +84,21 @@
       ],
       "hint": "El caballo da jaque y quita casillas; luego la torre se entrega en h7.",
       "success": "¡Mate de Anastasia! Ce7+ encierra al rey en h8; Txh7+ lo saca a h7 y la dama sigue por la columna h. Las interposiciones solo retrasan el mate.",
-      "failure": "Ce7+ Rh8 Txh7+: el caballo de e7 controla g8 y g6, y la dama llega por h1."
+      "failure": "Ce7+ Rh8 Txh7+: el caballo de e7 controla g8 y g6, y la dama llega por h1.",
+      "objective": 1
     },
     {
       "type": "quiz",
       "text": "Calculas un mate largo y en la cuarta jugada el rival tiene un jaque. ¿Qué haces?",
       "options": [
         "Lo ignoro: si es mate, sus jaques no importan.",
-        "Abandono la idea: un jaque siempre la refuta.",
-        "Lo incluyo en el cálculo: los jaques del rival son jugadas forzadas para él y pueden romper la secuencia."
+        "Lo incluyo: sus jaques pueden romper la secuencia.",
+        "Abandono la idea: un jaque siempre la refuta."
       ],
-      "answer": 2,
+      "answer": 1,
+      "objective": 2,
       "explanation": "En las líneas largas, los jaques \"desesperados\" del defensor son la fuente de errores más común. A veces no cambian nada (como ...Dg1+ en el primer ejercicio) y a veces lo arruinan todo: hay que verlos.",
-      "why": ["Si el jaque rompe la secuencia, ya no es mate.", "No siempre la refuta: hay que mirarlo.", ""]
+      "why": ["Si el jaque rompe la secuencia, ya no es mate.", "", "No siempre la refuta: hay que mirarlo."]
     }
   ]
 }

@@ -24,7 +24,8 @@
       ],
       "hint": "Una interposición en la tercera fila.",
       "success": "¡Imaginativo! Ag3 tapa la tercera fila: protege tu rey y corta la defensa de la torre de d3. Tras ...Rg8, Dxd3 gana la torre.",
-      "failure": "Ag3: el alfil se interpone entre la dama de h3 y la torre de d3."
+      "failure": "Ag3: el alfil se interpone entre la dama de h3 y la torre de d3.",
+      "objective": 0
     },
     {
       "type": "guess",
@@ -39,7 +40,8 @@
       ],
       "hint": "Las torres trabajan mejor en filas contiguas.",
       "success": "¡Bien! Ta7 (sin jaque) prepara la red: amenaza jaques en la sexta y la séptima. Tras ...g4, T2a6+ obliga a la dama a entregarse en a6.",
-      "failure": "Ta7: una jugada tranquila que coordina las torres."
+      "failure": "Ta7: una jugada tranquila que coordina las torres.",
+      "objective": 0
     },
     {
       "type": "guess",
@@ -52,19 +54,21 @@
       ],
       "hint": "Dos torres en la columna g; no hace falta dar jaque ahora.",
       "success": "¡Muy bien! Thg7 (jugada tranquila) amenaza T2g6#. Contra eso no hay defensa: el peón de d2 llega tarde.",
-      "failure": "Thg7: la amenaza de mate es más rápida que la coronación."
+      "failure": "Thg7: la amenaza de mate es más rápida que la coronación.",
+      "objective": 2
     },
     {
       "type": "quiz",
       "text": "¿Qué tipo de jugada se pasa por alto con más frecuencia al calcular?",
       "options": [
-        "Los jaques.",
-        "Las capturas.",
-        "Las jugadas tranquilas y los retrocesos, sobre todo en medio de un ataque."
+        "Los jaques, porque el rival puede responder de muchas formas.",
+        "Las capturas que devuelven material ya ganado.",
+        "Las jugadas tranquilas y los retrocesos en pleno ataque."
       ],
       "answer": 2,
+      "objective": 0,
       "explanation": "Jaques y capturas saltan a la vista. Una jugada de retroceso o una interposición sin jaque no \"parece\" ataque, y por eso queda fuera de la lista de candidatas.",
-      "why": ["Los jaques saltan a la vista.", "Las capturas saltan a la vista.", ""]
+      "why": ["Los jaques saltan a la vista: casi nadie los olvida.", "Las capturas se ven enseguida, aunque devuelvan material.", ""]
     }
   ]
 }

@@ -22,17 +22,18 @@
     },
     {
       "type": "quiz",
+      "fen": "r1b2rk1/2q1bppp/p2p1n2/npp1p3/3PP3/2P2N1P/PPBN1PP1/R1BQR1K1 b - - 2 12",
+      "orientation": "black",
       "text": "¿Por qué el blanco tarda tantas jugadas en llevar el caballo de b1 a g3?",
       "options": [
-        "Porque en posiciones cerradas el tiempo importa menos que la colocación óptima de las piezas.",
-        "Porque no hay otras jugadas legales.",
-        "Porque el caballo está atacado."
+        "Porque el caballo está atacado y tiene que huir.",
+        "Porque con el centro cerrado, el tiempo importa menos.",
+        "Porque así puede cambiar damas por la columna d."
       ],
-      "answer": 0,
+      "answer": 1,
+      "objective": 0,
       "explanation": "Con el centro cerrado, ningún bando puede castigar unas pocas jugadas lentas. Lo que cuenta es dónde acaban las piezas.",
-      "why": ["", "Hay muchas jugadas legales: se elige esta.", "Nadie ataca el caballo: es una maniobra elegida."],
-      "orientation": "black",
-      "fen": "r1b2rk1/2q1bppp/p2p1n2/npp1p3/3PP3/2P2N1P/PPBN1PP1/R1BQR1K1 b - - 2 12"
+      "why": ["Nadie ataca el caballo: es una maniobra elegida.", "", "La maniobra no tiene que ver con cambiar damas."]
     },
     {
       "type": "demo",
@@ -68,28 +69,30 @@
     },
     {
       "type": "quiz",
+      "fen": "r1bq1rk1/2p2ppp/p2b4/1p6/6n1/1BP4P/PP1P1PP1/RNBQR1K1 w - - 1 14",
       "text": "En esta posición Capablanca jugó Df3, defendiendo f2 y desarrollando. ¿Qué idea defensiva muestra?",
       "options": [
-        "Llevar el rey al flanco de dama.",
-        "Proteger los puntos atacados con piezas activas que, además, contraatacan.",
-        "Devolver todo el material cuanto antes."
+        "Proteger lo atacado con piezas que además contraatacan.",
+        "Devolver el material enseguida para frenar el ataque.",
+        "Llevar el rey al flanco de dama, lejos del ataque."
       ],
-      "answer": 1,
+      "answer": 0,
+      "objective": 2,
       "explanation": "Df3 cubre f2 y ataca la torre de a8 por la gran diagonal. El motor la considera una de las mejores jugadas. Defender con jugadas útiles, no solo pasivas, es la clave frente a la iniciativa.",
-      "why": ["Df3 no tiene que ver con el rey.", "", "Df3 defiende sin devolver nada."],
-      "fen": "r1bq1rk1/2p2ppp/p2b4/1p6/6n1/1BP4P/PP1P1PP1/RNBQR1K1 w - - 1 14"
+      "why": ["", "Df3 defiende sin devolver nada.", "Df3 no tiene que ver con el rey."]
     },
     {
       "type": "quiz",
       "text": "¿Qué compensación busca el negro en el Ataque Marshall por el peón entregado?",
       "options": [
-        "Desarrollo rápido y ataque contra el enroque blanco, mientras el flanco de dama blanco sigue sin desarrollar.",
-        "Un final con mejor estructura.",
-        "Ganar la dama blanca a la fuerza."
+        "Desarrollo rápido y ataque contra el enroque blanco.",
+        "Un final con mejor estructura de peones.",
+        "Ganar la dama blanca a la fuerza en la apertura."
       ],
       "answer": 0,
+      "objective": 1,
       "explanation": "Es compensación dinámica: si el blanco consolida, el peón de más acaba contando. Por eso el blanco suele devolver algo de material para terminar el desarrollo.",
-      "why": ["", "El negro busca ataque, no un final.", "No gana la dama a la fuerza."]
+      "why": ["", "El negro busca ataque, no un final.", "No gana la dama a la fuerza: busca un ataque largo."]
     }
   ]
 }

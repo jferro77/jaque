@@ -27,7 +27,8 @@
       ],
       "hint": "Coloca el rey delante del peón.",
       "success": "¡Bien! Rg1 y Rh1: el rey bloquea el peón de h. La torre negra queda atada a su defensa y tus peones del flanco de dama avanzan.",
-      "failure": "Rg1: el rey frena el peón y la torre negra queda pasiva."
+      "failure": "Rg1: el rey frena el peón y la torre negra queda pasiva.",
+      "objective": 0
     },
     {
       "type": "guess",
@@ -41,31 +42,34 @@
       "hint": "Un segundo peón pasado obliga al caballo a hacer dos cosas.",
       "success": "¡Muy bien! ...a4 y, tras Cc1+, ...Rb2: el caballo no puede frenar los dos peones.",
       "failure": "...a4: con un segundo pasado, la defensa blanca se rompe.",
-      "orientation": "black"
+      "orientation": "black",
+      "objective": 1
     },
     {
       "type": "quiz",
       "text": "Estás peor en un final de torres. ¿Qué cambios te convienen normalmente?",
       "options": [
-        "Cambiar peones, porque con pocos peones los finales de torres tienden a tablas.",
-        "Cambiar torres, para llegar a un final de peones.",
-        "Ninguno."
+        "Cambiar peones: con pocos peones tienden a tablas.",
+        "Cambiar torres para llegar a un final de peones.",
+        "Ninguno: con más material hay más opciones."
       ],
       "answer": 0,
+      "objective": 0,
       "explanation": "El defensor quiere reducir el material del atacante. En finales de torres, cada peón cambiado acerca las tablas.",
-      "why": ["", "Un final de peones con desventaja suele perderse.", "Algunos cambios te ayudan."]
+      "why": ["", "Un final de peones con desventaja suele perderse.", "Algunos cambios sí acercan las tablas."]
     },
     {
       "type": "quiz",
       "text": "Tu posición es pasiva y el rival mejora sin prisa. ¿Qué idea práctica tiene sentido?",
       "options": [
-        "Esperar sin hacer nada.",
-        "Rendirse.",
-        "Buscar una ruptura o un sacrificio que complique la partida antes de que el rival complete su plan."
+        "Esperar sin cambiar nada: quizá el rival se equivoque.",
+        "Ofrecer tablas cada pocas jugadas para cansarle.",
+        "Buscar una ruptura o un sacrificio que complique."
       ],
       "answer": 2,
+      "objective": 1,
       "explanation": "Cuando la defensa pasiva acabaría perdiendo, la mejor oportunidad práctica es la complicación: obligar al rival a calcular y tomar decisiones.",
-      "why": ["Esperar deja al rival completar su plan.", "Rendirse quita cualquier opción de salvar la partida.", ""]
+      "why": ["Esperar deja al rival completar su plan con calma.", "Ofrecer tablas no cambia la posición.", ""]
     }
   ]
 }

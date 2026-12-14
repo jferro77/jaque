@@ -37,7 +37,8 @@
       "success": "¡Correcto! ...Txc3: tras bxc3 (o Dxc3), el rey blanco queda con peones doblados y la diagonal del alfil de g7 se abre. El motor lo valora tan bien como las jugadas tranquilas.",
       "failure": "...Txc3: el sacrificio de calidad típico de la Siciliana.",
       "orientation": "black",
-      "exact": true
+      "exact": true,
+      "objective": 1
     },
     {
       "type": "demo",
@@ -59,6 +60,21 @@
     },
     {
       "type": "quiz",
+      "fen": "5rk1/pp1bppbp/3p1np1/8/3NP1PP/2P1BP2/P1P5/1K1R3R b - - 0 17",
+      "orientation": "black",
+      "text": "Así queda tras los cambios. Las negras tienen una calidad menos. ¿Qué tienen a cambio?",
+      "options": [
+        "Peones blancos rotos (c doblados, a2 aislado) y el rey de b1 sin cobijo.",
+        "Un ataque de mate inmediato contra el rey blanco de b1.",
+        "Ventaja de material: han ganado dos peones por la calidad."
+      ],
+      "answer": 0,
+      "objective": 0,
+      "explanation": "La compensación es de estructura: peones doblados y aislados, el rey blanco sin peones delante y presión sobre e4. El motor aún prefiere a las blancas, pero su posición es mucho más difícil de jugar.",
+      "why": ["", "No hay mate a la vista: la compensación es a largo plazo.", "No han ganado peones: la compensación no es material."]
+    },
+    {
+      "type": "quiz",
       "text": "¿Cuál de estas NO es una compensación típica por la calidad?",
       "options": [
         "Un peón de más y el control de las casillas de un color.",
@@ -67,6 +83,7 @@
         "Un caballo inexpugnable en una casilla central."
       ],
       "answer": 1,
+      "objective": 0,
       "explanation": "Una torre activa en una columna abierta es justo lo que el sacrificio de calidad quiere evitar: funciona en posiciones cerradas, donde las torres tienen poca actividad.",
       "why": ["Un peón y casillas de un color sí compensan.", "", "Un enroque rival roto sí compensa.", "Un caballo inexpugnable sí compensa."]
     }

@@ -26,7 +26,8 @@
       "hint": "Cambia en b4 y avanza el peón de a.",
       "success": "¡Bien! ...cxb4+ axb4 y ...a4: el peón de a queda pasado y lejano. El rey blanco tendrá que ir a por él y el negro entrará en el centro.",
       "failure": "...cxb4+ y ...a4: un peón pasado lejano es la ventaja más fácil de convertir en finales de peones.",
-      "orientation": "black"
+      "orientation": "black",
+      "objective": 0
     },
     {
       "type": "guess",
@@ -41,31 +42,34 @@
       ],
       "hint": "El caballo ataca a la vez la dama y amenaza mate.",
       "success": "¡Exacto! Ce8 amenaza Dg7#. Las negras eliminan tu dama con ...Txf6, pero Cxf6+ es una horquilla al rey y a la dama: tras Cxd7 has ganado una torre limpia.",
-      "failure": "Ce8: amenaza mate en g7; las negras tienen que entregar la dama."
+      "failure": "Ce8: amenaza mate en g7; las negras tienen que entregar la dama.",
+      "objective": 1
     },
     {
       "type": "quiz",
       "text": "Tienes un ataque que ya no puede dar mate, pero el rival ha debilitado sus peones. ¿Qué haces?",
       "options": [
-        "Seguir atacando aunque no haya mate.",
-        "Retirar todas las piezas.",
-        "Cambiar las piezas de ataque por un final en el que sus peones débiles caigan."
+        "Seguir atacando: tarde o temprano aparecerá un mate.",
+        "Retirar las piezas y reorganizarlas para otro ataque.",
+        "Cambiar las piezas de ataque y ganar sus peones débiles."
       ],
       "answer": 2,
+      "objective": 2,
       "explanation": "Es la transformación típica: iniciativa → debilidades → final favorable. La ventaja cambia de forma, pero no desaparece.",
-      "why": ["Seguir atacando sin mate da tiempo al rival.", "Retirarlo todo tira lo que has conseguido.", ""]
+      "why": ["Seguir atacando sin mate da tiempo al rival para consolidar.", "Retirarlo todo tira lo que has conseguido.", ""]
     },
     {
       "type": "quiz",
       "text": "¿Por qué transformar una ventaja en otra \"más pequeña\" puede ser lo correcto?",
       "options": [
-        "Nunca es correcto.",
-        "Porque una ventaja más pequeña pero fácil de ganar es más valiosa que una grande que el rival puede neutralizar.",
-        "Porque las ventajas pequeñas son más divertidas."
+        "Nunca es correcto: una ventaja grande siempre vale más que una pequeña.",
+        "Porque una ventaja fácil de ganar vale más que una que se puede neutralizar.",
+        "Porque así el rival no ve venir el plan y se confía."
       ],
       "answer": 1,
+      "objective": 0,
       "explanation": "Un final con un peón sano de más suele ganarse solo; una iniciativa grande puede esfumarse. Lo que cuenta es el resultado final.",
-      "why": ["A veces es lo correcto.", "", "No se trata de diversión: se trata de ganar."]
+      "why": ["A veces la grande no se puede mantener y la pequeña sí se gana.", "", "No es un truco psicológico: es cuestión de qué ventaja se puede ganar."]
     }
   ]
 }

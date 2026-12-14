@@ -29,7 +29,8 @@
       ],
       "hint": "Jaques con el alfil que abren la columna g para tu dama.",
       "success": "¡Muy bien calculado! Ag7+ da jaque y Af6+ es jaque a la descubierta de la dama de g3. ...Dg6 es obligada y Tg7+ seguido de Txg6+ gana la dama.",
-      "failure": "Ag7+ Rg8 Af6+: el alfil se aparta y la dama de g3 da jaque por la columna g."
+      "failure": "Ag7+ Rg8 Af6+: el alfil se aparta y la dama de g3 da jaque por la columna g.",
+      "objective": 0
     },
     {
       "type": "guess",
@@ -44,7 +45,8 @@
       ],
       "hint": "El rey blanco debe quitarle al caballo las casillas desde las que frenaría el peón.",
       "success": "¡Exacto! Rf6 controla e6, e7 y f7: el caballo no puede acercarse. Tras ...Cb7, h5 y ...Cc5, h6: el peón corre sin que el caballo llegue.",
-      "failure": "Rf6: el rey corta las casillas del caballo; después el peón avanza solo."
+      "failure": "Rf6: el rey corta las casillas del caballo; después el peón avanza solo.",
+      "objective": 1
     },
     {
       "type": "guess",
@@ -60,19 +62,21 @@
       "hint": "Primero lleva al rey a h2; luego el caballo se entrega.",
       "success": "¡Bien! ...Dd1+ Rh2 y ...Cf3+: el caballo se entrega para atraer a la dama blanca. Tras Dxf3, la casilla f4 queda libre y ...Ae5+ da jaque por la diagonal e5–h2; después, ...Dxf3 se lleva la dama.",
       "failure": "...Dd1+ Rh2 Cf3+: el caballo deja libre e5 y atrae a la dama blanca a f3, donde la ataca tu dama.",
-      "orientation": "black"
+      "orientation": "black",
+      "objective": 2
     },
     {
       "type": "quiz",
       "text": "¿Cuál es un buen ejercicio para entrenar la visualización?",
       "options": [
-        "Jugar partidas de un minuto.",
-        "Mirar muchas posiciones sin pensar.",
-        "Leer una partida comentada sin tablero durante varias jugadas y luego comprobar la posición."
+        "Jugar muchas partidas de un minuto para ganar velocidad.",
+        "Leer una partida comentada sin tablero y luego comprobarla.",
+        "Repasar muchas posiciones deprisa, sin pararse a pensar."
       ],
-      "answer": 2,
+      "answer": 1,
+      "objective": 0,
       "explanation": "Seguir partidas \"de memoria\" obliga a mantener la imagen del tablero. Empieza con pocas jugadas y aumenta poco a poco.",
-      "why": ["Un minuto no deja tiempo para visualizar.", "Mirar sin pensar no entrena nada.", ""]
+      "why": ["Un minuto no deja tiempo para visualizar nada.", "", "Mirar sin pensar no entrena la visualización."]
     }
   ]
 }

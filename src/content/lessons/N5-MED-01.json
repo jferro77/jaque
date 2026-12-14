@@ -34,7 +34,8 @@
       "hint": "El peón de g ataca al caballo de f6.",
       "success": "¡Bien! g5 expulsa al caballo de f6: pierde el control de d5 y de h7, y el ataque blanco gana tiempo.",
       "failure": "g5: en la carrera, cada jugada debe ganar tiempo.",
-      "exact": true
+      "exact": true,
+      "objective": 2
     },
     {
       "type": "guess",
@@ -46,19 +47,21 @@
       "hint": "Prepara h4–h5 para abrir la columna h.",
       "success": "¡Correcto! g4 apoya h4–h5 y amenaza g5 para echar al caballo de f6. En el Dragón, abrir la columna h contra el rey de g8 es el plan clave.",
       "failure": "g4: la avalancha de peones contra el enroque es la idea principal.",
-      "exact": true
+      "exact": true,
+      "objective": 0
     },
     {
       "type": "quiz",
       "text": "En una carrera de ataques con enroques opuestos, ¿cuándo conviene una jugada defensiva?",
       "options": [
-        "Nunca.",
-        "Solo cuando es imprescindible para no recibir mate antes que el rival; si no, cada tiempo va al ataque.",
-        "Siempre, por si acaso."
+        "Nunca: en una carrera cada tiempo debe ir al ataque.",
+        "Solo si es imprescindible para no recibir mate antes.",
+        "Siempre que el rival amenace algo, por si acaso."
       ],
       "answer": 1,
+      "objective": 1,
       "explanation": "Una jugada defensiva innecesaria regala un tiempo al rival. Cuenta: ¿quién llega antes? Si es el rival, defiende; si eres tú, ataca.",
-      "why": ["A veces hace falta para no recibir mate.", "", "Defender por si acaso regala tiempos."]
+      "why": ["A veces hace falta para no recibir mate primero.", "", "Defender por si acaso regala tiempos al rival."]
     }
   ]
 }

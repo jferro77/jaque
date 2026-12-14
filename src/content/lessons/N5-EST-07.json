@@ -14,11 +14,12 @@
       "type": "quiz",
       "text": "Tienes un peón de más. ¿Qué cambios te convienen?",
       "options": [
-        "Cambiar peones, no piezas.",
-        "Ningún cambio.",
-        "Cambiar piezas, no peones: cuanto menos material, más pesa el peón extra."
+        "Cambiar peones: así el peón de más queda más solo.",
+        "Ninguno: con todo el material es más fácil ganar.",
+        "Cambiar piezas, no peones: con poco material pesa más."
       ],
       "answer": 2,
+      "objective": 2,
       "explanation": "Con menos piezas, el rival tiene menos contrajuego. En cambio, cada cambio de peones acerca al defensor a las tablas.",
       "why": ["Cambiar peones acerca al rival a las tablas.", "Sin cambios el rival conserva su contrajuego.", ""]
     },
@@ -26,37 +27,55 @@
       "type": "quiz",
       "text": "Tu alfil está bloqueado detrás de tus peones y el caballo rival domina una casilla central. ¿Qué cambio buscas?",
       "options": [
-        "Cambiar damas.",
+        "Cambiar damas para reducir su presión.",
         "Cambiar mi alfil malo por su caballo fuerte.",
-        "Cambiar mi mejor pieza."
+        "Cambiar torres por la columna abierta."
       ],
       "answer": 1,
+      "objective": 0,
       "explanation": "Es la regla básica: deshazte de tu peor pieza y elimina la mejor del rival.",
-      "why": ["Cambiar damas no arregla tu alfil malo.", "", "Cambiar tu mejor pieza te debilita."]
+      "why": ["Cambiar damas no arregla tu alfil malo.", "", "Cambiar torres no toca el problema: alfil malo y caballo fuerte."]
     },
     {
       "type": "quiz",
       "text": "El rival tiene un peón débil en d5 que solo defiende su caballo de f6. ¿Qué cambio te conviene?",
       "options": [
-        "Cambiar el caballo de f6 (por ejemplo con un alfil): el peón queda sin defensor.",
-        "Cambiar damas.",
-        "Cambiar torres."
+        "Cambiar damas, para que no pueda defenderlo con ella.",
+        "Cambiar su caballo de f6: d5 se queda sin defensor.",
+        "Cambiar torres, para entrar luego con el rey."
       ],
-      "answer": 0,
+      "answer": 1,
+      "objective": 1,
       "explanation": "Cambiar a los defensores de las debilidades rivales es la forma más directa de atacarlas.",
-      "why": ["", "Cambiar damas no deja d5 sin defensa.", "Cambiar torres no deja d5 sin defensa."]
+      "why": ["La dama no defiende d5: lo defiende el caballo.", "", "Cambiar torres no deja d5 sin defensa."]
     },
     {
       "type": "quiz",
       "text": "Estás atacando al rey rival y te ofrecen cambiar damas. Normalmente…",
       "options": [
-        "…lo acepto siempre.",
-        "…cambio también todas las torres.",
-        "…lo evito, porque la dama es la pieza clave del ataque."
+        "…lo acepto: con menos piezas su rey estará más débil.",
+        "…lo evito: la dama es la pieza clave del ataque.",
+        "…lo acepto y luego cambio también las torres."
       ],
-      "answer": 2,
+      "answer": 1,
+      "objective": 2,
       "explanation": "El defensor quiere cambiar piezas para aliviar la presión; el atacante, conservarlas. Solo se acepta si el final resultante es claramente mejor.",
-      "why": ["Al aceptarlo pierdes tu mejor atacante.", "Cambiar más piezas reduce aún más tu ataque.", ""]
+      "why": ["Al cambiar damas pierdes tu mejor atacante.", "", "Cambiar más piezas reduce aún más tu ataque."]
+    },
+    {
+      "type": "quiz",
+      "fen": "8/4kp2/R2r2pp/7P/6P1/4KP2/8/8 w - - 1 44",
+      "text": "Juegas con blancas: tres peones contra tres y te ofrecen cambiar torres. ¿Qué haces?",
+      "options": [
+        "Txd6: el final de peones se gana con g5.",
+        "Ta7+: con torres, el que ataca tiene más opciones.",
+        "Ta8: evitar el cambio y esperar.",
+        "Re4: acercar el rey al centro."
+      ],
+      "answer": 0,
+      "objective": 2,
+      "explanation": "Txd6 Rxd6 g5 rompe la estructura negra y el blanco crea un peón pasado. Con material igualado, el cambio es bueno porque el final de peones es ganador: calcúlalo antes de decidir.",
+      "why": ["", "Ta7+ deja escapar la ventaja: con torres, el negro aguanta.", "Ta8 evita el cambio que ganaba: la posición queda igualada.", "Re4?? deja tu torre de a6 atacada: …Txa6 y la pierdes."]
     }
   ]
 }

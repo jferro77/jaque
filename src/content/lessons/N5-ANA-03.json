@@ -14,35 +14,38 @@
       "type": "quiz",
       "text": "¿Desde qué punto conviene rejugar una partida ganada que perdiste?",
       "options": [
-        "Desde la posición en que la ventaja era clara, antes del primer error grave.",
-        "Desde la posición inicial.",
-        "Desde la posición final."
+        "Desde la posición inicial, para repetir toda la partida.",
+        "Desde donde la ventaja era clara, antes del error grave.",
+        "Desde la jugada en la que el rival te igualó."
       ],
-      "answer": 0,
+      "answer": 1,
+      "objective": 1,
       "explanation": "Lo que se entrena es la conversión: empezar desde la posición ganada aísla esa habilidad.",
-      "why": ["", "Desde el principio entrenas la apertura, no la conversión.", "Desde el final ya no queda nada que convertir."]
+      "why": ["Desde el principio entrenas la apertura, no la conversión.", "", "Ahí la ventaja ya se ha perdido: no queda nada que convertir."]
     },
     {
       "type": "quiz",
       "text": "Al rejugar varias de estas posiciones, siempre fallas por permitir un contraataque. ¿Qué conclusión sacas?",
       "options": [
-        "Que el motor juega mejor.",
-        "Que esas posiciones no eran ganadas.",
-        "Que debes revisar las amenazas del rival antes de cada jugada en posiciones ganadas (profilaxis)."
+        "Que esas posiciones no eran ganadas y el motor exageraba.",
+        "Que antes de cada jugada debes mirar las amenazas del rival.",
+        "Que debes cambiar de apertura para llegar a otras posiciones."
       ],
-      "answer": 2,
+      "answer": 1,
+      "objective": 2,
       "explanation": "Clasificar los errores convierte casos sueltos en un patrón entrenable.",
-      "why": ["El motor juega mejor siempre: eso no te dice qué corregir.", "Eran ganadas: el patrón está en tus fallos.", ""]
+      "why": ["Eran ganadas: el patrón está en tus fallos, no en la evaluación.", "", "El problema aparece al convertir, sea cual sea la apertura."]
     },
     {
       "type": "quiz",
       "text": "¿Qué tipo de error es más común al convertir una ventaja?",
       "options": [
-        "Cambiar piezas cuando se tiene ventaja.",
+        "Cambiar piezas cuando se tiene ventaja material.",
         "Relajarse o precipitarse y dejar contrajuego al rival.",
-        "Jugar demasiado despacio con mucho tiempo en el reloj."
+        "Jugar demasiado despacio teniendo mucho tiempo en el reloj."
       ],
       "answer": 1,
+      "objective": 2,
       "explanation": "La psicología pesa: tras conseguir una ventaja es fácil bajar la guardia o querer terminar rápido. La técnica de conversión consiste en evitar ambas cosas.",
       "why": ["Cambiar piezas con ventaja suele ser bueno.", "", "Con mucho tiempo, ir despacio no es el problema habitual."]
     },
@@ -50,13 +53,29 @@
       "type": "quiz",
       "text": "¿Cuándo das por \"superada\" una posición de este tipo?",
       "options": [
-        "Cuando la conviertes contra el motor (con habilidad ajustada) varias veces sin errores graves.",
-        "La primera vez que la ves.",
-        "Cuando la has leído."
+        "Cuando la has visto una vez y entiendes la idea.",
+        "Cuando la conviertes contra el motor varias veces seguidas.",
+        "Cuando has leído el análisis del motor de esa partida."
+      ],
+      "answer": 1,
+      "objective": 1,
+      "explanation": "Como en los ciclos de táctica, la repetición fija la técnica.",
+      "why": ["Entender la idea una vez no fija la técnica.", "", "Leer el análisis no es lo mismo que saber jugarla."]
+    },
+    {
+      "type": "quiz",
+      "fen": "8/3R4/kppN4/8/P1KP1r2/8/8/6b1 w - - 0 44",
+      "text": "Tenías esta posición ganada con blancas y acabaste en tablas. La rejuegas contra el motor. ¿Qué jugada convierte la ventaja?",
+      "options": [
+        "Cb5: defiende d4 y amenaza Ta7 mate.",
+        "Rb4: acerca el rey a los peones negros.",
+        "Cc8: ataca el peón de b6.",
+        "Td8: lleva la torre a la octava fila."
       ],
       "answer": 0,
-      "explanation": "Como en los ciclos de táctica, la repetición fija la técnica.",
-      "why": ["", "Verla una vez no fija la técnica.", "Leerla no es lo mismo que saber jugarla."]
+      "objective": 1,
+      "explanation": "Cb5 defiende d4 y amenaza Ta7 mate. El negro tiene que entregar la torre (…Txd4+ Cxd4) y el final queda ganado. Rejugar la posición hasta encontrar esto sin ayuda es el entrenamiento.",
+      "why": ["", "…Txd4 gana un peón y la ventaja pasa al negro.", "…b5 abre tu rey y la ventaja desaparece.", "…Txd4+ gana un peón con jaque y la posición se iguala."]
     }
   ]
 }

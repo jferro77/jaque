@@ -14,11 +14,12 @@
       "type": "quiz",
       "text": "¿Qué posición merece una tarjeta en tu base?",
       "options": [
-        "Las posiciones en las que todo salió bien.",
-        "Una en la que tomaste una decisión importante equivocada (o dudaste mucho) y cuya idea se puede reutilizar.",
-        "Cualquier posición de la apertura."
+        "Una en la que todo salió bien y ganaste con facilidad.",
+        "Una decisión importante que fallaste y cuya idea se repite.",
+        "Cualquier posición de la apertura que juegas a menudo."
       ],
       "answer": 1,
+      "objective": 0,
       "explanation": "La base debe ser pequeña y útil: posiciones que enseñan un patrón o un criterio que volverá a aparecer.",
       "why": ["Si todo salió bien, hay poco que aprender ahí.", "", "La apertura sin más no enseña un criterio reutilizable."]
     },
@@ -26,37 +27,55 @@
       "type": "quiz",
       "text": "¿Cómo se formula bien una tarjeta de posición crítica?",
       "options": [
-        "Con la posición y una pregunta concreta (\"¿cuál es el plan?\", \"¿cambio damas?\") y la respuesta explicada.",
-        "Solo con la jugada correcta, sin explicación.",
-        "Con toda la partida completa."
+        "Solo con la jugada correcta, para responder deprisa.",
+        "La posición, una pregunta concreta y la respuesta explicada.",
+        "Con la partida completa, para recordar el contexto."
+      ],
+      "answer": 1,
+      "objective": 1,
+      "explanation": "Una pregunta clara hace que el repaso entrene la decisión, no solo la memoria de una jugada.",
+      "why": ["Sin explicación, memorizas la jugada pero no la idea.", "", "La partida entera no se repasa en una tarjeta."]
+    },
+    {
+      "type": "quiz",
+      "fen": "5k2/1p6/p5P1/2p5/2P1pQ2/6P1/P6K/5q2 b - - 1 34",
+      "orientation": "black",
+      "text": "En esta posición dudaste mucho con negras y acabaste perdiendo. ¿Qué pregunta escribes en su tarjeta?",
+      "options": [
+        "¿Cambio damas? Calcula el final de peones.",
+        "¿Cuál es la evaluación exacta del motor?",
+        "¿Qué apertura jugué para llegar aquí?"
       ],
       "answer": 0,
-      "explanation": "Una pregunta clara hace que el repaso entrene la decisión, no solo la memoria de una jugada.",
-      "why": ["", "Sin explicación, memorizas la jugada pero no la idea.", "La partida entera no se repasa en una tarjeta."]
+      "objective": 1,
+      "explanation": "La tarjeta pregunta por la decisión clave: …Dxf4 gxf4 lleva a un final de peones ganado, porque …b5 crea un peón pasado. Esa es la idea que quieres repasar.",
+      "why": ["", "Memorizar un número no enseña qué decidir ni por qué.", "La apertura no tiene nada que ver con la decisión de esta posición."]
     },
     {
       "type": "quiz",
       "text": "¿Por qué usar repetición espaciada (FSRS) en lugar de repasar todo cada semana?",
       "options": [
-        "Porque es más divertido.",
-        "Porque no hay otra opción.",
-        "Porque repasa cada posición justo antes de que la olvides, con mucho menos tiempo total."
+        "Porque muestra cada posición justo antes de que la olvides.",
+        "Porque así cada semana repasas todas las tarjetas.",
+        "Porque elige al azar y así no te acostumbras al orden."
       ],
-      "answer": 2,
+      "answer": 0,
+      "objective": 2,
       "explanation": "FSRS ajusta el intervalo de cada tarjeta a tu memoria: las fáciles vuelven pocas veces y las difíciles, más.",
-      "why": ["No es por diversión: ahorra tiempo.", "Repasarlo todo cada semana es posible, pero mucho menos eficaz.", ""]
+      "why": ["", "Repasarlo todo cada semana es justo lo que FSRS evita: gasta mucho tiempo.", "No elige al azar: programa cada tarjeta según lo bien que la recuerdas."]
     },
     {
       "type": "quiz",
       "text": "Al repasar tu base, una tarjeta te sale siempre bien desde hace meses. ¿Qué haces?",
       "options": [
-        "La repaso a diario.",
-        "La dejo: FSRS la mostrará cada vez menos sin que tenga que borrarla.",
-        "La borro inmediatamente."
+        "La repaso a diario para no perderla nunca.",
+        "La borro: si ya la sé, solo ocupa sitio.",
+        "La dejo: FSRS la mostrará cada vez menos."
       ],
-      "answer": 1,
+      "answer": 2,
+      "objective": 2,
       "explanation": "La repetición espaciada se encarga sola de espaciar lo que ya sabes. Solo merece la pena borrar tarjetas mal formuladas.",
-      "why": ["Si ya la sabes, repasarla a diario es tiempo perdido.", "", "No hace falta borrarla: el sistema ya la espacia."]
+      "why": ["Si ya la sabes, repasarla a diario es tiempo perdido.", "No hace falta borrarla: el sistema ya la espacia.", ""]
     }
   ]
 }

@@ -26,7 +26,8 @@
       "hint": "Busca la casilla desde la que el rey también colabora con el peón de d2.",
       "success": "¡Bien! ...Rb2: el rey sale del jaque y se acerca a c1. Si Tb3+, el rey simplemente come la torre: el peón de d2 sigue siendo decisivo.",
       "failure": "...Rb2: las demás casillas dejan al rey expuesto a más jaques o a la dama.",
-      "orientation": "black"
+      "orientation": "black",
+      "objective": 0
     },
     {
       "type": "guess",
@@ -40,7 +41,8 @@
       "hint": "Un segundo peón pasado, lejos del primero.",
       "success": "¡Exacto! ...a4 crea una segunda amenaza. Tras Cc1+, ...Rb2 ataca al caballo: o cae el caballo o corona un peón.",
       "failure": "...a4: el caballo no puede vigilar dos peones a la vez.",
-      "orientation": "black"
+      "orientation": "black",
+      "objective": 1
     },
     {
       "type": "guess",
@@ -54,7 +56,8 @@
       "hint": "Ofrece el cambio de damas: el final de peones te favorece.",
       "success": "¡Muy bien! ...Dc2 ofrece cambiar damas (final de peones ganado por el peón b pasado) y deja sin jaques a la dama blanca. Tras Da1, ...Rb5 pone el rey a salvo y el peón b avanzará.",
       "failure": "...Dc2: ocupa la columna c, evita los jaques y ofrece un cambio que gana.",
-      "orientation": "black"
+      "orientation": "black",
+      "objective": 2
     },
     {
       "type": "guess",
@@ -69,7 +72,8 @@
       ],
       "hint": "El rey se une al ataque contra el rey negro.",
       "success": "¡Sí! Rf6 escapa de los jaques y apoya e7. Tras ...Db7, e7 y, tras el jaque ...Db2+, Rg5 encuentra refugio: la coronación es imparable.",
-      "failure": "Rf6: el rey es una pieza más en el final de damas."
+      "failure": "Rf6: el rey es una pieza más en el final de damas.",
+      "objective": 1
     },
     {
       "type": "quiz",
@@ -81,6 +85,7 @@
         "Contraatacar con una amenaza mayor."
       ],
       "answer": 2,
+      "objective": 1,
       "explanation": "Defenderse es concreto: calcular la amenaza y responder con una jugada que la neutralice (contraataque, cambio, profilaxis). Esperar a que el rival no lo vea no es un plan.",
       "why": ["Cambiar las piezas atacantes es una defensa.", "Poner el rey a salvo es una defensa.", "", "Contraatacar es una defensa."]
     }

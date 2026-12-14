@@ -26,7 +26,8 @@
       "hint": "Tu rey va hacia los peones blancos del flanco de rey.",
       "success": "¡Bien! ...Rg4 ataca g3 y h5. Tras Rd5, ...Rxh5: el rey activo gana el peón y crea un pasado.",
       "failure": "...Rg4: el rey activo decide.",
-      "orientation": "black"
+      "orientation": "black",
+      "objective": 2
     },
     {
       "type": "guess",
@@ -39,17 +40,19 @@
       ],
       "hint": "Una ruptura de peones en el flanco de rey.",
       "success": "¡Exacto! g4: tras ...gxh4, gxh5 crea un peón pasado en el flanco de rey. Es la \"segunda debilidad\" (para el rival, un segundo frente que vigilar).",
-      "failure": "g4: la ruptura crea un pasado lejos del rey negro."
+      "failure": "g4: la ruptura crea un pasado lejos del rey negro.",
+      "objective": 0
     },
     {
       "type": "quiz",
       "text": "¿Qué dice el principio de las dos debilidades?",
       "options": [
-        "Que nunca hay que tener dos debilidades propias.",
-        "Una debilidad se puede defender; hay que crear otra lejos de la primera para que la defensa no llegue a las dos.",
-        "Que hay que tener dos peones de ventaja para ganar."
+        "Que no conviene tener nunca dos debilidades propias a la vez.",
+        "Una debilidad se defiende: hay que crear otra lejos de la primera.",
+        "Que hacen falta dos peones de ventaja para ganar un final."
       ],
       "answer": 1,
+      "objective": 0,
       "explanation": "Los defensores se concentran en la primera debilidad. Al abrir un segundo frente, el rey y las piezas defensoras no pueden estar en dos sitios.",
       "why": ["Habla de las debilidades del rival, no de las tuyas.", "", "No habla de peones de ventaja."]
     },
@@ -57,13 +60,14 @@
       "type": "quiz",
       "text": "Tienes ventaja clara y el rival no tiene contrajuego. ¿Qué aconseja \"no te precipites\"?",
       "options": [
-        "Mejorar todas tus piezas (rey incluido) y solo entonces forzar la posición.",
-        "Cambiar piezas cuanto antes, aunque se pierda la ventaja.",
-        "Romper de inmediato con un sacrificio."
+        "Mejorar todas tus piezas, rey incluido, y solo entonces forzar.",
+        "Cambiar piezas cuanto antes, aunque se escape parte de la ventaja.",
+        "Romper ya con un sacrificio antes de que el rival se organice."
       ],
       "answer": 0,
+      "objective": 1,
       "explanation": "Sin contrajuego rival, cada jugada de mejora es gratis. Forzar demasiado pronto da al defensor oportunidades que no tendría.",
-      "why": ["", "Perder la ventaja por cambiar no es no precipitarse.", "Romper de inmediato es justo precipitarse."]
+      "why": ["", "Perder ventaja por cambiar deprisa no es ir sin prisa.", "Romper de inmediato es justo precipitarse."]
     }
   ]
 }

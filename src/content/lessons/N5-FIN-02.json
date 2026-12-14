@@ -26,15 +26,17 @@
     },
     {
       "type": "quiz",
-      "text": "¿Qué estructura defensiva se considera más sólida para el bando con tres peones (blancas)?",
+      "fen": "8/5pk1/6p1/4p2p/7P/6P1/r4PK1/4R3 w - - 0 1",
+      "text": "Las blancas tienen tres peones contra cuatro. ¿Qué estructura defensiva es la más sólida para ellas?",
       "options": [
-        "f2–g3–h4: deja pocas casillas de entrada y frena el avance g5/h5 del rival.",
-        "f3–g4–h5 avanzados todo lo posible.",
-        "Peones doblados en la columna g."
+        "f2–g3–h4: deja pocas casillas de entrada al rival.",
+        "f3–g4–h5: los peones lo más avanzados posible.",
+        "f2–g2–h2: todos en su casilla de salida."
       ],
       "answer": 0,
+      "objective": 0,
       "explanation": "Los peones avanzados se convierten en objetivos. La estructura f2–g3–h4 (o su simétrica con peones negros) es la recomendada por la teoría de finales de torres.",
-      "why": ["", "Los peones avanzados se convierten en objetivos.", "Los doblados no se protegen entre sí."]
+      "why": ["", "Los peones avanzados se convierten en objetivos.", "Sin mover ninguno, el rival gana espacio con …g5 y …h5."]
     },
     {
       "type": "guess",
@@ -47,19 +49,21 @@
       ],
       "hint": "Tras el cambio, una ruptura en el flanco de rey.",
       "success": "¡Bien! Txd6 Rxd6 y g5: la ruptura crea un peón pasado (o deja peones débiles) y tu rey está más cerca. El final de peones es ganador.",
-      "failure": "Txd6 y g5: el final de peones gana gracias a la ruptura."
+      "failure": "Txd6 y g5: el final de peones gana gracias a la ruptura.",
+      "objective": 2
     },
     {
       "type": "quiz",
       "text": "Defiendes con la torre y tres peones contra cuatro. ¿Qué cambio debes evitar casi siempre?",
       "options": [
-        "Ninguno: todos los cambios ayudan al que defiende.",
-        "El de torres, porque el final de peones con un peón menos suele estar perdido.",
-        "El de peones, porque cada cambio te acerca a la derrota."
+        "El de torres: el final de peones con uno menos suele perderse.",
+        "El de peones: cada cambio te acerca a la derrota.",
+        "Ninguno: cualquier cambio ayuda al que defiende."
       ],
-      "answer": 1,
+      "answer": 0,
+      "objective": 2,
       "explanation": "Cambiar peones ayuda al defensor (menos material para ganar); cambiar torres, no: el final de peones con un peón menos casi siempre se pierde.",
-      "why": ["No todos ayudan: uno en concreto es peligroso.", "", "Cambiar peones ayuda al que defiende."]
+      "why": ["", "Cambiar peones ayuda al que defiende.", "No todos ayudan: uno en concreto es muy peligroso."]
     }
   ]
 }

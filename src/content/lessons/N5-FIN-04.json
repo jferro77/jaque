@@ -25,7 +25,8 @@
       ],
       "hint": "Primero un jaque que además frene el peón de c2.",
       "success": "¡Bien! Dc3+ da jaque y controla c1: tras ...Rh6, a8=D corona y el peón negro queda frenado.",
-      "failure": "Dc3+: con tempo, la dama vigila c1; luego a8=D."
+      "failure": "Dc3+: con tempo, la dama vigila c1; luego a8=D.",
+      "objective": 1
     },
     {
       "type": "guess",
@@ -39,7 +40,8 @@
       "hint": "Avanza el peón: tu dama controla la casilla de coronación.",
       "success": "¡Exacto! ...d3 y ...d2: el peón negro está más avanzado y la dama de e2 apoya la coronación.",
       "failure": "...d3: tu peón es más rápido y está apoyado por la dama.",
-      "orientation": "black"
+      "orientation": "black",
+      "objective": 0
     },
     {
       "type": "guess",
@@ -54,19 +56,21 @@
       ],
       "hint": "El avance descubre un jaque de la dama.",
       "success": "¡Muy bien! d6+ es jaque a la descubierta (la dama de c4 ve f7). Tras ...Rg7, d7 y el rey blanco se esconde en h2 de los jaques: el peón corona.",
-      "failure": "d6+: jaque a la descubierta y el peón gana un tiempo."
+      "failure": "d6+: jaque a la descubierta y el peón gana un tiempo.",
+      "objective": 1
     },
     {
       "type": "quiz",
       "text": "En dama y peón contra dama, ¿dónde suele esconderse el rey del bando fuerte?",
       "options": [
-        "Lo más lejos posible del peón.",
-        "En la esquina opuesta al peón.",
-        "Cerca de su peón o de la dama rival, donde los jaques se acaban o permiten una interposición con jaque."
+        "Lo más lejos posible del peón, en la esquina contraria.",
+        "Cerca de su peón o de la dama rival, donde se acaban los jaques.",
+        "En el centro, para controlar el máximo de casillas."
       ],
-      "answer": 2,
+      "answer": 1,
+      "objective": 0,
       "explanation": "El rey busca casillas desde las que cada jaque se pueda tapar con la dama dando jaque a su vez. Las posiciones de rey cerca del peón suelen ser las más seguras.",
-      "why": ["Lejos del peón, el rey sigue recibiendo jaques.", "En la esquina opuesta los jaques no se acaban.", ""]
+      "why": ["Lejos del peón, los jaques no se acaban nunca.", "", "En el centro el rey queda expuesto a jaques desde todas partes."]
     }
   ]
 }

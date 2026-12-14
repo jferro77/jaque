@@ -15,48 +15,67 @@
       "text": "Antes de jugar tu plan, ¿qué pregunta define la profilaxis?",
       "options": [
         "¿Qué haría mi rival si le tocara mover ahora?",
-        "¿Cuál es la jugada más agresiva?",
-        "¿Qué piezas puedo cambiar?"
+        "¿Cuál es la jugada más activa que tengo?",
+        "¿Qué pieza mía está peor colocada?"
       ],
       "answer": 0,
+      "objective": 0,
       "explanation": "Imaginar que el rival tiene dos jugadas seguidas revela sus planes. Si alguno es peligroso, la profilaxis lo previene antes de que empiece.",
-      "why": ["", "La jugada más agresiva puede ignorar el plan rival.", "Cambiar piezas no es profilaxis por sí mismo."]
+      "why": ["", "La más activa puede ignorar el plan rival.", "Mejorar tu peor pieza es útil, pero no es profilaxis."]
     },
     {
       "type": "quiz",
       "text": "Tu rival prepara una ruptura de peones que abriría su torre. ¿Qué tipo de jugada profiláctica es más eficaz?",
       "options": [
-        "Una que ataque en el otro flanco sin mirar.",
-        "Cambiar damas, sea cual sea el final.",
-        "Una que controle la casilla de la ruptura (con un peón o una pieza) mientras mejora tu posición."
+        "Atacar en el otro flanco para que no tenga tiempo de romper.",
+        "Cambiar damas, para que la ruptura pierda fuerza.",
+        "Controlar la casilla de la ruptura mientras mejoras tu posición."
       ],
       "answer": 2,
+      "objective": 1,
       "explanation": "La mejor profilaxis no es pasiva: impide el plan rival y, a la vez, mejora una pieza propia.",
-      "why": ["Atacar sin mirar deja que la ruptura llegue.", "Cambiar damas sin mirar el final puede empeorar tu posición.", ""]
+      "why": ["Si atacas sin mirar, la ruptura llega antes que tu ataque.", "Cambiar damas no impide la ruptura ni la columna que abre.", ""]
     },
     {
       "type": "quiz",
       "text": "¿En qué se diferencia la profilaxis de la pasividad?",
       "options": [
-        "La profilaxis solo se usa en los finales.",
-        "La profilaxis previene un plan concreto del rival; la pasividad espera sin saber qué evita.",
-        "No hay diferencia."
+        "La profilaxis evita un plan concreto; la pasividad espera sin más.",
+        "La profilaxis solo se usa en finales; la pasividad, en el medio juego.",
+        "La profilaxis cambia piezas; la pasividad las retira hacia atrás."
       ],
-      "answer": 1,
+      "answer": 0,
+      "objective": 0,
       "explanation": "Una jugada profiláctica tiene un objetivo claro: quitar al rival su mejor plan. Una jugada pasiva no tiene objetivo.",
-      "why": ["La profilaxis se usa en cualquier fase.", "", "Sí la hay: una tiene un objetivo concreto."]
+      "why": ["", "La profilaxis se usa en cualquier fase de la partida.", "La profilaxis no consiste en cambiar: consiste en impedir un plan."]
     },
     {
       "type": "quiz",
       "text": "El rival tiene un solo plan activo y tú puedes impedirlo con una jugada. Después, su posición no tiene ideas. ¿Qué suele ocurrir?",
       "options": [
-        "El rival empieza a hacer jugadas sin plan y crea debilidades.",
-        "El rival gana automáticamente.",
-        "La posición queda tablas sin remedio."
+        "Que empieza a mover sin plan y crea debilidades.",
+        "Que encuentra enseguida otro plan igual de bueno.",
+        "Que la posición queda tablas sin remedio."
       ],
       "answer": 0,
+      "objective": 2,
       "explanation": "Sin plan, los jugadores tienden a \"hacer algo\": un avance de peón innecesario o una maniobra que debilita. La profilaxis prepara esos errores.",
-      "why": ["", "Sin plan, el rival no gana nada.", "Sin plan, el rival suele empeorar su posición."]
+      "why": ["", "Si solo tenía un plan activo, no le quedan otros igual de buenos.", "Sin plan, el rival suele empeorar su posición."]
+    },
+    {
+      "type": "quiz",
+      "fen": "r1bqr1k1/pp3pbp/n2p1np1/2pP4/4P3/2N5/PP1NBPPP/R1BQ1RK1 w - - 8 11",
+      "text": "Juegas con blancas. Las negras preparan …Cc7 y …b5 para mover su mayoría del flanco de dama. ¿Qué jugada profiláctica eliges?",
+      "options": [
+        "a4: frena …b5 y asegura c4 al caballo.",
+        "Cc4: ataca el peón de d6 sin esperar.",
+        "b3: prepara Ab2 para la gran diagonal.",
+        "g4: gana espacio en el flanco de rey."
+      ],
+      "answer": 0,
+      "objective": 1,
+      "explanation": "a4 quita al negro su ruptura …b5 y deja c4 libre para el caballo de d2. Es profilaxis: impides el plan rival antes de seguir con el tuyo.",
+      "why": ["", "El caballo deja de defender e4: …Cxe4 y pierdes el peón.", "…Cxd5 y el alfil de g7 llega a a1: pierdes la calidad.", "g4 no frena …b5: el negro sigue con su plan."]
     }
   ]
 }

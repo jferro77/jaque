@@ -26,7 +26,8 @@
       "hint": "El rey blanco aún está en la columna e.",
       "success": "¡Bien! ...Te8 antes de recapturar: la torre se coloca detrás de tu caballo, en la columna del rey blanco, y amenaza ...Cxc3+ a la descubierta, que ganaría la dama de d1. Tras O-O, ...Rxg7 recupera la pieza.",
       "failure": "...Te8: amenaza un jaque a la descubierta; la recaptura en g7 puede esperar.",
-      "orientation": "black"
+      "orientation": "black",
+      "objective": 0
     },
     {
       "type": "guess",
@@ -41,7 +42,8 @@
       ],
       "hint": "Un sacrificio que atrae al rey y luego un jaque doble.",
       "success": "¡Exacto! Axf7+ Rxf7 y Dh5+: la dama da jaque y ataca la torre de e8. Tras ...Rg8, Dxe8 gana material.",
-      "failure": "Axf7+ Rxf7 Dh5+: jaque y ataque a la torre de e8 a la vez."
+      "failure": "Axf7+ Rxf7 Dh5+: jaque y ataque a la torre de e8 a la vez.",
+      "objective": 1
     },
     {
       "type": "guess",
@@ -57,31 +59,34 @@
       "hint": "Una de las torres blancas está sobrecargada.",
       "success": "¡Muy bien! ...Td2 ataca el alfil de b2 y desvía a la torre de d1: si Txd2, ...Dxe1+ y ...Dxd2+ ganan material.",
       "failure": "...Td2: si la torre de d1 la come, la de e1 queda sin defensa.",
-      "orientation": "black"
+      "orientation": "black",
+      "objective": 1
     },
     {
       "type": "quiz",
       "text": "Calculas: \"yo cambio en d5, él recaptura, yo juego Cf6+\". ¿Qué comprobación olvidas a menudo?",
       "options": [
-        "Si el rival tiene más tiempo en el reloj.",
-        "Si en lugar de recapturar el rival tiene una jugada intermedia (jaque o captura).",
-        "Si mi caballo es blanco o negro."
+        "Si el rival puede responder con una intermedia en vez de recapturar.",
+        "Si después de Cf6+ el rival tiene más de una casilla para el rey.",
+        "Si el cambio en d5 deja algún peón tuyo débil para el final."
       ],
-      "answer": 1,
+      "answer": 0,
+      "objective": 0,
       "explanation": "Dar por hecha la recaptura es el error número uno de cálculo. Antes de seguir la línea, pregúntate: ¿está obligado a recapturar?",
-      "why": ["El reloj no cambia la variante.", "", "El color del caballo no afecta al cálculo."]
+      "why": ["", "Eso se mira después: antes hay que saber si de verdad recaptura.", "La estructura importa, pero el fallo típico es dar la recaptura por hecha."]
     },
     {
       "type": "quiz",
       "text": "Al final de una variante de seis jugadas evalúas \"gano una pieza\". ¿Qué debes revisar antes de jugar?",
       "options": [
-        "La posición final completa: si alguna pieza mía queda colgando o si el rival tiene un jaque o mate.",
-        "Nada, si gano material está bien.",
-        "Solo el material."
+        "La posición final entera: piezas colgando, jaques y mates.",
+        "Solo el material: si al final ganas una pieza, la variante vale.",
+        "Si hay otra variante que gane todavía más material."
       ],
       "answer": 0,
+      "objective": 1,
       "explanation": "Muchas variantes \"ganadoras\" terminan con una pieza propia indefensa o con un contragolpe del rival. La evaluación final es parte del cálculo.",
-      "why": ["", "Ganar material no sirve si te dan mate o pierdes otra pieza.", "El material no es todo: mira también el resto de la posición."]
+      "why": ["", "Ganar material no sirve si te dan mate o pierdes otra pieza.", "Antes de buscar más, comprueba que esta variante no tiene un fallo."]
     }
   ]
 }

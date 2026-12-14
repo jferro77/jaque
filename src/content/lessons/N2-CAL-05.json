@@ -19,6 +19,7 @@
     },
     {
       "type": "guess",
+      "objective": 1,
       "fen": "7k/2p5/p2pnr1p/4q3/8/6QP/P5PK/5R2 w - - 0 1",
       "text": "Gana la torre de f6 sin permitir la respuesta Dxg3+.",
       "solution": ["Qxe5", "dxe5", "Rxf6"],
@@ -28,6 +29,7 @@
     },
     {
       "type": "guess",
+      "objective": 2,
       "fen": "8/p2N3p/b5pk/p3Q3/1R2P3/8/5PPK/q7 b - - 0 1",
       "orientation": "black",
       "text": "Juegas con negras. Tu peón de a5 puede capturar la torre de b4, pero si lo haces enseguida, ¿qué responde la dama blanca? Encuentra el orden correcto.",
@@ -38,15 +40,16 @@
     },
     {
       "type": "quiz",
+      "objective": 0,
       "text": "Has calculado una captura que gana una pieza. ¿Qué te falta comprobar?",
       "options": [
-        "Si el rival tiene jaques o capturas antes de recapturar (jugadas intermedias).",
-        "Si la pieza capturada estaba en el centro.",
-        "Nada: si gano una pieza, es buena."
+        "Si el rival tiene jaques o capturas antes de recapturar.",
+        "Si la pieza que capturo estaba defendida por un peón o por otra pieza.",
+        "Nada más: si el cálculo gana una pieza, la jugada es buena."
       ],
       "answer": 0,
       "explanation": "El rival no está obligado a recapturar enseguida. Un jaque o una captura intermedia pueden cambiar el resultado de tu cálculo.",
-      "why": ["", "La casilla no importa: importa lo que el rival puede hacer antes de recapturar.", "El rival puede tener una jugada intermedia que cambie la cuenta."]
+      "why": ["", "Eso ya lo cuenta tu cálculo: falta lo que el rival puede hacer antes de recapturar.", "El rival puede tener una jugada intermedia que cambie la cuenta."]
     }
   ]
 }

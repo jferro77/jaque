@@ -24,6 +24,7 @@
     },
     {
       "type": "guess",
+      "objective": 1,
       "fen": "8/8/8/5k2/8/8/3PK3/8 b - - 0 1",
       "orientation": "black",
       "text": "Defiendes con negras. Busca una jugada que mantenga la oposición y haga tablas.",
@@ -44,6 +45,7 @@
     },
     {
       "type": "quiz",
+      "objective": 0,
       "fen": "8/8/8/5k2/8/3K4/8/8 w - - 0 1",
       "text": "Rey blanco en d3 y negro en f5. Mueven las blancas. ¿Quién tiene la oposición diagonal?",
       "options": [
@@ -57,11 +59,12 @@
     },
     {
       "type": "quiz",
+      "objective": 0,
       "text": "Rey blanco en e1 y negro en e5. ¿Hay oposición?",
       "options": [
-        "Sí, oposición diagonal.",
-        "Sí, oposición a distancia: hay tres casillas en medio (e2, e3, e4).",
-        "No, están demasiado lejos."
+        "Sí, pero diagonal: los reyes están en casillas del mismo color.",
+        "Sí, a distancia: hay tres casillas en medio (e2, e3, e4).",
+        "No: la oposición solo cuenta con una casilla entre los reyes."
       ],
       "answer": 1,
       "explanation": "Misma columna y número impar de casillas en medio: oposición a distancia. La tiene quien no mueve.",

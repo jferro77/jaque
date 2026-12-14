@@ -17,31 +17,34 @@
     },
     {
       "type": "quiz",
+      "objective": 0,
       "text": "Tu rival deja su dama atacada y sin defensa. No la ves y juegas otra cosa normal. ¿Cómo se clasifica tu jugada?",
-      "options": ["Jugada teórica", "Oportunidad perdida", "Imprecisión"],
+      "options": ["Imprecisión: tu posición no empeora, solo dejas pasar una ocasión.", "Oportunidad perdida: el rival te regalaba la dama.", "Jugada normal: no has dejado nada tuyo colgando."],
       "answer": 1,
       "explanation": "El rival te dio una ocasión clara y no la aprovechaste. Aunque tu jugada no empeore tu posición anterior, has dejado escapar una ventaja decisiva.",
-      "why": ["Una jugada teórica es la que sale de los libros de aperturas; aquí el rival te regalaba algo.", "", "Una imprecisión pierde poco. Dejar escapar una dama gratis es mucho más que eso."]
+      "why": ["Una imprecisión cuesta poco; dejar escapar una dama gratis cambia el resultado de la partida.", "", "No perder nada no basta: también cuenta la ventaja que dejas escapar."]
     },
     {
       "type": "quiz",
+      "objective": 0,
       "text": "Ibas ganando claramente y, con una jugada, dejas una torre colgando y la partida pasa a estar igualada. ¿Qué es?",
-      "options": ["Imprecisión", "Buena jugada", "Error grave"],
+      "options": ["Imprecisión: todavía no has perdido la partida.", "Error: pierdes material, pero sigues igualado.", "Error grave: la partida pasa de ganada a igualada."],
       "answer": 2,
       "explanation": "Cambia el resultado esperado de la partida: de ganada a igualada. Eso es un error grave.",
-      "why": ["Una imprecisión apenas cambia la partida, y aquí pasas de ganar a igualar.", "Dejar una torre colgando nunca es una buena jugada.", ""]
+      "why": ["Una imprecisión apenas cambia la partida, y aquí pasas de ganar a igualar.", "Un error empeora la posición; pasar de ganada a igualada cambia el resultado: es grave.", ""]
     },
     {
       "type": "quiz",
+      "objective": 1,
       "text": "¿Por qué la app mide los errores con la probabilidad de ganar y no solo con los centipeones?",
       "options": [
-        "Porque perder un peón en una posición igualada importa mucho más que perderlo cuando ya vas una dama por delante.",
-        "Porque los centipeones no existen.",
-        "Porque así hay menos errores."
+        "Porque un peón pesa mucho con la partida igualada y casi nada si ya vas una dama por delante.",
+        "Porque los centipeones solo sirven en la apertura y no en el medio juego.",
+        "Porque así cada error cuenta lo mismo, esté la partida igualada o decidida."
       ],
       "answer": 0,
       "explanation": "Un mismo desliz pesa distinto según la situación. Con +10 (dama de ventaja), perder un peón casi no cambia nada; con la partida igualada, puede decidirla.",
-      "why": ["", "Existen y la app los usa, pero no dicen cuánto pesa cada error según la situación.", "No se trata de contar menos errores, sino de medir bien lo que cuesta cada uno."]
+      "why": ["", "Valen en toda la partida; lo que no dicen es cuánto pesa cada error según la situación.", "Es justo al revés: así un mismo error pesa distinto según la situación."]
     }
   ]
 }

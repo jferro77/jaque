@@ -19,6 +19,7 @@
     },
     {
       "type": "guess",
+      "objective": 0,
       "fen": "6rk/6pp/7N/8/8/8/6PP/6K1 w - - 0 1",
       "text": "Da mate en una.",
       "solution": ["Nf7#"],
@@ -27,6 +28,7 @@
     },
     {
       "type": "guess",
+      "objective": 0,
       "fen": "3r3k/5Qbp/1p1r2pN/8/7P/8/5PPK/8 w - - 0 1",
       "text": "Ahora el famoso truco en dos jugadas: sacrifica la dama para que una pieza negra tape la última casilla libre del rey.",
       "solution": ["Qg8+", "Rxg8", "Nf7#"],
@@ -41,6 +43,7 @@
     },
     {
       "type": "guess",
+      "objective": 1,
       "fen": "5r1k/4N1p1/8/8/8/4R3/6PP/6K1 w - - 0 1",
       "text": "Mate de Anastasia en una.",
       "solution": ["Rh3#"],
@@ -49,6 +52,7 @@
     },
     {
       "type": "guess",
+      "objective": 2,
       "fen": "5bk1/R7/8/8/4N3/8/6PP/6K1 w - - 0 1",
       "text": "Mate árabe en dos jugadas.",
       "solution": ["Nf6+", "Kh8", "Rh7#"],
@@ -58,10 +62,11 @@
     },
     {
       "type": "quiz",
+      "objective": 0,
       "text": "En el mate ahogado, ¿por qué no puede defenderse el rey tapando el jaque?",
       "options": [
-        "Porque el caballo está protegido.",
-        "Porque es jaque doble.",
+        "Porque el caballo está protegido por la dama o por otra pieza.",
+        "Porque es un jaque doble y no se pueden tapar los dos.",
         "Porque el caballo salta y su jaque no se puede tapar."
       ],
       "answer": 2,

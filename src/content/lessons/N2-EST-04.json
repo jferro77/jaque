@@ -22,6 +22,7 @@
     },
     {
       "type": "quiz",
+      "objective": 0,
       "fen": "6k1/p4p1p/1p4p1/3p4/8/2P2P2/P1P3PP/6K1 w - - 0 1",
       "text": "¿Qué peón negro está aislado?",
       "options": [
@@ -40,12 +41,13 @@
     },
     {
       "type": "quiz",
+      "objective": 2,
       "fen": "r4rk1/pp3ppp/3p4/4p3/4P3/8/PPP2PPP/R4RK1 w - - 0 1",
       "text": "Juegas con blancas. ¿Cuál es un buen plan contra el peón retrasado de d6?",
       "options": [
-        "Llevar las torres a la columna d (Td1, doblar) y vigilar d5 para que el peón no pueda avanzar.",
-        "Empujar los peones del enroque.",
-        "Cambiar las torres cuanto antes."
+        "Doblar torres en la columna d y vigilar d5 para que el peón no avance.",
+        "Empujar los peones del enroque para abrir líneas contra el rey negro.",
+        "Cambiar las torres cuanto antes para llegar a un final con ventaja."
       ],
       "answer": 0,
       "explanation": "El peón de d6 no puede ser defendido por peones y está en una columna semiabierta para ti. Presionarlo con las torres y controlar d5 (con c4 o una pieza) lo deja fijo y obliga a las negras a defenderlo con piezas.",
@@ -53,11 +55,12 @@
     },
     {
       "type": "quiz",
+      "objective": 1,
       "text": "¿Por qué los peones doblados suelen ser una debilidad?",
       "options": [
-        "Porque no pueden capturar.",
-        "Porque siempre se pierden.",
-        "Porque no pueden protegerse el uno al otro y el de atrás está bloqueado por el de delante."
+        "Porque ninguno de los dos puede capturar mientras estén en la misma columna.",
+        "Porque el rival siempre los gana en pocas jugadas, haga lo que haga.",
+        "Porque no se protegen entre sí y el de atrás queda bloqueado por el de delante."
       ],
       "answer": 2,
       "explanation": "Dos peones en la misma columna no se defienden entre sí y tienen menos movilidad. No siempre son malos (a veces abren una columna para tus torres), pero en el final suelen pesar.",

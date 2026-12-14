@@ -17,10 +17,11 @@
     {
       "type": "explain",
       "fen": "8/6p1/8/8/1P6/8/8/K6k w - - 0 1",
-      "text": "Cuenta los tiempos: tu peón de b4 necesita 4 jugadas para coronar (b5, b6, b7, b8). El de g7 necesita 5 (g5, g4, g3, g2, g1), porque desde su casilla inicial puede avanzar dos de golpe. Mueves tú, así que coronas antes. Pero no basta: tras coronar, ¿puede tu dama parar el peón rival o dar jaque? Y recuerda la REGLA DEL CUADRADO: si el rey rival puede entrar en el cuadrado de tu peón, lo alcanza."
+      "text": "Cuenta los tiempos: tu peón de b4 necesita 4 jugadas para coronar (b5, b6, b7, b8). El de g7 necesita 5 (g5, g4, g3, g2, g1), porque desde su casilla inicial puede avanzar dos de golpe. Mueves tú, así que coronas antes. Pero no basta: tras coronar, ¿puede tu dama parar el peón rival o dar jaque? Y ten en cuenta la REGLA DEL CUADRADO: si el rey rival puede entrar en el cuadrado de tu peón, lo alcanza."
     },
     {
       "type": "guess",
+      "objective": 0,
       "fen": "8/6p1/8/8/1P6/8/8/K6k w - - 0 1",
       "text": "Juegas con blancas. ¿Cómo ganas la carrera?",
       "solution": [
@@ -32,6 +33,7 @@
     },
     {
       "type": "guess",
+      "objective": 2,
       "fen": "8/6P1/8/8/8/1k6/p7/4K3 w - - 0 1",
       "text": "Los dos peones están a punto de coronar. Mira dónde está el rey negro.",
       "solution": [
@@ -43,12 +45,13 @@
     },
     {
       "type": "quiz",
+      "objective": 1,
       "fen": "8/8/8/8/6P1/2k5/8/6K1 w - - 0 1",
       "text": "REGLA DEL CUADRADO: dibuja un cuadrado con un lado desde el peón hasta su casilla de coronación (aquí g4–g8, y hacia la izquierda hasta c8–c4). Si el rey rival está dentro, o entra en su turno, alcanza al peón. Mueven las blancas: peón en g4 y rey negro en c3. ¿Corona el peón?",
       "options": [
-        "Sí: tras g5 el cuadrado se encoge (g5–g8–d8–d5) y el rey de c3 no puede entrar.",
-        "No: el rey negro está cerca del centro y lo alcanza.",
-        "Solo si el rey blanco ayuda."
+        "Sí: tras g5 el cuadrado es g5–g8–d8–d5 y desde c3 no entra.",
+        "No: el rey negro está cerca del centro y alcanza el peón.",
+        "Solo si el rey blanco acompaña al peón hasta la coronación."
       ],
       "answer": 0,
       "explanation": "Juegan las blancas, así que el cuadrado se cuenta después de g5. El rey negro necesitaría entrar en d5–d8–g8–g5 y desde c3 no llega: el peón corona solo.",

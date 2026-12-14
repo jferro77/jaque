@@ -35,6 +35,7 @@
     },
     {
       "type": "guess",
+      "objective": 2,
       "fen": "r3r1k1/pp3ppp/8/8/8/8/PP1R1PPP/3R2K1 w - - 0 1",
       "text": "Juegas con blancas. Invade con la torre de delante.",
       "solution": [
@@ -46,15 +47,16 @@
     },
     {
       "type": "quiz",
+      "objective": 1,
       "text": "¿Qué torre va delante cuando doblas en una columna?",
       "options": [
-        "Siempre la de a1.",
-        "Da igual, nunca entran.",
-        "La que puede entrar antes en el campo rival; la otra queda detrás apoyando."
+        "Siempre la que estaba en a1, por ser la del flanco de dama.",
+        "Da igual cuál: lo importante es tenerlas dobladas.",
+        "La que puede entrar antes; la otra queda detrás apoyándola."
       ],
       "answer": 2,
       "explanation": "La de delante es la que invadirá; la de atrás la protege y mantiene la columna si la primera se cambia.",
-      "why": ["La casilla de partida no decide qué torre va delante.", "Doblar las torres sirve precisamente para poder entrar.", ""]
+      "why": ["La casilla de partida no decide qué torre va delante.", "Sí importa: la de delante invade y la de atrás la apoya.", ""]
     }
   ]
 }

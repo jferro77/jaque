@@ -17,40 +17,43 @@
     },
     {
       "type": "quiz",
+      "objective": 0,
       "text": "Jugaste un ataque sobre la dama rival sin darte cuenta de que dejaba tu torre colgando, y te la capturaron. ¿Qué paso de la rutina habría evitado el error?",
       "options": [
-        "El 1, la amenaza del rival antes de la jugada.",
-        "Ninguno.",
-        "El 4, la comprobación de seguridad de la jugada elegida."
+        "El 1: mirar qué amenazaba el rival antes de mover.",
+        "El 3: revisar jaques, capturas y ataques de tus candidatas.",
+        "El 4: mirar mi jugada desde el lado del rival antes de soltarla."
       ],
       "answer": 2,
       "explanation": "El problema no era la amenaza anterior del rival, sino lo que tu propia jugada dejaba suelto. Eso se detecta mirando la posición después de tu jugada con los ojos del rival.",
-      "why": ["Antes de tu jugada no había amenaza: el problema lo creó tu propia jugada.", "Sí había un paso que lo detectaba: mirar el tablero después de tu jugada.", ""]
+      "why": ["Antes de tu jugada no había amenaza: el problema lo creó tu propia jugada.", "Atacar la dama ya era una jugada forzante; lo que faltó fue ver qué dejaba suelto.", ""]
     },
     {
       "type": "quiz",
+      "objective": 0,
       "fen": "r4rk1/ppp2ppp/3b4/8/7q/2N5/PBP2PPP/R2Q1RK1 w - - 0 1",
       "text": "En esta posición jugaste Axg7?? y recibiste Dxh2 mate. ¿Qué paso falló?",
       "options": [
-        "El 2: no tenías candidatas.",
+        "El 2: no apuntaste otras candidatas además de Axg7.",
         "El 1: no miraste qué amenazaba el rival.",
-        "El 3: no buscaste capturas."
+        "El 3: no revisaste tus jaques antes de capturar."
       ],
       "answer": 1,
       "explanation": "La amenaza Dxh2# estaba en el tablero antes de tu jugada. Preguntarte \"¿qué quiere hacer el rival?\" la habría mostrado.",
-      "why": ["Tener candidatas no habría servido si no veías lo que preparaba el rival.", "", "Buscaste una captura y la hiciste: lo que faltó fue mirar el plan del rival."]
+      "why": ["Más candidatas no te habrían salvado si no veías lo que preparaba el rival.", "", "Buscaste una captura y la hiciste: lo que faltó fue mirar el plan del rival."]
     },
     {
       "type": "quiz",
+      "objective": 2,
       "text": "Tras revisar varias partidas ves que casi todos tus errores graves son del paso 1. ¿Qué haces?",
       "options": [
-        "Durante unas semanas, antes de cada jugada, me obligo a decir en voz baja qué amenaza el rival.",
-        "Estudio aperturas nuevas.",
-        "Juego más rápido para tener más partidas."
+        "Durante unas semanas, antes de cada jugada, me obligo a decir qué amenaza el rival.",
+        "Repaso mis aperturas para llegar al medio juego con menos amenazas en contra.",
+        "Juego muchas más partidas rápidas para acostumbrarme a ver las amenazas solo."
       ],
       "answer": 0,
       "explanation": "Un hábito concreto y repetido se automatiza. Cuando la pregunta sale sola, pasa al siguiente punto débil.",
-      "why": ["", "Las aperturas no arreglan un fallo que aparece en cualquier momento de la partida.", "Jugar más deprisa repite el mismo fallo más veces; no lo corrige."]
+      "why": ["", "Las amenazas aparecen en cualquier momento de la partida: las aperturas no arreglan ese fallo.", "Jugar más deprisa repite el mismo fallo más veces; no lo corrige."]
     }
   ]
 }

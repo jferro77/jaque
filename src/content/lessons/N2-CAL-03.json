@@ -21,6 +21,7 @@
     },
     {
       "type": "guess",
+      "objective": 2,
       "fen": "5r2/5Rpk/p3p2p/7K/3PP1NP/4nP2/8/6q1 w - - 0 1",
       "text": "Mate en 2. Empieza con un jaque.",
       "solution": [
@@ -34,6 +35,7 @@
     },
     {
       "type": "guess",
+      "objective": 2,
       "fen": "2k5/7R/2K5/8/8/8/8/5r2 w - - 0 1",
       "text": "Mate en 2. Un jaque, una respuesta forzada y otra captura.",
       "solution": [
@@ -46,6 +48,7 @@
     },
     {
       "type": "guess",
+      "objective": 2,
       "fen": "r7/1R6/P7/1P3k1K/7P/8/8/8 b - - 0 1",
       "orientation": "black",
       "text": "Juegas con negras. Mate en 2.",
@@ -59,6 +62,7 @@
     },
     {
       "type": "quiz",
+      "objective": 0,
       "text": "¿Por qué conviene mirar primero los jaques?",
       "options": [
         "Porque siempre ganan material.",

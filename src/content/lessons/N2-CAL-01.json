@@ -20,19 +20,21 @@
     },
     {
       "type": "quiz",
+      "objective": 2,
       "fen": "r4rk1/ppp2ppp/3b4/8/7q/2N5/PBP2PPP/R2Q1RK1 w - - 0 1",
       "text": "Paso 1: ¿qué amenazan las negras?",
       "options": [
-        "Nada concreto.",
+        "Nada concreto: sus piezas aún no tocan tu enroque.",
         "Dxh2 mate: la dama y el alfil de d6 apuntan a h2.",
-        "Ganar el alfil de b2."
+        "Ganar el caballo de c3 con …Ab4 y luego …Axc3."
       ],
       "answer": 1,
       "explanation": "La dama de h4 y el alfil de d6 atacan h2, que solo defiende tu rey. Dxh2 sería mate. Cualquier plan tuyo debe empezar por parar eso.",
-      "why": ["Mira las líneas de la dama y del alfil de d6: hay algo muy concreto.", "", "Ninguna pieza negra ataca ahora el alfil de b2."]
+      "why": ["Mira las líneas de la dama y del alfil de d6: hay algo muy concreto.", "", "…Ab4 no gana nada de inmediato, y antes hay algo mucho más urgente."]
     },
     {
       "type": "guess",
+      "objective": 2,
       "fen": "r4rk1/ppp2ppp/3b4/8/7q/2N5/PBP2PPP/R2Q1RK1 w - - 0 1",
       "text": "Ahora para el mate atacando la dama con un peón, sin crear problemas nuevos.",
       "solution": [
@@ -45,11 +47,12 @@
     },
     {
       "type": "quiz",
+      "objective": 0,
       "text": "Has encontrado una jugada que gana un peón. ¿Qué haces antes de jugarla?",
       "options": [
-        "Compruebo solo que la pieza que muevo no queda atacada.",
-        "La juego enseguida, antes de que se me olvide.",
-        "Miro la posición después de mi jugada y busco los jaques, capturas y ataques del rival."
+        "Compruebo que la pieza que muevo no queda atacada y la juego.",
+        "La juego enseguida: un peón ganado es ventaja y hay que cogerlo.",
+        "Miro la posición tras mi jugada y busco jaques, capturas y ataques del rival."
       ],
       "answer": 2,
       "explanation": "Es el paso 4, la comprobación de seguridad. Muchas jugadas que ganan un peón pierden una pieza o permiten un mate porque se olvida la respuesta del rival.",
@@ -57,11 +60,12 @@
     },
     {
       "type": "quiz",
+      "objective": 1,
       "text": "¿Qué es el \"ajedrez esperanza\"?",
       "options": [
-        "Jugar con la esperanza de ganar.",
-        "Jugar siempre a la defensiva.",
-        "Jugar una amenaza sin comprobar qué puede responder el rival, esperando que no vea la defensa o el contraataque."
+        "Jugar siempre a ganar, con la esperanza de que el rival se equivoque al final.",
+        "Defenderse con paciencia esperando a que el rival se canse de atacar.",
+        "Jugar una amenaza sin comprobar la respuesta, confiando en que el rival no la vea."
       ],
       "answer": 2,
       "explanation": "Mover y esperar que salga bien es jugar con esperanza. El ajedrez real comprueba las respuestas del rival antes de mover.",

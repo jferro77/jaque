@@ -27,6 +27,7 @@
     },
     {
       "type": "guess",
+      "objective": 1,
       "fen": "2r2rk1/pp1n1ppp/2pb1n2/4p3/4P3/2NB1N2/PPP2PPP/R4RK1 w - - 0 1",
       "text": "Juegas con blancas. Coloca una torre en la columna abierta.",
       "solution": [
@@ -42,28 +43,30 @@
     },
     {
       "type": "quiz",
+      "objective": 0,
       "fen": "2r2rk1/pp1n1ppp/2pb1n2/4p3/4P3/2NB1N2/PPP2PPP/R4RK1 w - - 0 1",
       "text": "¿Qué tipo de columna es la columna c?",
       "options": [
-        "Semiabierta para las negras.",
-        "Abierta.",
+        "Semiabierta para las negras: su peón ya no está en c7.",
+        "Abierta, porque la torre negra de c8 ya la ocupa.",
         "Cerrada: hay un peón negro en c6 y uno blanco en c2."
       ],
       "answer": 2,
       "explanation": "Con peones de los dos colores, la columna c está cerrada para ambos. Si un día desaparece el peón de c2, sería semiabierta para las blancas (presionando c6). Ahora solo la columna d está abierta.",
-      "why": ["Para ser semiabierta para las negras no tendría que haber peón negro.", "Una columna abierta no tiene peones, y en esta hay dos.", ""]
+      "why": ["Para ser semiabierta para las negras no tendría que haber peón negro en ella.", "Una columna abierta no tiene peones, y en esta hay dos.", ""]
     },
     {
       "type": "quiz",
+      "objective": 1,
       "text": "Tienes una columna abierta y otra semiabierta. ¿Dónde pones la primera torre?",
       "options": [
-        "Normalmente en la abierta, para controlarla antes que el rival.",
-        "Siempre en la semiabierta.",
+        "En la abierta, para controlarla antes que el rival.",
+        "En la semiabierta, porque allí ya hay un peón que atacar.",
         "Las torres se quedan en sus casillas iniciales."
       ],
       "answer": 0,
       "explanation": "La columna abierta es un camino hacia el campo rival. Si la ocupa tu rival primero, tendrás que disputarla o renunciar a ella.",
-      "why": ["", "No siempre: la abierta suele ser el camino más directo.", "Las torres necesitan columnas: en sus casillas iniciales no hacen nada."]
+      "why": ["", "Suele ser mejor ocupar primero la abierta: es el camino más directo, y si no, la toma el rival.", "Las torres necesitan columnas: en sus casillas iniciales no hacen nada."]
     }
   ]
 }

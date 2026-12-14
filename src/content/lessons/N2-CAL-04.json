@@ -27,6 +27,7 @@
     },
     {
       "type": "guess",
+      "objective": 0,
       "fen": "3r2k1/4bppp/5n2/3p4/8/1BN5/5PPP/3R2K1 w - - 0 1",
       "text": "Gana el peón de d5.",
       "solution": [
@@ -41,24 +42,26 @@
     },
     {
       "type": "quiz",
+      "objective": 2,
       "fen": "3r2k1/4bppp/5n2/3p4/8/1BN5/5PPP/6K1 w - - 0 1",
       "text": "Ahora no tienes la torre de d1. ¿Ganas el peón con Cxd5?",
       "options": [
-        "Sí, porque el caballo vale más que el peón.",
-        "No: dos atacantes contra dos defensores. Tras Cxd5 Cxd5 Axd5 Txd5 habrás dado dos piezas por caballo y peón.",
-        "Sí, porque capturas primero."
+        "Sí: tras Cxd5 Cxd5 Axd5 la última captura es mía y gano un peón.",
+        "No: dos contra dos. Tras Cxd5 Cxd5 Axd5 Txd5 das dos piezas por caballo y peón.",
+        "Sí, empezando por Axd5: el alfil vale menos que la torre que defiende."
       ],
       "answer": 1,
       "explanation": "Con atacantes y defensores igualados, la última captura es del rival. Pierdes una pieza por un peón.",
-      "why": ["Cuenta atacantes y defensores de d5: la última captura no es tuya.", "", "Capturar primero no basta: el rival recaptura más veces."]
+      "why": ["Cuenta los defensores: la torre de d8 también recaptura en d5.", "", "Da igual con qué empieces: con dos contra dos, la última captura es del rival."]
     },
     {
       "type": "quiz",
+      "objective": 1,
       "text": "Una casilla está atacada por tu torre y tu alfil, y defendida solo por un peón rival. Allí hay un caballo rival. ¿Con qué capturas?",
       "options": [
-        "Con el alfil: si el peón recaptura, cambias alfil por caballo, que valen lo mismo.",
-        "No capturo.",
-        "Con la torre, que es más fuerte."
+        "Con el alfil: si el peón recaptura, cambias alfil por caballo.",
+        "No capturo: un caballo defendido por un peón nunca se puede ganar.",
+        "Con la torre, que es más fuerte y aguanta mejor la recaptura."
       ],
       "answer": 0,
       "explanation": "Si capturas con la torre y el peón recaptura, das una torre (5) por un caballo (3). Con el alfil, como mucho cambias pieza por pieza. Captura con la pieza más barata para arriesgar menos.",

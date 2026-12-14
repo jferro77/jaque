@@ -50,6 +50,7 @@
   },
   {
    "type": "guess",
+   "objective": 2,
    "fen": "r1bqkb1r/pppn1ppp/5n2/3N2B1/3P4/8/PP2PPPP/R2QKBNR b KQkq - 0 6",
    "solution": [
     "Nxd5",
@@ -63,17 +64,18 @@
   },
   {
    "type": "quiz",
+   "objective": 2,
    "fen": "r1bqkb1r/pppn1ppp/4pn2/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR w KQkq - 4 5",
    "text": "Con blancas, ¿qué enseña la trampa del elefante?",
    "options": [
-    "Que la clavada del alfil de g5 no es absoluta: el negro puede entregar la dama si recupera más",
-    "Que nunca hay que jugar Ag5",
-    "Que el negro siempre gana",
-    "Que d5 siempre está bien defendido"
+     "Que la clavada de Ag5 no es absoluta: el negro entrega la dama y recupera más",
+     "Que Ag5 es un error en el Gambito de Dama y el alfil debe ir a f4",
+     "Que el peón de d5 está mal defendido y se puede comer cuando se quiera",
+     "Que el caballo de d7 encierra al alfil de c8 y el negro sufre toda la partida"
    ],
    "answer": 0,
    "explanation": "La dama no es el rey: si el negro puede responder con un jaque y recuperar material, la \"clavada\" desaparece. Antes de comer, revisa los jaques del rival.",
-   "why": ["", "Ag5 es una buena jugada; la lección es otra.", "El negro solo gana si el blanco come sin mirar.", "En la trampa, comer en d5 es justo lo que sale mal."]
+   "why": ["", "Ag5 es una buena jugada; la lección es otra.", "En la trampa, comer en d5 es justo lo que sale mal.", "Ese es un problema real del negro, pero no es lo que enseña la trampa."]
   }
  ]
 }

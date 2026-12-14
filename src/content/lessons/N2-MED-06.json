@@ -17,6 +17,7 @@
     },
     {
       "type": "guess",
+      "objective": 1,
       "fen": "3q1rk1/pp3ppp/8/8/8/2N5/PP3PPP/3Q1RK1 w - - 0 1",
       "text": "Juegas con blancas. Con una pieza de más, ¿qué cambio simplifica la partida?",
       "solution": ["Qxd8"],
@@ -26,11 +27,12 @@
     },
     {
       "type": "quiz",
+      "objective": 0,
       "text": "Tienes una pieza de más. Tu rival te ofrece un peón a cambio de abrir la columna de tu rey. ¿Qué haces?",
       "options": [
-        "Lo rechazo: no necesito más material y no quiero darle contrajuego.",
-        "Lo acepto: más material siempre es mejor.",
-        "Ofrezco tablas."
+        "Lo rechazo: no necesito más material ni darle contrajuego.",
+        "Lo acepto: más material siempre acerca la victoria.",
+        "Ofrezco tablas: con el rey abierto no vale la pena arriesgar."
       ],
       "answer": 0,
       "explanation": "Con una ventaja grande, lo importante es no dar oportunidades. Un peón de más no compensa un ataque contra tu rey.",
@@ -38,11 +40,12 @@
     },
     {
       "type": "quiz",
+      "objective": 2,
       "text": "En el final con una pieza de más, ¿qué es más eficaz?",
       "options": [
-        "Esperar a que el rival se rinda.",
-        "Cambiar la pieza de más por un peón.",
-        "Usar la pieza y el rey para ganar peones rivales o empujar un peón propio hasta coronar."
+        "Esperar con jugadas seguras a que el rival se rinda.",
+        "Devolver la pieza por un peón para llegar a un final de peones.",
+        "Usar la pieza y el rey para ganar peones y coronar uno propio."
       ],
       "answer": 2,
       "explanation": "Para dar mate hace falta coronar un peón (o tener material suficiente). La pieza de más sirve para ganar los peones rivales y escoltar los tuyos.",

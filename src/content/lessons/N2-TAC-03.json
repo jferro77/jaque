@@ -19,6 +19,7 @@
     },
     {
       "type": "guess",
+      "objective": 1,
       "fen": "5q2/8/8/2k5/8/8/6PP/2B3K1 w - - 0 1",
       "text": "Juegas con blancas. ¿Qué jaque de alfil gana la dama?",
       "solution": ["Ba3+"],
@@ -28,6 +29,7 @@
     },
     {
       "type": "guess",
+      "objective": 1,
       "fen": "1q6/8/8/8/1k6/8/6K1/7R w - - 0 1",
       "text": "Ahora con la torre. El rey negro y su dama están en la columna b.",
       "solution": ["Rb1+"],
@@ -37,18 +39,20 @@
     },
     {
       "type": "quiz",
+      "objective": 2,
       "text": "Una torre blanca ataca a una torre negra; detrás, en la misma línea, está la dama negra. ¿Es una clavada o una enfilada?",
       "options": [
-        "Una clavada (relativa): la pieza de delante vale menos que la de atrás.",
-        "Una enfilada: la pieza de delante vale más.",
-        "Ninguna de las dos."
+        "Una clavada (relativa): la de delante vale menos que la de atrás.",
+        "Una enfilada: la torre negra tendrá que apartarse y cae la dama.",
+        "Ninguna: para eso haría falta que detrás estuviera el rey."
       ],
       "answer": 0,
       "explanation": "Delante está la torre (5) y detrás la dama (9): si la torre se aparta, pierde la dama. Eso es una clavada. En la enfilada la pieza de delante es la más valiosa.",
-      "why": ["", "En la enfilada la pieza valiosa va delante; aquí va detrás.", "Torre delante y dama detrás en la misma línea: algo es."]
+      "why": ["", "En la enfilada la pieza valiosa va delante; aquí va detrás.", "La clavada relativa no necesita al rey: basta una pieza más valiosa detrás."]
     },
     {
       "type": "quiz",
+      "objective": 0,
       "text": "¿Qué pieza NO puede hacer una enfilada?",
       "options": ["La torre", "El caballo", "El alfil"],
       "answer": 1,

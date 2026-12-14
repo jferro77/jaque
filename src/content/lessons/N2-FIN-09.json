@@ -20,6 +20,7 @@
     },
     {
       "type": "guess",
+      "objective": 2,
       "fen": "7k/8/6K1/3B4/8/8/8/2B5 w - - 0 1",
       "text": "El rey negro está en la esquina. El alfil de d5 cubre g8 y tu rey vigila g7 y h7. Da mate en una.",
       "solution": [
@@ -31,11 +32,12 @@
     },
     {
       "type": "quiz",
+      "objective": 2,
       "fen": "7k/8/5K2/3B4/8/8/8/2B5 w - - 0 1",
       "text": "Rey blanco en f6, alfiles en d5 y c1, rey negro en h8. ¿Qué jugada sería un error que regala tablas?",
       "options": [
         "Ae4",
-        "Rg6?? (no hay jaque y el rey negro, en h8, se queda sin jugadas: ahogado)",
+        "Rg6",
         "Rf7"
       ],
       "answer": 1,

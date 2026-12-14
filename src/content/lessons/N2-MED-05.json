@@ -18,6 +18,7 @@
     },
     {
       "type": "guess",
+      "objective": 1,
       "fen": "3r2k1/pp3ppp/1b3n2/3p4/8/5B2/PP2NPPP/3R2K1 w - - 0 1",
       "text": "Juegas con blancas. Suma un tercer atacante sobre d5.",
       "solution": ["Nc3"],
@@ -28,11 +29,12 @@
     },
     {
       "type": "quiz",
+      "objective": 2,
       "text": "¿Qué ventaja tiene atacar un peón débil aunque no lo ganes enseguida?",
       "options": [
-        "Las piezas rivales quedan atadas a su defensa y tú decides dónde abrir otro frente.",
-        "Ninguna: si no lo ganas, pierdes el tiempo.",
-        "Obliga al rival a cambiar damas."
+        "Las piezas rivales quedan atadas a defenderlo y tú eliges otro frente.",
+        "Ninguna: si no lo ganas pronto, solo has perdido el tiempo.",
+        "Obliga al rival a cambiar damas para aliviar la presión."
       ],
       "answer": 0,
       "explanation": "Un defensor que vigila un peón no ataca. Con las piezas rivales atadas, puedes atacar un segundo punto débil: el rival no podrá defender los dos.",
@@ -40,11 +42,12 @@
     },
     {
       "type": "quiz",
+      "objective": 0,
       "text": "¿Dónde conviene colocar una pieza para FIJAR un peón aislado de d5?",
       "options": [
-        "Lejos, en el flanco de dama.",
-        "Justo delante de él, en d4: el peón no puede avanzar y la pieza no puede ser atacada por peones.",
-        "Detrás del peón, en d6."
+        "Lejos, en el flanco de dama, para no estorbar a las torres.",
+        "Delante, en d4: el peón no avanza y ningún peón puede echarla.",
+        "Detrás, en d6, para atacarlo desde su propio campo."
       ],
       "answer": 1,
       "explanation": "La casilla de delante de un peón aislado es un puesto ideal: ningún peón rival puede atacarla, y bloquea el peón para que siga siendo un blanco.",

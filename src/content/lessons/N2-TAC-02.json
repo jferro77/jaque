@@ -19,6 +19,7 @@
     },
     {
       "type": "guess",
+      "objective": 1,
       "fen": "4k3/pp3ppp/8/4q3/8/8/PP3PPP/R4K2 w - - 0 1",
       "text": "Juegas con blancas. ¿Cómo clavas la dama negra contra su rey?",
       "solution": ["Re1"],
@@ -28,6 +29,7 @@
     },
     {
       "type": "guess",
+      "objective": 2,
       "fen": "2b1k3/pp4pp/3p4/4n3/8/8/PP3PPP/4R1K1 w - - 0 1",
       "text": "El caballo de e5 está clavado: detrás está el rey. Está defendido por el peón de d6, así que la torre no lo gana sola. ¿Qué pieza barata puede atacarlo?",
       "solution": ["f4"],
@@ -58,6 +60,7 @@
     },
     {
       "type": "quiz",
+      "objective": 0,
       "text": "Un alfil blanco en b5 ataca un caballo negro en c6, y detrás, en e8, está el rey negro. ¿Qué tipo de clavada es?",
       "options": [
         "Relativa: el caballo puede moverse, aunque pierda el rey.",
@@ -70,11 +73,12 @@
     },
     {
       "type": "quiz",
+      "objective": 2,
       "text": "¿Cuál es la mejor forma de aprovechar una pieza clavada?",
       "options": [
-        "Cambiarla enseguida por una de tus piezas.",
-        "Atacarla otra vez, mejor con una pieza de menos valor (por ejemplo un peón).",
-        "Dejarla tranquila: ya no hace nada."
+        "Cambiarla enseguida por una de tus piezas de igual valor.",
+        "Atacarla otra vez, mejor con algo de menos valor, como un peón.",
+        "Dejarla tranquila: una pieza clavada ya no hace nada."
       ],
       "answer": 1,
       "explanation": "La pieza clavada no puede escapar. Si sumas atacantes, sobre todo baratos, el rival no podrá defenderla y la perderá.",

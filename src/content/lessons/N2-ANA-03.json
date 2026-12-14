@@ -17,11 +17,12 @@
     },
     {
       "type": "quiz",
+      "objective": 2,
       "text": "En tus últimas 10 partidas, la mayoría de errores graves ocurren en las jugadas 5–12, cuando dejas piezas sin defensa o tu rey en el centro. ¿Qué te conviene estudiar?",
       "options": [
-        "Partidas de campeones del mundo.",
-        "Principios de apertura y las primeras jugadas de tu repertorio, con atención a la seguridad de las piezas.",
-        "Finales de torres."
+        "Partidas comentadas de campeones del mundo, para entender mejor los planes.",
+        "Principios de apertura y tu repertorio, vigilando la seguridad de piezas y rey.",
+        "Finales de torres, porque son los más frecuentes en las partidas reales."
       ],
       "answer": 1,
       "explanation": "Los errores en la apertura se corrigen con principios claros (desarrollo, enroque, no mover la misma pieza dos veces) y conociendo tu repertorio.",
@@ -29,27 +30,28 @@
     },
     {
       "type": "quiz",
+      "objective": 2,
       "text": "Llegas a menudo a finales con ventaja y acabas en tablas. ¿Qué conviene estudiar?",
       "options": [
-        "Aperturas más agresivas.",
-        "Nada, es mala suerte.",
-        "Finales básicos: oposición, casillas clave, peón pasado y técnica de conversión."
+        "Aperturas más agresivas, para ganar antes de llegar al final.",
+        "Táctica: en los finales casi todo se decide con combinaciones.",
+        "Finales básicos: oposición, casillas clave y cómo convertir la ventaja."
       ],
       "answer": 2,
       "explanation": "Dejar escapar finales ganados es muy común y se corrige con poca teoría bien sabida, como la de este nivel.",
-      "why": ["Llegas bien a los finales; el problema está después, no en la apertura.", "Si se repite, no es suerte: hay algo concreto que aprender.", ""]
+      "why": ["Llegas bien a los finales; el problema está después, no en la apertura.", "En estos finales decide la técnica (oposición, casillas clave), no las combinaciones.", ""]
     },
     {
       "type": "quiz",
       "text": "¿Por qué no basta con mirar solo el resultado de la partida?",
       "options": [
-        "Porque el resultado no se guarda.",
-        "Porque las tablas no cuentan.",
-        "Porque una partida ganada puede tener errores graves que el rival no castigó, y una perdida puede deberse a un único fallo."
+        "Porque el resultado depende sobre todo del tiempo que quedaba en el reloj.",
+        "Porque las tablas no cuentan y solo hay que mirar las ganadas y las perdidas.",
+        "Porque una victoria puede esconder errores que el rival no castigó, y una derrota, un solo fallo."
       ],
       "answer": 2,
       "explanation": "Revisa también las partidas ganadas: los errores que el rival no vio volverán a aparecer contra rivales mejores.",
-      "why": ["El resultado se guarda, pero no dice cómo se jugó la partida.", "Las tablas cuentan; el problema es que el resultado esconde los errores.", ""]
+      "why": ["El reloj influye, pero el resultado tampoco dice cómo se jugó la partida.", "Las tablas cuentan; el problema es que el resultado esconde los errores.", ""]
     }
   ]
 }

@@ -1049,3 +1049,17 @@ No comprobado en el navegador: el estado ámbar «Por repasar» (ninguna lecció
 - Validador `--level=1 --strict-rules` con Stockfish: 41/41, A-01 0 · A-04 0; correcta = la más larga en 28/61 (46 %,
   antes 66 %). Quedan 2 avisos de motor previos en pasos `guess` (N1-CAL-06 paso 2 …f5 ≈ …Cf6; N1-MED-04 paso 2
   Cd5 ≈ Tfd1). Tests 218/218, lint 0. No recorrido en el navegador.
+
+## Auditoría 14-12 · Fase 2 · N2 (contenido) (2026-12-14)
+- **A-01**: reescritos los distractores de 70 quiz de N2 (los 67 avisos y tres quiz que delataban la respuesta con
+  «#» o «??»: N2-CAL-06 pasos 1–2, N2-FIN-09). Distractores con errores típicos y el mismo largo; varias correctas
+  acortadas; `why` reescrito a juego. Resultado: A-01 0 avisos; la correcta es la más larga en 40/84 (antes 75/84).
+- **M-10**: N2-TAC-01 ya no dice «En el nivel 1 viste…»; N2-FIN-06 ya no da por vista la regla del cuadrado.
+- **B-07**: N2-TAC-01, éxito de Td5: …Cd6 o …Ad7 defienden, pero la torre las captura allí.
+- **Fuera de la lista**: el quiz final de N2-FIN-01 (Re6, Pe5 contra Re8, mueven blancas) decía «tablas» y ganan las
+  blancas (Stockfish: mate en 14; el rey en sexta delante del peón gana siempre). Cambiado a Re5, Pe4 contra Re7.
+- **M-04**: `objective` en todos los `guess`/`quiz` de N2 salvo 3 que no encajan en ningún objetivo
+  (N2-ANA-03 p.4, N2-EST-05 p.5, N2-TAC-08 p.7). Objetivos sin ejercicio (quedan «pendiente»): p. ej. N2-ANA-01 O3,
+  N2-APE-01 «h3 y Ab3», N2-FIN-08 «estudio de Réti».
+- Validación: `--level=2 --strict-rules` con Stockfish: 46/46, A-01 0 · A-04 0. `npm test` y `npm run lint` en verde.
+- Ojo: los quiz con `fen` no se comprueban con el motor (solo los `guess`); el fallo de N2-FIN-01 pasó por eso.

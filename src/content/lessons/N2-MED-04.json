@@ -19,6 +19,7 @@
     },
     {
       "type": "guess",
+      "objective": 0,
       "fen": "6k1/5p1p/6pQ/5N2/8/8/5PPP/6K1 w - - 0 1",
       "text": "Mate en una.",
       "solution": ["Qg7#"],
@@ -27,6 +28,7 @@
     },
     {
       "type": "guess",
+      "objective": 0,
       "fen": "5rk1/5pp1/8/6N1/7Q/8/5PPP/6K1 w - - 0 1",
       "text": "Ahora el caballo está en g5. Mate en una.",
       "solution": ["Qh7#"],
@@ -35,11 +37,12 @@
     },
     {
       "type": "quiz",
+      "objective": 2,
       "text": "Defiendes con negras, enrocado corto. El rival tiene dama en h5 y caballo en g5. ¿Qué amenaza?",
       "options": [
-        "Nada, el caballo está lejos.",
-        "Dxh7 mate (si h7 solo está defendido por el rey).",
-        "Cambiar damas."
+        "Nada todavía: el caballo de g5 está demasiado lejos.",
+        "Dxh7 mate, si h7 solo lo defiende el rey.",
+        "Cambiar damas para llegar a un final mejor."
       ],
       "answer": 1,
       "explanation": "Es el patrón clásico: dama y caballo sobre h7. Hay que defender h7 con otra pieza (por ejemplo un caballo en f6) o eliminar el caballo de g5.",

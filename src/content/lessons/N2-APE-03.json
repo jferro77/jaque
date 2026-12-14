@@ -47,32 +47,34 @@
   },
   {
    "type": "quiz",
+   "objective": 0,
    "fen": "rnb1kb1r/ppp1pppp/5n2/q7/3P4/2N2N2/PPP2PPP/R1BQKB1R b KQkq - 2 5",
    "text": "¿Por qué …c6 es una jugada útil en la Escandinava?",
    "options": [
-    "Permite enrocar largo enseguida",
-    "Da casilla de retirada a la dama y quita b5 y d5 a los caballos blancos",
-    "Prepara …c5 en la siguiente",
-    "Ataca d4"
+     "Prepara el enroque largo, con el rey protegido por c6 y b7",
+     "Da casilla de retirada a la dama y quita b5 y d5 a los caballos",
+     "Prepara …c5 para atacar el centro blanco en la siguiente jugada",
+     "Abre una diagonal a la dama hacia el flanco de rey blanco"
    ],
    "answer": 1,
    "explanation": "La dama en a5 puede verse acosada (Ad2, Cd5, b4). Con …c6 tiene c7 y los caballos blancos pierden casillas.",
-   "why": ["…c6 no tiene nada que ver con el enroque largo.", "", "…c6 y luego …c5 sería perder un tiempo.", "Un peón en c6 no ataca d4."],
+   "why": ["…c6 no tiene nada que ver con el enroque largo.", "", "…c6 y luego …c5 sería perder un tiempo.", "La dama de a5 no gana ninguna diagonal con …c6: lo que gana es una casilla de retirada."],
    "orientation": "black"
   },
   {
    "type": "quiz",
+   "objective": 1,
    "fen": "rnb1kb1r/pp3ppp/2p1pn2/q7/2BP4/2N2N2/PPP2PPP/R1BQK2R w KQkq - 0 7",
    "text": "Aquí el negro jugó …e6 antes de …Af5. ¿Qué problema crea?",
    "options": [
-    "No puede enrocar",
-    "Ninguno",
-    "El alfil de c8 queda encerrado detrás de e6",
-    "Pierde la dama"
+     "El negro ya no puede enrocar corto por el alfil de c4",
+     "Ninguno: es el orden normal de desarrollo del negro",
+     "El alfil de c8 queda encerrado detrás de e6",
+     "La dama de a5 se queda sin casillas y puede caer"
    ],
    "answer": 2,
    "explanation": "Primero el alfil, después …e6. Es la misma regla de la Caro-Kann y de la Eslava.",
-   "why": ["Nada impide el enroque: el problema está en otra pieza.", "Sí lo hay: mira qué pieza ha perdido su diagonal.", "", "Ninguna pieza blanca ataca la dama ahora."],
+   "why": ["Nada impide el enroque: el problema está en otra pieza.", "Sí lo hay: mira qué pieza ha perdido su diagonal.", "", "La dama aún tiene casillas: el problema es otra pieza."],
    "orientation": "black"
   }
  ]

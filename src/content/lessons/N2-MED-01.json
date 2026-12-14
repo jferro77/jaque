@@ -61,6 +61,7 @@
     },
     {
       "type": "guess",
+      "objective": 2,
       "fen": "rn2kb1r/p3qppp/2p2n2/1p2p1B1/2B1P3/1QN5/PPP2PPP/R3K2R w KQkq - 0 10",
       "text": "Morphy no retiró el alfil: sacrificó una pieza para abrir líneas hacia el rey negro, que sigue en el centro. ¿Qué jugó?",
       "solution": [
@@ -93,6 +94,7 @@
     },
     {
       "type": "guess",
+      "objective": 2,
       "fen": "3rkb1r/p2nqppp/5n2/1B2p1B1/4P3/1Q6/PPP2PPP/2KR3R w k - 3 13",
       "text": "Todas las piezas blancas atacan. Elimina un defensor con un nuevo sacrificio.",
       "solution": [
@@ -117,6 +119,7 @@
     },
     {
       "type": "guess",
+      "objective": 1,
       "fen": "4kb1r/p2n1ppp/4q3/4p1B1/4P3/1Q6/PPP2PPP/2KR4 w k - 0 16",
       "text": "El remate: mate en 2.",
       "solution": [
@@ -130,11 +133,12 @@
     },
     {
       "type": "quiz",
+      "objective": 0,
       "text": "¿Cuál es la lección principal de esta partida?",
       "options": [
-        "Con ventaja de desarrollo y el rey rival en el centro, hay que abrir líneas rápido, incluso sacrificando material.",
-        "Hay que cambiar damas cuanto antes.",
-        "Los peones son más importantes que las piezas."
+        "Con más desarrollo y el rey rival en el centro, abre líneas rápido, aunque cueste material.",
+        "Que conviene cambiar damas pronto para que el rival no pueda contraatacar.",
+        "Que hay que ganar peones en la apertura y defenderlos hasta el final."
       ],
       "answer": 0,
       "explanation": "Las negras perdieron tiempos (...Ag4xf3, ...b5) y nunca enrocaron. Morphy usó cada tiempo para desarrollar y, cuando todo estuvo listo, abrió el centro con sacrificios.",

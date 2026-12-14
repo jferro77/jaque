@@ -18,6 +18,7 @@
     },
     {
       "type": "guess",
+      "objective": 1,
       "fen": "r4rk1/pp2bppp/3p4/4p3/2P1P3/4N3/PP3PPP/R4RK1 w - - 0 1",
       "text": "Juegas con blancas. Lleva el caballo a su puesto avanzado.",
       "solution": ["Nd5"],
@@ -28,12 +29,13 @@
     },
     {
       "type": "quiz",
+      "objective": 0,
       "fen": "r4rk1/pp2bppp/3p4/4p3/2P1P3/4N3/PP3PPP/R4RK1 w - - 0 1",
       "text": "¿Por qué el alfil de e7 es un alfil malo?",
       "options": [
-        "Porque sus propios peones (d6, e5) están en casillas del mismo color y le cierran el paso.",
-        "Porque está en la segunda fila.",
-        "Porque los alfiles siempre son peores que los caballos."
+        "Porque sus peones de d6 y e5 están en casillas de su color y le tapan el paso.",
+        "Porque está en la segunda fila y todavía no ha salido a jugar.",
+        "Porque los alfiles siempre son peores que los caballos en el medio juego."
       ],
       "answer": 0,
       "explanation": "Un alfil es malo cuando sus peones fijos están en casillas de su color: le tapan las diagonales y no defiende las casillas del otro color.",
@@ -41,6 +43,7 @@
     },
     {
       "type": "quiz",
+      "objective": 2,
       "text": "En una posición tranquila, sin tácticas, ¿qué pregunta te ayuda a encontrar un buen plan?",
       "options": [
         "¿Cómo cambio todas las piezas?",

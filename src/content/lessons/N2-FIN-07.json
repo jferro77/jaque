@@ -37,6 +37,7 @@
     },
     {
       "type": "guess",
+      "objective": 0,
       "fen": "8/8/8/8/8/4Q3/3p4/K2k4 w - - 0 1",
       "text": "Tu rey ya está cerca. El rey negro tapa su peón en d1. Da mate en 2.",
       "solution": ["Qe4", "Kc1", "Qb1#"],
@@ -46,28 +47,30 @@
     },
     {
       "type": "quiz",
+      "objective": 2,
       "fen": "8/8/8/8/8/1Q6/2p5/k1K5 b - - 0 1",
       "text": "EXCEPCIÓN (peón de alfil): las blancas acaban de jugar Rc1 y mueven las negras. ¿Qué ocurre?",
       "options": [
-        "Las negras coronan.",
-        "Las blancas dan mate en la jugada siguiente.",
-        "Ahogado: el rey negro no tiene jugadas y el peón está bloqueado. Tablas."
+        "El rey negro escapa por a2 y el peón sigue amenazando coronar.",
+        "Las blancas ganan el peón y después dan mate.",
+        "Ahogado: el rey negro no tiene jugadas y el peón está bloqueado."
       ],
       "answer": 2,
       "explanation": "Con el peón de alfil, el defensor se refugia en la esquina (a1) y si la dama captura el peón o el rey se acerca sin cuidado, aparece el ahogado. Con el peón de torre pasa algo parecido: el rey defensor se mete en la esquina delante del peón.",
-      "why": ["El rey blanco está en c1: el peón no puede avanzar.", "Juegan las negras, y no tienen ninguna jugada legal.", ""]
+      "why": ["La dama de b3 controla a2: el rey negro no tiene adónde ir.", "Juegan las negras, y no tienen ninguna jugada legal.", ""]
     },
     {
       "type": "quiz",
+      "objective": 2,
       "text": "¿Contra qué peones en séptima suele ganar la dama sin problemas?",
       "options": [
-        "Contra ninguno: siempre son tablas.",
+        "Contra todos: la dama siempre gana a un peón solo.",
         "Peones centrales (d, e) y de caballo (b, g).",
-        "Solo peones de torre."
+        "Solo contra peones de torre, que están en el borde."
       ],
       "answer": 1,
       "explanation": "Con peones centrales y de caballo la técnica del ciclo funciona. Con peones de alfil y de torre, el rey defensor encuentra ahogados en la esquina, salvo que tu rey esté ya muy cerca.",
-      "why": ["Con muchos peones la dama gana sin problemas.", "", "Con el peón de torre aparece el ahogado y suelen ser tablas."]
+      "why": ["Con peones de alfil y de torre aparecen ahogados y suelen ser tablas.", "", "Con el peón de torre aparece el ahogado y suelen ser tablas."]
     }
   ]
 }

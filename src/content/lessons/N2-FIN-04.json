@@ -32,12 +32,13 @@
     },
     {
       "type": "quiz",
+      "objective": 2,
       "fen": "8/8/5k2/7P/6K1/8/8/8 b - - 0 1",
       "text": "Defiendes con negras. ¿Cuál es el plan?",
       "options": [
         "Llevar el rey a la esquina h8 (por g7): entonces son tablas.",
-        "Atacar el peón desde h6.",
-        "Alejar el rey para no quedar ahogado."
+        "Atacar el peón desde h6 y ganarlo antes de que avance.",
+        "Alejar el rey del borde para no acabar ahogado en la esquina."
       ],
       "answer": 0,
       "explanation": "El rey negro llega a la zona de g7 y h8 sin problemas. Una vez en la esquina, el peón de torre no puede coronar.",
@@ -45,23 +46,25 @@
     },
     {
       "type": "quiz",
+      "objective": 1,
       "text": "¿Por qué un peón de torre gana menos que un peón central?",
       "options": [
-        "Porque al coronar se convierten siempre en torre.",
-        "Porque el rey atacante solo puede rodear al defensor por un lado, y el borde provoca ahogados.",
-        "Porque los peones de torre no pueden coronar."
+        "Porque al coronar en la esquina se convierte siempre en una torre.",
+        "Porque el rey atacante solo rodea por un lado, y el borde provoca ahogados.",
+        "Porque los peones de torre avanzan más despacio que los centrales."
       ],
       "answer": 1,
       "explanation": "Sin espacio al otro lado, el rey defensor no puede ser empujado fuera de la esquina, y las maniobras para hacerlo acaban en ahogado.",
-      "why": ["Al coronar se puede elegir pieza, como con cualquier peón.", "", "Pueden coronar como cualquier otro peón."]
+      "why": ["Al coronar se puede elegir pieza, como con cualquier peón.", "", "Avanzan igual que cualquier peón: el problema es el borde."]
     },
     {
       "type": "quiz",
+      "objective": 0,
       "text": "Tienes rey y peón de torre; el rey rival está lejos, fuera del cuadrado del peón. ¿Qué haces?",
       "options": [
-        "Llevar primero mi rey a la esquina contraria.",
-        "Empujar el peón: si el rey rival no alcanza la esquina, el peón corona.",
-        "Ofrecer tablas, porque es peón de torre."
+        "Llevar primero mi rey a la esquina contraria para escoltar el peón.",
+        "Empujar el peón: si el rey rival no llega a la esquina, corona.",
+        "Ofrecer tablas: con peón de torre no se puede ganar nunca."
       ],
       "answer": 1,
       "explanation": "Las tablas solo llegan si el defensor alcanza la esquina a tiempo. Si no puede, el peón de torre corona como cualquier otro.",

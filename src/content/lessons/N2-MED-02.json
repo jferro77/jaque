@@ -34,6 +34,7 @@
     },
     {
       "type": "guess",
+      "objective": 0,
       "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
       "text": "Juegas con blancas. Empieza el plan lento: prepara d4.",
       "solution": ["c3"],
@@ -44,6 +45,7 @@
     },
     {
       "type": "guess",
+      "objective": 1,
       "fen": "r1bq1rk1/bpp2ppp/p1np1n2/4p3/4P3/1BPP1N2/PP3PPP/RNBQR1K1 w - - 2 9",
       "text": "Las dos partes han terminado lo más urgente. ¿Cómo desarrollas el caballo de b1, que no puede ir a c3?",
       "solution": ["Nbd2"],
@@ -53,6 +55,7 @@
     },
     {
       "type": "guess",
+      "objective": 1,
       "fen": "r2q1rk1/bpp2ppp/p1npbn2/4p3/4P3/1BPP1N2/PP1N1PPP/R1BQR1K1 w - - 4 10",
       "text": "Sigue la maniobra del caballo.",
       "solution": ["Nf1"],
@@ -63,6 +66,7 @@
     },
     {
       "type": "guess",
+      "objective": 1,
       "fen": "r2q1rk1/bpp2pp1/p1npbn1p/4p3/4P3/1BPP1N2/PP3PPP/R1BQRNK1 w - - 0 11",
       "text": "Termina la maniobra.",
       "solution": ["Ng3"],
@@ -72,15 +76,16 @@
     },
     {
       "type": "quiz",
+      "objective": 0,
       "text": "¿Por qué las blancas juegan c3 y d3 en vez de d4 enseguida?",
       "options": [
-        "Para preparar d4 con apoyo, sin perder el peón central, y mantener tensión.",
-        "Porque d4 es ilegal en esa posición.",
-        "Para encerrar su propio alfil."
+        "Para preparar d4 con apoyo, sin perder el peón central.",
+        "Para proteger el alfil de c4 de un ataque con …d5.",
+        "Para atacar enseguida en el flanco de dama con b4 y a4."
       ],
       "answer": 0,
       "explanation": "En la Italiana lenta las blancas desarrollan primero y abren el centro cuando sus piezas están listas: c3 apoya d4 y d3 sostiene e4.",
-      "why": ["", "d4 es legal; el motivo es prepararlo bien.", "Nadie mueve peones para encerrar sus piezas: c3 y d3 tienen otro fin."]
+      "why": ["", "El alfil de c4 no necesita esos peones: c3 y d3 preparan d4 y sostienen e4.", "b4 y a4 pueden llegar más tarde, pero c3 y d3 tienen otro fin: preparar d4."]
     }
   ]
 }

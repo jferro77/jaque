@@ -20,6 +20,7 @@
     },
     {
       "type": "guess",
+      "objective": 1,
       "fen": "q5k1/6pp/5p2/3N4/8/1B6/5PPP/6K1 w - - 0 1",
       "text": "Juegas con blancas. Mueve el caballo para descubrir el jaque y, a la vez, atacar la dama de a8.",
       "solution": ["Nc7+"],
@@ -30,6 +31,7 @@
     },
     {
       "type": "guess",
+      "objective": 1,
       "fen": "6k1/pp2qppp/8/8/4B3/8/PP3PPP/4R1K1 w - - 0 1",
       "text": "Ahora la línea es la columna e: tu torre apunta a la dama negra, pero tu alfil está en medio. Mueve el alfil con una amenaza tan fuerte que las negras no tengan tiempo de salvar la dama.",
       "solution": ["Bxh7+"],
@@ -39,11 +41,12 @@
     },
     {
       "type": "quiz",
+      "objective": 2,
       "text": "¿Qué es un jaque doble?",
       "options": [
-        "Una jugada en la que la pieza que se mueve y la que se destapa dan jaque a la vez.",
-        "Un jaque dado por dos peones.",
-        "Un jaque que se da dos veces seguidas."
+        "Una jugada en la que la pieza que mueve y la descubierta dan jaque a la vez.",
+        "Un jaque que dan a la vez dos peones que se protegen entre sí.",
+        "Un jaque que se repite dos veces seguidas con la misma pieza."
       ],
       "answer": 0,
       "explanation": "En el jaque doble dan jaque dos piezas a la vez. No se puede capturar ni tapar los dos: el rey está obligado a moverse.",
@@ -51,15 +54,16 @@
     },
     {
       "type": "quiz",
+      "objective": 0,
       "text": "Antes de mover, ¿qué deberías mirar para no sufrir una descubierta?",
       "options": [
-        "Solo las piezas que te atacan directamente ahora.",
-        "Los peones del flanco de dama.",
-        "Si tu rey o tu dama están en la misma línea que una pieza rival de largo alcance, aunque haya otra pieza en medio."
+        "Solo las piezas rivales que ya atacan a alguna de tus piezas en este momento.",
+        "Los caballos rivales, que son las únicas piezas que saltan por encima de otras.",
+        "Si tu rey o dama están en línea con una pieza rival de largo alcance, aunque haya algo en medio."
       ],
       "answer": 2,
       "explanation": "Una línea tapada puede abrirse en una jugada. Si tu rey o tu dama están detrás de una pieza rival en línea con un alfil, torre o dama enemigos, ojo: el rival puede descubrir.",
-      "why": ["La descubierta viene de una pieza que aún está tapada.", "Los peones lejanos no te avisan de una descubierta.", ""]
+      "why": ["La descubierta viene de una pieza que aún está tapada.", "La descubierta viene de piezas de largo alcance, no de los saltos del caballo.", ""]
     }
   ]
 }

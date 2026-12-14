@@ -18,6 +18,7 @@
     },
     {
       "type": "guess",
+      "objective": 0,
       "fen": "2r3k1/pp3ppp/2p5/8/8/8/PP3PPP/3R2K1 w - - 0 1",
       "text": "Juegas con blancas. Invade la séptima.",
       "solution": ["Rd7"],
@@ -27,23 +28,25 @@
     },
     {
       "type": "quiz",
+      "objective": 2,
       "text": "Tienes dos torres en la séptima y el rey rival está en g8 con peones en f7, g7 y h7. ¿Qué peligro corren las negras?",
       "options": [
-        "Que las torres queden atrapadas.",
-        "Que las torres capturen peones dando jaque o creen redes de mate en la octava.",
-        "Ninguno: las torres están lejos del rey."
+        "Que las torres queden encerradas en la séptima sin poder volver.",
+        "Que las torres coman peones con jaque o tejan una red de mate.",
+        "Ninguno serio: dos torres sin dama no pueden dar mate a un rey enrocado."
       ],
       "answer": 1,
       "explanation": "Dos torres en séptima (\"los cerdos en séptima\") devoran peones y a menudo dan mate o jaque perpetuo con el rey encerrado.",
-      "why": ["Con los peones y el rey ahí, las torres tienen objetivos de sobra.", "", "Están en la fila de al lado del rey: el peligro es muy real."]
+      "why": ["Con los peones y el rey ahí, las torres tienen objetivos de sobra.", "", "Están en la fila de al lado del rey y lo encierran: dos torres en séptima dan mate a menudo."]
     },
     {
       "type": "quiz",
+      "objective": 1,
       "text": "¿Por qué la séptima fila es tan buena para la torre?",
       "options": [
-        "Porque allí están los peones rivales que aún no se han movido y porque encierra al rey en la última fila.",
-        "Porque la torre no puede ser atacada allí.",
-        "Porque así se defiende tu propio rey."
+        "Porque ataca los peones que aún no se han movido y encierra al rey en su última fila.",
+        "Porque allí la torre no puede ser atacada por los peones ni por el rey rival.",
+        "Porque desde allí la torre defiende a su propio rey contra los jaques."
       ],
       "answer": 0,
       "explanation": "Objetivos fáciles y un rey encerrado: la torre en séptima ataca y limita a la vez.",

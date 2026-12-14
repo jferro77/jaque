@@ -19,6 +19,7 @@
     },
     {
       "type": "guess",
+      "objective": 1,
       "fen": "r4rk1/pp3p1p/5Bp1/8/8/8/3Q1PPP/6K1 w - - 0 1",
       "text": "Juegas con blancas. Aprovecha las casillas débiles: mate en 2.",
       "solution": ["Qh6", "a6", "Qg7#"],
@@ -28,23 +29,25 @@
     },
     {
       "type": "quiz",
+      "objective": 0,
       "text": "Con el rey enrocado en g8, ¿qué casillas debilita el avance ...h6?",
       "options": [
-        "e6 y d6.",
-        "Ninguna.",
+        "g5 y f5, que quedan sin vigilancia en el flanco de rey.",
+        "Ninguna: el peón sigue protegiendo al rey desde h6.",
         "g6 (ya no la defiende el peón de h7)."
       ],
       "answer": 2,
       "explanation": "El peón de h7 defendía g6. En h6 ya no puede hacerlo, y g6 queda como posible entrada para las piezas rivales (por ejemplo un alfil o un caballo).",
-      "why": ["…h6 no toca e6 ni d6, que están lejos del flanco de rey.", "Cada avance de peón deja casillas que ya no defiende.", ""]
+      "why": ["Al contrario: desde h6 el peón defiende g5. La que pierde su defensa es g6.", "Cada avance de peón deja casillas que ya no defiende.", ""]
     },
     {
       "type": "quiz",
+      "objective": 2,
       "text": "¿Cuál es una buena costumbre con los peones de tu enroque?",
       "options": [
-        "No avanzarlos sin un motivo concreto, porque cada avance crea casillas débiles.",
-        "Avanzarlos pronto para ganar espacio.",
-        "Cambiarlos cuanto antes."
+        "No avanzarlos sin un motivo concreto: cada avance crea casillas débiles.",
+        "Avanzarlos pronto para ganar espacio y alejar las piezas del rival.",
+        "Cambiarlos cuanto antes para abrir columnas a tus torres."
       ],
       "answer": 0,
       "explanation": "Los peones del enroque son el escudo del rey. Un avance puede ser necesario (para dar aire o echar una pieza), pero siempre tiene un coste.",

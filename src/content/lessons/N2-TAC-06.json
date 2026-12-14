@@ -20,6 +20,7 @@
     },
     {
       "type": "guess",
+      "objective": 1,
       "fen": "4k3/ppp2ppp/8/8/8/8/bPP2PPP/2KR4 w - - 0 1",
       "text": "Juegas con blancas. Encierra el alfil de a2.",
       "solution": ["b3"],
@@ -29,6 +30,7 @@
     },
     {
       "type": "guess",
+      "objective": 2,
       "fen": "6k1/5ppp/1p4b1/n7/8/1P1P1B2/P1P2PPP/6K1 w - - 0 1",
       "text": "Mira el caballo de a5, en el borde. Cuenta sus casillas: b3 y c4 las cubren tus peones; c6 y b7, tu alfil de f3. Atácalo.",
       "solution": ["b4"],
@@ -39,11 +41,12 @@
     },
     {
       "type": "quiz",
+      "objective": 2,
       "text": "¿Por qué se dice \"caballo en el borde, caballo de lerdo\"?",
       "options": [
-        "Porque el caballo no puede volver al centro desde el borde.",
-        "Porque en el borde el caballo controla menos casillas y es más fácil de atrapar.",
-        "Porque en el borde no puede capturar."
+        "Porque desde el borde el caballo ya no puede volver al centro.",
+        "Porque en el borde controla menos casillas y es más fácil de atrapar.",
+        "Porque en el borde el caballo no puede capturar ninguna pieza."
       ],
       "answer": 1,
       "explanation": "Un caballo en el centro controla hasta 8 casillas; en el borde, 4 o menos. Con tan pocas salidas, basta con cubrirlas y atacarlo.",
@@ -51,15 +54,16 @@
     },
     {
       "type": "quiz",
+      "objective": 1,
       "text": "Tu rival te ofrece un peón en a2 que solo puedes comer con el alfil. ¿Qué debes comprobar antes?",
       "options": [
         "Si después el rival puede jugar b3 y encerrar tu alfil.",
-        "Si el peón es central.",
-        "Nada: un peón gratis siempre se come."
+        "Si comer en a2 abre la columna a para tus torres.",
+        "Nada: un peón gratis siempre hay que comerlo."
       ],
       "answer": 0,
       "explanation": "Es la trampa típica: el alfil come en a2 y un peón en b3 le cierra la salida. Comprueba siempre por dónde saldrá tu pieza.",
-      "why": ["", "Da igual dónde esté: lo que importa es si tu alfil podrá salir.", "Un peón gratis puede costar una pieza."]
+      "why": ["", "La columna a no es lo importante: lo que importa es si tu alfil podrá salir.", "Un peón gratis puede costar una pieza."]
     }
   ]
 }

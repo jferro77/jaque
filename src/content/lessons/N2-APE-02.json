@@ -62,6 +62,7 @@
   },
   {
    "type": "quiz",
+   "objective": 1,
    "fen": "rnb1kb1r/pp2pppp/1q3n2/2pp4/3P1B2/4PN2/PPP2PPP/RN1QKB1R w KQkq - 1 5",
    "text": "¿Cuál es la respuesta sencilla de tu repertorio?",
    "options": [
@@ -76,6 +77,7 @@
   },
   {
    "type": "quiz",
+   "objective": 2,
    "fen": "r1bq1rk1/pp3ppp/2nbpn2/2pp4/3P4/2PBPNB1/PP1N1PPP/R2QK2R b KQ - 4 8",
    "text": "¿Qué plan típico tiene el blanco aquí?",
    "options": [

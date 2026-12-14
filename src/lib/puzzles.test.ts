@@ -32,6 +32,8 @@ describe('puzzles', () => {
   it('todos los temas de la base tienen nombre en español o son internos', () => {
     const missing = Object.keys(puzzleIndex.themes).filter((t) => !META_THEMES.has(t) && !THEME_NAMES[t])
     expect(missing).toEqual([])
+    // Las internas también: salen en los botones «Puzzles: …» de Tus puntos débiles (B-02).
+    expect([...META_THEMES].filter((t) => !THEME_NAMES[t])).toEqual([])
   })
 
   it('traduce los temas y oculta las etiquetas internas', () => {

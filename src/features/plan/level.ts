@@ -22,10 +22,15 @@ export async function loadGamePerformances(): Promise<GamePerformance[]> {
   })
 }
 
-/** Fuerza estimada con todo lo que hay en el dispositivo: cuentas, partidas analizadas y puzzles. */
+/** Fuerza estimada con todo lo que hay en el dispositivo: cuentas, partidas analizadas, puzzles y prueba de nivel. */
 export async function loadStrength(): Promise<Strength | null> {
-  const [links, games, profile] = await Promise.all([db.links.toArray(), loadGamePerformances(), getProfile()])
-  return estimateStrength({ links, games, puzzle: profile.puzzle })
+  const [links, games, profile, placement] = await Promise.all([
+    db.links.toArray(),
+    loadGamePerformances(),
+    getProfile(),
+    getSetting<PlacementResult | null>('placement', null),
+  ])
+  return estimateStrength({ links, games, puzzle: profile.puzzle, placement })
 }
 
 /**

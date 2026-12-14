@@ -35,6 +35,18 @@ describe('estimateStrength', () => {
     expect(s.confidence).toBe('baja')
   })
 
+  it('la prueba de nivel cuenta mientras el rating de puzzles es provisional (A-02)', () => {
+    const seeded = { rating: 1214, rd: SEED_RD, vol: 0.06 }
+    const s = estimateStrength({ links: [], games: [], puzzle: seeded, placement: { rating: 1014 } })!
+    expect(s.rating).toBe(1010)
+    expect(s.parts.map((p) => p.kind)).toEqual(['placement'])
+    expect(s.fromGames).toBe(false)
+    expect(s.confidence).toBe('baja')
+    // Con el rating de puzzles ya fiable, la prueba deja de contar (lo sembró ella).
+    const later = estimateStrength({ links: [], games: [], puzzle: { rating: 1400, rd: 80, vol: 0.06 }, placement: { rating: 1014 } })!
+    expect(later.parts.map((p) => p.kind)).toEqual(['puzzles'])
+  })
+
   it('tendencia: últimas partidas frente a las anteriores', () => {
     const s = estimateStrength({ links: [], games: games([...Array(5).fill(1500), ...Array(5).fill(1300)]) })!
     expect(s.trend).toBe(200)

@@ -118,6 +118,31 @@ describe('sync', () => {
     expect((await b.lessons.orderBy('lessonId').toArray()).map((l) => l.lessonId)).toEqual(['N1-TAC-01', 'N1-TAC-02'])
   })
 
+  it('una lección completada en A no se pierde si B, desfasado, avanza un paso después (M-15)', async () => {
+    const remote = memoryRemote()
+    const a = new JaqueDB('les-a')
+    const b = new JaqueDB('les-b')
+    await a.lessons.put({ lessonId: 'L1', step: 1, updatedAt: t0.getTime() })
+    expect(await claimDevice('u1', a)).toBe('ok')
+    await sync(remote, a, later(1).getTime())
+    expect(await claimDevice('u1', b)).toBe('ok')
+    await sync(remote, b, later(2).getTime())
+
+    // A completa la lección y sube; B, sin conexión, avanza un paso (registro más nuevo, sin completedAt).
+    await a.lessons.put({ lessonId: 'L1', step: 5, completedAt: later(3).getTime(), updatedAt: later(3).getTime() })
+    await sync(remote, a, later(4).getTime())
+    await b.lessons.put({ lessonId: 'L1', step: 2, updatedAt: later(5).getTime() })
+    await sync(remote, b, later(6).getTime())
+    await sync(remote, a, later(7).getTime())
+
+    for (const d of [a, b]) {
+      const l = (await d.lessons.get('L1'))!
+      expect(l.completedAt).toBe(later(3).getTime())
+      expect(l.step).toBe(5)
+    }
+    expect((remote.rows.get('lessons|L1')!.data as { completedAt?: number }).completedAt).toBe(later(3).getTime())
+  })
+
   it('importar una copia con un registro más nuevo lo actualiza en la nube; uno más viejo no', async () => {
     const remote = memoryRemote()
     const a = new JaqueDB('imp-c')

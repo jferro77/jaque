@@ -200,10 +200,12 @@ export async function sync(remote: Remote, d: JaqueDB = defaultDb, now = Date.no
       if (remoteHash !== localHash) {
         const localChanged = localHash !== baseHash
         const deletedLocally = localChanged && !cur
-        const apply = !localChanged || (!deletedLocally && remoteStamp(row, now) > Math.min(spec.stamp(cur!), now))
+        // Cambiado en los dos lados y con fusión por campo: se combinan (y el resultado se sube en el paso 3).
+        const merge = localChanged && cur && incoming && spec.merge ? spec.merge(cur, incoming) : null
+        const apply = !!merge || !localChanged || (!deletedLocally && remoteStamp(row, now) > Math.min(spec.stamp(cur!), now))
         if (!apply) continue
         if (incoming) {
-          const rec = cur && spec.localOnly ? { ...incoming, ...pick(cur, spec.localOnly) } : incoming
+          const rec = merge ?? (cur && spec.localOnly ? { ...incoming, ...pick(cur, spec.localOnly) } : incoming)
           if (!puts.has(spec.name)) puts.set(spec.name, [])
           puts.get(spec.name)!.push(rec)
           m.set(row.key, rec)

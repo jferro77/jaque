@@ -8,6 +8,7 @@ import { db, dueCards, getSetting, setSetting } from '../../lib/db'
 import { buildReport, PILLAR_NAMES, type Pillar, type Weakness } from '../../lib/insights'
 import { LEVELS } from '../../lib/levels'
 import { courseOrder, dailyPlan, DEFAULT_PLAN_SETTINGS, type CourseItem, type DailyPlan as Plan, type PlanSettings, type PlanTask } from '../../lib/plan'
+import { GAMES_EVENT } from '../account/links'
 import { SYNCED_EVENT } from '../account/syncStore'
 import { REVIEWS_EVENT } from '../review/analysisQueue'
 import { currentLevel, SOURCE_TEXT, type LevelSource } from './level'
@@ -73,6 +74,7 @@ export default function DailyPlan({ nav, onLevelChange }: { nav: PlanNav; onLeve
         curriculum,
         hasRepertoire: repCount > 0,
         reviewedGames: reviewed.length,
+        importedGames: games.length,
         openingLessons: await openingLessonsFor(repChoice),
       }
       setData({
@@ -86,12 +88,10 @@ export default function DailyPlan({ nav, onLevelChange }: { nav: PlanNav; onLeve
       })
     }
     load()
-    window.addEventListener(REVIEWS_EVENT, load)
-    window.addEventListener(SYNCED_EVENT, load)
-    return () => {
-      window.removeEventListener(REVIEWS_EVENT, load)
-      window.removeEventListener(SYNCED_EVENT, load)
-    }
+    // GAMES_EVENT: al conectar una cuenta o importar partidas, el plan (y su nivel) cambian sin recargar (M-11).
+    const evs = [GAMES_EVENT, REVIEWS_EVENT, SYNCED_EVENT]
+    evs.forEach((e) => window.addEventListener(e, load))
+    return () => evs.forEach((e) => window.removeEventListener(e, load))
   }, [version])
 
   if (!data) return <p className="text-gray-400">Preparando tu plan…</p>

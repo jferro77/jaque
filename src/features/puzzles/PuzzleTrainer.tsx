@@ -79,6 +79,8 @@ export default function PuzzleTrainer({ initialTheme = '', initialMode = 'rated'
   const [unknownTheme, setUnknownTheme] = useState<string | null>(null)
   const startedAt = useRef(0)
   const usedHint = useRef(false)
+  /** Resuelto con pista en «Con rating»: cuenta como fallo, así que el mensaje no sale en verde. */
+  const [hintCost, setHintCost] = useState(false)
   const timers = useRef<number[]>([])
 
   const clearTimers = () => {
@@ -103,6 +105,7 @@ export default function PuzzleTrainer({ initialTheme = '', initialMode = 'rated'
     setStatus('loading')
     setFailed(false)
     usedHint.current = false
+    setHintCost(false)
     setHint(false)
     setMessage('')
     setDelta(null)
@@ -170,10 +173,12 @@ export default function PuzzleTrainer({ initialTheme = '', initialMode = 'rated'
     if (!run) return
     const xp = gaveUp ? 0 : undefined
     if (mode === 'rated') {
+      // Con pista no cuenta como acierto (como en Lichess): baja el rating y el puzzle va al repaso.
+      const counts = solved && !usedHint.current
       const before = rating?.rating ?? 0
-      const p = await recordPuzzleAttempt(run.puzzle, solved)
+      const p = await recordPuzzleAttempt(run.puzzle, counts)
       setDelta(Math.round(p.puzzle.rating - before))
-      award('puzzle', xp ?? (solved ? XP.puzzleSolved : XP.puzzleFailed), run.puzzle.id)
+      award('puzzle', xp ?? (counts ? XP.puzzleSolved : XP.puzzleFailed), run.puzzle.id)
     } else {
       const grade = solved
         ? gradeFromResult({ correct: true, hinted: usedHint.current, ms: Date.now() - startedAt.current })
@@ -203,7 +208,13 @@ export default function PuzzleTrainer({ initialTheme = '', initialMode = 'rated'
     if (verdict === 'solved') {
       setRun(afterUser)
       setStatus(failed ? 'failed' : 'solved')
-      setMessage(failed ? 'Resuelto, pero con un error: irá a tu repaso.' : '¡Correcto!')
+      setMessage(
+        failed
+          ? 'Resuelto, pero con un error: irá a tu repaso.'
+          : usedHint.current && mode === 'rated'
+            ? 'Resuelto con pista: cuenta como fallo e irá a tu repaso.'
+            : '¡Correcto!',
+      )
       if (!failed) finish(true)
       return
     }
@@ -293,9 +304,13 @@ export default function PuzzleTrainer({ initialTheme = '', initialMode = 'rated'
                 ? `Juegan las ${run.userColor === 'white' ? 'blancas' : 'negras'}`
                 : `Puzzle ${run.puzzle.rating}`}
             </p>
-            {hint && status === 'play' && <p className="mt-1 font-medium text-brand">Pista: mueve la pieza marcada.</p>}
+            {hint && status === 'play' && (
+              <p className="mt-1 font-medium text-brand">
+                Pista: mueve la pieza marcada.{mode === 'rated' && ' Este puzzle ya no suma rating.'}
+              </p>
+            )}
             {message && (
-              <p role="status" className={`mt-1 font-medium ${status === 'solved' ? 'text-ok' : failed ? 'text-coral' : 'text-gray-200'}`}>
+              <p role="status" className={`mt-1 font-medium ${status === 'solved' && !hintCost ? 'text-ok' : failed ? 'text-coral' : 'text-gray-200'}`}>
                 {message}
               </p>
             )}
@@ -313,6 +328,7 @@ export default function PuzzleTrainer({ initialTheme = '', initialMode = 'rated'
               <button className="btn" onClick={() => {
                   usedHint.current = true
                   setHint(true)
+                  if (mode === 'rated') setHintCost(true)
                 }}>
                 Pista
               </button>

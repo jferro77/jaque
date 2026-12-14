@@ -18,9 +18,26 @@ export interface Spec {
   revive?(r: Rec): Rec
   /** Busca el registro local por su clave de sincronización (por defecto, la clave primaria). */
   find?(t: Table, key: string): Promise<Rec | undefined>
+  /**
+   * Fusión por campo cuando el registro ha cambiado en los dos lados (en vez de «gana la marca más reciente»).
+   * Debe ser conmutativa: los dos dispositivos llegan al mismo resultado.
+   */
+  merge?(local: Rec, remote: Rec): Rec
 }
 
 const num = (v: unknown) => (typeof v === 'number' ? v : 0)
+
+/**
+ * Progreso de una lección: una vez completada sigue completada (`completedAt` = la primera compleción) y el paso es
+ * el más avanzado. Así un dispositivo desfasado que avanza un paso no pisa la compleción hecha en otro.
+ */
+export function mergeLesson(a: Rec, b: Rec): Rec {
+  const done = [a.completedAt, b.completedAt].filter((v): v is number => typeof v === 'number')
+  const out: Rec = { ...a, ...b, step: Math.max(num(a.step), num(b.step)), updatedAt: Math.max(num(a.updatedAt), num(b.updatedAt)) }
+  if (done.length) out.completedAt = Math.min(...done)
+  else delete out.completedAt
+  return out
+}
 
 export const SYNC_SPECS: Spec[] = [
   { name: 'profile', key: (r) => String(r.id), stamp: (r) => num(r.updatedAt) },
@@ -34,7 +51,7 @@ export const SYNC_SPECS: Spec[] = [
     revive: (r) => reviveCard(r as unknown as SrsCard) as unknown as Rec,
   },
   { name: 'repertoire', key: (r) => String(r.id), stamp: (r) => num(r.addedAt) },
-  { name: 'lessons', key: (r) => String(r.lessonId), stamp: (r) => num(r.updatedAt) },
+  { name: 'lessons', key: (r) => String(r.lessonId), stamp: (r) => num(r.updatedAt), merge: mergeLesson },
   {
     name: 'puzzleAttempts',
     key: (r) => `${r.at}:${r.puzzleId}`,

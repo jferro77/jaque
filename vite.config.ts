@@ -45,12 +45,15 @@ export default defineConfig({
     lessonIndex(),
     tailwindcss(),
     VitePWA({
-      registerType: 'autoUpdate',
+      // Con aviso («Hay una versión nueva»): con autoUpdate la página se recargaba sola en mitad de un reto (M-16).
+      registerType: 'prompt',
       // Se registra en `main.tsx` solo en la web: en la app nativa el SW serviría una versión antigua.
       injectRegister: false,
       // Los iconos grandes del manifiesto solo sirven para instalar: fuera del precache (ver globIgnores).
       includeManifestIcons: false,
       workbox: {
+        // La primera instalación controla ya la página (sin recargar); las actualizaciones esperan al «Actualizar».
+        clientsClaim: true,
         // Precache = solo el armazón (≈1 MB): HTML, CSS, fuente latina, JS de las vistas e iconos pequeños.
         // Lecciones, motor, repertorios, Supabase y las otras fuentes se guardan al usarlos (runtimeCaching)
         // o todos de golpe con «Descargar todo para usar sin conexión» (Cuenta).

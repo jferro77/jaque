@@ -6,11 +6,11 @@ import type { LinkedAccount } from './db.ts'
 /**
  * Fuerza estimada del jugador (escala de la app, ≈ Elo de club) combinando todo lo que sabemos:
  * el rating de sus cuentas de Lichess/Chess.com, el rendimiento de sus partidas analizadas y,
- * si ya es fiable, su rating de puzzles.
+ * si ya es fiable, su rating de puzzles; mientras no lo sea, el resultado de la prueba de nivel.
  */
 
 export interface StrengthPart {
-  kind: 'lichess' | 'chesscom' | 'games' | 'puzzles'
+  kind: 'lichess' | 'chesscom' | 'games' | 'puzzles' | 'placement'
   label: string
   rating: number
   /** Peso en la media (más partidas o más datos → más peso). */
@@ -25,7 +25,7 @@ export interface Strength {
   parts: StrengthPart[]
   /** Diferencia de rendimiento entre las últimas partidas analizadas y las anteriores (si hay bastantes). */
   trend: number | null
-  /** Hay datos de partidas reales (cuentas o partidas analizadas), no solo puzzles. */
+  /** Hay datos de partidas reales (cuentas o partidas analizadas), no solo puzzles o la prueba de nivel. */
   fromGames: boolean
 }
 
@@ -56,7 +56,13 @@ export function trimmedMean(xs: number[]): number {
 
 const round10 = (x: number) => Math.round(x / 10) * 10
 
-export function estimateStrength(input: { links: LinkedAccount[]; games: GamePerformance[]; puzzle?: Glicko }): Strength | null {
+export function estimateStrength(input: {
+  links: LinkedAccount[]
+  games: GamePerformance[]
+  puzzle?: Glicko
+  /** Resultado de la prueba de nivel (ya en escala de partida). */
+  placement?: { rating: number } | null
+}): Strength | null {
   const parts: StrengthPart[] = []
 
   for (const l of input.links) {
@@ -94,6 +100,17 @@ export function estimateStrength(input: { links: LinkedAccount[]; games: GamePer
     })
   }
 
+  // La prueba siembra el rating de puzzles: cuando este ya es fiable, lo sustituye (no se cuenta dos veces).
+  if (input.placement && !parts.some((p) => p.kind === 'puzzles')) {
+    parts.push({
+      kind: 'placement',
+      label: 'Prueba de nivel',
+      rating: round10(input.placement.rating),
+      weight: 1,
+      detail: '12 puzzles de la prueba',
+    })
+  }
+
   if (!parts.length) return null
   const total = parts.reduce((a, p) => a + p.weight, 0)
   const rating = round10(parts.reduce((a, p) => a + p.rating * p.weight, 0) / total)
@@ -110,7 +127,7 @@ export function estimateStrength(input: { links: LinkedAccount[]; games: GamePer
     confidence: total >= 4 ? 'alta' : total >= 2 ? 'media' : 'baja',
     parts,
     trend,
-    fromGames: parts.some((p) => p.kind !== 'puzzles'),
+    fromGames: parts.some((p) => p.kind !== 'puzzles' && p.kind !== 'placement'),
   }
 }
 

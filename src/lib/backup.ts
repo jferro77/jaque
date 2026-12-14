@@ -50,6 +50,12 @@ export async function importData(data: unknown, d: JaqueDB = defaultDb): Promise
       const put: Rec[] = []
       for (const r of rows) {
         const cur = local.get(spec.key(r))
+        if (cur && spec.merge) {
+          const m = spec.merge(cur, r)
+          put.push(m)
+          local.set(spec.key(r), m)
+          continue
+        }
         if (cur && spec.stamp(cur) >= spec.stamp(r)) continue
         if (spec.localOnly) {
           const rec = { ...r }

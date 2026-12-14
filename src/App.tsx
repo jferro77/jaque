@@ -18,6 +18,7 @@ import SuccessDialog from './ui/SuccessDialog'
 import ErrorBoundary from './ui/ErrorBoundary'
 import { focusables, trapFocus } from './ui/focus'
 import AnalyzedToast from './features/review/AnalyzedToast'
+import UpdateToast from './ui/UpdateToast'
 import { historyStep, isOnboarded } from './features/onboarding/state'
 
 // Pantallas menos usadas o pesadas (motor, informes): se descargan al abrirlas.
@@ -251,6 +252,7 @@ export default function App() {
         </ErrorBoundary>
         <Toasts />
         <SuccessDialog />
+        <UpdateToast />
       </>
     )
 
@@ -478,6 +480,7 @@ export default function App() {
       )}
       <Toasts />
       <SuccessDialog onNavigate={(v) => go(v)} />
+      <UpdateToast />
       <AnalyzedToast onOpen={(gameId) => go(gameId ? { name: 'review', gameId } : { name: 'review' })} />
     </div>
   )

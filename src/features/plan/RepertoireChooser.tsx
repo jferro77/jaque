@@ -9,6 +9,7 @@ import { lineId, sanToSpanish } from '../../lib/openings'
 import MiniBoard from '../board/MiniBoard'
 import Footer from '../onboarding/Footer'
 import Icon from '../../ui/Icon'
+import { ecoForLine, loadOpenings } from '../openings/openingsData'
 
 type Choice = Partial<Record<RepSlot, string>>
 const SLOTS: RepSlot[] = ['white', 'vsE4', 'vsD4']
@@ -57,6 +58,8 @@ export default function RepertoireChooser({ level: initialLevel, onDone, onboard
 
   async function save() {
     const now = Date.now()
+    // ECO de cada línea (no el de la opción): sin conexión se guarda el de la opción.
+    const book = await loadOpenings().catch(() => [])
     for (const slot of SLOTS) {
       const prev = REPERTOIRES.find((o) => o.id === saved[slot])
       const next = REPERTOIRES.find((o) => o.id === picked[slot])
@@ -72,7 +75,7 @@ export default function RepertoireChooser({ level: initialLevel, onDone, onboard
           const uci = toUci(line.san)
           const id = lineId(color, uci)
           if (!(await db.repertoire.get(id)))
-            await db.repertoire.put({ id, name: `${next.name} — ${line.name}`, eco: next.eco, color, uci, addedAt: now + i, repId: next.id })
+            await db.repertoire.put({ id, name: `${next.name} — ${line.name}`, eco: ecoForLine(book, uci, next.eco), color, uci, addedAt: now + i, repId: next.id })
         }
       }
     }

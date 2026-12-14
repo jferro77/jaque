@@ -175,6 +175,17 @@ export const THEME_NAMES: Record<string, string> = {
   balestraMate: 'Mate de la ballesta',
   bodenMate: 'Mate de Boden',
   doubleBishopMate: 'Mate de los dos alfiles',
+  // Etiquetas internas (META_THEMES): no salen en el selector, pero sí en botones de «Practicar» (B-02).
+  advantage: 'Ganar ventaja',
+  crushing: 'Ventaja decisiva',
+  equality: 'Salvar la posición',
+  short: 'Puzzles cortos',
+  long: 'Puzzles largos',
+  veryLong: 'Puzzles muy largos',
+  oneMove: 'Una sola jugada',
+  master: 'Partidas de maestros',
+  masterVsMaster: 'Entre maestros',
+  superGM: 'Grandes maestros',
 }
 
 /**

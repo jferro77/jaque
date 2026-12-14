@@ -1,6 +1,5 @@
 import Icon from '../../ui/Icon'
 import Notice from '../../ui/Notice'
-import { fetchJson } from '../../lib/fetchJson'
 import { useEffect, useRef, useState } from 'react'
 import { Chess } from 'chess.js'
 import Board from '../board/Board'
@@ -14,16 +13,15 @@ import {
   lineId,
   lineSteps,
   openingCardId,
-  parseOpening,
   sanToSpanish,
   searchOpenings,
   type LineStep,
   type Opening,
-  type OpeningTuple,
 } from '../../lib/openings'
 import { gradeFromResult, Rating } from '../../lib/srs'
 import { REPERTOIRES } from '../../content/repertoireData'
 import { openingNameEs } from '../../lib/openingNames'
+import { ecoForLine, loadOpenings } from './openingsData'
 
 /** Idea de una línea que viene de un repertorio del curso (la nota de src/content/repertoires/). */
 function lineNote(line: RepertoireLine): string | undefined {
@@ -32,27 +30,14 @@ function lineNote(line: RepertoireLine): string | undefined {
   return o?.lines.find((l) => sanLineToUci(start, l.san.split(' ')).join(' ') === line.uci.join(' '))?.note
 }
 
-let openingsP: Promise<Opening[]> | null = null
-function loadOpenings(): Promise<Opening[]> {
-  if (!openingsP) {
-    const p = fetchJson<{ openings: OpeningTuple[] }>(`${import.meta.env.BASE_URL}data/openings.json`, 'las aperturas').then((d) =>
-      d.openings.map(parseOpening),
-    )
-    openingsP = p
-    // Si falla, el siguiente intento vuelve a descargar.
-    p.catch(() => {
-      if (openingsP === p) openingsP = null
-    })
-  }
-  return openingsP
-}
-
 type LineWithDue = RepertoireLine & { due: number; total: number }
 
 /** Entrenador de aperturas tipo MoveTrainer: aprender una línea y repasarla con FSRS. */
 export default function OpeningTrainer({ onChooseRepertoire }: { onChooseRepertoire?: () => void } = {}) {
   const [lines, setLines] = useState<LineWithDue[]>([])
   const [session, setSession] = useState<{ line: RepertoireLine; learn: boolean } | null>(null)
+  /** Libro de aperturas, para el ECO de cada línea de repertorio (las guardadas antes llevan el de la opción). */
+  const [book, setBook] = useState<Opening[]>([])
 
   async function reload() {
     const now = Date.now()
@@ -74,6 +59,7 @@ export default function OpeningTrainer({ onChooseRepertoire }: { onChooseReperto
 
   useEffect(() => {
     void Promise.resolve().then(reload)
+    loadOpenings().then(setBook, () => {}) // sin libro se muestra el ECO guardado
   }, [])
 
   if (session)
@@ -166,7 +152,7 @@ export default function OpeningTrainer({ onChooseRepertoire }: { onChooseReperto
                         <div className="min-w-0 flex-1">
                         <p className="font-semibold">
                           {l.repId ? l.name.split(' — ').slice(1).join(' — ') || l.name : l.name}{' '}
-                          <span className="text-sm font-normal text-gray-400">{l.eco}</span>
+                          <span className="text-sm font-normal text-gray-400">{l.repId ? ecoForLine(book, l.uci, l.eco) : l.eco}</span>
                         </p>
                         <p className="text-sm text-gray-400">
                           Con {l.color === 'white' ? 'blancas' : 'negras'} · {formatLine(lineSteps(l.uci, l.color))}

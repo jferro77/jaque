@@ -39,6 +39,8 @@ export interface PlanInput {
   curriculum: CurriculumItem[]
   hasRepertoire: boolean
   reviewedGames: number
+  /** Partidas importadas (de una cuenta conectada o de un PGN), analizadas o no. */
+  importedGames?: number
   /** Lecciones de aperturas (`APE`) de las opciones de repertorio elegidas, en orden. */
   openingLessons?: { id: string; title: string }[]
 }
@@ -194,7 +196,15 @@ export function dailyPlan(input: PlanInput): DailyPlan {
     })
   }
   if (input.reviewedGames === 0) {
-    tasks.push({ kind: 'analyze', title: 'Analiza tus partidas', reason: 'Conecta Lichess o Chess.com y analiza tus partidas para personalizar el plan.', minutes: 0 })
+    const n = input.importedGames ?? 0
+    tasks.push({
+      kind: 'analyze',
+      title: 'Analiza tus partidas',
+      reason: n
+        ? `Ya tienes ${n} ${n === 1 ? 'partida' : 'partidas'}: analízalas para personalizar el plan.`
+        : 'Conecta Lichess o Chess.com y analiza tus partidas para personalizar el plan.',
+      minutes: 0,
+    })
   }
   return { tasks, focus, minutes: M - left }
 }

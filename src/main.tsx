@@ -5,6 +5,7 @@ import App from './App.tsx'
 import { initTheme } from './ui/theme'
 import { initNative, isNative } from './lib/native'
 import { reportError } from './lib/errorReport'
+import { registerPwa } from './lib/pwaUpdate'
 
 // Errores sin capturar: a la consola y, en producción, al registro (como mucho 5 por sesión, sin datos personales).
 window.addEventListener('error', (e) => {
@@ -18,7 +19,7 @@ window.addEventListener('unhandledrejection', (e) => {
 
 initTheme()
 void initNative()
-if (!isNative()) void import('virtual:pwa-register').then(({ registerSW }) => registerSW({ immediate: true }))
+if (!isNative()) registerPwa()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

@@ -971,3 +971,35 @@ Pendiente (contenido, no se tocó por la regla de no cambiar opciones):
 - ~~`N3-APE-05#3` y `N4-APE-02#2`~~ **corregidas** (13-12): «…Ae4 perdiendo una pieza» → «…g6» (+0,85 frente a +0,33 de …Ag6;
   …Ae4 era tan buena como la solución); en el Marshall, «Cf3» (ilegal) → «Cd2» (…Dxh2+ y mate en 4) y «Txe8» → «Te8» (pierde
   la torre). Comprobado con Stockfish (prof. 18); `validate:content` 242/242.
+
+## Auditoría 14-12 · Fase 1: errores funcionales (2026-12-14)
+Las 7 incidencias seguían existiendo; ninguna estaba ya arreglada.
+- **A-02** · `estimateStrength` acepta `placement` (resultado de la prueba) como fuente «Prueba de nivel» (peso 1,
+  confianza baja) mientras el rating de puzzles sea provisional; cuando es fiable lo sustituye (la prueba lo sembró).
+  No cuenta como `fromGames`. `loadStrength` la lee de ajustes. Inicio ya no dice «Aún no sabemos cómo juegas» tras la
+  prueba: en el navegador sale «≈1010 · Nivel 2: Club bajo» junto a «según tu prueba de nivel».
+- **M-03** · En «Con rating», resolver tras pedir la pista cuenta como fallo (baja el rating, 2 XP y va al repaso).
+  Al pulsar Pista se avisa «Este puzzle ya no suma rating»; al resolver, «Resuelto con pista: cuenta como fallo…»
+  (sin verde). Comprobado en el navegador: 1214 → 1165 (−49), +2 XP. El modo Repaso no cambia.
+- **M-15** · `Spec.merge` (fusión por campo) para registros cambiados en los dos lados; `lessons` usa `mergeLesson`
+  (`completedAt` = la primera compleción, `step` = el máximo, `updatedAt` = el máximo). También al importar una copia.
+  Test nuevo: A completa, B desfasado avanza un paso y sincroniza → los dos y la nube conservan la compleción.
+- **M-16** · PWA con `registerType: 'prompt'` (+ `clientsClaim` para la primera instalación). `src/lib/pwaUpdate.ts`
+  registra el SW y `UpdateToast` avisa «Hay una versión nueva» con «Actualizar» (activa el SW nuevo y recarga) o
+  cerrar (se aplica al volver a abrir la app). El `sw.js` generado solo hace `skipWaiting` al recibir el mensaje.
+- **B-01** · ECO por línea al guardar un repertorio (`identifyOpening` sobre `openings.json`, en
+  `features/openings/openingsData.ts`; sin conexión, el de la opción). Las líneas ya guardadas muestran en Aperturas el
+  ECO calculado (sin tocar la base). Comprobado: Española C90, Gambito de Rey C36, Vienesa C29, Escocesa C45…
+- **B-02** · Nombres en español para las etiquetas internas de Lichess (`advantage` «Ganar ventaja», `crushing`
+  «Ventaja decisiva», `equality` «Salvar la posición», `short`, `oneMove`…); test: toda `META_THEMES` tiene nombre.
+- **M-11** (parte de la Fase 1) · El plan se recarga también con `GAMES_EVENT` (al conectar una cuenta o importar), y
+  la tarea «Analiza tus partidas» con partidas ya importadas dice «Ya tienes N partidas: analízalas…» en vez de pedir
+  conectar Lichess.
+- 210 tests; lint 0 avisos; build OK (precache 71 entradas / 1.049 KiB); `npm run e2e` 31/31 (incluido sin conexión).
+
+Pendiente:
+- **M-11** resto (fijar el plan del día por fecha, ✓ en lo hecho y «plan de hoy terminado»): es de las fases 3–4.
+- No comprobado: el aviso de versión nueva con un despliegue real (requiere publicar dos builds; el código del SW sí se
+  revisó), la fusión de lecciones con dos dispositivos reales, el texto de «Analiza» y el refresco del plan al conectar
+  una cuenta en el navegador (cubierto por test unitario), y B-02 en pantalla (hace falta un informe con ventaja no
+  aprovechada; cubierto por test). Los datos de prueba del navegador interno se borraron.

@@ -51,6 +51,10 @@ describe('plan diario', () => {
     const p = dailyPlan(base({ reviewedGames: 0, hasRepertoire: false }))
     expect(p.tasks.map((t) => t.kind)).toContain('analyze')
     expect(p.tasks.map((t) => t.kind)).toContain('repertoire')
+    expect(p.tasks.find((t) => t.kind === 'analyze')!.reason).toContain('Conecta')
+    // Con la cuenta ya conectada no pide conectarla (M-11).
+    const q = dailyPlan(base({ reviewedGames: 0, importedGames: 12 }))
+    expect(q.tasks.find((t) => t.kind === 'analyze')!.reason).toBe('Ya tienes 12 partidas: analízalas para personalizar el plan.')
   })
   it('propone la siguiente lección de aperturas del repertorio si hay tiempo', () => {
     const openingLessons = [

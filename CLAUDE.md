@@ -21,7 +21,8 @@ Node se instaló con winget; si `node` no se encuentra en una shell, recarga el 
 - `docs/` — investigación, temario, estado
 
 ## Reglas
-- Textos de la interfaz y del contenido en español.
+- Español como idioma fuente + traducciones: los textos de la interfaz se escriben en español dentro de `t('…')`
+  (`src/i18n/`) y se traducen en `src/i18n/en/`; las lecciones traducidas van en `src/content/lessons-<idioma>/`.
 - Contenido de cursos original: los libros se usan como referencia, nunca se copia su texto.
 - Toda jugada/evaluación de una lección debe pasar el validador (chess.js + Stockfish).
 - No pegar ficheros de datos grandes en el chat: procesarlos con scripts.

@@ -1367,8 +1367,10 @@ prof. 12, bien detectado), Android 13, WebView 159. APK debug de `main` (fases 1
   (mediana 13 s; 76 posiciones), **178 ms por posición dentro de la app** (frente a 102 ms del motor a solas: el
   resto es la propia app — chess.js por posición, guardar en IndexedDB y repintar el progreso) y el repaso
   1,6 posiciones por partida a 1,1 s = **12 % del tiempo** (antes del ajuste, ~35 %). 1 000 partidas ≈ 4 h.
-- **Temperatura**: batería de 28,0 a 32,7 °C; CPU (núcleos grandes) de ~34 a 46–57 °C en los picos y ~39 °C al
-  acabar. **Batería**: el móvil estaba cargando de verdad (al 9–15 %), así que no hay % gastado; `batterystats`
+- **Temperatura**: batería de 28,0 a 34,0 °C; CPU (núcleos grandes) 47–57 °C sostenidos durante el análisis, con un
+  pico de 63–68 °C al empezar, y ~39 °C al acabar. **Memoria (RSS)**: proceso de la WebView (renderer + worker)
+  245–307 MB durante el análisis y 165–210 MB al terminar (el worker se cierra: −80/−100 MB); proceso de la app
+  118–146 MB. **Batería**: el móvil estaba cargando de verdad (al 9–15 %), así que no hay % gastado; `batterystats`
   (con desenchufado simulado) da 7 min 35 s de CPU en 7 min: un núcleo al 100 % todo el rato. El consumo en mAh no
   se puede medir con el cargador puesto.
 - **Pausa por batería**: con desenchufado simulado al 10 %, termina la partida en curso y se pausa (estado

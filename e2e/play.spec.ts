@@ -55,11 +55,14 @@ test('una lección del nivel 1 se completa entera', async ({ page }) => {
   await settled(page)
   await page.getByRole('button', { name: 'Empezar' }).click()
   const sigue = page.getByRole('button', { name: /^Sigue/ })
+  const firstQuiz = (LESSON.steps as { type: string }[]).findIndex((s) => s.type === 'quiz')
   for (const [k, step] of (LESSON.steps as { type: string; [k: string]: unknown }[]).entries()) {
     // El texto del entrenador sale a bocadillos.
     while (await sigue.isVisible()) await sigue.click()
     if (step.type === 'quiz') {
       const options = step.options as string[]
+      // M-04: el primer quiz se falla una vez a propósito.
+      if (k === firstQuiz) await page.getByRole('button', { name: options[(step.answer as number) === 0 ? 1 : 0] }).click()
       await page.getByRole('button', { name: options[step.answer as number] }).click()
     } else if (step.type === 'demo') {
       for (let n = 0; n < (step.moves as string[]).length; n++)
@@ -78,5 +81,16 @@ test('una lección del nivel 1 se completa entera', async ({ page }) => {
     await next.click()
   }
   await expect(page.getByText('¡Lección completada!')).toBeVisible()
+  // M-04: con un fallo, ningún objetivo sale como logrado y se propone repasar lo fallado.
+  const objectives = page.locator('li[data-state]')
+  await expect(objectives.first()).not.toHaveAttribute('data-state', 'ok')
+  await page.getByRole('button', { name: 'Repasar lo fallado (1)' }).click()
+  while (await sigue.isVisible()) await sigue.click()
+  const quiz = LESSON.steps[firstQuiz] as { options: string[]; answer: number }
+  await page.getByRole('button', { name: quiz.options[quiz.answer] }).click()
+  await page.getByRole('button', { name: 'Terminar' }).click()
+  await expect(page.getByText('¡Lección completada!')).toBeVisible()
+  await expect(objectives).toHaveCount(LESSON.objectives.length)
+  for (const li of await objectives.all()) await expect(li).toHaveAttribute('data-state', 'ok')
   errors.check()
 })

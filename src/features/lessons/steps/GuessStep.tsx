@@ -10,7 +10,18 @@ import Layout from './Layout'
 const sideOf = (fen: string): Color => (fen.split(' ')[1] === 'w' ? 'white' : 'black')
 
 /** Paso «guess»: el alumno busca la jugada (o la secuencia) en el tablero; pista al 2.º fallo y solución al 3.º. */
-export default function Guess({ step, onDone, footer }: { step: GuessStep; onDone: () => void; footer: React.ReactNode }) {
+export default function Guess({
+  step,
+  onDone,
+  onResult,
+  footer,
+}: {
+  step: GuessStep
+  onDone: () => void
+  /** Resuelto: true si fue a la primera (sin fallos ni pista). */
+  onResult: (firstTry: boolean) => void
+  footer: React.ReactNode
+}) {
   const [ply, setPly] = useState(0)
   const [fen, setFen] = useState(step.fen)
   const [lastMove, setLastMove] = useState<string>()
@@ -46,6 +57,7 @@ export default function Guess({ step, onDone, footer }: { step: GuessStep; onDon
       setLastMove(uci)
       setPly(step.solution.length)
       setMsg({ ok: true, text: success })
+      onResult(wrong === 0 && !hint)
       onDone()
       return
     }
@@ -79,6 +91,7 @@ export default function Guess({ step, onDone, footer }: { step: GuessStep; onDon
     if (p >= step.solution.length) {
       setMsg({ ok: true, text: success })
       buzz()
+      onResult(wrong === 0 && !hint)
       onDone()
     } else setMsg({ ok: true, text: '¡Bien! Sigue.' })
   }

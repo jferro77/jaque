@@ -3,9 +3,13 @@
 // jugada igual de buena, porque el visor solo acepta la de la solución).
 // Después valida los repertorios (src/content/repertoires/*.json): estructura, legalidad y coherencia
 // (src/lib/repertoire.ts) y, con Stockfish, que cada jugada del alumno sea sana (cache en .cache/).
-// Uso: node scripts/validate-content.ts [--depth=14] [--tolerance=60] [--only=N1-TAC] [--strict]
-//        [--repertoires | --no-repertoires] [--rep-depth=12] [--rep-tolerance=80] [--fast]
-//   --strict convierte los avisos en errores. --only filtra lecciones y omite los repertorios;
+// También aplica las reglas pedagógicas de src/lib/lessonRules.ts (auditoría 14-12-2026): A-01 (la correcta
+// de un quiz no puede ser >1,3× la siguiente opción) y A-04 (mínimo de práctica en N3–N5). Por defecto avisan.
+// Uso: node scripts/validate-content.ts [--depth=14] [--tolerance=60] [--only=N1-TAC] [--level=3] [--strict]
+//        [--strict-rules] [--no-engine] [--repertoires | --no-repertoires] [--rep-depth=12] [--rep-tolerance=80] [--fast]
+//   --strict convierte todos los avisos en errores; --strict-rules, solo los de las reglas pedagógicas.
+//   --only filtra lecciones por prefijo y omite los repertorios; --level=N equivale a --only=NN.
+//   --no-engine omite Stockfish con las lecciones (solo estructura y reglas: segundos en vez de minutos).
 //   --repertoires valida solo los repertorios; --fast no usa el motor con los repertorios.
 
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
@@ -14,6 +18,7 @@ import { join } from 'node:path'
 import { Chess } from 'chess.js'
 import { assessGuessMove, engineScore, guessUserPositions, MATE_SCORE, unknownThemes, validateLesson } from '../src/lib/lesson.ts'
 import { parseInfo } from '../src/lib/uci.ts'
+import { practiceWarnings, quizLengthStats, quizLengthWarnings } from '../src/lib/lessonRules.ts'
 import type { Lesson } from '../src/content/schema.ts'
 import { assessRepMove, checkRepertoire, unknownLessons, type RepOption, type UserMove } from '../src/lib/repertoire.ts'
 
@@ -21,9 +26,13 @@ const opt = (k: string) => process.argv.find((a) => a.startsWith(`--${k}=`))?.sp
 const DEPTH = Number(opt('depth') ?? 14)
 /** Pérdida máxima (centipeones) aceptada respecto a la mejor jugada. */
 const TOLERANCE = Number(opt('tolerance') ?? 60)
-const ONLY = opt('only')
-const STRICT = process.argv.includes('--strict')
 const flag = (k: string) => process.argv.includes(`--${k}`)
+const LEVEL = opt('level')
+if (LEVEL && !/^[1-5]$/.test(LEVEL)) throw new Error('--level debe ser un número del 1 al 5')
+const ONLY = opt('only') ?? (LEVEL ? `N${LEVEL}-` : undefined)
+const STRICT = flag('strict')
+const STRICT_RULES = STRICT || flag('strict-rules')
+const ENGINE = !flag('no-engine')
 const REP_ONLY = flag('repertoires')
 const DO_REPS = REP_ONLY || (!ONLY && !flag('no-repertoires'))
 const REP_DEPTH = Number(opt('rep-depth') ?? 12)
@@ -90,15 +99,27 @@ engine.processCommand('uci')
 engine.processCommand('setoption name MultiPV value 2')
 let failed = 0
 let warned = 0
+/** Avisos de las reglas pedagógicas por nivel y regla, para el resumen final. */
+const ruleCount = new Map<number, { a01: number; a04: number }>()
+const loaded: Lesson[] = []
 const files = REP_ONLY ? [] : readdirSync(DIR).filter((f) => f.endsWith('.json') && (!ONLY || f.startsWith(ONLY)))
 for (const f of files) {
   const lesson = JSON.parse(readFileSync(join(DIR, f), 'utf8')) as Lesson
   const errs = validateLesson(lesson)
   const warns: string[] = []
+  loaded.push(lesson)
   if (`${lesson.id}.json` !== f) errs.push(`el fichero debe llamarse ${lesson.id}.json`)
   for (const t of unknownThemes(lesson, THEMES)) errs.push(`etiqueta de puzzle desconocida: ${t}`)
   if (!lesson.steps?.some((s) => s.type === 'guess' || s.type === 'quiz')) errs.push('la lección no tiene ejercicios')
-  if (!errs.length) {
+  const structureOk = !errs.length
+  if (structureOk) {
+    const a01 = quizLengthWarnings(lesson).map((w) => `A-01 ${w}`)
+    const a04 = practiceWarnings(lesson).map((w) => `A-04 ${w}`)
+    const c = ruleCount.get(lesson.level) ?? { a01: 0, a04: 0 }
+    ruleCount.set(lesson.level, { a01: c.a01 + a01.length, a04: c.a04 + a04.length })
+    ;(STRICT_RULES ? errs : warns).push(...a01, ...a04)
+  }
+  if (structureOk && ENGINE) {
     for (const [i, s] of lesson.steps.entries())
       if (s.type === 'guess') {
         const r = await checkGuess(s.fen, s.solution, s.alsoAccept)
@@ -115,8 +136,18 @@ for (const f of files) {
     console.warn(`⚠ ${f}\n  ${warns.join('\n  ')}`)
   } else console.log(`✓ ${f}`)
 }
-if (files.length)
+if (files.length) {
   console.log(`${files.length - failed}/${files.length} lecciones válidas${warned ? ` (${warned} con avisos)` : ''}`)
+  if (!ENGINE) console.log('(sin Stockfish: --no-engine)')
+  for (const [lvl, c] of [...ruleCount].sort((a, b) => a[0] - b[0])) {
+    const st = quizLengthStats(loaded.filter((l) => l.level === lvl))
+    const pct = st.quizzes ? Math.round((100 * st.longest) / st.quizzes) : 0
+    console.log(
+      `N${lvl}: A-01 ${c.a01} quiz delatados por la longitud · A-04 ${c.a04} lecciones con poca práctica · ` +
+        `correcta = la más larga en ${st.longest}/${st.quizzes} quiz (${pct} %)`,
+    )
+  }
+}
 const repFailed = DO_REPS ? await validateRepertoires() : 0
 engine.terminate()
 process.exit(failed || repFailed ? 1 : 0)

@@ -10,13 +10,13 @@ import Quiz from './QuizStep'
 export default function StepView({
   step,
   onDone,
-  onQuiz,
+  onResult,
   footer,
 }: {
   step: LessonStep
   onDone: () => void
-  /** Un quiz resuelto: true si fue a la primera. */
-  onQuiz: (firstTry: boolean) => void
+  /** Un ejercicio (quiz o guess) resuelto: true si fue a la primera. */
+  onResult: (firstTry: boolean) => void
   footer: React.ReactNode
 }) {
   switch (step.type) {
@@ -31,8 +31,8 @@ export default function StepView({
     case 'demo':
       return <Demo step={step} onDone={onDone} footer={footer} />
     case 'guess':
-      return <Guess step={step} onDone={onDone} footer={footer} />
+      return <Guess step={step} onDone={onDone} onResult={onResult} footer={footer} />
     case 'quiz':
-      return <Quiz step={step} onDone={onDone} onResult={onQuiz} footer={footer} />
+      return <Quiz step={step} onDone={onDone} onResult={onResult} footer={footer} />
   }
 }

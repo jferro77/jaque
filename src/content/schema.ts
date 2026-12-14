@@ -59,6 +59,8 @@ export interface GuessStep extends StepBase {
    */
   exact?: boolean
   hint?: string
+  /** Índice (desde 0) del objetivo de la lección que practica este ejercicio; marca ese objetivo al terminar. */
+  objective?: number
   success: string
   /** Explicación si falla. */
   failure?: string
@@ -70,6 +72,8 @@ export interface QuizStep extends StepBase {
   fen?: string
   options: string[]
   answer: number
+  /** Índice (desde 0) del objetivo de la lección que practica este quiz; marca ese objetivo al terminar. */
+  objective?: number
   explanation: string
   /**
    * Por qué falla cada opción (mismo índice que `options`; la respuesta correcta va vacía). Se muestra al

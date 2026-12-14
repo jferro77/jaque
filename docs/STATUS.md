@@ -1003,3 +1003,37 @@ Pendiente:
   revisó), la fusión de lecciones con dos dispositivos reales, el texto de «Analiza» y el refresco del plan al conectar
   una cuenta en el navegador (cubierto por test unitario), y B-02 en pantalla (hace falta un informe con ventaja no
   aprovechada; cubierto por test). Los datos de prueba del navegador interno se borraron.
+
+## Auditoría 14-12 · Fase 2 (código): reglas del validador y objetivos (2026-12-14)
+Las cuatro incidencias de código seguían existiendo.
+- **A-01** · `src/lib/lessonRules.ts` (`quizLengthWarnings`): aviso si la opción correcta de un quiz tiene más de
+  1,3× los caracteres de la opción incorrecta más larga. El resumen por nivel cuenta además en cuántos quiz la correcta
+  es estrictamente la más larga (objetivo: acercarse al ~33 % del azar).
+- **A-04** · `practiceWarnings`: en N3–N5, cada lección necesita ≥2 pasos `guess` **o** ≥1 quiz con `fen` y `why` en
+  cada opción incorrecta («elige el plan / la jugada» sobre una posición).
+- Validador: `--level=N` (= `--only=NN-`), `--strict-rules` (solo las reglas A-01/A-04 pasan a error; `--strict` lo
+  sigue convirtiendo todo), `--no-engine` (sin Stockfish: estructura + reglas en segundos) y resumen por nivel.
+- **M-04** · Los pasos `guess`/`quiz` admiten `objective` (índice desde 0 en `objectives`; el validador comprueba el
+  rango). `lessonOutcome` (`src/lib/lessonObjectives.ts`) marca cada objetivo: ✓ si sus ejercicios salieron a la primera (sin fallo ni pista),
+  ↻ «Por repasar» si alguno falló, neutro si no hay datos. Sin `objective` en la lección: todo ✓ solo si todo salió a
+  la primera; si no, todos neutros. Pantalla final: «🎯 X/Y a la primera» y «Repasar lo fallado (n)», que repite solo
+  esos pasos y actualiza los objetivos (el XP no cambia: se da una vez, como antes). Comprobado en el navegador con
+  N1-ANA-01 (3/3 → todo ✓; un quiz fallado → 2/3, neutros y botón de repaso) y en e2e.
+- 218 tests; lint 0; build OK; `npm run e2e` 31/31 (la de lección ahora falla un quiz y lo repasa).
+
+Avisos actuales (`--no-engine`): N1 A-01 32 · N2 67 · N3 93 · N4 95 · N5 89 (376 en total; correcta = la más larga en
+66/89/97/97/91 %). A-04: N3 18 lecciones · N4 23 · N5 15.
+
+### Nota para las sesiones de contenido (N1–N5)
+- Comprobar rápido tu nivel: `node scripts/validate-content.ts --level=3 --no-engine` (solo estructura y reglas).
+- Antes de dar el nivel por bueno: `node scripts/validate-content.ts --level=3 --strict-rules` (con Stockfish; falla
+  si queda algún aviso A-01/A-04). La línea final `N3: A-01 … · A-04 …` debe decir 0 y 0.
+- **A-01**: la correcta ≤ 1,3× la incorrecta más larga. Distractores con la misma forma y largo, que sean errores
+  típicos reales; vale también acortar la correcta. Que la correcta no sea casi siempre la más larga.
+- **A-04** (solo N3–N5): ≥2 pasos `guess` o ≥1 quiz con `fen` y `why` en todas las opciones incorrectas.
+- **M-04** (recomendado): pon `"objective": <índice>` en cada `guess`/`quiz` para que la pantalla final marque cada
+  objetivo; sin él, una lección con algún fallo no marca ninguno. Cada objetivo debería tener al menos un ejercicio.
+- **M-10/B-07**: quitar las referencias a niveles anteriores («en el nivel 1 viste…») y corregir N2-TAC-01.
+
+Pendiente: A-01/A-04 (contenido), M-10 y B-07 (contenido, sesiones por nivel) y rellenar `objective` en las lecciones.
+No comprobado en el navegador: el estado ámbar «Por repasar» (ninguna lección usa aún `objective`; cubierto por test).

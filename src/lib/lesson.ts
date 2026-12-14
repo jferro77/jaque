@@ -27,7 +27,14 @@ export function validateLesson(l: unknown): string[] {
     errs.push('id no coincide con level/pillar')
   if (!Array.isArray(lesson.objectives) || !lesson.objectives.every(isStr)) errs.push('objectives inválido')
   if (!Array.isArray(lesson.steps) || lesson.steps.length === 0) errs.push('steps vacío')
-  else lesson.steps.forEach((s, i) => errs.push(...validateStep(s).map((e) => `paso ${i + 1}: ${e}`)))
+  else
+    lesson.steps.forEach((s, i) => {
+      errs.push(...validateStep(s).map((e) => `paso ${i + 1}: ${e}`))
+      const o = (s as { objective?: unknown }).objective
+      if (o !== undefined && (!Number.isInteger(o) || (o as number) < 0 || (o as number) >= (lesson.objectives?.length ?? 0)))
+        errs.push(`paso ${i + 1}: objective debe ser el índice (desde 0) de un objetivo de la lección`)
+      if (o !== undefined && s.type !== 'guess' && s.type !== 'quiz') errs.push(`paso ${i + 1}: objective solo vale en guess y quiz`)
+    })
   return errs
 }
 

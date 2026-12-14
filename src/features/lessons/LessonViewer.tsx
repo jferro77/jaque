@@ -5,6 +5,7 @@ import { loadLesson } from '../../content/lessons'
 import Icon from '../../ui/Icon'
 import Notice from '../../ui/Notice'
 import { lessonXp } from '../../lib/xp'
+import { lessonOutcome, type ObjectiveState } from '../../lib/lessonObjectives'
 import { award } from '../gamification/store'
 import type { Lesson } from '../../content/schema'
 import { PillarTile } from './visual'
@@ -60,13 +61,21 @@ function LessonPlayer({ lesson, onExit, onPractice }: ViewerProps & { lesson: Le
   const [started, setStarted] = useState(false)
   const [stepDone, setStepDone] = useState(false)
   const [leaving, setLeaving] = useState(false)
-  const finished = lesson ? i >= lesson.steps.length : false
+  /** Repaso de lo fallado: índices de los pasos que se repiten (null = recorrido normal). */
+  const [queue, setQueue] = useState<number[] | null>(null)
+  const [qi, setQi] = useState(0)
+  const finished = queue ? qi >= queue.length : i >= lesson.steps.length
+  const cur = queue ? (queue[qi] ?? lesson.steps.length) : i
   const awarded = useRef(new Set<string>())
-  // Quiz de esta lección: ¿acertado a la primera? (solo cuenta el primer intento de cada uno).
-  const [quizFirst, setQuizFirst] = useState<Record<number, boolean>>({})
+  // Ejercicios (quiz y guess) de esta lección: ¿resueltos a la primera? (solo cuenta el primer intento de cada uno).
+  const [first, setFirst] = useState<Record<number, boolean>>({})
+  // Al repetir la lección o repasar lo fallado, el nuevo resultado sustituye al anterior (solo para los objetivos).
+  const [redo, setRedo] = useState<Record<number, boolean>>({})
+  const replaySeen = useRef<Set<number> | null>(null)
+  const outcome = lessonOutcome(lesson, { ...first, ...redo })
   const quizIdx = lesson.steps.flatMap((s, k) => (s.type === 'quiz' ? [k] : []))
   // Los quiz anteriores a una lección retomada a medias cuentan como acertados.
-  const earned = lessonXp(quizIdx.map((k) => quizFirst[k] ?? true))
+  const earned = lessonXp(quizIdx.map((k) => first[k] ?? true))
   const maxXp = lessonXp(quizIdx.map(() => true))
 
   useEffect(() => {
@@ -95,14 +104,32 @@ function LessonPlayer({ lesson, onExit, onPractice }: ViewerProps & { lesson: Le
   }, [i, finished, lesson, earned])
 
   if (!lesson) return <p>Lección no encontrada.</p>
-  const step = lesson.steps[i]
+  const step = lesson.steps[cur]
+  const pos = queue ? qi : i
+  const total = queue ? queue.length : lesson.steps.length
+  const onResult = (ok: boolean) => {
+    const seen = replaySeen.current
+    if (!seen) setFirst((q) => (cur in q ? q : { ...q, [cur]: ok }))
+    else if (!seen.has(cur)) {
+      seen.add(cur)
+      setRedo((q) => ({ ...q, [cur]: ok }))
+    }
+  }
+  const replay = (steps: number[] | null) => {
+    replaySeen.current = new Set()
+    setQueue(steps)
+    setQi(0)
+    setI(steps ? lesson.steps.length : 0)
+    setStepDone(false)
+    setStarted(true)
+  }
 
   return (
     <div className="space-y-4">
       <div className="flex items-start gap-3">
         <button
           className="btn btn-ghost -ml-2 px-2"
-          onClick={() => (started && !finished && (i > 0 || stepDone) ? setLeaving(true) : onExit())}
+          onClick={() => (started && !finished && (pos > 0 || stepDone) ? setLeaving(true) : onExit())}
           aria-label="Volver a Lecciones"
         >
           <Icon name="back" />
@@ -115,7 +142,7 @@ function LessonPlayer({ lesson, onExit, onPractice }: ViewerProps & { lesson: Le
         </div>
         {started && !finished && (
           <span className="mt-1 whitespace-nowrap text-sm font-semibold text-gray-400 tabular-nums">
-            {i + 1}/{lesson.steps.length}
+            {pos + 1}/{total}
           </span>
         )}
       </div>
@@ -132,9 +159,9 @@ function LessonPlayer({ lesson, onExit, onPractice }: ViewerProps & { lesson: Le
           </button>
         </div>
       )}
-      <div className="flex gap-1" role="progressbar" aria-label="Progreso de la lección" aria-valuemin={0} aria-valuemax={lesson.steps.length} aria-valuenow={Math.min(i, lesson.steps.length)}>
-        {lesson.steps.map((_, k) => (
-          <span key={k} className={`h-2.5 flex-1 rounded-full transition-colors duration-500 ${k < i ? 'bg-ok' : k === i && started ? 'bg-brand' : 'bg-gray-700'}`} />
+      <div className="flex gap-1" role="progressbar" aria-label="Progreso de la lección" aria-valuemin={0} aria-valuemax={total} aria-valuenow={Math.min(pos, total)}>
+        {Array.from({ length: total }, (_, k) => (
+          <span key={k} className={`h-2.5 flex-1 rounded-full transition-colors duration-500 ${k < pos ? 'bg-ok' : k === pos && started ? 'bg-brand' : 'bg-gray-700'}`} />
         ))}
       </div>
 
@@ -175,49 +202,75 @@ function LessonPlayer({ lesson, onExit, onPractice }: ViewerProps & { lesson: Le
             <p className="font-display text-3xl font-extrabold">¡Lección completada!</p>
             <p className="mt-1 inline-block rounded-full bg-[#ffd25c]/20 px-3 py-1 font-bold text-[#ffd25c]">+{earned} XP</p>
           </div>
+          {outcome.played > 0 && (
+            <p className="font-semibold text-gray-300" data-testid="lesson-first-try">
+              🎯 {outcome.firstTry}/{outcome.played} a la primera
+            </p>
+          )}
           <ul className="mx-auto grid max-w-md gap-2 text-left">
             {lesson.objectives.map((o, k) => (
-              <li key={o} className="flex animate-rise items-start gap-3 rounded-[14px] bg-ok-soft p-3" style={{ animationDelay: `${300 + k * 120}ms` }}>
-                <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-ok text-gray-900">
-                  <Icon name="check" size={14} />
-                </span>
-                <span>{o}</span>
-              </li>
+              <ObjectiveItem key={o} text={o} state={outcome.states[k]} delay={300 + k * 120} />
             ))}
           </ul>
           <div className="flex flex-col items-center gap-2">
+            {outcome.failed.length > 0 && (
+              <button className="btn btn-primary min-h-12 w-full max-w-md rounded-full text-base" onClick={() => replay(outcome.failed)}>
+                Repasar lo fallado ({outcome.failed.length})
+              </button>
+            )}
             {lesson.puzzleThemes?.[0] && (
-              <button className="btn btn-primary min-h-12 w-full max-w-md rounded-full text-base" onClick={() => onPractice(lesson.puzzleThemes![0])}>
+              <button
+                className={`btn min-h-12 w-full max-w-md rounded-full text-base ${outcome.failed.length ? '' : 'btn-primary'}`}
+                onClick={() => onPractice(lesson.puzzleThemes![0])}
+              >
                 Practicar: {themeName(lesson.puzzleThemes[0])}
               </button>
             )}
-            <button className="btn btn-ghost" onClick={() => (setI(0), setStarted(true))}>
+            <button className="btn btn-ghost" onClick={() => replay(null)}>
               Repetir la lección
             </button>
           </div>
         </div>
       ) : (
         <StepView
-          key={i}
+          key={`${queue ? 'r' : 'n'}${cur}`}
           step={step}
           onDone={() => setStepDone(true)}
-          onQuiz={(first) => setQuizFirst((q) => (i in q ? q : { ...q, [i]: first }))}
+          onResult={onResult}
           footer={
             <div className="flex gap-2 pt-1">
-              <button className="btn min-h-12 px-4" disabled={i === 0} onClick={() => (setI(i - 1), setStepDone(false))} aria-label="Paso anterior">
+              <button className="btn min-h-12 px-4" disabled={pos === 0} onClick={() => (queue ? setQi(qi - 1) : setI(i - 1), setStepDone(false))} aria-label="Paso anterior">
                 <Icon name="back" size={18} />
               </button>
               <button
                 className={`btn btn-primary min-h-12 flex-1 rounded-full text-base ${stepDone ? 'animate-pop' : ''}`}
                 disabled={!stepDone}
-                onClick={() => (setI(i + 1), setStepDone(false))}
+                onClick={() => (queue ? setQi(qi + 1) : setI(i + 1), setStepDone(false))}
               >
-                {i === lesson.steps.length - 1 ? 'Terminar' : 'Continuar'}
+                {pos === total - 1 ? 'Terminar' : 'Continuar'}
               </button>
             </div>
           }
         />
       )}
     </div>
+  )
+}
+
+/** Objetivo en la pantalla final: logrado (verde), por repasar (ámbar) o sin datos (neutro). */
+function ObjectiveItem({ text, state, delay }: { text: string; state: ObjectiveState; delay: number }) {
+  const look = {
+    ok: { box: 'bg-ok-soft', dot: 'bg-ok text-gray-900', icon: <Icon name="check" size={14} />, label: 'Logrado' },
+    review: { box: 'bg-[#ffd25c]/15', dot: 'bg-[#ffd25c] text-gray-900', icon: <span className="text-sm font-black">↻</span>, label: 'Por repasar' },
+    pending: { box: 'bg-gray-900', dot: 'text-brand', icon: <Icon name="target" size={18} />, label: 'Sin comprobar' },
+    mixed: { box: 'bg-gray-900', dot: 'text-brand', icon: <Icon name="target" size={18} />, label: 'Sin comprobar' },
+  }[state]
+  return (
+    <li className={`flex animate-rise items-start gap-3 rounded-[14px] p-3 ${look.box}`} style={{ animationDelay: `${delay}ms` }} data-state={state}>
+      <span className={`grid h-6 w-6 shrink-0 place-items-center rounded-full ${look.dot}`} role="img" aria-label={look.label}>
+        {look.icon}
+      </span>
+      <span>{text}</span>
+    </li>
   )
 }

@@ -32,7 +32,7 @@
       "options": [
         "Lo acepto y cambio también las torres para simplificar.",
         "Evito el cambio: sin damas, el ataque pierde casi toda su fuerza.",
-        "Lo acepto: cambiar piezas siempre favorece al que va atacando."
+        "Lo acepto: cambiar piezas siempre favorece al bando que va atacando."
       ],
       "answer": 1,
       "explanation": "El defensor busca cambios para quitar atacantes. Quien ataca debe conservarlos, salvo que el cambio gane material.",

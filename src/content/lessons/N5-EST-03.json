@@ -15,7 +15,7 @@
       "text": "Antes de jugar tu plan, ¿qué pregunta define la profilaxis?",
       "options": [
         "¿Qué haría mi rival si le tocara mover ahora?",
-        "¿Cuál es la jugada más activa que tengo?",
+        "¿Cuál es la jugada más activa que tengo ahora?",
         "¿Qué pieza mía está peor colocada?"
       ],
       "answer": 0,
@@ -27,7 +27,7 @@
       "type": "quiz",
       "text": "Tu rival prepara una ruptura de peones que abriría su torre. ¿Qué tipo de jugada profiláctica es más eficaz?",
       "options": [
-        "Atacar en el otro flanco para que no tenga tiempo de romper.",
+        "Atacar en el otro flanco para que el rival no tenga tiempo de romper.",
         "Cambiar damas, para que la ruptura pierda fuerza.",
         "Controlar la casilla de la ruptura mientras mejoras tu posición."
       ],

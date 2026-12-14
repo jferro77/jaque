@@ -29,7 +29,7 @@
       "orientation": "black",
       "text": "¿Qué casillas del negro son los blancos habituales de la presión catalana?",
       "options": [
-        "e5 y d4: el centro, donde chocan los peones.",
+        "e5 y d4: el centro, donde chocan los peones de los dos bandos.",
         "c6 y c7, por la gran diagonal y la columna c.",
         "f7 y g7: el enroque negro, por la columna f."
       ],
@@ -57,7 +57,7 @@
       "options": [
         "Porque el peón vale poco en esta estructura y no importa.",
         "Porque la presión dura y el peón suele volver tarde o temprano.",
-        "Porque si lo recupera enseguida pierde la pareja de alfiles."
+        "Porque si lo recupera enseguida pierde a cambio la pareja de alfiles."
       ],
       "answer": 1,
       "objective": 0,

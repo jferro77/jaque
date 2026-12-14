@@ -105,5 +105,20 @@
  ],
  "lessons": [
   "N4-APE-03"
- ]
+ ],
+  "notes": {
+    "d4 Nf6 c4 c5 d5": "Contra …c5, avanza: el peón de d5 te da espacio y quita casillas a las piezas negras.",
+    "d4 Nf6 c4 c5 d5 b5 cxb5": "Acepta el Benko: el negro presionará por las columnas a y b, pero tú tienes un peón de más.",
+    "d4 Nf6 c4 e6 Nc3 Bb4 e3": "Contra la Nimzoindia, e3 es sólido: desarrolla el alfil de f1 y no teme el cambio en c3.",
+    "d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Bd3": "Desarrolla el alfil hacia el enroque negro antes de decidir adónde va el caballo de g1.",
+    "d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Bd3 d5 Nf3 c5 O-O": "Enroca: tu rey queda a salvo antes de que se abra el centro.",
+    "d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Bd3 d5 Nf3 c5 O-O Nc6 a3": "Pregunta al alfil: o cambia en c3 y te da la pareja de alfiles, o retrocede y pierde tiempo.",
+    "d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Bd3 d5 Nf3 c5 O-O Nc6 a3 Bxc3 bxc3 dxc4 Bxc4 Qc7 Bd3": "El alfil vuelve a d3 a apoyar e4: tu plan es avanzar ese peón con la pareja de alfiles.",
+    "d4 Nf6 c4 e6 Nc3 Bb4 e3 c5 Bd3 Nc6 Nf3 Bxc3+ bxc3 d6 e4": "e4 gana espacio; tras …e5 y d5, el caballo irá a h4 para preparar f4.",
+    "d4 Nf6 c4 g6 Nc3 Bg7 e4": "Contra la India de Rey, ocupa el centro con tres peones.",
+    "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5 Ne7 Ne1": "El caballo va a d3 para apoyar c5: tu juego está en el flanco de dama.",
+    "d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3": "Gran centro: el negro lo atacará con …c5 y el alfil de g7. Defiéndelo, no lo adelantes sin motivo.",
+    "d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7 Nf3 c5 Rb1": "La torre sale de la diagonal del alfil de g7 y presiona b7.",
+    "d4 f5 Nf3 Nf6 g3": "Fianchetto contra la Holandesa: el alfil de g2 apuntará a e4 y al flanco de dama."
+  }
 }

@@ -72,7 +72,7 @@
       "type": "quiz",
       "text": "¿Qué son las casillas correspondientes?",
       "options": [
-        "Casillas del mismo color que el alfil, donde el rey está a salvo.",
+        "Casillas del mismo color que el alfil, donde el rey defensor está siempre a salvo.",
         "Pares de casillas: si el atacante pisa una, el defensor debe pisar la otra.",
         "Las casillas a las que llega cada peón antes que el rey rival."
       ],

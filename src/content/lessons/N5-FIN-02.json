@@ -30,7 +30,7 @@
       "text": "Las blancas tienen tres peones contra cuatro. ¿Qué estructura defensiva es la más sólida para ellas?",
       "options": [
         "f2–g3–h4: deja pocas casillas de entrada al rival.",
-        "f3–g4–h5: los peones lo más avanzados posible.",
+        "f3–g4–h5: los peones lo más avanzados posible, ganando espacio.",
         "f2–g2–h2: todos en su casilla de salida."
       ],
       "answer": 0,
@@ -57,7 +57,7 @@
       "text": "Defiendes con la torre y tres peones contra cuatro. ¿Qué cambio debes evitar casi siempre?",
       "options": [
         "El de torres: el final de peones con uno menos suele perderse.",
-        "El de peones: cada cambio te acerca a la derrota.",
+        "El de peones: cada cambio de peones te acerca un poco más a la derrota.",
         "Ninguno: cualquier cambio ayuda al que defiende."
       ],
       "answer": 0,

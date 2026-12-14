@@ -21,7 +21,7 @@
       "text": "Jugaste un ataque sobre la dama rival sin darte cuenta de que dejaba tu torre colgando, y te la capturaron. ¿Qué paso de la rutina habría evitado el error?",
       "options": [
         "El 1: mirar qué amenazaba el rival antes de mover.",
-        "El 3: revisar jaques, capturas y ataques de tus candidatas.",
+        "El 3: revisar jaques, capturas y ataques de todas tus candidatas.",
         "El 4: mirar mi jugada desde el lado del rival antes de soltarla."
       ],
       "answer": 2,
@@ -48,7 +48,7 @@
       "text": "Tras revisar varias partidas ves que casi todos tus errores graves son del paso 1. ¿Qué haces?",
       "options": [
         "Durante unas semanas, antes de cada jugada, me obligo a decir qué amenaza el rival.",
-        "Repaso mis aperturas para llegar al medio juego con menos amenazas en contra.",
+        "Repaso a fondo mis aperturas para llegar al medio juego con menos amenazas en contra.",
         "Juego muchas más partidas rápidas para acostumbrarme a ver las amenazas solo."
       ],
       "answer": 0,

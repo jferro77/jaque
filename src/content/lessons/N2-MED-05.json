@@ -33,7 +33,7 @@
       "text": "¿Qué ventaja tiene atacar un peón débil aunque no lo ganes enseguida?",
       "options": [
         "Las piezas rivales quedan atadas a defenderlo y tú eliges otro frente.",
-        "Ninguna: si no lo ganas pronto, solo has perdido el tiempo.",
+        "Ninguna: si no lo ganas pronto, solo has perdido el tiempo con tus piezas.",
         "Obliga al rival a cambiar damas para aliviar la presión."
       ],
       "answer": 0,
@@ -45,7 +45,7 @@
       "objective": 0,
       "text": "¿Dónde conviene colocar una pieza para FIJAR un peón aislado de d5?",
       "options": [
-        "Lejos, en el flanco de dama, para no estorbar a las torres.",
+        "Lejos, en el flanco de dama, para no estorbar a las torres en el centro.",
         "Delante, en d4: el peón no avanza y ningún peón puede echarla.",
         "Detrás, en d6, para atacarlo desde su propio campo."
       ],

@@ -50,7 +50,7 @@
       "text": "Rey blanco en d3 y negro en f5. Mueven las blancas. ¿Quién tiene la oposición diagonal?",
       "options": [
         "Las blancas, porque mueven.",
-        "Nadie: la oposición solo existe en columnas.",
+        "Nadie: la oposición solo existe cuando los reyes comparten columna.",
         "Las negras: las blancas deben mover y ceder terreno."
       ],
       "answer": 2,

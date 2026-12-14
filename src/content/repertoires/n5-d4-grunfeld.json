@@ -109,5 +109,17 @@
  ],
  "lessons": [
   "N5-APE-07"
- ]
+ ],
+  "notes": {
+    "d4 Nf6 Nf3 g6 Bf4 Bg7 e3 O-O Be2 d6 h3 c5": "Contra los sistemas tranquilos, …c5 desafía d4 y abre más la diagonal de tu alfil.",
+    "d4 Nf6 c4 g6 Nc3 d5": "Grünfeld: …d5 invita al blanco a montar un gran centro para atacarlo después con …c5 y las piezas.",
+    "d4 Nf6 c4 g6 Nc3 d5 Nf3 Bg7 Qb3 dxc4": "Contra Db3, toma en c4: la dama tendrá que moverse otra vez para recuperarlo.",
+    "d4 Nf6 c4 g6 Nc3 d5 Nf3 Bg7 Qb3 dxc4 Qxc4 O-O e4 Na6": "El caballo va a a6 para apoyar …c5 sin tapar el alfil de c8.",
+    "d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3": "Cambia antes de que el caballo sea echado con tiempo: el centro blanco será tu objetivo.",
+    "d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7": "El alfil de g7 apunta a c3 y d4: es la presión de toda la Grünfeld.",
+    "d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7 Nf3 c5": "Golpea d4 por el otro lado: …c5 es la ruptura que justifica haber cedido el centro.",
+    "d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7 Nf3 c5 Rb1 O-O Be2 cxd4 cxd4 Qa5+": "El jaque lleva el alfil a d2 y después …Dxa2 gana un peón; el blanco buscará iniciativa a cambio.",
+    "d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7 Nf3 c5 Rb1 O-O Be2 cxd4 cxd4 Qa5+ Bd2 Qxa2": "Peón ganado: ahora desarrolla deprisa (…Ag4, …Cc6), porque el blanco atacará.",
+    "d4 Nf6 c4 g6 f3 d5": "Contra f3, …d5 golpea el centro antes de que e4 lo asegure."
+  }
 }

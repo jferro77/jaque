@@ -91,7 +91,7 @@
       "type": "quiz",
       "text": "Calculas un mate largo y en la cuarta jugada el rival tiene un jaque. ¿Qué haces?",
       "options": [
-        "Lo ignoro: si es mate, sus jaques no importan.",
+        "Lo ignoro: si es mate, sus jaques intermedios no importan.",
         "Lo incluyo: sus jaques pueden romper la secuencia.",
         "Abandono la idea: un jaque siempre la refuta."
       ],

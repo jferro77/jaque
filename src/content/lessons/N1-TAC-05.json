@@ -64,7 +64,7 @@
       "text": "¿Por qué el ataque doble con jaque es tan fuerte?",
       "options": [
         "El jaque obliga a responder y no queda tiempo para salvar la otra pieza.",
-        "Porque después de un jaque el rey ya no puede moverse de su casilla.",
+        "Porque después de un jaque el rey ya no puede moverse de su casilla actual.",
         "Porque la pieza que da jaque no puede ser capturada en esa jugada."
       ],
       "answer": 0,

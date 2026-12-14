@@ -45,7 +45,7 @@
       "text": "¿Qué es un jaque doble?",
       "options": [
         "Una jugada en la que la pieza que mueve y la descubierta dan jaque a la vez.",
-        "Un jaque que dan a la vez dos peones que se protegen entre sí.",
+        "Un jaque que dan a la vez dos peones que avanzan juntos y se protegen entre sí.",
         "Un jaque que se repite dos veces seguidas con la misma pieza."
       ],
       "answer": 0,
@@ -58,8 +58,8 @@
       "text": "Antes de mover, ¿qué deberías mirar para no sufrir una descubierta?",
       "options": [
         "Solo las piezas rivales que ya atacan a alguna de tus piezas en este momento.",
-        "Los caballos rivales, que son las únicas piezas que saltan por encima de otras.",
-        "Si tu rey o dama están en línea con una pieza rival de largo alcance, aunque haya algo en medio."
+        "Los caballos rivales, que son las únicas piezas capaces de saltar por encima de las demás.",
+        "Si tu rey o dama están en línea con una pieza rival de largo alcance, aunque algo la tape."
       ],
       "answer": 2,
       "explanation": "Una línea tapada puede abrirse en una jugada. Si tu rey o tu dama están detrás de una pieza rival en línea con un alfil, torre o dama enemigos, ojo: el rival puede descubrir.",

@@ -61,7 +61,7 @@
       "options": [
         "Ninguno: el caballo tapa la diagonal y protege a los dos.",
         "Una clavada: si el alfil ataca el caballo, no podrá moverse.",
-        "Una enfilada: el alfil ataca la dama a través del caballo."
+        "Una enfilada: el alfil ataca a la dama a través del caballo."
       ],
       "answer": 1,
       "explanation": "Una pieza delante del rey o de la dama en una línea abierta es candidata a ser clavada. Muchas veces basta con apartar el rey o la dama de esa línea antes de que llegue el alfil.",
@@ -74,7 +74,7 @@
       "options": [
         "Mover la dama a menudo para que nunca quede en la misma línea que el rey.",
         "Antes de mover, mirar qué piezas tuyas están sueltas y dónde podría caer un doble ataque.",
-        "Cambiar todas las piezas posibles para que al rival le queden pocas con las que atacar."
+        "Cambiar todas las piezas posibles para que al rival le queden pocas piezas con las que atacar."
       ],
       "answer": 1,
       "explanation": "Las piezas sueltas y el rey son los blancos de las horquillas. Si las proteges o las alejas de las casillas peligrosas, el doble ataque no funciona.",

@@ -79,7 +79,7 @@
       "options": [
         "Nunca: la dama hace todo lo que hace el caballo.",
         "Cuando el caballo da un jaque decisivo o la dama ahogaría.",
-        "Solo cuando el peón corona en una columna de borde."
+        "Solo cuando el peón corona en una columna de borde, como a o h."
       ],
       "answer": 1,
       "objective": 0,

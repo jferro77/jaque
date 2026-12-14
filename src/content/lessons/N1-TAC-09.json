@@ -36,7 +36,7 @@
       "objective": 1,
       "text": "¿Cuándo se puede capturar al paso?",
       "options": [
-        "Con cualquier peón, siempre que el rival tenga un peón justo a su lado.",
+        "Con cualquier peón, en cualquier momento, siempre que el rival tenga un peón justo a su lado.",
         "Durante las dos jugadas siguientes al avance doble del peón rival.",
         "Solo justo después de que el peón rival avance dos casillas y quede al lado del tuyo."
       ],

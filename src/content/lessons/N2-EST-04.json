@@ -46,7 +46,7 @@
       "text": "Juegas con blancas. ¿Cuál es un buen plan contra el peón retrasado de d6?",
       "options": [
         "Doblar torres en la columna d y vigilar d5 para que el peón no avance.",
-        "Empujar los peones del enroque para abrir líneas contra el rey negro.",
+        "Empujar los peones de tu enroque para abrir líneas contra el rey negro.",
         "Cambiar las torres cuanto antes para llegar a un final con ventaja."
       ],
       "answer": 0,
@@ -58,7 +58,7 @@
       "objective": 1,
       "text": "¿Por qué los peones doblados suelen ser una debilidad?",
       "options": [
-        "Porque ninguno de los dos puede capturar mientras estén en la misma columna.",
+        "Porque ninguno de los dos puede capturar nada mientras estén en la misma columna.",
         "Porque el rival siempre los gana en pocas jugadas, haga lo que haga.",
         "Porque no se protegen entre sí y el de atrás queda bloqueado por el de delante."
       ],

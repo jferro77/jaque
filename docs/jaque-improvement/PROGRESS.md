@@ -92,3 +92,14 @@
   `alsoAccept` (a 61 cp de De2 con prof. 18-20).
 - **JQ-003 (N3)**: notas por jugada en los 6 repertorios N3 (9–11 cada uno); QGD y Dos Caballos N3 reutilizan las 8
   notas de N2 (mismas líneas) y añaden 2–3 propias.
+
+## Fase 3d — Contenido: distractores de quiz (N5, N1, N2) y notas N4–N5 ✅ (2026-12-15)
+- **JQ-002**: 134 opciones reescritas con script (texto exacto en el JSON, sin reformatear) en 126 quiz de N5 (60), N1 (27)
+  y N2 (39). Casi siempre se alarga un distractor con un detalle plausible (sin volverlo correcto); en 9 se acorta
+  además la correcta. `answer` y `why` sin cambios (los `why` siguen valiendo). Correcta = la más larga:
+  N5 53 % → 0 %, N1 46 % → 2 %, N2 48 % → 1 %; total 190 → 64 (40 % → 14 %). Quedan N3 (29) y N4 (33).
+- **JQ-003 cerrada**: notas en los 14 repertorios N4–N5 (10–25 cada uno, 194 en total). 140 nuevas; el resto se
+  copian automáticamente de otros repertorios con la misma secuencia y el mismo color (Caro-Kann N3 → N4, Española N4 →
+  N5, Dos Caballos N1–N3 → Berlinesa, Benoni/Benko N4 → Catalana…).
+- Script de inserción (en el scratchpad, no versionado): notas = objeto JS por repertorio; inserta `"notes"` antes del
+  `}` final respetando CRLF/LF y comprueba prefijo de línea, color y ≤ 160 caracteres.

@@ -22,7 +22,7 @@
       "text": "¿Qué significa la jugada Axf7+?",
       "options": [
         "Un alfil captura en f7 y da jaque.",
-        "El alfil va a f7 sin capturar.",
+        "El alfil va a f7 sin capturar y da jaque.",
         "Un peón captura en f7."
       ],
       "answer": 0,
@@ -67,9 +67,9 @@
       "objective": 2,
       "text": "¿Cuándo es mejor repasar una partida?",
       "options": [
-        "Al cabo de unas semanas, cuando ya la ves con distancia y sin nervios.",
+        "Al cabo de unas semanas, cuando ya puedes verla con distancia y sin nervios.",
         "Solo las que ganas, para fijar lo que hiciste bien y ganar confianza.",
-        "Justo después de jugarla, antes del motor, mientras recuerdas lo que pensabas."
+        "Justo después de jugarla, antes del motor, mientras recuerdas qué pensabas."
       ],
       "answer": 2,
       "explanation": "Primero repásala tú, recordando qué pensabas en cada momento; después compara con el motor. Las derrotas son las que más enseñan.",

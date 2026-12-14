@@ -14,7 +14,7 @@
       "type": "quiz",
       "text": "¿En qué orden se analiza una partida propia de forma profunda?",
       "options": [
-        "Primero con el motor, para saber dónde mirar, y luego repasas sus líneas a mano.",
+        "Primero con el motor, para saber dónde mirar, y luego repasas a mano sus líneas principales.",
         "Primero sin motor, anotando tus ideas y variantes; después el motor, para contrastar.",
         "Solo sin motor: si consultas al motor, dejas de pensar por tu cuenta."
       ],
@@ -27,7 +27,7 @@
       "type": "quiz",
       "text": "¿Qué es una \"evaluación verbal\"?",
       "options": [
-        "Apuntar el número del motor junto a cada jugada, con un signo + o −.",
+        "Apuntar la evaluación numérica del motor junto a cada jugada, con un signo + o −.",
         "Decir con palabras por qué un bando está mejor: estructura, actividad, rey…",
         "Resumir la partida en una frase: quién atacó y quién se defendió."
       ],
@@ -41,7 +41,7 @@
       "text": "¿Qué posiciones de una partida merecen más análisis?",
       "options": [
         "Las críticas: cambios importantes, sacrificios, paso al final y tus dudas.",
-        "Las de la apertura, porque ahí empieza todo y es lo que más se repite.",
+        "Las de la apertura, porque ahí empieza todo y es lo que más se repite en tus partidas.",
         "Todas por igual, para no dejar ningún error sin encontrar."
       ],
       "answer": 0,

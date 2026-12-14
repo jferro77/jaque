@@ -85,5 +85,19 @@
  ],
  "lessons": [
   "N4-APE-03"
- ]
+ ],
+  "notes": {
+    "d4 Nf6 c4 e6 Nc3 Bb4": "Clava el caballo que vigila e4: el negro lucha por esa casilla con piezas, no con peones.",
+    "d4 Nf6 c4 e6 Nc3 Bb4 Bg5 h6": "Pregunta al alfil antes de que la clavada sobre f6 empiece a molestar.",
+    "d4 Nf6 c4 e6 Nc3 Bb4 Qc2 O-O": "Dc2 evita los peones doblados: enroca y cambia en c3 solo cuando el blanco juegue a3.",
+    "d4 Nf6 c4 e6 Nc3 Bb4 a3 Bxc3+ bxc3 c5": "Fija los peones doblados: el de c4 será tu objetivo toda la partida.",
+    "d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O": "Enroca y decide después: …d5, …c5 o …b6 según cómo se coloque el blanco.",
+    "d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Bd3 d5 Nf3 c5": "Ataca el centro desde los dos lados: …d5 y …c5 presionan d4.",
+    "d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Bd3 d5 Nf3 c5 O-O Nc6 a3 Bxc3": "Cede la pareja de alfiles a cambio de doblar los peones blancos en c.",
+    "d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Bd3 d5 Nf3 c5 O-O Nc6 a3 Bxc3 bxc3 dxc4 Bxc4 Qc7": "Prepara …e5: con el centro abierto, tus piezas presionan d4.",
+    "d4 Nf6 c4 e6 Nf3 Bb4+": "Si el blanco evita Cc3, el jaque en b4 (Bogoindia) desarrolla igual el alfil.",
+    "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Qe7": "La dama defiende el alfil de b4 y apoya un futuro …e5.",
+    "d4 Nf6 c4 e6 g3 d5": "Contra la Catalana, …d5 sólido: el alfil de g2 chocará contra un centro bien defendido.",
+    "d4 Nf6 c4 e6 g3 d5 Bg2 Be7 Nf3 O-O O-O dxc4": "Toma c4: el blanco gastará tiempo en recuperarlo y tú lo usarás para …a6 y …b5."
+  }
 }

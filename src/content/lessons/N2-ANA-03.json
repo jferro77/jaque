@@ -20,7 +20,7 @@
       "objective": 2,
       "text": "En tus últimas 10 partidas, la mayoría de errores graves ocurren en las jugadas 5–12, cuando dejas piezas sin defensa o tu rey en el centro. ¿Qué te conviene estudiar?",
       "options": [
-        "Partidas comentadas de campeones del mundo, para entender mejor los planes.",
+        "Partidas comentadas de campeones del mundo, para entender mejor sus planes de medio juego.",
         "Principios de apertura y tu repertorio, vigilando la seguridad de piezas y rey.",
         "Finales de torres, porque son los más frecuentes en las partidas reales."
       ],
@@ -34,7 +34,7 @@
       "text": "Llegas a menudo a finales con ventaja y acabas en tablas. ¿Qué conviene estudiar?",
       "options": [
         "Aperturas más agresivas, para ganar antes de llegar al final.",
-        "Táctica: en los finales casi todo se decide con combinaciones.",
+        "Táctica: en los finales casi todo se decide con combinaciones de pocas jugadas.",
         "Finales básicos: oposición, casillas clave y cómo convertir la ventaja."
       ],
       "answer": 2,
@@ -46,8 +46,8 @@
       "text": "¿Por qué no basta con mirar solo el resultado de la partida?",
       "options": [
         "Porque el resultado depende sobre todo del tiempo que quedaba en el reloj.",
-        "Porque las tablas no cuentan y solo hay que mirar las ganadas y las perdidas.",
-        "Porque una victoria puede esconder errores que el rival no castigó, y una derrota, un solo fallo."
+        "Porque las tablas no cuentan y solo hay que fijarse en las partidas ganadas y las perdidas.",
+        "Porque una victoria puede esconder errores no castigados, y una derrota, un solo fallo."
       ],
       "answer": 2,
       "explanation": "Revisa también las partidas ganadas: los errores que el rival no vio volverán a aparecer contra rivales mejores.",

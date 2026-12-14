@@ -48,7 +48,7 @@
       "text": "Tu alfil de casillas blancas está en f1 y tus peones están en d3 y e2. ¿Cómo describirías ese alfil?",
       "options": [
         "Pasivo: sus propios peones le tapan las diagonales.",
-        "Activo: en f1 está protegido y listo para salir.",
+        "Activo: en f1 está protegido y listo para salir cuando quiera.",
         "Normal: los alfiles valen 3 estén donde estén."
       ],
       "answer": 0,

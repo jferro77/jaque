@@ -44,8 +44,8 @@
       "objective": 1,
       "text": "¿Por qué la séptima fila es tan buena para la torre?",
       "options": [
-        "Porque ataca los peones que aún no se han movido y encierra al rey en su última fila.",
-        "Porque allí la torre no puede ser atacada por los peones ni por el rey rival.",
+        "Porque ataca los peones que aún no se han movido y encierra al rey en su fila.",
+        "Porque allí la torre no puede ser atacada ni por los peones ni por el rey rival.",
         "Porque desde allí la torre defiende a su propio rey contra los jaques."
       ],
       "answer": 0,

@@ -102,5 +102,20 @@
  ],
  "lessons": [
   "N4-APE-06"
- ]
+ ],
+  "notes": {
+    "d4 Nf6 c4 e6 Nc3 Bb4": "Si el blanco juega 3.Cc3, la Nimzoindia: clava el caballo que vigila e4.",
+    "d4 Nf6 c4 e6 Nc3 Bb4 a3 Bxc3+": "Contra la Sämisch das la pareja de alfiles, pero dejas al blanco peones doblados en c.",
+    "d4 Nf6 c4 e6 Nc3 Bb4 e3 b6": "Contra e3, el fianchetto de dama completa tu control de e4.",
+    "d4 Nf6 c4 e6 Nf3 b6": "Fianchetto de dama: el alfil de b7 vigilará e4, la casilla central que el blanco quiere ocupar.",
+    "d4 Nf6 c4 e6 Nf3 b6 Nc3 Bb4": "Con el caballo en c3, la clavada de la Nimzoindia: sigues luchando por e4.",
+    "d4 Nf6 c4 e6 Nf3 b6 a3 Bb7": "a3 evita …Ab4: el alfil va a b7 a vigilar e4.",
+    "d4 Nf6 c4 e6 Nf3 b6 a3 Bb7 Nc3 d5": "Ocupa el centro antes de que d5 encierre tu alfil de b7.",
+    "d4 Nf6 c4 e6 Nf3 b6 a3 Bb7 Nc3 d5 cxd5 Nxd5": "Recaptura con el caballo: así la diagonal del alfil de b7 sigue abierta.",
+    "d4 Nf6 c4 e6 Nf3 b6 g3 Ba6": "Ataca c4: el blanco gasta una jugada en defenderlo antes de terminar su fianchetto.",
+    "d4 Nf6 c4 e6 Nf3 b6 g3 Ba6 b3 Bb4+": "El jaque lleva el alfil blanco a d2, donde quita la casilla a su propio caballo de b1.",
+    "d4 Nf6 c4 e6 Nf3 b6 g3 Ba6 b3 Bb4+ Bd2 Be7 Bg2 c6": "Prepara …d5 con el peón apoyado: si el blanco empuja e4, tu centro aguanta.",
+    "d4 Nf6 c4 e6 g3 d5": "Contra la Catalana, …d5 sólido: el alfil de g2 chocará contra un centro bien defendido.",
+    "d4 Nf6 c4 e6 g3 d5 Bg2 Be7 Nf3 O-O O-O dxc4": "Toma c4: el blanco gastará tiempo en recuperarlo y tú lo usarás para …a6 y …b5."
+  }
 }

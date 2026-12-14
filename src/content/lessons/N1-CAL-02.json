@@ -60,7 +60,7 @@
       "objective": 1,
       "text": "Tu dama ataca un caballo rival que está defendido por un peón. Nadie más ataca ni defiende. ¿Te conviene capturar con la dama?",
       "options": [
-        "Sí: ganas un caballo (3) y la dama no corre peligro.",
+        "Sí: ganas un caballo (3) gratis y la dama no corre ningún peligro.",
         "No: el peón recaptura y das la dama (9) por un caballo (3)."
       ],
       "answer": 1,

@@ -23,7 +23,7 @@
       "text": "Entregas una torre y a cambio capturas un alfil y un peón. ¿Cómo queda el balance?",
       "options": [
         "Pierdes un punto: das 5 y recibes 4.",
-        "Ganas material: 3 + 1 es más que 5.",
+        "Ganas material: 3 + 1 es más que 5 puntos.",
         "Queda igualado."
       ],
       "answer": 0,

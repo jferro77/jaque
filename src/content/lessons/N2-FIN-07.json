@@ -51,7 +51,7 @@
       "fen": "8/8/8/8/8/1Q6/2p5/k1K5 b - - 0 1",
       "text": "EXCEPCIÓN (peón de alfil): las blancas acaban de jugar Rc1 y mueven las negras. ¿Qué ocurre?",
       "options": [
-        "El rey negro escapa por a2 y el peón sigue amenazando coronar.",
+        "El rey negro escapa por a2 y el peón sigue amenazando con coronar.",
         "Las blancas ganan el peón y después dan mate.",
         "Ahogado: el rey negro no tiene jugadas y el peón está bloqueado."
       ],

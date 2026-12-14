@@ -51,7 +51,7 @@
       "text": "Has encontrado una jugada que gana un peón. ¿Qué haces antes de jugarla?",
       "options": [
         "Compruebo que la pieza que muevo no queda atacada y la juego.",
-        "La juego enseguida: un peón ganado es ventaja y hay que cogerlo.",
+        "La juego enseguida: un peón ganado es ventaja y hay que cogerlo antes de que se escape.",
         "Miro la posición tras mi jugada y busco jaques, capturas y ataques del rival."
       ],
       "answer": 2,
@@ -63,7 +63,7 @@
       "objective": 1,
       "text": "¿Qué es el \"ajedrez esperanza\"?",
       "options": [
-        "Jugar siempre a ganar, con la esperanza de que el rival se equivoque al final.",
+        "Jugar siempre a ganar, con la esperanza de que el rival acabe equivocándose al final.",
         "Defenderse con paciencia esperando a que el rival se canse de atacar.",
         "Jugar una amenaza sin comprobar la respuesta, confiando en que el rival no la vea."
       ],

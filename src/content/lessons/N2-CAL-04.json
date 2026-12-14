@@ -46,7 +46,7 @@
       "fen": "3r2k1/4bppp/5n2/3p4/8/1BN5/5PPP/6K1 w - - 0 1",
       "text": "Ahora no tienes la torre de d1. ¿Ganas el peón con Cxd5?",
       "options": [
-        "Sí: tras Cxd5 Cxd5 Axd5 la última captura es mía y gano un peón.",
+        "Sí: tras Cxd5 Cxd5 Axd5 la última captura es mía y gano un peón central limpio.",
         "No: dos contra dos. Tras Cxd5 Cxd5 Axd5 Txd5 das dos piezas por caballo y peón.",
         "Sí, empezando por Axd5: el alfil vale menos que la torre que defiende."
       ],

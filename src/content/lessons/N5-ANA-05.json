@@ -14,7 +14,7 @@
       "type": "quiz",
       "text": "¿Qué posición merece una tarjeta en tu base?",
       "options": [
-        "Una en la que todo salió bien y ganaste con facilidad.",
+        "Una partida en la que todo salió bien y ganaste con facilidad.",
         "Una decisión importante que fallaste y cuya idea se repite.",
         "Cualquier posición de la apertura que juegas a menudo."
       ],
@@ -29,7 +29,7 @@
       "options": [
         "Solo con la jugada correcta, para responder deprisa.",
         "La posición, una pregunta concreta y la respuesta explicada.",
-        "Con la partida completa, para recordar el contexto."
+        "Con la partida completa, para recordar bien todo el contexto."
       ],
       "answer": 1,
       "objective": 1,
@@ -44,7 +44,7 @@
       "options": [
         "¿Cambio damas? Calcula el final de peones.",
         "¿Cuál es la evaluación exacta del motor?",
-        "¿Qué apertura jugué para llegar aquí?"
+        "¿Qué apertura jugué para llegar a esta posición?"
       ],
       "answer": 0,
       "objective": 1,
@@ -57,7 +57,7 @@
       "options": [
         "Porque muestra cada posición justo antes de que la olvides.",
         "Porque así cada semana repasas todas las tarjetas.",
-        "Porque elige al azar y así no te acostumbras al orden."
+        "Porque elige las tarjetas al azar y así no te acostumbras al orden."
       ],
       "answer": 0,
       "objective": 2,

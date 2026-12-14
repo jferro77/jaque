@@ -49,7 +49,7 @@
       "objective": 1,
       "text": "¿Por qué un peón de torre gana menos que un peón central?",
       "options": [
-        "Porque al coronar en la esquina se convierte siempre en una torre.",
+        "Porque al coronar en la esquina se convierte siempre en una torre y no en una dama.",
         "Porque el rey atacante solo rodea por un lado, y el borde provoca ahogados.",
         "Porque los peones de torre avanzan más despacio que los centrales."
       ],

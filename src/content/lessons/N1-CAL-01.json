@@ -26,7 +26,7 @@
       "options": [
         "Nada: la dama solo se ha desarrollado.",
         "Dxe5+: capturar el peón de e5 dando jaque.",
-        "Dxh7: capturar el peón de h7."
+        "Dxh7: capturar el peón de h7 y atacar la torre de h8."
       ],
       "answer": 1,
       "explanation": "La dama ataca el peón de e5, que nadie defiende, y además lo capturaría con jaque. Cc6 o d6 lo protegen. Capturar en h7 no es posible: la torre de h8 lo defiende.",

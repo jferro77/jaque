@@ -54,7 +54,7 @@
       "type": "quiz",
       "text": "En una carrera de ataques con enroques opuestos, ¿cuándo conviene una jugada defensiva?",
       "options": [
-        "Nunca: en una carrera cada tiempo debe ir al ataque.",
+        "Nunca: en una carrera de ataques cada tiempo debe ir al ataque.",
         "Solo si es imprescindible para no recibir mate antes.",
         "Siempre que el rival amenace algo, por si acaso."
       ],

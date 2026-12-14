@@ -20,7 +20,7 @@
       "objective": 1,
       "text": "Fallas un puzzle de tu mazo personal. ¿Qué pasa?",
       "options": [
-        "Se aparca un mes entero para que no te frustres viéndolo una y otra vez.",
+        "Se aparca durante un mes entero para que no te frustres viéndolo una y otra vez.",
         "Sigue con el calendario que tenía: fallar o acertar no cambia nada.",
         "Vuelve pronto al repaso; cada vez que lo aciertes, tardará más en volver."
       ],
@@ -47,7 +47,7 @@
       "options": [
         "No es útil: es mejor hacer solo puzzles al azar.",
         "Porque son justo las ideas que todavía no ves en tus partidas.",
-        "Porque son más fáciles que los puzzles normales."
+        "Porque son más fáciles que los puzzles normales y suben la confianza."
       ],
       "answer": 1,
       "explanation": "Tus errores muestran tus puntos ciegos. Repasarlos hasta dominarlos hace que no los repitas en la siguiente partida.",

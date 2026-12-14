@@ -70,7 +70,7 @@
    "options": [
     "Para preparar d4 y formar un centro de peones",
     "Para atacar al alfil de c5",
-    "Para sacar la dama por a4 enseguida",
+    "Para sacar la dama por a4 o b3 enseguida, sin perder tiempo",
     "Para enrocar largo"
    ],
    "answer": 0,
@@ -84,7 +84,7 @@
    "text": "Con negras, en esta posición simétrica, ¿cuál es el plan más sano?",
    "options": [
     "Avanzar …g5 y …h5 contra el enroque",
-    "Abrir el centro con …d5 cuanto antes aunque se pierda un peón",
+    "Abrir el centro con …d5 cuanto antes, aunque para ello se pierda un peón",
     "Mover la dama varias veces para atacar f2",
     "Completar el desarrollo (…a6, …Aa7, …Te8) y no ceder e5 sin motivo"
    ],

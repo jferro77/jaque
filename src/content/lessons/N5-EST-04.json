@@ -15,7 +15,7 @@
       "text": "¿Cuál de estas ventajas es dinámica?",
       "options": [
         "Un alfil bueno frente a un alfil malo.",
-        "Una casilla fuerte para el caballo.",
+        "Una casilla fuerte para el caballo que el rival no puede atacar con peones.",
         "Tener tres piezas más desarrolladas que el rival.",
         "Un peón de más."
       ],
@@ -28,7 +28,7 @@
       "type": "quiz",
       "text": "Tienes un peón de más y el rival tiene iniciativa. ¿Qué plan general aplica?",
       "options": [
-        "Abrir el juego para complicar y no dejarle respirar.",
+        "Abrir el juego para complicar y no dejarle respirar ni un momento.",
         "Neutralizar su iniciativa y luego hacer valer el peón.",
         "Devolver el peón enseguida y pasar al ataque."
       ],
@@ -56,7 +56,7 @@
       "options": [
         "Esperar a que crezca: el rival acabará cometiendo un error.",
         "Convertirla en estática, por ejemplo forzando una debilidad.",
-        "Cambiar todas las piezas para que no pueda devolvérsela."
+        "Cambiar todas las piezas cuanto antes para que no pueda devolvérsela."
       ],
       "answer": 1,
       "objective": 0,
@@ -68,7 +68,7 @@
       "fen": "r1b1kb1r/ppp2ppp/2n5/3q4/3pn3/2N2N2/PPP2PPP/R1BQR1K1 b kq - 1 8",
       "text": "Juegan las negras. Las blancas tienen menos material, pero todas sus piezas en juego, el caballo de e4 clavado y el rey negro en el centro. ¿Qué tipo de ventaja tienen las blancas?",
       "options": [
-        "Estática: pueden mejorar sin prisa, porque no se gasta.",
+        "Estática: pueden mejorar sin prisa, porque esa ventaja no se gasta sola.",
         "Dinámica: tienen que actuar ya, antes de que el negro enroque.",
         "Material: recuperan la pieza clavada y quedan con ventaja."
       ],

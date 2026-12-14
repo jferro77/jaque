@@ -43,7 +43,7 @@
       "text": "Una torre blanca ataca a una torre negra; detrás, en la misma línea, está la dama negra. ¿Es una clavada o una enfilada?",
       "options": [
         "Una clavada (relativa): la de delante vale menos que la de atrás.",
-        "Una enfilada: la torre negra tendrá que apartarse y cae la dama.",
+        "Una enfilada: la torre negra tendrá que apartarse y luego cae la dama.",
         "Ninguna: para eso haría falta que detrás estuviera el rey."
       ],
       "answer": 0,

@@ -114,5 +114,29 @@
  ],
  "lessons": [
   "N5-APE-05"
- ]
+ ],
+  "notes": {
+    "e4 e5": "Ocupa el centro igual que el blanco y abre paso al alfil y a la dama.",
+    "e4 e5 Nf3 Nc6": "Defiende el peón de e5 y desarrolla una pieza a la vez.",
+    "e4 e5 Nf3 Nc6 Bb5 Nf6": "Berlinesa: contraataca e4 en vez de preguntar al alfil con …a6.",
+    "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4": "Toma el peón: el blanco lo recuperará, pero llegarás a una posición muy sólida.",
+    "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 Re1 Nd6": "Contra Te1, el caballo vuelve a d6 y deja e7 libre para el alfil.",
+    "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6": "El caballo vuelve a d6 y ataca el alfil de b5.",
+    "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6": "Recaptura hacia fuera: tus alfiles salen libres por la columna d abierta.",
+    "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5": "El caballo se va a f5, lejos de los ataques; tras el cambio de damas llega el final berlinés.",
+    "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5 Qxd8+ Kxd8": "Final berlinés: sin damas tu rey está seguro en el centro, y la pareja de alfiles compensa los peones doblados.",
+    "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5 Qxd8+ Kxd8 Nc3 Ke8 h3 h5": "…h5 frena g4, que echaría tu caballo de f5.",
+    "e4 e5 Nf3 Nc6 Bb5 Nf6 d3 Bc5": "Contra d3, alfil activo en c5: partida de maniobras parecida a la Italiana.",
+    "e4 e5 Nf3 Nc6 Bb5 Nf6 d4 exd4": "Toma en d4: si el blanco avanza e5, tu caballo salta a e4.",
+    "e4 e5 Nf3 Nc6 Bc4 Nf6": "Contraataque: en vez de cubrirte, atacas e4. Es la respuesta más activa al alfil de c4.",
+    "e4 e5 Nf3 Nc6 Bc4 Nf6 Nc3 Nxe4": "Truco de la horquilla: si 5.Cxe4, …d5 ataca dos piezas y recuperas la pieza.",
+    "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5": "Caballo y alfil atacan f7. …d5 corta la diagonal del alfil: aquí la mejor defensa es contraatacar.",
+    "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5": "¡No retomes con el caballo! Tras …Cxd5? llega Cxf7. …Ca5 ataca al alfil, que es quien mira a f7.",
+    "e4 e5 Nf3 Nc6 Bc4 Nf6 d4 exd4": "Cambia el peón del centro: el blanco no puede recuperarlo enseguida sin perder tiempo.",
+    "e4 e5 Nf3 Nc6 Bc4 Nf6 d4 exd4 e5 d5": "El caballo atacado no se esconde: …d5 ataca al alfil y deja e4 libre para tu caballo.",
+    "e4 e5 Nf3 Nc6 d4 exd4": "Cambia en d4: el blanco recupera el peón, pero tú ganas tiempo para desarrollarte.",
+    "e4 e5 Qh5 Nc6": "Defiende e5 desarrollando. La dama blanca sale pronto y te dará tiempos para atacarla.",
+    "e4 e5 Qh5 Nc6 Bc4 g6": "Ahora sí amenaza mate en f7: …g6 echa a la dama de h5. ¡Nunca …Cf6??, que permite Dxf7 mate!",
+    "e4 e5 Qh5 Nc6 Bc4 g6 Qf3 Nf6": "Vuelve a mirar a f7: …Cf6 tapa la columna y desarrolla. La dama blanca ha movido dos veces para nada."
+  }
 }

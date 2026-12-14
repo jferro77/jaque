@@ -30,7 +30,7 @@
       "fen": "8/8/8/3Kp3/4Pk2/8/8/8 w - - 0 1",
       "text": "Es la misma posición, pero ahora juegan las blancas. ¿Qué pasa?",
       "options": [
-        "Tablas por ahogado: las blancas no tienen jugadas.",
+        "Tablas por ahogado: las blancas se quedan sin ninguna jugada legal.",
         "Las blancas pierden su peón de e4: el zugzwang es mutuo.",
         "Las blancas ganan igual, porque llevan la iniciativa."
       ],
@@ -70,7 +70,7 @@
       "options": [
         "Ofrecer el cambio de torres en la primera fila.",
         "Construir un puente con la torre en la cuarta fila.",
-        "Dar jaques desde lejos con la torre por los lados."
+        "Dar jaques desde lejos con la torre por los lados del tablero."
       ],
       "answer": 1,
       "objective": 0,

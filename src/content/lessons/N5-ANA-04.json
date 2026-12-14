@@ -42,7 +42,7 @@
       "options": [
         "Repasar las ideas principales con varios días de margen.",
         "Memorizar líneas largas la noche antes sin entender las ideas.",
-        "Estudiar los planes típicos de las estructuras que saldrán."
+        "Estudiar los planes típicos de las estructuras que probablemente saldrán."
       ],
       "answer": 1,
       "objective": 2,
@@ -68,7 +68,7 @@
       "text": "Tu rival juega siempre el Dragón y en sus partidas defiende mal los ataques a su enroque. Llegas a esta posición con blancas. ¿Qué plan eliges?",
       "options": [
         "Enroque largo, Ah6 para cambiar el alfil de g7 y h4–h5.",
-        "Enroque corto y maniobras lentas en el flanco de dama.",
+        "Enroque corto y maniobras lentas en el flanco de dama, sin prisa.",
         "Cambiar damas pronto para llegar a un final tranquilo."
       ],
       "answer": 0,

@@ -14,7 +14,7 @@
       "type": "quiz",
       "text": "Tienes un peón de más. ¿Qué cambios te convienen?",
       "options": [
-        "Cambiar peones: así el peón de más queda más solo.",
+        "Cambiar peones: así el peón de más queda más solo y más fuerte.",
         "Ninguno: con todo el material es más fácil ganar.",
         "Cambiar piezas, no peones: con poco material pesa más."
       ],
@@ -29,7 +29,7 @@
       "options": [
         "Cambiar damas para reducir su presión.",
         "Cambiar mi alfil malo por su caballo fuerte.",
-        "Cambiar torres por la columna abierta."
+        "Cambiar las torres que se enfrentan en la columna abierta."
       ],
       "answer": 1,
       "objective": 0,

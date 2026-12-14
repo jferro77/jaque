@@ -66,7 +66,7 @@
       "options": [
         "Para acercar la torre al rey rival y quitarle más casillas.",
         "Para pasar el turno y obligar al rey rival a ponerse frente a tu rey.",
-        "Para dar más jaques seguidos hasta que el rey se quede sin casillas."
+        "Para dar más jaques seguidos hasta que el rey rival se quede sin casillas."
       ],
       "answer": 1,
       "explanation": "A veces el rey rival está a un paso de la oposición. Una jugada de torre que mantiene el corte obliga al rival a mover, y su rey acaba frente al tuyo, listo para el mate.",

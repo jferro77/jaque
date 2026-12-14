@@ -48,7 +48,7 @@ fijarlo **antes** de tocar mucho la UI de lecciones (fase 3) y del plan (fase 5)
 - Práctica en N3–N5 (JQ-001: 71 lecciones sin ejercicio de tablero), distractores de quiz (JQ-002),
   notas por jugada en repertorios (JQ-003), repertorio de Iniciación corto (JQ-004). Siempre con `validate:content`.
 - 3a ✅ N3 con `guess` en todas, JQ-004, campo `notes` + notas N1. 3b ✅ N4 con `guess` en todas + notas N2.
-  3c ✅ N5, N2 y N1 con `guess` en todas + notas N3. 3d: JQ-002 (distractores por lotes, N5 y N1–N2 primero) + notas N4–N5.
+  3c ✅ N5, N2 y N1 con `guess` en todas + notas N3. 3d ✅ JQ-002 en N5, N1 y N2 + notas N4–N5 (JQ-003 cerrada). 3e: JQ-002 en N3 y N4.
   Herramienta: `node scripts/probe-position.ts "<fen>" | "moves:e4 e5…" [--multipv=8]` antes de escribir cada guess.
 
 **Fase 4 — Análisis** (1 sesión): JQ-009, JQ-010, JQ-011; importación Chess.com (no probada en la auditoría);

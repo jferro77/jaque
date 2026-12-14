@@ -48,8 +48,8 @@
       "type": "quiz",
       "text": "Un peón pasado en la sexta fila, apoyado por su rey, ¿qué obliga a hacer al rival?",
       "options": [
-        "A cambiar las damas enseguida para que el peón no corone con apoyo.",
-        "A dedicar una pieza o el rey a vigilarlo, con menos fuerzas en el resto del tablero.",
+        "A cambiar las damas enseguida para que el peón no pueda coronar con apoyo.",
+        "A dedicar una pieza o el rey a vigilarlo, con menos fuerzas en el resto.",
         "Nada especial: un peón solo vale un punto, esté donde esté."
       ],
       "answer": 1,

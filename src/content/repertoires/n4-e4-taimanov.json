@@ -84,5 +84,18 @@
  "lessons": [
   "N4-APE-04",
   "N4-APE-05"
- ]
+ ],
+  "notes": {
+    "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6": "Taimanov: el caballo presiona d4 y deja libre el alfil de f8 para …Ab4 o …Ac5.",
+    "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6 Nb5 d6": "Contra Cb5, …d6 evita Cd6+; después …a6 echará el caballo.",
+    "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6 Nc3 a6": "Quita b5 a los caballos blancos antes de sacar la dama a c7.",
+    "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6 Nc3 a6 Be2 Qc7": "La dama vigila e5 y prepara el contraataque en el flanco de dama.",
+    "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6 Nc3 a6 Be3 Qc7 Qd2 Nf6 O-O-O Bb4": "Clava el caballo de c3 y presiona e4 justo cuando el blanco ha enrocado largo.",
+    "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6 Nc3 a6 Nxc6 bxc6": "Recaptura hacia el centro: el peón de c6 apoyará …d5.",
+    "e4 c5 c3 d5": "Ataca e4 enseguida: con el peón en c3, el blanco no tiene Cc3 para defenderlo.",
+    "e4 c5 c3 d5 exd5 Qxd5": "La dama está a salvo en d5: el peón de c3 quita al blanco el Cc3 que la echaría.",
+    "e4 c5 d4 cxd4 c3 dxc3": "Acepta el Smith-Morra: tienes un peón de más a cambio de algo de desarrollo. Saca las piezas con cuidado.",
+    "e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 d6 Bc4 e6": "…e6 cierra la diagonal del alfil de c4 hacia f7 antes de sacar el caballo de g8.",
+    "e4 c5 f4 d5": "Contra el Grand Prix, golpea el centro con …d5 antes de que el blanco prepare el ataque."
+  }
 }

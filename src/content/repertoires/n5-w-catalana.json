@@ -94,5 +94,18 @@
  ],
  "lessons": [
   "N5-APE-02"
- ]
+ ],
+  "notes": {
+    "d4 Nf6 c4 c5 d5": "Contra …c5, avanza: el peón de d5 te da espacio y quita casillas a las piezas negras.",
+    "d4 Nf6 c4 c5 d5 b5 cxb5": "Acepta el Benko: el negro presionará por las columnas a y b, pero tú tienes un peón de más.",
+    "d4 Nf6 c4 e6 g3": "Catalana: el alfil irá a g2 a presionar la gran diagonal hasta b7.",
+    "d4 Nf6 c4 e6 g3 d5 Bg2": "El alfil presiona d5 y, si el negro cambia en c4, toda la gran diagonal.",
+    "d4 Nf6 c4 e6 g3 d5 Bg2 Be7 Nf3 O-O O-O Nbd7 Qc2": "Contra la Cerrada, Dc2 prepara e4, tu ruptura central.",
+    "d4 Nf6 c4 e6 g3 d5 Bg2 dxc4 Nf3": "No tengas prisa por c4: desarrolla y enroca; el peón se recupera con Da4 o Dc2.",
+    "d4 Nf6 c4 e6 g3 d5 Bg2 dxc4 Nf3 Be7 O-O O-O Qc2": "La dama va a por c4; si el negro lo sostiene con …a6 y …b5, debilitará c6.",
+    "d4 Nf6 c4 e6 g3 d5 Bg2 dxc4 Nf3 Be7 O-O O-O Qc2 a6 Qxc4": "Peón recuperado: tu ventaja ahora es la presión a largo plazo en la gran diagonal.",
+    "d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4": "a4 impide …b5: así el negro no puede quedarse con el peón.",
+    "d4 d5 c4 dxc4 Nf3 Nf6 e3": "e3 abre la diagonal del alfil de f1 para recuperar c4 desarrollando.",
+    "d4 f5 g3": "Contra la Holandesa, fianchetto: el alfil de g2 frena …e4 y apunta al flanco de dama."
+  }
 }

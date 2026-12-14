@@ -48,7 +48,7 @@
       ],
       "options": [
         "No: el alfil de a6 ataca f1, una casilla por la que pasa el rey.",
-        "Sí: no están en jaque y ni el rey ni la torre se han movido."
+        "Sí: no están en jaque y ni el rey ni la torre se han movido todavía."
       ],
       "answer": 0,
       "explanation": "El rey no puede atravesar ni llegar a una casilla atacada. El alfil negro vigila f1, así que el enroque corto no es legal ahora.",
@@ -59,7 +59,7 @@
       "objective": 2,
       "text": "Has enrocado corto: tu rey está en g1 y tus peones en f2, g2 y h2. ¿Qué conviene en general?",
       "options": [
-        "Avanzar g4 y h4 cuanto antes para ganar espacio en ese flanco.",
+        "Avanzar g4 y h4 cuanto antes para ganar espacio y atacar en ese flanco.",
         "Dejarlos en su sitio mientras no haga falta: son el escudo del rey.",
         "Jugar h3, g3 y f3 para que ninguna pieza rival entre por ahí."
       ],

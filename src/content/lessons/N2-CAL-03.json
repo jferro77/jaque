@@ -67,7 +67,7 @@
       "options": [
         "Porque siempre ganan material.",
         "Porque dejan al rival muy pocas respuestas y se calculan rápido.",
-        "Porque las reglas obligan a dar jaque cuando se puede."
+        "Porque las reglas del ajedrez obligan a dar jaque cuando se puede."
       ],
       "answer": 1,
       "explanation": "Un jaque se responde de tres formas como mucho (mover el rey, tapar o capturar). Así puedes calcular la línea completa en poco tiempo.",

@@ -72,7 +72,7 @@
       "text": "¿Cuándo suele ser buen momento para mover la dama en la apertura?",
       "options": [
         "Nunca en la apertura: la dama solo debe moverse en el final.",
-        "En las primeras jugadas, para atacar f7 antes de que el rival se organice.",
+        "En las primeras jugadas, para atacar f7 antes de que el rival pueda organizarse.",
         "Cuando las piezas menores ya han salido, salvo recaptura o amenaza concreta."
       ],
       "answer": 2,

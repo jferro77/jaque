@@ -65,7 +65,7 @@
       "options": [
         "Lo más lejos posible del peón, en la esquina contraria.",
         "Cerca de su peón o de la dama rival, donde se acaban los jaques.",
-        "En el centro, para controlar el máximo de casillas."
+        "En el centro del tablero, para controlar el máximo de casillas posibles."
       ],
       "answer": 1,
       "objective": 0,

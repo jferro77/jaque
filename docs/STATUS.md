@@ -1439,3 +1439,8 @@ Las mediciones de rendimiento de la app (`jaque:perf`) se quedan con las de la p
 - Las 32 lecciones restantes sin ejercicio de tablero (N5, N2, N1) tienen ya uno: 0 de 242 sin `guess` (JQ-001).
 - Notas por jugada clave en los 6 repertorios N3. 323 tests, lint 0, build ✅. Siguiente: 3d (distractores de quiz
   y notas N4–N5).
+
+## Transformación integral · Fase 3d: contenido (2026-12-15)
+- JQ-002: distractores reescritos en 126 quiz de N5, N1 y N2; la correcta ya no es la opción más larga en N5 (0 %),
+  N1 (2 %) ni N2 (1 %). Total 190 → 64 de 473 (quedan N3 y N4).
+- JQ-003 cerrada: notas por jugada en los 14 repertorios N4–N5 (194). 323 tests, lint 0, build ✅. Siguiente: 3e.

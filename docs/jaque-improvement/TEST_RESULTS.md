@@ -78,3 +78,15 @@ las notas N2 (mismo componente ya visto en 3a).
 | Correcta = opción más larga (JQ-002) | N1 46 %, N2 48 %, N3 27 %, N4 30 %, N5 53 % |
 
 No ejecutado: `npm run e2e`. No visto en la app: los ejercicios nuevos ni las notas N3 (mismos componentes ya vistos en 3a).
+
+## 2026-12-15 · Fase 3d
+| Prueba | Resultado |
+|---|---|
+| `npm test` (Vitest) | ✅ 44 ficheros, 323 tests |
+| `npm run lint` (oxlint) | ✅ 0 avisos |
+| `npm run build` | ✅ |
+| `npm run validate:content` (todo, Stockfish) | ✅ 242/242 (los mismos 4 avisos de 3c en lecciones no tocadas), traducción 1/1, repertorios 30/30 |
+| `validate-content --repertoires --fast` tras añadir las notas N5 | ✅ 30/30 |
+| Correcta = opción más larga (JQ-002) | N1 2 %, N2 1 %, N3 27 %, N4 30 %, N5 0 % (total 64/473, 14 %) |
+
+No ejecutado: `npm run e2e`. No visto en la app: quiz con los distractores nuevos ni notas N4–N5 (mismos componentes).

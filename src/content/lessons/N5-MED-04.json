@@ -28,7 +28,7 @@
       "options": [
         "Porque el caballo está atacado y tiene que huir.",
         "Porque con el centro cerrado, el tiempo importa menos.",
-        "Porque así puede cambiar damas por la columna d."
+        "Porque así puede cambiar damas por la columna d y simplificar."
       ],
       "answer": 1,
       "objective": 0,
@@ -73,7 +73,7 @@
       "text": "En esta posición Capablanca jugó Df3, defendiendo f2 y desarrollando. ¿Qué idea defensiva muestra?",
       "options": [
         "Proteger lo atacado con piezas que además contraatacan.",
-        "Devolver el material enseguida para frenar el ataque.",
+        "Devolver el material enseguida para frenar el ataque del rival.",
         "Llevar el rey al flanco de dama, lejos del ataque."
       ],
       "answer": 0,
@@ -87,7 +87,7 @@
       "options": [
         "Desarrollo rápido y ataque contra el enroque blanco.",
         "Un final con mejor estructura de peones.",
-        "Ganar la dama blanca a la fuerza en la apertura."
+        "Ganar la dama blanca a la fuerza en plena apertura con una celada."
       ],
       "answer": 0,
       "objective": 1,

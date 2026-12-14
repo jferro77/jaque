@@ -31,7 +31,7 @@
       "fen": "r1bq1rk1/ppp1n1bp/3p1n2/2PPp1p1/4Pp2/2NN1P2/PP1BB1PP/R2Q1RK1 w - - 0 14",
       "text": "¿Por qué el negro ataca en el flanco de rey en esta estructura?",
       "options": [
-        "Porque su rey está más seguro en el flanco de dama.",
+        "Porque su rey está más seguro en el flanco de dama que en el de rey.",
         "Porque el blanco no tiene piezas en ese flanco.",
         "Porque sus peones (e5, f4) le dan espacio en ese flanco."
       ],
@@ -58,7 +58,7 @@
       "text": "En esta carrera, ¿qué pieza blanca es clave para defender el enroque?",
       "options": [
         "El caballo de d3, que puede ir a f2 y vigilar g4.",
-        "La torre de a1, que puede pasar a la columna f.",
+        "La torre de a1, que puede pasar a la columna f para defender.",
         "El caballo de c3, que vigila d5 y e4."
       ],
       "answer": 0,

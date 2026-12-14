@@ -56,7 +56,7 @@
       "options": [
         "Tablas: el negro tiene la oposición y el rey blanco no puede avanzar.",
         "Ganan las blancas: su rey ya está delante del peón.",
-        "Ganan las blancas, porque mueven primero y llegan antes a e6."
+        "Ganan las blancas, porque mueven primero y su rey llega antes que el negro a e6."
       ],
       "answer": 0,
       "explanation": "Si mueven las blancas, el negro tiene la oposición: tras Rd5 Rd7 (o Rf5 Rf7) el rey blanco no pasa, y si el peón avanza, el rey negro se queda delante y hace tablas. Si movieran las negras, ganarían las blancas.",

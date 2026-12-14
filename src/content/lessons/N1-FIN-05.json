@@ -36,7 +36,7 @@
       "text": "Misma posición, pero ahora mueven las blancas. ¿Qué pasa?",
       "options": [
         "El peón corona: tras a5 el cuadrado se encoge y el rey negro ya no entra.",
-        "Tablas: el rey negro alcanza el peón igual, solo que una jugada después.",
+        "Tablas: el rey negro alcanza el peón igual, solo que una jugada más tarde.",
         "Depende del rey blanco: si se acerca a ayudar, corona; si no, tablas."
       ],
       "answer": 0,
@@ -57,7 +57,7 @@
       "objective": 2,
       "text": "Un peón blanco está en su casilla inicial, b2. ¿Desde dónde cuentas el cuadrado?",
       "options": [
-        "Desde b2, como cualquier otro peón: cuentas desde donde está.",
+        "Desde b2, como cualquier otro peón: siempre cuentas desde donde está.",
         "Desde b3, porque en su primera jugada puede avanzar dos casillas.",
         "Desde b4, porque en su primera jugada salta hasta allí."
       ],

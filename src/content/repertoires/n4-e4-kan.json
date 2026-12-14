@@ -70,5 +70,17 @@
  "lessons": [
   "N4-APE-04",
   "N4-APE-05"
- ]
+ ],
+  "notes": {
+    "e4 c5 Nf3 e6 d4 cxd4 Nxd4 a6": "Kan: …a6 quita b5 a los caballos blancos y deja abiertas …Dc7, …Cf6 o …b5.",
+    "e4 c5 Nf3 e6 d4 cxd4 Nxd4 a6 Bd3 Nf6 O-O Qc7": "Desde c7 la dama vigila e5 y c4, casillas clave en la Siciliana.",
+    "e4 c5 Nf3 e6 d4 cxd4 Nxd4 a6 Bd3 Nf6 O-O Qc7 Qe2 d6 c4 g6 Nc3 Bg7": "Contra el bloque c4–e4, el alfil de g7 presiona la gran diagonal mientras esperas una ruptura.",
+    "e4 c5 Nf3 e6 d4 cxd4 Nxd4 a6 Nc3 Qc7": "Vigila e5 y c4 antes de decidir dónde van tus caballos.",
+    "e4 c5 Nf3 e6 d4 cxd4 Nxd4 a6 c4 Nf6 Nc3 Bb4": "Clava el caballo de c3 y presiona e4: contra c4 activa las piezas deprisa.",
+    "e4 c5 c3 d5": "Ataca e4 enseguida: con el peón en c3, el blanco no tiene Cc3 para defenderlo.",
+    "e4 c5 c3 d5 exd5 Qxd5": "La dama está a salvo en d5: el peón de c3 quita al blanco el Cc3 que la echaría.",
+    "e4 c5 d4 cxd4 c3 dxc3": "Acepta el Smith-Morra: tienes un peón de más a cambio de algo de desarrollo. Saca las piezas con cuidado.",
+    "e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 d6 Bc4 e6": "…e6 cierra la diagonal del alfil de c4 hacia f7 antes de sacar el caballo de g8.",
+    "e4 c5 f4 d5": "Contra el Grand Prix, golpea el centro con …d5 antes de que el blanco prepare el ataque."
+  }
 }

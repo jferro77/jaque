@@ -25,7 +25,7 @@
       "text": "Contra el Dragón, ¿cuál es el plan del blanco?",
       "options": [
         "Enroque largo, Ah6 para cambiar el alfil de g7 y h4–h5",
-        "Enroque corto y maniobras lentas en el centro",
+        "Enroque corto y maniobras lentas en el centro, sin forzar nada",
         "a4–a5 para ganar espacio en el flanco de dama",
         "Cambiar damas pronto y jugar el final"
       ],
@@ -75,7 +75,7 @@
       "text": "¿Qué tiene el negro a cambio de su estructura rota?",
       "options": [
         "La pareja de alfiles y juego activo con …f5",
-        "Un peón de más tras ganar el de e4",
+        "Un peón de más, tras ganar el peón blanco de e4",
         "Un ataque de mate contra el rey blanco",
         "La casilla d5 para su caballo"
       ],

@@ -44,7 +44,7 @@
       "text": "Al revisar un error, ¿qué es lo más útil?",
       "options": [
         "Mirar la evaluación del motor y la jugada buena, y pasar al siguiente error.",
-        "Revisar solo las partidas perdidas, que son las que tienen errores de verdad.",
+        "Revisar solo las partidas perdidas, que son las únicas que tienen errores de verdad.",
         "Buscar la jugada buena yo solo antes de mirarla y luego entender por qué fallé."
       ],
       "answer": 2,

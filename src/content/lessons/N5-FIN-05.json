@@ -29,7 +29,7 @@
       "options": [
         "Porque el alfil no controla h8 y el rey no sale de la esquina.",
         "Porque el peón de h6 está bloqueado y se perderá pronto.",
-        "Porque el rey blanco está demasiado lejos para ayudar."
+        "Porque el rey blanco está demasiado lejos para ayudar a coronar."
       ],
       "answer": 0,
       "objective": 0,
@@ -55,7 +55,7 @@
       "options": [
         "Un ataque a su rey con el alfil y el rey.",
         "Un bloqueo en casillas del color de su alfil.",
-        "Una carrera de peones en el otro flanco."
+        "Una carrera de peones pasados en el flanco contrario."
       ],
       "answer": 1,
       "objective": 0,

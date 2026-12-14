@@ -50,7 +50,7 @@
       "text": "Tienes un ataque que ya no puede dar mate, pero el rival ha debilitado sus peones. ¿Qué haces?",
       "options": [
         "Seguir atacando: tarde o temprano aparecerá un mate.",
-        "Retirar las piezas y reorganizarlas para otro ataque.",
+        "Retirar las piezas y reorganizarlas con calma para otro ataque.",
         "Cambiar las piezas de ataque y ganar sus peones débiles."
       ],
       "answer": 2,
@@ -63,7 +63,7 @@
       "text": "¿Por qué transformar una ventaja en otra \"más pequeña\" puede ser lo correcto?",
       "options": [
         "Nunca es correcto: una ventaja grande siempre vale más que una pequeña.",
-        "Porque una ventaja fácil de ganar vale más que una que se puede neutralizar.",
+        "Porque una ventaja fácil de ganar vale más que una neutralizable.",
         "Porque así el rival no ve venir el plan y se confía."
       ],
       "answer": 1,

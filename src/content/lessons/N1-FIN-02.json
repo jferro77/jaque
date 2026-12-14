@@ -57,7 +57,7 @@
       "fen": "8/8/8/8/2k5/8/1R6/R6K w - - 0 1",
       "text": "Quieres empezar la escalera hacia arriba, pero el rey negro está cerca de tus torres. ¿Qué haces primero?",
       "options": [
-        "Dar jaque con la torre ya, aunque el rey pueda acercarse a comerla.",
+        "Dar jaque con la torre ya mismo, aunque el rey pueda acercarse a comerla.",
         "Acercar mi rey primero: sin su ayuda las torres no pueden dar mate.",
         "Alejar las torres al otro extremo de la fila y luego hacer la escalera."
       ],

@@ -52,7 +52,7 @@
       "options": [
         "La apertura que jugó el rival, para estudiarla a fondo antes de la próxima.",
         "La jugada exacta en la que regalé material o no vi un mate, y qué debía ver.",
-        "Cuánto tiempo me quedaba en el reloj al final y el resultado de la partida."
+        "Cuánto tiempo me quedaba en el reloj al final y cuál fue el resultado de la partida."
       ],
       "answer": 1,
       "explanation": "El número de jugada y la idea que se te escapó. Con unas pocas partidas verás que tus errores se repiten, y sabrás qué entrenar.",

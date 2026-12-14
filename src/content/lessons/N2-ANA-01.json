@@ -28,7 +28,7 @@
       "type": "quiz",
       "objective": 0,
       "text": "Ibas ganando claramente y, con una jugada, dejas una torre colgando y la partida pasa a estar igualada. ¿Qué es?",
-      "options": ["Imprecisión: todavía no has perdido la partida.", "Error: pierdes material, pero sigues igualado.", "Error grave: la partida pasa de ganada a igualada."],
+      "options": ["Imprecisión: todavía no has perdido la partida.", "Error: pierdes algo de material, pero sigues igualado.", "Error grave: la partida pasa de ganada a igualada."],
       "answer": 2,
       "explanation": "Cambia el resultado esperado de la partida: de ganada a igualada. Eso es un error grave.",
       "why": ["Una imprecisión apenas cambia la partida, y aquí pasas de ganar a igualar.", "Un error empeora la posición; pasar de ganada a igualada cambia el resultado: es grave.", ""]
@@ -38,9 +38,9 @@
       "objective": 1,
       "text": "¿Por qué la app mide los errores con la probabilidad de ganar y no solo con los centipeones?",
       "options": [
-        "Porque un peón pesa mucho con la partida igualada y casi nada si ya vas una dama por delante.",
+        "Porque un peón pesa mucho con la partida igualada y casi nada si vas una dama arriba.",
         "Porque los centipeones solo sirven en la apertura y no en el medio juego.",
-        "Porque así cada error cuenta lo mismo, esté la partida igualada o decidida."
+        "Porque así cada error cuenta exactamente lo mismo, esté la partida igualada o ya decidida."
       ],
       "answer": 0,
       "explanation": "Un mismo desliz pesa distinto según la situación. Con +10 (dama de ventaja), perder un peón casi no cambia nada; con la partida igualada, puede decidirla.",

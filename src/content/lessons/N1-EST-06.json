@@ -48,7 +48,7 @@
       "text": "Vas perdiendo por una torre. Tu rival te ofrece cambiar damas. ¿Qué te conviene en general?",
       "options": [
         "Evitar el cambio: con más piezas tienes más opciones de complicar.",
-        "Aceptar: cambiar damas quita peligro a tu rey y te deja respirar.",
+        "Aceptar: cambiar damas quita peligro a tu rey y te deja respirar un poco.",
         "Da igual: el cambio de damas no altera la diferencia de material."
       ],
       "answer": 0,

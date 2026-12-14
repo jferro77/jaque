@@ -14,7 +14,7 @@
       "type": "quiz",
       "text": "Tu informe muestra que pierdes muchos puntos en los finales. ¿Cómo repartes el tiempo semanal?",
       "options": [
-        "Lo mismo a cada área, para no descuidar nada mientras mejoras.",
+        "Lo mismo a cada área (finales, táctica, aperturas), para no descuidar nada mientras mejoras.",
         "La mayor parte a finales, con algo de táctica y apertura de mantenimiento.",
         "Todo a táctica: en partidas rápidas decide más que los finales."
       ],
@@ -53,7 +53,7 @@
       "type": "quiz",
       "text": "El informe dice que tu precisión cae mucho con poco tiempo en el reloj. ¿Qué incluyes en el plan?",
       "options": [
-        "Más aperturas, para salir de ellas con más tiempo en el reloj.",
+        "Estudiar más aperturas, para salir de ellas con más tiempo en el reloj.",
         "Nada: el reloj depende del carácter y no se puede entrenar.",
         "Gestión del tiempo: decidir antes lo fácil y jugar con incremento."
       ],

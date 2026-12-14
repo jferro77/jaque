@@ -35,8 +35,8 @@
       "text": "Has calculado tres candidatas y las tres terminan en \"posición poco clara\". ¿Qué haces?",
       "options": [
         "Sigo calculando hasta tener certeza, aunque gaste media hora.",
-        "Juego la primera que calculé: las tres parecen igual de buenas.",
-        "Comparo los finales (rey, material, actividad) y elijo la más incómoda para él."
+        "Juego la primera que calculé, porque las tres me parecen igual de buenas.",
+        "Comparo los finales (rey, material, actividad) y elijo la más incómoda."
       ],
       "answer": 2,
       "objective": 0,
@@ -62,7 +62,7 @@
       "options": [
         "Cambiar piezas hasta que solo queden las candidatas más simples.",
         "Descartar las candidatas refutadas y elegir entre las que quedan.",
-        "Eliminar las jugadas de ataque y quedarte con las defensivas."
+        "Eliminar las jugadas de ataque y quedarte solo con las más defensivas."
       ],
       "answer": 1,
       "objective": 2,

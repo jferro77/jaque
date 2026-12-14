@@ -44,7 +44,7 @@
       "objective": 2,
       "text": "¿Por qué se dice \"caballo en el borde, caballo de lerdo\"?",
       "options": [
-        "Porque desde el borde el caballo ya no puede volver al centro.",
+        "Porque desde el borde del tablero el caballo ya no puede volver al centro.",
         "Porque en el borde controla menos casillas y es más fácil de atrapar.",
         "Porque en el borde el caballo no puede capturar ninguna pieza."
       ],
@@ -58,7 +58,7 @@
       "text": "Tu rival te ofrece un peón en a2 que solo puedes comer con el alfil. ¿Qué debes comprobar antes?",
       "options": [
         "Si después el rival puede jugar b3 y encerrar tu alfil.",
-        "Si comer en a2 abre la columna a para tus torres.",
+        "Si comer en a2 abre la columna a para que entren tus torres.",
         "Nada: un peón gratis siempre hay que comerlo."
       ],
       "answer": 0,

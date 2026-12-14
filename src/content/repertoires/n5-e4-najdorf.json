@@ -106,5 +106,20 @@
  ],
  "lessons": [
   "N5-APE-03"
- ]
+ ],
+  "notes": {
+    "e4 c5 Nf3 d6 Bb5+ Bd7": "Tapa con el alfil: el cambio de alfiles de casillas claras alivia tu posición.",
+    "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6": "Najdorf: …a6 quita b5 a las piezas blancas y deja elegir entre …e5, …e6 o …b5.",
+    "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be2 e5": "Contra la jugada tranquila, …e5 gana espacio en el centro.",
+    "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 e5": "Contra el Ataque Inglés, …e5 gana espacio y echa el caballo del centro.",
+    "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 e5 Nb3 Be6": "El alfil vigila d5, la casilla clave de esta estructura.",
+    "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 e5 Nb3 Be6 f3 Be7 Qd2 O-O O-O-O Nbd7 g4 b5": "Carrera de ataques: tus peones del flanco de dama contra los suyos en el de rey.",
+    "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 e5 Nb3 Be6 f3 Be7 Qd2 O-O O-O-O Nbd7 g4 b5 g5 b4": "Echa el caballo de c3, que defendía e4 y d5.",
+    "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bg5 e6": "Contra Ag5, …e6 sólido: …Ae7 quitará fuerza a la clavada.",
+    "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bg5 e6 f4 Be7 Qf3 Qc7": "La dama vigila e5 y la columna c antes de que el blanco enroque largo.",
+    "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 h3 e5 Nde2 h5": "…h5 frena g4, que es el plan del blanco tras h3.",
+    "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 f3 e5": "Contra 5.f3, …e5 echa el caballo de d4 antes de que el blanco juegue Cc3.",
+    "e4 c5 c3 Nf6": "Contra la Alapin, ataca e4: si avanza a e5, el caballo saltará a d5.",
+    "e4 c5 f4 d5": "Contra el Grand Prix, golpea el centro con …d5 antes de que el blanco prepare el ataque."
+  }
 }

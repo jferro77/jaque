@@ -51,7 +51,7 @@
       "text": "Rey blanco lejos; peones blancos en e5 y g5 (separados por una columna); rey negro en f5. ¿Qué pasa si el rey negro captura uno?",
       "options": [
         "Si toma g5, el de e5 avanza; el rey debe volver y llega el rey blanco.",
-        "Nada especial: gana ese peón y después alcanza el otro con calma.",
+        "Nada especial: gana ese peón y después alcanza el otro peón con calma.",
         "Que queda ahogado, porque el otro peón le quita las casillas."
       ],
       "answer": 0,

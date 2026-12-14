@@ -1362,16 +1362,32 @@ prof. 12, bien detectado), Android 13, WebView 159. APK debug de `main` (fases 1
   servicio en primer plano nativo (Capacitor plugin + notificación persistente); queda como propuesta. Mientras, el
   aviso de «Analizar todas» podría decir «con la app abierta».
 
-No se pudo medir (la pantalla se bloqueó y saltó una alarma; desbloquear el móvil le toca al usuario):
-- Análisis sostenido en primer plano (s/partida reales en la app, consumo de batería con `dumpsys batterystats` y
-  temperatura de la CPU bajo carga).
-- La pausa por batería (simulada con `dumpsys battery unplug` + `set level 10`) y la reanudación al «enchufar»
-  (`set usb 1`).
+### Segunda tanda (APK con el repaso ligero, app en primer plano)
+- **Análisis seguido** (20 partidas reales, ~5 min, «Analizar todas» con la app abierta): 15,3 s por partida de media
+  (mediana 13 s; 76 posiciones), **178 ms por posición dentro de la app** (frente a 102 ms del motor a solas: el
+  resto es la propia app — chess.js por posición, guardar en IndexedDB y repintar el progreso) y el repaso
+  1,6 posiciones por partida a 1,1 s = **12 % del tiempo** (antes del ajuste, ~35 %). 1 000 partidas ≈ 4 h.
+- **Temperatura**: batería de 28,0 a 32,7 °C; CPU (núcleos grandes) de ~34 a 46–57 °C en los picos y ~39 °C al
+  acabar. **Batería**: el móvil estaba cargando de verdad (al 9–15 %), así que no hay % gastado; `batterystats`
+  (con desenchufado simulado) da 7 min 35 s de CPU en 7 min: un núcleo al 100 % todo el rato. El consumo en mAh no
+  se puede medir con el cargador puesto.
+- **Pausa por batería**: con desenchufado simulado al 10 %, termina la partida en curso y se pausa (estado
+  `battery`); al «enchufar» (`dumpsys battery set usb 1`) se reanuda solo en < 1 s. Bien. Detalle: si se recarga la
+  app estando pausada por batería, la pantalla dice «en pausa · faltan N» con «Reanudar», pero ya no el motivo
+  (el aviso vive en memoria).
+- **Profundidad por defecto: no se cambia.** 15 s por partida en un Snapdragon 870 es el límite que se marcó; en un
+  móvil más flojo será más. Si llegan quejas de lentitud, la primera palanca es el sobrecoste de la app (178 frente a
+  102 ms por posición), no la profundidad.
 
-Estado del móvil tras las pruebas: batería simulada restaurada (`dumpsys battery reset`), `svc power stayon false`, las
-52 revisiones devueltas desde una copia (para tener partidas pendientes se borraron 24; la app reanalizó 2 en ese
-tiempo, también devueltas) y «Analizar todas» desactivado.
+Pendiente tras las pruebas:
+- Segundo plano: Android congela la WebView y «Analizar todas» no avanza (ver arriba). Propuesta: servicio en primer
+  plano nativo, o decir en el aviso «con la app abierta».
+- Recortar el sobrecoste de la app por posición (~75 ms): menos `set({ partial })`, sin `new Chess()` por posición.
+- Guardar el motivo de la pausa (batería) para enseñarlo también tras recargar.
+- El consumo de batería en mAh: medirlo sin cable (p. ej. 15 min de análisis y mirar Ajustes → Batería).
 
-Para terminar, con el móvil en la mano: desbloquearlo, ajustes de desarrollador → «Pantalla activa» (no se apaga
-mientras carga), abrir Jaque en primer plano y avisar; la sesión repite la prueba (borrar revisiones con copia,
-«Analizar todas», batería simulada y pausa) y lo deja todo como estaba.
+Estado del móvil tras las pruebas: el usuario lo reinició (eso deshizo la batería simulada); al acabar,
+`dumpsys battery reset`, «Pantalla activa» desactivada (`stay_on_while_plugged_in 0`) y sin redirecciones de adb.
+Datos de Jaque devueltos desde la copia: las 52 revisiones; fuera las 13 tarjetas y los 13 puzzles de errores que
+creó el reanálisis, y las 7 tarjetas de apertura que marcó para repaso, como estaban. «Analizar todas» desactivado.
+Las mediciones de rendimiento de la app (`jaque:perf`) se quedan con las de la prueba.

@@ -84,6 +84,17 @@
       "objective": 2,
       "explanation": "El blanco tiene centro y tiempo; el negro, un peón pasado en a. Son posiciones muy teóricas: hay que conocerlas bien.",
       "why": ["", "No hay mate a la vista: la compensación es más lenta.", "Los dos bandos conservan sus dos alfiles.", "Sí hay compensación por el peón."]
+    },
+    {
+      "type": "guess",
+      "text": "Grünfeld: el blanco acaba de tapar el jaque con Ad2. ¿Es el momento de tomar en a2?",
+      "fen": "rnb2rk1/pp2ppbp/6p1/q7/3PP3/5N2/P2BBPPP/1R1QK2R b K - 2 11",
+      "solution": ["Qxa2"],
+      "exact": true,
+      "hint": "Si el peón se puede comer sin que tu dama quede atrapada, cómelo.",
+      "objective": 2,
+      "success": "¡Correcto! Aquí …Dxa2 es seguro: el blanco tiene centro e iniciativa, pero tú tienes un peón pasado en el flanco de dama.",
+      "failure": "Era el momento de …Dxa2: la dama vuelve a tiempo y el peón de a vale mucho en el final."
     }
   ]
 }

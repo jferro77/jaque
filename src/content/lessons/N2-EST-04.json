@@ -65,6 +65,18 @@
       "answer": 2,
       "explanation": "Dos peones en la misma columna no se defienden entre sí y tienen menos movilidad. No siempre son malos (a veces abren una columna para tus torres), pero en el final suelen pesar.",
       "why": ["Pueden capturar como cualquier peón.", "No siempre: a veces se mantienen y hasta abren columnas útiles.", ""]
+    },
+    {
+      "type": "guess",
+      "text": "El peón de d6 está retrasado en una columna semiabierta. Empieza a presionarlo: lleva una torre a la columna d.",
+      "fen": "r4rk1/pp3ppp/3p4/4p3/4P3/8/PPP2PPP/R4RK1 w - - 0 1",
+      "solution": ["Rad1"],
+      "alsoAccept": ["Rfd1"],
+      "exact": true,
+      "hint": "Cualquiera de tus torres puede ir a d1.",
+      "objective": 2,
+      "success": "¡Eso es! Después doblarás torres y vigilarás d5 para que el peón no avance.",
+      "failure": "Era Tad1 (o Tfd1): las torres en la columna d atacan el peón retrasado."
     }
   ]
 }

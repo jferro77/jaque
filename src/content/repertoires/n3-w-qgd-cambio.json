@@ -83,5 +83,17 @@
  ],
  "lessons": [
   "N3-APE-02"
- ]
+ ],
+  "notes": {
+    "d4 d5 c4 e6 Nc3 Nf6 cxd5": "Cambia en d5 y fija la estructura: tu plan será el ataque de minorías en el flanco de dama.",
+    "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5": "Clava el caballo de f6, que es el que defiende d5.",
+    "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 c6 Qc2": "La dama vigila f5: el alfil de c8 negro no puede salir a su mejor casilla.",
+    "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 c6 Qc2 Be7 e3 Nbd7 Bd3": "El alfil apunta al flanco de rey y también controla f5.",
+    "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 c6 Qc2 Be7 e3 Nbd7 Bd3 O-O Nf3 Re8 O-O Nf8 Rab1": "Prepara b4–b5: el ataque de minorías, dos peones contra tres para crear una debilidad en c6.",
+    "d4 Nf6 c4 e6 Nc3 Bb4 e3": "Contra la Nimzoindia, e3 es sólido: desarrolla el alfil de f1 y no teme el cambio en c3.",
+    "d4 Nf6 c4 g6 Nc3 Bg7 e4": "Contra la India de Rey, ocupa el centro con tres peones.",
+    "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5 Ne7 Ne1": "El caballo va a d3 para apoyar c5: tu juego está en el flanco de dama.",
+    "d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3": "Gran centro: el negro lo atacará con …c5 y el alfil de g7. Defiéndelo, no lo adelantes sin motivo.",
+    "d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7 Nf3 c5 Rb1": "La torre sale de la diagonal del alfil de g7 y presiona b7."
+  }
 }

@@ -1434,3 +1434,8 @@ Las mediciones de rendimiento de la app (`jaque:perf`) se quedan con las de la p
 ## Transformación integral · Fase 3b: contenido (2026-12-14)
 - Las 22 lecciones N4 sin ejercicio de tablero tienen ya uno (`guess` validados con Stockfish).
 - Notas por jugada clave en los 5 repertorios N2. 323 tests, lint 0, build ✅. Siguiente: 3c (N5 + N1/N2 + notas N3).
+
+## Transformación integral · Fase 3c: contenido (2026-12-14)
+- Las 32 lecciones restantes sin ejercicio de tablero (N5, N2, N1) tienen ya uno: 0 de 242 sin `guess` (JQ-001).
+- Notas por jugada clave en los 6 repertorios N3. 323 tests, lint 0, build ✅. Siguiente: 3d (distractores de quiz
+  y notas N4–N5).

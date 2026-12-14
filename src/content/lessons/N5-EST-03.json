@@ -76,6 +76,18 @@
       "objective": 1,
       "explanation": "a4 quita al negro su ruptura …b5 y deja c4 libre para el caballo de d2. Es profilaxis: impides el plan rival antes de seguir con el tuyo.",
       "why": ["", "El caballo deja de defender e4: …Cxe4 y pierdes el peón.", "…Cxd5 y el alfil de g7 llega a a1: pierdes la calidad.", "g4 no frena …b5: el negro sigue con su plan."]
+    },
+    {
+      "type": "guess",
+      "text": "Profilaxis: el caballo negro ya está en c7 y …b5 llega en una jugada. ¿Qué haces con blancas?",
+      "fen": "r1bqr1k1/ppn2pbp/3p1np1/2pP4/4P3/2N5/PP1NBPPP/R1BQ1R1K w - - 10 12",
+      "solution": ["a4"],
+      "alsoAccept": ["f3"],
+      "exact": true,
+      "hint": "Pregúntate qué quiere el negro, y quítaselo.",
+      "objective": 1,
+      "success": "¡Exacto! a4 impide …b5 antes de que ocurra. (f3, que asegura e4, también es buena).",
+      "failure": "La jugada profiláctica era a4: frena …b5. Con Te1, por ejemplo, el negro juega …b5 y se libera."
     }
   ]
 }

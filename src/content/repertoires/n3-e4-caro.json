@@ -66,5 +66,16 @@
  "lessons": [
   "N3-APE-03",
   "N3-APE-04"
- ]
+ ],
+  "notes": {
+    "e4 c6": "Prepara …d5 con el apoyo del peón de c, sin encerrar el alfil de c8.",
+    "e4 c6 d4 d5 Nc3 dxe4": "Cambia en e4: el blanco tendrá un caballo activo, pero tu alfil de c8 sale libre.",
+    "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5": "El alfil sale con tiempo atacando el caballo: es la idea de la Clásica.",
+    "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6": "A g6, sin dejar la diagonal. Si llega h4, …h6 le dará la retirada a h7.",
+    "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6": "Da al alfil la casilla h7: cuando llegue h5, no quedará atrapado.",
+    "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Nf3 Nd7 h5 Bh7 Bd3 Bxd3": "Cambia los alfiles: sin el de d3, el ataque blanco contra tu enroque pierde fuerza.",
+    "e4 c6 d4 d5 e5 Bf5": "Contra el Avance, el alfil sale antes de …e6: es la pieza que la Francesa no logra activar.",
+    "e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 c5": "Ataca la base de la cadena blanca, el peón de d4.",
+    "e4 c6 d4 d5 exd5 cxd5 c4 Nf6": "Contra el Panov, presiona d5 con piezas: si el blanco cambia allí, le queda un peón aislado."
+  }
 }

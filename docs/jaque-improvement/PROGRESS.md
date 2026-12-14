@@ -81,3 +81,14 @@
   Ejercicios con varias jugadas buenas: `exact` con enunciado que pide la idea, o `alsoAccept` (ANA-04 Vancura: …Rh7,
   …Tb6, …Te6, …Tf4+; FIN-06: …Tf1+ y …Th6+).
 - **JQ-003 (N2)**: 8 notas por jugada clave en cada uno de los 5 repertorios N2 (insertadas como texto; ficheros CRLF).
+
+## Fase 3c — Contenido: N5, N2 y N1 con práctica de tablero y notas N3 ✅ (2026-12-14)
+- **JQ-001 resuelta**: un `guess` nuevo al final de las 32 lecciones que no tenían (N5 20, N2 9, N1 3), diseñados con
+  `probe-position` (MultiPV 5–6, prof. 16–18) y validados con Stockfish. Ya no queda ninguna lección sin ejercicio de
+  tablero (0 / 242). Varias posiciones salen de la propia lección (continuación de una demo o del quiz) con una
+  pregunta distinta de la del quiz. Con varias jugadas buenas: `alsoAccept` (Dilworth …Cxf2/…Axf2+, Benoni …Cb4/…Cc7,
+  a4/f3, India de Rey …Cg6/…Ah6/…Rh8, torre contra alfil …Ad5/…Ac4/…Ab3).
+- Ajustes tras validar: N5-FIN-03 deja fuera …Aa2 (pierde 465 cp); N1-CAL-01 (no era de esta fase) quita g3 de
+  `alsoAccept` (a 61 cp de De2 con prof. 18-20).
+- **JQ-003 (N3)**: notas por jugada en los 6 repertorios N3 (9–11 cada uno); QGD y Dos Caballos N3 reutilizan las 8
+  notas de N2 (mismas líneas) y añaden 2–3 propias.

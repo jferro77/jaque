@@ -51,9 +51,9 @@
       "text": "Juegas con blancas. La dama negra acaba de llegar a h4. ¿Qué amenaza? Defiéndete.",
       "arrows": ["h4f2", "c5f2"],
       "solution": ["Qe2"],
-      "alsoAccept": ["Qf3", "Qd2", "g3"],
+      "alsoAccept": ["Qf3", "Qd2"],
       "hint": "Cuenta los atacantes de f2: dama y alfil. ¿Quién lo defiende?",
-      "success": "¡Bien visto! Las negras amenazaban Dxf2 mate. Ahora tu dama defiende f2. También valían Df3, Dd2 o g3, que ataca a la dama.",
+      "success": "¡Bien visto! Las negras amenazaban Dxf2 mate. Ahora tu dama defiende f2. También valían Df3 o Dd2.",
       "failure": "Las negras amenazan Dxf2 mate (dama y alfil contra f2, que solo defiende el rey). Defiende f2 con la dama, por ejemplo De2."
     },
     {

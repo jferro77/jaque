@@ -76,6 +76,17 @@
       "objective": 2,
       "explanation": "Txd6 Rxd6 g5 rompe la estructura negra y el blanco crea un peón pasado. Con material igualado, el cambio es bueno porque el final de peones es ganador: calcúlalo antes de decidir.",
       "why": ["", "Ta7+ deja escapar la ventaja: con torres, el negro aguanta.", "Ta8 evita el cambio que ganaba: la posición queda igualada.", "Re4?? deja tu torre de a6 atacada: …Txa6 y la pierdes."]
+    },
+    {
+      "type": "guess",
+      "text": "Ya has cambiado las torres. Ahora el final de peones: ¿qué jugada lo gana?",
+      "fen": "8/5p2/3k2pp/7P/6P1/4KP2/8/8 w - - 0 45",
+      "solution": ["g5"],
+      "exact": true,
+      "hint": "Una ruptura en el flanco de rey crea un peón pasado.",
+      "objective": 2,
+      "success": "¡Exacto! Tras g5 sale un peón pasado que el rey negro no puede parar. El cambio de torres estaba bien calculado.",
+      "failure": "Era g5: la ruptura crea un peón pasado. Con jugadas de rey, el negro cambia en h5 y son tablas."
     }
   ]
 }

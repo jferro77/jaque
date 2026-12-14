@@ -63,6 +63,17 @@
       "objective": 0,
       "explanation": "Es un ejemplo de compensación duradera: el blanco cede el peón temporalmente a cambio de actividad, y el negro debe gastar tiempo en defenderlo.",
       "why": ["El peón vale: por eso se acaba recuperando.", "", "Recuperarlo no cuesta los alfiles: no hay prisa porque la presión dura."]
+    },
+    {
+      "type": "guess",
+      "text": "Catalana: el negro ha jugado …Cbd7. ¿Qué jugada aumenta la presión sobre c7?",
+      "fen": "r2q1rk1/1bpnbppp/p3pn2/1p6/3P4/5NP1/PPQBPPBP/RN3RK1 w - - 4 11",
+      "solution": ["Ba5"],
+      "exact": true,
+      "hint": "El alfil de d2 puede atacar c7 desde el flanco de dama.",
+      "objective": 1,
+      "success": "¡Exacto! Aa5 ataca c7 y frena el desarrollo negro en la columna c.",
+      "failure": "Era Aa5: ataca c7 y el negro tiene que defenderse en lugar de liberarse con …c5."
     }
   ]
 }

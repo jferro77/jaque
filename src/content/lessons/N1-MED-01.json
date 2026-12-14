@@ -60,6 +60,17 @@
       "type": "explain",
       "fen": "r1bq1rk1/bpp2ppp/p1np1n2/4p3/4P3/1BPP1N2/PP1N1PPP/R1BQR1K1 b - - 3 9",
       "text": "Lista de 'fin de apertura': ¿he sacado caballos y alfiles? ¿Ha enrocado mi rey? ¿Se ven mis torres? Si la respuesta es sí a todo, busca un plan: atacar una pieza débil, abrir una columna para tus torres o mejorar tu peor pieza."
+    },
+    {
+      "type": "guess",
+      "text": "Con negras, para conectar las torres te queda una pieza menor por sacar. Desarróllala.",
+      "fen": "r1bq1rk1/bpp2ppp/p1np1n2/4p3/4P3/1BPP1N2/PP1N1PPP/R1BQR1K1 b - - 3 9",
+      "solution": ["Be6"],
+      "exact": true,
+      "hint": "Es el alfil de c8.",
+      "objective": 1,
+      "success": "¡Bien! Con el alfil fuera, solo falta mover la dama para conectar las torres.",
+      "failure": "Era …Ae6: el alfil sale y deja libre la primera fila."
     }
   ]
 }

@@ -45,6 +45,17 @@
       "answer": 0,
       "explanation": "Un mismo desliz pesa distinto según la situación. Con +10 (dama de ventaja), perder un peón casi no cambia nada; con la partida igualada, puede decidirla.",
       "why": ["", "Valen en toda la partida; lo que no dicen es cuánto pesa cada error según la situación.", "Es justo al revés: así un mismo error pesa distinto según la situación."]
+    },
+    {
+      "type": "guess",
+      "text": "El negro acaba de jugar …Dh4. Revisa: ¿hay una oportunidad que no debes dejar pasar?",
+      "fen": "rnb1kbnr/pppp1ppp/8/4p3/4P2q/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+      "solution": ["Nxh4"],
+      "exact": true,
+      "hint": "Mira qué piezas blancas atacan a la dama negra.",
+      "objective": 0,
+      "success": "¡Bien visto! El caballo de f3 se come la dama. No verlo habría sido una oportunidad perdida.",
+      "failure": "La dama estaba sin defensa: Cxh4. Pasarla por alto es una oportunidad perdida."
     }
   ]
 }

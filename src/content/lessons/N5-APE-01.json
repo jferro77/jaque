@@ -82,6 +82,18 @@
       "objective": 2,
       "explanation": "a4 obliga al negro a decidir en el flanco de dama. Cg5 permite …Tf8 y repetición; d5 cierra demasiado pronto.",
       "why": ["", "Cg5 permite …Tf8 y el blanco solo puede repetir.", "d5 cierra el centro demasiado pronto.", "g4 debilita tu rey sin motivo."]
+    },
+    {
+      "type": "guess",
+      "text": "Española Abierta: el blanco acaba de jugar Ac2 atacando e4. Las negras tienen un golpe conocido en f2. ¿Cuál?",
+      "fen": "r2q1rk1/2p2ppp/p1n1b3/1pbpP3/4n3/2P2N2/PPBN1PPP/R1BQ1RK1 b - - 4 11",
+      "solution": ["Nxf2"],
+      "alsoAccept": ["Bxf2+"],
+      "exact": true,
+      "hint": "Tomar en f2 con el caballo o con el alfil lleva a la misma idea.",
+      "objective": 0,
+      "success": "¡Eso es! Es el ataque Dilworth: dos piezas por torre y peón, con el rey blanco expuesto.",
+      "failure": "El golpe era …Cxf2 (o …Axf2+): dos piezas por torre y peón, y juego activo."
     }
   ]
 }

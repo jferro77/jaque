@@ -52,6 +52,18 @@
       "answer": 2,
       "explanation": "Revisa también las partidas ganadas: los errores que el rival no vio volverán a aparecer contra rivales mejores.",
       "why": ["El reloj influye, pero el resultado tampoco dice cómo se jugó la partida.", "Las tablas cuentan; el problema es que el resultado esconde los errores.", ""]
+    },
+    {
+      "type": "guess",
+      "text": "Estás en la fase de apertura. Juega una jugada que siga sus principios: centro o desarrollo.",
+      "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+      "solution": ["Bc4"],
+      "alsoAccept": ["Bb5", "d4", "Nc3"],
+      "exact": true,
+      "hint": "Saca una pieza menor o lucha por el centro.",
+      "objective": 0,
+      "success": "¡Bien! En la apertura cada jugada debe desarrollar o pelear por el centro.",
+      "failure": "Valían Ac4, Ab5, Cc3 o d4: desarrollo o centro. En la apertura no hay tiempo que perder."
     }
   ]
 }

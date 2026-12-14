@@ -88,6 +88,17 @@
    "explanation": "Con …c5 o …e5 el negro discute el centro y abre líneas para sus piezas. Antes suele cambiar alguna pieza (…dxc4 y …Cd5).",
    "why": ["", "Esos peones de la banda no atacan el centro blanco.", "Esos avances abren tu propio rey sin tocar el centro.", "Esos avances debilitan tu enroque y no tocan el centro."],
    "orientation": "black"
+  },
+  {
+   "type": "guess",
+   "text": "El blanco ofrece el peón de c4. Rehúsa el gambito sosteniendo d5 con un peón, como en el Gambito de Dama Rehusado.",
+   "fen": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+   "solution": ["e6"],
+   "exact": true,
+   "hint": "Un peón del flanco de rey protege d5.",
+   "objective": 0,
+   "success": "¡Correcto! …e6 sostiene d5. El precio: el alfil de c8 queda detrás de los peones.",
+   "failure": "El Gambito de Dama Rehusado es …e6: el peón sostiene d5."
   }
  ]
 }

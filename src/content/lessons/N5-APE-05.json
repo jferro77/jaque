@@ -79,6 +79,17 @@
       "objective": 2,
       "explanation": "Como el blanco con Cbd2–f1–g3, el negro lleva el caballo de c6 por e7 a g6. La partida se decide en las maniobras.",
       "why": ["", "…Cg4 no amenaza nada serio: f2 está bien defendido.", "…Ch5–f4 enseguida es prematuro: no encaja en el juego de maniobras.", "Llevar el caballo a a5 lo aleja del flanco de rey, donde está el juego."]
+    },
+    {
+      "type": "guess",
+      "text": "Berlinesa: el blanco ha cambiado en c6. ¿Cómo recapturan las negras?",
+      "fen": "r1bqkb1r/pppp1ppp/2Bn4/4p3/3P4/5N2/PPP2PPP/RNBQ1RK1 b kq - 0 6",
+      "solution": ["dxc6"],
+      "exact": true,
+      "hint": "Toma hacia el centro abre la columna d y libera el alfil de c8.",
+      "objective": 0,
+      "success": "¡Bien! Es la estructura del final berlinés: peones doblados en c, pero la pareja de alfiles y una defensa muy sólida.",
+      "failure": "Se toma con …dxc6: abre la columna d para cambiar damas y libera el alfil de c8."
     }
   ]
 }

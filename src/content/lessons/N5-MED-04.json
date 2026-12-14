@@ -93,6 +93,18 @@
       "objective": 1,
       "explanation": "Es compensación dinámica: si el blanco consolida, el peón de más acaba contando. Por eso el blanco suele devolver algo de material para terminar el desarrollo.",
       "why": ["", "El negro busca ataque, no un final.", "No gana la dama a la fuerza: busca un ataque largo."]
+    },
+    {
+      "type": "guess",
+      "text": "Española cerrada: el negro ha jugado …Ad7. ¿Cómo empiezas la maniobra del caballo de d2?",
+      "fen": "r4rk1/2qbbppp/p2p1n2/npp1p3/3PP3/2P2N1P/PPBN1PP1/R1BQR1K1 w - - 3 13",
+      "solution": ["Nf1"],
+      "alsoAccept": ["d5"],
+      "exact": true,
+      "hint": "El caballo va hacia g3 pasando por f1.",
+      "objective": 0,
+      "success": "¡Bien! Cf1 y después Cg3: lento, pero con el centro cerrado hay tiempo. (d5, que cierra el centro, también es buena).",
+      "failure": "El primer paso es Cf1, camino de g3. d5 también es buena: cierra el centro antes de maniobrar."
     }
   ]
 }

@@ -75,6 +75,17 @@
       "objective": 1,
       "explanation": "La preparación elige la línea que lleva la partida al punto débil del rival: aquí, el ataque directo contra su enroque con enroques opuestos.",
       "why": ["", "Con juego lento el Dragón está cómodo y no pones a prueba su defensa.", "Sin damas desaparece el ataque, que es donde tu rival falla."]
+    },
+    {
+      "type": "guess",
+      "text": "Tu preparación contra el Dragón: tras 9.O-O-O d5 10.exd5 Cxd5, ¿qué jugada da ventaja a las blancas?",
+      "fen": "r1bq1rk1/pp2ppbp/2n3p1/3n4/3N4/2N1BP2/PPPQ2PP/2KR1B1R w - - 0 11",
+      "solution": ["Nxc6"],
+      "exact": true,
+      "hint": "Primero un cambio en c6 para debilitar los peones negros; después Ad4.",
+      "objective": 1,
+      "success": "¡Bien preparado! Tras …bxc6 llega Ad4 y cambias el alfil de g7, la pieza que defiende el enroque negro.",
+      "failure": "La jugada era Cxc6: tras …bxc6, Ad4 cambia el alfil de g7. Otras jugadas dejan al negro cómodo."
     }
   ]
 }

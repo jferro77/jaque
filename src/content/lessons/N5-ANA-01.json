@@ -76,6 +76,17 @@
       "objective": 1,
       "explanation": "…Te8 pone la torre detrás del caballo de e4, frente al rey blanco: cualquier salto del caballo será jaque. Tras O-O, …Rxg7 y el negro queda con ventaja clara. Esa intermedia es la idea que tienes que anotar.",
       "why": ["Fue tu jugada: recapturar ya deja escapar una intermedia mucho más fuerte.", "", "…Cxc3 cambia tu caballo activo y la ventaja desaparece."]
+    },
+    {
+      "type": "guess",
+      "text": "Sigues repasando la misma partida, ahora desde el lado blanco: tras …Te8 la descubierta amenaza. ¿Qué jugada limita los daños?",
+      "fen": "r1bqr1k1/pppp1pBp/2n5/8/2B1n3/2N5/PPP2PPP/R2QK2R w KQ - 1 10",
+      "solution": ["O-O"],
+      "exact": true,
+      "hint": "Saca al rey de la columna e antes de que se abra.",
+      "objective": 0,
+      "success": "¡Bien visto! Con el enroque el caballo de e4 ya no da jaque al descubrirse. Esta es la posición crítica que merece una nota.",
+      "failure": "Lo que más urge es el rey: 10.O-O lo saca de la columna e y la descubierta pierde fuerza."
     }
   ]
 }

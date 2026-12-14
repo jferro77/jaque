@@ -107,6 +107,17 @@
    "answer": 2,
    "explanation": "Con …b5 el alfil tendría que moverse y …Ca5 lo cambiaría. Por eso 8.Ab3 se juega a tiempo.",
    "why": ["…Ag4 clava el caballo de f3, pero no lo gana: está defendido y la clavada se puede romper.", "Las jugadas de peón también preparan algo: ¿qué avance apoya …a6?", "", "Tras …Axf2+ Rxf2 el negro da un alfil por un peón: mal negocio."]
+  },
+  {
+   "type": "guess",
+   "text": "Italiana: ¿con qué jugada de peón preparas d4 para formar un centro?",
+   "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+   "solution": ["c3"],
+   "exact": true,
+   "hint": "El peón de c apoyará a d4.",
+   "objective": 1,
+   "success": "¡Bien! c3 prepara d4. El plan: c3, d3 o d4, enroque.",
+   "failure": "Era c3: así, cuando juegues d4, podrás retomar con un peón."
   }
  ]
 }

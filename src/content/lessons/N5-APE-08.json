@@ -83,6 +83,17 @@
       "objective": 1,
       "explanation": "El negro abre la columna g y ataca el centro con …f5. Es una lucha de casillas (d5) contra alfiles.",
       "why": ["", "El material está igualado.", "No hay ningún mate a la vista.", "d5 es de las blancas: su caballo ya está allí."]
+    },
+    {
+      "type": "guess",
+      "text": "Sveshnikov con blancas: has destrozado la estructura negra con Axf6. ¿Dónde va el caballo?",
+      "fen": "r1bqkb1r/5p1p/p1np1p2/1p2p3/4P3/N1N5/PPP2PPP/R2QKB1R w KQkq - 0 10",
+      "solution": ["Nd5"],
+      "exact": true,
+      "hint": "Busca la casilla que ningún peón negro puede atacar.",
+      "objective": 1,
+      "success": "¡Exacto! El caballo de d5 es la pieza clave: ningún peón negro puede echarlo y vigila f6 y b6.",
+      "failure": "El caballo va a d5, el agujero de la Sveshnikov. Retirarlo pierde tiempo y deja al negro jugar …f5."
     }
   ]
 }

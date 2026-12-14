@@ -1,21 +1,22 @@
 # Siguiente sesión
 
-**Fase completada**: 3b (N4 con ejercicios de tablero, notas por jugada en los repertorios N2), 2026-12-14.
-Detalle en `PROGRESS.md`. Base: 323 tests, lint 0, build ✅.
+**Fase completada**: 3c (N5, N2 y N1 con ejercicios de tablero; notas por jugada en los repertorios N3), 2026-12-14.
+Detalle en `PROGRESS.md`. Base: 323 tests, lint 0, build ✅. Lecciones sin `guess`: **0 / 242** (JQ-001 resuelta).
 
-**Siguiente tarea concreta: Fase 3c** (orden: 3a ✅ → 3b ✅ → **3c** → 3d → 4 → 5 → 6b …; ver `MASTER_PLAN.md`).
-1. `git status`. Lecciones sin `guess` (32): N5 ANA-01…05, APE-01/02/03/05/07/08, EST-01/02/03/04/07, FIN-03,
-   MED-02/03/04; N2 ANA-01/02/03, APE-01/02/03, CAL-06, EST-04, FIN-04; N1 APE-01/04, MED-01. Ver con un script solo
-   título, objetivos y FEN de sus pasos (como en 3b).
-2. ≥ 1 `guess` por lección con `node scripts/probe-position.ts "<fen>" --multipv=6 --depth=20`; jugada pedida a
-   ≤ 60 cp de la mejor, `exact` o `alsoAccept` si hay otra igual de buena. Insertar como texto al final de `steps`
-   (script de 3b: si la FEN del ejercicio ya está en otro paso, no usar `replace` sobre el texto completo).
-   Validar con `node scripts/validate-content.ts --level=5` (y 1, 2). Ojo: la validación usa más profundidad que
-   una sonda rápida; en finales con ventaja < WIN_SCORE una jugada «también ganadora» puede quedar a > 60 cp.
-   Si no cabe todo, priorizar N5 y dejar N1/N2 para 3d.
-3. Notas por jugada (`notes`, JQ-003) para los 6 repertorios N3 (`src/content/repertoires/n3-*.json`, CRLF: insertar
-   `"notes": {…}` como texto antes del `}` final), ~8 por repertorio; `--repertoires`.
+**Siguiente tarea concreta: Fase 3d** (orden: 3a ✅ → 3b ✅ → 3c ✅ → **3d** → 4 → 5 → 6b …; ver `MASTER_PLAN.md`).
+1. `git status`. JQ-002: la correcta es la opción estrictamente más larga en ~40 % de los quiz. Listar con un script
+   los quiz afectados de N5 y N1–N2 (el resumen por nivel de `validate:content` da el porcentaje; `lib/lessonRules.ts`).
+2. Reescribir distractores por lotes (≈ 40–60 quiz por sesión): alargar las opciones falsas para que sean plausibles,
+   o acortar la correcta; sin cambiar `answer`. Mantener `why` coherente (≤ 120 caracteres). Insertar con script
+   (los ficheros mezclan LF/CRLF y sangría de 1 o 2 espacios: no reformatear el fichero entero).
+3. Notas por jugada (`notes`, JQ-003) para los repertorios N4 (7) y N5 (7) si cabe: ~8 por repertorio, insertadas como
+   texto antes del `}` final (script de 3c: `"@copy"` reutiliza las notas de otro repertorio con las mismas líneas).
+   Validar con `node scripts/validate-content.ts --repertoires`.
 4. Cerrar: documentos de esta carpeta, sección corta en `docs/STATUS.md`, commit.
+
+**Ojo con el validador**: con profundidad 14 el motor no es determinista entre ejecuciones (depende de lo analizado
+antes). En 3c, N2-EST-03 (Cd5, a prof. 20 es la mejor) falló una vez por 64 cp y pasó sola; N1-CAL-01 tenía g3 como
+alternativa a 61 cp y se quitó. Si una lección no tocada falla por pocos cp, comprobar con `--only=… --depth=18`.
 
 **Pendiente para 6b** (no bloquea): colores de pilar y entrenador en Inicio/Plan/Lecciones; mensajes del entrenador
 sin emojis (queda 📖 en el entrenador de aperturas); tableros a juego con la paleta; modo claro; logo/icono
@@ -26,7 +27,8 @@ sin emojis (queda 📖 en el entrenador de aperturas); tableros a juego con la p
   dispositivos, pedirlo al usuario).
 - Fase 2: partida contra el motor hasta triple repetición no probada en la app. Al regenerar puzzles
   (`npm run data:puzzles`) se deduplican solos; después, `npm run check:puzzles`.
-- Fase 3a: modo repaso con nota por jugada no visto en la app (mismo componente que el modo aprender, sí visto).
+- Fase 3a–3c: modo repaso con nota por jugada y los ejercicios nuevos de 3b/3c no vistos en la app (mismo componente
+  `GuessStep`, sí visto en 3a).
 
 **Ojo**: `docs/auditoria-2026-12-14.md` y `docs/iconos/final.png` siguen sin seguimiento; son del usuario: no
 borrarlos ni incluirlos en commits salvo que lo pida.

@@ -55,5 +55,16 @@
  ],
  "lessons": [
   "N3-APE-05"
- ]
+ ],
+  "notes": {
+    "d4 d5 c4 c6": "Defiende d5 con un peón sin encerrar el alfil de c8, que podrá salir a f5 o g4.",
+    "d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4": "Toma en c4 cuando el blanco ya no lo recupera con e3: si no lo impide, llega …b5.",
+    "d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5": "El alfil sale antes de …e6: es la gran ventaja de la Eslava sobre el Gambito de Dama Rehusado.",
+    "d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5 e3 e6 Bxc4 Bb4": "Clava el caballo de c3 y vigila e4, la casilla de la ruptura blanca.",
+    "d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 e3 b5": "Sin a4, defiendes el peón de más con …b5; el blanco lo recupera, pero gasta tiempo.",
+    "d4 d5 c4 c6 Nf3 Nf6 e3 Bf5": "Contra 4.e3 el alfil sale antes de que la cadena e3–d4 lo encierre.",
+    "d4 d5 c4 c6 Nf3 Nf6 e3 Bf5 Nc3 e6 Nh4 Bg6": "Retírate a g6: si Cxg6, retomas con el peón de h y la columna h se abre para tu torre.",
+    "d4 d5 c4 c6 cxd5 cxd5": "Estructura simétrica: la columna c queda abierta para las dos torres. Copia el desarrollo con cuidado.",
+    "d4 d5 Bf4 Nf6 e3 c5": "Contra la Londres, …c5 ataca d4 antes de que el blanco complete el triángulo c3–d4–e3."
+  }
 }

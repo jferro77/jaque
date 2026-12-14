@@ -64,6 +64,18 @@
       "objective": 2,
       "explanation": "Con a4 el blanco impide la expansión de la mayoría negra y fija una casilla fuerte en c4 desde la que el caballo presiona d6.",
       "why": ["a4 no tiene que ver con el enroque.", "", "La columna a no se abre con a4: lo que busca es frenar al negro."]
+    },
+    {
+      "type": "guess",
+      "text": "Benoni: el blanco ha jugado a4 para frenar …b5. ¿Adónde llevas el caballo de a6?",
+      "fen": "r1bqr1k1/pp3pbp/n2p1np1/2pP4/P3P3/2N5/1P1NBPPP/R1BQ1RK1 b - - 0 11",
+      "solution": ["Nb4"],
+      "alsoAccept": ["Nc7"],
+      "exact": true,
+      "hint": "a4 ha dejado libre una casilla que ningún peón blanco puede atacar.",
+      "objective": 2,
+      "success": "¡Bien! …Cb4 aprovecha el agujero que deja a4. (…Cc7, para preparar …b5, también es buena).",
+      "failure": "El caballo va a b4: tras a4 ningún peón blanco puede echarlo. …Cc7 también era correcta."
     }
   ]
 }

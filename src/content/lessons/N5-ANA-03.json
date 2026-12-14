@@ -76,6 +76,17 @@
       "objective": 1,
       "explanation": "Cb5 defiende d4 y amenaza Ta7 mate. El negro tiene que entregar la torre (…Txd4+ Cxd4) y el final queda ganado. Rejugar la posición hasta encontrar esto sin ayuda es el entrenamiento.",
       "why": ["", "…Txd4 gana un peón y la ventaja pasa al negro.", "…b5 abre tu rey y la ventaja desaparece.", "…Txd4+ gana un peón con jaque y la posición se iguala."]
+    },
+    {
+      "type": "guess",
+      "text": "Rejuegas la conversión: tras Cb5 el negro lo apuesta todo con …Txd4+. ¿Cómo sigues?",
+      "fen": "8/3R4/kpp5/1N6/P1Kr4/8/8/6b1 w - - 0 45",
+      "solution": ["Nxd4"],
+      "exact": true,
+      "hint": "Recupera la torre con la pieza que no se queda clavada en la séptima.",
+      "objective": 1,
+      "success": "¡Correcto! Te quedas con torre contra alfil y la amenaza de mate sigue en pie. Así se convierte sin sustos.",
+      "failure": "Toca Cxd4: con la torre en la séptima, el ataque al rey de a6 sigue vivo y vas con pieza de más."
     }
   ]
 }

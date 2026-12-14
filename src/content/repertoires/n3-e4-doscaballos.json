@@ -82,5 +82,18 @@
  "lessons": [
   "N1-APE-03",
   "N3-APE-01"
- ]
+ ],
+  "notes": {
+    "e4 e5": "Frente a frente en el centro: además abre camino al alfil de f8 y a la dama.",
+    "e4 e5 Nf3 Nc6": "Defiende e5 y desarrolla a la vez.",
+    "e4 e5 Nf3 Nc6 Bc4 Nf6": "En vez de copiar con …Ac5, atacas e4: el blanco tiene que decidir ya.",
+    "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5": "Tapa la diagonal del alfil contra f7.",
+    "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5": "No retomes con el caballo (6.Cxf7 es peligroso): …Ca5 ataca al alfil y das un peón por desarrollo.",
+    "e4 e5 Nf3 Nc6 Bc4 Nf6 Nc3 Nxe4": "Truco de la horquilla: si 5.Cxe4, …d5 ataca dos piezas y recuperas la pieza.",
+    "e4 e5 Nf3 Nc6 Bc4 Nf6 d4 exd4 e5 d5": "Contra e5, golpe central: atacas el alfil de c4 y tus piezas se activan.",
+    "e4 e5 Qh5 Nc6 Bc4 g6": "Corta la diagonal de la dama hacia f7 y la echa; luego …Cf6 con tiempo.",
+    "e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Be7": "Contra el tranquilo 4.d3, desarrollo sólido: …Ae7, enroque y …d6.",
+    "e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Be7 O-O O-O Re1 d6 c3 Na5": "…Ca5 caza el alfil de c4: sin él, la presión blanca sobre f7 desaparece.",
+    "e4 e5 Nf3 Nc6 d4 exd4": "Cambia en d4: el blanco recupera el peón, pero tú ganas tiempo para desarrollarte."
+  }
 }

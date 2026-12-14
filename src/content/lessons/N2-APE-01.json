@@ -95,6 +95,17 @@
    "answer": 0,
    "explanation": "d4 es la ruptura que abre el juego. Se juega cuando el rey está a salvo y las piezas preparadas para lo que venga: entonces el centro abierto favorece al mejor desarrollado.",
    "why": ["", "En la jugada 4 las piezas aún no están listas para abrir el centro.", "El enroque del negro no decide cuándo abrir el centro.", "d4 es la ruptura natural del plan: llega su momento."]
+  },
+  {
+   "type": "guess",
+   "text": "Pianissimo: el negro ha jugado …Te8. Empieza la maniobra del caballo de d2.",
+   "fen": "r1bqr1k1/bpp2pp1/p1np1n1p/4p3/4P3/1BPP1N1P/PP1N1PP1/R1BQR1K1 w - - 2 11",
+   "solution": ["Nf1"],
+   "exact": true,
+   "hint": "Desde d2 el caballo va hacia g3 pasando por f1.",
+   "objective": 0,
+   "success": "¡Exacto! Cf1 y luego Cg3: el caballo llega al flanco de rey y la torre de e1 sigue defendiendo e4.",
+   "failure": "El primer paso es Cf1, camino de g3. h3 ya está jugado: ahora toca la maniobra."
   }
  ]
 }

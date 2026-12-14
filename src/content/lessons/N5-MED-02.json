@@ -65,6 +65,18 @@
       "objective": 2,
       "explanation": "Desde f2 el caballo controla g4 y h3: frena …g4 y sostiene el enroque mientras el blanco avanza en el flanco de dama.",
       "why": ["", "La torre de a1 tiene trabajo en la columna c, no en el enroque.", "El caballo de c3 está en el otro flanco."]
+    },
+    {
+      "type": "guess",
+      "text": "India de Rey: el blanco avanza en el flanco de dama. Con negras, ¿qué jugada acelera tu ataque en el flanco de rey?",
+      "fen": "r1bq2k1/ppp1nrb1/3p1n2/P1PPp1pp/4Pp2/2NN1P2/1P1BB1PP/R2Q1R1K b - - 2 16",
+      "solution": ["Ng6"],
+      "alsoAccept": ["Bh6", "Kh8"],
+      "exact": true,
+      "hint": "Lleva el caballo de e7 hacia el rey blanco y prepara …g4.",
+      "objective": 2,
+      "success": "¡Bien! …Cg6 suma otra pieza al ataque. En estas carreras gana quien llega primero.",
+      "failure": "Lo más rápido era …Cg6 (o …Ah6) para preparar …g4. Defenderse en el flanco de dama llega tarde."
     }
   ]
 }

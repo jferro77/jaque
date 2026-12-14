@@ -76,6 +76,17 @@
       "objective": 2,
       "explanation": "La repetición espaciada se encarga sola de espaciar lo que ya sabes. Solo merece la pena borrar tarjetas mal formuladas.",
       "why": ["Si ya la sabes, repasarla a diario es tiempo perdido.", "No hace falta borrarla: el sistema ya la espacia.", ""]
+    },
+    {
+      "type": "guess",
+      "text": "La pregunta de tu tarjeta era «¿cambio damas?». Responde ahora con negras, ya calculado.",
+      "fen": "5k2/1p6/p5P1/2p5/2P1pQ2/6P1/P6K/5q2 b - - 1 34",
+      "solution": ["Qxf4"],
+      "exact": true,
+      "hint": "Tu dama está atacada y el final de peones es tuyo.",
+      "objective": 1,
+      "success": "¡Correcto! Tras Dxf4 gxf4 tu rey para el peón de g6 y tu mayoría del flanco de dama decide.",
+      "failure": "Había que cambiar: …Dxf4. Las demás jugadas dejan la dama colgada o el rey expuesto."
     }
   ]
 }

@@ -84,6 +84,18 @@
       "objective": 0,
       "explanation": "e4 abre el centro y la diagonal del alfil de g2. Cbd2 y Dc2 la preparan.",
       "why": ["", "g4 debilita el rey blanco sin abrir el centro.", "En la Catalana cerrada el blanco busca el centro, no el flanco.", "h4 no abre la diagonal del alfil de g2."]
+    },
+    {
+      "type": "guess",
+      "text": "Catalana: el negro ha tomado en c4 y ha gastado tiempo con …a6. ¿Cómo sigues con blancas?",
+      "fen": "rnbq1rk1/1pp1bppp/p3pn2/8/2pP4/5NP1/PPQ1PPBP/RNB2RK1 w - - 0 8",
+      "solution": ["Qxc4"],
+      "alsoAccept": ["a4"],
+      "exact": true,
+      "hint": "La dama de c2 ya apunta al peón de c4.",
+      "objective": 1,
+      "success": "¡Bien! Recuperas el peón y la gran diagonal sigue apuntando al flanco de dama. (a4, que frena …b5, también vale).",
+      "failure": "Lo natural era Dxc4: recuperas el peón y mantienes la presión del alfil de g2."
     }
   ]
 }

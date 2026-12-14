@@ -89,6 +89,18 @@
    "answer": 1,
    "explanation": "El caballo salta a e5, f4 lo apoya y la dama y el alfil de d3 apuntan a h7. Es el plan de ataque clásico del Londres.",
    "why": ["Es un plan de flanco de dama; las piezas blancas apuntan al otro lado.", "", "No es el plan habitual del Londres: el rey blanco suele ir al flanco de rey.", "Cambiar todo no es un plan: las piezas blancas están listas para atacar."]
+  },
+  {
+   "type": "guess",
+   "text": "Sistema Londres: el negro ha jugado …c5. Sigue el orden de jugadas: refuerza d4 y abre la salida al alfil de f1.",
+   "fen": "rnbqkb1r/pp2pppp/5n2/2pp4/3P1B2/5N2/PPP1PPPP/RN1QKB1R w KQkq - 0 4",
+   "solution": ["e3"],
+   "alsoAccept": ["c3"],
+   "exact": true,
+   "hint": "Un peón avanza una casilla y apoya d4.",
+   "objective": 0,
+   "success": "¡Bien! e3 sostiene d4 y deja salir al alfil de f1. Después llegan Cbd2, c3 y Ad3.",
+   "failure": "Lo propio del Londres es e3: apoya d4 y libera el alfil de f1."
   }
  ]
 }

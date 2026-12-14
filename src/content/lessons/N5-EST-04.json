@@ -76,6 +76,17 @@
       "objective": 1,
       "explanation": "Es una ventaja dinámica: desarrollo, clavada en la columna e y rey negro en el centro. Si las blancas no actúan ya (Cxe4, Ag5…), el negro enroca y se queda con el peón de más.",
       "why": ["El desarrollo y el rey en el centro se pierden en cuanto el negro enroca.", "", "Tras recuperar la pieza siguen con un peón menos: su baza es el ritmo."]
+    },
+    {
+      "type": "guess",
+      "text": "Las blancas tienen menos material pero más actividad: la ventaja es dinámica. ¿Qué jugada mantiene la iniciativa?",
+      "fen": "r3kb1r/ppp2ppp/2n1b3/7q/3pN3/5N2/PPP2PPP/R1BQR1K1 w kq - 1 10",
+      "solution": ["Bg5"],
+      "exact": true,
+      "hint": "Desarrolla con amenaza e impide que el rey negro se ponga a salvo.",
+      "objective": 1,
+      "success": "¡Bien! Ag5 controla d8 y el negro no puede enrocar largo. Con ventaja dinámica, hay que actuar ya.",
+      "failure": "Era Ag5: desarrolla y vigila d8. Si pierdes un tiempo, el negro enroca y su peón de más pesa."
     }
   ]
 }

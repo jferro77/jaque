@@ -76,6 +76,18 @@
    "explanation": "Primero el alfil, después …e6. Es la misma regla de la Caro-Kann y de la Eslava.",
    "why": ["Nada impide el enroque: el problema está en otra pieza.", "Sí lo hay: mira qué pieza ha perdido su diagonal.", "", "La dama aún tiene casillas: el problema es otra pieza."],
    "orientation": "black"
+  },
+  {
+   "type": "guess",
+   "text": "Escandinava: el caballo de c3 ataca tu dama. ¿Adónde la llevas?",
+   "fen": "rnb1kbnr/ppp1pppp/8/3q4/8/2N5/PPPP1PPP/R1BQKBNR b KQkq - 1 3",
+   "solution": ["Qa5"],
+   "alsoAccept": ["Qd6", "Qd8"],
+   "exact": true,
+   "hint": "Busca una casilla segura donde la dama no estorbe a tus piezas.",
+   "objective": 0,
+   "success": "¡Bien! La dama queda a salvo. En a5 además clava el caballo si el blanco mueve el peón de d.",
+   "failure": "Sirven …Da5, …Dd6 o …Dd8. En e5 o e6 la dama recibe ataques con tiempo."
   }
  ]
 }

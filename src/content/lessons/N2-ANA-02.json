@@ -54,6 +54,18 @@
       "answer": 0,
       "explanation": "Un hábito concreto y repetido se automatiza. Cuando la pregunta sale sola, pasa al siguiente punto débil.",
       "why": ["", "Las amenazas aparecen en cualquier momento de la partida: las aperturas no arreglan ese fallo.", "Jugar más deprisa repite el mismo fallo más veces; no lo corrige."]
+    },
+    {
+      "type": "guess",
+      "text": "Aplica el paso 1 de la rutina: ¿qué amenaza el negro? Juega la jugada que lo para.",
+      "fen": "r4rk1/ppp2ppp/3b4/8/7q/2N5/PBP2PPP/R2Q1RK1 w - - 0 1",
+      "solution": ["g3"],
+      "alsoAccept": ["h3"],
+      "exact": true,
+      "hint": "La dama y el alfil negros apuntan a h2.",
+      "objective": 0,
+      "success": "¡Correcto! El negro amenazaba …Dxh2 mate. Mirar primero la amenaza del rival evita el error grave.",
+      "failure": "El negro amenazaba …Dxh2 mate. Con g3 (o h3) lo paras; Axg7 perdía la partida."
     }
   ]
 }

@@ -66,3 +66,15 @@ No ejecutado: Stockfish sobre N1, N2, N4, N5 (sin cambios), `npm run e2e`.
 
 No ejecutado: Stockfish sobre N1, N2, N3, N5 (sin cambios), `npm run e2e`. No visto en la app: los ejercicios nuevos ni
 las notas N2 (mismo componente ya visto en 3a).
+
+## 2026-12-14 · Fase 3c
+| Prueba | Resultado |
+|---|---|
+| `npm test` (Vitest) | ✅ 44 ficheros, 323 tests |
+| `npm run lint` (oxlint) | ✅ 0 avisos |
+| `npm run build` | ✅ |
+| `npm run validate:content` (todo, Stockfish) | ✅ 242/242 (4 avisos en lecciones no tocadas: N1-EST-01, N1-MED-04, N3-MED-04, N3-MED-06), traducción 1/1, repertorios 30/30 |
+| Lecciones sin `guess` | **0 / 242** |
+| Correcta = opción más larga (JQ-002) | N1 46 %, N2 48 %, N3 27 %, N4 30 %, N5 53 % |
+
+No ejecutado: `npm run e2e`. No visto en la app: los ejercicios nuevos ni las notas N3 (mismos componentes ya vistos en 3a).

@@ -75,6 +75,17 @@
       "objective": 0,
       "explanation": "El plan ataca la debilidad que marca el informe: teoría de finales de peones y práctica con tus propias posiciones. Aquí, por ejemplo, e5 deja al rey negro sin jugadas útiles y cae a6.",
       "why": ["Entrenar lo que ya dominas no arregla tu punto débil.", "Los finales llegan con cualquier apertura: hay que saber jugarlos.", ""]
+    },
+    {
+      "type": "guess",
+      "text": "Antes de estudiar la teoría, juega tú este final de peones con blancas. ¿Qué jugada lo gana?",
+      "fen": "8/1k6/p3p1p1/K4p1p/3PPP1P/6P1/8/8 w - - 0 39",
+      "solution": ["e5"],
+      "exact": true,
+      "hint": "Fija los peones negros del flanco de rey y deja libre el camino a tu rey.",
+      "objective": 0,
+      "success": "¡Exacto! Con e5 el negro se queda sin rupturas y tu rey se come a6. Apúntalo en el plan: tiempos y peones fijos.",
+      "failure": "Era e5: bloquea el flanco de rey y después Rxa6 decide. Si cambias en f5 o dejas …fxe4, el negro se libera."
     }
   ]
 }

@@ -66,6 +66,17 @@
       "objective": 0,
       "explanation": "Como un muelle comprimido: la posición parece pasiva, pero almacena energía. El blanco que ataca sin preparación suele encontrarse con …d5 o …b5 en el peor momento.",
       "why": ["", "Al contrario: el negro empieza esperando.", "Los peones negros se quedan atrás hasta el momento de romper."]
+    },
+    {
+      "type": "guess",
+      "text": "Erizo: el blanco ha llevado su dama a d3. Con negras, ¿qué jugada activa tus piezas y ataca e4?",
+      "fen": "r4rk1/1bqnbppp/pp1ppn2/8/2P1P3/1PNQ1NP1/PB3PBP/R2R2K1 b - - 4 13",
+      "solution": ["Nc5"],
+      "exact": true,
+      "hint": "Un caballo que salta atacando la dama y a la vez el peón de e4.",
+      "objective": 0,
+      "success": "¡Bien! …Cc5 gana un tiempo sobre la dama y el peón de e4 queda flojo. Así pica el erizo.",
+      "failure": "Era …Cc5: ataca la dama y presiona e4. Esperar deja al blanco ganar más espacio."
     }
   ]
 }

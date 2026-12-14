@@ -69,6 +69,17 @@
       "answer": 0,
       "explanation": "Desde c2 el caballo da jaque al rey de e1 y ataca la torre de a1 a la vez. Cf3+ también es jaque, pero desde f3 el caballo no ataca a1, y además el peón de g2 lo captura.",
       "why": ["", "Es jaque, pero desde f3 no ataca a1 y el peón de g2 lo come.", "Sin jaque, y el rey blanco puede comer el caballo en e2."]
+    },
+    {
+      "type": "guess",
+      "text": "Calcula antes de mover: Dxd7, …Txd7, Txd7. ¿Al final de la línea vas ganando? Si es así, juega la primera.",
+      "fen": "3r2k1/3q1ppp/8/8/8/8/3Q1PPP/3R2K1 w - - 0 1",
+      "solution": ["Qxd7"],
+      "exact": true,
+      "hint": "Cuenta qué tiene cada bando después de las tres medias jugadas.",
+      "objective": 1,
+      "success": "¡Bien calculado! Cambias damas y luego te comes la torre: vas con una torre de más.",
+      "failure": "La línea era buena: Dxd7 Txd7 Txd7 deja al blanco con una torre de más."
     }
   ]
 }

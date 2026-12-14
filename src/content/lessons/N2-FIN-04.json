@@ -69,6 +69,18 @@
       "answer": 1,
       "explanation": "Las tablas solo llegan si el defensor alcanza la esquina a tiempo. Si no puede, el peón de torre corona como cualquier otro.",
       "why": ["Mientras llevas tu rey, el rival puede llegar a tiempo a la esquina.", "", "No hace falta: si el rey rival no llega, ganas."]
+    },
+    {
+      "type": "guess",
+      "text": "Defiendes con negras contra el peón de torre. Lleva tu rey hacia la esquina de coronación.",
+      "fen": "8/8/5k2/7P/6K1/8/8/8 b - - 0 1",
+      "solution": ["Kg7"],
+      "alsoAccept": ["Kf7"],
+      "exact": true,
+      "hint": "La casilla de coronación es h8.",
+      "objective": 2,
+      "success": "¡Tablas! Con tu rey en h8 o g8 el blanco no puede ganar.",
+      "failure": "El camino es …Rg7 (o …Rf7) hacia h8. Con el rey en la esquina son tablas."
     }
   ]
 }

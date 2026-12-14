@@ -1051,7 +1051,7 @@ No comprobado en el navegador: el estado ámbar «Por repasar» (ninguna lecció
   Cd5 ≈ Tfd1). Tests 218/218, lint 0. No recorrido en el navegador.
 
 ## Auditoría 14-12 · Fase 2 · N2 (contenido) (2026-12-14)
-- **A-01**: reescritos los distractores de 70 quiz de N2 (los 67 avisos y tres quiz que delataban la respuesta con
+- **A-01**: reescritos los distractores de 71 quiz de N2 (los 67 avisos, el quiz corregido de N2-FIN-01 y tres que delataban la respuesta con
   «#» o «??»: N2-CAL-06 pasos 1–2, N2-FIN-09). Distractores con errores típicos y el mismo largo; varias correctas
   acortadas; `why` reescrito a juego. Resultado: A-01 0 avisos; la correcta es la más larga en 40/84 (antes 75/84).
 - **M-10**: N2-TAC-01 ya no dice «En el nivel 1 viste…»; N2-FIN-06 ya no da por vista la regla del cuadrado.

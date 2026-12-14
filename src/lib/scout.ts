@@ -3,6 +3,7 @@ import { openingFamily } from './insights.ts'
 import type { ImportedGame } from './types.ts'
 import { openingName } from './openingNames.ts'
 import { t } from '../i18n/index.ts'
+import { localSan } from './openings.ts'
 
 /**
  * «Estudia a tu rival»: a partir de las partidas públicas de un jugador (importadas con su nombre, así que
@@ -24,6 +25,9 @@ export interface MoveUse {
 
 export interface ScoutReport {
   games: number
+  /** Partidas con cada color (para no sacar tendencias de muy pocas). */
+  whiteGames: number
+  blackGames: number
   score: number
   rating?: number
   white: OpeningUse[]
@@ -78,6 +82,8 @@ export function scoutReport(games: ImportedGame[], top = 5): ScoutReport {
   for (const g of real) speeds.set(g.speed, (speeds.get(g.speed) ?? 0) + 1)
   return {
     games: real.length,
+    whiteGames: white.length,
+    blackGames: black.length,
     score: pct(real.reduce((a, g) => a + points(g), 0), real.length),
     rating: latest && (latest.userColor === 'white' ? latest.whiteRating : latest.blackRating),
     white: openings(white, top),
@@ -100,4 +106,26 @@ export function headToHead(mine: ImportedGame[], rival: string) {
     draws: o.filter((x) => x === 'draw').length,
     losses: o.filter((x) => x === 'loss').length,
   }
+}
+
+/** Partidas mínimas con un color para afirmar una tendencia («casi siempre abre…», «le cuesta en…»). */
+export const MIN_TREND_GAMES = 8
+
+/**
+ * Consejos para preparar la partida: su primera jugada habitual y dónde puntúa peor (al menos 3 partidas en
+ * esa apertura). Solo si hay `MIN_TREND_GAMES` partidas con ese color: con menos, no hay tendencia que afirmar.
+ */
+export function scoutTips(r: ScoutReport): string[] {
+  const tips: string[] = []
+  const first = r.firstMoves[0]
+  const enoughWhite = r.whiteGames >= MIN_TREND_GAMES
+  const enoughBlack = r.blackGames >= MIN_TREND_GAMES
+  if (enoughWhite && first && first.pct >= 60)
+    tips.push(t('Con blancas casi siempre abre {move} ({pct} %): prepara tu respuesta.', { move: '1.' + localSan(first.san), pct: first.pct }))
+  const weak = (l: OpeningUse[]) => l.filter((o) => o.games >= 3).sort((a, b) => a.score - b.score)[0]
+  const wb = enoughBlack ? weak(r.black) : undefined
+  if (wb && wb.score < 50) tips.push(t('Con negras le cuesta en «{name}» (puntúa {pct} %). Si puedes, llévale ahí.', { name: wb.name, pct: wb.score }))
+  const ww = enoughWhite ? weak(r.white) : undefined
+  if (ww && ww.score < 50) tips.push(t('Con blancas sufre en «{name}» (puntúa {pct} %).', { name: ww.name, pct: ww.score }))
+  return tips
 }

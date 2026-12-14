@@ -29,6 +29,7 @@ const GLYPH: Record<MoveClass, ReactNode> = {
       fill="#fff"
     />
   ),
+  forced: <path d="M7 12h10" fill="none" stroke="#fff" strokeWidth={3} strokeLinecap="round" />,
   miss: <path d="M8.3 8.3l7.4 7.4M15.7 8.3l-7.4 7.4" fill="none" stroke="#fff" strokeWidth={3} strokeLinecap="round" />,
 }
 

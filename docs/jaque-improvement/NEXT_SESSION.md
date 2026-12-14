@@ -1,20 +1,20 @@
 # Siguiente sesión
 
-**Fase completada**: 3e (distractores de quiz en N3 y N4; regla A-01 endurecida), 2026-12-15.
-Detalle en `PROGRESS.md`. Base: 324 tests, lint 0, build ✅. Correcta = opción más larga: 2 / 473 (0,4 %).
-JQ-002 y JQ-003 cerradas: la Fase 3 (contenido) está terminada.
+**Fase completada**: 4 (análisis de partidas y Stockfish), 2026-12-15. Detalle en `PROGRESS.md`.
+Base: 329 tests (+1 fichero en vivo saltado), lint 0, build ✅. JQ-009 corregida; JQ-006 y JQ-011 corregidas sin
+ver en la app; JQ-010 mitigada con aviso; importación de Chess.com probada contra la API real (`npm run check:chesscom`).
 
-**Siguiente tarea concreta: Fase 4 — Análisis** (orden: 3e ✅ → **4** → 5 → 6b …; ver `MASTER_PLAN.md`).
-1. `git status`. JQ-009 (`lib/review.ts`): con mate en contra inevitable, cualquier jugada sale «Mejor». Reproducir con
-   un test (posición con mate en contra en todas las jugadas) y dar una clase «Inevitable» o ninguna; `classByLoss` y
-   `winProb` (mate → 0/1) son el punto de partida.
-2. JQ-006 (`features/review/ScoutView.tsx`): «Estudia a un rival» no debe afirmar tendencias («casi siempre abre
-   1.e4») con menos de 8–10 partidas con ese color; test de la función que decide el texto.
-3. JQ-011 (`features/engine/engine.ts`): cerrar el motor de `getEngine()` al salir del tablero de análisis.
-4. JQ-010 (Android, `review/analysisQueue.ts`): la WebView se congela en segundo plano; como mínimo, aviso
-   «Analizar todas avanza solo con la app abierta».
-5. Importación de Chess.com: probarla (no se probó en la auditoría); si falla sin red, dejarlo anotado.
-6. Cerrar: documentos de esta carpeta, sección corta en `docs/STATUS.md`, commit.
+**Siguiente tarea concreta: Fase 5 — Onboarding, plan y gamificación** (orden: 4 ✅ → **5** → 6b …; ver `MASTER_PLAN.md`).
+1. `git status`. Recorrido de usuario casual con perfil limpio en la vista previa (onboarding → prueba de nivel →
+   plan del día → primera lección/puzzle); anotar fricciones en `ISSUES.md`.
+2. JQ-007 (`lib/xp.ts`): fallo con jugada al azar da 2 XP y mantiene la racha → 0 XP si se responde en < 3 s; test.
+3. JQ-016 (`features/plan/todayPlan.ts`): si el nivel cambia a mitad del día, el plan se rehace y su celebración no
+   sale → conservar el progreso del día al rehacer; test.
+4. Cerrar: documentos de esta carpeta, sección corta en `docs/STATUS.md`, commit.
+
+**Pendiente de la Fase 4** (no bloquea): ver en la app la clase «Inevitable» (necesita una partida analizada con
+mate en contra) y los consejos del rival; medir la memoria tras cerrar el motor (Cuenta → Acerca de → Rendimiento o
+DevTools); aviso de JQ-010 y, si molesta, servicio en primer plano en Android.
 
 **Ojo con el validador**: con profundidad 14 el motor no es determinista entre ejecuciones (depende de lo analizado
 antes). En 3c, N2-EST-03 (Cd5, a prof. 20 es la mejor) falló una vez por 64 cp y pasó sola; N1-CAL-01 tenía g3 como

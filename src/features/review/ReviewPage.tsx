@@ -37,6 +37,7 @@ import Icon from '../../ui/Icon'
 
 import type { ReviewTab } from '../../lib/route'
 import { t } from '../../i18n'
+import { isNative } from '../../lib/native'
 export type { ReviewTab }
 
 /** Pestaña "Partidas": lista y análisis por lotes, informe y árbol de aperturas. */
@@ -247,6 +248,9 @@ export default function ReviewPage({
               }
             />
           )}
+          {queue.running && queue.mode === 'all' && isNative() && (
+            <p className="text-xs text-gray-400">{t('Solo avanza con la app abierta y la pantalla encendida.')}</p>
+          )}
           {queue.notice && !queue.running && <p className="text-sm text-amber-300">{queue.notice}</p>}
           {queue.error && <p className="text-sm text-red-300">{queue.error}</p>}
           <ConfirmDialog
@@ -271,6 +275,8 @@ export default function ReviewPage({
             <p className="mt-2">
               {t('Puedes pausar cuando quieras y seguir usando la app. Si la cierras, sigue donde iba al volver a abrirla.')}
             </p>
+            {/* JQ-010: Android congela la WebView en segundo plano y el análisis se detiene. */}
+            {isNative() && <p className="mt-2 font-semibold">{t('Solo avanza con la app abierta y la pantalla encendida.')}</p>}
             <p className="mt-2">{t('En el móvil gasta batería y lo calienta: mejor con el cargador puesto.')}</p>
           </ConfirmDialog>
         </div>

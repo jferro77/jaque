@@ -349,7 +349,7 @@ function Summary({ review, game }: { review: GameReview; game: ImportedGame }) {
       </div>
       <table className="mt-2 w-full text-sm">
         <tbody>
-          {CLASS_ORDER.map((cls) => (
+          {CLASS_ORDER.filter((cls) => cls !== 'forced' || review.white.counts.forced || review.black.counts.forced).map((cls) => (
             <tr key={cls} className="text-center">
               <td className="w-1/3">{review.white.counts[cls]}</td>
               <td className="flex items-center justify-center gap-2 py-0.5 text-gray-300">

@@ -253,6 +253,7 @@ export function parseChesscomGame(g: ChesscomGameJson, username: string): Import
 export async function chesscomGames(username: string, months = 2): Promise<ImportedGame[]> {
   const u = encodeURIComponent(username.trim().toLowerCase())
   const res = await fetch(`${CHESSCOM}/${u}/games/archives`)
+  if (res.status === 404) throw new Error(t('Ese usuario no existe en Chess.com.'))
   if (!res.ok) throw new Error(t('No se pudieron leer las partidas de Chess.com ({status}).', { status: res.status }))
   const archives: string[] = (await res.json()).archives ?? []
   const out: ImportedGame[] = []

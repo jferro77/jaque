@@ -85,6 +85,23 @@ describe('revisión de partida', () => {
     expect(r3.moves[0].cls).toBe('brilliant')
   })
 
+  it('con mate en contra inevitable ninguna jugada es «Mejor» (JQ-009)', () => {
+    // Negras: Dh1-h8 mata en 2 haga lo que haga el rey (Rg8/Rh7 no lo evitan).
+    const r5 = buildReview({
+      gameId: 'g5',
+      startFen: '7k/6pp/8/8/8/8/8/R5QK b - - 0 1',
+      moves: ['h6', 'Qg6'],
+      evals: [ev(0, ['h7h6'], -3), ev(0, ['g1g6'], 3), ev(0, ['g7g6'], -2)],
+      bookPlies: 0,
+    })
+    expect(r5.moves[0].cls).toBe('forced')
+    expect(r5.moves[0].explanation).toMatch(/no se podía evitar/)
+    expect(r5.black.counts.best).toBe(0)
+    expect(r5.white.counts.best).toBe(1)
+    // Las jugadas inevitables no inflan la precisión: el negro solo tiene esa, se usa igualmente.
+    expect(r5.black.counts.forced).toBe(1)
+  })
+
   it('apuros de tiempo con relojes', () => {
     const r4 = buildReview({
       gameId: 'g4',

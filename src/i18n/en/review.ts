@@ -168,6 +168,7 @@ export default {
   "(unos {s} s por partida, medido en este dispositivo).": "(about {s} s per game, measured on this device).",
   "(unos {s} s por partida a profundidad {depth}; en el móvil puede tardar el doble).": "(about {s} s per game at depth {depth}; on a phone it may take twice as long).",
   "Puedes pausar cuando quieras y seguir usando la app. Si la cierras, sigue donde iba al volver a abrirla.": "You can pause anytime and keep using the app. If you close it, it picks up where it left off when you reopen it.",
+  "Solo avanza con la app abierta y la pantalla encendida.": "It only moves forward with the app open and the screen on.",
   "En el móvil gasta batería y lo calienta: mejor con el cargador puesto.": "On a phone it drains the battery and warms it up: better with the charger plugged in.",
   "Todas tus partidas": "All your games",
   "Tus partidas reales jugada a jugada, con tus resultados. ★ = jugada de tu repertorio.": "Your real games move by move, with your results. ★ = move from your repertoire.",

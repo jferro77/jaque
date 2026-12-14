@@ -4,7 +4,7 @@ import { db, type ImportedGame } from '../../lib/db'
 import { chesscomGames, lichessGames, usernameProblem } from '../../lib/external'
 import { speedName } from '../../lib/format'
 import { localSan } from '../../lib/openings'
-import { headToHead, scoutReport, type MoveUse, type OpeningUse, type ScoutReport } from '../../lib/scout'
+import { headToHead, scoutReport, scoutTips, type MoveUse, type OpeningUse, type ScoutReport } from '../../lib/scout'
 import GameRow from './GameRow'
 import { t } from '../../i18n'
 
@@ -125,16 +125,9 @@ export default function ScoutView({ rival, site, onOpenGame }: { rival?: string;
   )
 }
 
-/** Consejos sencillos: su apertura más jugada y dónde puntúa peor (con al menos 3 partidas). */
+/** Consejos para preparar la partida (ver `scoutTips`: sin tendencias con pocas partidas). */
 function Tips({ r }: { r: ScoutReport }) {
-  const tips: string[] = []
-  const first = r.firstMoves[0]
-  if (first && first.pct >= 60) tips.push(t('Con blancas casi siempre abre {move} ({pct} %): prepara tu respuesta.', { move: '1.' + localSan(first.san), pct: first.pct }))
-  const weak = (l: OpeningUse[]) => l.filter((o) => o.games >= 3).sort((a, b) => a.score - b.score)[0]
-  const wb = weak(r.black)
-  if (wb && wb.score < 50) tips.push(t('Con negras le cuesta en «{name}» (puntúa {pct} %). Si puedes, llévale ahí.', { name: wb.name, pct: wb.score }))
-  const ww = weak(r.white)
-  if (ww && ww.score < 50) tips.push(t('Con blancas sufre en «{name}» (puntúa {pct} %).', { name: ww.name, pct: ww.score }))
+  const tips = scoutTips(r)
   if (!tips.length) return null
   return (
     <div className="rounded-[14px] border-l-4 border-brand bg-brand-soft/40 p-4">

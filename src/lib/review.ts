@@ -23,6 +23,8 @@ export type MoveClass =
   | 'excellent'
   | 'good'
   | 'book'
+  /** Recibía mate hiciera lo que hiciera: la jugada no se juzga. */
+  | 'forced'
   | 'inaccuracy'
   | 'mistake'
   | 'miss'
@@ -35,6 +37,7 @@ export const CLASS_ORDER: MoveClass[] = [
   'excellent',
   'good',
   'book',
+  'forced',
   'inaccuracy',
   'mistake',
   'miss',
@@ -48,6 +51,7 @@ export const CLASS_INFO: Record<MoveClass, { name: string; symbol: string; color
   excellent: { name: t('Excelente'), symbol: '👍', color: '#8bc34a' },
   good: { name: t('Buena'), symbol: '✓', color: '#9aa88a' },
   book: { name: t('Teoría'), symbol: '📖', color: '#b08d57' },
+  forced: { name: t('Inevitable'), symbol: '—', color: '#7d8590' },
   inaccuracy: { name: t('Imprecisión'), symbol: '?!', color: '#e6c229' },
   mistake: { name: t('Error'), symbol: '?', color: '#f08a24' },
   miss: { name: t('Oportunidad perdida'), symbol: '✕', color: '#e2557b' },
@@ -413,6 +417,8 @@ export function explain(m: MoveReview, opening?: string, mine = true): string {
       return t('La única buena: cualquier otra empeoraba mucho la posición.')
     case 'best':
       return t('No había nada mejor.')
+    case 'forced':
+      return t('El mate ya no se podía evitar: cualquier jugada perdía.')
     case 'excellent':
       return best ? t('Casi perfecta. Un pelín mejor era {move}.', { move: best }) : t('Casi perfecta.')
     case 'good':
@@ -611,6 +617,8 @@ export function buildReview(input: ReviewInput, depth = 0, now = Date.now()): Ga
     if (i >= input.bookPlies && theoryRun && i < THEORY_EXTENSION_PLIES && input.bookPlies >= 2 && loss < 0.02 && !chess.isCheckmate()) {
       cls = 'book'
     } else if (i < input.bookPlies) cls = 'book'
+    // Con mate en contra (según el motor) todas las jugadas valen 0: no se puede llamar «Mejor» a ninguna.
+    else if (sBefore.mate !== undefined && sBefore.mate < 0 && !chess.isCheckmate()) cls = 'forced'
     else if (idx === 0 || bestUci === null || chess.isCheckmate() || Math.round(moveAccuracy(loss)) >= 100) cls = 'best'
     else cls = classByLoss(loss)
 
@@ -679,9 +687,11 @@ export function buildReview(input: ReviewInput, depth = 0, now = Date.now()): Ga
     const own = out.map((m, i) => ({ m, w: weights[i] })).filter((x) => x.m.color === c)
     const counts = emptyCounts()
     for (const x of own) counts[x.m.cls]++
+    // Las jugadas con mate inevitable no cuentan para la precisión (darían un 100 regalado).
+    const judged = own.some((x) => x.m.cls !== 'forced') ? own.filter((x) => x.m.cls !== 'forced') : own
     const accuracy = gameAccuracy(
-      own.map((x) => x.m.accuracy),
-      own.map((x) => x.w),
+      judged.map((x) => x.m.accuracy),
+      judged.map((x) => x.w),
     )
     const opp = c === 'w' ? input.blackRating : input.whiteRating
     const score =

@@ -1450,3 +1450,9 @@ Las mediciones de rendimiento de la app (`jaque:perf`) se quedan con las de la p
   (0,4 %; ambos de una palabra). La regla A-01 del validador pasa a «nunca estrictamente la más larga».
 - Fase 3 (contenido) terminada. 324 tests, lint 0, build ✅. Siguiente: Fase 4 (análisis).
 
+
+## Transformación integral · Fase 4: análisis (2026-12-15)
+- Con mate en contra inevitable, la jugada sale «Inevitable» y no «Mejor» (no cuenta para la precisión).
+- «Estudia a un rival» solo da consejos con ≥ 8 partidas con ese color; el motor compartido se cierra tras 60 s sin uso;
+  aviso en Android de que «Analizar todas» solo avanza con la app abierta. Chess.com probado con la API real
+  (`npm run check:chesscom`). 329 tests, lint 0, build ✅. Siguiente: Fase 5 (onboarding, plan, gamificación).

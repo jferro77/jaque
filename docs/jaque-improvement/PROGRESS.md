@@ -113,3 +113,18 @@
   más larga) y exención `QUIZ_SHORT_OPTION = 12` (todas las opciones de una palabra). Con la regla nueva: 0 avisos A-01
   en las 242 lecciones. Tests de la regla actualizados (+1).
 - Fase 4 no empezada (es de una sesión entera).
+
+## Fase 4 — Análisis de partidas y Stockfish ✅ (2026-12-15)
+- **JQ-009**: clase `forced` «Inevitable» (gris, signo —) cuando el motor da mate en contra antes de la jugada; antes
+  todas salían «Mejor» (pérdida 0 con probabilidad 0). No cuenta para la precisión; fila de la tabla oculta si no hay
+  ninguna. Revisiones guardadas sin rehacer (no se sube `REVIEW_VERSION`). Test con mate en contra.
+- **JQ-006**: los consejos de «Estudia a un rival» pasan a `scoutTips` (`lib/scout.ts`) y solo se dan con ≥ 8 partidas
+  con ese color (`MIN_TREND_GAMES`). Tests con 7 y 8 partidas.
+- **JQ-011**: el motor compartido (`getEngine`) se cierra solo tras 60 s sin uso ni búsqueda y se rearranca al pedirlo.
+  Tests con un Worker falso y relojes simulados.
+- **JQ-010**: aviso nativo «Solo avanza con la app abierta y la pantalla encendida» en el diálogo de «Analizar todas» y
+  mientras corre. Sin servicio en primer plano.
+- **Chess.com**: importación probada contra la API real (`npm run check:chesscom`, test en vivo que `npm test` salta):
+  erik 5 partidas diarias, hikaru 357 (blitz/bullet/rápidas) en 2,6 s, 0 incompletas; CORS `*` con cabecera Origin.
+  Usuario inexistente: el 404 de `chesscomGames` daba «No se pudieron leer… (404)» → ahora «Ese usuario no existe en
+  Chess.com.». Sin red: `friendlyError` ya lo traduce a error de red (no probado aparte).

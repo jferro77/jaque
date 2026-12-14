@@ -51,7 +51,7 @@ fijarlo **antes** de tocar mucho la UI de lecciones (fase 3) y del plan (fase 5)
   3c ✅ N5, N2 y N1 con `guess` en todas + notas N3. 3d ✅ JQ-002 en N5, N1 y N2 + notas N4–N5 (JQ-003 cerrada). 3e: JQ-002 en N3 y N4.
   Herramienta: `node scripts/probe-position.ts "<fen>" | "moves:e4 e5…" [--multipv=8]` antes de escribir cada guess.
 
-**Fase 4 — Análisis** (1 sesión): JQ-009, JQ-010, JQ-011; importación Chess.com (no probada en la auditoría);
+**Fase 4 — Análisis** ✅ (2026-12-15): JQ-009, JQ-010, JQ-011; importación Chess.com (no probada en la auditoría);
 mínimo de partidas en rivales (JQ-006).
 
 **Fase 5 — Onboarding/plan/gamificación** (1 sesión): recorrido de usuario casual con perfil limpio; JQ-007, JQ-016.

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { familyOf, headToHead, scoutReport } from './scout'
+import { familyOf, headToHead, MIN_TREND_GAMES, scoutReport, scoutTips } from './scout'
 import type { ImportedGame } from './types'
 
 let n = 0
@@ -38,6 +38,26 @@ describe('scoutReport', () => {
   it('puntuación total y rating más reciente', () => {
     expect(r.score).toBe(58)
     expect(r.rating).toBe(1500)
+  })
+})
+
+describe('scoutTips (JQ-006)', () => {
+  const many = (k: number, color: 'white' | 'black', mv: string[], res: ImportedGame['result'], op?: string) =>
+    Array.from({ length: k }, () => g(color, mv, res, op))
+  it('no afirma tendencias con menos de MIN_TREND_GAMES partidas con ese color', () => {
+    const few = scoutReport([...many(MIN_TREND_GAMES - 1, 'white', ['e4', 'e5'], '0-1', 'Italian Game')])
+    expect(few.firstMoves[0].pct).toBe(100)
+    expect(scoutTips(few)).toEqual([])
+  })
+  it('con suficientes partidas sí da la jugada habitual y la apertura floja', () => {
+    const r = scoutReport([
+      ...many(MIN_TREND_GAMES, 'white', ['e4', 'e5'], '0-1', 'Italian Game'),
+      ...many(MIN_TREND_GAMES, 'black', ['e4', 'c6'], '1-0', 'Caro-Kann Defense'),
+    ])
+    const tips = scoutTips(r)
+    expect(tips).toHaveLength(3)
+    expect(tips[0]).toMatch(/casi siempre abre 1\.e4 \(100 %\)/)
+    expect(tips[1]).toMatch(/Caro-Kann/)
   })
 })
 

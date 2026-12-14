@@ -102,3 +102,14 @@ No ejecutado: `npm run e2e`. No visto en la app: quiz con los distractores nuevo
 | Correcta = opción más larga (JQ-002) | N1 2 %, N2 1 %, N3 0 %, N4 0 %, N5 0 % (total 2/473, 0,4 %) |
 
 No ejecutado: `npm run e2e`. No visto en la app: quiz con los distractores nuevos (mismo componente).
+
+## 2026-12-15 · Fase 4
+| Prueba | Resultado |
+|---|---|
+| `npm test` (Vitest) | ✅ 45 ficheros, 329 tests (+5: JQ-009, 2 de JQ-006, 2 de JQ-011); 1 fichero en vivo saltado |
+| `npm run check:chesscom` (API real) | ✅ 2/2: erik 5 partidas, usuario inexistente con mensaje claro; a mano hikaru 357 partidas, 0 incompletas |
+| `npm run lint` (oxlint) | ✅ 0 avisos |
+| `npm run build` | ✅ |
+
+No ejecutado: `npm run e2e`, `validate:content` (sin cambios de contenido). No visto en la app: clase «Inevitable»,
+consejos del rival, aviso de Android (solo nativo) ni el cierre del motor (memoria sin medir).

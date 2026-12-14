@@ -14,6 +14,11 @@ export class Engine {
   private current: Promise<string | null> = Promise.resolve(null)
   private searching = false
 
+  /** Si está buscando (o esperando el arranque) no se puede cerrar por inactividad. */
+  get busy(): boolean {
+    return this.searching
+  }
+
   constructor() {
     const t0 = performance.now()
     this.worker = new Worker(`${import.meta.env.BASE_URL}engine/stockfish-19-lite-single.js`)
@@ -98,8 +103,36 @@ export function createEngine(): Engine {
   return new Engine()
 }
 
+/**
+ * Motor compartido del tablero de análisis, entrenadores y «¿por qué está mal?» (JQ-011). Pesa ~160 MB, así
+ * que se cierra solo tras `ENGINE_IDLE_MS` sin pedirlo ni buscar (p. ej. al salir de esas pantallas); la
+ * siguiente llamada lo vuelve a arrancar (~1 s).
+ */
+export const ENGINE_IDLE_MS = 60_000
 let instance: Engine | null = null
+let lastUse = 0
+let idleTimer: ReturnType<typeof setTimeout> | undefined
+
+function scheduleIdleClose() {
+  clearTimeout(idleTimer)
+  idleTimer = setTimeout(() => {
+    if (!instance) return
+    const idle = Date.now() - lastUse
+    if (instance.busy || idle < ENGINE_IDLE_MS) return scheduleIdleClose()
+    closeEngine()
+  }, ENGINE_IDLE_MS)
+}
+
 export function getEngine(): Engine {
   instance ??= new Engine()
+  lastUse = Date.now()
+  scheduleIdleClose()
   return instance
+}
+
+/** Cierra el motor compartido (si lo hay) y libera su memoria. */
+export function closeEngine() {
+  clearTimeout(idleTimer)
+  instance?.terminate()
+  instance = null
 }

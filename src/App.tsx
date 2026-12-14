@@ -37,6 +37,7 @@ const AchievementsPage = lazy(() => import('./features/gamification/Achievements
 const AccountPage = lazy(() => import('./features/account/AccountPage'))
 const LessonViewer = lazy(() => import('./features/lessons/LessonViewer'))
 const LessonList = lazy(() => import('./features/lessons/LessonList'))
+const LessonReview = lazy(() => import('./features/lessons/LessonReview'))
 const PuzzleRun = lazy(() => import('./features/gamification/PuzzleRun'))
 const Onboarding = lazy(() => import('./features/onboarding/Onboarding'))
 const PrivacyPage = lazy(() => import('./features/account/PrivacyPage'))
@@ -67,6 +68,7 @@ function tabOf(v: View['name']): View['name'] {
   if (v === 'daily' || v === 'run') return 'puzzles'
   if (v === 'mistakes' || v === 'play') return 'review'
   if (v === 'repertoire') return 'home'
+  if (v === 'lessonReview') return 'lessons'
   if (v === 'privacy') return 'account'
   return v
 }
@@ -214,11 +216,14 @@ export default function App() {
       case 'mistakes':
         return go({ name: 'mistakes' })
       case 'openings':
+      case 'learnLine':
         return go({ name: 'openings' })
       case 'review':
         return go({ name: 'puzzles', review: true })
       case 'lesson':
         return t.lessonId ? openLesson(t.lessonId) : go({ name: 'lessons' })
+      case 'lessonReview':
+        return go({ name: 'lessonReview' })
       case 'puzzles':
         return practice(t.theme ?? '')
       case 'analyze':
@@ -244,6 +249,8 @@ export default function App() {
                   setOnboarded(true)
                   setLevelVersion((v) => v + 1)
                   // Sustituye la entrada del paso: con la introducción hecha, atrás no vuelve a ella.
+                  // La introducción ya explicó la prueba: empieza sin la pantalla previa (M-09).
+                  if (next === 'placement') sessionStorage.setItem('jaque:placement-now', '1')
                   go(next === 'placement' ? { name: 'placement' } : { name: 'home' }, true)
                 }}
               />
@@ -363,6 +370,7 @@ export default function App() {
           </div>
         )}
         {view.name === 'daily' && <DailyPuzzle />}
+        {view.name === 'lessonReview' && <LessonReview onExit={() => go({ name: 'home' })} onLesson={openLesson} />}
         {view.name === 'run' && <PuzzleRun key={view.mode ?? ''} initialMode={view.mode} />}
         {view.name === 'progress' && <ProgressPage onAchievements={() => go({ name: 'achievements' })} />}
         {view.name === 'achievements' && <AchievementsPage />}
@@ -406,6 +414,10 @@ export default function App() {
         {view.name === 'play' && <PlayVsEngine fen={view.fen} color={view.color} level={level} onBack={() => go(view.back)} />}
         {view.name === 'placement' && (
           <PlacementTest
+            onLesson={(id) => {
+              setLevelVersion((v) => v + 1)
+              openLesson(id)
+            }}
             onFinish={() => {
               setLevelVersion((v) => v + 1)
               go({ name: 'home' }, true)
@@ -413,7 +425,7 @@ export default function App() {
           />
         )}
         {view.name === 'repertoire' && <RepertoireChooser level={level} onDone={() => go({ name: 'home' })} />}
-        {view.name === 'openings' && <OpeningTrainer onChooseRepertoire={() => go({ name: 'repertoire' })} />}
+        {view.name === 'openings' && <OpeningTrainer onChooseRepertoire={() => go({ name: 'repertoire' })} onLesson={openLesson} />}
         {view.name === 'analysis' && <AnalysisPage />}
         {view.name === 'account' && <AccountPage onPrivacy={() => go({ name: 'privacy' })} />}
         {view.name === 'privacy' && <PrivacyPage onBack={() => go({ name: 'account' })} />}

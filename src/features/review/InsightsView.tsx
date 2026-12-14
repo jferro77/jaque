@@ -6,6 +6,7 @@ import { decimal, percent } from '../../lib/format'
 import { sanToSpanish } from '../../lib/openings'
 import { themeName } from '../../lib/puzzles'
 import { PHASE_NAMES } from '../../lib/review'
+import { RELIABLE_GAMES } from '../../lib/plan'
 import MoveBadge from './MoveBadge'
 
 export interface InsightsNav {
@@ -23,6 +24,12 @@ export default function InsightsView({ report: r, level, nav }: { report: Report
   if (!r.games) return <p className="card text-gray-300">Analiza algunas partidas para ver tu informe.</p>
   return (
     <div className="space-y-4">
+      {r.games < RELIABLE_GAMES && (
+        <p className="rounded-[14px] bg-[#ffd25c]/15 p-3 text-sm text-gray-100" data-testid="report-tentative">
+          <span className="font-bold">Orientativo ({r.games} {r.games === 1 ? 'partida' : 'partidas'}).</span> Con pocas partidas
+          solo mostramos lo que se repite; a partir de {RELIABLE_GAMES} analizadas el informe es fiable.
+        </p>
+      )}
       <div className="grid gap-4 md:grid-cols-[320px_1fr]">
         <Card title="Tus habilidades">
           <Radar skills={r.skills} />

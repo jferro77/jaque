@@ -1,7 +1,11 @@
 import Icon from '../../ui/Icon'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { selectPuzzle, type Puzzle } from '../../lib/puzzles'
-import { answer, currentIndex, end, isOver, RUN_MODES, skip, startRun, targetRating, timeLeft, type RunMode, type RunState } from '../../lib/rush'
+import { answer, currentIndex, end, isOver, RUN_MODES, skip, startRating, startRun, targetRating, timeLeft, type RunMode, type RunState } from '../../lib/rush'
+import { getProfile } from '../../lib/db'
+import { isProvisional } from '../../lib/glicko'
+import { PUZZLE_OFFSET } from '../../lib/placement'
+import { loadStrength } from '../plan/level'
 import { runXp } from '../../lib/xp'
 import PuzzleSolver from '../puzzles/PuzzleSolver'
 import { bandsByDistance, loadBand, PUZZLES_LOAD_ERROR } from '../puzzles/data'
@@ -11,6 +15,17 @@ import { saveRun, useGami } from './store'
 const fmt = (ms: number) => {
   const s = Math.ceil(ms / 1000)
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
+}
+
+/**
+ * Tu rating de puzzles para ajustar los retos (M-12): el de puzzles si ya es fiable (o se sembró con la prueba),
+ * si no el de tus partidas (+200, como los puzzles de Lichess); sin datos, nada (se empieza en el mínimo del modo).
+ */
+async function runBaseRating(): Promise<number | undefined> {
+  const p = await getProfile()
+  if (!isProvisional(p.puzzle) || p.seed) return p.puzzle.rating
+  const s = await loadStrength()
+  return s ? s.rating + PUZZLE_OFFSET : undefined
 }
 
 async function pickPuzzle(target: number, used: Set<string>): Promise<Puzzle | undefined> {
@@ -31,6 +46,18 @@ export default function PuzzleRun({ initialMode }: { initialMode?: RunMode }) {
   const [now, setNow] = useState(0)
   const [record, setRecord] = useState<{ best: number; xp: number } | null>(null)
   const used = useRef(new Set<string>())
+  /** Rating desde el que empiezan los retos (M-12). */
+  const base = useRef<number | undefined>(undefined)
+  const [baseShown, setBaseShown] = useState<number | undefined>(undefined)
+  useEffect(() => {
+    runBaseRating().then(
+      (r) => {
+        base.current = r
+        setBaseShown(r)
+      },
+      () => {},
+    )
+  }, [])
   const saved = useRef(false)
   const runRef = useRef<RunState | null>(null)
   useEffect(() => {
@@ -43,7 +70,7 @@ export default function PuzzleRun({ initialMode }: { initialMode?: RunMode }) {
     setLoadError(false)
     let p: Puzzle | undefined
     try {
-      p = await pickPuzzle(targetRating(s.mode, currentIndex(s)), used.current)
+      p = await pickPuzzle(targetRating(s.mode, currentIndex(s), base.current), used.current)
     } catch (e) {
       console.error('[jaque] Retos:', e)
       setLoadError(true)
@@ -125,6 +152,7 @@ export default function PuzzleRun({ initialMode }: { initialMode?: RunMode }) {
               <span className="min-w-0 flex-1">
                 <span className="block font-display text-lg font-bold">{RUN_MODES[m].name}</span>
                 <span className="block text-sm text-gray-400">{RUN_MODES[m].description}</span>
+                <span className="block text-xs text-gray-500">Empieza en puzzles de {startRating(m, baseShown)}</span>
               </span>
               <span className="text-right">
                 <span className="figure block text-2xl leading-none">{g?.best[m] ?? 0}</span>

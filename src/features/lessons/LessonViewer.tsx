@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { db } from '../../lib/db'
+import { db, gradeCard } from '../../lib/db'
+import { lessonCardId, Rating } from '../../lib/srs'
 import { themeName } from '../../lib/puzzles'
 import { loadLesson } from '../../content/lessons'
 import Icon from '../../ui/Icon'
@@ -109,6 +110,9 @@ function LessonPlayer({ lesson, onExit, onPractice }: ViewerProps & { lesson: Le
   const total = queue ? queue.length : lesson.steps.length
   const onResult = (ok: boolean) => {
     const seen = replaySeen.current
+    // M-05: cada ejercicio de tablero entra en el repaso espaciado con su primer intento (lo fallado vuelve antes).
+    if (!seen && !(cur in first) && step?.type === 'guess')
+      void gradeCard('lesson', lessonCardId(lesson.id, cur), lesson.id, ok ? Rating.Good : Rating.Again).catch(() => {})
     if (!seen) setFirst((q) => (cur in q ? q : { ...q, [cur]: ok }))
     else if (!seen.has(cur)) {
       seen.add(cur)

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { gameStats, outcomeOf, periodSummary, type GameItem } from './highlights'
-import type { GameReview, MoveClass, PlayerSummary } from './review'
+import { gameMerit, gameStats, MIN_OWN_MOVES, outcomeOf, periodSummary, type GameItem } from './highlights'
+import type { GameReview, MoveClass, MoveReview, PlayerSummary } from './review'
 import type { ImportedGame } from './types'
 
 const NOW = Date.parse('2026-12-11T12:00:00Z')
@@ -13,8 +13,21 @@ function side(accuracy: number, brilliant = 0, performance = 1500): PlayerSummar
   const counts = { brilliant } as Record<MoveClass, number>
   return { accuracy, performance, counts }
 }
-function item(g: ImportedGame, mine?: PlayerSummary): GameItem {
-  return { game: g, review: mine ? ({ gameId: g.id, white: mine, black: side(50) } as GameReview) : undefined }
+/** Jugadas de la partida: `n` tuyas (blancas) fuera de teoría, con la evaluación de `wp` (desde las blancas). */
+function moves(n: number, opts: { book?: number; wp?: (i: number) => number; cls?: (i: number) => MoveClass } = {}): MoveReview[] {
+  const out: MoveReview[] = []
+  const total = n + (opts.book ?? 0)
+  for (let i = 0; i < total * 2; i++) {
+    const own = i % 2 === 0
+    const k = Math.floor(i / 2)
+    const book = k < (opts.book ?? 0)
+    const wpWhite = opts.wp?.(i) ?? 0.55
+    out.push({ ply: i, color: own ? 'w' : 'b', cls: book ? 'book' : own ? (opts.cls?.(k) ?? 'good') : 'good', wpWhite, wpBefore: own ? wpWhite : 1 - wpWhite } as MoveReview)
+  }
+  return out
+}
+function item(g: ImportedGame, mine?: PlayerSummary, mv: MoveReview[] = moves(25)): GameItem {
+  return { game: g, review: mine ? ({ gameId: g.id, white: mine, black: side(50), moves: mv } as GameReview) : undefined }
 }
 
 const items: GameItem[] = [
@@ -64,5 +77,40 @@ describe('gameStats', () => {
       brilliantsTotal: 3,
       bestUpset: 300,
     })
+  })
+})
+
+describe('M-17 y «Tu mejor partida»', () => {
+  it('«Mejor precisión» pide el mínimo de jugadas propias fuera de teoría', () => {
+    const short = item(game('corta', 1, '1-0'), side(100), moves(3, { book: 3 }))
+    const real = item(game('real', 2, '1-0'), side(88), moves(MIN_OWN_MOVES))
+    const s = periodSummary([short, real], 'week', NOW)
+    expect(s.bestAccuracy?.item.game.id).toBe('real')
+    expect(s.bestGame?.item.game.id).toBe('real')
+    expect(gameMerit(short.game, short.review!)).toBeNull()
+    // Tampoco cuenta para el logro de precisión.
+    expect(gameStats([short]).bestGameAccuracy).toBe(0)
+  })
+
+  it('premia remontar contra un rival fuerte frente a ganar fácil a uno flojo', () => {
+    const easy = item({ ...game('facil', 1, '1-0', 1200), whiteRating: 1600 }, side(95), moves(22))
+    // Posición peor a mitad de partida (wp 0,2) que acaba en victoria, con muchos vaivenes.
+    const swing = (i: number) => (i < 20 ? 0.5 : i < 40 ? 0.2 + (i % 3) * 0.05 : 0.9)
+    const hard = item({ ...game('remontada', 2, '1-0', 1900), whiteRating: 1600 }, side(84), moves(42, { wp: swing }))
+    const s = periodSummary([easy, hard], 'week', NOW)
+    expect(s.bestGame?.item.game.id).toBe('remontada')
+    expect(s.bestGame?.why).toBe('42 jugadas, remontaste una posición peor contra un 1900')
+    expect(s.bestAccuracy?.item.game.id).toBe('facil')
+  })
+
+  it('los errores en momentos críticos restan', () => {
+    const clean = gameMerit(game('a', 1, '1-0', 1500), { white: side(85), black: side(50), moves: moves(30) } as GameReview)!
+    const errs = gameMerit(game('b', 1, '1-0', 1500), {
+      white: side(85),
+      black: side(50),
+      moves: moves(30, { cls: (k) => (k % 10 === 5 ? 'blunder' : 'good') }),
+    } as GameReview)!
+    expect(clean.score).toBeGreaterThan(errs.score)
+    expect(clean.why).toBe('30 jugadas, sin errores en los momentos clave contra un 1500')
   })
 })

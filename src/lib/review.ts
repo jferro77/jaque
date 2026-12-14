@@ -101,7 +101,7 @@ export function classByLoss(loss: number): MoveClass {
 // ---------- Material y motivos ----------
 
 const VALUE: Record<PieceSymbol, number> = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 }
-const PIECE_NAME: Record<PieceSymbol, string> = { p: 'peón', n: 'caballo', b: 'alfil', r: 'torre', q: 'dama', k: 'rey' }
+export const PIECE_NAME: Record<PieceSymbol, string> = { p: 'peón', n: 'caballo', b: 'alfil', r: 'torre', q: 'dama', k: 'rey' }
 
 /** Material de un bando (peón 1, pieza menor 3, torre 5, dama 9). */
 export function material(chess: Chess, color: 'w' | 'b'): number {
@@ -356,7 +356,7 @@ function standing(score: Score, moverIsWhite: boolean, mine: boolean): string {
 }
 
 /** Piezas que el que mueve pierde (neto) si el rival sigue la línea: «el caballo», «dos peones»… o nada. */
-function materialLoss(fenBefore: string, after: Chess, replyPv: string[]): string | null {
+export function materialLoss(fenBefore: string, after: Chess, replyPv: string[]): string | null {
   const before = new Chess(fenBefore)
   const me = before.turn()
   const them = me === 'w' ? 'b' : 'w'

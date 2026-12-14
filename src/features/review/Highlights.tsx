@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { percent, timeAgo } from '../../lib/format'
-import { opponentOf, PERIOD_NAMES, periodSummary, type GameItem, type Highlight, type Period } from '../../lib/highlights'
+import { MIN_OWN_MOVES, opponentOf, PERIOD_NAMES, periodSummary, type GameItem, type Highlight, type Period } from '../../lib/highlights'
 import Icon, { type IconName } from '../../ui/Icon'
 import MoveBadge from './MoveBadge'
 
@@ -9,11 +9,18 @@ export default function Highlights({ items, onOpen }: { items: GameItem[]; onOpe
   const [period, setPeriod] = useState<Period>('month')
   const s = useMemo(() => periodSummary(items, period), [items, period])
 
-  const cards: { icon: IconName | 'brilliant'; title: string; h?: Highlight; value: (h: Highlight) => string }[] = [
-    { icon: 'target', title: 'Mejor precisión', h: s.bestAccuracy, value: (h) => percent(h.value) },
+  const cards: { icon: IconName | 'brilliant'; title: string; h?: Highlight; value: (h: Highlight) => string; empty?: string }[] = [
+    // «Tu mejor partida» primero: cómo jugaste, no solo la precisión (y por qué se eligió).
+    {
+      icon: 'star',
+      title: 'Tu mejor partida',
+      h: s.bestGame,
+      value: (h) => h.why ?? '',
+      empty: `Analiza partidas de al menos ${MIN_OWN_MOVES} jugadas tuyas fuera de teoría`,
+    },
+    { icon: 'target', title: 'Mejor precisión', h: s.bestAccuracy, value: (h) => percent(h.value), empty: `Ninguna analizada con ${MIN_OWN_MOVES}+ jugadas tuyas` },
     { icon: 'brilliant', title: 'Más brillantes', h: s.mostBrilliants, value: (h) => `${h.value} ${h.value === 1 ? 'brillante' : 'brillantes'}` },
-    { icon: 'star', title: 'Mejor partida', h: s.bestPerformance, value: (h) => `jugaste a nivel ≈${h.value}` },
-    { icon: 'trophy', title: 'Mejor victoria', h: s.bestWin, value: (h) => `contra ${h.value}` },
+    { icon: 'trophy', title: 'Mejor victoria', h: s.bestWin, value: (h) => `contra ${h.value}`, empty: 'Sin victorias en este periodo' },
   ]
 
   return (
@@ -61,13 +68,15 @@ export default function Highlights({ items, onOpen }: { items: GameItem[]; onOpe
                 <span className="block text-xs font-semibold uppercase tracking-wide text-gray-400">{c.title}</span>
                 {c.h ? (
                   <>
-                    <span className="block font-semibold">{c.value(c.h)}</span>
+                    <span className="block font-semibold first-letter:uppercase" data-testid={c.title === 'Tu mejor partida' ? 'best-game-why' : undefined}>
+                      {c.value(c.h)}
+                    </span>
                     <span className="block truncate text-xs text-gray-400">
                       vs {opponentOf(c.h.item.game).name} · {timeAgo(c.h.item.game.playedAt)}
                     </span>
                   </>
                 ) : (
-                  <span className="block text-sm text-gray-400">{c.title === 'Mejor victoria' ? 'Sin victorias en este periodo' : 'Analiza partidas para verlo'}</span>
+                  <span className="block text-sm text-gray-400">{c.empty ?? 'Analiza partidas para verlo'}</span>
                 )}
               </span>
               {c.h && (

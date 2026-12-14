@@ -45,10 +45,19 @@ export function startRun(mode: RunMode, now: number): RunState {
   return { mode, startedAt: now, score: 0, mistakes: 0, skipsLeft: RUN_MODES[mode].skips, results: [] }
 }
 
-/** Rating objetivo del puzzle número `index` (0 = el primero). */
-export function targetRating(mode: RunMode, index: number): number {
+/** Cuánto por debajo de tu rating de puzzles empiezan los retos (M-12): calentar sin aburrir. */
+export const START_BELOW = 400
+
+/** Rating del primer puzzle: el del modo o tu rating − 400, lo que sea mayor. */
+export function startRating(mode: RunMode, rating?: number): number {
   const m = RUN_MODES[mode]
-  return Math.min(MAX_TARGET, m.start + m.step * index)
+  return Math.min(MAX_TARGET, Math.max(m.start, rating ? Math.round(rating - START_BELOW) : 0))
+}
+
+/** Rating objetivo del puzzle número `index` (0 = el primero); `rating`: tu rating de puzzles. */
+export function targetRating(mode: RunMode, index: number, rating?: number): number {
+  const m = RUN_MODES[mode]
+  return Math.min(MAX_TARGET, startRating(mode, rating) + m.step * index)
 }
 
 export function timeLeft(s: RunState, now: number): number | null {

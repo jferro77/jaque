@@ -40,10 +40,16 @@ describe('informe y debilidades', () => {
     expect(r.openings[0].label).toMatch(/Scholar's Mate/)
     expect(r.timeTrouble.withClock).toBe(4)
   })
-  it('el ganador no tiene esa debilidad y su récord de precisión existe', () => {
+  it('el ganador no tiene esa debilidad; 4 jugadas no dan récord de precisión (M-17)', () => {
     const r = buildReport([shepherd(0, 'white')])
     expect(r.weaknesses.find((w) => w.id === 'mateAllowed')).toBeUndefined()
-    expect(r.records.bestAccuracy?.gameId).toBe('lichess:0')
+    expect(r.records.bestAccuracy).toBeUndefined()
+  })
+  it('M-02: con menos de 2 mates permitidos no hay debilidad', () => {
+    const r = buildReport([shepherd(0, 'black')])
+    expect(r.themes.find((t) => t.theme === 'mate')?.allowed).toBe(1)
+    expect(r.weaknesses.find((w) => w.id === 'mateAllowed')).toBeUndefined()
+    expect(r.skills.defense).toBeNull()
   })
   it('convierte los errores graves propios en puzzles', () => {
     const { game, review } = shepherd(0, 'black')

@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { Chess } from 'chess.js'
 import Board from '../../board/Board'
-import { moveToUci, type Color } from '../../../lib/chess'
+import { moveToUci, sanLineToUci, type Color } from '../../../lib/chess'
+import WhyWrong, { type WrongMove } from '../../engine/WhyWrong'
 import type { GuessStep } from '../../../content/schema'
 import { CoachText, Feedback } from '../visual'
 import { buzz } from '../../../lib/haptics'
@@ -30,6 +31,8 @@ export default function Guess({
   const [tick, setTick] = useState(0)
   /** Fallos en este paso: al 2.º sale la pista y al 3.º la solución (con flecha en el tablero). */
   const [wrong, setWrong] = useState(0)
+  /** Última jugada fallada (A-03): se explica qué la refuta, sin destapar la solución hasta el 3.er fallo. */
+  const [wrongMove, setWrongMove] = useState<WrongMove | null>(null)
   const solved = ply >= step.solution.length
   const revealed = wrong >= 3
   const success = (wrong > 0 ? 'Ahora sí. ' : '') + step.success
@@ -64,6 +67,13 @@ export default function Guess({
     if (uci !== expected) {
       const n = wrong + 1
       setWrong(n)
+      let correct: string[] | undefined
+      try {
+        correct = n >= 3 ? sanLineToUci(fen, step.solution.slice(ply)) : undefined
+      } catch {
+        correct = undefined
+      }
+      setWrongMove({ fen, wrong: uci, correct })
       if (n === 2 && step.hint) setHint(true)
       setMsg({
         ok: false,
@@ -77,6 +87,7 @@ export default function Guess({
       setTick((t) => t + 1)
       return
     }
+    setWrongMove(null)
     c.move(step.solution[ply])
     let p = ply + 1
     let last = uci
@@ -115,6 +126,7 @@ export default function Guess({
       <CoachText text={step.text} tone="question" />
       {!msg && !solved && <p className="text-center text-sm font-semibold text-gray-400">👆 Haz tu jugada en el tablero</p>}
       {msg && <Feedback key={`${ply}:${tick}:${msg.ok}`} ok={msg.ok} text={msg.text} />}
+      {msg && !msg.ok && <WhyWrong move={wrongMove} showIdea={false} />}
       {!solved && step.hint && (
         <div>
           {hint ? (

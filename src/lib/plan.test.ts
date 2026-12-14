@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import curriculum from '../content/curriculum.json'
 import type { Weakness } from './insights'
-import { courseOrder, dailyPlan, DEFAULT_PLAN_SETTINGS, type PlanInput } from './plan'
+import { courseOrder, dailyPlan, DEFAULT_PLAN_SETTINGS, EXPRESS_REVIEW, expressPending, type PlanInput } from './plan'
 
 const hanging: Weakness = { id: 'hangingPiece', label: 'Piezas colgadas', detail: '', severity: 0.9, themes: ['hangingPiece'], pillar: 'TAC' }
 const endgame: Weakness = { id: 'endgame', label: 'Finales', detail: '', severity: 0.6, themes: ['endgame'], pillar: 'FIN' }
@@ -83,5 +83,29 @@ describe('lección del día y foco', () => {
     const p = dailyPlan(base({ weaknesses: [hanging], settings, available }))
     const id = p.tasks.find((t) => t.kind === 'lesson')?.lessonId
     expect(curriculum.find((c) => c.id === id)?.themes).toContain('hangingPiece')
+  })
+})
+
+describe('Fase 3: repasos de lección, líneas nuevas y repaso exprés', () => {
+  const all = new Set(curriculum.map((c) => c.id))
+  it('M-05: los ejercicios de lección vencidos entran en el plan', () => {
+    const p = dailyPlan(base({ due: { puzzle: 0, opening: 0, mistake: 0, lesson: 5 } }))
+    const t = p.tasks.find((x) => x.kind === 'lessonReview')
+    expect(t?.title).toBe('Repasa 3 ejercicios de tus lecciones')
+  })
+  it('M-06: sin repasos de aperturas, propone aprender una línea nueva', () => {
+    const p = dailyPlan(base({ unlearnedLines: 36 }))
+    expect(p.tasks.find((x) => x.kind === 'learnLine')?.reason).toBe('Te quedan 36 líneas por aprender.')
+    const q = dailyPlan(base({ unlearnedLines: 36, due: { puzzle: 0, opening: 4, mistake: 0 } }))
+    expect(q.tasks.some((x) => x.kind === 'learnLine')).toBe(false)
+  })
+  it('M-10: repaso exprés del nivel anterior, una lección al día', () => {
+    const pending = expressPending(2, new Set(['N1-TAC-02']), all)
+    expect(pending).toEqual(EXPRESS_REVIEW[2].slice(1))
+    const p = dailyPlan(base({ available: all, settings: { ...DEFAULT_PLAN_SETTINGS, minutes: 20 }, express: pending.map((id) => ({ id, title: id })) }))
+    const t = p.tasks.find((x) => x.title.startsWith('Repaso exprés'))
+    expect(t?.title).toBe('Repaso exprés (2/6): N1-TAC-05')
+    expect(t?.lessonId).toBe('N1-TAC-05')
+    for (const ids of Object.values(EXPRESS_REVIEW)) for (const id of ids) expect(all.has(id), id).toBe(true)
   })
 })

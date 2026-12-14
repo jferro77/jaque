@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { ACHIEVEMENTS, newlyUnlocked, progress, unlocked, type GamiStats } from './achievements.ts'
-import { dailyPuzzlePick } from './dailyPuzzle.ts'
+import { dailyPuzzlePick, tierForLevel } from './dailyPuzzle.ts'
 import { DEFAULT_REMINDERS, planReminders } from './reminders.ts'
-import { answer, bestScores, currentIndex, end, isOver, skip, startRun, targetRating, timeLeft } from './rush.ts'
+import { answer, bestScores, currentIndex, end, isOver, skip, startRating, startRun, targetRating, timeLeft } from './rush.ts'
 import { computeStreak, MAX_FREEZES } from './streak.ts'
 import { addDays, backfillEvents, dayKey, makeXpEvent, xpSummary } from './xp.ts'
 
@@ -138,6 +138,26 @@ describe('puzzle del día', () => {
       expect(p.index).toBeLessThan(bands.find((b) => b.file === p.file)!.count)
     }
     expect(dailyPuzzlePick('2026-03-01', [])).toBeNull()
+  })
+  it('M-12: la franja depende del nivel', () => {
+    expect(tierForLevel(1)).toBe('easy')
+    expect(tierForLevel(3)).toBe('medium')
+    expect(tierForLevel(5)).toBe('hard')
+    for (const d of range('2026-03-01', 20)) {
+      expect(dailyPuzzlePick(d, bands, 'easy')!.file).toBe('r1000.json')
+      expect(dailyPuzzlePick(d, bands, 'medium')!.file).toBe('r1400.json')
+      expect(dailyPuzzlePick(d, bands, 'hard')!.file).toBe('r2200.json')
+    }
+  })
+})
+
+describe('M-12: retos según tu rating', () => {
+  it('empiezan en tu rating − 400, nunca por debajo del mínimo del modo', () => {
+    expect(startRating('rush3')).toBe(500)
+    expect(startRating('rush3', 1800)).toBe(1400)
+    expect(startRating('rush3', 700)).toBe(500)
+    expect(startRating('streak', 900)).toBe(600)
+    expect(targetRating('rush3', 2, 1800)).toBe(1480)
   })
 })
 

@@ -59,19 +59,20 @@ export async function requestPermission(): Promise<boolean> {
 // Plan y reparto por plataforma
 // ---------------------------------------------------------------------------
 export async function currentPlan(now = new Date(), gami?: GamiData): Promise<{ settings: ReminderSettings; plan: Reminder[] }> {
-  const [settings, g, dp, dop, dm] = await Promise.all([
+  const [settings, g, dp, dop, dm, dl] = await Promise.all([
     getReminderSettings(),
     gami ?? loadGami(now),
     dueCards('puzzle', now),
     dueCards('opening', now),
     dueCards('mistake', now),
+    dueCards('lesson', now),
   ])
   const plan = planReminders(now, settings, {
     activeToday: g.streak.activeToday,
     dailyDoneToday: g.dailyDone,
     streak: g.streak.current,
     freezes: g.streak.freezes,
-    due: dp.length + dop.length + dm.length,
+    due: dp.length + dop.length + dm.length + dl.length,
   })
   return { settings, plan }
 }

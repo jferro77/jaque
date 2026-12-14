@@ -1,4 +1,5 @@
 import type { ImportedGame, MistakePuzzle } from './types.ts'
+import { MIN_OWN_MOVES, ownPlayed } from './highlights.ts'
 import { ERROR_CLASSES, type GameReview, type MoveReview, type Phase } from './review.ts'
 import { openingNameEs } from './openingNames.ts'
 
@@ -246,18 +247,18 @@ export function buildReport(list: ReviewedGame[]): Report {
     }
   }
 
-  // Habilidades (radar).
+  // Habilidades (radar). Con menos datos que el mínimo (MIN) la habilidad sale sin valor: no se juzga con 2 casos (M-02).
   const tacticalSpots = own.filter((m) => (m.gap ?? 0) >= 0.1 || m.missed.some((t) => t !== 'positional'))
   const found = tacticalSpots.filter((m) => ['best', 'great', 'brilliant', 'excellent'].includes(m.cls)).length
   const tacErrors = own.filter((m) => isError(m) && [...m.allowed, ...m.missed].some((t) => t !== 'positional')).length
   const ph = (p: Phase) => phases.find((x) => x.phase === p)!
   const skills: Record<SkillId, number | null> = {
-    opening: ph('opening').moves >= 10 ? Math.round(ph('opening').accuracy) : null,
-    tactics: found + tacErrors >= 3 ? shrink(found / (found + tacErrors), found + tacErrors) : null,
-    endgame: ph('endgame').moves >= 10 ? Math.round(ph('endgame').accuracy) : null,
-    conversion: conv.chances ? shrink(conv.won / conv.chances, conv.chances) : null,
-    defense: def.chances ? shrink(def.saved / def.chances, def.chances) : null,
-    time: withClock.length >= 3
+    opening: ph('opening').moves >= MIN.phaseMoves ? Math.round(ph('opening').accuracy) : null,
+    tactics: found + tacErrors >= MIN.situations ? shrink(found / (found + tacErrors), found + tacErrors) : null,
+    endgame: ph('endgame').moves >= MIN.phaseMoves ? Math.round(ph('endgame').accuracy) : null,
+    conversion: conv.chances >= MIN.conversion ? shrink(conv.won / conv.chances, conv.chances) : null,
+    defense: def.chances >= MIN.situations ? shrink(def.saved / def.chances, def.chances) : null,
+    time: withClock.length >= MIN.clockGames
       ? Math.max(0, Math.round(100 - 60 * (troubleGames.length / withClock.length) - 80 * (lostOnTime / withClock.length)))
       : null,
   }
@@ -298,7 +299,9 @@ export function buildReport(list: ReviewedGame[]): Report {
   for (const r of all) {
     const s = ownSummary(r)
     const id = r.game.id
-    if (!records.bestAccuracy || s.accuracy > records.bestAccuracy.accuracy) records.bestAccuracy = { gameId: id, accuracy: s.accuracy }
+    // M-17: los récords de calidad piden un mínimo de jugadas propias fuera de teoría.
+    const substantial = ownPlayed(r.game, r.review) >= MIN_OWN_MOVES
+    if (substantial && (!records.bestAccuracy || s.accuracy > records.bestAccuracy.accuracy)) records.bestAccuracy = { gameId: id, accuracy: s.accuracy }
     if (s.counts.brilliant && (!records.mostBrilliants || s.counts.brilliant > records.mostBrilliants.count))
       records.mostBrilliants = { gameId: id, count: s.counts.brilliant }
     const oppRating = r.game.userColor === 'white' ? r.game.blackRating : r.game.whiteRating
@@ -308,7 +311,7 @@ export function buildReport(list: ReviewedGame[]): Report {
       if (!records.longestWin || n > records.longestWin.moves) records.longestWin = { gameId: id, moves: n }
     }
     const errors = ownMoves(r).filter((m) => ERROR_CLASSES.includes(m.cls)).length
-    if (r.review.moves.length >= 30 && (!records.cleanest || errors < records.cleanest.errors)) records.cleanest = { gameId: id, errors }
+    if (substantial && (!records.cleanest || errors < records.cleanest.errors)) records.cleanest = { gameId: id, errors }
   }
 
   const report: Report = {
@@ -338,6 +341,12 @@ export function buildReport(list: ReviewedGame[]): Report {
   return report
 }
 
+/**
+ * Muestra mínima para sacar una conclusión (M-02): con menos, la métrica o la debilidad no aparece.
+ * `situations`: casos tácticos, mates, posiciones perdidas…; `phaseMoves`: tus jugadas en esa fase.
+ */
+export const MIN = { situations: 5, themeCases: 3, mateCases: 2, phaseMoves: 40, conversion: 3, clockGames: 5 }
+
 /** Debilidades ordenadas por gravedad, con temas de puzzles y pilar del curso para trabajarlas. */
 export function findWeaknesses(r: Report): Weakness[] {
   if (!r.games) return []
@@ -345,7 +354,7 @@ export function findWeaknesses(r: Report): Weakness[] {
   const perGame = (n: number) => n / r.games
   const t = (id: string) => r.themes.find((x) => x.theme === id)
   const hang = t('hangingPiece')
-  if (hang && hang.allowed + hang.missed > 0) {
+  if (hang && hang.allowed + hang.missed >= MIN.themeCases) {
     out.push({
       id: 'hangingPiece',
       label: 'Piezas colgadas',
@@ -356,7 +365,7 @@ export function findWeaknesses(r: Report): Weakness[] {
     })
   }
   const fork = t('fork')
-  if (fork && fork.allowed + fork.missed > 0) {
+  if (fork && fork.allowed + fork.missed >= MIN.themeCases) {
     out.push({
       id: 'fork',
       label: 'Ataques dobles',
@@ -367,7 +376,7 @@ export function findWeaknesses(r: Report): Weakness[] {
     })
   }
   const mate = t('mate')
-  if (mate && mate.missed > 0) {
+  if (mate && mate.missed >= MIN.mateCases) {
     out.push({
       id: 'mateMissed',
       label: 'Mates que no ves',
@@ -377,7 +386,7 @@ export function findWeaknesses(r: Report): Weakness[] {
       pillar: 'TAC',
     })
   }
-  if (mate && mate.allowed > 0) {
+  if (mate && mate.allowed >= MIN.mateCases) {
     out.push({
       id: 'mateAllowed',
       label: 'Amenazas de mate que no ves',
@@ -388,7 +397,7 @@ export function findWeaknesses(r: Report): Weakness[] {
     })
   }
   const mat = t('material')
-  if (mat && mat.allowed + mat.missed >= 2) {
+  if (mat && mat.allowed + mat.missed >= MIN.themeCases) {
     out.push({
       id: 'combinations',
       label: 'Combinaciones',
@@ -401,7 +410,7 @@ export function findWeaknesses(r: Report): Weakness[] {
   const op = r.phases.find((p) => p.phase === 'opening')!
   const eg = r.phases.find((p) => p.phase === 'endgame')!
   const mg = r.phases.find((p) => p.phase === 'middlegame')!
-  if (op.moves >= 10 && (op.accuracy < 85 || op.errorRate > 0.8)) {
+  if (op.moves >= MIN.phaseMoves && (op.accuracy < 85 || op.errorRate > 0.8)) {
     const worst = r.openings.filter((o) => o.games >= 2).sort((a, b) => a.score - b.score)[0]
     out.push({
       id: 'opening',
@@ -412,7 +421,7 @@ export function findWeaknesses(r: Report): Weakness[] {
       pillar: 'EST',
     })
   }
-  if (eg.moves >= 10 && eg.accuracy < mg.accuracy - 3) {
+  if (eg.moves >= MIN.phaseMoves && eg.accuracy < mg.accuracy - 3) {
     out.push({
       id: 'endgame',
       label: 'Finales',
@@ -422,7 +431,7 @@ export function findWeaknesses(r: Report): Weakness[] {
       pillar: 'FIN',
     })
   }
-  if (r.conversion.chances >= 2 && r.conversion.won / r.conversion.chances < 0.8) {
+  if (r.conversion.chances >= MIN.conversion && r.conversion.won / r.conversion.chances < 0.8) {
     out.push({
       id: 'conversion',
       label: 'Aprovechar la ventaja',
@@ -432,7 +441,7 @@ export function findWeaknesses(r: Report): Weakness[] {
       pillar: 'MED',
     })
   }
-  if (r.defense.chances >= 3 && r.defense.saved / r.defense.chances < 0.15) {
+  if (r.defense.chances >= MIN.situations && r.defense.saved / r.defense.chances < 0.15) {
     out.push({
       id: 'defense',
       label: 'Defensa en posiciones malas',
@@ -443,7 +452,7 @@ export function findWeaknesses(r: Report): Weakness[] {
     })
   }
   const tt = r.timeTrouble
-  if (tt.withClock >= 3 && (tt.games / tt.withClock >= 0.3 || tt.lostOnTime >= 2)) {
+  if (tt.withClock >= MIN.clockGames && (tt.games / tt.withClock >= 0.3 || tt.lostOnTime >= 2)) {
     const share = tt.errors ? Math.round((100 * tt.errorsInTrouble) / tt.errors) : 0
     out.push({
       id: 'time',

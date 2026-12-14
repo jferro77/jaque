@@ -6,7 +6,24 @@ import { buildReport } from '../../lib/insights'
 import { sanToSpanish } from '../../lib/openings'
 import type { GameReview } from '../../lib/review'
 import { buildTree, type TreeNode } from '../../lib/tree'
-import { cancelAnalysis, DEFAULT_ANALYSIS, pendingGames, REVIEWS_EVENT, runAnalysis, useQueue, type AnalysisSettings } from './analysisQueue'
+import {
+  allStatus,
+  analyzeAll,
+  batterySaver,
+  cancelAnalysis,
+  DEFAULT_ANALYSIS,
+  pauseAll,
+  pendingGames,
+  REVIEWS_EVENT,
+  runAnalysis,
+  setBatterySaver,
+  stopAll,
+  useQueue,
+  type AnalysisSettings,
+} from './analysisQueue'
+import { estimateSeconds, formatCount, formatDuration, secondsPerGame } from '../../lib/analyzeAll'
+import { REVIEW_VERSION } from '../../lib/review'
+import ConfirmDialog from '../../ui/ConfirmDialog'
 import { Progress } from './GameReviewView'
 import InsightsView, { type InsightsNav } from './InsightsView'
 import GameRow from './GameRow'
@@ -59,6 +76,10 @@ export default function ReviewPage({
   }, [])
   const [refreshing, setRefreshing] = useState(false)
   const [showSettings, setShowSettings] = useState(false)
+  const [askAll, setAskAll] = useState(false)
+  const all = allStatus()
+  const analyzedNow = useMemo(() => [...reviews.values()].filter((r) => r.version === REVIEW_VERSION).length, [reviews])
+  const unanalyzed = Math.max(0, games.length - analyzedNow)
   const items = useMemo(() => games.map((game) => ({ game, review: reviews.get(game.id) })), [games, reviews])
 
   const report = useMemo(
@@ -126,24 +147,54 @@ export default function ReviewPage({
       ) : (
         <div className="card space-y-3">
           <div className="flex flex-wrap items-center gap-3">
-            <p className="flex-1 text-sm">
-              <span className="font-semibold">
-                {reviews.size} de {games.length} analizadas
+            <p className="min-w-[min(100%,15rem)] flex-1 text-sm">
+              <span className="font-semibold" data-testid="analyzed-count">
+                {formatCount(analyzedNow)} de {formatCount(games.length)} analizadas
               </span>
               <span className="block text-gray-400">
-                {queue.running ? 'Analizando con Stockfish en tu dispositivo…' : pending ? `${pending} recientes sin analizar` : 'Tus partidas recientes están analizadas'}
+                {queue.running && queue.mode === 'all'
+                  ? `Analizando todas, de la más reciente a la más antigua · quedan ${formatDuration(estimateSeconds(queue.total - queue.done, settings.depth, queue.secPerGame))}`
+                  : queue.running
+                    ? 'Analizando con Stockfish en tu dispositivo…'
+                    : all === 'paused' || all === 'battery'
+                      ? `«Analizar todas» en pausa · faltan ${formatCount(unanalyzed)}`
+                      : pending
+                        ? `${pending} recientes sin analizar`
+                        : unanalyzed
+                          ? 'Tus partidas recientes están analizadas'
+                          : 'Todas tus partidas están analizadas'}
               </span>
             </p>
-            {queue.running ? (
+            {queue.running && queue.mode === 'all' ? (
+              <button className="btn" onClick={pauseAll}>
+                Pausar
+              </button>
+            ) : queue.running ? (
               <button className="btn" onClick={cancelAnalysis}>
                 Detener
               </button>
-            ) : (
-              pending > 0 && (
-                <button className="btn btn-primary" onClick={() => runAnalysis()}>
-                  Analizar {pending}
+            ) : all === 'paused' || all === 'battery' ? (
+              <>
+                <button className="btn btn-primary" onClick={analyzeAll}>
+                  Reanudar
                 </button>
-              )
+                <button className="btn btn-ghost" onClick={stopAll}>
+                  Cancelar
+                </button>
+              </>
+            ) : (
+              <>
+                {pending > 0 && (
+                  <button className="btn btn-primary" onClick={() => runAnalysis()}>
+                    Analizar {pending}
+                  </button>
+                )}
+                {unanalyzed > pending && (
+                  <button className={`btn ${pending > 0 ? '' : 'btn-primary'}`} onClick={() => setAskAll(true)}>
+                    Analizar todas
+                  </button>
+                )}
+              </>
             )}
             <button className={`btn btn-ghost px-2 ${showSettings ? 'btn-active' : ''}`} aria-expanded={showSettings} onClick={() => setShowSettings(!showSettings)} aria-label="Ajustes del análisis">
               ⚙
@@ -182,10 +233,37 @@ export default function ReviewPage({
           {queue.running && (
             <Progress
               value={(queue.done + queue.partial) / Math.max(1, queue.total)}
-              label={`Analizando partida ${queue.done + 1} de ${queue.total}…`}
+              label={
+                queue.mode === 'all'
+                  ? `${formatCount(queue.done)} de ${formatCount(queue.total)}`
+                  : `Analizando partida ${queue.done + 1} de ${queue.total}…`
+              }
             />
           )}
+          {queue.notice && !queue.running && <p className="text-sm text-amber-300">{queue.notice}</p>}
           {queue.error && <p className="text-sm text-red-300">{queue.error}</p>}
+          <ConfirmDialog
+            open={askAll}
+            title={`¿Analizar tus ${formatCount(unanalyzed)} partidas?`}
+            icon="games"
+            confirmLabel="Analizar todas"
+            onClose={() => setAskAll(false)}
+            onConfirm={() => {
+              setAskAll(false)
+              analyzeAll()
+            }}
+            extra={<BatteryOption />}
+          >
+            <p>
+              Una a una, de la más reciente a la más antigua. Tiempo estimado:{' '}
+              <strong>{formatDuration(estimateSeconds(unanalyzed, settings.depth))}</strong> (unos {secondsPerGame(settings.depth)} s por partida
+              a profundidad {settings.depth}; en el móvil puede tardar el doble).
+            </p>
+            <p className="mt-2">
+              Puedes pausar cuando quieras y seguir usando la app. Si la cierras, sigue donde iba al volver a abrirla.
+            </p>
+            <p className="mt-2">En el móvil gasta batería y lo calienta: mejor con el cargador puesto.</p>
+          </ConfirmDialog>
         </div>
       )}
 
@@ -204,6 +282,25 @@ export default function ReviewPage({
       {tab === 'tree' && <OpeningTree games={games} />}
       {tab === 'scout' && <ScoutView rival={rival} site={site} onOpenGame={(id) => nav.onOpenGame(id)} />}
     </div>
+  )
+}
+
+/** Opción del diálogo de «Analizar todas»: pausar al desenchufar el móvil. */
+function BatteryOption() {
+  const [on, setOn] = useState(batterySaver)
+  return (
+    <label className="flex items-center gap-2 text-sm">
+      <input
+        type="checkbox"
+        className="h-4 w-4 accent-[var(--color-brand)]"
+        checked={on}
+        onChange={(e) => {
+          setOn(e.target.checked)
+          setBatterySaver(e.target.checked)
+        }}
+      />
+      Solo con el cargador (se pausa al desenchufar; con batería baja se pausa siempre)
+    </label>
   )
 }
 

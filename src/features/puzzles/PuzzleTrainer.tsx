@@ -1,3 +1,4 @@
+import WhyWrong, { type WrongMove } from '../engine/WhyWrong'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Chess } from 'chess.js'
 import Board from '../board/Board'
@@ -73,6 +74,8 @@ export default function PuzzleTrainer({ initialTheme = '', initialMode = 'rated'
   const [failed, setFailed] = useState(false)
   const [hint, setHint] = useState(false)
   const [message, setMessage] = useState('')
+  /** Último fallo (A-03): por qué no funciona esa jugada. La idea buena solo se cuenta al terminar. */
+  const [wrongMove, setWrongMove] = useState<WrongMove | null>(null)
   const [, setTick] = useState(0)
   const [analyse, setAnalyse] = useState(false)
   /** Tema pedido por un enlace que no existe: se avisa y se entrena con Mezcla. */
@@ -108,6 +111,7 @@ export default function PuzzleTrainer({ initialTheme = '', initialMode = 'rated'
     setHintCost(false)
     setHint(false)
     setMessage('')
+    setWrongMove(null)
     setDelta(null)
     setAnalyse(false)
   }
@@ -194,6 +198,7 @@ export default function PuzzleTrainer({ initialTheme = '', initialMode = 'rated'
     const verdict = checkPuzzleMove(run.puzzle, run.ply, uci, run.fen)
     if (verdict === 'wrong') {
       setMessage('No es la jugada. Inténtalo otra vez.')
+      setWrongMove({ fen: run.fen, wrong: uci, correct: run.puzzle.moves.slice(run.ply) })
       if (!failed) {
         setFailed(true)
         finish(false)
@@ -219,6 +224,7 @@ export default function PuzzleTrainer({ initialTheme = '', initialMode = 'rated'
       return
     }
     setMessage('¡Bien! Sigue…')
+    setWrongMove(null)
     setRun(afterUser)
     const reply = run.puzzle.moves[run.ply + 1]
     later(() => {
@@ -313,6 +319,11 @@ export default function PuzzleTrainer({ initialTheme = '', initialMode = 'rated'
               <p role="status" className={`mt-1 font-medium ${status === 'solved' && !hintCost ? 'text-ok' : failed ? 'text-coral' : 'text-gray-200'}`}>
                 {message}
               </p>
+            )}
+            {wrongMove && (
+              <div className="mt-2">
+                <WhyWrong move={wrongMove} showIdea={finished} />
+              </div>
             )}
             {finished && (
               <p className="mt-1 text-sm text-gray-400">

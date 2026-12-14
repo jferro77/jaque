@@ -11,6 +11,7 @@ import { mistakePuzzles } from '../../lib/insights'
 import { openingCardId } from '../../lib/openings'
 import { bookPositions, REVIEW_VERSION, type GameReview } from '../../lib/review'
 import { newSrsCard, Rating } from '../../lib/srs'
+import { shouldPauseForBattery, type BatteryInfo } from '../../lib/analyzeAll'
 import { createEngine, type Engine } from '../engine/engine'
 
 /**
@@ -32,12 +33,18 @@ export const DEFAULT_ANALYSIS: AnalysisSettings = { limit: 20, depth: 12 }
 
 export interface QueueState {
   running: boolean
+  /** 'all': «Analizar todas» (total = todas las importadas, done = las ya analizadas). */
+  mode?: 'batch' | 'all'
   total: number
   done: number
   current?: string
   /** Progreso de la partida actual (0..1). */
   partial: number
+  /** Segundos por partida medidos en esta sesión (para la estimación). */
+  secPerGame?: number
   error?: string
+  /** Aviso al pausarse solo (batería). */
+  notice?: string
 }
 
 let state: QueueState = { running: false, total: 0, done: 0, partial: 0 }
@@ -84,6 +91,136 @@ export function cancelAnalysis() {
   abort?.abort()
 }
 
+// ---------- «Analizar todas» ----------
+// Se guarda en este dispositivo (no se sincroniza): 'running' se reanuda al abrir la app; 'paused' espera al
+// usuario; 'battery' se reanuda sola al enchufar el móvil.
+const ALL_KEY = 'jaque:analyzeAll'
+const SAVER_KEY = 'jaque:analyzeAllSaver'
+export type AllStatus = 'running' | 'paused' | 'battery' | null
+export const allStatus = (): AllStatus => (localStorage.getItem(ALL_KEY) as AllStatus) || null
+const setAll = (v: AllStatus) => {
+  if (v) localStorage.setItem(ALL_KEY, v)
+  else localStorage.removeItem(ALL_KEY)
+  set({}) // la interfaz vuelve a leer el estado
+}
+/** Opción «solo con el cargador». */
+export const batterySaver = () => localStorage.getItem(SAVER_KEY) === '1'
+export const setBatterySaver = (on: boolean) => {
+  if (on) localStorage.setItem(SAVER_KEY, '1')
+  else localStorage.removeItem(SAVER_KEY)
+  set({})
+}
+
+type BatteryManager = BatteryInfo & EventTarget
+const battery = (): Promise<BatteryManager | null> =>
+  ((navigator as Navigator & { getBattery?: () => Promise<BatteryManager> }).getBattery?.() ?? Promise.resolve(null)).catch(() => null)
+
+let batteryWatch = false
+async function watchBattery() {
+  if (batteryWatch) return
+  batteryWatch = true
+  const b = await battery()
+  b?.addEventListener('chargingchange', () => {
+    if (b.charging && allStatus() === 'battery') {
+      setAll('running')
+      void runAll()
+    }
+  })
+}
+
+/** Empieza (o reanuda) a analizar todas las partidas, de la más reciente a la más antigua, sin tope. */
+export function analyzeAll() {
+  setAll('running')
+  set({ notice: undefined })
+  void runAll()
+}
+
+/** Pausa «Analizar todas» (la partida a medias se repite al reanudar). */
+export function pauseAll() {
+  setAll('paused')
+  cancelAnalysis()
+}
+
+/** Deja de analizar todas y olvida el estado. */
+export function stopAll() {
+  setAll(null)
+  cancelAnalysis()
+}
+
+/** Al abrir la app: si «Analizar todas» estaba en marcha, sigue donde iba. */
+export function resumeAnalyzeAll() {
+  if (allStatus() === 'running') void runAll()
+  if (allStatus()) void watchBattery()
+}
+
+/** Ids de las partidas por analizar, de la más reciente a la más antigua. */
+async function pendingIds(): Promise<{ ids: string[]; total: number }> {
+  const ids = (await db.games.orderBy('playedAt').reverse().primaryKeys()) as string[]
+  const ok = new Set<string>()
+  await db.reviews.each((r) => {
+    if (r.version === REVIEW_VERSION) ok.add(r.gameId)
+  })
+  return { ids: ids.filter((id) => !ok.has(id)), total: ids.length }
+}
+
+async function runAll() {
+  if (state.running) return // al terminar el lote en marcha se retoma (ver `finally` de runAnalysis)
+  void watchBattery()
+  const settings = await getSetting<AnalysisSettings>('analysis', DEFAULT_ANALYSIS)
+  let { ids, total } = await pendingIds()
+  abort = new AbortController()
+  set({ running: true, mode: 'all', total, done: total - ids.length, partial: 0, error: undefined, notice: undefined })
+  engine ??= createEngine()
+  const eng = engine
+  const times: number[] = []
+  try {
+    const bookEpds = await loadBookEpds()
+    while (allStatus() === 'running') {
+      if (!ids.length) {
+        // ¿Han llegado partidas nuevas mientras tanto?
+        ;({ ids, total } = await pendingIds())
+        set({ total, done: total - ids.length })
+        if (!ids.length) {
+          setAll(null)
+          break
+        }
+      }
+      const pause = shouldPauseForBattery(await battery(), batterySaver())
+      if (pause) {
+        setAll('battery')
+        set({ notice: pause })
+        break
+      }
+      const g = await db.games.get(ids.shift()!)
+      if (!g) continue
+      const t0 = performance.now()
+      set({ current: g.id, partial: 0 })
+      const review = await analyzeGame(g, (fen) => eng.lines(fen, settings.depth, 2), {
+        bookEpds,
+        depth: settings.depth,
+        signal: abort.signal,
+        onProgress: (d, t) => set({ partial: d / t }),
+      })
+      await saveReview(g.id, review)
+      times.push((performance.now() - t0) / 1000)
+      const recent = times.slice(-10)
+      set({ done: state.done + 1, secPerGame: recent.reduce((a, x) => a + x, 0) / recent.length })
+      window.dispatchEvent(new CustomEvent<string>(ANALYZED_EVENT, { detail: g.id }))
+      window.dispatchEvent(new Event(REVIEWS_EVENT))
+    }
+  } catch (e) {
+    if ((e as Error).name !== 'AbortError') {
+      setAll('paused')
+      set({ error: friendlyError(e, { fallback: 'El análisis se detuvo por un error. Vuelve a intentarlo.' }) })
+    }
+    eng.stop()
+  } finally {
+    set({ running: false, mode: undefined, current: undefined, partial: 0 })
+    abort = null
+    window.dispatchEvent(new Event(REVIEWS_EVENT))
+  }
+}
+
 /** Analiza las partidas indicadas (o las pendientes según los ajustes). */
 export async function runAnalysis(ids?: string[]) {
   if (state.running) return
@@ -93,7 +230,7 @@ export async function runAnalysis(ids?: string[]) {
     : await pendingGames(settings.limit)
   if (!games.length) return
   abort = new AbortController()
-  set({ running: true, total: games.length, done: 0, partial: 0, error: undefined })
+  set({ running: true, mode: 'batch', total: games.length, done: 0, partial: 0, error: undefined })
   engine ??= createEngine()
   const eng = engine
   try {
@@ -115,9 +252,11 @@ export async function runAnalysis(ids?: string[]) {
     if ((e as Error).name !== 'AbortError') set({ error: friendlyError(e, { fallback: 'El análisis se detuvo por un error. Vuelve a intentarlo.' }) })
     eng.stop()
   } finally {
-    set({ running: false, current: undefined, partial: 0 })
+    set({ running: false, mode: undefined, current: undefined, partial: 0 })
     abort = null
     window.dispatchEvent(new Event(REVIEWS_EVENT))
+    // «Analizar todas» pedido mientras iba un lote: empieza ahora.
+    if (allStatus() === 'running') void runAll()
   }
 }
 

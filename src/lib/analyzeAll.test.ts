@@ -1,0 +1,29 @@
+import { describe, expect, it } from 'vitest'
+import { estimateSeconds, formatCount, formatDuration, secondsPerGame, shouldPauseForBattery } from './analyzeAll'
+
+describe('Analizar todas', () => {
+  it('estima ~5 s por partida a profundidad 12 y usa lo medido si lo hay', () => {
+    expect(secondsPerGame(12)).toBe(5)
+    expect(estimateSeconds(1450, 12)).toBe(7250)
+    expect(estimateSeconds(10, 12, 8)).toBe(80)
+    expect(estimateSeconds(-3, 12)).toBe(0)
+  })
+  it('formatea la duración en español', () => {
+    expect(formatDuration(30)).toBe('menos de 1 min')
+    expect(formatDuration(12 * 60)).toBe('~12 min')
+    expect(formatDuration(7250)).toBe('~2 h 1 min')
+    expect(formatDuration(7200)).toBe('~2 h')
+  })
+  it('agrupa los miles también con 4 cifras', () => {
+    expect(formatCount(312)).toBe('312')
+    expect(formatCount(1450)).toBe('1 450')
+    expect(formatCount(1234567)).toBe('1 234 567')
+  })
+  it('pausa por batería solo cuando toca', () => {
+    expect(shouldPauseForBattery(null, true)).toBeNull()
+    expect(shouldPauseForBattery({ charging: true, level: 0.05 }, true)).toBeNull()
+    expect(shouldPauseForBattery({ charging: false, level: 0.9 }, true)).toMatch(/no está cargando/)
+    expect(shouldPauseForBattery({ charging: false, level: 0.9 }, false)).toBeNull()
+    expect(shouldPauseForBattery({ charging: false, level: 0.1 }, false)).toMatch(/batería baja \(10 %\)/)
+  })
+})

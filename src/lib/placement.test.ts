@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { answer, isFinished, nextTarget, placementResult, PLACEMENT_QUESTIONS, startPlacement } from './placement'
+import { answer, isFinished, nextTarget, placementReport, placementResult, PLACEMENT_QUESTIONS, startPlacement } from './placement'
 import { findDeviation } from './deviations'
 import { REPERTOIRES } from '../content/repertoireData'
 import { Chess } from 'chess.js'
@@ -15,6 +15,25 @@ describe('prueba de nivel', () => {
     expect(isFinished(up)).toBe(true)
     expect(placementResult(up).rating).toBeGreaterThan(1600)
     expect(placementResult(down).level.id).toBe(1)
+  })
+})
+
+describe('resultado explicado (M-09)', () => {
+  it('da margen, niveles posibles y temas fuertes y flojos', () => {
+    let s = startPlacement()
+    for (let i = 0; i < PLACEMENT_QUESTIONS; i++) {
+      const fork = i % 2 === 0
+      s = answer(s, { id: `p${i}`, rating: nextTarget(s), themes: fork ? ['fork', 'short', 'middlegame'] : ['mateIn2', 'long'] }, fork)
+    }
+    const r = placementReport(s)
+    expect(r.margin).toBeGreaterThanOrEqual(80)
+    expect(r.margin).toBeLessThanOrEqual(300)
+    expect(r.low.id).toBeLessThanOrEqual(r.level.id)
+    expect(r.high.id).toBeGreaterThanOrEqual(r.level.id)
+    expect(r.strong).toEqual(['Ataque doble'])
+    expect(r.weak).toEqual(['Mate en 2'])
+    expect(r.weakIds).toEqual(['mateIn2'])
+    expect(r.solved).toBe(6)
   })
 })
 

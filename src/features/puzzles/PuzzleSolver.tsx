@@ -4,6 +4,7 @@ import Board from '../board/Board'
 import { playUci, uciLineToSan } from '../../lib/chess'
 import { sanToSpanish } from '../../lib/openings'
 import { checkPuzzleMove, puzzleStart, type Puzzle } from '../../lib/puzzles'
+import type { WrongMove } from '../engine/WhyWrong'
 
 /**
  * Resuelve un único puzzle de Lichess y avisa del resultado (sin rating ni repaso: lo decide el padre).
@@ -11,8 +12,11 @@ import { checkPuzzleMove, puzzleStart, type Puzzle } from '../../lib/puzzles'
  */
 type Props = {
   puzzle: Puzzle
-  /** `correct`: la jugada que había que hacer (en español), si se falló. */
-  onDone: (solved: boolean, correct?: string) => void
+  /**
+   * `correct`: la jugada que había que hacer (en español), si se falló; `wrong`: la jugada fallada con la línea
+   * buena, para explicar por qué falla (A-03).
+   */
+  onDone: (solved: boolean, correct?: string, wrong?: WrongMove) => void
   /** El rival ya ha movido: te toca. */
   onReady?: () => void
   /** Al fallar, enseña en el tablero la jugada correcta. */
@@ -63,10 +67,11 @@ function Solver({
       setOver(true)
       const correct = sanToSpanish(uciLineToSan(fen, [puzzle.moves[ply]])[0])
       setAnnounce(`Incorrecto. La jugada era ${correct}.`)
+      const why: WrongMove = { fen, wrong: uci, correct: puzzle.moves.slice(ply) }
       if (revealOnFail) {
         setArrow(puzzle.moves[ply])
-        onDone(false, correct)
-      } else onDone(false)
+        onDone(false, correct, why)
+      } else onDone(false, undefined, why)
       return
     }
     setFen(c.fen())

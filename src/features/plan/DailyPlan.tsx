@@ -7,7 +7,7 @@ import { loadRepertoires, type RepSlot } from '../../content/repertoires'
 import { db, dueCards, getSetting, setSetting } from '../../lib/db'
 import { buildReport, PILLAR_NAMES, type Pillar, type Weakness } from '../../lib/insights'
 import { LEVELS } from '../../lib/levels'
-import { courseOrder, dailyPlan, DEFAULT_PLAN_SETTINGS, type CourseItem, type DailyPlan as Plan, type PlanSettings, type PlanTask } from '../../lib/plan'
+import { courseOrder, dailyPlan, DEFAULT_PLAN_SETTINGS, expressPending, RELIABLE_GAMES, type CourseItem, type DailyPlan as Plan, type PlanSettings, type PlanTask } from '../../lib/plan'
 import { GAMES_EVENT } from '../account/links'
 import { SYNCED_EVENT } from '../account/syncStore'
 import { REVIEWS_EVENT } from '../review/analysisQueue'
@@ -42,13 +42,15 @@ export default function DailyPlan({ nav, onLevelChange }: { nav: PlanNav; onLeve
     weaknesses: Weakness[]
     settings: PlanSettings
     chosen: number | null
+    /** Partidas analizadas en las que se basa el foco (M-02: «orientativo» con pocas). */
+    reviewedGames: number
   } | null>(null)
   const [showSettings, setShowSettings] = useState(false)
   const [version, setVersion] = useState(0)
 
   useEffect(() => {
     const load = async () => {
-      const [{ level, source }, settings, chosen, games, reviews, dp, dop, dm, lessons, repCount, repChoice] = await Promise.all([
+      const [{ level, source }, settings, chosen, games, reviews, dp, dop, dm, dl, lessons, repLines, openingCards, repChoice] = await Promise.all([
         currentLevel(),
         getSetting<PlanSettings>('plan', DEFAULT_PLAN_SETTINGS),
         getSetting<number | null>('level', null),
@@ -57,22 +59,32 @@ export default function DailyPlan({ nav, onLevelChange }: { nav: PlanNav; onLeve
         dueCards('puzzle'),
         dueCards('opening'),
         dueCards('mistake'),
+        dueCards('lesson'),
         db.lessons.toArray(),
-        db.repertoire.count(),
+        db.repertoire.toArray(),
+        db.cards.where('kind').equals('opening').toArray(),
         getSetting<Partial<Record<RepSlot, string>>>('repertoireChoice', {}),
       ])
       const byId = new Map(reviews.map((r) => [r.gameId, r]))
       const reviewed = games.filter((g) => byId.has(g.id)).map((g) => ({ game: g, review: byId.get(g.id)! }))
       const report = buildReport(reviewed)
+      const done = new Set(lessons.filter((l) => l.completedAt).map((l) => l.lessonId))
+      const learned = new Set(openingCards.map((c) => c.ref))
       const input = {
         level: level.id,
         settings: { ...DEFAULT_PLAN_SETTINGS, ...settings, weights: { ...DEFAULT_PLAN_SETTINGS.weights, ...settings.weights } },
         weaknesses: report.weaknesses,
-        due: { puzzle: dp.length, opening: dop.length, mistake: dm.length },
-        done: new Set(lessons.filter((l) => l.completedAt).map((l) => l.lessonId)),
+        due: { puzzle: dp.length, opening: dop.length, mistake: dm.length, lesson: dl.length },
+        done,
         available,
         curriculum,
-        hasRepertoire: repCount > 0,
+        hasRepertoire: repLines.length > 0,
+        unlearnedLines: repLines.filter((l) => !learned.has(l.id)).length,
+        // M-10: quien entra en un nivel 2+ sin haberlo elegido a mano repasa antes la base del anterior.
+        express:
+          source === 'elegido'
+            ? []
+            : expressPending(level.id, done, available).map((id) => ({ id, title: lessonTitle.get(id)! })),
         reviewedGames: reviewed.length,
         importedGames: games.length,
         openingLessons: await openingLessonsFor(repChoice),
@@ -85,6 +97,7 @@ export default function DailyPlan({ nav, onLevelChange }: { nav: PlanNav; onLeve
         weaknesses: report.weaknesses,
         settings: input.settings,
         chosen,
+        reviewedGames: reviewed.length,
       })
     }
     load()
@@ -174,6 +187,11 @@ export default function DailyPlan({ nav, onLevelChange }: { nav: PlanNav; onLeve
           <div className="min-w-0">
             <p className="font-display text-lg font-bold">Hoy entrenamos: {plan.focus.label.toLowerCase()}</p>
             <p className="text-sm text-gray-300">{plan.focus.detail}</p>
+            {data.reviewedGames < RELIABLE_GAMES && (
+              <p className="mt-1 text-xs font-semibold text-gray-400" data-testid="plan-tentative">
+                Orientativo: sale de {data.reviewedGames} {data.reviewedGames === 1 ? 'partida analizada' : 'partidas analizadas'}. Con {RELIABLE_GAMES} o más será fiable.
+              </p>
+            )}
           </div>
         </div>
       )}

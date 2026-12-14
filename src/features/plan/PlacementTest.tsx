@@ -1,9 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import PuzzleSolver from '../puzzles/PuzzleSolver'
+import WhyWrong, { type WrongMove } from '../engine/WhyWrong'
 import { bandsByDistance, loadBand, PUZZLES_LOAD_ERROR } from '../puzzles/data'
 import Notice from '../../ui/Notice'
 import { setSetting } from '../../lib/db'
-import { answer, isFinished, nextTarget, placementResult, PLACEMENT_QUESTIONS, startPlacement, type PlacementState } from '../../lib/placement'
+import { answer, isFinished, nextTarget, placementReport, placementResult, PLACEMENT_QUESTIONS, startPlacement, type PlacementState } from '../../lib/placement'
+import curriculum from '../../content/curriculum.json'
+import { LESSONS } from '../../content/lessons'
+import { EXPRESS_REVIEW } from '../../lib/plan'
 import { puzzleStart, selectPuzzle, type Puzzle } from '../../lib/puzzles'
 import type { PlacementResult } from './level'
 import { XP } from '../../lib/xp'
@@ -12,6 +16,15 @@ import { award } from '../gamification/store'
 
 /** Respuestas a medias: se puede salir y retomar la prueba donde estaba. */
 const PROGRESS_KEY = 'jaque:placement'
+/** Se viene de la introducción, que ya explicó la prueba: se empieza sin la pantalla previa (M-09). */
+export const PLACEMENT_NOW_KEY = 'jaque:placement-now'
+
+const available = new Set(LESSONS.map((l) => l.id))
+/** Primera lección recomendada: la de tu nivel que trata lo que más fallaste; si no, la primera del nivel. */
+function firstLesson(level: number, weakIds: string[]) {
+  const ofLevel = curriculum.filter((c) => c.level === level && available.has(c.id))
+  return ofLevel.find((c) => c.themes.some((t) => weakIds.includes(t))) ?? ofLevel[0]
+}
 
 function savedProgress(): PlacementState | null {
   const s = readJson<PlacementState>(localStorage, PROGRESS_KEY)
@@ -23,14 +36,18 @@ function savedProgress(): PlacementState | null {
 }
 
 /** Prueba de nivel: 12 puzzles que se adaptan a tus respuestas y estiman tu nivel. */
-export default function PlacementTest({ onFinish }: { onFinish: () => void }) {
+export default function PlacementTest({ onFinish, onLesson }: { onFinish: () => void; onLesson?: (id: string) => void }) {
   const [resume] = useState(savedProgress)
   const [state, setState] = useState<PlacementState>(() => resume ?? startPlacement())
   const [puzzle, setPuzzle] = useState<Puzzle | null>(null)
-  const [feedback, setFeedback] = useState<{ solved: boolean; correct?: string } | null>(null)
+  const [feedback, setFeedback] = useState<{ solved: boolean; correct?: string; wrong?: WrongMove } | null>(null)
   /** El rival ya ha movido: te toca. */
   const [ready, setReady] = useState(false)
-  const [started, setStarted] = useState(false)
+  const [started, setStarted] = useState(() => {
+    const now = sessionStorage.getItem(PLACEMENT_NOW_KEY) === '1'
+    sessionStorage.removeItem(PLACEMENT_NOW_KEY)
+    return now
+  })
   const [loadError, setLoadError] = useState(false)
   const [attempt, setAttempt] = useState(0)
 
@@ -81,7 +98,8 @@ export default function PlacementTest({ onFinish }: { onFinish: () => void }) {
       <div className="max-w-2xl space-y-4">
         <h1 className="page-title">Prueba de nivel</h1>
         <p className="text-lg text-gray-300">
-          {PLACEMENT_QUESTIONS} puzzles que se adaptan a ti. No cuentan para tu rating y puedes dejarla a medias.
+          {PLACEMENT_QUESTIONS} puzzles que se adaptan a ti. Mide tu táctica; el resultado es el punto de partida de tu
+          nivel y de tu rating de puzzles. Puedes dejarla a medias.
         </p>
         <div className="flex flex-wrap gap-2">
           <button className="btn btn-primary min-h-12 px-6 text-base" onClick={() => setStarted(true)}>
@@ -107,19 +125,61 @@ export default function PlacementTest({ onFinish }: { onFinish: () => void }) {
     )
 
   if (finished) {
-    const r = placementResult(state)
-    const ok = state.answers.filter((a) => a.solved).length
+    const r = placementReport(state)
+    const lesson = firstLesson(r.level.id, r.weakIds)
+    const express = EXPRESS_REVIEW[r.level.id]?.length ?? 0
     return (
-      <div className="card animate-pop max-w-xl space-y-3">
+      <div className="card animate-pop max-w-xl space-y-4" data-testid="placement-result">
         <p className="text-gray-400">
-          Has resuelto {ok} de {state.answers.length}
+          Has resuelto {r.solved} de {state.answers.length}
         </p>
-        <h1 className="page-title">Tu nivel: {r.level.name}</h1>
-        <p className="figure text-2xl text-brand">≈ {r.rating}</p>
-        <p className="text-sm text-gray-400">Puedes cambiarlo cuando quieras en los ajustes del plan.</p>
-        <button className="btn btn-primary" onClick={onFinish}>
-          Ver mi plan
-        </button>
+        <div>
+          <h1 className="page-title">Tu nivel: {r.level.name}</h1>
+          <p className="figure text-2xl text-brand">
+            ≈ {r.rating} <span className="text-base font-semibold text-gray-400">± {r.margin}</span>
+          </p>
+          <p className="mt-1 text-sm text-gray-300">
+            {r.low.id === r.high.id
+              ? `Con ${PLACEMENT_QUESTIONS} puzzles el margen es de unos ${r.margin} puntos, y aun así sigues en ${r.level.name}.`
+              : `Estás cerca de una frontera: tu nivel está entre ${r.low.name} y ${r.high.name}. Te ponemos en ${r.level.name}; tus partidas y puzzles lo irán afinando.`}
+          </p>
+        </div>
+        {(r.strong.length > 0 || r.weak.length > 0) && (
+          <div className="grid gap-2 sm:grid-cols-2">
+            {r.strong.length > 0 && (
+              <div className="rounded-[14px] bg-ok/15 p-3 text-sm">
+                <p className="font-bold text-ok">💪 Fuerte en</p>
+                <p className="text-gray-200">{r.strong.join(', ')}</p>
+              </div>
+            )}
+            {r.weak.length > 0 && (
+              <div className="rounded-[14px] bg-coral-soft p-3 text-sm">
+                <p className="font-bold text-coral">🎯 A mejorar</p>
+                <p className="text-gray-200">{r.weak.join(', ')}</p>
+              </div>
+            )}
+          </div>
+        )}
+        <p className="text-xs text-gray-400">
+          La prueba solo mide táctica. Sirve también como punto de partida de tu rating de puzzles. Puedes cambiar el nivel en los
+          ajustes del plan.
+        </p>
+        {express > 0 && (
+          <p className="text-sm text-gray-300">
+            Como empiezas en el nivel {r.level.id}, tu plan incluirá un <span className="font-semibold">repaso exprés</span> de {express}{' '}
+            lecciones clave del nivel {r.level.id - 1}, una al día.
+          </p>
+        )}
+        <div className="flex flex-wrap gap-2">
+          {lesson && onLesson && (
+            <button className="btn btn-primary" onClick={() => onLesson(lesson.id)}>
+              Empezar: {lesson.title}
+            </button>
+          )}
+          <button className={`btn ${lesson && onLesson ? '' : 'btn-primary'}`} onClick={onFinish}>
+            Ver mi plan
+          </button>
+        </div>
       </div>
     )
   }
@@ -142,8 +202,8 @@ export default function PlacementTest({ onFinish }: { onFinish: () => void }) {
           key={puzzle.id}
           puzzle={puzzle}
           onReady={() => setReady(true)}
-          onDone={(solved, correct) => {
-            setFeedback({ solved, correct })
+          onDone={(solved, correct, wrong) => {
+            setFeedback({ solved, correct, wrong })
             // Al acertar pasa solo; al fallar espera para que se vea la jugada correcta.
             if (solved) window.setTimeout(() => next(true), 900)
           }}
@@ -181,6 +241,7 @@ export default function PlacementTest({ onFinish }: { onFinish: () => void }) {
             {feedback.solved ? '¡Correcto!' : `No es la jugada. Era ${feedback.correct}.`}
           </p>
         )}
+        {feedback && !feedback.solved && <WhyWrong move={feedback.wrong ?? null} />}
         <div className="flex flex-wrap gap-2">
           {feedback && !feedback.solved && (
             <button className="btn btn-primary" onClick={() => next(false)}>

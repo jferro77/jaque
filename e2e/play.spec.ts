@@ -91,6 +91,9 @@ test('una lección del nivel 1 se completa entera', async ({ page }) => {
   await page.getByRole('button', { name: 'Terminar' }).click()
   await expect(page.getByText('¡Lección completada!')).toBeVisible()
   await expect(objectives).toHaveCount(LESSON.objectives.length)
-  for (const li of await objectives.all()) await expect(li).toHaveAttribute('data-state', 'ok')
+  // Los objetivos con ejercicio salen logrados; uno sin ejercicio en la lección queda neutro («pending»).
+  const practised = new Set((LESSON.steps as { objective?: number }[]).map((s) => s.objective).filter((o) => o !== undefined))
+  for (const [k, li] of (await objectives.all()).entries())
+    await expect(li).toHaveAttribute('data-state', practised.has(k) ? 'ok' : 'pending')
   errors.check()
 })

@@ -31,7 +31,7 @@ export interface PlanInput {
   level: number
   settings: PlanSettings
   weaknesses: Weakness[]
-  due: { puzzle: number; opening: number; mistake: number }
+  due: { puzzle: number; opening: number; mistake: number; lesson?: number }
   /** Lecciones terminadas. */
   done: Set<string>
   /** Lecciones con contenido ya escrito. */
@@ -43,7 +43,30 @@ export interface PlanInput {
   importedGames?: number
   /** Lecciones de aperturas (`APE`) de las opciones de repertorio elegidas, en orden. */
   openingLessons?: { id: string; title: string }[]
+  /** Líneas del repertorio que aún no se han aprendido nunca (sin tarjetas, M-06). */
+  unlearnedLines?: number
+  /** Repaso exprés del nivel anterior (M-10): lecciones clave pendientes, en orden. Vacío si no toca. */
+  express?: { id: string; title: string }[]
 }
+
+/**
+ * Repaso exprés (M-10): lecciones clave del nivel anterior que da por sabidas cada nivel. Se proponen a quien
+ * entra directamente en un nivel 2+ (por la prueba o por sus partidas), una al día, hasta terminarlas.
+ */
+export const EXPRESS_REVIEW: Record<number, string[]> = {
+  2: ['N1-TAC-02', 'N1-TAC-05', 'N1-TAC-08', 'N1-CAL-03', 'N1-FIN-03', 'N1-FIN-06'],
+  3: ['N2-TAC-01', 'N2-TAC-02', 'N2-CAL-01', 'N2-FIN-01', 'N2-EST-04', 'N2-ANA-01'],
+  4: ['N3-TAC-03', 'N3-CAL-01', 'N3-FIN-08', 'N3-FIN-09', 'N3-EST-01', 'N3-ANA-02'],
+  5: ['N4-TAC-03', 'N4-CAL-04', 'N4-FIN-04', 'N4-EST-01', 'N4-EST-09', 'N4-MED-06'],
+}
+
+/** Lecciones del repaso exprés que faltan para `level` (las que existen y no están hechas). */
+export function expressPending(level: number, done: Set<string>, available: Set<string>): string[] {
+  return (EXPRESS_REVIEW[level] ?? []).filter((id) => available.has(id) && !done.has(id))
+}
+
+/** Partidas analizadas a partir de las cuales el plan deja de ser «orientativo» (M-02). */
+export const RELIABLE_GAMES = 20
 
 export interface CourseItem {
   item: CurriculumItem
@@ -51,7 +74,7 @@ export interface CourseItem {
   reason: string
 }
 
-export type TaskKind = 'mistakes' | 'openings' | 'review' | 'lesson' | 'puzzles' | 'analyze' | 'repertoire'
+export type TaskKind = 'mistakes' | 'openings' | 'learnLine' | 'review' | 'lessonReview' | 'lesson' | 'puzzles' | 'analyze' | 'repertoire'
 
 export interface PlanTask {
   kind: TaskKind
@@ -134,8 +157,22 @@ export function dailyPlan(input: PlanInput): DailyPlan {
     const n = Math.min(input.due.opening, Math.max(3, Math.round(M * 0.6)))
     take({ kind: 'openings', title: `Repasa ${n} jugadas de tu repertorio`, reason: 'Toca repasarlas para no olvidarlas.', minutes: Math.ceil(n / 3), count: n })
   }
+  const dl = input.due.lesson ?? 0
+  if (dl > 0) {
+    const n = Math.min(dl, Math.max(2, Math.round(M * 0.3)))
+    take({
+      kind: 'lessonReview',
+      title: n === 1 ? 'Repasa 1 ejercicio de tus lecciones' : `Repasa ${n} ejercicios de tus lecciones`,
+      reason: 'Lo que aprendiste vuelve justo antes de olvidarlo.',
+      minutes: Math.max(1, Math.ceil(n / 2)),
+      count: n,
+    })
+  }
   if (!input.hasRepertoire) {
     take({ kind: 'repertoire', title: 'Elige tu repertorio de aperturas', reason: 'Opciones sanas para tu nivel.', minutes: 2 })
+  } else if (!input.due.opening && (input.unlearnedLines ?? 0) > 0) {
+    const n = input.unlearnedLines!
+    take({ kind: 'learnLine', title: 'Aprende 1 línea nueva de tu repertorio', reason: `Te ${n === 1 ? 'queda 1 línea' : `quedan ${n} líneas`} por aprender.`, minutes: 2 })
   }
   // La lección del día acompaña al foco: primero una de sus temas, luego una de su pilar.
   const ordered = courseOrder(input, Infinity)
@@ -165,6 +202,19 @@ export function dailyPlan(input: PlanInput): DailyPlan {
         lessonId: next.item.id,
       })
     }
+  }
+  // Repaso exprés del nivel anterior (M-10): una lección clave al día mientras falten.
+  const ex = (input.express ?? []).find((l) => !input.done.has(l.id) && l.id !== next?.item.id)
+  if (ex && left >= 3) {
+    const total = EXPRESS_REVIEW[input.level]?.length ?? 0
+    const k = total - (input.express ?? []).filter((l) => !input.done.has(l.id)).length + 1
+    take({
+      kind: 'lesson',
+      title: `Repaso exprés${total ? ` (${k}/${total})` : ''}: ${ex.title}`,
+      reason: `Base del nivel ${input.level - 1} que tu nivel da por sabida.`,
+      minutes: 3,
+      lessonId: ex.id,
+    })
   }
   // Lección de aperturas de tu repertorio, si queda tiempo tras la del curso.
   const ape = (input.openingLessons ?? []).find((l) => !input.done.has(l.id) && input.available.has(l.id))

@@ -15,7 +15,7 @@ import {
 import { authReturnUrl } from '../../lib/native'
 import { celebrate } from '../../ui/celebrate'
 import { loadStrength } from '../plan/level'
-import { pendingGames, REVIEWS_EVENT, runAnalysis } from '../review/analysisQueue'
+import { pendingGames, resumeAnalyzeAll, REVIEWS_EVENT, runAnalysis } from '../review/analysisQueue'
 import { syncNow } from './syncStore'
 
 /**
@@ -32,8 +32,8 @@ export const GAMES_EVENT = 'jaque:games'
 
 const SITE: Record<LinkedAccount['id'], string> = { lichess: 'Lichess', chesscom: 'Chess.com' }
 const RATE_NAMES: Record<string, string> = { rapid: 'Rápidas', classical: 'Clásicas', blitz: 'Blitz', bullet: 'Bullet', daily: 'Diarias', correspondence: 'Correspondencia' }
-/** Partidas recientes que se analizan solas tras importar (el resto, cuando el usuario quiera). */
-export const AUTO_ANALYZE = 5
+/** Partidas recientes que se analizan solas tras importar (E-02: 20, para que plan y nivel tengan datos fiables). */
+export const AUTO_ANALYZE = 20
 
 /** Va a Lichess a autorizar (vuelve con `?lichess=callback`, que procesa Cuenta). */
 export async function startLichessConnect() {
@@ -113,6 +113,8 @@ let started = false
 export function startGamesRefresh() {
   if (started) return
   started = true
+  // «Analizar todas» sigue donde iba si se cerró la app con el análisis en marcha.
+  resumeAnalyzeAll()
   refreshLinkedGames()
   document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && refreshLinkedGames())
   window.addEventListener('online', () => refreshLinkedGames())

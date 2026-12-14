@@ -9,6 +9,7 @@ const VIEWS = [
   '/?v=openings',
   '/?v=lessons',
   '/?v=lessons&id=N1-TAC-01',
+  '/?v=lessonReview',
   '/?v=analysis',
   '/?v=account',
   '/?v=review',

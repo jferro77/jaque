@@ -5,10 +5,10 @@ export type { Card, Grade }
 
 /** Tarjeta de repaso guardada en IndexedDB. */
 export interface SrsCard {
-  /** `puzzle:<id>`, `opening:<lineId>#<ply>` o `mistake:<gameId>#<ply>` */
+  /** `puzzle:<id>`, `opening:<lineId>#<ply>`, `mistake:<gameId>#<ply>` o `lesson:<lessonId>#<paso>` */
   id: string
-  kind: 'puzzle' | 'opening' | 'mistake'
-  /** Referencia al contenido (id de puzzle o de línea). */
+  kind: 'puzzle' | 'opening' | 'mistake' | 'lesson'
+  /** Referencia al contenido (id de puzzle, de línea o de lección). */
   ref: string
   card: Card
   /** Copia de card.due en ms para indexar. */
@@ -48,4 +48,11 @@ export function reviveCard(c: SrsCard): SrsCard {
   card.due = new Date(card.due)
   if (card.last_review) card.last_review = new Date(card.last_review)
   return { ...c, card }
+}
+
+/** Tarjeta de un ejercicio `guess` de lección (M-05). */
+export const lessonCardId = (lessonId: string, step: number) => `lesson:${lessonId}#${step}`
+export function parseLessonCardId(id: string): { lessonId: string; step: number } | null {
+  const m = /^lesson:(.+)#(\d+)$/.exec(id)
+  return m ? { lessonId: m[1], step: Number(m[2]) } : null
 }

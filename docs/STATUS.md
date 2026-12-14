@@ -1109,3 +1109,60 @@ No comprobado en el navegador: el estado ámbar «Por repasar» (ninguna lecció
 - Validación: `--level=3 --strict-rules` con Stockfish: 52/52, A-01 0 · A-04 0. Quedan 2 avisos de motor en guess
   nuevos de plan (MED-04 p.3: Ae3 ≈ Cg3; MED-06 p.3: h3 ≈ a4); el enunciado dice qué pieza o peón mover. Tests
   218/218, lint 0. No revisado en el navegador.
+
+## Auditoría 14-12 · Fase 3: aprendizaje y progresión (2026-12-14)
+Todas las incidencias seguían existiendo, salvo la parte de contenido de M-10 (las referencias a niveles anteriores ya
+las quitaron las sesiones N1, N2 y N4 de la Fase 2; N3 no tenía).
+- **A-03** · `src/lib/whyWrong.ts` (puro, con tests) explica el fallo: la respuesta del rival que lo refuta (mate,
+  pieza sin defensa, ataque doble, material perdido o «el rival queda mejor») y la idea de la buena (mate en N, ataque
+  doble, pieza gratis, coronación, gana material). Sin motor ve mate en una y piezas colgadas; con motor
+  (`features/engine/WhyWrong.tsx`, Stockfish prof. 10, máx. 4 s) da la línea concreta. Sale en puzzles (la idea solo al
+  terminar), prueba de nivel, puzzle del día, ejercicios de lección (solo la refutación: no destapa la solución) y
+  aperturas (si la jugada fuera de repertorio pierde algo). En el navegador: «Tras Dxc4, el rival juega 35. Txd8+ y
+  ataca dos piezas a la vez · La buena era Txd1+…»; en aperturas «Tras e5 pierdes un peón: 2. dxe5 De7 3. Cf3».
+- **M-05** · Tarjetas FSRS `lesson:<id>#<paso>` para cada ejercicio `guess` con su primer intento (fallo → Again,
+  a la primera → Good). Pantalla nueva `?v=lessonReview` (`features/lessons/LessonReview.tsx`, hasta 8 por sesión) y
+  tarea del plan «Repasa N ejercicios de tus lecciones»; cuentan también para los recordatorios.
+- **M-02** · `MIN` en `lib/insights.ts`: ≥3 casos por tema táctico, ≥2 mates, ≥40 jugadas por fase, ≥3 ventajas,
+  ≥5 posiciones perdidas y ≥5 partidas con reloj; por debajo, ni debilidad ni habilidad. Aviso «Orientativo (N
+  partidas)» en el informe y en el foco del plan con menos de 20 analizadas (`RELIABLE_GAMES`).
+- **E-02** · Se analizan solas las 20 más recientes al importar (antes 5).
+- **M-09** · Resultado de la prueba con margen (± RD, 80–300), «entre Club bajo y Club» si cae en una frontera,
+  «Fuerte en / A mejorar» por temas, primera lección recomendada (de tu nivel y de lo que fallaste) y aviso del repaso
+  exprés. Sin la pantalla previa cuando se viene de la introducción. Texto coherente con la siembra del rating.
+- **M-10** · Repaso exprés: `EXPRESS_REVIEW` en `lib/plan.ts` (6 lecciones clave del nivel anterior para los niveles
+  2–5); a quien no eligió el nivel a mano el plan le propone una al día, «Repaso exprés (k/6)», hasta terminarlas.
+- **M-06** · Aperturas: «N por aprender» (líneas sin tarjetas) en vez de «todo al día», etiqueta «Nueva», botón
+  «Aprender la siguiente» y tarea del plan «Aprende 1 línea nueva» cuando no hay repasos.
+- **M-07** · `lib/moveIdea.ts`: idea de cada jugada en el momento de jugarla (desarrolla y controla…, ocupa el centro,
+  prepara el fianchetto, enroca, ataca…; heurística propia sin motor), también al fallar («En tu repertorio se juega
+  d5: ocupa el centro…»), y enlace a la lección del repertorio dentro del entrenador.
+- **M-12** · Puzzle del día en tres franjas por nivel (600–1199 / 1200–1799 / 1800–2399) y retos que empiezan en tu
+  rating − 400 (el de puzzles si es fiable o se sembró; si no, el de partidas + 200; nunca bajo el mínimo del modo).
+- **(a) «Analizar todas»** · En Partidas: diálogo con el tiempo estimado (≈5 s/partida a prof. 12, «en el móvil puede
+  tardar el doble») y el aviso de batería, opción «Solo con el cargador». Analiza de la más reciente a la más antigua
+  sin tope, muestra «312 de 1 450» y el tiempo que queda (medido), se pausa y se reanuda; si se cierra la app en marcha,
+  sigue al volver a abrirla (`jaque:analyzeAll` en localStorage, no se sincroniza). Con batería ≤15 % sin cargar se
+  pausa siempre; con la opción, al desenchufar, y se reanuda solo al enchufar (Battery API).
+- **(b) «Tu mejor partida» y M-17** · `gameMerit` en `lib/highlights.ts`: longitud, volatilidad de la evaluación,
+  rival frente a tu rating, errores con la partida aún abierta y resultado (extra por remontar), y el porqué («34
+  jugadas, remontaste una posición peor contra un 1560»). Mínimo de 20 jugadas propias fuera de teoría
+  (`MIN_OWN_MOVES`) para «Tu mejor partida», «Mejor precisión», «mejor rendimiento», los récords de precisión y
+  partida más limpia del informe y el logro de precisión.
+- e2e: la lección N1-ANA-01 tiene un objetivo sin ejercicio desde la Fase 2 (queda neutro); el test ya lo espera.
+  `?v=lessonReview` en el recorrido de vistas.
+- 243 tests; lint 0; build OK (precache 77 entradas / 1.077 KiB); `npm run e2e` 32/32.
+
+Comprobado en el navegador: prueba de nivel (fallo explicado con motor y resultado nuevo), plan con repaso exprés,
+repaso de lecciones y «Aprende 1 línea», aperturas (por aprender, idea por jugada, fallo explicado, enlace a la
+lección), retos («Empieza en puzzles de 820»), puzzle del día («franja asequible») y «Analizar todas» con 30 partidas
+de prueba (progreso, pausa, reanudar tras recargar, fin) y «Tu mejor partida». Datos de prueba borrados después.
+
+Pendiente:
+- **M-07** contenido: notas escritas a mano por jugada clave (4–6 por línea) en los repertorios; hoy las ideas son
+  automáticas. Requiere un campo nuevo en `src/content/repertoires/` y su validación.
+- **M-11** resto (plan fijo del día con ✓ y celebración): Fase 4.
+- No comprobado: la pausa por batería en un móvil real (la Battery API no existe en Safari ni Firefox: ahí no se
+  pausa sola), la velocidad real del análisis en Android y qué hace el WebView con la app en segundo plano (el análisis
+  sigue mientras la app está abierta en cualquier pantalla; en segundo plano el sistema puede frenarlo y se retoma al
+  volver), y la etiqueta «Orientativo» en pantalla (cubierta por la condición; en la prueba había 30 partidas).

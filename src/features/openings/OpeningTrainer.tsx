@@ -22,6 +22,16 @@ import { gradeFromResult, Rating } from '../../lib/srs'
 import { REPERTOIRES } from '../../content/repertoireData'
 import { openingNameEs } from '../../lib/openingNames'
 import { ecoForLine, loadOpenings } from './openingsData'
+import { moveIdea } from '../../lib/moveIdea'
+import { LESSONS } from '../../content/lessons'
+import WhyWrong, { type WrongMove } from '../engine/WhyWrong'
+
+const lessonTitle = new Map(LESSONS.map((l) => [l.id, l.title]))
+/** Lección del curso sobre la opción de repertorio de la línea (M-07), si existe. */
+function lineLesson(line: RepertoireLine): { id: string; title: string } | undefined {
+  const id = REPERTOIRES.find((r) => r.id === line.repId)?.lessons?.find((x) => lessonTitle.has(x))
+  return id ? { id, title: lessonTitle.get(id)! } : undefined
+}
 
 /** Idea de una línea que viene de un repertorio del curso (la nota de src/content/repertoires/). */
 function lineNote(line: RepertoireLine): string | undefined {
@@ -30,10 +40,11 @@ function lineNote(line: RepertoireLine): string | undefined {
   return o?.lines.find((l) => sanLineToUci(start, l.san.split(' ')).join(' ') === line.uci.join(' '))?.note
 }
 
-type LineWithDue = RepertoireLine & { due: number; total: number }
+/** `learned`: tiene tarjetas (se estudió al menos una vez). Las nuevas salen «por aprender» (M-06). */
+type LineWithDue = RepertoireLine & { due: number; total: number; learned: boolean }
 
 /** Entrenador de aperturas tipo MoveTrainer: aprender una línea y repasarla con FSRS. */
-export default function OpeningTrainer({ onChooseRepertoire }: { onChooseRepertoire?: () => void } = {}) {
+export default function OpeningTrainer({ onChooseRepertoire, onLesson }: { onChooseRepertoire?: () => void; onLesson?: (id: string) => void } = {}) {
   const [lines, setLines] = useState<LineWithDue[]>([])
   const [session, setSession] = useState<{ line: RepertoireLine; learn: boolean } | null>(null)
   /** Libro de aperturas, para el ECO de cada línea de repertorio (las guardadas antes llevan el de la opción). */
@@ -52,6 +63,7 @@ export default function OpeningTrainer({ onChooseRepertoire }: { onChooseReperto
           total: userMoves,
           // Las jugadas nunca estudiadas no cuentan como repaso: se aprenden primero.
           due: mine.filter((c) => c.due <= now).length,
+          learned: mine.length > 0,
         }
       }),
     )
@@ -67,6 +79,7 @@ export default function OpeningTrainer({ onChooseRepertoire }: { onChooseReperto
       <TrainSession
         line={session.line}
         learn={session.learn}
+        onLesson={onLesson}
         onExit={() => {
           setSession(null)
           reload()
@@ -75,6 +88,8 @@ export default function OpeningTrainer({ onChooseRepertoire }: { onChooseReperto
     )
 
   const due = lines.reduce((a, l) => a + l.due, 0)
+  // En el orden en que salen en pantalla (por opción de repertorio).
+  const toLearn = groupLines(lines).flatMap(([, g]) => g).filter((l) => !l.learned)
   return (
     <div className="space-y-5">
       <h1 className="page-title">Aperturas</h1>
@@ -90,11 +105,27 @@ export default function OpeningTrainer({ onChooseRepertoire }: { onChooseReperto
                 <span className="figure block text-2xl leading-none">{lines.length}</span>
                 <span className="text-xs text-white/80">{lines.length === 1 ? 'línea' : 'líneas'}</span>
               </span>
-              <span className={`rounded-[12px] px-3 py-2 ${due > 0 ? 'bg-[#ff7a5c] text-gray-900' : 'bg-[#5be39a] text-gray-900'}`}>
-                <span className="figure block text-2xl leading-none">{due > 0 ? due : '✓'}</span>
-                <span className="text-xs font-semibold">{due > 0 ? (due === 1 ? 'jugada por repasar' : 'jugadas por repasar') : 'todo al día'}</span>
-              </span>
+              {(due > 0 || toLearn.length === 0) && (
+                <span className={`rounded-[12px] px-3 py-2 ${due > 0 ? 'bg-[#ff7a5c] text-gray-900' : 'bg-[#5be39a] text-gray-900'}`}>
+                  <span className="figure block text-2xl leading-none">{due > 0 ? due : '✓'}</span>
+                  <span className="text-xs font-semibold">{due > 0 ? (due === 1 ? 'jugada por repasar' : 'jugadas por repasar') : 'todo al día'}</span>
+                </span>
+              )}
+              {toLearn.length > 0 && (
+                <span className="rounded-[12px] bg-[#ffd25c] px-3 py-2 text-gray-900" data-testid="lines-to-learn">
+                  <span className="figure block text-2xl leading-none">{toLearn.length}</span>
+                  <span className="text-xs font-semibold">por aprender</span>
+                </span>
+              )}
             </div>
+            {due === 0 && toLearn.length > 0 && (
+              <button
+                className="btn min-h-11 rounded-full bg-white px-5 text-base text-[#1d2459] hover:bg-white/90"
+                onClick={() => setSession({ line: toLearn[0], learn: true })}
+              >
+                <Icon name="play" size={16} /> Aprender la siguiente
+              </button>
+            )}
             {due > 0 && (
               <button
                 className="btn min-h-11 rounded-full bg-white px-5 text-base text-[#1d2459] hover:bg-white/90"
@@ -143,6 +174,11 @@ export default function OpeningTrainer({ onChooseRepertoire }: { onChooseReperto
                       <li key={l.id} className="flex gap-3 px-4 py-3">
                         <button onClick={() => setSession({ line: l, learn: false })} aria-label={`Repasar ${l.name}`} className="relative h-fit rounded-[8px]">
                           <MiniBoard fen={endFen(l)} orientation={l.color} size={84} />
+                          {!l.learned && (
+                            <span className="absolute -right-1.5 -top-1.5 rounded-full bg-[#ffd25c] px-1.5 text-[11px] font-black text-gray-900 ring-2 ring-gray-800">
+                              Nueva
+                            </span>
+                          )}
                           {l.due > 0 && (
                             <span className="absolute -right-1.5 -top-1.5 grid h-6 min-w-6 place-items-center rounded-full bg-coral px-1 text-xs font-black text-gray-900 ring-2 ring-gray-800">
                               {l.due}
@@ -161,7 +197,7 @@ export default function OpeningTrainer({ onChooseRepertoire }: { onChooseReperto
                           <button className={`btn ${l.due > 0 ? 'btn-primary' : ''}`} onClick={() => setSession({ line: l, learn: false })}>
                             Repasar{l.due > 0 ? ` (${l.due})` : ''}
                           </button>
-                          <button className="btn" onClick={() => setSession({ line: l, learn: true })}>
+                          <button className={`btn ${!l.learned && !l.due ? 'btn-primary' : ''}`} onClick={() => setSession({ line: l, learn: true })}>
                             Aprender
                           </button>
                           <button
@@ -288,9 +324,14 @@ function AddLine({ onAdded }: { onAdded: () => void }) {
   )
 }
 
-function TrainSession({ line, learn, onExit }: { line: RepertoireLine; learn: boolean; onExit: () => void }) {
+function TrainSession({ line, learn, onExit, onLesson }: { line: RepertoireLine; learn: boolean; onExit: () => void; onLesson?: (id: string) => void }) {
   const [steps] = useState<LineStep[]>(() => lineSteps(line.uci, line.color))
   const [note] = useState(() => lineNote(line))
+  const [lesson] = useState(() => lineLesson(line))
+  /** Idea de la última jugada tuya (M-07): se cuenta en el momento de jugarla. */
+  const [idea, setIdea] = useState<string | null>(null)
+  /** Jugada fuera del repertorio (A-03): si pierde algo, se dice qué. */
+  const [offBook, setOffBook] = useState<WrongMove | null>(null)
   const [ply, setPly] = useState(0)
   const [errors, setErrors] = useState<Set<number>>(new Set())
   const [showAnswer, setShowAnswer] = useState(false)
@@ -339,11 +380,16 @@ function TrainSession({ line, learn, onExit }: { line: RepertoireLine; learn: bo
       times.current[s.ply] = Date.now() - plyStart.current
       setShowAnswer(false)
       setMessage('')
+      setOffBook(null)
+      const why = moveIdea(s.fen, s.uci)
+      setIdea(why ? `${sanToSpanish(s.san)}: ${why}` : null)
       setPly(ply + 1)
     } else {
       setErrors(new Set(errors).add(s.ply))
       setShowAnswer(true)
-      setMessage(`En tu repertorio se juega ${sanToSpanish(s.san)}. Juégala para seguir.`)
+      const why = moveIdea(s.fen, s.uci)
+      setMessage(`En tu repertorio se juega ${sanToSpanish(s.san)}${why ? `: ${why.charAt(0).toLowerCase()}${why.slice(1, -1)}` : ''}. Juégala para seguir.`)
+      setOffBook({ fen: s.fen, wrong: uci })
       setTick((t) => t + 1)
     }
   }
@@ -370,8 +416,20 @@ function TrainSession({ line, learn, onExit }: { line: RepertoireLine; learn: bo
           {learn ? 'Modo aprender: juega la jugada de la flecha.' : 'Modo repaso: recuerda tu jugada.'}
         </p>
         <p className="font-mono text-gray-200">{formatLine(steps, ply) || '—'}</p>
+        {learn && !done && current?.byUser && (
+          <p className="text-sm text-gray-300">
+            Juega <span className="font-semibold">{sanToSpanish(current.san)}</span>: {moveIdea(current.fen, current.uci).toLowerCase()}
+          </p>
+        )}
+        {idea && !learn && !message && !done && <p className="rounded-[14px] bg-brand-soft p-3 text-sm text-gray-100" data-testid="move-idea">💡 {idea}</p>}
         {note && (learn || done) && <p className="card text-sm text-gray-200">💡 {note}</p>}
         {message && <p className="text-red-300">{message}</p>}
+        {message && <WhyWrong move={offBook} showIdea={false} />}
+        {lesson && onLesson && (learn || done) && (
+          <button className="btn btn-ghost text-left" onClick={() => onLesson(lesson.id)}>
+            📖 Lección de esta apertura: {lesson.title}
+          </button>
+        )}
         {done && (
           <div className="card">
             <p className="font-semibold text-green-400">¡Línea completada!</p>

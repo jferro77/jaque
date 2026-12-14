@@ -1,13 +1,15 @@
 import { useEffect, useState } from 'react'
-import { dailyPuzzlePick } from '../../lib/dailyPuzzle'
+import { DAILY_TIERS, dailyPuzzlePick, tierForLevel, type DailyTier } from '../../lib/dailyPuzzle'
+import { currentLevel } from '../plan/level'
 import { puzzleStart, solutionText, visibleThemes, type Puzzle } from '../../lib/puzzles'
 import { XP } from '../../lib/xp'
 import PuzzleSolver from '../puzzles/PuzzleSolver'
+import WhyWrong, { type WrongMove } from '../engine/WhyWrong'
 import { loadBand, loadPuzzleIndex, PUZZLES_LOAD_ERROR } from '../puzzles/data'
 import { award, useGamiState } from './store'
 import Notice from '../../ui/Notice'
 
-/** Puzzle del día: el mismo para todos; un intento cuenta para la XP. */
+/** Puzzle del día: el mismo para todos los de tu franja de nivel; un intento cuenta para la XP. */
 export default function DailyPuzzle() {
   const { data: g, error: gamiError, retry: retryGami } = useGamiState()
   const [puzzle, setPuzzle] = useState<Puzzle | null>(null)
@@ -15,13 +17,23 @@ export default function DailyPuzzle() {
   const [result, setResult] = useState<boolean | null>(null)
   const [replay, setReplay] = useState(0)
   const [attempt, setAttempt] = useState(0)
+  /** Jugada fallada (A-03): se explica por qué no funciona. */
+  const [wrong, setWrong] = useState<WrongMove | null>(null)
   const today = g?.today
+  /** M-12: franja según tu nivel. */
+  const [tier, setTier] = useState<DailyTier | null>(null)
+  useEffect(() => {
+    currentLevel().then(
+      (l) => setTier(tierForLevel(l.level.id)),
+      () => setTier('medium'),
+    )
+  }, [])
 
   useEffect(() => {
-    if (!today) return
+    if (!today || !tier) return
     ;(async () => {
       const idx = await loadPuzzleIndex()
-      const pick = dailyPuzzlePick(today, idx.bands)
+      const pick = dailyPuzzlePick(today, idx.bands, tier)
       if (!pick) return setError('No hay puzzles disponibles.')
       const band = await loadBand(pick.file)
       setPuzzle(band[pick.index % band.length])
@@ -29,7 +41,7 @@ export default function DailyPuzzle() {
       console.error('[jaque] Puzzle del día:', e)
       setError(PUZZLES_LOAD_ERROR)
     })
-  }, [today, attempt])
+  }, [today, attempt, tier])
 
   const retry = () => {
     setError('')
@@ -41,7 +53,8 @@ export default function DailyPuzzle() {
   const done = result !== null || !!earlier
   const solved = result ?? (earlier ? earlier.amount >= XP.daily : null)
 
-  async function onDone(ok: boolean) {
+  async function onDone(ok: boolean, _correct?: string, wrong?: WrongMove) {
+    setWrong(ok ? null : (wrong ?? null))
     if (done) return
     setResult(ok)
     await award('daily', ok ? XP.daily : 5, g!.today)
@@ -68,7 +81,7 @@ export default function DailyPuzzle() {
         <div className="card">
           <h1 className="page-title">Puzzle del día</h1>
           <p className="text-sm text-gray-400">
-            {new Date(`${g.today}T12:00`).toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' })} · el mismo para todos. Solo cuenta el
+            {new Date(`${g.today}T12:00`).toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' })} · el mismo para todos los de tu nivel{tier ? ` (franja ${DAILY_TIERS[tier].name.toLowerCase()})` : ''}. Solo cuenta el
             primer intento: {XP.daily} XP si lo resuelves.
           </p>
           {puzzle && <p className="mt-2 font-semibold">Juegan las {puzzleStart(puzzle).userColor === 'white' ? 'blancas' : 'negras'}</p>}
@@ -78,6 +91,7 @@ export default function DailyPuzzle() {
             <p className={solved ? 'text-green-400' : 'text-red-300'}>
               {solved ? '¡Resuelto! Vuelve mañana para el siguiente.' : 'Hoy no salió. Mañana hay otro.'}
             </p>
+            {wrong && <div className="mt-2"><WhyWrong move={wrong} /></div>}
             <p className="mt-1 text-sm text-gray-300">
               Solución: <span className="font-mono">{solutionText(puzzle)}</span>
             </p>

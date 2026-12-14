@@ -33,7 +33,7 @@
       "type": "quiz",
       "text": "El rival tiene los dos alfiles y tú dos caballos. ¿Qué te conviene?",
       "options": [
-        "Abrir el centro para que tus caballos encuentren casillas.",
+        "Abrir el centro para que tus caballos encuentren casillas desde las que saltar.",
         "Cerrar la posición y fijar casillas, o cambiar uno de sus alfiles.",
         "Cambiar tus caballos por peones para romper su estructura."
       ],

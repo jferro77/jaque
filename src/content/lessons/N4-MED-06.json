@@ -43,7 +43,7 @@
       "type": "quiz",
       "text": "Antes de cambiar la última pieza y pasar a un final de peones, ¿qué debes hacer?",
       "options": [
-        "Contar los peones de cada bando y comprobar quién tiene más.",
+        "Contar los peones de cada bando y comprobar quién tiene más al final.",
         "Calcularlo hasta el final: en un final de peones no hay arreglo.",
         "Nada: los finales de peones casi siempre acaban en tablas."
       ],

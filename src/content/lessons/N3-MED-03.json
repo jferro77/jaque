@@ -31,7 +31,7 @@
       "text": "Posición final: el blanco tiene una pieza más y le toca mover. ¿Por qué abandonó?",
       "options": [
         "Porque recibe mate en una y no hay forma de evitarlo.",
-        "Porque iba a perder la dama por una clavada en la columna e.",
+        "Porque iba a perder la dama por una clavada en la columna e que no se podía romper.",
         "Zugzwang: casi cualquier jugada pierde material o deja entrar las torres."
       ],
       "answer": 2,

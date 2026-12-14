@@ -56,7 +56,7 @@
       "text": "Rey blanco en e1, rey negro en e7, le toca mover a las blancas. ¿Quién tiene la oposición?",
       "options": [
         "Las blancas, porque son las que tienen el turno.",
-        "Nadie: con cinco casillas en medio aún no cuenta.",
+        "Nadie: con cinco casillas en medio, la oposición todavía no cuenta.",
         "Las negras: cinco casillas (impar) y mueven las blancas."
       ],
       "answer": 2,

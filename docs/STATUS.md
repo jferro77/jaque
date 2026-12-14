@@ -1444,3 +1444,9 @@ Las mediciones de rendimiento de la app (`jaque:perf`) se quedan con las de la p
 - JQ-002: distractores reescritos en 126 quiz de N5, N1 y N2; la correcta ya no es la opción más larga en N5 (0 %),
   N1 (2 %) ni N2 (1 %). Total 190 → 64 de 473 (quedan N3 y N4).
 - JQ-003 cerrada: notas por jugada en los 14 repertorios N4–N5 (194). 323 tests, lint 0, build ✅. Siguiente: 3e.
+
+## Transformación integral · Fase 3e: contenido (2026-12-15)
+- JQ-002 cerrada: distractores reescritos en 62 quiz de N3 y N4; la correcta es la opción más larga en 2 de 473 quiz
+  (0,4 %; ambos de una palabra). La regla A-01 del validador pasa a «nunca estrictamente la más larga».
+- Fase 3 (contenido) terminada. 324 tests, lint 0, build ✅. Siguiente: Fase 4 (análisis).
+

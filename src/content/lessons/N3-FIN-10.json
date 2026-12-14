@@ -43,7 +43,7 @@
       "text": "Capablanca, en su famosa partida contra Tartakower (Nueva York, 1924), entregó peones para meter la torre en la séptima y activar el rey. ¿Qué principio ilustra?",
       "options": [
         "En los finales de torres, la actividad vale a menudo más que un peón.",
-        "Que conviene cambiar torres en cuanto se tiene más espacio.",
+        "Que conviene cambiar las torres en cuanto se tiene más espacio en el tablero.",
         "Que el rey debe quedarse en la primera fila hasta el final."
       ],
       "answer": 0,
@@ -57,7 +57,7 @@
       "options": [
         "En la séptima fila, atacando peones e ignorando el pasado.",
         "Detrás del peón: cuanto más avance, más espacio tiene tu torre.",
-        "Justo delante del peón, para frenarlo en su camino."
+        "Justo delante del peón, para frenarlo en seco y no dejar que dé ni un paso más."
       ],
       "answer": 1,
       "explanation": "Detrás del pasado rival, tu torre lo frena y a la vez gana actividad a medida que avanza. Delante, la torre se vuelve pasiva y el rey rival puede apoyarse en ella.",
@@ -69,7 +69,7 @@
       "fen": "6k1/R4pp1/7p/8/8/3p3P/1r3PP1/6K1 w - - 0 1",
       "text": "Juegas con blancas. El peón negro de d3 está pasado y su torre lo apoya desde b2. ¿Dónde va tu torre?",
       "options": [
-        "Ta3: ataca el peón de lado y lo gana enseguida.",
+        "Ta3: ataca el peón de lado y lo gana enseguida, antes de que avance.",
         "Td7: detrás del peón, desde donde lo frena sin quedar pasiva.",
         "Rf1: acercas el rey para bloquear el peón en d1."
       ],

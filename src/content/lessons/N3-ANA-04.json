@@ -19,7 +19,7 @@
       "type": "quiz",
       "text": "En tres partidas seguidas te olvidaste de tu jugada 7 en la misma línea. ¿Qué haces?",
       "options": [
-        "Cambiar de apertura por otra con menos teoría que recordar.",
+        "Cambiar de apertura por otra con menos teoría que recordar y que no tenga esa línea.",
         "Nada: con más partidas, la jugada acabará saliendo sola.",
         "Repasarla en el entrenador hasta que salga sola y entender su idea."
       ],

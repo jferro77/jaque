@@ -45,7 +45,7 @@
       "type": "quiz",
       "text": "Calculas un ataque y la variante gana si el rival recaptura con la torre. ¿Qué debes comprobar?",
       "options": [
-        "Si la torre queda bien colocada tras recapturar.",
+        "Si la torre queda bien colocada tras recapturar en esa casilla.",
         "Qué pasa si recaptura con otra pieza o contraataca.",
         "Nada más: si gana en la rama principal, ya está."
       ],
@@ -59,7 +59,7 @@
       "text": "¿Cuál de estas defensas suele olvidarse al calcular?",
       "options": [
         "Devolver el material ganado para frenar el ataque.",
-        "Recapturar la pieza que se acaba de capturar.",
+        "Recapturar la pieza que se acaba de capturar en el último cambio.",
         "Mover el rey cuando recibe un jaque directo."
       ],
       "answer": 0,

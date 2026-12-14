@@ -92,7 +92,7 @@
       "options": [
         "No es esencial: los dos alfiles bastan para dar mate.",
         "Hace falta otra pieza pesada para el mate; sin ella el rey escapa.",
-        "Porque defiende a su propio rey del contraataque negro."
+        "Porque defiende a su propio rey del contraataque negro por la columna c."
       ],
       "answer": 1,
       "explanation": "Después de entregar dos alfiles, el atacante necesita refuerzos. Comprueba siempre que la torre llega a tiempo antes de sacrificar.",

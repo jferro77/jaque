@@ -44,7 +44,7 @@
       "options": [
         "Nada: la estructura vuelve a ser simétrica tras los cambios.",
         "Un peón retrasado en c6, en columna semiabierta, fácil de atacar.",
-        "Ha ganado un peón, porque el de c6 no se puede defender."
+        "Ha ganado un peón, porque el de c6 no se puede defender con ninguna pieza negra."
       ],
       "answer": 1,
       "explanation": "El peón de c6 no puede avanzar con facilidad (d5 lo bloquea) y está en la columna c abierta para las torres blancas. Es el objetivo del ataque.",
@@ -55,7 +55,7 @@
       "type": "quiz",
       "text": "¿Qué plan suele buscar el negro contra el ataque de minorías?",
       "options": [
-        "Avanzar también sus peones del flanco de dama para frenarlos.",
+        "Avanzar también sus peones del flanco de dama con …b5 y …a5 para frenar los blancos.",
         "Cambiar todas las piezas para llegar pronto a un final.",
         "Contraatacar en el flanco de rey (…Ce4, …f5) o poner un caballo en c4."
       ],

@@ -34,7 +34,7 @@
       "options": [
         "En todas las jugadas por igual, para no cometer ningún descuido.",
         "En las críticas: tácticas, cambios de estructura o paso a un final.",
-        "En las recapturas, porque un cambio mal hecho no tiene arreglo."
+        "En las recapturas, porque un cambio mal hecho ya no tiene arreglo después."
       ],
       "answer": 1,
       "objective": 2,

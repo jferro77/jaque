@@ -44,7 +44,7 @@
       "text": "¿Por qué conviene calcular primero las jugadas forzantes?",
       "options": [
         "Porque el rival tiene pocas respuestas y el árbol queda pequeño.",
-        "Porque son siempre las mejores jugadas de la posición.",
+        "Porque son siempre las mejores jugadas de la posición, sea cual sea.",
         "Porque con jugadas tranquilas no se puede ganar nunca."
       ],
       "answer": 0,

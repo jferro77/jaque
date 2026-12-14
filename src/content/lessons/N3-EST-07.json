@@ -48,7 +48,7 @@
       "options": [
         "Los peones avanzados pueden volverse objetivos si no se apoyan.",
         "Que las piezas propias se estorban detrás de los peones.",
-        "Que el rey propio queda ahogado detrás de tantos peones."
+        "Que el rey propio queda ahogado detrás de tantos peones y sin casillas para moverse."
       ],
       "answer": 0,
       "explanation": "Cuanto más lejos está un peón, más difícil es defenderlo. Una ventaja de espacio mal sostenida se transforma en debilidades.",
@@ -61,7 +61,7 @@
       "text": "Juegas con blancas y tienes más espacio, sobre todo en el flanco de dama. ¿Qué plan lo aprovecha?",
       "options": [
         "g4 y h4: ganar también espacio en el flanco de rey.",
-        "Ag5 y Axf6: cambiar piezas para simplificar el juego.",
+        "Ag5 y Axf6: cambiar piezas para simplificar el juego y quitarle defensores.",
         "Ce1 y c4–c5: abrir el flanco hacia el que apunta tu cadena."
       ],
       "answer": 2,

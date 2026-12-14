@@ -39,7 +39,7 @@
       "text": "Juegas contra el aislado. ¿Qué plan general te conviene?",
       "options": [
         "Abrir tu propio enroque con …g5 para atacar al rey blanco.",
-        "Dejar que el peón avance a d5 para ganarlo más adelante.",
+        "Dejar que el peón avance a d5 para ganarlo más adelante con las piezas.",
         "Bloquear en d5 con un caballo, cambiar piezas e ir al final."
       ],
       "answer": 2,

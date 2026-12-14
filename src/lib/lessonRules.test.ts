@@ -10,12 +10,17 @@ const explain: LessonStep = { type: 'explain', fen: FEN, text: 'x' }
 const lesson = (level: Lesson['level'], steps: LessonStep[]) => ({ level, steps })
 
 describe('lessonRules', () => {
-  it('A-01: avisa si la correcta es más de 1,3× la siguiente', () => {
-    expect(quizLengthWarnings(lesson(1, [quiz(['aaaaaaaaaaaaaa', 'aaaaaaaaaa', 'aaa'])]))).toHaveLength(1)
-    expect(quizLengthWarnings(lesson(1, [quiz(['aaaaaaaaaaaaa', 'aaaaaaaaaa', 'aaa'])]))).toEqual([])
+  it('A-01: avisa si la correcta es estrictamente la más larga', () => {
+    expect(quizLengthWarnings(lesson(1, [quiz(['aaaaaaaaaaaaaa', 'aaaaaaaaaaaaa', 'aaa'])]))).toHaveLength(1)
+    // Empate con un distractor: no delata.
+    expect(quizLengthWarnings(lesson(1, [quiz(['aaaaaaaaaaaaaa', 'aaaaaaaaaaaaaa', 'aaa'])]))).toEqual([])
     // La correcta más corta nunca avisa.
-    expect(quizLengthWarnings(lesson(1, [quiz(['a', 'aaaaaaaaaa'], 0)]))).toEqual([])
-    expect(quizLengthWarnings(lesson(1, [explain, quiz(['bb', 'aaaaaaaaaa'], 1)]))[0]).toMatch(/^paso 2:/)
+    expect(quizLengthWarnings(lesson(1, [quiz(['a', 'aaaaaaaaaaaaaa'], 0)]))).toEqual([])
+    expect(quizLengthWarnings(lesson(1, [explain, quiz(['bb', 'aaaaaaaaaaaaaa'], 1)]))[0]).toMatch(/^paso 2:/)
+  })
+
+  it('A-01: no avisa si todas las opciones son cortas (de una palabra)', () => {
+    expect(quizLengthWarnings(lesson(1, [quiz(['La torre', 'El caballo', 'El alfil'], 1)]))).toEqual([])
   })
 
   it('A-01: cuenta los quiz donde la correcta es la más larga', () => {

@@ -27,7 +27,7 @@
         "2…d5: tras exd5 Dxd5, c3 quita esa casilla al caballo",
         "2…e5, cerrando el centro antes de que llegue d4",
         "2…f5, atacando e4 con un peón lateral",
-        "2…Cc6, preparando …Cxe4 si se descuida"
+        "2…Cc6, preparando …Cxe4 en cuanto el blanco descuide el peón"
       ],
       "answer": 0,
       "objective": 0,

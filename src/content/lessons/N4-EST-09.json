@@ -40,7 +40,7 @@
       "options": [
         "Atar la torre negra a b5 y crear otra debilidad en el flanco de rey.",
         "Atacar b5 una y otra vez con la torre hasta que caiga.",
-        "Cambiar las torres y llevar la partida a un final de peones."
+        "Cambiar las torres y llevar la partida a un final de peones sin calcularlo."
       ],
       "answer": 0,
       "objective": 1,

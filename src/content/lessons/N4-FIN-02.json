@@ -56,7 +56,7 @@
       "type": "quiz",
       "text": "Peón y alfiles del mismo color. ¿Qué es lo que salva a menudo al defensor?",
       "options": [
-        "Que su alfil llegue a tiempo a la diagonal más larga.",
+        "Que su alfil llegue a tiempo a la diagonal más larga para frenar el peón.",
         "Que su alfil sea de casillas claras, como el peón.",
         "Que su rey llegue delante del peón, donde el alfil no lo ataque."
       ],

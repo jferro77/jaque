@@ -34,7 +34,7 @@
       "fen": "7k/8/8/7P/8/4B3/8/6K1 w - - 0 1",
       "text": "Mismo final pero con el alfil blanco de casillas OSCURAS. ¿Qué cambia?",
       "options": [
-        "Nada: el rey negro sigue en la esquina y es tablas igual.",
+        "Nada: el rey negro sigue en la esquina de h8 y la posición es tablas igual.",
         "Gana el negro, porque el peón de h acaba cayendo solo.",
         "El alfil controla h8 y echa al rey: normalmente gana el blanco."
       ],

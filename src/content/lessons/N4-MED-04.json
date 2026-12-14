@@ -49,7 +49,7 @@
       "options": [
         "Sostiene el caballo de e5 y da espacio a las piezas.",
         "Ninguno: el ataque se haría igual sin ese peón.",
-        "Es el peón que avanzará a d5 para dar el mate."
+        "Es el peón que avanzará a d5 para abrir paso y dar el mate."
       ],
       "answer": 0,
       "objective": 0,

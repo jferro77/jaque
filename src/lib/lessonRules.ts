@@ -5,8 +5,13 @@ import type { Lesson, QuizStep } from '../content/schema.ts'
  * (scripts/validate-content.ts) los convierte en errores con `--strict-rules` o `--strict`.
  */
 
-/** A-01: la correcta no puede ser más de este factor más larga que la opción más larga de las demás. */
-export const QUIZ_LENGTH_RATIO = 1.3
+/**
+ * A-01: la correcta no puede ser más de este factor más larga que la opción más larga de las demás.
+ * Desde la Fase 3e es 1: la correcta nunca puede ser estrictamente la más larga (era 1,3×).
+ */
+export const QUIZ_LENGTH_RATIO = 1
+/** A-01: si todas las opciones caben en este número de caracteres (una palabra: «Torre», «El caballo»), la longitud no delata nada. */
+export const QUIZ_SHORT_OPTION = 12
 /** A-04: niveles con mínimo de práctica por lección. */
 export const PRACTICE_MIN_LEVEL = 3
 /** A-04: ejercicios de tablero (`guess`) que bastan por sí solos. */
@@ -21,17 +26,18 @@ export const isPositionQuiz = (q: QuizStep) => typeof q.fen === 'string' && q.fe
 
 /**
  * A-01: avisa de los quiz cuya respuesta correcta se delata por su longitud
- * (más de `ratio` veces la siguiente opción más larga).
+ * (más de `ratio` veces la siguiente opción más larga), salvo si todas las opciones son cortas.
  */
 export function quizLengthWarnings(lesson: Pick<Lesson, 'steps'>, ratio = QUIZ_LENGTH_RATIO): string[] {
   const out: string[] = []
   for (const [i, s] of lesson.steps.entries()) {
     if (s.type !== 'quiz' || s.options.length < 2) continue
+    if (s.options.every((o) => o.length <= QUIZ_SHORT_OPTION)) continue
     const right = s.options[s.answer]?.length ?? 0
     const longestWrong = Math.max(...s.options.filter((_, k) => k !== s.answer).map((o) => o.length))
     if (right > ratio * longestWrong)
       out.push(
-        `paso ${i + 1}: la opción correcta (${right} caracteres) es más de ${ratio}× la siguiente (${longestWrong}); ` +
+        `paso ${i + 1}: la opción correcta (${right} caracteres) es más larga que todas las demás (${longestWrong}); ` +
           'alarga los distractores o acorta la correcta',
       )
   }

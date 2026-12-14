@@ -90,3 +90,15 @@ No ejecutado: `npm run e2e`. No visto en la app: los ejercicios nuevos ni las no
 | Correcta = opción más larga (JQ-002) | N1 2 %, N2 1 %, N3 27 %, N4 30 %, N5 0 % (total 64/473, 14 %) |
 
 No ejecutado: `npm run e2e`. No visto en la app: quiz con los distractores nuevos ni notas N4–N5 (mismos componentes).
+
+## 2026-12-15 · Fase 3e
+| Prueba | Resultado |
+|---|---|
+| `npm test` (Vitest) | ✅ 44 ficheros, 324 tests |
+| `npm run lint` (oxlint) | ✅ 0 avisos |
+| `npm run build` | ✅ |
+| `npm run validate:content` (todo, Stockfish) | ✅ 242/242 (los mismos 4 avisos de motor de 3c–3d en lecciones no tocadas), traducción 1/1, repertorios 30/30 |
+| `validate-content --no-engine --strict-rules` con la A-01 nueva | ✅ 242/242, 0 avisos A-01 |
+| Correcta = opción más larga (JQ-002) | N1 2 %, N2 1 %, N3 0 %, N4 0 %, N5 0 % (total 2/473, 0,4 %) |
+
+No ejecutado: `npm run e2e`. No visto en la app: quiz con los distractores nuevos (mismo componente).

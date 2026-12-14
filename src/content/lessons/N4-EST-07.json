@@ -50,7 +50,7 @@
       "text": "En el Stonewall (peones negros c6, d5, e6, f5), ¿qué casilla queda débil?",
       "options": [
         "e5: ningún peón negro la controla; es ideal para un caballo.",
-        "e4: el blanco puede ocuparla con un caballo desde d2.",
+        "e4: el blanco puede ocuparla con un caballo desde d2 sin que lo echen.",
         "c5: la casilla que deja libre el peón de c6."
       ],
       "answer": 0,

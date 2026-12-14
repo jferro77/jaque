@@ -59,7 +59,7 @@
       "options": [
         "a4, que impide …b5 antes de que se juegue",
         "g4, atacando ya en el otro flanco",
-        "Ad3, reforzando el peón de e4"
+        "Ad3, reforzando el peón de e4 antes de que lo ataquen"
       ],
       "answer": 0,
       "objective": 2,

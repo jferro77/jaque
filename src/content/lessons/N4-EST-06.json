@@ -51,7 +51,7 @@
       "orientation": "black",
       "options": [
         "Libera su juego y cambia el peón de e4: el centro pasa a ser suyo.",
-        "Porque gana el peón de e4, que ya no puede defender nadie.",
+        "Porque gana el peón de e4, que ya no puede defender ninguna pieza blanca.",
         "Porque impide que el blanco enroque y lo deja en el centro."
       ],
       "answer": 0,

@@ -64,7 +64,7 @@
       "options": [
         "Que la pieza que se aparta sea un peón, nunca una pieza.",
         "Que la pieza que se aparta amenace algo, para no dar tiempo.",
-        "Que la pieza se aparte a la casilla más lejana posible."
+        "Que la pieza se aparte a la casilla más lejana posible de la línea."
       ],
       "answer": 1,
       "objective": 1,

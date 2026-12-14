@@ -56,7 +56,7 @@
       "options": [
         "Desviar aparta a un defensor; atraer lleva una pieza a una casilla mala.",
         "Son lo mismo con dos nombres: en ambas se sacrifica material.",
-        "La desviación se hace con jaque y la atracción sin jaque."
+        "La desviación se hace siempre con jaque y la atracción, en cambio, sin jaque."
       ],
       "answer": 0,
       "explanation": "Muchas combinaciones mezclan las dos ideas, pero el foco es distinto: en la desviación importa de dónde sale la pieza; en la atracción, a dónde llega.",

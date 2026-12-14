@@ -42,7 +42,7 @@
       "fen": "4q2k/pp4p1/2bp3p/5Q2/5P1P/2B3P1/PPP5/2K5 b - - 0 1",
       "text": "En la posición final de esa variante (dama negra en e1, rey blanco en b1), ¿por qué es mate?",
       "options": [
-        "Porque el alfil de c6 controla a2 y la casilla b1 a la vez.",
+        "Porque el alfil de c6 controla a2 y la casilla b1 a la vez, sin que nada lo tape.",
         "Porque la dama está protegida y el rey no puede capturarla.",
         "Sus peones a2, b2 y c2 le tapan la salida y la dama barre la fila."
       ],

@@ -41,7 +41,7 @@
       "type": "quiz",
       "text": "En la posición de la ruptura, ¿qué pasaría si le tocara mover a las negras?",
       "options": [
-        "Las negras ganarían con su propia ruptura, que funciona igual.",
+        "Las negras ganarían con su propia ruptura en el otro flanco, que funciona igual.",
         "Podrían evitarla con …b6: no siempre hay ruptura si el rival mueve.",
         "Nada: la ruptura funcionaría igual, mueva quien mueva."
       ],
@@ -55,7 +55,7 @@
       "text": "¿Qué condición es clave para que una ruptura de peones funcione?",
       "options": [
         "Que el rey rival esté lejos de la casilla de coronación.",
-        "Tener más peones que el rival en ese flanco.",
+        "Tener más peones que el rival en ese flanco, al menos uno de ventaja.",
         "Que tu rey esté cerca para apoyar a los peones."
       ],
       "answer": 0,

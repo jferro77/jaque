@@ -73,7 +73,7 @@
       "options": [
         "Los peones blancos de g4 y h3 están en casillas claras, a su alcance.",
         "Porque el alfil siempre vale más que el caballo en los finales.",
-        "Porque el caballo blanco está clavado y no puede jugar."
+        "Porque el caballo blanco está clavado contra su rey y no puede moverse más."
       ],
       "answer": 0,
       "objective": 0,

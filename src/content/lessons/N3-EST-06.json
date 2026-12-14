@@ -21,7 +21,7 @@
       "text": "¿Por qué el caballo bloquea mejor que el alfil o la torre?",
       "options": [
         "Porque el caballo vale más que el alfil en los finales.",
-        "Porque desde delante el caballo puede capturar al peón.",
+        "Porque desde delante el caballo puede capturar al peón bloqueado en cuanto quede sin defensa.",
         "Su actividad no depende de líneas: sigue atacando casillas desde ahí."
       ],
       "answer": 2,

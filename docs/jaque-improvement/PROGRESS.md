@@ -103,3 +103,13 @@
   N5, Dos Caballos N1–N3 → Berlinesa, Benoni/Benko N4 → Catalana…).
 - Script de inserción (en el scratchpad, no versionado): notas = objeto JS por repertorio; inserta `"notes"` antes del
   `}` final respetando CRLF/LF y comprueba prefijo de línea, color y ≤ 160 caracteres.
+
+## Fase 3e — Contenido: distractores de quiz N3–N4 y regla A-01 ✅ (2026-12-15)
+- **JQ-002 cerrada**: 62 opciones reescritas con script (mismo método que 3d: literal JSON exacto, sin reformatear) en
+  62 quiz de N3 (29) y N4 (33). En todos se alarga un distractor con un detalle plausible que sigue siendo falso;
+  `answer` y `why` sin cambios (revisados: siguen cuadrando; en N4-EST-09 se alargó la opción 2 y no la 1 para no
+  romper su `why`). Correcta = la más larga: N3 27 % → 0 %, N4 30 % → 0 %; total 64 → 2 de 473 (0,4 %).
+- **A-01 endurecida** (`lib/lessonRules.ts`): `QUIZ_LENGTH_RATIO` 1,3 → 1 (la correcta no puede ser estrictamente la
+  más larga) y exención `QUIZ_SHORT_OPTION = 12` (todas las opciones de una palabra). Con la regla nueva: 0 avisos A-01
+  en las 242 lecciones. Tests de la regla actualizados (+1).
+- Fase 4 no empezada (es de una sesión entera).

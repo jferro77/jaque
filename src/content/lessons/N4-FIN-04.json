@@ -44,7 +44,7 @@
       "text": "Torre y dos peones unidos contra torre, con tu rey cerca de los peones. ¿Cuál es el plan?",
       "options": [
         "Avanzar los peones juntos con el rey y cortar al rival con la torre.",
-        "Dejar los peones quietos y atacar con la torre sola los del rival.",
+        "Dejar los peones quietos y atacar con la torre sola los peones del rival.",
         "Cambiar las torres cuanto antes, aunque no lo hayas calculado."
       ],
       "answer": 0,
@@ -58,7 +58,7 @@
       "options": [
         "Peones unidos en f y g, con el rey defensor delante.",
         "Peones en f y h, con el rey defensor delante de ellos.",
-        "Peones unidos en d y e, con el rey defensor delante."
+        "Peones unidos en d y e, con el rey defensor delante de ellos."
       ],
       "answer": 1,
       "objective": 2,

@@ -45,7 +45,7 @@
       "text": "¿Qué estructura da más opciones de ganar al bando fuerte con alfiles de distinto color?",
       "options": [
         "Dos peones pasados muy separados, por ejemplo en las columnas b y g.",
-        "Dos peones unidos bloqueados en casillas del color del alfil rival.",
+        "Dos peones unidos bloqueados en casillas del color del alfil rival, en el centro.",
         "Dos peones doblados, porque uno protege el avance del otro."
       ],
       "answer": 0,

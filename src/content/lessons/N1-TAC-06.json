@@ -19,6 +19,7 @@
     },
     {
       "type": "guess",
+      "objective": 1,
       "fen": "r1bqkb1r/ppp2ppp/2n1n3/8/3P4/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 1",
       "text": "Juegas con blancas. ¿Qué avance de peón ataca a la vez los dos caballos?",
       "solution": ["d5"],
@@ -34,6 +35,7 @@
     },
     {
       "type": "guess",
+      "objective": 2,
       "fen": "7k/6pp/2P5/2n1n3/8/4K3/2P3PP/8 w - - 0 1",
       "text": "Juegas con blancas. Los dos caballos negros están sueltos y tus peones de c2 y c6 vigilan d3 y d7. ¿Adónde va tu rey para atacarlos a la vez?",
       "solution": ["Kd4"],
@@ -43,6 +45,7 @@
     },
     {
       "type": "quiz",
+      "objective": 0,
       "text": "Un peón blanco está en e4 y quiere atacar dos piezas negras avanzando a e5. ¿En qué casillas deberían estar esas piezas?",
       "options": ["d4 y f4", "d6 y f6", "d5 y f5", "e6 y e7"],
       "answer": 1,

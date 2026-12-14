@@ -20,6 +20,7 @@
     },
     {
       "type": "guess",
+      "objective": 1,
       "fen": "6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1",
       "text": "Juegas con blancas. Aprovecha el pasillo.",
       "solution": ["Ra8#"],
@@ -28,6 +29,7 @@
     },
     {
       "type": "guess",
+      "objective": 1,
       "fen": "2r3k1/5ppp/8/8/8/8/q4PPP/2R3K1 w - - 0 1",
       "text": "Las negras tienen una dama, pero su torre de c8 es la única que protege la octava fila. ¿Puedes eliminarla y dar mate a la vez?",
       "solution": ["Rxc8#"],
@@ -48,14 +50,16 @@
     },
     {
       "type": "quiz",
+      "objective": 2,
       "text": "Tu rey está enrocado en g1 con los peones en f2, g2 y h2. El rival tiene una torre activa. ¿Qué jugada sencilla evita el mate del pasillo?",
-      "options": ["Mover el rey a h1.", "Avanzar el peón de a2.", "h3 (o g3): abrir una salida al rey."],
+      "options": ["Llevar el rey a h1, más lejos del centro.", "Avanzar el peón de a2 para ganar espacio.", "h3 (o g3): abrir una salida al rey."],
       "answer": 2,
       "explanation": "Un peón de h3 da al rey la casilla h2 para escapar. Ir a h1 no cambia nada, y el peón de a2 no afecta al rey.",
       "why": ["En h1 el rey sigue en la primera fila, sin salida.", "Ese peón está lejos: no le da aire al rey.", ""]
     },
     {
       "type": "guess",
+      "objective": 0,
       "fen": "1r4k1/6pp/8/8/8/8/5PPP/6K1 b - - 0 1",
       "orientation": "black",
       "text": "Juegas con negras. Tu rey ya tiene salida en f7, pero el rey blanco no. ¡Castígalo!",

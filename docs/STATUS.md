@@ -1037,3 +1037,15 @@ Avisos actuales (`--no-engine`): N1 A-01 32 · N2 67 · N3 93 · N4 95 · N5 89 
 
 Pendiente: A-01/A-04 (contenido), M-10 y B-07 (contenido, sesiones por nivel) y rellenar `objective` en las lecciones.
 No comprobado en el navegador: el estado ámbar «Por repasar» (ninguna lección usa aún `objective`; cubierto por test).
+
+## Auditoría 14-12 · Fase 2 · N1 (contenido) (2026-12-14)
+- **A-01** · Reescritos los distractores de 32 quiz en 27 lecciones (N1-ANA-01/02/03, APE-01/02/05, CAL-02/04/06,
+  EST-03/04/05/06, FIN-01/02/04/05/06, MED-01/02/04/05/06, TAC-02/04/05/09): errores típicos con la misma forma y
+  largo, y `why` ajustado a cada opción; se acortaron las correctas más largas. N1-APE-02: fuera «6.Cc3» como
+  distractor (es una jugada buena; defiende e4).
+- **M-04** · `objective` en los 137 pasos `guess`/`quiz` de N1. Objetivos sin ejercicio (quedan neutros): N1-ANA-01
+  «importar partidas», N1-FIN-03 obj. 0–1, N1-FIN-06 obj. 1, N1-MED-02 obj. 1, N1-TAC-08 obj. 0.
+- **M-10** · N1 no tiene referencias a niveles anteriores; N1-ANA-03 ya no da por vistas «las lecciones anteriores».
+- Validador `--level=1 --strict-rules` con Stockfish: 41/41, A-01 0 · A-04 0; correcta = la más larga en 28/61 (46 %,
+  antes 66 %). Quedan 2 avisos de motor previos en pasos `guess` (N1-CAL-06 paso 2 …f5 ≈ …Cf6; N1-MED-04 paso 2
+  Cd5 ≈ Tfd1). Tests 218/218, lint 0. No recorrido en el navegador.

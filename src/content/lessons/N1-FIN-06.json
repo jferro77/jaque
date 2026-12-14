@@ -19,6 +19,7 @@
     },
     {
       "type": "guess",
+      "objective": 2,
       "fen": "8/8/4k3/8/4K3/8/4P3/8 w - - 0 1",
       "text": "Los reyes están frente a frente y te toca mover: si mueves el rey, cedes la oposición. Usa el peón para pasar el turno.",
       "solution": ["e3"],
@@ -50,15 +51,17 @@
     },
     {
       "type": "quiz",
+      "objective": 0,
       "fen": "4k3/8/4K3/4P3/8/8/8/8 w - - 0 1",
       "text": "Tu rey está en la sexta fila, delante del peón. ¿Qué jugada mantiene la victoria?",
-      "options": ["Rd6 o Rf6, a un lado del peón", "Rd5", "Rf5"],
+      "options": ["Rd6 o Rf6, a un lado del peón", "Rd5, para dejar sitio al peón", "Rf5, para proteger el peón"],
       "answer": 0,
       "explanation": "Desde d6 o f6 tu rey sigue controlando las casillas por delante del peón y el rey negro no puede bloquearlo. Si retrocedes a la quinta fila, el rey negro se pone delante del peón y la partida será tablas.",
       "why": ["", "Si retrocedes, el rey negro se planta delante del peón y gana la oposición.", "Si retrocedes, el rey negro se planta delante del peón y gana la oposición."]
     },
     {
       "type": "guess",
+      "objective": 0,
       "fen": "4k3/8/4K3/4P3/8/8/8/8 w - - 0 1",
       "text": "Compruébalo: haz la jugada que gana.",
       "solution": ["Kf6"],

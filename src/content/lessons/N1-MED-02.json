@@ -25,6 +25,7 @@
     },
     {
       "type": "guess",
+      "objective": 2,
       "fen": "rn1qkb1r/ppp2ppp/5n2/4p3/2B1P3/5Q2/PPP2PPP/RNB1K2R w KQkq - 2 7",
       "text": "Juegas con blancas. Encuentra la jugada de dama que ataca a la vez los dos puntos flojos.",
       "solution": [
@@ -48,6 +49,7 @@
     },
     {
       "type": "guess",
+      "objective": 2,
       "fen": "rnbqkb1r/pppp1ppp/5n2/4N3/8/8/PPPPQPPP/RNB1KB1R w KQkq - 2 5",
       "text": "Juegas con blancas. Aparta el caballo dando jaque descubierto y atacando a la vez la dama negra.",
       "solution": [
@@ -59,11 +61,12 @@
     },
     {
       "type": "quiz",
+      "objective": 0,
       "text": "En una posición tranquila, ¿qué suele ser un buen objetivo para atacar?",
       "options": [
         "Una pieza rival sin defensa o un rey que no ha enrocado.",
-        "La pieza rival más lejana a tu rey.",
-        "Un peón rival defendido por tres piezas."
+        "La pieza rival más alejada de su rey, porque nadie la ayuda.",
+        "El peón rival más avanzado, aunque lo defiendan tres piezas."
       ],
       "answer": 0,
       "explanation": "Las piezas sueltas caen con ataques dobles, y el rey sin enrocar sufre cuando se abren columnas. Busca primero esos objetivos.",

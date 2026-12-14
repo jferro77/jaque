@@ -19,6 +19,7 @@
     },
     {
       "type": "quiz",
+      "objective": 1,
       "text": "Entregas una torre y a cambio capturas un alfil y un peón. ¿Cómo queda el balance?",
       "options": [
         "Pierdes un punto: das 5 y recibes 4.",
@@ -31,6 +32,7 @@
     },
     {
       "type": "quiz",
+      "objective": 0,
       "text": "¿Cuál de estos cambios te hace ganar material?",
       "options": [
         "Tu dama por una torre y un caballo.",
@@ -44,6 +46,7 @@
     },
     {
       "type": "guess",
+      "objective": 2,
       "fen": "r5k1/2r2ppp/5n2/3N4/8/8/P4PPP/3R2K1 w - - 0 1",
       "text": "Juegas con blancas. Tu caballo de d5 puede capturar dos piezas. ¿Cuál te conviene más?",
       "arrows": ["d5c7", "d5f6"],
@@ -54,6 +57,7 @@
     },
     {
       "type": "guess",
+      "objective": 2,
       "fen": "r3r1k1/ppp2ppp/5n2/1B6/8/2N5/PPP2PPP/3R2K1 w - - 0 1",
       "text": "Tu alfil de b5 ataca la torre de e8. La torre está defendida, pero ¿te conviene capturarla?",
       "arrows": ["b5e8"],

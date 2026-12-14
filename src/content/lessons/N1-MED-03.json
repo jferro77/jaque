@@ -34,6 +34,7 @@
     },
     {
       "type": "guess",
+      "objective": 0,
       "fen": "rn1qkbnr/ppp2p1p/3p2p1/4p3/2B1P1b1/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 0 5",
       "text": "Prueba tú. El caballo de f3 parece clavado, pero el rey negro está en el centro. ¡Golpea en e5!",
       "solution": ["Nxe5"],
@@ -43,6 +44,7 @@
     },
     {
       "type": "guess",
+      "objective": 2,
       "fen": "rn1qkbnr/ppp2p1p/3p2p1/4N3/2B1P3/2N5/PPPP1PPP/R1BbK2R w KQkq - 0 6",
       "text": "Las negras se comieron la dama. Da mate en dos jugadas.",
       "solution": ["Bxf7+", "Ke7", "Nd5#"],
@@ -57,6 +59,7 @@
     },
     {
       "type": "guess",
+      "objective": 1,
       "fen": "rn2kb1r/p3qppp/2p2n2/1p2p1B1/2B1P3/1QN5/PPP2PPP/R3K2R w KQkq - 0 10",
       "text": "Las negras acaban de jugar b5 atacando tu alfil. Abre las líneas hacia el rey entregando un caballo.",
       "solution": ["Nxb5"],
@@ -65,6 +68,7 @@
     },
     {
       "type": "guess",
+      "objective": 2,
       "fen": "r3kb1r/p2nqppp/5n2/1B2p1B1/4P3/1Q6/PPP2PPP/R3K2R w KQkq - 1 12",
       "text": "Sigue el ataque: pon tu rey a salvo y lleva una torre a la columna abierta, todo en una jugada.",
       "solution": ["O-O-O"],
@@ -74,6 +78,7 @@
     },
     {
       "type": "guess",
+      "objective": 2,
       "fen": "4kb1r/p2n1ppp/4q3/4p1B1/4P3/1Q6/PPP2PPP/2KR4 w k - 0 16",
       "text": "Final de la partida de la Ópera. Da mate en dos jugadas con un sacrificio de dama.",
       "solution": ["Qb8+", "Nxb8", "Rd8#"],

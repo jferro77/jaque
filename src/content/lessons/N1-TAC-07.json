@@ -26,6 +26,7 @@
     },
     {
       "type": "guess",
+      "objective": 1,
       "fen": "r3k3/1P6/8/8/8/8/8/4K3 w - - 0 1",
       "text": "Juegas con blancas. Si avanzas a b8, la torre captura tu nueva pieza. ¿Cómo coronas sin perderla?",
       "solution": [
@@ -37,6 +38,7 @@
     },
     {
       "type": "guess",
+      "objective": 0,
       "fen": "4k3/8/8/8/8/8/3p4/K7 b - - 0 1",
       "orientation": "black",
       "text": "Juegas con negras. Tu peón está a un paso de coronar. Hazlo.",
@@ -49,6 +51,7 @@
     },
     {
       "type": "quiz",
+      "objective": 2,
       "fen": "8/5P1k/8/6K1/8/8/8/8 w - - 0 1",
       "text": "Juegas con blancas y vas a coronar en f8. ¿Qué pieza eliges?",
       "options": [

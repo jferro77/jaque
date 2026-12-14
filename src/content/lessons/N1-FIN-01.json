@@ -19,11 +19,12 @@
     },
     {
       "type": "quiz",
+      "objective": 0,
       "text": "¿Cuál es la diferencia entre mate y ahogado?",
       "options": [
-        "El ahogado solo ocurre con peones.",
-        "En el mate el rey está en jaque y no puede escapar; en el ahogado no está en jaque, pero el bando que mueve no tiene ninguna jugada legal.",
-        "No hay diferencia: los dos ganan la partida."
+        "El ahogado solo ocurre en finales de peones; el mate, en cualquier momento.",
+        "Mate: rey en jaque y sin escape. Ahogado: sin jaque, pero sin ninguna jugada legal.",
+        "Ninguna: en los dos casos gana el bando que deja al rey rival sin jugadas."
       ],
       "answer": 1,
       "explanation": "El mate gana la partida; el ahogado es tablas. La única diferencia es si el rey está en jaque, así que fíjate bien.",
@@ -31,6 +32,7 @@
     },
     {
       "type": "quiz",
+      "objective": 1,
       "fen": "8/8/8/8/8/6Q1/2K5/k7 w - - 0 1",
       "text": "Juegas con blancas. ¿Qué jugada provoca ahogado?",
       "options": ["Dg1+", "Da3", "Db3"],
@@ -40,6 +42,7 @@
     },
     {
       "type": "guess",
+      "objective": 2,
       "fen": "8/8/8/8/8/6Q1/2K5/k7 w - - 0 1",
       "text": "Misma posición. Ahora da mate.",
       "solution": ["Qa3#"],
@@ -48,6 +51,7 @@
     },
     {
       "type": "guess",
+      "objective": 2,
       "fen": "7k/5Q2/5K2/8/8/8/8/8 w - - 0 1",
       "text": "Da mate en una. Ojo: si acercas el rey a g6, ¿qué pasa?",
       "solution": ["Qg7#"],

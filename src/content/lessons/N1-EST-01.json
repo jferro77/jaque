@@ -18,6 +18,7 @@
     },
     {
       "type": "guess",
+      "objective": 1,
       "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
       "text": "Primera jugada de la partida. Ocupa el centro con un peón.",
       "solution": ["e4"],
@@ -33,6 +34,7 @@
     },
     {
       "type": "guess",
+      "objective": 1,
       "fen": "r1bqkbnr/pppppppp/2n5/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 1 2",
       "text": "Las negras han respondido con Cc6, sin poner ningún peón en el centro. Aprovéchalo: ocupa el centro con otro peón.",
       "solution": ["d4"],
@@ -42,6 +44,7 @@
     },
     {
       "type": "quiz",
+      "objective": 0,
       "text": "¿Cuál de estas primeras jugadas NO ayuda a controlar el centro?",
       "options": ["h4", "e4", "d4", "Cf3"],
       "answer": 0,

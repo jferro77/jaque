@@ -34,6 +34,7 @@
   },
   {
    "type": "guess",
+   "objective": 2,
    "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R b KQkq - 5 4",
    "solution": [
     "d5",
@@ -71,6 +72,7 @@
   },
   {
    "type": "quiz",
+   "objective": 1,
    "fen": "r1bqkb1r/ppp2ppp/2n5/3np1N1/2B5/8/PPPP1PPP/RNBQK2R w KQkq - 0 6",
    "text": "Con blancas, ¿qué sacrificio te ofrece esta posición?",
    "options": [

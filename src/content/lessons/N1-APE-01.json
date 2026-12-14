@@ -64,6 +64,7 @@
   },
   {
    "type": "quiz",
+   "objective": 1,
    "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R b KQkq - 0 4",
    "text": "¿Para qué sirve 4.c3?",
    "options": [
@@ -78,6 +79,7 @@
   },
   {
    "type": "quiz",
+   "objective": 2,
    "fen": "r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 w - - 2 7",
    "text": "Con negras, en esta posición simétrica, ¿cuál es el plan más sano?",
    "options": [
@@ -93,17 +95,18 @@
   },
   {
    "type": "quiz",
+   "objective": 2,
    "fen": "r1bq1rk1/1pp2ppp/p1np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQR1K1 w - - 0 8",
    "text": "El negro acaba de jugar …a6. ¿Qué amenaza?",
    "options": [
-    "…Ag4 con mate",
-    "Nada",
+    "…Ag4, clavando el caballo de f3 para ganarlo",
+    "Nada: …a6 solo evita que algo vaya a b5",
     "…b5 y …Ca5, para cambiar el alfil de c4",
-    "…Axf2+ ganando un peón"
+    "…Axf2+, ganando un peón con jaque"
    ],
    "answer": 2,
    "explanation": "Con …b5 el alfil tendría que moverse y …Ca5 lo cambiaría. Por eso 8.Ab3 se juega a tiempo.",
-   "why": ["…Ag4 clava el caballo de f3, pero no da mate ni gana nada todavía.", "Las jugadas de peón también preparan algo: ¿qué avance apoya …a6?", "", "Tras …Axf2+ Rxf2 el negro da un alfil por un peón: mal negocio."]
+   "why": ["…Ag4 clava el caballo de f3, pero no lo gana: está defendido y la clavada se puede romper.", "Las jugadas de peón también preparan algo: ¿qué avance apoya …a6?", "", "Tras …Axf2+ Rxf2 el negro da un alfil por un peón: mal negocio."]
   }
  ]
 }

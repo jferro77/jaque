@@ -20,6 +20,7 @@
     },
     {
       "type": "guess",
+      "objective": 1,
       "fen": "r1bqkbnr/pppp1ppp/8/4N3/2BnP3/8/PPPP1PPP/RNBQK2R b KQkq - 0 4",
       "orientation": "black",
       "text": "Las blancas se comieron el peón. Juegas con negras: busca una jugada de la dama que ataque dos cosas a la vez.",
@@ -44,24 +45,26 @@
     },
     {
       "type": "quiz",
+      "objective": 2,
       "fen": "r1b1kbnr/pppp1ppp/8/4N1q1/2BnP3/8/PPPP1PPP/RNBQK2R w KQkq - 1 5",
       "text": "En esta posición, ¿qué jugada blanca tiene en cuenta la amenaza contra g2?",
-      "options": ["Cxf7, atacando dama y torre.", "Enroque corto (O-O): el rey se pone a salvo y la torre protege la fila.", "d3, abriendo el alfil."],
+      "options": ["Cxf7, atacando a la vez la dama y la torre", "O-O, que pone el rey a salvo y defiende g2", "d3, que abre el alfil de c1 y refuerza e4"],
       "answer": 1,
       "explanation": "Con el enroque, g2 queda defendido por el rey y ya no hay mate. Cxf7 pierde, como acabas de ver, y d3 no defiende ni el caballo de e5 ni el peón de g2.",
       "why": ["Atacas dos piezas, pero g2 sigue sin defensa: el rival come primero.", "", "Abre el alfil, pero g2 sigue sin defensa y la dama negra entra igual."]
     },
     {
       "type": "quiz",
+      "objective": 1,
       "text": "Antes de hacer una captura que parece gratis, ¿qué debes preguntarte?",
       "options": [
-        "¿Cuántas capturas llevo en la partida?",
-        "Nada: si es gratis, se captura.",
+        "¿Cuántos puntos de material gano con esta captura?",
+        "¿Puedo hacerla rápido para ahorrar tiempo en el reloj?",
         "¿Cuál es la mejor respuesta de mi rival después de capturar?"
       ],
       "answer": 2,
       "explanation": "Imagina tu jugada y busca la mejor respuesta del rival: jaques, capturas y amenazas que tendrá después. Muchas 'piezas gratis' son anzuelos.",
-      "why": ["Eso no cambia la posición: lo que importa es qué hará el rival.", "Lo «gratis» puede ser un cebo: piensa en la respuesta del rival.", ""]
+      "why": ["Contar lo que ganas no basta: falta ver qué hará el rival después.", "Lo «gratis» puede ser un cebo: piensa en la respuesta del rival antes de jugar.", ""]
     }
   ]
 }

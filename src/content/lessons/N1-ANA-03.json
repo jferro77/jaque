@@ -17,21 +17,23 @@
     },
     {
       "type": "quiz",
+      "objective": 1,
       "text": "Fallas un puzzle de tu mazo personal. ¿Qué pasa?",
       "options": [
-        "Se borra para no molestarte.",
-        "Ya no vuelve a salir nunca.",
-        "Vuelve pronto a tu repaso; cuando lo aciertes, tardará cada vez más en reaparecer."
+        "Se aparca un mes entero para que no te frustres viéndolo una y otra vez.",
+        "Sigue con el calendario que tenía: fallar o acertar no cambia nada.",
+        "Vuelve pronto al repaso; cada vez que lo aciertes, tardará más en volver."
       ],
       "answer": 2,
       "explanation": "Es el repaso espaciado: lo que fallas lo ves enseguida, y lo que dominas, cada vez más de tarde en tarde. Así fijas los patrones con poco tiempo al día.",
-      "why": ["Borrarlo sería quitar justo lo que más necesitas repasar.", "Lo que fallas no desaparece: el repaso está para traerlo de vuelta.", ""]
+      "why": ["Al revés: lo que fallas vuelve pronto, porque es lo que más necesitas repasar.", "El calendario depende de tus respuestas: fallar lo trae de vuelta antes.", ""]
     },
     {
       "type": "guess",
+      "objective": 2,
       "fen": "rnbqk1nr/pppp1ppp/8/2b1p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3",
       "orientation": "black",
-      "text": "Así se ve un puzzle de tus errores. En la partida de las lecciones anteriores, las negras jugaron aquí Cf6 y pudieron recibir mate. ¿Qué debían jugar?",
+      "text": "Así se ve un puzzle de tus errores. En una partida de ejemplo, las negras jugaron aquí Cf6 y pudieron recibir mate. ¿Qué debían jugar?",
       "solution": ["Qe7"],
       "alsoAccept": ["Qf6"],
       "hint": "La dama blanca ataca f7 y e5. Busca una jugada que defienda los dos.",
@@ -40,6 +42,7 @@
     },
     {
       "type": "quiz",
+      "objective": 0,
       "text": "¿Por qué es tan útil practicar con tus propios errores?",
       "options": [
         "No es útil: es mejor hacer solo puzzles al azar.",
@@ -53,7 +56,7 @@
     {
       "type": "explain",
       "fen": "rnbqk1nr/pppp1ppp/8/2b1p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3",
-      "text": "Rutina recomendada: después de cada sesión de partidas, analízalas en 'Partidas', repasa con las dos preguntas de la lección anterior y deja que tus errores entren en el repaso diario. Unos minutos al día bastan."
+      "text": "Rutina recomendada: después de cada sesión de partidas, analízalas en 'Partidas', repasa con dos preguntas (¿regalé algo?, ¿perdí un mate?) y deja que tus errores entren en el repaso diario. Unos minutos al día bastan."
     }
   ]
 }

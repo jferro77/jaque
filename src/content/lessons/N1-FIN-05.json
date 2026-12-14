@@ -19,6 +19,7 @@
     },
     {
       "type": "guess",
+      "objective": 0,
       "fen": "8/8/8/8/P4k2/8/8/7K b - - 0 1",
       "orientation": "black",
       "text": "Juegas con negras y te toca mover. Entra en el cuadrado del peón para alcanzarlo.",
@@ -30,19 +31,21 @@
     },
     {
       "type": "quiz",
+      "objective": 1,
       "fen": "8/8/8/8/P4k2/8/8/7K w - - 0 1",
       "text": "Misma posición, pero ahora mueven las blancas. ¿Qué pasa?",
       "options": [
-        "El peón corona: tras a5, el cuadrado se encoge (a5-d5-d8-a8) y el rey negro ya no puede entrar.",
-        "Tablas: el rey negro llega igual.",
-        "Ganan las negras."
+        "El peón corona: tras a5 el cuadrado se encoge y el rey negro ya no entra.",
+        "Tablas: el rey negro alcanza el peón igual, solo que una jugada después.",
+        "Depende del rey blanco: si se acerca a ayudar, corona; si no, tablas."
       ],
       "answer": 0,
       "explanation": "Si le toca al bando del peón, imagina el cuadrado después de su avance. Con el peón en a5, el cuadrado llega solo hasta la columna d, y el rey de f4 no puede entrar en una jugada.",
-      "why": ["", "Ahora mueven las blancas: el peón avanza primero y el cuadrado cambia.", "Las negras no tienen material para ganar."]
+      "why": ["", "Ahora mueven las blancas: el peón avanza primero y el cuadrado cambia.", "El rey blanco no hace falta: basta con contar el cuadrado del peón."]
     },
     {
       "type": "guess",
+      "objective": 1,
       "fen": "8/8/8/8/P4k2/8/8/7K w - - 0 1",
       "text": "Compruébalo: juegas con blancas. Gana la carrera.",
       "solution": ["a5"],
@@ -51,15 +54,16 @@
     },
     {
       "type": "quiz",
+      "objective": 2,
       "text": "Un peón blanco está en su casilla inicial, b2. ¿Desde dónde cuentas el cuadrado?",
       "options": [
-        "Desde b1.",
+        "Desde b2, como cualquier otro peón: cuentas desde donde está.",
         "Desde b3, porque en su primera jugada puede avanzar dos casillas.",
-        "Desde b2, como cualquier otro peón."
+        "Desde b4, porque en su primera jugada salta hasta allí."
       ],
       "answer": 1,
       "explanation": "Como el peón puede saltar dos casillas en su primera jugada, el cuadrado se dibuja como si ya estuviera en b3 (o en g6 para un peón negro en g7).",
-      "why": ["Cuentas desde donde está el peón, no desde detrás.", "", "Ojo: desde su casilla inicial el peón puede avanzar dos de golpe."]
+      "why": ["Ojo: desde su casilla inicial el peón puede avanzar dos de golpe.", "", "Llegar a b4 ya le cuesta una jugada: el cuadrado se dibuja desde b3."]
     }
   ]
 }

@@ -21,6 +21,7 @@
     },
     {
       "type": "guess",
+      "objective": 1,
       "fen": "6k1/pp3ppp/4p3/3q4/3Q4/5N2/PP3PPP/6K1 w - - 0 1",
       "text": "Juegas con blancas y tienes un caballo de más. Las damas están frente a frente. ¿Qué haces?",
       "solution": [
@@ -32,6 +33,7 @@
     },
     {
       "type": "guess",
+      "objective": 1,
       "fen": "3r2k1/pp3pp1/7p/8/8/5N2/PP3PPP/3R2K1 w - - 0 1",
       "text": "Otra vez un caballo de más. Ahora son las torres las que se miran en la columna d.",
       "solution": [
@@ -42,18 +44,20 @@
     },
     {
       "type": "quiz",
+      "objective": 2,
       "text": "Vas perdiendo por una torre. Tu rival te ofrece cambiar damas. ¿Qué te conviene en general?",
       "options": [
-        "Evitar el cambio: con más piezas en el tablero tienes más opciones de crear complicaciones.",
-        "Da igual.",
-        "Aceptar: cuantas menos piezas, mejor."
+        "Evitar el cambio: con más piezas tienes más opciones de complicar.",
+        "Aceptar: cambiar damas quita peligro a tu rey y te deja respirar.",
+        "Da igual: el cambio de damas no altera la diferencia de material."
       ],
       "answer": 0,
       "explanation": "El que va perdiendo quiere complicar la partida; el que va ganando quiere simplificarla. Por eso, si vas perdiendo, evita los cambios de piezas.",
-      "why": ["", "Cuando vas perdiendo, cada cambio te acerca a un final perdido.", "Con menos piezas, tu desventaja pesa todavía más."]
+      "why": ["", "Con menos piezas, tu desventaja pesa todavía más.", "La diferencia es la misma, pero con menos piezas al rival le cuesta menos aprovecharla."]
     },
     {
       "type": "quiz",
+      "objective": 0,
       "text": "Tienes un alfil de más. ¿Qué cambio te interesa más?",
       "options": [
         "Cambiar tus peones por los suyos hasta que no quede ninguno.",

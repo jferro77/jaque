@@ -18,6 +18,7 @@
     },
     {
       "type": "guess",
+      "objective": 1,
       "fen": "rnbqk2r/pppp1ppp/5n2/2b1p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4",
       "text": "Momento 1. En la partida las blancas jugaron Dxe5+. Pregunta 2: ¿había un mate en 1?",
       "solution": ["Qxf7#"],
@@ -26,6 +27,7 @@
     },
     {
       "type": "guess",
+      "objective": 0,
       "fen": "rnb1k2r/ppppqppp/5n2/2b1Q3/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 1 5",
       "text": "Momento 2. En la partida las blancas tomaron el alfil con Dxc5 y perdieron la dama. Pregunta 1: ¿estaba defendido el alfil? Busca una jugada mejor.",
       "solution": ["Qxe7+"],
@@ -35,6 +37,7 @@
     },
     {
       "type": "guess",
+      "objective": 0,
       "fen": "rnb1k2r/ppppqppp/5n2/2Q5/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 0 5",
       "orientation": "black",
       "text": "Momento 3, desde el lado negro. Las blancas acaban de capturar en c5. Pregunta 1: ¿han regalado algo?",
@@ -44,15 +47,16 @@
     },
     {
       "type": "quiz",
+      "objective": 2,
       "text": "Repasas una partida que perdiste. ¿Qué anotas?",
       "options": [
-        "Nada: si perdí, mejor olvidarla.",
-        "La jugada exacta en la que regalé material o no vi un mate, y qué debía haber visto.",
-        "Solo el resultado."
+        "La apertura que jugó el rival, para estudiarla a fondo antes de la próxima.",
+        "La jugada exacta en la que regalé material o no vi un mate, y qué debía ver.",
+        "Cuánto tiempo me quedaba en el reloj al final y el resultado de la partida."
       ],
       "answer": 1,
       "explanation": "El número de jugada y la idea que se te escapó. Con unas pocas partidas verás que tus errores se repiten, y sabrás qué entrenar.",
-      "why": ["Olvidarla es perder justo la lección que te ha costado la partida.", "", "El resultado no dice qué falló ni cómo evitarlo la próxima vez."]
+      "why": ["A este nivel la apertura rara vez decide: busca el momento exacto del error.", "", "El reloj y el resultado no dicen qué falló ni cómo evitarlo la próxima vez."]
     }
   ]
 }

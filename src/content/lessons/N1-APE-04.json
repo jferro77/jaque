@@ -59,6 +59,7 @@
   },
   {
    "type": "quiz",
+   "objective": 2,
    "fen": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
    "text": "¿Qué pieza negra suele ser la más difícil de activar en esta apertura?",
    "options": [
@@ -74,6 +75,7 @@
   },
   {
    "type": "quiz",
+   "objective": 2,
    "fen": "r1bq1rk1/pppnbppp/4pn2/3p2B1/2PP4/2N1PN2/PP3PPP/R2QKB1R w KQ - 3 7",
    "text": "¿Qué rupturas de peón liberan el juego negro más adelante?",
    "options": [

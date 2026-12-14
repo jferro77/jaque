@@ -18,12 +18,13 @@
     },
     {
       "type": "quiz",
+      "objective": 1,
       "fen": "r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 w - - 2 7",
       "text": "¿Qué piezas blancas tienen que moverse para conectar las torres?",
       "options": [
-        "Los peones de a2 y b2.",
+        "Los peones de a2 y b2, para abrir paso a la torre.",
         "El caballo de b1, el alfil de c1 y la dama.",
-        "Solo el rey."
+        "Solo el rey, que todavía está entre las dos torres."
       ],
       "answer": 1,
       "explanation": "Las tres piezas que quedan en la primera fila entre las torres. Primero salen el caballo y el alfil; luego la dama sube una fila (por ejemplo a e2 o c2).",
@@ -44,15 +45,16 @@
     },
     {
       "type": "quiz",
+      "objective": 2,
       "text": "¿A qué columnas suelen ir las torres después de conectarlas?",
       "options": [
-        "A las columnas centrales (d y e) o a columnas abiertas, sin peones.",
-        "A las columnas a y h, para quedarse en la esquina.",
-        "Las torres no deben moverse hasta el final."
+        "A columnas abiertas (sin peones) o a las centrales, d y e.",
+        "A las columnas a y h, para ayudar a avanzar los peones de la banda.",
+        "Se quedan en a1 y f1: las torres no se mueven hasta el final."
       ],
       "answer": 0,
       "explanation": "Las torres necesitan líneas abiertas. En el centro suelen abrirse antes las columnas, y una torre en una columna abierta presiona hasta la última fila del rival.",
-      "why": ["", "En la esquina la torre casi no ve nada.", "Una torre quieta desperdicia su fuerza."]
+      "why": ["", "En la banda la torre casi no ve nada: necesita líneas abiertas.", "Una torre quieta desperdicia su fuerza."]
     },
     {
       "type": "explain",

@@ -33,18 +33,20 @@
     },
     {
       "type": "quiz",
+      "objective": 1,
       "text": "¿Cuándo se puede capturar al paso?",
       "options": [
-        "Solo con el peón del rey.",
-        "En cualquier momento, si hay un peón rival al lado del tuyo.",
-        "Solo en la jugada inmediatamente siguiente a que el peón rival avance dos casillas y quede al lado del tuyo."
+        "Con cualquier peón, siempre que el rival tenga un peón justo a su lado.",
+        "Durante las dos jugadas siguientes al avance doble del peón rival.",
+        "Solo justo después de que el peón rival avance dos casillas y quede al lado del tuyo."
       ],
       "answer": 2,
       "explanation": "Es ahora o nunca: si haces otra jugada, pierdes el derecho. Y solo vale contra un peón que acaba de avanzar dos casillas desde su posición inicial.",
-      "why": ["Cualquier peón puede capturar al paso.", "La captura al paso tiene un plazo muy corto.", ""]
+      "why": ["Estar al lado no basta: el peón rival tiene que acabar de avanzar dos casillas.", "Es ahora o nunca: el derecho dura una sola jugada.", ""]
     },
     {
       "type": "guess",
+      "objective": 2,
       "fen": "8/8/8/3pP3/8/8/k7/6K1 w - d6 0 1",
       "text": "Juegas con blancas. El peón negro acaba de avanzar dos casillas para escapar. ¿Lo dejas ir?",
       "solution": ["exd6"],
@@ -54,6 +56,7 @@
     },
     {
       "type": "guess",
+      "objective": 0,
       "fen": "4k3/8/8/8/3Pp3/8/8/7K b - d3 0 1",
       "orientation": "black",
       "text": "Juegas con negras. El peón blanco acaba de pasar de d2 a d4. Aprovecha la regla.",
@@ -63,9 +66,10 @@
     },
     {
       "type": "quiz",
+      "objective": 1,
       "fen": "8/8/8/3pP3/8/8/k7/6K1 w - - 0 2",
       "text": "En esta posición el peón negro llegó a d5 hace varias jugadas. ¿Puedes capturar al paso?",
-      "options": ["Sí, con exd6.", "No: el derecho solo dura una jugada."],
+      "options": ["Sí, con exd6: el peón sigue al lado del tuyo.", "No: el derecho solo dura una jugada."],
       "answer": 1,
       "explanation": "La captura al paso solo se puede hacer justo en la jugada siguiente. Si la dejas pasar, ya no se puede.",
       "why": ["La captura al paso solo vale justo después del avance doble.", ""]

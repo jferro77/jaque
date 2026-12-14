@@ -20,6 +20,7 @@
     },
     {
       "type": "guess",
+      "objective": 2,
       "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR b KQkq - 3 3",
       "orientation": "black",
       "text": "Juegas con negras. Para el mate en f7 con una jugada que además desarrolle una pieza.",
@@ -31,6 +32,7 @@
     },
     {
       "type": "guess",
+      "objective": 1,
       "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3",
       "orientation": "black",
       "text": "Otra vez Dxf7 mate en el aire, ahora con la dama en h5. ¿Cómo te defiendes?",
@@ -43,6 +45,7 @@
     },
     {
       "type": "guess",
+      "objective": 1,
       "fen": "r4rk1/ppp2ppp/3b4/4q3/8/8/PPPN1PPP/R1BQ1RK1 w - - 0 1",
       "text": "Juegas con blancas. La dama negra y el alfil de d6 apuntan a h2: amenazan Dxh2 mate. Para la amenaza con una jugada que también ataque.",
       "arrows": ["e5h2", "d6h2"],
@@ -54,12 +57,13 @@
     },
     {
       "type": "quiz",
+      "objective": 0,
       "fen": "6k1/5ppp/8/8/8/8/5PPP/2r3K1 w - - 0 1",
       "text": "Las negras ya están dando jaque en tu primera fila. ¿Por qué es mate?",
       "options": [
-        "No es mate: el rey puede ir a h1.",
-        "No es mate: el peón de f2 puede capturar la torre.",
-        "Porque el rey blanco no tiene casillas: sus peones le tapan la salida y nada puede tapar ni capturar la torre."
+        "No es mate: el rey puede escapar a h1, que no está ocupada.",
+        "No es mate: el peón de f2 puede capturar la torre de c1.",
+        "Sus peones le quitan la salida y nada puede tapar ni capturar la torre."
       ],
       "answer": 2,
       "explanation": "Es el mate del pasillo. Una jugada antes, h3 o g3 habría dado aire al rey. Abrir una salida es otra forma de parar mates que conviene preparar con tiempo.",

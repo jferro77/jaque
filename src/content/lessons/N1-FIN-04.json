@@ -20,6 +20,7 @@
     },
     {
       "type": "guess",
+      "objective": 1,
       "fen": "3k4/8/3K4/8/8/8/8/7R w - - 0 1",
       "text": "Los reyes están en oposición. Da mate.",
       "solution": ["Rh8#"],
@@ -28,6 +29,7 @@
     },
     {
       "type": "guess",
+      "objective": 1,
       "fen": "2k5/8/2K5/8/8/8/8/7R w - - 0 1",
       "text": "Otra vez frente a frente. ¡Mate!",
       "solution": ["Rh8#"],
@@ -36,6 +38,7 @@
     },
     {
       "type": "guess",
+      "objective": 0,
       "fen": "1k6/8/2K5/8/8/8/8/7R w - - 0 1",
       "text": "Ahora los reyes NO están frente a frente: si das jaque, el rey negro escapa por a7. Encierra al rey con la torre y da mate en dos jugadas.",
       "solution": ["Ra1", "Kc8", "Ra8#"],
@@ -58,15 +61,16 @@
     },
     {
       "type": "quiz",
+      "objective": 2,
       "text": "En el mate de rey y torre, ¿para qué sirve una jugada de espera con la torre?",
       "options": [
-        "Para proteger a tu rey.",
+        "Para acercar la torre al rey rival y quitarle más casillas.",
         "Para pasar el turno y obligar al rey rival a ponerse frente a tu rey.",
-        "Para dar jaque más veces."
+        "Para dar más jaques seguidos hasta que el rey se quede sin casillas."
       ],
       "answer": 1,
       "explanation": "A veces el rey rival está a un paso de la oposición. Una jugada de torre que mantiene el corte obliga al rival a mover, y su rey acaba frente al tuyo, listo para el mate.",
-      "why": ["En este final tu rey no corre peligro: la torre tiene otra misión.", "", "Más jaques no acercan el mate: a veces conviene no darlo."]
+      "why": ["La jugada de espera mantiene el corte: no quita casillas nuevas.", "", "Más jaques no acercan el mate: a veces conviene no darlo."]
     }
   ]
 }

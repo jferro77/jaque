@@ -18,6 +18,7 @@
     },
     {
       "type": "quiz",
+      "objective": 0,
       "text": "¿Qué significa la jugada Axf7+?",
       "options": [
         "Un alfil captura en f7 y da jaque.",
@@ -30,6 +31,7 @@
     },
     {
       "type": "guess",
+      "objective": 0,
       "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
       "text": "En tu planilla pone que la tercera jugada blanca fue Ac4. Reprodúcela en el tablero.",
       "solution": ["Bc4"],
@@ -62,15 +64,16 @@
     },
     {
       "type": "quiz",
+      "objective": 2,
       "text": "¿Cuándo es mejor repasar una partida?",
       "options": [
-        "Nunca: lo importante es jugar muchas partidas.",
-        "Solo las partidas que ganas.",
-        "Justo después de jugarla, cuando aún recuerdas lo que pensabas, antes de mirar el motor."
+        "Al cabo de unas semanas, cuando ya la ves con distancia y sin nervios.",
+        "Solo las que ganas, para fijar lo que hiciste bien y ganar confianza.",
+        "Justo después de jugarla, antes del motor, mientras recuerdas lo que pensabas."
       ],
       "answer": 2,
       "explanation": "Primero repásala tú, recordando qué pensabas en cada momento; después compara con el motor. Las derrotas son las que más enseñan.",
-      "why": ["Jugar sin revisar hace que repitas los mismos errores.", "Las derrotas son las que más enseñan: no las dejes fuera.", ""]
+      "why": ["Con el tiempo olvidas lo que pensabas en cada jugada, que es lo que más enseña.", "Las derrotas son las que más enseñan: no las dejes fuera.", ""]
     }
   ]
 }

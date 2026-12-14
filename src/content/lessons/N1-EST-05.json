@@ -18,6 +18,7 @@
     },
     {
       "type": "quiz",
+      "objective": 0,
       "text": "Un caballo en el centro del tablero controla 8 casillas. ¿Cuántas controla un caballo en una esquina, como a1?",
       "options": ["2", "3", "8", "4"],
       "answer": 0,
@@ -32,6 +33,7 @@
     },
     {
       "type": "guess",
+      "objective": 2,
       "fen": "rnbqkb1r/pppp1ppp/5n2/4p3/N3P3/8/PPPP1PPP/R1BQKBNR b KQkq - 3 3",
       "orientation": "black",
       "text": "Juegas con negras. Castiga la jugada pasiva del caballo.",
@@ -42,15 +44,16 @@
     },
     {
       "type": "quiz",
+      "objective": 1,
       "text": "Tu alfil de casillas blancas está en f1 y tus peones están en d3 y e2. ¿Cómo describirías ese alfil?",
       "options": [
         "Pasivo: sus propios peones le tapan las diagonales.",
-        "Da igual: los alfiles valen siempre 3.",
-        "Activo: está en su casilla inicial."
+        "Activo: en f1 está protegido y listo para salir.",
+        "Normal: los alfiles valen 3 estén donde estén."
       ],
       "answer": 0,
       "explanation": "Desde f1 el alfil sale por e2 o por g2; con un peón en e2 y otro en d3, no tiene casi ninguna casilla. Mover el peón de e2 o hacer g3 le daría vida.",
-      "why": ["", "El valor cambia con la actividad: un alfil bloqueado rinde menos.", "Mira sus diagonales: ¿están libres o las tapan tus peones?"]
+      "why": ["", "Mira sus diagonales: ¿están libres o las tapan tus peones?", "El valor cambia con la actividad: un alfil bloqueado rinde menos."]
     },
     {
       "type": "explain",

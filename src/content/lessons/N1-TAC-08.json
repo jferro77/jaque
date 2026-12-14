@@ -34,6 +34,7 @@
     },
     {
       "type": "guess",
+      "objective": 2,
       "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4",
       "text": "Las negras acaban de jugar Cf6. Juegas con blancas: ¡aprovéchalo!",
       "solution": ["Qxf7#"],
@@ -42,6 +43,7 @@
     },
     {
       "type": "quiz",
+      "objective": 1,
       "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3",
       "orientation": "black",
       "text": "Juegas con negras y las blancas amenazan Dxf7 mate. ¿Qué jugada para la amenaza y además ataca a la dama?",
@@ -53,6 +55,7 @@
     },
     {
       "type": "guess",
+      "objective": 2,
       "fen": "rnb1k1nr/pppp1ppp/5q2/2b1p3/4P3/P1NP4/1PP2PPP/R1BQKBNR b KQkq - 0 4",
       "orientation": "black",
       "text": "Ahora te toca a ti con negras. Tu dama y tu alfil apuntan a f2, que solo defiende el rey blanco. ¡Mate en una!",

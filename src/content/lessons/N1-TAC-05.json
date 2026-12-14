@@ -19,6 +19,7 @@
     },
     {
       "type": "guess",
+      "objective": 0,
       "fen": "r3k2r/pp3ppp/8/1N6/8/8/PPP2PPP/4K2R w - - 0 1",
       "text": "Juegas con blancas. ¿Qué salto del caballo ataca a la vez al rey y a una torre?",
       "solution": ["Nc7+"],
@@ -39,6 +40,7 @@
     },
     {
       "type": "guess",
+      "objective": 1,
       "fen": "r5k1/p5pp/5p2/8/6n1/8/PPP2PPP/3QK3 w - - 0 1",
       "text": "Ahora con la dama. Hay un caballo negro suelto en g4, pero existe algo mejor: un jaque que además ataca una pieza más valiosa.",
       "solution": ["Qd5+"],
@@ -48,6 +50,7 @@
     },
     {
       "type": "guess",
+      "objective": 2,
       "fen": "4k3/pppp1ppp/8/8/3n4/8/PP3PPP/R3K3 b - - 0 1",
       "orientation": "black",
       "text": "Juegas con negras. Tu caballo puede hacer una horquilla al rey blanco y a su torre.",
@@ -57,15 +60,16 @@
     },
     {
       "type": "quiz",
+      "objective": 0,
       "text": "¿Por qué el ataque doble con jaque es tan fuerte?",
       "options": [
-        "Porque el jaque obliga a responder y no da tiempo a salvar la otra pieza.",
-        "Porque el rey no puede moverse después de un jaque.",
-        "Porque el caballo no puede ser capturado."
+        "El jaque obliga a responder y no queda tiempo para salvar la otra pieza.",
+        "Porque después de un jaque el rey ya no puede moverse de su casilla.",
+        "Porque la pieza que da jaque no puede ser capturada en esa jugada."
       ],
       "answer": 0,
       "explanation": "El rival está obligado a resolver el jaque, así que no tiene tiempo de proteger la segunda pieza atacada.",
-      "why": ["", "El rey sí puede moverse: lo que no puede es ignorar el jaque.", "El caballo se puede capturar como cualquier otra pieza."]
+      "why": ["", "El rey sí puede moverse: lo que no puede es ignorar el jaque.", "La pieza que da jaque se puede capturar como cualquier otra."]
     }
   ]
 }

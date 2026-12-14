@@ -26,6 +26,7 @@
     },
     {
       "type": "guess",
+      "objective": 1,
       "fen": "r1bqk2r/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 b kq - 1 6",
       "orientation": "black",
       "text": "Juegas con negras. Las blancas ya han enrocado. Pon tu rey a salvo.",
@@ -39,6 +40,7 @@
     },
     {
       "type": "quiz",
+      "objective": 0,
       "fen": "4k3/8/b7/8/8/8/8/4K2R w K - 0 1",
       "text": "El rey y la torre blancos no se han movido y no hay piezas entre ellos. ¿Pueden enrocar corto las blancas?",
       "arrows": [
@@ -46,7 +48,7 @@
       ],
       "options": [
         "No: el alfil de a6 ataca f1, una casilla por la que pasa el rey.",
-        "Sí: no están en jaque."
+        "Sí: no están en jaque y ni el rey ni la torre se han movido."
       ],
       "answer": 0,
       "explanation": "El rey no puede atravesar ni llegar a una casilla atacada. El alfil negro vigila f1, así que el enroque corto no es legal ahora.",
@@ -54,15 +56,16 @@
     },
     {
       "type": "quiz",
+      "objective": 2,
       "text": "Has enrocado corto: tu rey está en g1 y tus peones en f2, g2 y h2. ¿Qué conviene en general?",
       "options": [
-        "Avanzar los tres peones para atacar.",
-        "Dejarlos donde están mientras no haga falta moverlos: forman el escudo del rey.",
-        "Mover el rey otra vez al centro."
+        "Avanzar g4 y h4 cuanto antes para ganar espacio en ese flanco.",
+        "Dejarlos en su sitio mientras no haga falta: son el escudo del rey.",
+        "Jugar h3, g3 y f3 para que ninguna pieza rival entre por ahí."
       ],
       "answer": 1,
       "explanation": "Cada avance de esos peones abre huecos por los que el rival puede atacar. Como mucho, un peón de h3 o g3 para dar aire al rey, en un momento tranquilo.",
-      "why": ["Avanzarlos abre huecos delante de tu propio rey.", "", "Acabas de ponerlo a salvo: volver al centro lo expone otra vez."]
+      "why": ["Avanzarlos abre huecos delante de tu propio rey.", "", "Cada avance deja casillas débiles junto al rey; como mucho, uno para darle aire."]
     },
     {
       "type": "explain",

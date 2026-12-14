@@ -19,6 +19,7 @@
     },
     {
       "type": "quiz",
+      "objective": 0,
       "fen": "8/5ppp/5k2/1P6/8/8/5PPP/6K1 w - - 0 1",
       "text": "¿Qué peones blancos son pasados en esta posición?",
       "options": ["Todos.", "Solo el de b5.", "Los de f2, g2 y h2."],
@@ -28,6 +29,7 @@
     },
     {
       "type": "guess",
+      "objective": 1,
       "fen": "8/5ppp/5k2/1P6/8/8/5PPP/6K1 w - - 0 1",
       "text": "Juegas con blancas. El rey negro está lejos. ¡Empuja el peón pasado antes de que llegue!",
       "solution": ["b6"],
@@ -44,8 +46,9 @@
     },
     {
       "type": "quiz",
+      "objective": 2,
       "text": "¿Dónde conviene colocar tu torre para apoyar a tu peón pasado?",
-      "options": ["Detrás del peón, en su misma columna.", "Delante del peón.", "En cualquier otra columna."],
+      "options": ["Detrás del peón, en su misma columna.", "Delante del peón, para abrirle camino.", "En la columna de al lado, para protegerlo."],
       "answer": 0,
       "explanation": "Desde atrás la torre empuja y protege al peón en todo su camino, y no estorba su avance.",
       "why": ["", "Delante, la torre le corta el paso a su propio peón.", "Desde otra columna la torre no acompaña su avance."]

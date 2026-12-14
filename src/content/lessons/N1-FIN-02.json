@@ -35,6 +35,7 @@
     },
     {
       "type": "guess",
+      "objective": 0,
       "fen": "6k1/R7/8/8/8/8/1R6/7K w - - 0 1",
       "text": "Último peldaño. Da mate.",
       "solution": ["Rb8#"],
@@ -43,6 +44,7 @@
     },
     {
       "type": "guess",
+      "objective": 1,
       "fen": "3k4/R7/8/8/8/8/8/K6Q w - - 0 1",
       "text": "Con dama y torre funciona igual. La torre corta la séptima fila. Da mate.",
       "solution": ["Qh8#"],
@@ -51,16 +53,17 @@
     },
     {
       "type": "quiz",
+      "objective": 2,
       "fen": "8/8/8/8/2k5/8/1R6/R6K w - - 0 1",
       "text": "Quieres empezar la escalera hacia arriba, pero el rey negro está cerca de tus torres. ¿Qué haces primero?",
       "options": [
-        "Dar jaque con la torre aunque el rey pueda capturarla.",
-        "Acercar mi rey: sin él no hay mate.",
-        "Alejar las torres hacia el otro lado del tablero (por ejemplo a la columna h) y después hacer la escalera."
+        "Dar jaque con la torre ya, aunque el rey pueda acercarse a comerla.",
+        "Acercar mi rey primero: sin su ayuda las torres no pueden dar mate.",
+        "Alejar las torres al otro extremo de la fila y luego hacer la escalera."
       ],
       "answer": 2,
       "explanation": "Si el rey rival está cerca, puede atacar tus torres. Llévalas lejos, a la otra punta de la fila, y desde allí haz la escalera. No hace falta el rey.",
-      "why": ["Una torre al alcance del rey se pierde: protégela antes de dar jaque.", "Con dos torres tu rey no hace falta: ellas solas pueden dar mate.", ""]
+      "why": ["Una torre al alcance del rey se pierde: aléjala antes de dar jaque.", "Con dos torres tu rey no hace falta: ellas solas pueden dar mate.", ""]
     }
   ]
 }

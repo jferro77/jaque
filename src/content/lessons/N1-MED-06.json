@@ -18,6 +18,7 @@
     },
     {
       "type": "guess",
+      "objective": 1,
       "fen": "3r2k1/5pp1/7p/8/8/8/1P3PPP/3R2K1 w - - 0 1",
       "text": "Tienes un peón de más: el de b2, que además es pasado. Cambia la última pieza y entra en un final de peones ganado.",
       "solution": ["Rxd8+"],
@@ -43,6 +44,7 @@
     },
     {
       "type": "quiz",
+      "objective": 2,
       "text": "Vas ganando con una pieza de más y tu rival te amenaza con un jaque que gana tu torre. ¿Qué haces primero?",
       "options": [
         "Parar la amenaza: no regalar nada es el primer paso.",
@@ -55,15 +57,16 @@
     },
     {
       "type": "quiz",
+      "objective": 0,
       "text": "Tienes una torre de más y quedan muchas piezas. ¿Qué cambios te interesan?",
       "options": [
-        "Ninguno.",
+        "Ninguno: con más piezas tienes más fuerza para atacar.",
         "Cambios de piezas (damas, torres, piezas menores).",
-        "Cambios de peones."
+        "Cambios de peones, para abrir columnas a la torre de más."
       ],
       "answer": 1,
       "explanation": "Cambia piezas y conserva peones: al final necesitarás un peón para coronar o tu torre para dar mate.",
-      "why": ["Con ventaja, cada cambio de piezas te acerca a un final ganado.", "", "Sin peones, ganar se hace mucho más difícil."]
+      "why": ["Con ventaja, cada cambio de piezas te acerca a un final ganado.", "", "Sin peones, ganar se hace mucho más difícil: cambia piezas y conserva peones."]
     }
   ]
 }

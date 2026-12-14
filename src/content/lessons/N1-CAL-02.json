@@ -43,6 +43,7 @@
     },
     {
       "type": "guess",
+      "objective": 0,
       "fen": "6k1/pp2bppp/5n2/3n4/8/2N2B2/PP3PPP/6K1 w - - 0 1",
       "text": "Ahora tú. Gana el caballo de d5.",
       "solution": [
@@ -56,17 +57,19 @@
     },
     {
       "type": "quiz",
+      "objective": 1,
       "text": "Tu dama ataca un caballo rival que está defendido por un peón. Nadie más ataca ni defiende. ¿Te conviene capturar con la dama?",
       "options": [
-        "Sí: ganas un caballo.",
-        "No: el peón recaptura y entregas la dama (9) por un caballo (3)."
+        "Sí: ganas un caballo (3) y la dama no corre peligro.",
+        "No: el peón recaptura y das la dama (9) por un caballo (3)."
       ],
       "answer": 1,
       "explanation": "Contar atacantes no basta: también importa el valor de la pieza que captura. Si la casilla está defendida, captura solo con piezas que valgan menos o lo mismo que lo que ganas.",
-      "why": ["Cuenta la recaptura: ¿qué pierdes tú después?", ""]
+      "why": ["Cuenta la recaptura: el peón se come tu dama.", ""]
     },
     {
       "type": "quiz",
+      "objective": 2,
       "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/3PP3/2P2N2/PP3PPP/RNBQKB1R b KQkq - 0 4",
       "orientation": "black",
       "text": "Juegas con negras. El peón blanco de d4 está atacado por tu peón de e5 y tu caballo de c6, y lo defienden el peón de c3 y el caballo de f3. Si quieres capturarlo, ¿con qué lo haces?",

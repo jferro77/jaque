@@ -20,6 +20,7 @@
     },
     {
       "type": "guess",
+      "objective": 1,
       "fen": "rnb1kbnr/ppp1pppp/8/3q4/8/8/PPPP1PPP/RNBQKBNR w KQkq - 0 3",
       "text": "Juegas con blancas. Desarrolla una pieza atacando a la dama.",
       "solution": [
@@ -54,6 +55,7 @@
     },
     {
       "type": "guess",
+      "objective": 1,
       "fen": "rnbqkbnr/pp2pppp/3p4/8/3QP3/5N2/PPP2PPP/RNB1KB1R b KQkq - 0 4",
       "orientation": "black",
       "text": "Ahora juegas con negras. La dama blanca acaba de capturar en d4 y está en el centro. Desarrolla un caballo atacándola.",
@@ -66,15 +68,16 @@
     },
     {
       "type": "quiz",
+      "objective": 2,
       "text": "¿Cuándo suele ser buen momento para mover la dama en la apertura?",
       "options": [
-        "Nunca: la dama debe quedarse en su casilla toda la partida.",
-        "En la primera o segunda jugada, para atacar cuanto antes.",
-        "Cuando las piezas menores ya han salido (o para una recaptura o una amenaza concreta)."
+        "Nunca en la apertura: la dama solo debe moverse en el final.",
+        "En las primeras jugadas, para atacar f7 antes de que el rival se organice.",
+        "Cuando las piezas menores ya han salido, salvo recaptura o amenaza concreta."
       ],
       "answer": 2,
       "explanation": "Primero caballos y alfiles; la dama entra después. Las excepciones son las recapturas y las jugadas que ganan algo concreto.",
-      "why": ["La dama sí juega: la cuestión es cuándo.", "Si sale tan pronto, el rival la ataca y gana tiempo sacando piezas.", ""]
+      "why": ["La dama sí juega antes del final: la cuestión es cuándo.", "Si sale tan pronto, el rival la ataca y gana tiempo sacando piezas.", ""]
     }
   ]
 }

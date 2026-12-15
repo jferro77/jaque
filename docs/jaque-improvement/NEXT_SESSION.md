@@ -1,10 +1,9 @@
 # Siguiente sesión
 
 ## Etapa «Mejora continua» — estado (2026-12-15)
-**Etapa 1 terminada; aprobadas NEW-001…005 y MEJ-001…012** (historial en `APPROVAL_BACKLOG.md`). **Siguiente: sesión
-I1** del plan de `MASTER_PLAN.md` (NEW-001 Jugar contra el entrenador + MEJ-003). Pendiente de respuesta del usuario:
-aprobar o no NEW-014, NEW-015 (solo las valoró bien), NEW-020 (su idea de variantes, ficha en `FEATURE_IDEAS.md` §10),
-NEW-007 y NEW-013 (fichas ampliadas). No implementar nada que no esté «Aprobada».
+**Etapa 1 terminada. Aprobadas** NEW-001…007, NEW-009…015, NEW-020 (con modificaciones, `FEATURE_IDEAS.md` §10
+al final) y MEJ-001…012; **rechazada** NEW-008; grupo D sin decisión (no implementar). **Siguiente: sesión I1** del plan
+de `MASTER_PLAN.md` (NEW-001 Jugar contra el entrenador + MEJ-003). No implementar nada que no esté «Aprobada».
 
 Al empezar la próxima sesión:
 1. Leer este fichero → `APPROVAL_BACKLOG.md` (qué está aprobado) → la ficha de cada ID aprobado en `FEATURE_IDEAS.md`.

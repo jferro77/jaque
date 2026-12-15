@@ -11,21 +11,21 @@ Implementada · Verificada. **Solo el usuario cambia una propuesta a «Aprobada�
 | NEW-003 | Remata tu ventaja | A | Baja-Media | Alto | Aprobada | 2026-12-15 | Depende de NEW-002 |
 | NEW-004 | Visión del tablero | A | Baja | Medio-Alto | Aprobada | 2026-12-15 | |
 | NEW-005 | Ruta del nivel con requisitos | A | Baja | Alto | Aprobada | 2026-12-15 | |
-| NEW-006 | ¿Cuál no pierde? | B | Baja-Media | Medio | Pendiente de revisión | 2026-12-15 | «no me convencen demasiado» (grupo B) |
-| NEW-007 | Tácticas a ciegas | B | Baja-Media | Medio | Pendiente de revisión | 2026-12-15 | Pidió investigar más → ficha ampliada en FEATURE_IDEAS §10 |
-| NEW-008 | Ciclos de puzzles | B | Baja | Bajo-Medio | Pendiente de revisión | 2026-12-15 | Preguntó por qué es dudosa → explicado en FEATURE_IDEAS §10 |
-| NEW-009 | Huecos del repertorio | B | Media | Medio | Pendiente de revisión | 2026-12-15 | «no me convencen demasiado» (grupo B) |
-| NEW-010 | Adivina la jugada del maestro | B | Media | Medio | Pendiente de revisión | 2026-12-15 | «no me convencen demasiado» (grupo B) |
-| NEW-011 | Glosario enlazado | B | Baja-Media | Medio | Pendiente de revisión | 2026-12-15 | «no me convencen demasiado» (grupo B) |
-| NEW-012 | Voz del entrenador | C | Baja-Media | Bajo-Medio | Pendiente de revisión | 2026-12-15 | |
-| NEW-013 | Retos semanales temáticos | C | Baja-Media | Incierto | Pendiente de revisión | 2026-12-15 | Pidió investigar más → ficha ampliada en FEATURE_IDEAS §10 |
-| NEW-014 | Rival «humano» con red neuronal | C | Alta | Alto si funciona | Pendiente de revisión | 2026-12-15 | «no está mal»: valoración positiva, falta aprobación explícita |
-| NEW-015 | Estadísticas de apertura precalculadas | C | Alta | Medio | Pendiente de revisión | 2026-12-15 | «bastante bien»: valoración positiva, falta aprobación explícita |
-| NEW-016 | Explicaciones con LLM | D | — | — | Pendiente de revisión (se recomienda rechazar) | 2026-12-15 | |
-| NEW-017 | Ligas y juego online | D | — | — | Pendiente de revisión (se recomienda rechazar) | 2026-12-15 | |
-| NEW-018 | Tablebases online | D | — | — | Pendiente de revisión (se recomienda rechazar) | 2026-12-15 | |
-| NEW-019 | Cursos/vídeos de terceros | D | — | — | Pendiente de revisión (se recomienda rechazar) | 2026-12-15 | |
-| NEW-020 | ¿Y si…? Explorar variantes en tus partidas | A (propuesta) | Media | Alto | Pendiente de revisión | 2026-12-15 | Idea del usuario; ficha en FEATURE_IDEAS §10 |
+| NEW-006 | ¿Cuál no pierde? | B | Baja-Media | Medio | Aprobada | 2026-12-15 | «aprobamos todas menos new 8» |
+| NEW-007 | Tácticas a ciegas | B | Baja-Media | Medio | Aprobada | 2026-12-15 | Con el diseño ampliado (FEATURE_IDEAS §10); desde N3 |
+| NEW-008 | Ciclos de puzzles | B | Baja | Bajo-Medio | Rechazada | 2026-12-15 | «porque choca» con el repaso FSRS |
+| NEW-009 | Huecos del repertorio | B | Media | Medio | Aprobada | 2026-12-15 | «aprobamos todas menos new 8» |
+| NEW-010 | Adivina la jugada del maestro | B | Media | Medio | Aprobada | 2026-12-15 | «aprobamos todas menos new 8» |
+| NEW-011 | Glosario enlazado | B | Baja-Media | Medio | Aprobada | 2026-12-15 | «aprobamos todas menos new 8» |
+| NEW-012 | Voz del entrenador | C | Baja-Media | Bajo-Medio | Aprobada | 2026-12-15 | «aprobamos todas menos new 8» |
+| NEW-013 | Retos semanales temáticos | C | Baja-Media | Incierto | Aprobada | 2026-12-15 | Con el diseño ampliado (misiones dentro del plan, FEATURE_IDEAS §10) |
+| NEW-014 | Rival «humano» con red neuronal | C | Alta | Alto si funciona | Aprobada | 2026-12-15 | «aprobamos todas menos new 8» |
+| NEW-015 | Estadísticas de apertura precalculadas | C | Alta | Medio | Aprobada | 2026-12-15 | «aprobamos todas menos new 8» |
+| NEW-016 | Explicaciones con LLM | D | — | — | Pendiente de revisión (se recomienda rechazar) | 2026-12-15 | Sin decisión explícita: no se implementa; confirmar si «todas» las incluía |
+| NEW-017 | Ligas y juego online | D | — | — | Pendiente de revisión (se recomienda rechazar) | 2026-12-15 | Sin decisión explícita: no se implementa; confirmar si «todas» las incluía |
+| NEW-018 | Tablebases online | D | — | — | Pendiente de revisión (se recomienda rechazar) | 2026-12-15 | Sin decisión explícita: no se implementa; confirmar si «todas» las incluía |
+| NEW-019 | Cursos/vídeos de terceros | D | — | — | Pendiente de revisión (se recomienda rechazar) | 2026-12-15 | Sin decisión explícita: no se implementa; confirmar si «todas» las incluía |
+| NEW-020 | ¿Y si…? Explorar variantes en tus partidas | A (propuesta) | Media | Alto | Aprobada con modificaciones | 2026-12-15 | Mover también las piezas del rival; flecha de la mejor jugada si la tuya es «buena» o peor (FEATURE_IDEAS §10) |
 | MEJ-001 | Historial de puzzles | Pequeña | Baja | Medio | Aprobada | 2026-12-15 | |
 | MEJ-002 | Entrenar mi tema más flojo | Pequeña | Baja | Medio | Aprobada | 2026-12-15 | |
 | MEJ-003 | «Juega esta posición» en lecciones y Análisis | Pequeña | Baja | Medio | Aprobada | 2026-12-15 | Mejor tras NEW-001 |
@@ -45,3 +45,8 @@ Implementada · Verificada. **Solo el usuario cambia una propuesta a «Aprobada�
   «New 14 no está mal. Y New 15 también está bastante bien» → **no** se toma como aprobación (regla: valoración
   positiva ≠ autorización); se le pregunta. Pide investigar NEW-007 y NEW-013, explicar por qué NEW-008 es dudosa, y
   propone la idea de mover piezas dentro del análisis de sus partidas → NEW-020.
+- 2026-12-15 — Usuario: «aprobamos todas menos new 8. Porque choca con lo que viene siendo esto» → NEW-006, 007, 009,
+  010, 011, 012, 013, 014, 015 **Aprobadas**; NEW-008 **Rechazada**. NEW-020 **Aprobada con modificaciones**: «que
+  también puedas mover las piezas del oponente […] ¿cuál sería el mejor movimiento?» y «siempre que el movimiento sea
+  de bueno para abajo, salga el mejor movimiento que tenías. Con una flecha». Grupo D (016–019): se interpreta que
+  «todas» se refería a las que se estaban comentando; no se implementan salvo confirmación expresa.

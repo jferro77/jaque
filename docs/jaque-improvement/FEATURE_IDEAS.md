@@ -463,3 +463,18 @@ para contrastarlas. Los «criterios de éxito» suponen alguna medición local (
 - **Complejidad**: Baja-Media. **Impacto**: incierto pero barato; mejor *después* de NEW-001/002/003, que dan
   variedad a las misiones.
 - **Recomendación**: pasar a **B** si se implementa dentro del plan diario tal como se describe. Pendiente de tu decisión.
+
+### NEW-020 · Modificaciones aprobadas por el usuario (2026-12-15) — prevalecen sobre la ficha anterior
+1. **Ambos bandos se mueven a mano.** En la variante, el usuario puede mover sus piezas *y las del rival* («si yo
+   hubiese movido esto y mi rival me hubiese movido con esto…»). El turno lo marca la posición: tras tu jugada, el
+   tablero deja mover las piezas del rival; «Respuesta del rival» (que juegue el motor) queda como opción, no como
+   única vía.
+2. **Mejor jugada en cada posición de la variante.** Tras una jugada del rival, Jaque muestra cuál sería tu mejor
+   jugada en esa posición (flecha + evaluación), para responder «¿cuál sería el mejor movimiento?».
+3. **Flecha automática cuando tu jugada no es la mejor.** Si la jugada que pruebas se clasifica como **«buena» o
+   peor** (buena, imprecisión, error, error grave; es decir, todo lo que no sea «mejor»/«excelente» según la escala de
+   `MoveBadge`), aparece **siempre** una flecha con la mejor jugada que tenías en esa posición, junto a la insignia y
+   el veredicto del entrenador. Si es la mejor, solo insignia y celebración breve.
+- Clasificación: se usan los mismos umbrales que el análisis de partidas (`analyzeGame.ts`), evaluando la posición
+  antes y después de la jugada probada (MultiPV 1, profundidad acotada y cancelable al mover de nuevo).
+- Se aplica a jugadas de ambos bandos en la variante (la flecha muestra la mejor del bando que movió).

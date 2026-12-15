@@ -73,6 +73,21 @@ Las 9 fases están hechas. Queda, y depende del usuario: aplicar la migración `
 `send-reminders`; decidir el logo (`docs/iconos/final.png`); probar login real, dos dispositivos y push (JQ-014) y
 Android (JQ-010, JQ-011, JQ-012); desplegar. Limitaciones conocidas y lo no visto en la app: `NEXT_SESSION.md`.
 
+## Etapa «Mejora continua» (desde 2026-12-15)
+Nueva etapa tras la transformación: investigar el mercado, proponer, implementar **solo lo aprobado** y auditar solo
+lo modificado. Documentos: `COMPETITIVE_RESEARCH.md` (investigación y fuentes), `FEATURE_IDEAS.md` (propuestas
+NEW-001…019 y mejoras MEJ-001…012), `APPROVAL_BACKLOG.md` (estado de cada ID), `IMPLEMENTATION_LOG.md`,
+`MODIFIED_SCOPE_AUDIT.md`.
+
+| Etapa | Objetivo | Estado |
+|---|---|---|
+| 1 | Investigar y proponer (sin tocar código) | ✅ 2026-12-15 |
+| 2 | Implementar las propuestas aprobadas (una o un grupo relacionado por sesión) | ⏳ esperando aprobación |
+| 3 | Auditar y corregir solo el código modificado | — |
+
+Reglas: ninguna propuesta se implementa sin «Aprobada» explícita del usuario en el chat; si una idea necesita cambios
+sustanciales al implementarla, se consulta antes; dependencias entre propuestas en `FEATURE_IDEAS.md` § 8.
+
 ## Reglas de trabajo
 - Al empezar: `NEXT_SESSION.md` → este plan → `ISSUES.md` → `git status` → solo los ficheros necesarios.
 - Al acabar: actualizar `ISSUES.md`, `PROGRESS.md`, `TEST_RESULTS.md`, `NEXT_SESSION.md`, este plan y `docs/STATUS.md`

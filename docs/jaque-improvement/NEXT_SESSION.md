@@ -1,35 +1,39 @@
 # Siguiente sesión
 
-**La transformación integral (fases 0–8) está terminada** (2026-12-15). Detalle en `PROGRESS.md`; pruebas en
-`TEST_RESULTS.md`. Estado final: 337 tests (+2 saltados), lint 0, build ✅, e2e 32/32, a11y 0 fallos en las pantallas
-auditadas y en el onboarding. No hay una fase siguiente planificada: lo que quede se abre como tarea nueva.
+## Etapa «Mejora continua» — estado (2026-12-15)
+**Etapa 1 (investigar y proponer) terminada.** No se ha tocado código. Se espera la decisión del usuario sobre las
+propuestas de `APPROVAL_BACKLOG.md` (NEW-001…019, MEJ-001…012; todas «Pendiente de revisión»).
 
-## Depende del usuario (fuera del código)
-1. **Supabase**: aplicar `supabase/migrations/0007_harden_functions.sql` en el SQL Editor (`docs/supabase.md` § 9) y
-   redeplegar `send-reminders` (`supabase functions deploy send-reminders --no-verify-jwt`). No se tocó producción.
-2. **Logo/icono**: ¿usar `docs/iconos/final.png`? Hoy siguen `ui/logo.png` y los iconos de `scripts/make-icons.ts`.
-   Si dice que sí: regenerar iconos PWA y Android con ese fichero (sin respuesta desde la 6a).
-3. **Pruebas reales (JQ-014)**: login real (enlace mágico y Google), sync entre dos dispositivos, avisos push.
-4. **Android (Poco F3)**: JQ-012 (motivo de pausa por batería tras recargar), JQ-010 («Analizar todas» con la pantalla
-   apagada), memoria del motor (JQ-011: `adb shell dumpsys meminfo app.jaque` antes/después de salir de Análisis y
-   esperar > 60 s; en Chrome, Administrador de tareas: debe bajar ~160 MB), glifo `swords` a 20–24 px.
-5. **No desplegado**: nada de las fases 0–8 se ha publicado desde aquí.
+Al empezar la próxima sesión:
+1. Leer este fichero → `APPROVAL_BACKLOG.md` (qué está aprobado) → la ficha de cada ID aprobado en `FEATURE_IDEAS.md`.
+2. **No** repetir la investigación (`COMPETITIVE_RESEARCH.md` la recoge con fuentes). Solo ampliar si el usuario pide
+   «investiga más NEW-xxx», añadiendo una sección fechada.
+3. Si hay aprobaciones: anotarlas en el historial del backlog con las palabras del usuario, pasar a «En
+   implementación», planificar (dependencias en `FEATURE_IDEAS.md` § 8: NEW-001 antes que NEW-002 y NEW-003), y
+   registrar cada entrega en `IMPLEMENTATION_LOG.md`. Al terminar, auditoría selectiva en `MODIFIED_SCOPE_AUDIT.md`.
+4. Si no hay aprobaciones: no implementar nada.
+
+Pistas técnicas ya comprobadas para implementar (ahorran exploración):
+- Motor: `features/engine/engine.ts` (`play(fen, skill)` usa `Skill Level`; `analyse` admite `multipv`).
+- Jugar posiciones: `features/review/PlayVsEngine.tsx` (vista `play` en `lib/route.ts`, solo con FEN; se abre desde
+  `GameReviewView.tsx:239`). Navegación: `App.tsx:50-58`.
+- Tipos de paso de lección: `content/schema.ts` (`explain`, `demo`, `guess`, `quiz`); validador `scripts/validate-content.ts`.
+- Errores de partidas: `analysisQueue.ts:333-345` (`db.mistakes`, tarjetas FSRS, `findDeviation` solo para desvíos propios).
+- Maestría por tema: `lib/learning.ts` (`themeMastery`). Habilidad «Aprovechar ventaja»: `lib/insights.ts`.
+
+## Pendiente del usuario (fuera del código, de la transformación anterior)
+- Pruebas reales (JQ-014): login real (enlace mágico y Google), sync entre dos dispositivos, avisos push.
+- Android (Poco F3): APK instalado pero no visto en pantalla; JQ-012 (pausa por batería tras recargar), JQ-010
+  («Analizar todas» con la pantalla apagada), memoria del motor (JQ-011).
+- (Hechos según `docs/STATUS.md`: logo nuevo, migración 0007 aplicada, `send-reminders` redesplegada, web publicada.)
 
 ## Limitaciones conocidas
-- Inglés incompleto (JQ-015): lecciones (1/242), repertorios, `public/privacidad.html` y avisos de `send-reminders`.
-- `npm audit` de desarrollo: 9 avisos sin arreglo compatible (JQ-035); revisar al actualizar `@capacitor/cli` y
-  `vite-plugin-pwa`. Producción: 0.
-- Revisiones de partidas guardadas antes de la fase 4 siguen diciendo «Mejor» con mate en contra (no se rehacen).
-- Puzzles: 67 posiciones repetidas en los datos actuales (no se regeneran para no romper el puzzle del día ni el repaso).
+- Inglés incompleto (JQ-015): lecciones (1/242), repertorios, avisos de `send-reminders`.
+- `npm audit` de desarrollo: 9 avisos sin arreglo compatible (JQ-035). Producción: 0.
+- Revisiones de partidas guardadas antes de la fase 4 siguen diciendo «Mejor» con mate en contra.
+- Puzzles: 67 posiciones repetidas (no se regeneran para no romper el puzzle del día ni el repaso).
 - Validador con profundidad 14 no determinista: si una lección no tocada falla por pocos cp, `--only=… --depth=18`.
-- El campo `icon` (emoji) de `lib/achievements.ts` sigue en los datos sin pintarse; se puede quitar.
-
-## Sin ver en la app (necesitan datos reales; lógica con tests)
-Medallas desbloqueadas y su aviso; prueba de nivel completa y su resultado; plan con tareas hechas, plan terminado y
-rehecho a mitad del día (JQ-016); 0 XP por fallo rápido (JQ-007); tarjeta «Nivel completado»; lista de partidas,
-resumen con `Coach`, «Tus puntos débiles», «Tus aperturas», «Estudia a un rival» (JQ-006), clase «Inevitable»; fin de
-reto con récord; repaso de aperturas con fallo; triple repetición contra el motor; PWA sin conexión real y aviso de
-versión nueva (el e2e `offline.spec.ts` cubre la parte automatizable); quiz con los distractores nuevos.
+- El campo `icon` (emoji) de `lib/achievements.ts` sigue en los datos sin pintarse.
 
 **Ojo**: `docs/auditoria-2026-12-14.md` y `docs/iconos/final.png` siguen sin seguimiento; son del usuario: no
 borrarlos ni incluirlos en commits salvo que lo pida.

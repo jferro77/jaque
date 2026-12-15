@@ -1500,3 +1500,10 @@ Las mediciones de rendimiento de la app (`jaque:perf`) se quedan con las de la p
   `send-reminders` redesplegada (sin secreto → 401).
 - Web: push a `main`; Cloudflare publicó la versión (comprobado el favicon nuevo en `jaque-9e3.pages.dev`).
 - Android: APK debug compilado e instalado con `adb install -r` (Success). No visto en pantalla: el móvil estaba bloqueado.
+
+## Mejora continua · Etapa 1: investigación de mercado y propuestas (2026-12-15)
+- Investigadas Chess.com, Lichess, Chessable, Chessbook, ChessTempo, Listudy, Aimchess, DecodeChess, Chess King,
+  ChessBase/Fritz, Duolingo Chess, Magnus Trainer, Noctie/Maia, apps de visualización, Lucas Chess y ChessDojo
+  (`docs/jaque-improvement/COMPETITIVE_RESEARCH.md`, con fuentes). 19 propuestas (A 5 · B 6 · C 4 · D 4) y 12 mejoras
+  pequeñas en `FEATURE_IDEAS.md`; estado en `APPROVAL_BACKLOG.md`. Sin cambios de código. Siguiente: esperar la
+  aprobación del usuario.

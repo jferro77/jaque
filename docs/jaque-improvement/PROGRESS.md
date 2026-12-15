@@ -226,3 +226,8 @@
   2 anchos.
 - Recorrido en la vista previa: repertorio con 5 pestañas de nivel a 375 px (caben en 2 filas), Inicio, Progreso,
   Logros, Puzzles, Cuenta y Análisis en escritorio. Sin más incidencias.
+
+## 2026-12-15 · Cierre tras la fase 8
+- Logo/icono nuevo (sustituye al caballo), migración 0007 aplicada y `send-reminders` redesplegada, web publicada
+  en Cloudflare y APK instalado en el móvil del usuario. Pendiente del usuario: pruebas reales (login, dos dispositivos,
+  la app en el móvil).

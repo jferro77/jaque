@@ -1492,3 +1492,11 @@ Las mediciones de rendimiento de la app (`jaque:perf`) se quedan con las de la p
   (1 contraste corregido), recorrido móvil/escritorio sin errores. 337 tests, lint 0, build ✅. **Transformación
   terminada**; lo pendiente del usuario (migración 0007, logo, dos dispositivos, Android) y las limitaciones están en
   `docs/jaque-improvement/NEXT_SESSION.md`. Nada desplegado.
+
+## Tras la transformación: logo, Supabase, web y Android (2026-12-15)
+- Logo e iconos nuevos «Nocturno» (rey lima con el «+» magenta del jaque): `scripts/build-logo.ts` genera las maestras
+  en `assets/logo/`; `make-icons.ts` + `capacitor-assets` el resto (web, PWA, Android, notificación). Sustituye al caballo.
+- Supabase: migración 0007 aplicada en producción (comprobado `proacl`: solo postgres y service_role);
+  `send-reminders` redesplegada (sin secreto → 401).
+- Web: push a `main`; Cloudflare publicó la versión (comprobado el favicon nuevo en `jaque-9e3.pages.dev`).
+- Android: APK debug compilado e instalado con `adb install -r` (Success). No visto en pantalla: el móvil estaba bloqueado.

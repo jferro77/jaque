@@ -145,7 +145,7 @@ SQL Editor → pega `supabase/migrations/0007_harden_functions.sql` → **Run**.
 `anon`/`authenticated`/PUBLIC a las funciones de trigger (`handle_new_user`, `limit_sync_records`,
 `track_sync_usage`, `limit_client_errors`, `touch_updated_at`). Los triggers siguen funcionando (Postgres solo
 comprueba EXECUTE al crear el trigger). Comprobar en Advisors → Security que no queda el aviso «security definer
-function executable by anon». **Sin aplicar todavía en el proyecto real.**
+function executable by anon». **Aplicada en producción el 2026-12-15** (sin EXECUTE para anon/authenticated en las 5 funciones; `send-reminders` redesplegada, sin secreto → 401).
 
 ## Lichess y Chess.com
 No hace falta registrar nada:

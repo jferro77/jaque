@@ -5,6 +5,7 @@ import type { GameReview } from './review'
 import type { ImportedGame, MistakePuzzle } from './types'
 import type { RunRecord } from './rush'
 import type { XpEvent } from './xp'
+import type { StoredMove, TryJudge } from './variationTree'
 import { chesscomOpeningName } from './external'
 import { changeTracker } from './syncSpecs'
 
@@ -80,6 +81,13 @@ export interface UnlockedAchievement {
   at: number
 }
 
+/** Variantes probadas en la revisión de una partida (NEW-020). Solo en el dispositivo (no se sincronizan). */
+export interface GameVariations {
+  gameId: string
+  moves: StoredMove<TryJudge>[]
+  updatedAt: number
+}
+
 export class JaqueDB extends Dexie {
   profile!: EntityTable<Profile, 'id'>
   puzzleAttempts!: EntityTable<PuzzleAttempt, 'id'>
@@ -95,6 +103,7 @@ export class JaqueDB extends Dexie {
   xp!: EntityTable<XpEvent, 'id'>
   runs!: EntityTable<RunRecord, 'id'>
   achievements!: EntityTable<UnlockedAchievement, 'id'>
+  variations!: EntityTable<GameVariations, 'gameId'>
 
   constructor(name = 'jaque') {
     super(name)
@@ -148,6 +157,8 @@ export class JaqueDB extends Dexie {
             }
           })
       })
+    // NEW-020: variantes «¿Y si…?» de cada partida.
+    this.version(6).stores({ variations: 'gameId' })
   }
 }
 

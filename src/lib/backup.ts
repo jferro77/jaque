@@ -8,7 +8,7 @@ type Rec = Record<string, unknown>
 
 /** Exportar / importar / borrar todo el progreso (portabilidad de datos, RGPD). */
 
-const TABLES = ['profile', 'puzzleAttempts', 'cards', 'repertoire', 'lessons', 'links', 'settings', 'games', 'mistakes', 'reviews', 'xp', 'runs', 'achievements'] as const
+const TABLES = ['profile', 'puzzleAttempts', 'cards', 'repertoire', 'lessons', 'links', 'settings', 'games', 'mistakes', 'reviews', 'xp', 'runs', 'achievements', 'variations'] as const
 
 export interface Backup {
   app: 'jaque'

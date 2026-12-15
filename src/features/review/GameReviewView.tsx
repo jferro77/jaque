@@ -1,5 +1,5 @@
 import Coach from '../../ui/Coach'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Chess } from 'chess.js'
 import Board from '../board/Board'
 import { db, type ImportedGame } from '../../lib/db'
@@ -20,6 +20,10 @@ import { buzz } from '../../lib/haptics'
 import { navArrow } from '../../lib/keys'
 import type { MoveClass } from '../../lib/review'
 import { t } from '../../i18n'
+import { useVariations } from './useVariations'
+import VariationCard from './VariationCard'
+import { moveLabel, variationArrows } from './variationLook'
+import { branchPoint, branchesAt, continuation, pathTo } from '../../lib/variationTree'
 
 export interface ReviewNav {
   onBack: () => void
@@ -49,6 +53,7 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
   /** Jugada en la que se paró la reproducción por ser importante (para avisarlo en la ficha). */
   const [stoppedAt, setStoppedAt] = useState<number | null>(null)
   const queue = useQueue()
+  const v = useVariations(gameId, game?.moves)
 
   useEffect(() => {
     const load = async () => {
@@ -95,17 +100,15 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
     return () => window.clearTimeout(t)
   }, [playing, ply, review, total])
 
+  const stepRef = useRef<(d: number) => void>(() => {})
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const d = navArrow(e)
-      if (!d) return
-      setPly((p) => Math.max(-1, Math.min(total - 1, p + d)))
-      setShowBest(false)
-      setPlaying(false)
+      if (d) stepRef.current(d)
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [total])
+  }, [])
 
   if (game === undefined) return <p className="text-gray-400">{t('Cargando…')}</p>
   if (game === null)
@@ -125,8 +128,48 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
   const go = (p: number) => {
     setShowBest(false)
     setPlaying(false)
+    v.setCur(null)
     setPly(Math.max(-1, Math.min(total - 1, p)))
   }
+  // Variante «¿Y si…?» (NEW-020): nodo actual de la rama, o null si se está en la partida.
+  const vNode = v.cur ? v.tree.nodes[v.cur] : undefined
+  const mainId = (p: number) => (p >= 0 ? v.main[p] : v.tree.root)
+  /** Ir a un nodo del árbol: si es de la partida, a su jugada; si no, a la variante. */
+  const goNode = (id: string) => {
+    const i = v.main.indexOf(id)
+    if (id === v.tree.root || i >= 0) go(id === v.tree.root ? -1 : i)
+    else {
+      setShowBest(false)
+      setPlaying(false)
+      v.setCur(id)
+    }
+  }
+  const step = (d: number) => {
+    if (!vNode) return go(ply + d)
+    if (d < 0) goNode(vNode.parent!)
+    else if (vNode.children[0]) goNode(vNode.children[0])
+  }
+  // eslint-disable-next-line react/refs -- el atajo de teclado siempre usa el paso de este render
+  stepRef.current = step
+  const onTry = (uci: string) => {
+    const from = v.cur ?? mainId(showBest ? ply - 1 : ply)
+    setStoppedAt(null)
+    const r = v.play(from, uci)
+    if (!r) return
+    setPlaying(false)
+    setShowBest(false)
+    if (r.main) setPly(v.main.indexOf(r.id) >= 0 ? v.main.indexOf(r.id) : ply)
+  }
+  const backToGame = () => {
+    if (!v.cur) return
+    const bp = branchPoint(v.tree, v.cur)
+    go(bp === v.tree.root ? -1 : v.main.indexOf(bp))
+  }
+  const vArrows = vNode ? variationArrows(vNode, userIsWhite) : {}
+  const branchRow = (from: number) =>
+    [from, from + 1]
+      .filter((j) => j < total)
+      .flatMap((j) => branchesAt(v.tree, mainId(j)))
   const practiceTheme = m && [...m.missed, ...m.allowed].find((t) => THEME_NAMES[t] && t !== 'material')
 
   const pairs: number[] = []
@@ -153,22 +196,52 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
       {/* En PC y tableta: tablero a la izquierda (a la altura de la ventana) y la ficha de la jugada al lado. */}
       <div className="grid gap-4 md:grid-cols-[auto_minmax(0,1fr)] md:items-start">
         <div className="space-y-2 md:sticky md:top-16 md:w-[clamp(280px,calc(100dvh-235px),min(480px,52vw))] lg:top-3">
-          <PlayerLine name={rival} rating={userIsWhite ? game.blackRating : game.whiteRating} />
-          <Board
-            fen={fen}
-            orientation={game.userColor}
-            lastMove={lastMove}
-            arrows={best && (showBest || ERROR_CLASSES.includes(m!.cls)) ? [best] : undefined}
-            badge={m && !showBest ? { square: m.uci.slice(2, 4), node: <MoveBadge cls={m.cls} size="fill" /> } : undefined}
-          />
+          {vNode ? (
+            <nav className="flex min-h-6 items-center gap-1.5 text-sm font-bold" aria-label={t('Dónde estás')}>
+              <button className="rounded-full bg-gray-800 px-2.5 py-0.5 hover:bg-gray-700" onClick={backToGame}>
+                {t('Partida')}
+              </button>
+              <span className="text-gray-400">›</span>
+              <span className="inline-flex items-center gap-1 rounded-full bg-calc px-2.5 py-0.5 text-gray-900">
+                <Icon name="branches" size={14} /> {t('Tu variante')} · {pathTo(v.tree, vNode.id).length - pathTo(v.tree, branchPoint(v.tree, vNode.id)).length}
+              </span>
+            </nav>
+          ) : (
+            <PlayerLine name={rival} rating={userIsWhite ? game.blackRating : game.whiteRating} />
+          )}
+          <div className={`rounded-[4px] ${vNode ? 'ring-4 ring-calc' : ''}`}>
+            {vNode ? (
+              <Board
+                fen={vNode.fen}
+                orientation={game.userColor}
+                movable="both"
+                onMove={onTry}
+                lastMove={vNode.uci}
+                arrows={vArrows.best ? [vArrows.best] : undefined}
+                blueArrows={vArrows.reply ? [vArrows.reply] : undefined}
+                badge={vNode.data ? { square: vNode.uci.slice(2, 4), node: <MoveBadge cls={vNode.data.cls} size="fill" /> } : undefined}
+              />
+            ) : (
+              <Board
+                fen={fen}
+                orientation={game.userColor}
+                movable="both"
+                onMove={onTry}
+                lastMove={lastMove}
+                arrows={best && (showBest || ERROR_CLASSES.includes(m!.cls)) ? [best] : undefined}
+                badge={m && !showBest ? { square: m.uci.slice(2, 4), node: <MoveBadge cls={m.cls} size="fill" /> } : undefined}
+              />
+            )}
+          </div>
           <PlayerLine name={userIsWhite ? game.white : game.black} rating={userIsWhite ? game.whiteRating : game.blackRating} />
           <div className="flex gap-2">
             <button className="btn flex-1 px-1" onClick={() => go(-1)} aria-label={t('Inicio de la partida')}><Icon name="first" size={20} /></button>
-            <button className="btn flex-1 px-1" onClick={() => go(ply - 1)} aria-label={t('Jugada anterior')}><Icon name="prev" size={20} /></button>
+            <button className="btn flex-1 px-1" onClick={() => step(-1)} aria-label={t('Jugada anterior')}><Icon name="prev" size={20} /></button>
             {review && (
               <button
                 className={`btn flex-[1.8] px-2 ${playing ? '' : 'btn-primary'}`}
                 onClick={() => {
+                  v.setCur(null)
                   if (!playing && ply >= total - 1) setPly(-1)
                   setShowBest(false)
                   setStoppedAt(null)
@@ -179,9 +252,14 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
                 <Icon name={playing ? 'pause' : 'play'} size={18} /> {playing ? t('Pausa') : t('Play')}
               </button>
             )}
-            <button className="btn flex-1 px-1" onClick={() => go(ply + 1)} aria-label={t('Jugada siguiente')}><Icon name="next" size={20} /></button>
+            <button className="btn flex-1 px-1" onClick={() => step(1)} aria-label={t('Jugada siguiente')}><Icon name="next" size={20} /></button>
             <button className="btn flex-1 px-1" onClick={() => go(total - 1)} aria-label={t('Final de la partida')}><Icon name="last" size={20} /></button>
           </div>
+          {!vNode && v.tree.seq <= total + 1 && (
+            <p className="flex items-center gap-1.5 text-sm font-semibold text-calc">
+              <Icon name="branches" size={16} /> {t('¿Y si…? Mueve una pieza para probar tu idea')}
+            </p>
+          )}
         </div>
 
         <div className="min-w-0 space-y-3">
@@ -198,7 +276,24 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
             </div>
           )}
 
-          {review && (
+          {vNode && (
+            <VariationCard
+              tree={v.tree}
+              id={vNode.id}
+              userColor={game.userColor}
+              thinking={v.thinking}
+              onGo={goNode}
+              onBack={backToGame}
+              onReply={v.engineReply}
+              onRemove={() => {
+                const parent = vNode.parent!
+                v.remove(vNode.id)
+                if (v.main.includes(parent) || parent === v.tree.root) goNode(parent)
+              }}
+            />
+          )}
+
+          {review && !vNode && (
             <div className="card min-h-24 p-3 sm:p-4" aria-live="polite">
               {m && verdict ? (
                 <>
@@ -257,6 +352,7 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
           )}
 
           <ol className="grid max-h-44 grid-cols-[auto_1fr_1fr] gap-x-2 overflow-y-auto rounded-[12px] bg-gray-800 p-2 text-sm" aria-label={t('Jugadas')}>
+            {branchesAt(v.tree, v.tree.root).length > 0 && <BranchRow ids={branchesAt(v.tree, v.tree.root)} tree={v.tree} cur={v.cur} onGo={goNode} />}
             {pairs.map((i) => (
               <li key={i} className="contents">
                 <span className="text-gray-400">{i / 2 + 1}.</span>
@@ -266,8 +362,8 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
                       key={j}
                       ref={j === ply ? keepInView : undefined}
                       onClick={() => go(j)}
-                      aria-current={j === ply ? 'step' : undefined}
-                      className={`flex items-center gap-1 rounded-lg px-1 text-left ${j === ply ? 'bg-gray-600' : 'hover:bg-gray-700'}`}
+                      aria-current={j === ply && !vNode ? 'step' : undefined}
+                      className={`flex items-center gap-1 rounded-lg px-1 text-left ${j === ply && !vNode ? 'bg-gray-600' : j === ply ? 'ring-1 ring-calc' : 'hover:bg-gray-700'}`}
                     >
                       {review?.moves[j] && <MoveBadge cls={review.moves[j].cls} size={14} />}
                       {localSan(game.moves[j])}
@@ -276,6 +372,7 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
                     <span key={j} />
                   ),
                 )}
+                {branchRow(i).length > 0 && <BranchRow ids={branchRow(i)} tree={v.tree} cur={v.cur} onGo={goNode} />}
               </li>
             ))}
           </ol>
@@ -307,6 +404,29 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
         </div>
       </div>
     </div>
+  )
+}
+
+/** Variantes que salen de una jugada de la partida, como ramas bajo ella (color de la variante). */
+function BranchRow({ ids, tree, cur, onGo }: { ids: string[]; tree: ReturnType<typeof useVariations>['tree']; cur: string | null; onGo: (id: string) => void }) {
+  return (
+    <span className="col-span-3 flex flex-wrap gap-1 py-0.5 pl-4">
+      {ids.map((id) => {
+        const line = [id, ...continuation(tree, id)]
+        const here = cur !== null && line.includes(cur)
+        return (
+          <button
+            key={id}
+            onClick={() => onGo(id)}
+            className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-bold ${here ? 'bg-calc text-gray-900' : 'bg-calc/15 text-calc hover:bg-calc/25'}`}
+          >
+            <Icon name="branches" size={12} />
+            {line.slice(0, 3).map((n) => moveLabel(tree.nodes[n])).join(' ')}
+            {line.length > 3 && ` +${line.length - 3}`}
+          </button>
+        )
+      })}
+    </span>
   )
 }
 

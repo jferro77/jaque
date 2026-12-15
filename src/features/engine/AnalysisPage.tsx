@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { Fragment, useEffect, useState } from 'react'
 import { Chess } from 'chess.js'
 import Board from '../board/Board'
 import EvalPanel from './EvalPanel'
@@ -10,21 +10,16 @@ import { localSan } from '../../lib/openings'
 import { winProb, type Score } from '../../lib/review'
 import { t } from '../../i18n'
 import { GlyphTile } from '../../ui/kit'
+import { addMove, branchesAt, continuation, fromLine, newTree, type VariationTree } from '../../lib/variationTree'
 
 const START = new Chess().fen()
 
-interface Position {
-  fen: string
-  uci?: string
-  san?: string
-}
-
-/** Lee un FEN o un PGN pegado; devuelve las posiciones o null si no se entiende. */
-function parsePosition(text: string): Position[] | null {
+/** Lee un FEN o un PGN pegado; devuelve el árbol (la partida como línea principal) o null si no se entiende. */
+function parsePosition(text: string): VariationTree | null {
   const input = text.trim()
   if (!input) return null
   try {
-    return [{ fen: new Chess(input).fen() }]
+    return newTree(new Chess(input).fen())
   } catch {
     // No es un FEN: se prueba como PGN.
   }
@@ -33,7 +28,7 @@ function parsePosition(text: string): Position[] | null {
     game.loadPgn(input)
     const moves = game.history({ verbose: true })
     if (!moves.length) return null
-    return [{ fen: moves[0].before }, ...moves.map((m) => ({ fen: m.after, uci: moveToUci(m), san: m.san }))]
+    return fromLine(moves[0].before, moves.map(moveToUci))
   } catch {
     return null
   }
@@ -60,40 +55,77 @@ function EvalBar({ score, flip }: { score: Score | null; flip: boolean }) {
 
 /** Tablero libre con jugadas legales, análisis de Stockfish, lista de jugadas y carga de FEN o PGN. */
 export default function AnalysisPage({ onPlay }: { onPlay?: (fen: string, color: Color) => void }) {
-  const [history, setHistory] = useState<Position[]>([{ fen: START }])
-  const [at, setAt] = useState(0)
+  // Árbol de variantes (NEW-020): jugar desde el medio abre una rama sin borrar lo que venía después.
+  const [tree, setTree] = useState<VariationTree>(() => newTree(START))
+  const [at, setAt] = useState(tree.root)
   const [flip, setFlip] = useState(false)
   const [input, setInput] = useState('')
   const [error, setError] = useState(false)
   const [engineOn, setEngineOn] = useState(true)
   const [score, setScore] = useState<Score | null>(null)
-  const cur = history[at]
-  const go = (n: number) => setAt(Math.max(0, Math.min(history.length - 1, n)))
+  const cur = tree.nodes[at]
+  const atStart = cur.parent === null
+  const atEnd = cur.children.length === 0
+  const step = (d: number) => setAt((id) => (d < 0 ? tree.nodes[id].parent ?? id : tree.nodes[id].children[0] ?? id))
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const d = navArrow(e)
-      if (d) setAt((n) => Math.max(0, Math.min(history.length - 1, n + d)))
+      if (d) setAt((id) => (d < 0 ? tree.nodes[id].parent ?? id : tree.nodes[id].children[0] ?? id))
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [history.length])
+  }, [tree])
 
   function onMove(uci: string) {
-    const chess = new Chess(cur.fen)
-    const m = playUci(chess, uci)
-    if (!m) return
-    // Jugar desde el medio empieza una línea nueva a partir de ahí.
-    setHistory([...history.slice(0, at + 1), { fen: chess.fen(), uci, san: m.san }])
-    setAt(at + 1)
+    if (!playUci(new Chess(cur.fen), uci)) return
+    const r = addMove(tree, at, uci)
+    if (!r) return
+    setTree(r.tree)
+    setAt(r.id)
   }
 
   // Numeración según quién empieza (un FEN o PGN puede empezar con las negras).
-  const [, turn, , , , full] = history[0].fen.split(' ')
-  const number = (i: number) => {
-    const ply = i - 1 + (turn === 'b' ? 1 : 0)
-    const n = Number(full) + Math.floor(ply / 2)
-    return ply % 2 === 0 ? `${n}.` : i === 1 ? `${n}…` : ''
+  const [, turn, , , , full] = tree.nodes[tree.root].fen.split(' ')
+  const number = (ply: number, first: boolean) => {
+    const p = ply + (turn === 'b' ? 1 : 0)
+    const n = Number(full) + Math.floor(p / 2)
+    return p % 2 === 0 ? `${n}.` : first ? `${n}…` : ''
+  }
+  /** Una línea (primer nodo y su continuación), con sus variantes entre paréntesis tras cada jugada. */
+  const renderLine = (first: string, nested: boolean) => {
+    const ids = [first, ...continuation(tree, first)]
+    let needNum = true
+    return ids.map((id) => {
+      const n = tree.nodes[id]
+      const branches = branchesAt(tree, n.parent!)
+      const showNum = needNum
+      needNum = false
+      const el = (
+        <Fragment key={id}>
+          <li className="flex items-center gap-1">
+            {number(n.ply, showNum) && <span className="text-gray-400">{number(n.ply, showNum)}</span>}
+            <button
+              className={`rounded-lg px-1.5 py-0.5 ${nested ? 'text-gray-300' : 'font-semibold'} ${at === id ? 'bg-gray-600 text-gray-100' : 'hover:bg-gray-700'}`}
+              aria-current={at === id ? 'step' : undefined}
+              onClick={() => setAt(id)}
+            >
+              {localSan(n.san)}
+            </button>
+          </li>
+          {tree.nodes[n.parent!].children[0] === id &&
+            branches.map((b) => (
+              <li key={`v${b}`} className="flex flex-wrap items-center gap-x-1 gap-y-0.5 text-[13px]">
+                <span className="font-bold text-calc">(</span>
+                <ol className="contents">{renderLine(b, true)}</ol>
+                <span className="font-bold text-calc">)</span>
+              </li>
+            ))}
+        </Fragment>
+      )
+      if (tree.nodes[n.parent!].children[0] === id && branches.length) needNum = true
+      return el
+    })
   }
 
   return (
@@ -107,14 +139,14 @@ export default function AnalysisPage({ onPlay }: { onPlay?: (fen: string, color:
           <div className="flex gap-2">
             {engineOn && <EvalBar score={score} flip={flip} />}
             <div className="min-w-0 flex-1">
-              <Board fen={cur.fen} orientation={flip ? 'black' : 'white'} movable="both" lastMove={cur.uci} onMove={onMove} />
+              <Board fen={cur.fen} orientation={flip ? 'black' : 'white'} movable="both" lastMove={cur.uci || undefined} onMove={onMove} />
             </div>
           </div>
           <div className="flex gap-2">
-            <button className="btn flex-1 px-1" onClick={() => go(0)} disabled={at === 0} aria-label={t('Primera posición')}><Icon name="first" size={20} /></button>
-            <button className="btn flex-1 px-1" onClick={() => go(at - 1)} disabled={at === 0} aria-label={t('Jugada anterior')}><Icon name="prev" size={20} /></button>
-            <button className="btn flex-1 px-1" onClick={() => go(at + 1)} disabled={at === history.length - 1} aria-label={t('Jugada siguiente')}><Icon name="next" size={20} /></button>
-            <button className="btn flex-1 px-1" onClick={() => go(history.length - 1)} disabled={at === history.length - 1} aria-label={t('Última posición')}><Icon name="last" size={20} /></button>
+            <button className="btn flex-1 px-1" onClick={() => setAt(tree.root)} disabled={atStart} aria-label={t('Primera posición')}><Icon name="first" size={20} /></button>
+            <button className="btn flex-1 px-1" onClick={() => step(-1)} disabled={atStart} aria-label={t('Jugada anterior')}><Icon name="prev" size={20} /></button>
+            <button className="btn flex-1 px-1" onClick={() => step(1)} disabled={atEnd} aria-label={t('Jugada siguiente')}><Icon name="next" size={20} /></button>
+            <button className="btn flex-1 px-1" onClick={() => setAt(continuation(tree, at).at(-1) ?? at)} disabled={atEnd} aria-label={t('Última posición')}><Icon name="last" size={20} /></button>
             <button className="btn flex-1 px-1" onClick={() => setFlip(!flip)} aria-label={t('Girar el tablero')}><Icon name="refresh" size={20} /></button>
           </div>
         </div>
@@ -124,8 +156,9 @@ export default function AnalysisPage({ onPlay }: { onPlay?: (fen: string, color:
             <button
               className="btn"
               onClick={() => {
-                setHistory([{ fen: START }])
-                setAt(0)
+                const fresh = newTree(START)
+                setTree(fresh)
+                setAt(fresh.root)
               }}
             >
               {t('Reiniciar')}
@@ -141,25 +174,18 @@ export default function AnalysisPage({ onPlay }: { onPlay?: (fen: string, color:
           </div>
           {engineOn && <EvalPanel fen={cur.fen} onScore={setScore} />}
           <ol className="flex max-h-44 flex-wrap content-start items-center gap-x-1 gap-y-0.5 overflow-y-auto rounded-[12px] bg-gray-800 p-2 text-sm" aria-label={t('Jugadas')}>
-            {history.length === 1 && <li className="px-1 text-gray-400">{t('Mueve una pieza para empezar.')}</li>}
-            {history.slice(1).map((h, k) => (
-              <li key={k} className="flex items-center gap-1">
-                {number(k + 1) && <span className="text-gray-400">{number(k + 1)}</span>}
-                <button className={`rounded-lg px-1.5 py-0.5 font-semibold ${at === k + 1 ? 'bg-gray-600' : 'hover:bg-gray-700'}`} aria-current={at === k + 1 ? 'step' : undefined} onClick={() => go(k + 1)}>
-                  {localSan(h.san!)}
-                </button>
-              </li>
-            ))}
+            {!tree.nodes[tree.root].children.length && <li className="px-1 text-gray-400">{t('Mueve una pieza para empezar.')}</li>}
+            {tree.nodes[tree.root].children[0] && renderLine(tree.nodes[tree.root].children[0], false)}
           </ol>
           <form
             className="space-y-2"
             onSubmit={(e) => {
               e.preventDefault()
-              const positions = parsePosition(input)
-              setError(!positions)
-              if (!positions) return
-              setHistory(positions)
-              setAt(positions.length - 1)
+              const parsed = parsePosition(input)
+              setError(!parsed)
+              if (!parsed) return
+              setTree(parsed)
+              setAt(continuation(parsed, parsed.root).at(-1) ?? parsed.root)
               setInput('')
             }}
           >

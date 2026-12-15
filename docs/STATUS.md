@@ -1513,3 +1513,9 @@ Las mediciones de rendimiento de la app (`jaque:perf`) se quedan con las de la p
   tolerada (`lib/bot.ts`), color, ayudas (aviso de peligro, pista, deshacer), tablas y rendición; la partida se guarda
   como propia (`source: 'jaque'`) y se analiza sola. MEJ-003: botón «Juega esta posición» en Análisis y lecciones.
   Detalle en `docs/jaque-improvement/IMPLEMENTATION_LOG.md`. Siguiente: I2.
+
+## Mejora continua · I2: ¿Y si…? Explorar variantes (2026-12-15)
+- En la revisión de una partida se mueven las piezas de ambos bandos: cada jugada probada recibe su insignia (mismos
+  umbrales que el análisis), un veredicto corto, flecha de la mejor si es «buena» o peor y de tu mejor respuesta tras
+  la del rival; «Respuesta del rival» opcional. Ramas guardadas en Dexie; Análisis ya no borra lo posterior al jugar en
+  medio. Detalle en `docs/jaque-improvement/IMPLEMENTATION_LOG.md`. Siguiente: I3.

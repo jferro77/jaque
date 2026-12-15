@@ -25,7 +25,7 @@ Implementada · Verificada. **Solo el usuario cambia una propuesta a «Aprobada�
 | NEW-017 | Ligas y juego online | D | — | — | Pendiente de revisión (se recomienda rechazar) | 2026-12-15 | Sin decisión explícita: no se implementa; confirmar si «todas» las incluía |
 | NEW-018 | Tablebases online | D | — | — | Pendiente de revisión (se recomienda rechazar) | 2026-12-15 | Sin decisión explícita: no se implementa; confirmar si «todas» las incluía |
 | NEW-019 | Cursos/vídeos de terceros | D | — | — | Pendiente de revisión (se recomienda rechazar) | 2026-12-15 | Sin decisión explícita: no se implementa; confirmar si «todas» las incluía |
-| NEW-020 | ¿Y si…? Explorar variantes en tus partidas | A (propuesta) | Media | Alto | Aprobada con modificaciones | 2026-12-15 | Mover también las piezas del rival; flecha de la mejor jugada si la tuya es «buena» o peor (FEATURE_IDEAS §10) |
+| NEW-020 | ¿Y si…? Explorar variantes en tus partidas | A (propuesta) | Media | Alto | Implementada | 2026-12-15 | I2 (2026-12-15), con las modificaciones aprobadas (FEATURE_IDEAS §10) |
 | MEJ-001 | Historial de puzzles | Pequeña | Baja | Medio | Aprobada | 2026-12-15 | |
 | MEJ-002 | Entrenar mi tema más flojo | Pequeña | Baja | Medio | Aprobada | 2026-12-15 | |
 | MEJ-003 | «Juega esta posición» en lecciones y Análisis | Pequeña | Baja | Medio | Implementada | 2026-12-15 | I1 (2026-12-15) |

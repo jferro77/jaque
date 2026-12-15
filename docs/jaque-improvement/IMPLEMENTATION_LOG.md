@@ -36,3 +36,29 @@ Decisiones:
 Pruebas: `npm test` (346), `npm run lint`, `npm run build` pasan. Vista previa a 375 px (configuración, partida con
 negras, aviso, pista, deshacer, retomar tras recargar, rendirse → «Ver análisis» con la partida analizada) y en
 escritorio (800 y 1280 px: Análisis → jugar; lección N1-TAC-03 → jugar). Sin errores en consola.
+
+## I2 · NEW-020 ¿Y si…? Explorar variantes en tus partidas (2026-12-15)
+**Ficheros nuevos**: `src/lib/variationTree.ts` (+ `variationTree.test.ts`, 11 tests), `src/features/review/{useVariations,variationLook}.ts`,
+`review/VariationCard.tsx`, `src/i18n/en/variations.ts`. **Modificados**: `review/GameReviewView.tsx`, `engine/AnalysisPage.tsx`,
+`board/Board.tsx` (`blueArrows`), `lib/db.ts` (tabla `variations`, versión 6), `lib/backup.ts` (la incluye), `i18n/en/index.ts`.
+
+Decisiones:
+- Árbol puro e inmutable (`VariationTree`): el primer hijo es la continuación principal; repetir una jugada existente
+  reutiliza su nodo, así que la partida nunca se pierde. Ids estables (`n1…` = jugadas de la partida).
+- Valoración: `judgeTry` llama a `buildReview` con la posición de antes (`startFen`) y las dos evaluaciones → mismos
+  umbrales que `analyzeGame` (incluidos «Brillante» y mate en contra). Motor compartido, MultiPV 1, prof. 14 o 900 ms;
+  caché por FEN; mover de nuevo o salir cancela (bandera por efecto + `stop` del motor solo si se usó).
+- Tablero `movable="both"` en toda la revisión (también desde «Ver la mejor»: la rama sale de la posición de antes).
+  Flecha verde = mejor jugada del bando que movió si la jugada es «buena» o peor (`NEEDS_BEST`); flecha azul = tu mejor
+  respuesta tras una jugada del rival. Veredicto: frases cortas propias; en tus errores, `explainWrong` (refutación).
+- Variante en violeta (`calc`): anillo en el tablero, miga «Partida › Tu variante · n», ramas como chips bajo su
+  jugada en la lista; «Respuesta del rival» (opcional), «Volver a la partida» y papelera (borra la jugada y lo que sigue).
+- Guardado: `db.variations` (gameId → ramas con su valoración y la posición del padre, para no colgarlas mal si la
+  partida cambia). No se sincroniza (como `games`/`reviews`); sí entra en la copia de seguridad.
+- Play, flechas, teclado y momentos clave vuelven a la partida; mover pausa la reproducción.
+- Análisis usa el mismo árbol: jugar en medio abre una rama (entre paréntesis en la lista) sin borrar lo posterior.
+- No hecho: «celebración» más allá de la insignia animada y el entrenador `celebra` (no se añadió confeti).
+
+Pruebas: `npm test` (357), `npm run lint`, `npm run build` pasan. Vista previa a 375 px (variante De7 «error» con
+flecha verde y azul, Cxf7 «mejor», «Respuesta del rival» → Dxe4+, teclado ←, recarga conserva la rama, Play se para
+en el momento importante) y a 1280 px (revisión en variante; Análisis con PGN y rama 2.Ac4 Cf6). Sin errores en consola.

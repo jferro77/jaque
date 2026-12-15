@@ -6,6 +6,7 @@ import screens from './screens.ts'
 import analysis from './analysis.ts'
 import look from './look.ts'
 import play from './play.ts'
+import variations from './variations.ts'
 
-const en: Record<string, string> = { ...app, ...review, ...gamification, ...plan, ...screens, ...analysis, ...look, ...play }
+const en: Record<string, string> = { ...app, ...review, ...gamification, ...plan, ...screens, ...analysis, ...look, ...play, ...variations }
 export default en

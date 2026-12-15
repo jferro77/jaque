@@ -73,7 +73,9 @@ test.describe('URLs inválidas: mensaje y forma de volver', () => {
       const errors = watchErrors(page)
       await page.goto(url)
       await expect(page.getByText(message)).toBeVisible()
-      await expect(page.getByRole('button', { name: action }).first()).toBeVisible()
+      // «Entrenar» es una pestaña de Puzzles desde la 6c; el resto, botones.
+      const control = page.getByRole('button', { name: action }).or(page.getByRole('tab', { name: action }))
+      await expect(control.first()).toBeVisible()
       await expect(page.getByRole('navigation', { name: 'Principal' }).first()).toBeAttached()
       errors.check()
     })

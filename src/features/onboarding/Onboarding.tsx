@@ -269,7 +269,7 @@ export default function Onboarding({ onDone, onPrivacy }: { onDone: (next: 'home
                   </span>
                   <span className="font-display text-lg font-bold">{g.name}</span>
                   <span className="figure text-2xl leading-none text-brand">{g.xp} XP</span>
-                  <span className="text-sm text-gray-400">{t('~{n} min', { n: GOAL_MIN[g.xp] ?? 10 })}</span>
+                  <span className={`text-sm ${goal === g.xp ? 'text-gray-300' : 'text-gray-400'}`}>{t('~{n} min', { n: GOAL_MIN[g.xp] ?? 10 })}</span>
                 </button>
               ))}
             </div>

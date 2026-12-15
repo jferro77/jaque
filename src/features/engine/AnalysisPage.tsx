@@ -102,7 +102,7 @@ export default function AnalysisPage() {
         <GlyphTile icon="analysis" color="var(--color-analysis)" size={48} />
         <h1 className="page-title">{t('Análisis')}</h1>
       </div>
-      <div className="grid gap-4 md:grid-cols-[auto_minmax(0,1fr)] md:items-start">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-[auto_minmax(0,1fr)] md:items-start">
         <div className="space-y-2 md:w-[clamp(300px,calc(100dvh-245px),min(560px,55vw))]">
           <div className="flex gap-2">
             {engineOn && <EvalBar score={score} flip={flip} />}

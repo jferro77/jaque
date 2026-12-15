@@ -15,13 +15,13 @@ Base medida hoy: 274 tests ✅ · lint 0 · `tsc` 0. Por eso cada fase de este p
 |---|---|---|---|---|
 | 0 | Reconocimiento, inventario y plan | ✅ 2026-12-14 | — | — |
 | 1 | Estabilidad y funcionalidad (navegación, datos, sync, PWA, Android) | ✅ 2026-12-14 (PWA sin conexión sin probar) | Alta | 0 |
-| 2 | Motor ajedrecístico y puzzles (reglas, catálogo de 67k) | ⏳ siguiente | Alta | 0 |
-| 3 | Lecciones, aperturas y pedagogía (contenido) | 🔶 3a ✅ 2026-12-14 (N3, N1 rep., notas) | Alta | 2 |
-| 4 | Análisis de partidas y Stockfish | pendiente | Media | 2 |
-| 5 | Onboarding, plan diario y gamificación | pendiente | Media | 1 |
-| 6 | Nueva identidad visual + entrenador nuevo (sustituye al caballo) | pendiente | **Alta (petición explícita)** | 1, 5 |
-| 7 | Seguridad, rendimiento y accesibilidad | pendiente | Media | 6 |
-| 8 | Integración y auditoría final | pendiente | Alta | todas |
+| 2 | Motor ajedrecístico y puzzles (reglas, catálogo de 67k) | ✅ 2026-12-14 | Alta | 0 |
+| 3 | Lecciones, aperturas y pedagogía (contenido) | ✅ 3a–3e 2026-12-14/15 | Alta | 2 |
+| 4 | Análisis de partidas y Stockfish | ✅ 2026-12-15 | Media | 2 |
+| 5 | Onboarding, plan diario y gamificación | ✅ 2026-12-15 | Media | 1 |
+| 6 | Nueva identidad visual + entrenador nuevo (sustituye al caballo) | ✅ 2026-12-15 | **Alta (petición explícita)** | 1, 5 |
+| 7 | Seguridad, rendimiento y accesibilidad | ✅ 2026-12-15 | Media | 6 |
+| 8 | Integración y auditoría final | ✅ 2026-12-15 | Alta | todas |
 
 Orden recomendado: 1 → 2 → 6a (sistema de diseño + entrenador) → 3 → 4 → 5 → 6b (resto de pantallas) → 7 → 8.
 Motivo: el rediseño es lo que más pide el usuario y el entrenador nuevo aparece en lecciones y correcciones; conviene
@@ -65,7 +65,13 @@ mínimo de partidas en rivales (JQ-006).
 **Fase 7 — Seguridad/rendimiento/a11y** (1 sesión, ✅ 2026-12-15): CSP, RLS y funciones de Supabase, `npm audit`, privacidad/RGPD
 (textos solo en español, JQ-015), memoria del motor, `scripts/a11y-audit.js`, contraste de la paleta nueva.
 
-**Fase 8 — Integración** (1 sesión): tests + e2e + build, recorrido visual móvil/escritorio, consola, regresiones.
+**Fase 8 — Integración** (1 sesión, ✅ 2026-12-15): tests + e2e + build, recorrido visual móvil/escritorio, consola,
+regresiones. e2e 32/32 (corregido un desborde de Análisis a 375 px), onboarding auditado con perfil nuevo.
+
+## Cierre (2026-12-15)
+Las 9 fases están hechas. Queda, y depende del usuario: aplicar la migración `0007` en Supabase y redeplegar
+`send-reminders`; decidir el logo (`docs/iconos/final.png`); probar login real, dos dispositivos y push (JQ-014) y
+Android (JQ-010, JQ-011, JQ-012); desplegar. Limitaciones conocidas y lo no visto en la app: `NEXT_SESSION.md`.
 
 ## Reglas de trabajo
 - Al empezar: `NEXT_SESSION.md` → este plan → `ISSUES.md` → `git status` → solo los ficheros necesarios.

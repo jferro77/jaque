@@ -1486,3 +1486,9 @@ Las mediciones de rendimiento de la app (`jaque:perf`) se quedan con las de la p
   aplicar en Supabase); `npm audit` de producción 0; privacidad en inglés; contraste «Nocturno» corregido (54 fallos →
   0 en 13 pantallas × 2 temas). 337 tests, lint 0, build ✅. Siguiente: Fase 8 (integración).
 
+
+## Transformación integral · Fase 8: integración y auditoría final (2026-12-15)
+- e2e 32/32 (corregido un desborde de Análisis a 375 px y una prueba desfasada), onboarding auditado con perfil nuevo
+  (1 contraste corregido), recorrido móvil/escritorio sin errores. 337 tests, lint 0, build ✅. **Transformación
+  terminada**; lo pendiente del usuario (migración 0007, logo, dos dispositivos, Android) y las limitaciones están en
+  `docs/jaque-improvement/NEXT_SESSION.md`. Nada desplegado.

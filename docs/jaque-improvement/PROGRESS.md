@@ -216,3 +216,13 @@
 - **Memoria del motor (JQ-011)**: no medible desde aquí (`performance.memory` no cuenta los Workers y
   `measureUserAgentSpecificMemory` exige aislamiento entre orígenes). Procedimiento en `NEXT_SESSION.md`.
 
+
+## Fase 8 — Integración y auditoría final (2026-12-15)
+- e2e otra vez (no se corría desde la 6): 2 fallos. **Regresión**: Análisis se salía 2 px a 375 px →
+  `grid-cols-[minmax(0,1fr)]` en móvil (`engine/AnalysisPage.tsx`). **Prueba desfasada**: «Entrenar» es una pestaña
+  desde la 6c → el e2e acepta botón o pestaña (`e2e/views.spec.ts`). Ahora 32/32.
+- Onboarding auditado con perfil nuevo (Playwright, contexto limpio; no toca el perfil del usuario): 1 fallo de
+  contraste («~10 min» del objetivo elegido, oscuro) → `gray-300` si está elegido. Ahora 0 en los 4 pasos × 2 temas ×
+  2 anchos.
+- Recorrido en la vista previa: repertorio con 5 pestañas de nivel a 375 px (caben en 2 filas), Inicio, Progreso,
+  Logros, Puzzles, Cuenta y Análisis en escritorio. Sin más incidencias.

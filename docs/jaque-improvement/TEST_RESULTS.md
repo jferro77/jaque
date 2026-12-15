@@ -160,3 +160,20 @@ repertorio con `IconTabs`; escritorio. No ejecutado: `npm run e2e`.
 No hecho: aplicar `0007` en Supabase ni redeplegar `send-reminders`; medir la memoria del motor; auditar el onboarding
 con un perfil nuevo; `npm run e2e`.
 
+
+## Fase 8 — Integración (2026-12-15)
+| Comprobación | Resultado |
+|---|---|
+| `npm test` | ✅ 337 (+2 saltados) |
+| `npm run lint` | ✅ 0 avisos |
+| `npm run build` | ✅ (PWA, 121 entradas precacheadas) |
+| `npm run e2e` (Playwright, 22 vistas + URLs inválidas + partida + sin conexión) | ✅ 32/32 (al empezar: 30/32, ver abajo) |
+| `a11y-audit.js` sobre el onboarding con perfil nuevo (bienvenida, nivel, conectar, objetivo; claro/oscuro; 375 y 1280 px) | ✅ 0 (al empezar: 1, «~10 min» del objetivo elegido en oscuro, 4,32:1) |
+| Recorrido en la vista previa (375 px y 1280 px): Inicio, Puzzles, Repertorio, Progreso, Logros, Cuenta, Análisis | ✅ sin desbordes ni errores de consola en el build |
+
+Fallos del e2e al empezar (no se corría desde la fase 6): `/?v=analysis` se salía 2 px a 375 px (regresión real: la
+rejilla de una columna usaba una pista `auto` que crecía con el contenido) y la prueba de `/?v=puzzles&tema=noexiste`
+buscaba un botón «Entrenar» que en la 6c pasó a pestaña (prueba desfasada). En el servidor de desarrollo salieron dos
+404 en una carga anterior que no se pudieron reproducir (ni en el build: el e2e falla con cualquier error de consola).
+No probado aquí: modo claro pantalla a pantalla en escritorio (solo el onboarding auditado en los dos temas);
+pantallas que necesitan datos reales (ver `NEXT_SESSION.md`).

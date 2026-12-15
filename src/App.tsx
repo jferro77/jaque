@@ -15,6 +15,7 @@ import { exitApp, onBackButton } from './lib/native'
 import Icon, { type IconName } from './ui/Icon'
 import Logo from './ui/Logo'
 import LevelCard from './features/home/LevelCard'
+import LevelPath, { type LevelPathNav } from './features/home/LevelPath'
 import RecentGames from './features/home/RecentGames'
 import CoachGreeting from './features/home/CoachGreeting'
 import SuccessDialog from './ui/SuccessDialog'
@@ -34,6 +35,7 @@ const OpeningTrainer = lazy(() => import('./features/openings/OpeningTrainer'))
 const PlacementTest = lazy(() => import('./features/plan/PlacementTest'))
 const GameReviewView = lazy(() => import('./features/review/GameReviewView'))
 const MistakeTrainer = lazy(() => import('./features/review/MistakeTrainer'))
+const ConvertPage = lazy(() => import('./features/review/ConvertPage'))
 const PlayVsEngine = lazy(() => import('./features/review/PlayVsEngine'))
 const PlayPage = lazy(() => import('./features/play/PlayPage'))
 const ReviewPage = lazy(() => import('./features/review/ReviewPage'))
@@ -79,7 +81,7 @@ const OWN_TITLE: Partial<Record<View['name'], string>> = {
 
 function tabOf(v: View['name']): View['name'] {
   if (v === 'daily' || v === 'run') return 'puzzles'
-  if (v === 'mistakes' || v === 'play') return 'review'
+  if (v === 'mistakes' || v === 'play' || v === 'convert') return 'review'
   if (v === 'repertoire') return 'home'
   if (v === 'lessonReview') return 'lessons'
   if (v === 'privacy') return 'account'
@@ -233,10 +235,20 @@ export default function App() {
   const openGame = (gameId: string, ply?: number) => go({ name: 'review', gameId, ply })
   const practice = (theme: string) => go({ name: 'puzzles', theme })
   const openLesson = (lessonId: string) => go({ name: 'lessons', lessonId })
+  const pathNav: LevelPathNav = {
+    onLessons: () => go({ name: 'lessons' }),
+    onPractices: () => go({ name: 'lessons', tab: 'practices' }),
+    onPuzzles: () => go({ name: 'puzzles' }),
+    onGames: () => go({ name: 'review' }),
+    onRepertoire: () => go({ name: 'openings' }),
+    onPlacement: () => go({ name: 'placement' }),
+  }
   const onTask = (t: PlanTask) => {
     switch (t.kind) {
       case 'mistakes':
         return go({ name: 'mistakes' })
+      case 'convert':
+        return go({ name: 'convert' })
       case 'openings':
       case 'learnLine':
         return go({ name: 'openings' })
@@ -379,7 +391,8 @@ export default function App() {
                 />
                 <RecentGames onOpen={(id) => openGame(id)} onAll={() => go({ name: 'review' })} />
               </div>
-              <div className="lg:sticky lg:top-8">
+              <div className="space-y-5 lg:sticky lg:top-8">
+                <LevelPath nav={pathNav} />
                 <LevelCard onPlacement={() => go({ name: 'placement' })} />
               </div>
             </div>
@@ -399,7 +412,7 @@ export default function App() {
         {view.name === 'daily' && <DailyPuzzle />}
         {view.name === 'lessonReview' && <LessonReview onExit={() => go({ name: 'home' })} onLesson={openLesson} />}
         {view.name === 'run' && <PuzzleRun key={view.mode ?? ''} initialMode={view.mode} />}
-        {view.name === 'progress' && <ProgressPage onAchievements={() => go({ name: 'achievements' })} />}
+        {view.name === 'progress' && <ProgressPage onAchievements={() => go({ name: 'achievements' })} pathNav={pathNav} />}
         {view.name === 'achievements' && <AchievementsPage />}
         {view.name === 'puzzles' && (
           <PuzzleTrainer key={`${view.theme ?? ''}:${view.review ? 'r' : ''}`} initialTheme={view.theme} initialMode={view.review ? 'review' : 'rated'} />
@@ -428,6 +441,7 @@ export default function App() {
                 onPractice: practice,
                 onLesson: openLesson,
                 onRetry: () => go({ name: 'mistakes' }),
+                onConvert: () => go({ name: 'convert' }),
                 onAccount: () => go({ name: 'account' }),
               }}
             />
@@ -437,6 +451,16 @@ export default function App() {
             <h2 className="text-xl font-semibold">{view.gameId ? t('Reintentar errores de la partida') : t('Tus errores para repasar')}</h2>
             <MistakeTrainer key={view.gameId ?? 'due'} gameId={view.gameId} onOpenGame={openGame} onGames={() => go({ name: 'review' })} />
           </div>
+        )}
+        {view.name === 'convert' && (
+          <ConvertPage
+            spotId={view.spot}
+            nav={{
+              onOpen: (spot) => go({ name: 'convert', spot }),
+              onExit: () => (view.spot ? go({ name: 'convert' }) : go({ name: 'review', tab: 'report' })),
+              onOpenGame: openGame,
+            }}
+          />
         )}
         {view.name === 'match' && <PlayPage level={level} onOpenGame={(id) => openGame(id)} />}
         {view.name === 'play' && <PlayVsEngine fen={view.fen} color={view.color} level={level} onBack={() => go(view.back)} />}

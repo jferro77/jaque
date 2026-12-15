@@ -63,6 +63,15 @@
       "explanation": "Entre e1 y e7 están e2, e3, e4, e5 y e6: cinco casillas. Con número impar, tiene la oposición el bando que NO mueve.",
       "why": ["Tener el turno es una desventaja con un número impar de casillas en medio.", "La oposición a distancia cuenta igual: lo que importa es que el número sea impar.", ""],
       "objective": 0
+    },
+    {
+      "type": "play",
+      "fen": "4k3/8/8/1p5p/1P5P/8/8/4K3 w - - 0 1",
+      "text": "Reyes en la misma columna y peones bloqueados. Toma la oposición a distancia y entra antes que el rey negro.",
+      "goal": "promote",
+      "side": "white",
+      "objective": 1,
+      "success": "Oposición a distancia, entrada y peón coronado."
     }
   ]
 }

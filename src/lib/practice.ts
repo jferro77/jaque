@@ -40,6 +40,11 @@ export interface PracticeState {
   sans: string[]
   /** Evaluación del motor (cp desde el rival, `lineScore`) de la posición `fens[i]`, si la hay. */
   evals: Record<number, number>
+  /**
+   * Con `win`: ventaja (cp, desde el alumno) tras tu jugada que ya cuenta como ganada (NEW-003, posiciones de
+   * medio juego de tus partidas). Sin él, hace falta mate o dejar al rival con el rey solo.
+   */
+  winAt?: number
 }
 
 /** A partir de esta ventaja (cp, desde el alumno) el objetivo de ganar sigue vivo. */
@@ -113,6 +118,7 @@ export function judgePractice(s: PracticeState): PracticeEnd | null {
   // La evaluación de tu última jugada llega antes de la respuesta del rival.
   const score = userScore(s, n - (mine ? 1 : 0))
   if (score !== undefined && score < KEEP_WIN) return { ok: false, reason: 'lostWin' }
+  if (s.goal === 'win' && s.winAt !== undefined && score !== undefined && score >= s.winAt && n > 0) return { ok: true, reason: 'decisive' }
   return null
 }
 

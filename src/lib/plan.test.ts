@@ -110,6 +110,24 @@ describe('Fase 3: repasos de lección, líneas nuevas y repaso exprés', () => {
   })
 })
 
+describe('Remata tu ventaja en el plan (NEW-003)', () => {
+  it('con posiciones pendientes añade la tarea tras los errores; sin ellas, no', () => {
+    const p = dailyPlan(base({ due: { puzzle: 0, opening: 0, mistake: 3, convert: 4 } }))
+    expect(p.tasks.map((x) => x.kind).slice(0, 2)).toEqual(['mistakes', 'convert'])
+    expect(p.tasks[1].count).toBe(1)
+    expect(dailyPlan(base({ settings: { ...DEFAULT_PLAN_SETTINGS, minutes: 20 }, due: { puzzle: 0, opening: 0, mistake: 0, convert: 4 } })).tasks[0].count).toBe(2)
+    expect(dailyPlan(base()).tasks.some((x) => x.kind === 'convert')).toBe(false)
+  })
+  it('cuenta las ventajas rematadas aparte de los errores', () => {
+    const tasks: PlanTask[] = [
+      { kind: 'mistakes', title: '', reason: '', minutes: 1, count: 1 },
+      { kind: 'convert', title: '', reason: '', minutes: 3, count: 1 },
+    ]
+    const p = planProgress(tasks, { events: [{ source: 'mistake', ref: 'convert:g#12:ok' }], done: new Set(), hasRepertoire: true, reviewedGames: 1 })
+    expect(p.map((x) => x.done)).toEqual([0, 1])
+  })
+})
+
 describe('plan fijo del día (M-11)', () => {
   const tasks: PlanTask[] = [
     { kind: 'mistakes', title: 'Repasa 2 errores', reason: '', minutes: 2, count: 2 },

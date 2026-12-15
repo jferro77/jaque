@@ -1,11 +1,10 @@
 # Siguiente sesión
 
 ## Etapa «Mejora continua» — estado (2026-12-15)
-**I1, I2 e I3 hechas (2026-12-15)**: NEW-001 «Jugar» + MEJ-003, NEW-020 «¿Y si…?» y NEW-002 (paso `play` + prácticas
-N1–N2; ver `IMPLEMENTATION_LOG.md`). **Siguiente: sesión I4** (prácticas N3 de NEW-002 → «Implementada», NEW-003 Remata
-tu ventaja, NEW-005 Ruta del nivel). Para I4: reglas en `lib/practice.ts`, paso en `lessons/steps/PlayStep.tsx`,
-validador con `--play-depth` (24); el índice de lecciones ya lista las prácticas (`practices`), así que la pestaña
-«Prácticas» recoge solas las nuevas.
+**I1–I4 hechas (2026-12-15)**: NEW-001 «Jugar» + MEJ-003, NEW-020 «¿Y si…?», NEW-002 (paso `play` + prácticas
+N1–N3), NEW-003 «Remata tu ventaja» y NEW-005 «Ruta del nivel» (ver `IMPLEMENTATION_LOG.md`). **Siguiente: sesión I5**
+(NEW-004 Visión del tablero + NEW-007 Tácticas a ciegas; sin dependencias). Pistas: el paso `play` (`PlayStep.tsx`)
+admite `winAt`/`onFail` para usarlo fuera de lecciones; los requisitos de nivel son datos en `lib/levelPath.ts`.
 
 **Etapa 1 terminada. Aprobadas** NEW-001…007, NEW-009…015, NEW-020 (con modificaciones, `FEATURE_IDEAS.md` §10
 al final) y MEJ-001…012; **rechazada** NEW-008; grupo D sin decisión (no implementar). Plan por sesiones en

@@ -54,6 +54,16 @@
       "explanation": "En el borde el caballo pierde movilidad. Un peón de torre en séptima apoyado por su rey es muchas veces imparable para el caballo solo.",
       "why": ["Es al revés: en el borde el que tiene menos casillas es el caballo.", "", "El caballo captura igual en el borde; el problema es que allí tiene pocas casillas."],
       "objective": 2
+    },
+    {
+      "type": "play",
+      "fen": "8/8/8/8/8/1p6/2k5/4K1N1 w - - 0 1",
+      "text": "El peón negro quiere coronar en b1. Lleva el caballo a tiempo y aguanta 8 jugadas.",
+      "goal": "draw",
+      "maxMoves": 8,
+      "side": "white",
+      "objective": 1,
+      "success": "El caballo llegó a tiempo: tablas."
     }
   ]
 }

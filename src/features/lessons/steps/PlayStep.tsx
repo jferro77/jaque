@@ -42,10 +42,16 @@ export default function Play({
   onResult,
   footer,
   allowSkip = true,
+  onFail,
+  winAt,
 }: {
   step: PlayStep
   onDone: () => void
   onResult: (firstTry: boolean) => void
+  /** Cada intento fallido (para el repaso: NEW-003 lo califica «Otra vez»). */
+  onFail?: () => void
+  /** Ventaja tras tu jugada que ya cuenta como ganada (objetivo `win`; ver `PracticeState.winAt`). */
+  winAt?: number
   footer: React.ReactNode
   /** Tras dos fallos, permite seguir sin superarla (en la lección). */
   allowSkip?: boolean
@@ -59,7 +65,7 @@ export default function Play({
   const left = max !== undefined ? Math.max(0, max - Math.ceil(moves / 2)) : undefined
 
   const judge = (g: JudgeInput) => {
-    const end = judgePractice({ goal: step.goal, side: step.side, maxMoves: max, ...g })
+    const end = judgePractice({ goal: step.goal, side: step.side, maxMoves: max, winAt, ...g })
     return end ? { outcome: end.ok ? ('win' as const) : ('loss' as const), termination: end.reason } : null
   }
 
@@ -72,6 +78,7 @@ export default function Play({
       onDone()
       return
     }
+    onFail?.()
     // Posiciones del intento y jugada crítica (la primera tras la que el motor ya no ve el objetivo).
     const c = new Chess(attempt.fen)
     const fens = [attempt.fen]

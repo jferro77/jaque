@@ -32,7 +32,7 @@ export interface PlanInput {
   level: number
   settings: PlanSettings
   weaknesses: Weakness[]
-  due: { puzzle: number; opening: number; mistake: number; lesson?: number }
+  due: { puzzle: number; opening: number; mistake: number; lesson?: number; convert?: number }
   /** Lecciones terminadas. */
   done: Set<string>
   /** Lecciones con contenido ya escrito. */
@@ -82,7 +82,7 @@ export interface CourseItem {
   weak?: boolean
 }
 
-export type TaskKind = 'mistakes' | 'openings' | 'learnLine' | 'review' | 'lessonReview' | 'lesson' | 'puzzles' | 'analyze' | 'repertoire'
+export type TaskKind = 'mistakes' | 'convert' | 'openings' | 'learnLine' | 'review' | 'lessonReview' | 'lesson' | 'puzzles' | 'analyze' | 'repertoire'
 
 export interface PlanTask {
   kind: TaskKind
@@ -160,6 +160,18 @@ export function dailyPlan(input: PlanInput): DailyPlan {
   if (input.due.mistake > 0) {
     const n = Math.min(input.due.mistake, Math.max(2, Math.round(M * 0.3)))
     take({ kind: 'mistakes', title: n === 1 ? t('Repasa 1 error de tus partidas') : t('Repasa {n} errores de tus partidas', { n }), reason: t('Posiciones reales donde fallaste: lo que más rinde.'), minutes: n, count: n })
+  }
+  // NEW-003: posiciones ganadas de tus partidas que se escaparon (se juegan hasta ganar; cada una lleva su tiempo).
+  const dc = input.due.convert ?? 0
+  if (dc > 0) {
+    const n = Math.min(dc, M >= 20 ? 2 : 1)
+    take({
+      kind: 'convert',
+      title: n === 1 ? t('Remata 1 ventaja de tus partidas') : t('Remata {n} ventajas de tus partidas', { n }),
+      reason: t('Ibas ganando y se escapó: juégala otra vez hasta ganar.'),
+      minutes: 3 * n,
+      count: n,
+    })
   }
   if (input.due.opening > 0) {
     const n = Math.min(input.due.opening, Math.max(3, Math.round(M * 0.6)))
@@ -302,7 +314,8 @@ const POOL: Partial<Record<TaskKind, (e: { source: string; ref?: string }) => bo
   puzzles: (e) => e.source === 'puzzle',
   review: (e) => e.source === 'review' && !e.ref?.startsWith('lesson:'),
   lessonReview: (e) => e.source === 'review' && !!e.ref?.startsWith('lesson:'),
-  mistakes: (e) => e.source === 'mistake',
+  mistakes: (e) => e.source === 'mistake' && !e.ref?.startsWith('convert:'),
+  convert: (e) => e.source === 'mistake' && !!e.ref?.startsWith('convert:'),
   openings: (e) => e.source === 'opening',
   learnLine: (e) => e.source === 'opening',
 }

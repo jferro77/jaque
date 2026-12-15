@@ -25,6 +25,7 @@ export interface PlanNav {
 /** Glifo y color de cada tarea: las lecciones toman el de su pilar (id `N1-TAC-01`). */
 const TASK_LOOK: Record<TaskKind, { icon: IconName; color: string }> = {
   mistakes: { icon: 'games', color: 'var(--color-analysis)' },
+  convert: { icon: 'trophy', color: 'var(--color-middlegame)' },
   analyze: { icon: 'analysis', color: 'var(--color-analysis)' },
   openings: { icon: 'openings', color: 'var(--color-openings)' },
   learnLine: { icon: 'openings', color: 'var(--color-openings)' },

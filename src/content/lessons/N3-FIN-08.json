@@ -57,6 +57,15 @@
       "explanation": "El rey blanco sale hacia la quinta fila; desde la cuarta, la torre puede tapar el jaque vertical justo debajo de él. Es el «puente» por el que el rey cruza a salvo.",
       "why": ["El peón no necesita esa defensa; la torre sube para tapar los jaques.", "", "La torre no busca cambiar: sube para interponerse ante los jaques."],
       "objective": 2
+    },
+    {
+      "type": "play",
+      "fen": "6K1/4k1P1/8/8/8/8/7r/5R2 w - - 0 1",
+      "text": "Posición de Lucena. Aparta al rey negro con un jaque, construye el puente en la cuarta fila y corona.",
+      "goal": "promote",
+      "side": "white",
+      "objective": 1,
+      "success": "¡Puente construido y peón coronado!"
     }
   ]
 }

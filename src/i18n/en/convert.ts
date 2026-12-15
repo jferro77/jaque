@@ -1,0 +1,28 @@
+// Traducciones al inglés: clave = texto original en español.
+// Remata tu ventaja (NEW-003).
+export default {
+  "Posición no encontrada": "Position not found",
+  "Puede que la partida ya no esté en este dispositivo.": "The game may no longer be on this device.",
+  "Nada que rematar": "Nothing to finish off",
+  "Aquí saldrán las partidas que ibas ganando y no ganaste.": "Games you were winning but didn't win will show up here.",
+  "Ibas ganando…": "You were winning…",
+  "¡Todas rematadas!": "All finished off!",
+  "Juégalas otra vez hasta ganar.": "Play them again until you win.",
+  "Volverán para repasar.": "They'll come back for review.",
+  "{n} pendientes": "{n} to do",
+  "Rematada": "Converted",
+  "Perdiste contra {name}": "Lost to {name}",
+  "Tablas contra {name}": "Draw with {name}",
+  "Volver al informe": "Back to the report",
+  "Remata tu ventaja": "Convert your advantage",
+  "Contra {name} ibas {adv}. Esta vez, remátala.": "Against {name} you were {adv}. This time, finish it off.",
+  "Contra {name} tenías mate en {n}. Esta vez, remátala.": "Against {name} you had mate in {n}. This time, finish it off.",
+  "Ventaja convertida.": "Advantage converted.",
+  "Volver a la lista": "Back to the list",
+  "Ver la partida": "View the game",
+  "Contra {name}": "Against {name}",
+  "Remata tus ventajas": "Convert your advantages",
+  "Remata 1 ventaja de tus partidas": "Convert 1 advantage from your games",
+  "Remata {n} ventajas de tus partidas": "Convert {n} advantages from your games",
+  "Ibas ganando y se escapó: juégala otra vez hasta ganar.": "You were winning and it slipped away: play it again until you win.",
+}

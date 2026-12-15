@@ -77,6 +77,15 @@
       "explanation": "Td7: desde detrás, cada avance del peón le da más espacio a tu torre, y la primera fila sigue cubierta.",
       "why": ["Llega tarde: …Tb1+ y …d2 dejan el peón a punto de coronar; el motor la da perdida.", "", "Deja la primera fila sin salida: …Tb1# es mate."],
       "objective": 2
+    },
+    {
+      "type": "play",
+      "fen": "r5k1/P4ppp/8/8/8/8/5PPP/R5K1 w - - 0 1",
+      "text": "Tu torre está detrás del pasado y la negra, delante y atada. Busca cómo coronar.",
+      "goal": "promote",
+      "side": "white",
+      "objective": 1,
+      "success": "La torre de detrás empujó hasta el final."
     }
   ]
 }

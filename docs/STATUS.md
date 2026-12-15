@@ -1526,3 +1526,7 @@ Las mediciones de rendimiento de la app (`jaque:perf`) se quedan con las de la p
   Pestaña «Prácticas» en Lecciones; 15 prácticas en las lecciones FIN de N1–N2 (validadas con Stockfish).
   Detalle en `docs/jaque-improvement/IMPLEMENTATION_LOG.md`. Siguiente: I4.
 
+## Mejora continua · I4: Prácticas N3, Remata tu ventaja y Ruta del nivel (2026-12-15)
+- 10 prácticas `play` nuevas en las lecciones FIN de N3 (NEW-002 completa). «Remata tu ventaja»: posiciones de tus
+  partidas no ganadas en las que ibas ≥ +3, para jugarlas hasta ganar (FSRS, Informe y plan diario). «Ruta del nivel»:
+  anillos de requisitos en Inicio y Progreso. Detalle en `docs/jaque-improvement/IMPLEMENTATION_LOG.md`. Siguiente: I5.

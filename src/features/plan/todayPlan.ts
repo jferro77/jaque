@@ -24,6 +24,7 @@ import {
 import { dayKey } from '../../lib/xp'
 import { celebrate } from '../../ui/celebrate'
 import { currentLevel, type LevelSource } from './level'
+import { findConversions, pendingSpots } from '../../lib/convert'
 import { t } from '../../i18n'
 
 export const available = new Set(LESSONS.map((l) => l.id))
@@ -91,6 +92,8 @@ async function build(force: boolean): Promise<TodayPlan> {
   const byId = new Map(reviews.map((r) => [r.gameId, r]))
   const reviewed = games.filter((g) => byId.has(g.id)).map((g) => ({ game: g, review: byId.get(g.id)! }))
   const report = buildReport(reviewed)
+  const convertCards = await db.cards.where('kind').equals('convert').toArray()
+  const convertDue = pendingSpots(findConversions(reviewed), new Map(convertCards.map((c) => [c.id, c]))).length
   const done = new Set(lessons.filter((l) => l.completedAt).map((l) => l.lessonId))
   const learned = new Set(openingCards.map((c) => c.ref))
   const merged: PlanSettings = { ...DEFAULT_PLAN_SETTINGS, ...settings, weights: { ...DEFAULT_PLAN_SETTINGS.weights, ...settings.weights } }
@@ -98,7 +101,7 @@ async function build(force: boolean): Promise<TodayPlan> {
     level: level.id,
     settings: merged,
     weaknesses: report.weaknesses,
-    due: { puzzle: dp.length, opening: dop.length, mistake: dm.length, lesson: dl.length },
+    due: { puzzle: dp.length, opening: dop.length, mistake: dm.length, lesson: dl.length, convert: convertDue },
     done,
     available,
     curriculum,

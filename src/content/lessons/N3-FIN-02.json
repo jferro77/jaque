@@ -87,6 +87,15 @@
       "explanation": "Un peón que todavía puede avanzar una o dos casillas es un tiempo guardado en el bolsillo. Muchas veces decide la partida.",
       "why": ["No siempre se pierden; la razón es guardar tiempos de espera.", "Puede pasar, pero la razón principal es guardar tiempos de espera.", ""],
       "objective": 1
+    },
+    {
+      "type": "play",
+      "fen": "8/8/2k5/1p6/1P1K4/8/P7/8 w - - 0 1",
+      "text": "Maniobra con el rey para ganar la oposición. Guarda el peón de a: sus jugadas son tiempos de espera.",
+      "goal": "promote",
+      "side": "white",
+      "objective": 1,
+      "success": "El tiempo de reserva decidió: peón coronado."
     }
   ]
 }

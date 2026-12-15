@@ -55,6 +55,15 @@
       "explanation": "Antes de simplificar, piensa en el final que queda. Con alfil del color equivocado y peón de torre, el cambio puede regalar medio punto.",
       "why": ["Las torres se cambian a menudo; aquí el problema es el alfil del color equivocado.", "", "Normalmente sí, pero con alfil de claras y peón de h, cambiar torres puede regalar las tablas."],
       "objective": 2
+    },
+    {
+      "type": "play",
+      "fen": "8/8/5k2/8/7P/4B3/6K1/8 w - - 0 1",
+      "text": "Esta vez el alfil es del color de la casilla de coronación. Que el rey negro no se meta en la esquina, y corona.",
+      "goal": "promote",
+      "side": "white",
+      "objective": 0,
+      "success": "Con el alfil bueno, la esquina no salva al rival."
     }
   ]
 }

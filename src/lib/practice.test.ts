@@ -56,6 +56,15 @@ describe('practice', () => {
     expect(judgePractice({ ...s, evals: { 1: -900 } })).toBeNull()
   })
 
+  it('ganar con umbral (NEW-003): una ventaja decisiva tras tu jugada ya cuenta', () => {
+    const start = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1'
+    const s = state(start, ['e4'], { goal: 'win', evals: { 1: -1200 } })
+    expect(judgePractice(s)).toBeNull()
+    expect(judgePractice({ ...s, winAt: 1000 })).toEqual({ ok: true, reason: 'decisive' })
+    expect(judgePractice({ ...s, winAt: 1000, evals: { 1: -600 } })).toBeNull()
+    expect(judgePractice({ ...s, winAt: 1000, evals: { 1: -150 } })).toEqual({ ok: false, reason: 'lostWin' })
+  })
+
   it('tablas: aguantar las jugadas pedidas o eliminar el material del rival', () => {
     const s = state('8/8/8/4k3/P7/8/8/7K b - - 0 1', ['Kd5', 'a5', 'Kc5', 'a6'], { goal: 'draw', side: 'black', maxMoves: 2, evals: { 1: 0, 3: 0 } })
     expect(userMoves(s)).toBe(2)

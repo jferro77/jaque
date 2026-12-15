@@ -20,13 +20,14 @@ import {
 import { setGoal, useGamiState } from './store'
 import Notice from '../../ui/Notice'
 import LearningProgress from './LearningProgress'
+import LevelPath, { type LevelPathNav } from '../home/LevelPath'
 import { CoachSays, GlyphTile, HeroCard } from '../../ui/kit'
 import { Medal } from './medals'
 import { t } from '../../i18n'
 
 
 /** Progreso: racha y calendario, XP y objetivo, récords, logros (resumen) y recordatorios. */
-export default function ProgressPage({ onAchievements }: { onAchievements: () => void }) {
+export default function ProgressPage({ onAchievements, pathNav }: { onAchievements: () => void; pathNav: LevelPathNav }) {
   const { data: g, error, retry } = useGamiState()
   if (!g && error) return <Notice title={t('No se pudo cargar tu progreso')} actions={[{ label: t('Reintentar'), onClick: retry, primary: true }]} />
   if (!g) return <p className="text-gray-400">{t('Cargando…')}</p>
@@ -136,6 +137,7 @@ export default function ProgressPage({ onAchievements }: { onAchievements: () =>
         </div>
       </section>
 
+      <LevelPath nav={pathNav} />
       <LearningProgress />
 
       <ReminderPanel />

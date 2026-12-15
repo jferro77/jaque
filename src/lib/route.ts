@@ -18,6 +18,7 @@ export type View =
   | { name: 'account' }
   | { name: 'review'; tab?: ReviewTab; gameId?: string; ply?: number; rival?: string; site?: 'lichess' | 'chesscom' }
   | { name: 'mistakes'; gameId?: string }
+  | { name: 'convert'; spot?: string }
   | { name: 'play'; fen: string; color: Color; back: View }
   | { name: 'match' }
   | { name: 'placement' }
@@ -56,6 +57,9 @@ export function viewToSearch(v: View): string {
       break
     case 'mistakes':
       if (v.gameId) p.set('partida', v.gameId)
+      break
+    case 'convert':
+      if (v.spot) p.set('id', v.spot)
       break
     case 'play':
       p.set('fen', v.fen)
@@ -99,6 +103,8 @@ export function viewFromSearch(search: string): View {
     }
     case 'mistakes':
       return { name, gameId: opt('partida') }
+    case 'convert':
+      return { name, ...(opt('id') && { spot: opt('id') }) }
     case 'play': {
       const fen = p.get('fen')
       const color = p.get('color')

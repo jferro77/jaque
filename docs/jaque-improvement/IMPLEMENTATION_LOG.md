@@ -93,3 +93,38 @@ Pruebas: `npm test` (372), `npm run lint`, `npm run build` y `npm run validate:c
 (N1-FIN-01: Db6 → «¡Ahogado!» con la jugada fallida, reintento y mate; tarjeta FSRS creada) y a 375 px (N1-FIN-06: Rc5 y
 Rf5 → «Se escapó la victoria», «Reintentar desde el fallo» vuelve a la posición correcta; N1-FIN-05 dentro de la lección
 con negras → superada y «Terminar» activo; pestaña «Prácticas»). Sin errores en consola.
+
+## I4 · NEW-002 (prácticas N3), NEW-003 Remata tu ventaja y NEW-005 Ruta del nivel (2026-12-15)
+**Ficheros nuevos**: `src/lib/convert.ts` (+ `convert.test.ts`, 6 tests), `src/lib/levelPath.ts` (+ `levelPath.test.ts`,
+8 tests), `src/features/review/{ConvertPage.tsx,convertSpots.ts}`, `src/features/home/{LevelPath.tsx,levelPathData.ts}`,
+`src/i18n/en/{convert,levelPath}.ts`. **Modificados**: 10 lecciones `N3-FIN-*` (un paso `play` al final), `lib/practice.ts`
+(`winAt`, test), `lessons/steps/PlayStep.tsx` (`winAt`, `onFail`), `lib/srs.ts` (tarjetas `convert`), `lib/plan.ts`
+(tarea `convert`, tests), `plan/todayPlan.ts`, `plan/DailyPlan.tsx`, `review/InsightsView.tsx`, `lib/route.ts`
+(`?v=convert&id=`), `App.tsx`, `gamification/ProgressPage.tsx`, `i18n/en/index.ts`.
+
+Decisiones:
+- Prácticas N3 (originales, comprobadas con `probe-position` y `validate:content`): oposición a distancia (solo Re2
+  gana), espera con peón de reserva (no se encontró una triangulación pura validable: búsqueda de fuerza bruta sin
+  resultado), pasado alejado como señuelo, ruptura g6, caballo contra peón (tablas en 8), alfil bueno con peón de torre
+  (la defensa con el alfil malo da −65…−100 en Stockfish lite y no pasa el umbral de tablas de −60), torre contra peón,
+  Lucena, Philidor con negras (tablas en 12) y torre detrás del pasado (Tb1/Tb8).
+- NEW-003: `findConversions` toma, por partida terminada y no ganada, la primera posición con el usuario al turno y
+  ventaja ≥ +300 cp o mate a favor (evaluación tras la jugada anterior; se saltan las 6 primeras medias jugadas).
+  Estado: nueva (sin tarjeta), pendiente (vencida) o rematada. Se juega con el paso `play` (`goal: 'win'`); como desde un
+  medio juego dar mate es muy largo, «ganar» también se cumple al llegar a `winAt` = máx(+10, ventaja inicial + 5)
+  tras tu jugada (con mate a favor, hay que darlo). Fallo → tarjeta «Otra vez» (vuelve); superada → Bien/Difícil y XP
+  de error resuelto (`source: 'mistake'`, `ref: convert:…`, contado aparte en el plan). Entrada: botón «Remata tus
+  ventajas (n)» bajo el radar del Informe (habilidad «Aprovechar ventaja»); tarea del plan tras «Tus errores» (1, o 2
+  con 20 min). Las posiciones salen de las partidas del dispositivo (las partidas no se sincronizan).
+- NEW-005: requisitos por nivel como datos (`LEVEL_PATH`): 80 % de lecciones del nivel, 80 % de sus prácticas de
+  finales (se omite si el nivel no tiene), rating de puzzles (800/1200/1600/2000/2200; el provisional no cuenta y se
+  muestra «?»), partidas analizadas (3/10/20/30/40) y líneas de repertorio aprendidas (desde N2; como mucho las que
+  tenga). Tarjeta con un anillo por requisito (glifo + cifra; ✓ al cumplirlo) en Inicio (columna del nivel) y Progreso;
+  cada anillo lleva a Lecciones, Prácticas, Puzzles, Partidas o Aperturas. Al completarlo: celebración una vez por
+  nivel con «Prueba de nivel» como examen opcional. No bloquea nada.
+
+Pruebas: `npm test` (389), `npm run lint`, `npm run build` y `npm run validate:content` pasan. Vista previa en el
+servidor ya abierto (otra sesión tenía el 5173): 1280 px (Inicio con la ruta, Informe → «Remata tus ventajas», partida
+de prueba con mate en 2: fallo con Rxd1 → «Se escapó la victoria», reintento y mate → tarjeta `convert` y XP; Progreso)
+y 375 px (resultado superado, lista «¡Todas rematadas!», anillos de la ruta, anillo → Partidas; práctica N3-FIN-10: a8=D
+→ «La pieza nueva se pierde», reintento con Tb8 y coronación). Sin errores en consola. Datos de prueba borrados.

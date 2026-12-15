@@ -8,6 +8,9 @@ import { themeName } from '../../lib/puzzles'
 import { PHASE_NAMES } from '../../lib/review'
 import { RELIABLE_GAMES } from '../../lib/plan'
 import MoveBadge from './MoveBadge'
+import { CONVERT_COLOR, useConvertSpots } from './convertSpots'
+import { GlyphTile } from '../../ui/kit'
+import Icon from '../../ui/Icon'
 import { t } from '../../i18n'
 
 export interface InsightsNav {
@@ -15,6 +18,8 @@ export interface InsightsNav {
   onPractice: (theme: string) => void
   onLesson: (lessonId: string) => void
   onRetry: () => void
+  /** «Remata tu ventaja» (NEW-003). */
+  onConvert?: () => void
 }
 
 const pct = (x: number) => `${Math.round(x * 100)} %`
@@ -37,6 +42,7 @@ export default function InsightsView({ report: r, level, nav }: { report: Report
           <p className="mt-1 text-center text-xs text-gray-400">
             {t('{n} partidas · precisión media {acc} · {pct} de los puntos', { n: r.games, acc: percent(r.accuracy), pct: pct(r.score) })}
           </p>
+          {nav.onConvert && <ConvertButton onOpen={nav.onConvert} />}
         </Card>
         <Card title={t('En qué fallas')}>
           {r.weaknesses.length === 0 && <p className="text-gray-300">{t('No vemos debilidades claras todavía. Analiza más partidas.')}</p>}
@@ -256,6 +262,34 @@ function Buckets({ rows }: { rows: Bucket[] }) {
         ))}
       </tbody>
     </table>
+  )
+}
+
+/** Habilidad «Aprovechar ventaja» → posiciones ganadas que se escaparon, para rematarlas (NEW-003). */
+function ConvertButton({ onOpen }: { onOpen: () => void }) {
+  const st = useConvertSpots()
+  if (!st?.spots.length) return null
+  const n = st.pending.length
+  return (
+    <button
+      className="mt-3 flex w-full items-center gap-3 rounded-[18px] p-2.5 text-left transition-transform active:scale-[0.98]"
+      style={{ background: `color-mix(in srgb, ${CONVERT_COLOR} 14%, transparent)` }}
+      onClick={onOpen}
+      data-testid="convert-open"
+    >
+      <GlyphTile icon="trophy" color={CONVERT_COLOR} size={40} />
+      <span className="min-w-0 flex-1 leading-tight">
+        <span className="block text-xs text-gray-400">{SKILL_NAMES.conversion}</span>
+        <span className="block font-display font-bold">{t('Remata tus ventajas')}</span>
+      </span>
+      {n > 0 ? (
+        <span className="figure grid h-8 min-w-8 place-items-center rounded-full px-2 text-base text-gray-900" style={{ background: CONVERT_COLOR }}>
+          {n}
+        </span>
+      ) : (
+        <Icon name="check" size={20} />
+      )}
+    </button>
   )
 }
 

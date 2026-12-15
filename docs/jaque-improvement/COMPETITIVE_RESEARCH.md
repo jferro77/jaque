@@ -254,3 +254,54 @@ adaptativo; racha con congeladores, XP, objetivo diario, medallas; prueba de niv
 **Qué le falta (huecos reales):** partidas completas contra un rival dentro de la app; práctica jugable de finales y de
 ventajas; visión del tablero (coordenadas/visualización); requisitos visibles para subir de nivel; convertir
 desviaciones de repertorio en líneas; historial de puzzles; compartir/copiar posición. Detalle: `FEATURE_IDEAS.md`.
+
+---
+
+## 16. Profundización (2026-12-15, a petición del usuario)
+
+### 16.1 Explorar variantes en una partida ya jugada («¿y si hubiera movido…?») → NEW-020
+- Lichess [C]: en el tablero de análisis de cualquier partida puedes jugar otra jugada y se crea una variante (también
+  anidadas); el árbol muestra todas las exploradas; botón/tecla `x` para ver qué jugaría el rival
+  ([cómo analizar variantes](https://lichess.org/@/Trollmaster_26/blog/how-to-analyze-variations/W9Q4GNhr),
+  [Studies](https://Lichess.org/blog/V0KrLSkAAMo3hsi4/study-chess-the-lichess-way)). Quejas [R]: solo se exporta la
+  línea principal ([foro](https://lichess.org/forum/lichess-feedback/import-and-export-analysis-pgn-with-variations));
+  el plegado de variantes confunde ([foro](https://lichess.org/forum/lichess-feedback/my-problem-with-the-analysisstudy-collapseexpand-mechanism-in-lichess)).
+- Chess.com [R]: el tablero de análisis guarda variantes, pero es fácil pulsar «reset» y perderlas (misma fuente).
+- Jaque hoy (código): el tablero de `GameReviewView.tsx:155` no deja mover piezas; `AnalysisPage.tsx` sí deja mover,
+  pero sin árbol (jugar en medio borra lo posterior, `onMove` línea 82) y no se puede abrir con una partida.
+- [J] Lo que no hacen bien los demás y Jaque puede hacer: **veredicto inmediato y en lenguaje sencillo** de la jugada
+  probada («Buena idea: tan buena como la mejor» / «Pierde el alfil: mira por qué») y no perder nunca la variante.
+
+### 16.2 NEW-007 Tácticas a ciegas — evidencias
+- Estudio piloto (blog de Chessable) [R]: resolver tácticas a ciegas pareció mejorar el rendimiento de juego; luego
+  ampliado a un artículo de 2024 («Enhancing chess skills through blindfolded tactics…») que no pude leer
+  ([blog](https://www.chess.com/blog/Chessable/blindfold-chess-tactics-project)). Cita trabajos de Saariluoma sobre
+  memoria en el ajedrez a ciegas (no verificados).
+- Divulgación científica [O]: cuánto se puede mejorar la imagen mental y con qué métodos sigue abierto
+  ([blog «Science of chess»](https://lichess.org/@/NDpatzer/blog/science-of-chess-how-does-chess-calculation-depend-on-words-vs-pictures/gBpG2olI));
+  una encuesta de 165 jugadores comentada por un entrenador sostiene que la «imagen mental» no lo es todo
+  ([SayChess](https://saychess.substack.com/p/what-should-happen-in-your-head-when)).
+- Implementaciones: Listudy (tablero de dos jugadas antes), Aimchess (visualización), Chessvis (§4, §5, §12).
+- [J] Evidencia sugerente pero pequeña; el formato es barato con los datos actuales (ver ficha ampliada).
+
+### 16.3 NEW-008 Ciclos de puzzles (método Woodpecker) — por qué es dudosa
+- Método [R]: resolver el mismo conjunto grande de tácticas varias veces (hasta siete ciclos), cada ciclo más rápido.
+- Evidencia [R/O]: solo resultados de los propios autores (normas de GM de Tikkanen, coautor del libro) y casos
+  anecdóticos; sin estudio controlado. Críticas: puede que se memoricen posiciones concretas en vez de patrones; los
+  intervalos *decrecientes* van al revés que la repetición espaciada; conjunto genérico de tácticas; posiciones
+  ambiguas. A favor: estructura que ayuda a ser constante; «probablemente no mejor ni peor que otro plan constante».
+  ([CheckRaiseMate en Lichess](https://lichess.org/@/CheckRaiseMate/blog/the-woodpecker-method/m4cW82R0) ·
+  [Zwischenzug](https://zwischenzug.substack.com/p/the-woodpecker-method) ·
+  [revisitado](https://zwischenzug.substack.com/p/the-woodpecker-method-revisited) ·
+  [foro Chess.com](https://www.chess.com/forum/view/general/the-woodpecker-method?lc=1) ·
+  [Quality Chess](https://blog.qualitychess.co.uk/?p=6598)).
+
+### 16.4 NEW-013 Retos semanales — evidencias
+- Duolingo [R]: pasó su reto mensual de *objetivo de XP* a *misiones* porque la gente acumulaba XP en los últimos días
+  del mes en lugar de volver a diario; las misiones mensuales se completan sumando misiones diarias y dan una medalla
+  coleccionable ([Deconstructor of Fun](https://www.deconstructoroffun.com/blog/2025/4/14/duolingo-how-the-15b-app-uses-gaming-principles-to-supercharge-dau-growth)).
+  Duolingo dice que optimiza las misiones diarias con su métrica de «tiempo aprendiendo bien»
+  ([blog Duolingo](https://blog.duolingo.com/time-spent-learning-well)), sin publicar cifras.
+- Un ex-CPO de Duolingo cuenta que un experimento de gamificación (otra mecánica) dio **resultado neutro** en retención
+  ([Lenny's Newsletter](https://www.lennysnewsletter.com/p/how-duolingo-reignited-user-growth)): no toda mecánica funciona.
+- [J] Lección: retos por *actividades variadas*, no por XP; dentro del plan, no aparte.

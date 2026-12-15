@@ -380,3 +380,86 @@ Baja complejidad, sin dependencias nuevas, todas offline. Cada una es aprobable 
 
 Las estimaciones de impacto son juicio propio [J], basado en las evidencias citadas; no hay datos de uso de Jaque
 para contrastarlas. Los «criterios de éxito» suponen alguna medición local (contadores en Dexie), no analítica externa.
+
+---
+
+## 10. Ampliación tras la revisión del usuario (2026-12-15)
+
+### NEW-020 · ¿Y si…? Explorar variantes en tus partidas
+- **Categoría**: Análisis.
+- **Referencia**: tablero de análisis con variantes de Lichess; análisis de Chess.com.
+- **Fuentes**: `COMPETITIVE_RESEARCH.md` §16.1.
+- **Qué es**: en la revisión de una partida tuya puedes mover cualquier pieza desde cualquier jugada para probar «¿y
+  si hubiera jugado esto?». Jaque evalúa al momento la jugada probada, muestra la respuesta del rival y deja seguir
+  la variante tantas jugadas como quieras, sin perder la partida original.
+- **Cómo funciona**: estás en la jugada 18 (marcada como error). Arrastras el alfil a otra casilla → aparece la
+  insignia de clasificación (la misma de `MoveBadge`: mejor, buena, imprecisión, error…) y una línea del entrenador:
+  «Buena idea: casi tan buena como la mejor (+1,2)» o «Cuidado: tras 19.Cxe5 pierdes el alfil». Botón «Respuesta
+  del rival» (el motor juega su mejor jugada) y sigues. Arriba, una miga «Partida › Tu variante (3 jugadas)» y
+  «Volver a la partida». Las variantes probadas quedan guardadas en la partida y se ven como ramas bajo la jugada.
+- **Qué problema resuelve**: hoy la revisión dice cuál era la mejor jugada pero no deja comprobar *tu* idea; para eso
+  habría que copiar la posición a Análisis a mano (y Análisis no se puede abrir desde una partida).
+- **Por qué merece la pena**: es lo que hace cualquier jugador al revisar: probar sus candidatas. Convierte la
+  revisión pasiva en activa y responde a la duda real («¿mi idea era mala o la ejecuté mal?»).
+- **Situación actual**: `GameReviewView.tsx:155` (tablero sin `movable`); `AnalysisPage.tsx` mueve piezas pero borra lo
+  posterior al jugar en medio (sin árbol); hay evaluación por jugada (`analyzeGame.ts`), clasificación y
+  `explainWrong`.
+- **Implementación propuesta**: (1) `lib/variationTree.ts`: árbol de jugadas puro (nodos con padre, añadir rama,
+  ir a nodo, línea principal), con tests; (2) en `GameReviewView`, tablero `movable` en el turno que toque; al mover se
+  crea una rama y se pide al motor evaluar la posición antes/después (MultiPV 1, profundidad acotada) para clasificar
+  con las mismas reglas que el análisis; (3) veredicto con `explainWrong`/`moveIdea`; (4) persistir ramas en Dexie
+  junto a la revisión (campo opcional; incluir en `syncSpecs` solo si se decide sincronizarlas); (5) reutilizar el árbol
+  en `AnalysisPage` para que tampoco pierda líneas (cambio pequeño en el mismo componente compartido).
+- **Complejidad**: Media. **Impacto esperado**: Alto.
+- **Dependencias**: Stockfish, `analyzeGame` (clasificación), Dexie; se solapa con MEJ-003 (jugar la posición contra
+  el motor) y lo complementa.
+- **Costes y mantenimiento**: 0 €; bajo.
+- **Compatibilidad**: web, PWA y Android; offline (partidas y motor en el dispositivo).
+- **Riesgos**: confundir partida real y variante (miga visible y color distinto en la lista de jugadas); conflicto con
+  la reproducción automática y los momentos clave (pausar al mover); coste del motor en móviles (evaluación corta
+  y cancelable); arrastres accidentales en móvil (MEJ-009 ayuda).
+- **Criterio de éxito**: % de revisiones en las que se prueba al menos una variante; uso repetido por usuario.
+- **Recomendación**: **aprobar** — petición directa del usuario, con evidencia de uso en Lichess y sin coste.
+
+### NEW-007 · Tácticas a ciegas — ficha ampliada
+- **Evidencia nueva** (§16.2): un estudio piloto sugiere que resolver tácticas a ciegas mejora el juego, pero es
+  pequeño; la ciencia sobre entrenar la visualización no es concluyente. Valoración: **evidencia sugerente, no probada**.
+- **Diseño concreto sin datos nuevos** (los puzzles de Jaque traen FEN + solución, no la partida previa):
+  1. *Ver lejos*: se muestra la posición inicial del puzzle y la jugada del rival y las primeras jugadas forzadas de la
+     solución se escriben como texto («…Txd8 2.Dxd8+ Rh7»); el tablero **no** cambia y tienes que jugar la siguiente
+     jugada de la solución sobre la posición que imaginas. Profundidad *k* = 1 → 3 jugadas según aciertos (solo
+     puzzles con solución larga, filtrables con los datos actuales).
+  2. *Memoria de posición*: se ve una posición 5 s, se oculta y preguntas cortas («¿dónde está el caballo blanco?»,
+     «¿qué pieza defiende f7?»). Comparte código con NEW-004.
+- **Dónde**: 4.º modo de Retos, visible desde N3; rating propio de «a ciegas» (Glicko-2 ya existente).
+- **Complejidad**: Baja-Media (sin script nuevo). **Riesgo principal**: frustración → empezar con *k*=1 y tablero
+  «fantasma» opcional (piezas semitransparentes).
+- **Recomendación**: encaja bien con NEW-004; buena candidata si quieres algo para N3–N5. Sigue pendiente de tu decisión.
+
+### NEW-008 · Ciclos de puzzles — por qué es dudosa
+1. **Evidencia floja**: solo los resultados de sus autores y anécdotas; ningún estudio controlado (§16.3).
+2. **Choca con lo que ya tiene Jaque**: el método repite con intervalos cada vez *más cortos*; Jaque usa FSRS, que
+   repite lo fallado a intervalos *crecientes*. Dos sistemas de repetición a la vez duplican repasos y confunden
+   («¿por qué me vuelve este puzzle?»).
+3. **Riesgo de memorizar posiciones** en lugar de patrones (crítica repetida).
+4. **Lo aprovechable ya existe**: la constancia (plan diario y racha) y la repetición de fallos (repaso FSRS).
+- **Alternativa barata si te interesa la idea**: «Mi colección», guardar con una estrella los puzzles que te gusten y
+  repasarlos cuando quieras, sin calendario. Valor bajo; no lo recomiendo salvo que lo quieras expresamente.
+- **Recomendación**: mantener en dudosa / rechazar.
+
+### NEW-013 · Retos semanales — ficha ampliada
+- **Evidencia nueva** (§16.4): Duolingo cambió sus retos de XP a misiones porque la gente «hacía trampa» acumulando
+  XP al final; las misiones buscan que vuelvas a diario y dan medallas coleccionables. No hay cifras públicas de su
+  efecto y un ex-directivo reconoce experimentos de gamificación con resultado neutro.
+- **Diseño concreto para Jaque**:
+  - Cada lunes un **tema de la semana** elegido de forma determinista *según tu punto débil* (Insights/`themeMastery`) o,
+    sin datos, rotando por pilares: «Semana de las clavadas».
+  - 4 misiones de **actividades distintas**, no de XP: 1 lección del tema, 15 puzzles del tema, 1 práctica jugable
+    (NEW-002) o 1 «remata tu ventaja» (NEW-003), 1 partida contra el entrenador (NEW-001).
+  - Las misiones entran **dentro del plan diario** como tareas sugeridas (sin pantalla nueva compitiendo con Inicio);
+    progreso con 4 anillos en la tarjeta del plan.
+  - Al completar: medalla de temporada con el glifo del tema (familia nueva en `achievements.ts`) y una celebración
+    pequeña (llama/vibración, según la memoria de diseño). Sin castigo por no terminar; no rompe la racha.
+- **Complejidad**: Baja-Media. **Impacto**: incierto pero barato; mejor *después* de NEW-001/002/003, que dan
+  variedad a las misiones.
+- **Recomendación**: pasar a **B** si se implementa dentro del plan diario tal como se describe. Pendiente de tu decisión.

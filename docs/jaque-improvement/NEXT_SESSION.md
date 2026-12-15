@@ -1,8 +1,10 @@
 # Siguiente sesión
 
 ## Etapa «Mejora continua» — estado (2026-12-15)
-**Etapa 1 (investigar y proponer) terminada.** No se ha tocado código. Se espera la decisión del usuario sobre las
-propuestas de `APPROVAL_BACKLOG.md` (NEW-001…019, MEJ-001…012; todas «Pendiente de revisión»).
+**Etapa 1 terminada; aprobadas NEW-001…005 y MEJ-001…012** (historial en `APPROVAL_BACKLOG.md`). **Siguiente: sesión
+I1** del plan de `MASTER_PLAN.md` (NEW-001 Jugar contra el entrenador + MEJ-003). Pendiente de respuesta del usuario:
+aprobar o no NEW-014, NEW-015 (solo las valoró bien), NEW-020 (su idea de variantes, ficha en `FEATURE_IDEAS.md` §10),
+NEW-007 y NEW-013 (fichas ampliadas). No implementar nada que no esté «Aprobada».
 
 Al empezar la próxima sesión:
 1. Leer este fichero → `APPROVAL_BACKLOG.md` (qué está aprobado) → la ficha de cada ID aprobado en `FEATURE_IDEAS.md`.

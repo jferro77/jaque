@@ -82,11 +82,27 @@ NEW-001…019 y mejoras MEJ-001…012), `APPROVAL_BACKLOG.md` (estado de cada ID
 | Etapa | Objetivo | Estado |
 |---|---|---|
 | 1 | Investigar y proponer (sin tocar código) | ✅ 2026-12-15 |
-| 2 | Implementar las propuestas aprobadas (una o un grupo relacionado por sesión) | ⏳ esperando aprobación |
+| 2 | Implementar las propuestas aprobadas (una o un grupo relacionado por sesión) | ⏳ aprobadas NEW-001…005 y MEJ-001…012; siguiente: I1 |
 | 3 | Auditar y corregir solo el código modificado | — |
 
 Reglas: ninguna propuesta se implementa sin «Aprobada» explícita del usuario en el chat; si una idea necesita cambios
 sustanciales al implementarla, se consulta antes; dependencias entre propuestas en `FEATURE_IDEAS.md` § 8.
+
+### Plan de implementación de lo aprobado (etapa 2)
+Aprobadas el 2026-12-15: NEW-001…005 y MEJ-001…012. Una sesión por fila; cada una termina con tests, lint, build,
+prueba visual (375 px y escritorio), `IMPLEMENTATION_LOG.md`, backlog → «Implementada», `STATUS.md` y commit.
+
+| Sesión | Contenido | Depende de |
+|---|---|---|
+| I1 | NEW-001 Jugar contra el entrenador (modo partida, rival por MultiPV, ayudas, guardado como partida, entrada «Jugar») + MEJ-003 | — |
+| I2 | NEW-002 paso `play` (esquema, validador, componente, repaso FSRS) + prácticas de finales N1–N2 | I1 |
+| I3 | NEW-002 prácticas N3 + NEW-003 Remata tu ventaja + NEW-005 Ruta del nivel | I2 |
+| I4 | NEW-004 Visión del tablero + MEJ-001, MEJ-002, MEJ-005, MEJ-010 | — |
+| I5 | MEJ-004, MEJ-006, MEJ-007, MEJ-008, MEJ-009, MEJ-011, MEJ-012 | — |
+| A1 | Auditoría selectiva del alcance modificado (`MODIFIED_SCOPE_AUDIT.md`) | I1–I5 |
+
+Si el usuario aprueba NEW-020 (variantes en tus partidas), va como I6 antes de A1; NEW-014/015 solo con aprobación
+explícita (hoy: valoración positiva) y NEW-014 después de I1.
 
 ## Reglas de trabajo
 - Al empezar: `NEXT_SESSION.md` → este plan → `ISSUES.md` → `git status` → solo los ficheros necesarios.

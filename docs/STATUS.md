@@ -1480,3 +1480,9 @@ Las mediciones de rendimiento de la app (`jaque:perf`) se quedan con las de la p
   tarjeta héroe; onboarding visual (losetas por nivel, objetivo con llamas, una línea por paso); prueba de nivel y
   repertorio con el kit; selector de temas de Puzzles en losetas; Ajustes con glifo por sección. 336 tests, lint 0,
   build ✅. Siguiente: Fase 7 (seguridad, rendimiento, accesibilidad).
+
+## Transformación integral · Fase 7: seguridad, rendimiento y accesibilidad (2026-12-15)
+- CSP y RLS revisadas (bien); migración `0007_harden_functions.sql` y secreto del cron en tiempo constante (sin
+  aplicar en Supabase); `npm audit` de producción 0; privacidad en inglés; contraste «Nocturno» corregido (54 fallos →
+  0 en 13 pantallas × 2 temas). 337 tests, lint 0, build ✅. Siguiente: Fase 8 (integración).
+

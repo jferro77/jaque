@@ -128,7 +128,7 @@ export default function OpeningTrainer({ onChooseRepertoire, onLesson }: { onCho
                   <span className="text-xs font-semibold text-white/80">{lines.length === 1 ? t('línea') : t('líneas')}</span>
                 </span>
                 {(due > 0 || toLearn.length === 0) && (
-                  <span className={`rounded-[14px] px-3 py-2 text-gray-900 ${due > 0 ? 'bg-[#ff4d94]' : 'bg-[#4ade80]'}`}>
+                  <span className={`rounded-[14px] px-3 py-2 text-[#14121f] ${due > 0 ? 'bg-[#ff4d94]' : 'bg-[#4ade80]'}`}>
                     <span className="figure block text-3xl leading-none">{due > 0 ? due : <Icon name="check" size={28} />}</span>
                     <span className="text-xs font-bold">{due > 0 ? (due === 1 ? t('jugada por repasar') : t('jugadas por repasar')) : t('todo al día')}</span>
                   </span>

@@ -146,3 +146,17 @@ aperturas con fallo. No ejecutado: `npm run e2e`.
 
 No visto: medallas desbloqueadas (perfil sin logros) y aviso de logro; prueba de nivel por dentro y su resultado;
 repertorio con `IconTabs`; escritorio. No ejecutado: `npm run e2e`.
+
+## Fase 7 (2026-12-15)
+| Comprobación | Resultado |
+|---|---|
+| `npm test` | ✅ 337 (+2 saltados) |
+| `npm run lint` | ✅ 0 avisos |
+| `npm run build` | ✅ |
+| `npm audit --omit=dev` | ✅ 0 |
+| `scripts/a11y-audit.js` (13 pantallas × 2 temas, 390 px) | ✅ 0 contraste bajo, 0 < 12 px (antes 54 + 5) |
+| Privacidad en inglés (vista previa) | ✅ `lang="en"`, texto inglés |
+
+No hecho: aplicar `0007` en Supabase ni redeplegar `send-reminders`; medir la memoria del motor; auditar el onboarding
+con un perfil nuevo; `npm run e2e`.
+

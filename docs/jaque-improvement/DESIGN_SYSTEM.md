@@ -12,6 +12,8 @@ Elegido por el usuario entre 3 propuestas (Eléctrico, Nocturno, Deportivo). Tok
   `analysis` azul, `openings` verde (`--color-<pilar>`). Aplicados en 6b con `PILLAR_LOOK` (`lessons/look.ts`):
   glifo SVG por pilar (`swords`, `branches`, `crown`, `rook`, `bolt`, `analysis`, `lessons`) sobre fondo
   `pillarSoft(color)` (`color-mix` al 18 %, borde al 40 %); relleno sólido con texto `text-gray-900` (invierte en claro).
+  **Texto** sobre `pillarSoft` → `pillarInk(color)` (el color puro no llega a 4,5:1). Brillo de héroe → `heroGlow(color)`
+  (45 % claro / 28 % oscuro). Sobre un fondo vivo fijo (p. ej. `#ff4d94`), texto oscuro fijo `#14121f`, no `gray-900`.
 - Tarjeta héroe: `bg-brand-field` + `radial-gradient` del color del pilar + glifo grande al 25 %; cifras en lima fija
   `#c6f432` (el campo es oscuro en ambos modos).
 

@@ -140,6 +140,13 @@ personales (sin correo, user_id ni IP; se quitan correos, query de las URL y cad
    Para forzar uno en producción: en la consola del navegador, `setTimeout(() => { throw new Error('prueba') })`.
    Para quitar el borrado automático: `select cron.unschedule('jaque-client-errors-30d');`.
 
+## 9. Endurecer funciones (Fase 7, recomendado)
+SQL Editor → pega `supabase/migrations/0007_harden_functions.sql` → **Run**. Quita el permiso EXECUTE de
+`anon`/`authenticated`/PUBLIC a las funciones de trigger (`handle_new_user`, `limit_sync_records`,
+`track_sync_usage`, `limit_client_errors`, `touch_updated_at`). Los triggers siguen funcionando (Postgres solo
+comprueba EXECUTE al crear el trigger). Comprobar en Advisors → Security que no queda el aviso «security definer
+function executable by anon». **Sin aplicar todavía en el proyecto real.**
+
 ## Lichess y Chess.com
 No hace falta registrar nada:
 - **Lichess** usa OAuth con PKCE sin secreto ni registro previo (el `client_id` es libre: `jaque-app`). Solo se

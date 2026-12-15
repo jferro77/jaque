@@ -5,7 +5,7 @@ import { LEVELS } from '../../lib/levels'
 import Icon from '../../ui/Icon'
 import { XP } from '../../lib/xp'
 import { PillarTile } from './visual'
-import { PILLAR_LOOK, PILLAR_NAMES, pillarSoft } from './look'
+import { PILLAR_LOOK, PILLAR_NAMES, heroGlow, pillarInk, pillarSoft } from './look'
 import Coach from '../../ui/Coach'
 import { t } from '../../i18n'
 
@@ -135,7 +135,7 @@ export default function LessonList({ onOpen, level }: { onOpen: (id: string) => 
                       >
                         <span
                           className={`figure grid h-10 w-10 shrink-0 place-items-center rounded-full tabular-nums ${isDone ? 'bg-ok text-gray-900' : isNext ? `${look.bg} text-gray-900` : ''}`}
-                          style={isDone || isNext ? undefined : { color: look.color, background: pillarSoft(look.color) }}
+                          style={isDone || isNext ? undefined : { color: pillarInk(look.color), background: pillarSoft(look.color) }}
                           aria-label={isDone ? t('Completada') : undefined}
                           role={isDone ? 'img' : undefined}
                         >
@@ -165,7 +165,7 @@ function NextUp({ lesson, onOpen }: { lesson: (typeof LESSONS)[number]; onOpen: 
   return (
     <button
       className="relative flex w-full items-center gap-4 overflow-hidden rounded-[var(--radius-lg)] bg-brand-field p-5 text-left text-white shadow-[var(--shadow-card)] transition-transform animate-rise active:scale-[0.99]"
-      style={{ backgroundImage: `radial-gradient(120% 140% at 100% 0%, ${pillarSoft(look.color, 45)}, transparent 60%)` }}
+      style={{ backgroundImage: heroGlow(look.color) }}
       onClick={onOpen}
     >
       <span className="pointer-events-none absolute -bottom-6 -right-4 opacity-25" style={{ color: look.color }} aria-hidden="true">

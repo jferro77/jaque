@@ -1,16 +1,23 @@
 # Siguiente sesión
 
-**Fase completada**: 6d (Progreso, Logros, Cuenta/Ajustes, Onboarding y selector de temas), 2026-12-15. Detalle en
-`PROGRESS.md`. Base: 336 tests (+1 fichero en vivo saltado), lint 0, build ✅.
+**Fase completada**: 7 (seguridad, rendimiento, accesibilidad), 2026-12-15. Detalle en `PROGRESS.md`. Base: 337
+tests (+2 saltados), lint 0, build ✅.
 
-**Siguiente tarea concreta: Fase 7 — Seguridad, rendimiento y accesibilidad** (orden: 6d ✅ → **7** → 8; ver
-`MASTER_PLAN.md`, Fase 7).
-1. `git status`. CSP (`index.html`/cabeceras), RLS y funciones de Supabase (`supabase/`), `npm audit`.
-2. Privacidad/RGPD: textos de `PrivacyPage` solo en español (JQ-015), revisar qué se guarda y se envía.
-3. Memoria del motor (JQ-011, medir), `scripts/a11y-audit.js` y **contraste de la paleta «Nocturno»** en claro y
-   oscuro: en especial el texto sobre `pillarSoft(...)` de las losetas nuevas (temas de Puzzles, niveles del onboarding,
-   píldoras de bienvenida) y el gris de las medallas bloqueadas.
-4. Cerrar: documentos de esta carpeta, sección corta en `docs/STATUS.md`, commit.
+**Siguiente tarea concreta: Fase 8 — Integración** (última; ver `MASTER_PLAN.md`, Fase 8).
+1. `git status`. `npm test`, `npm run lint`, `npm run build` y **`npm run e2e`** (no se ha corrido desde la fase 6).
+2. Recorrido visual en la vista previa, móvil 375 px y escritorio, claro y oscuro: todas las pantallas; consola sin
+   errores. Repasar los «Pendiente de 6b/6c/6d» de abajo que se puedan ver sin cuenta real.
+3. `scripts/a11y-audit.js` otra vez sobre lo que cambie, y sobre el **onboarding con un perfil nuevo** (en una pestaña
+   aparte o con una base Dexie vacía; no se pudo en la 7 sin borrar el perfil del usuario).
+4. Cerrar: documentos, sección en `docs/STATUS.md`, commit.
+
+**Para el usuario (fuera del código, no bloquea)**:
+- Aplicar `supabase/migrations/0007_harden_functions.sql` en el SQL Editor (`docs/supabase.md` § 9) y redeplegar
+  `send-reminders` (`supabase functions deploy send-reminders --no-verify-jwt`). No se tocó producción.
+- Medir la memoria del motor (JQ-011): Chrome → Más herramientas → Administrador de tareas (columna «Memoria»),
+  abrir Análisis, analizar, salir a Inicio y esperar > 60 s: debe bajar ~160 MB. En Android, `adb shell dumpsys
+  meminfo app.jaque` antes/después.
+- `npm audit` de desarrollo (JQ-035): revisar al actualizar `@capacitor/cli` (tar 8) y `vite-plugin-pwa`.
 
 **Pendiente de 6d** (no bloquea): ver medallas desbloqueadas (metal + glifo oscuro) y el aviso «¡Logro desbloqueado!»
 con medalla; la prueba de nivel por dentro y su resultado (`HeroCard` del nivel); el repertorio con `IconTabs` de

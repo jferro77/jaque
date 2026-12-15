@@ -126,7 +126,7 @@ export default function RepertoireChooser({ level: initialLevel, onDone, onboard
                     <span className="min-w-0 flex-1">
                       <span className="block pr-7 font-display font-bold leading-tight">{o.name}</span>
                       <span className="mt-1 block font-mono text-xs text-gray-300">{pretty(o.san)}</span>
-                      <span className="mt-1 line-clamp-2 block text-sm text-gray-400">{o.idea}</span>
+                      <span className="mt-1 line-clamp-2 block text-sm text-gray-300">{o.idea}</span>
                     </span>
                     <span className={`absolute right-2 top-2 grid h-6 w-6 place-items-center rounded-full border-2 ${on ? 'border-brand bg-brand text-on-brand' : 'border-gray-500'}`} aria-hidden="true">
                       {on && <Icon name="check" size={14} />}

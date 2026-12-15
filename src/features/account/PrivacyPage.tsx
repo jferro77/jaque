@@ -1,9 +1,16 @@
 import { PRIVACY_SECTIONS, PRIVACY_UPDATED } from '../../content/privacy'
+import { PRIVACY_EN_SECTIONS, PRIVACY_EN_UPDATED } from '../../content/privacy-en'
 import Icon from '../../ui/Icon'
-import { t } from '../../i18n'
+import { getLang, t } from '../../i18n'
 
-/** Política de privacidad (`?v=privacy`). El mismo texto está en `public/privacidad.html`. */
+/**
+ * Política de privacidad (`?v=privacy`). El texto en español está también en `public/privacidad.html`; en inglés,
+ * `content/privacy-en.ts` (JQ-015).
+ */
 export default function PrivacyPage({ onBack }: { onBack: () => void }) {
+  const en = getLang() === 'en'
+  const sections = en ? PRIVACY_EN_SECTIONS : PRIVACY_SECTIONS
+  const updated = en ? PRIVACY_EN_UPDATED : PRIVACY_UPDATED
   return (
     <article className="mx-auto max-w-2xl space-y-4">
       <button className="btn btn-ghost -ml-2 px-2" onClick={onBack}>
@@ -12,9 +19,9 @@ export default function PrivacyPage({ onBack }: { onBack: () => void }) {
       </button>
       <header className="space-y-1">
         <h1 className="page-title">{t('Privacidad')}</h1>
-        <p className="text-sm text-gray-400">{t('Última actualización:')} {PRIVACY_UPDATED}</p>
+        <p className="text-sm text-gray-400">{t('Última actualización:')} {updated}</p>
       </header>
-      {PRIVACY_SECTIONS.map((s) => (
+      {sections.map((s) => (
         <section key={s.title} className="card space-y-2">
           <h2 className="text-lg">{s.title}</h2>
           {s.paragraphs.slice(0, 1).map((p) => (

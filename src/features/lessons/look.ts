@@ -14,6 +14,20 @@ export const PILLAR_LOOK: Record<string, { icon: IconName; color: string; bg: st
 /** Fondo suave del color del pilar (vale en claro y oscuro). */
 export const pillarSoft = (color: string, pct = 18) => `color-mix(in oklab, ${color} ${pct}%, transparent)`
 
+/**
+ * Brillo de las tarjetas héroe (fondo índigo fijo). En oscuro los colores de pilar son claros: al 45 % la esquina
+ * dejaba el texto blanco al 70 % en ~3,2:1 (lima, cian, ámbar); al 28 % queda ≥ 4,5:1 (Fase 7).
+ */
+export const heroGlow = (color: string) =>
+  `radial-gradient(120% 140% at 100% 0%, light-dark(${pillarSoft(color, 45)}, ${pillarSoft(color, 28)}), transparent 60%)`
+
+/**
+ * Color del pilar para TEXTO sobre `pillarSoft(...)`: el color puro se queda en 3,9–4,4:1 (Fase 7, auditoría de
+ * contraste); mezclado un 30 % con el color del texto (`gray-100`, oscuro en claro y claro en oscuro) pasa de 4,5:1 en
+ * los dos temas sin perder el tono. Los glifos (no texto) pueden seguir usando el color puro (basta 3:1).
+ */
+export const pillarInk = (color: string) => `color-mix(in oklab, ${color} 70%, var(--color-gray-100))`
+
 /** Trocea un texto largo en bocadillos cortos (párrafos y luego frases, ~150 caracteres). */
 export function chunkText(text: string, max = 150): string[] {
   const out: string[] = []

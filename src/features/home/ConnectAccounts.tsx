@@ -37,7 +37,7 @@ export default function ConnectAccounts({ compact = false }: { compact?: boolean
               <Icon name="check" size={16} />
             </span>
             <span className="truncate">{l.username}</span>
-            <span className="shrink-0 text-gray-400">· {SITE_NAME[l.id]}</span>
+            <span className="shrink-0 text-gray-300">· {SITE_NAME[l.id]}</span>
           </span>
         ))}
         <span className="flex items-center gap-1 text-xs font-semibold text-gray-400">

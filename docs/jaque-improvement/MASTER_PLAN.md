@@ -62,7 +62,7 @@ mínimo de partidas en rivales (JQ-006).
   `src/ui/Mascot.tsx` (JQ-013). Revisar también logo/icono (`docs/iconos/`, `scripts/make-icons.ts`).
 - 6b. Inicio, Plan, Lecciones. 6c. Puzzles, Aperturas, Partidas. 6d. Progreso, Logros, Cuenta/Ajustes, Onboarding.
 
-**Fase 7 — Seguridad/rendimiento/a11y** (1 sesión): CSP, RLS y funciones de Supabase, `npm audit`, privacidad/RGPD
+**Fase 7 — Seguridad/rendimiento/a11y** (1 sesión, ✅ 2026-12-15): CSP, RLS y funciones de Supabase, `npm audit`, privacidad/RGPD
 (textos solo en español, JQ-015), memoria del motor, `scripts/a11y-audit.js`, contraste de la paleta nueva.
 
 **Fase 8 — Integración** (1 sesión): tests + e2e + build, recorrido visual móvil/escritorio, consola, regresiones.

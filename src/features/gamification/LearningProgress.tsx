@@ -160,7 +160,7 @@ function LessonMapCard({ map, level, done }: { map: ReturnType<typeof lessonMap>
           <tbody>
             {map.map((row) => (
               <tr key={row.level}>
-                <th scope="row" className={`text-left text-[11px] font-bold leading-tight ${row.level === level ? 'text-brand' : 'text-gray-400'}`}>
+                <th scope="row" className={`text-left text-xs font-bold leading-tight ${row.level === level ? 'text-brand' : 'text-gray-400'}`}>
                   {LEVELS.find((l) => l.id === row.level)?.name}
                 </th>
                 {row.cells.map((c) => {

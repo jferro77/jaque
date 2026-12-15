@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import Icon, { type IconName } from './Icon'
 import Coach from './Coach'
 import type { CoachMood } from './coachPrefs'
-import { pillarSoft as soft } from '../features/lessons/look'
+import { heroGlow, pillarSoft as soft } from '../features/lessons/look'
 
 
 export interface TabItem<T extends string> {
@@ -98,7 +98,7 @@ export function HeroCard({ color, icon, children, className = '' }: { color: str
   return (
     <div
       className={`relative overflow-hidden rounded-[var(--radius-lg)] bg-brand-field p-5 text-white shadow-[var(--shadow-card)] ${className}`}
-      style={{ backgroundImage: `radial-gradient(120% 140% at 100% 0%, ${soft(color, 45)}, transparent 60%)` }}
+      style={{ backgroundImage: heroGlow(color) }}
     >
       <span className="pointer-events-none absolute -bottom-6 -right-4 opacity-25" style={{ color }} aria-hidden="true">
         <Icon name={icon} size={130} />

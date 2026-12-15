@@ -199,3 +199,20 @@
 - **Cuenta/Ajustes**: cabecera con glifo y `SectionHead` (nuevo en el kit) en cada sección.
 - Visto en la vista previa (móvil 375 px): Progreso (claro y oscuro), Logros, onboarding completo, selector de temas
   (elegir y volver a Mezcla), Cuenta (oscuro). Sin errores de consola. 336 tests, lint 0, build ✅.
+
+## Fase 7 — Seguridad, rendimiento y accesibilidad (2026-12-15)
+- **CSP/cabeceras**: `public/_headers` y `vercel.json` iguales y completos (script-src propio + wasm, connect-src solo
+  Supabase/Lichess/Chess.com, frame-ancestors none, HSTS…). Los únicos orígenes del código coinciden. Sin cambios.
+- **Supabase (JQ-034)**: RLS revisada en `profiles`, `sync_records`, `push_subscriptions`, `sync_usage`,
+  `client_errors` (todas con `(select auth.uid())`, escritura limitada, `delete_account` y `reminders_due` con grants
+  justos). Nueva `0007_harden_functions.sql`: quita EXECUTE a las funciones de trigger. `send-reminders`: secreto
+  comparado en tiempo constante. **No aplicado en el proyecto real** (`docs/supabase.md` § 9).
+- **npm audit (JQ-035)**: producción 0; desarrollo 9 sin arreglo compatible (documentado).
+- **Privacidad (JQ-015)**: versión inglesa en `content/privacy-en.ts`; `PrivacyPage` elige por idioma; test de misma
+  estructura. Revisado qué se envía: solo Supabase (cuenta/sync/push/errores), Lichess y Chess.com (descarga).
+- **Contraste (JQ-033)**: `scripts/a11y-audit.js` en 13 pantallas × claro/oscuro (móvil 390 px): 54 fallos → 0.
+  `pillarInk()`, `heroGlow()`; texto oscuro fijo en el héroe de Aperturas; `gray-300` en 2 sitios; 12 px en Progreso.
+  Medallas bloqueadas (glifo `gray-400` sobre `gray-900`) ≈ 6:1 en los dos temas: bien. Onboarding por cálculo.
+- **Memoria del motor (JQ-011)**: no medible desde aquí (`performance.memory` no cuenta los Workers y
+  `measureUserAgentSpecificMemory` exige aislamiento entre orígenes). Procedimiento en `NEXT_SESSION.md`.
+

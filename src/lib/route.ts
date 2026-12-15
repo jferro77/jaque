@@ -19,6 +19,7 @@ export type View =
   | { name: 'review'; tab?: ReviewTab; gameId?: string; ply?: number; rival?: string; site?: 'lichess' | 'chesscom' }
   | { name: 'mistakes'; gameId?: string }
   | { name: 'play'; fen: string; color: Color; back: View }
+  | { name: 'match' }
   | { name: 'placement' }
   | { name: 'repertoire' }
   | { name: 'progress' }
@@ -27,7 +28,7 @@ export type View =
   | { name: 'run'; mode?: RunMode }
   | { name: 'privacy' }
 
-const SIMPLE = ['home', 'lessonReview', 'openings', 'analysis', 'account', 'placement', 'repertoire', 'progress', 'achievements', 'daily', 'privacy'] as const
+const SIMPLE = ['home', 'match', 'lessonReview', 'openings', 'analysis', 'account', 'placement', 'repertoire', 'progress', 'achievements', 'daily', 'privacy'] as const
 const TABS: ReviewTab[] = ['games', 'report', 'tree', 'scout']
 const RUN_MODES: RunMode[] = ['rush3', 'rush5', 'survival', 'streak']
 

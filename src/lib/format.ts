@@ -27,6 +27,7 @@ export const SPEED_NAMES: Record<string, string> = {
   classical: t('Clásica'),
   correspondence: t('Correspondencia'),
   daily: t('Diaria'),
+  untimed: t('Sin reloj'),
 }
 
 export const speedName = (s: string) => SPEED_NAMES[s] ?? (s ? s[0].toUpperCase() + s.slice(1) : '')

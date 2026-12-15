@@ -6,7 +6,7 @@ Implementada · Verificada. **Solo el usuario cambia una propuesta a «Aprobada�
 
 | ID | Nombre | Grupo | Complejidad | Impacto | Estado | Fecha | Notas del usuario |
 |---|---|---|---|---|---|---|---|
-| NEW-001 | Jugar contra el entrenador | A | Media | Muy alto | Aprobada | 2026-12-15 | |
+| NEW-001 | Jugar contra el entrenador | A | Media | Muy alto | Implementada | 2026-12-15 | I1 (2026-12-15) |
 | NEW-002 | Prácticas jugables (finales y posiciones clave) | A | Media | Alto | Aprobada | 2026-12-15 | Depende de NEW-001 |
 | NEW-003 | Remata tu ventaja | A | Baja-Media | Alto | Aprobada | 2026-12-15 | Depende de NEW-002 |
 | NEW-004 | Visión del tablero | A | Baja | Medio-Alto | Aprobada | 2026-12-15 | |
@@ -28,7 +28,7 @@ Implementada · Verificada. **Solo el usuario cambia una propuesta a «Aprobada�
 | NEW-020 | ¿Y si…? Explorar variantes en tus partidas | A (propuesta) | Media | Alto | Aprobada con modificaciones | 2026-12-15 | Mover también las piezas del rival; flecha de la mejor jugada si la tuya es «buena» o peor (FEATURE_IDEAS §10) |
 | MEJ-001 | Historial de puzzles | Pequeña | Baja | Medio | Aprobada | 2026-12-15 | |
 | MEJ-002 | Entrenar mi tema más flojo | Pequeña | Baja | Medio | Aprobada | 2026-12-15 | |
-| MEJ-003 | «Juega esta posición» en lecciones y Análisis | Pequeña | Baja | Medio | Aprobada | 2026-12-15 | Mejor tras NEW-001 |
+| MEJ-003 | «Juega esta posición» en lecciones y Análisis | Pequeña | Baja | Medio | Implementada | 2026-12-15 | I1 (2026-12-15) |
 | MEJ-004 | Copiar FEN/PGN y compartir | Pequeña | Baja | Medio | Aprobada | 2026-12-15 | |
 | MEJ-005 | Tema del puzzle con enlace a su lección | Pequeña | Baja | Medio | Aprobada | 2026-12-15 | |
 | MEJ-006 | Tope de repasos por día | Pequeña | Baja | Medio | Aprobada | 2026-12-15 | |

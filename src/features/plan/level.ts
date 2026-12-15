@@ -19,7 +19,8 @@ export async function loadGamePerformances(): Promise<GamePerformance[]> {
   const byId = new Map(games.map((g) => [g.id, g]))
   return reviews.flatMap((r) => {
     const g = byId.get(r.gameId)
-    return g ? [{ performance: mySide(g, r).performance, playedAt: g.playedAt }] : []
+    // Las partidas contra el entrenador con ayudas no dicen cuánto juegas (NEW-001).
+    return g && !g.practice ? [{ performance: mySide(g, r).performance, playedAt: g.playedAt }] : []
   })
 }
 

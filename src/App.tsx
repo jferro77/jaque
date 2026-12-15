@@ -35,6 +35,7 @@ const PlacementTest = lazy(() => import('./features/plan/PlacementTest'))
 const GameReviewView = lazy(() => import('./features/review/GameReviewView'))
 const MistakeTrainer = lazy(() => import('./features/review/MistakeTrainer'))
 const PlayVsEngine = lazy(() => import('./features/review/PlayVsEngine'))
+const PlayPage = lazy(() => import('./features/play/PlayPage'))
 const ReviewPage = lazy(() => import('./features/review/ReviewPage'))
 const ProgressPage = lazy(() => import('./features/gamification/ProgressPage'))
 const AchievementsPage = lazy(() => import('./features/gamification/AchievementsPage'))
@@ -48,6 +49,7 @@ const PrivacyPage = lazy(() => import('./features/account/PrivacyPage'))
 
 const TABS: { name: View['name']; label: string; icon: IconName; primary?: boolean; hint: string }[] = [
   { name: 'home', label: t('Inicio'), icon: 'home', primary: true, hint: t('Tu día y tus partidas') },
+  { name: 'match', label: t('Jugar'), icon: 'play', primary: true, hint: t('Partida contra el entrenador') },
   { name: 'review', label: t('Partidas'), icon: 'games', primary: true, hint: t('Tus partidas analizadas') },
   { name: 'puzzles', label: t('Puzzles'), icon: 'puzzles', primary: true, hint: t('Táctica a tu nivel') },
   { name: 'lessons', label: t('Lecciones'), icon: 'lessons', primary: true, hint: t('El curso por niveles') },
@@ -435,6 +437,7 @@ export default function App() {
             <MistakeTrainer key={view.gameId ?? 'due'} gameId={view.gameId} onOpenGame={openGame} onGames={() => go({ name: 'review' })} />
           </div>
         )}
+        {view.name === 'match' && <PlayPage level={level} onOpenGame={(id) => openGame(id)} />}
         {view.name === 'play' && <PlayVsEngine fen={view.fen} color={view.color} level={level} onBack={() => go(view.back)} />}
         {view.name === 'placement' && (
           <PlacementTest
@@ -450,7 +453,7 @@ export default function App() {
         )}
         {view.name === 'repertoire' && <RepertoireChooser level={level} onDone={() => go({ name: 'home' })} />}
         {view.name === 'openings' && <OpeningTrainer onChooseRepertoire={() => go({ name: 'repertoire' })} onLesson={openLesson} />}
-        {view.name === 'analysis' && <AnalysisPage />}
+        {view.name === 'analysis' && <AnalysisPage onPlay={(fen, color) => go({ name: 'play', fen, color, back: { name: 'analysis' } })} />}
         {view.name === 'account' && <AccountPage onPrivacy={() => go({ name: 'privacy' })} />}
         {view.name === 'privacy' && <PrivacyPage onBack={() => go({ name: 'account' })} />}
         {view.name === 'lessons' &&
@@ -460,6 +463,7 @@ export default function App() {
               onExit={() => setView({ name: 'lessons' })}
               onPractice={(theme) => setView({ name: 'puzzles', theme })}
               onTask={onTask}
+              onPlay={(fen, color) => go({ name: 'play', fen, color, back: view })}
             />
           ) : (
             <LessonList key={level} level={level} onOpen={(lessonId) => setView({ name: 'lessons', lessonId })} />

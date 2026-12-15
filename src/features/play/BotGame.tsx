@@ -1,0 +1,346 @@
+import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { Chess } from 'chess.js'
+import Board from '../board/Board'
+import { drawText, gameStatus, playUci, type Color } from '../../lib/chess'
+import { botAcceptsDraw, lineScore, pickBotMove, type BotProfile, type GameOutcome } from '../../lib/bot'
+import { explainWrong } from '../../lib/whyWrong'
+import { getEngine } from '../engine/engine'
+import { CoachSays, GlyphTile } from '../../ui/kit'
+import Icon, { type IconName } from '../../ui/Icon'
+import { localSan } from '../../lib/openings'
+import { botLook } from './botLook'
+import { t } from '../../i18n'
+
+export interface Aids {
+  /** Aviso antes de dejar una pieza sin defensa o permitir mate en una. */
+  warn: boolean
+  hint: boolean
+  undo: boolean
+}
+
+export interface GameResult {
+  outcome: GameOutcome
+  termination: string
+  /** Jugadas en SAN inglesa desde `startFen`. */
+  moves: string[]
+  practice: boolean
+}
+
+interface Props {
+  startFen: string
+  color: Color
+  bot: BotProfile
+  aids: Aids
+  /** Jugadas ya hechas (SAN) para retomar una partida a medias. */
+  initialMoves?: string[]
+  initialPractice?: boolean
+  /** Cada jugada (para guardar la partida a medias). */
+  onProgress?: (moves: string[], practice: boolean) => void
+  onEnd?: (r: GameResult) => void
+  /** Botones bajo el resultado (revancha, ver análisis…). */
+  endActions?: (r: GameResult) => ReactNode
+}
+
+interface Ply {
+  fen: string
+  san?: string
+  uci?: string
+}
+
+function replay(startFen: string, sans: string[]): Ply[] {
+  const c = new Chess(startFen)
+  const out: Ply[] = [{ fen: startFen }]
+  for (const s of sans) {
+    try {
+      const m = c.move(s)
+      out.push({ fen: c.fen(), san: m.san, uci: m.lan })
+    } catch {
+      break
+    }
+  }
+  return out
+}
+
+const sideOf = (fen: string): Color => (fen.split(' ')[1] === 'w' ? 'white' : 'black')
+
+/** Partida contra un rival del entrenador desde `startFen`, con ayudas opcionales. */
+export default function BotGame({ startFen, color, bot, aids, initialMoves, initialPractice, onProgress, onEnd, endActions }: Props) {
+  const [plies, setPlies] = useState<Ply[]>(() => replay(startFen, initialMoves ?? []))
+  const [practice, setPractice] = useState(!!initialPractice)
+  const [warning, setWarning] = useState<{ uci: string; text: string; square?: string } | null>(null)
+  const [hint, setHint] = useState<string | null>(null)
+  const [hintBusy, setHintBusy] = useState(false)
+  const [manualEnd, setManualEnd] = useState<{ outcome: GameOutcome; termination: string } | null>(null)
+  const [drawRefused, setDrawRefused] = useState(false)
+  const [confirmResign, setConfirmResign] = useState(false)
+  const botEval = useRef<number | null>(null)
+  /** Sube con cada deshacer/reinicio: una respuesta del motor ya pedida se descarta. */
+  const gen = useRef(0)
+  const alive = useRef(true)
+  const reported = useRef(false)
+  const look = botLook(bot.level)
+
+  const pos = plies[plies.length - 1].fen
+  const fens = plies.map((p) => p.fen)
+  const status = gameStatus(pos, fens)
+  const result: GameResult | null = manualEnd
+    ? { ...manualEnd, moves: sans(plies), practice }
+    : status.over
+      ? {
+          outcome: status.reason === 'checkmate' ? (status.winner === color ? 'win' : 'loss') : 'draw',
+          termination: status.reason === 'checkmate' ? 'mate' : status.reason,
+          moves: sans(plies),
+          practice,
+        }
+      : null
+
+  useEffect(() => {
+    alive.current = true
+    return () => {
+      alive.current = false
+      getEngine().stop()
+    }
+  }, [])
+
+  // Le toca al rival (al empezar, al retomar o tras tu jugada): piensa y mueve.
+  useEffect(() => {
+    if (result || sideOf(pos) === color) return
+    const my = ++gen.current
+    void (async () => {
+      const ev = await getEngine().lines(pos, bot.depth, bot.multipv, bot.movetime)
+      if (!alive.current || my !== gen.current) return
+      const uci = pickBotMove(ev.lines, bot)
+      botEval.current = ev.lines.length ? Math.max(...ev.lines.map(lineScore)) : null
+      const c = new Chess(pos)
+      const m = uci ? playUci(c, uci) : null
+      if (m && uci) setPlies((p) => [...p, { fen: c.fen(), san: m.san, uci }])
+    })()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pos])
+
+  useEffect(() => {
+    onProgress?.(sans(plies), practice)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [plies, practice])
+
+  useEffect(() => {
+    if (!result || reported.current) return
+    reported.current = true
+    onEnd?.(result)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [!!result])
+
+  function play(uci: string) {
+    const c = new Chess(pos)
+    const m = playUci(c, uci)
+    if (!m) return
+    setWarning(null)
+    setHint(null)
+    setDrawRefused(false)
+    setPlies((p) => [...p, { fen: c.fen(), san: m.san, uci }])
+  }
+
+  function onMove(uci: string) {
+    if (aids.warn) {
+      const { refutation } = explainWrong({ fen: pos, wrong: uci })
+      if (refutation) {
+        const sq = /\b([a-h][1-8])\b/.exec(refutation)?.[1]
+        setPractice(true)
+        setWarning({ uci, text: refutation, square: sq })
+        return
+      }
+    }
+    play(uci)
+  }
+
+  async function askHint() {
+    setHintBusy(true)
+    setPractice(true)
+    const my = gen.current
+    const ev = await getEngine().lines(pos, 12, 1, 800)
+    setHintBusy(false)
+    if (!alive.current || my !== gen.current) return
+    const best = ev.lines[0]?.pv[0]
+    if (best) setHint(best.slice(0, 2))
+  }
+
+  function undo() {
+    gen.current++
+    getEngine().stop()
+    setPractice(true)
+    setWarning(null)
+    setHint(null)
+    setPlies((p) => {
+      // Vuelve a tu última posición con el turno: quita la jugada del rival y la tuya.
+      let n = p.length - 1
+      if (n > 0 && sideOf(p[n].fen) === color) n -= 2
+      else n -= 1
+      return p.slice(0, Math.max(1, n + 1))
+    })
+  }
+
+  function offerDraw() {
+    if (botAcceptsDraw(botEval.current, plies.length - 1)) setManualEnd({ outcome: 'draw', termination: 'draw' })
+    else setDrawRefused(true)
+  }
+
+  // El rival piensa siempre que le toca (el efecto de arriba ya le ha pedido la jugada al motor).
+  const thinking = !result && sideOf(pos) !== color
+  const myTurn = !result && sideOf(pos) === color
+  const canUndo = aids.undo && !result && plies.some((_, i) => i > 0 && sideOf(plies[i - 1].fen) === color)
+  const last = plies[plies.length - 1].uci
+
+  const mood = !result ? undefined : result.outcome === 'win' ? 'celebra' : result.outcome === 'loss' ? 'corrige' : 'explica'
+  const title = !result
+    ? ''
+    : result.outcome === 'win'
+      ? t('¡Has ganado!')
+      : result.outcome === 'loss'
+        ? t('Esta vez gana {name}', { name: look.name })
+        : t('Tablas')
+  const detail = !result
+    ? ''
+    : result.termination === 'mate'
+      ? t('Jaque mate.')
+      : result.termination === 'resign'
+        ? t('Te has rendido.')
+        : result.termination === 'draw'
+          ? t('Tablas de mutuo acuerdo.')
+          : drawText(result.termination as 'stalemate' | 'threefold' | 'fifty' | 'insufficient')
+
+  return (
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-3 lg:grid-cols-[auto_minmax(0,1fr)] lg:items-start lg:gap-5">
+      <div className="mx-auto w-full max-w-[560px] space-y-2 lg:w-[clamp(300px,calc(100dvh-230px),min(560px,48vw))]">
+        <PlayerBar
+          icon={look.icon}
+          color={look.color}
+          name={look.name}
+          sub={t('Nivel {id}', { id: bot.level })}
+          active={thinking}
+          activeText={t('Pensando…')}
+        />
+        <Board
+          fen={pos}
+          orientation={color}
+          movable={myTurn && !warning ? color : 'none'}
+          lastMove={last}
+          onMove={onMove}
+          highlights={[...(hint ? [hint] : []), ...(warning?.square ? [warning.square] : [])]}
+        />
+        <PlayerBar icon="account" color="var(--color-brand)" name={t('Tú')} sub={practice ? t('Práctica') : ''} active={myTurn} activeText={t('Tu turno')} />
+      </div>
+
+      <div className="mx-auto w-full min-w-0 max-w-[560px] space-y-3 lg:max-w-none">
+        {warning ? (
+          <div className="space-y-3">
+            <CoachSays mood="pista" tone="bad" title={t('¡Cuidado!')}>
+              <p>{warning.text}</p>
+            </CoachSays>
+            <div className="flex gap-2">
+              <button className="btn btn-primary min-h-12 flex-1 rounded-full" autoFocus onClick={() => setWarning(null)}>
+                {t('Pensar otra')}
+              </button>
+              <button className="btn min-h-12 flex-1 rounded-full" onClick={() => play(warning.uci)}>
+                {t('Jugar igual')}
+              </button>
+            </div>
+          </div>
+        ) : result ? (
+          <div className="space-y-3">
+            <CoachSays mood={mood!} tone={result.outcome === 'win' ? 'ok' : result.outcome === 'loss' ? 'bad' : 'brand'} title={title} size={64}>
+              <p>{detail}</p>
+            </CoachSays>
+            {endActions?.(result)}
+          </div>
+        ) : (
+          <>
+            {hint && (
+              <CoachSays mood="pista" tone="brand">
+                <p>{t('Mueve la pieza marcada.')}</p>
+              </CoachSays>
+            )}
+            {drawRefused && (
+              <CoachSays mood="explica">
+                <p>{t('{name} prefiere seguir jugando.', { name: look.name })}</p>
+              </CoachSays>
+            )}
+            {confirmResign && (
+              <div className="card flex flex-wrap items-center gap-2 animate-pop" role="alertdialog" aria-labelledby="resign-q">
+                <p id="resign-q" className="mr-auto font-semibold">{t('¿Te rindes?')}</p>
+                <button className="btn" onClick={() => setConfirmResign(false)}>{t('No')}</button>
+                <button
+                  className="btn btn-danger"
+                  onClick={() => {
+                    setConfirmResign(false)
+                    gen.current++
+                    getEngine().stop()
+                                  setManualEnd({ outcome: 'loss', termination: 'resign' })
+                  }}
+                >
+                  {t('Sí, me rindo')}
+                </button>
+              </div>
+            )}
+            <div className="grid grid-cols-[repeat(auto-fit,minmax(64px,1fr))] gap-2">
+              {aids.hint && <ToolButton icon="bulb" label={t('Pista')} disabled={!myTurn || hintBusy} onClick={askHint} />}
+              {aids.undo && <ToolButton icon="back" label={t('Deshacer')} disabled={!canUndo} onClick={undo} />}
+              <ToolButton icon="heart" label={t('Tablas')} disabled={!myTurn} onClick={offerDraw} />
+              <ToolButton icon="close" label={t('Rendirse')} disabled={!!result} onClick={() => setConfirmResign(true)} />
+            </div>
+            <MoveList plies={plies} />
+          </>
+        )}
+      </div>
+    </div>
+  )
+}
+
+const sans = (plies: Ply[]) => plies.slice(1).map((p) => p.san!)
+
+function PlayerBar({ icon, color, name, sub, active, activeText }: { icon: IconName; color: string; name: string; sub: string; active: boolean; activeText: string }) {
+  return (
+    <div className={`flex items-center gap-2.5 rounded-[14px] px-2 py-1.5 transition-colors ${active ? 'bg-gray-800' : ''}`}>
+      <GlyphTile icon={icon} color={color} size={36} />
+      <span className="min-w-0 flex-1 leading-tight">
+        <span className="block truncate font-display font-bold">{name}</span>
+        {sub && <span className="block truncate text-xs text-gray-400">{sub}</span>}
+      </span>
+      {active && (
+        <span className="flex items-center gap-1.5 text-sm font-semibold text-brand" role="status">
+          <span className="h-2 w-2 animate-pulse rounded-full bg-brand" aria-hidden="true" />
+          {activeText}
+        </span>
+      )}
+    </div>
+  )
+}
+
+function ToolButton({ icon, label, disabled, onClick }: { icon: IconName; label: string; disabled?: boolean; onClick: () => void }) {
+  return (
+    <button className="btn flex min-h-16 flex-col items-center justify-center gap-1 px-1 text-xs font-bold" disabled={disabled} onClick={onClick}>
+      <Icon name={icon} size={22} />
+      {label}
+    </button>
+  )
+}
+
+function MoveList({ plies }: { plies: Ply[] }) {
+  if (plies.length < 2) return null
+  const start = plies[0].fen.split(' ')
+  const blackFirst = start[1] === 'b'
+  const full = Number(start[5]) || 1
+  return (
+    <ol className="flex max-h-36 flex-wrap content-start items-center gap-x-1 gap-y-0.5 overflow-y-auto rounded-[12px] bg-gray-800 p-2 text-sm" aria-label={t('Jugadas')}>
+      {plies.slice(1).map((p, k) => {
+        const ply = k + (blackFirst ? 1 : 0)
+        const num = ply % 2 === 0 ? `${full + Math.floor(ply / 2)}.` : k === 0 ? `${full + Math.floor(ply / 2)}…` : ''
+        return (
+          <li key={k} className="flex items-center gap-1">
+            {num && <span className="text-gray-400">{num}</span>}
+            <span className="px-1 font-semibold">{localSan(p.san!)}</span>
+          </li>
+        )
+      })}
+    </ol>
+  )
+}

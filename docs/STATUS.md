@@ -1507,3 +1507,9 @@ Las mediciones de rendimiento de la app (`jaque:perf`) se quedan con las de la p
   (`docs/jaque-improvement/COMPETITIVE_RESEARCH.md`, con fuentes). 19 propuestas (A 5 · B 6 · C 4 · D 4) y 12 mejoras
   pequeñas en `FEATURE_IDEAS.md`; estado en `APPROVAL_BACKLOG.md`. Sin cambios de código. Siguiente: esperar la
   aprobación del usuario.
+
+## Mejora continua · I1: Jugar contra el entrenador + Juega esta posición (2026-12-15)
+- Nueva sección «Jugar» (barra inferior y lateral): 5 rivales por nivel que eligen jugada por MultiPV con pérdida
+  tolerada (`lib/bot.ts`), color, ayudas (aviso de peligro, pista, deshacer), tablas y rendición; la partida se guarda
+  como propia (`source: 'jaque'`) y se analiza sola. MEJ-003: botón «Juega esta posición» en Análisis y lecciones.
+  Detalle en `docs/jaque-improvement/IMPLEMENTATION_LOG.md`. Siguiente: I2.

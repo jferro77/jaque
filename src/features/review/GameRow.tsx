@@ -43,7 +43,7 @@ export default function GameRow({
         </span>
         <span className="block truncate text-xs text-gray-400">
           {opp.rating && <span className="font-semibold text-gray-300">{opp.rating} · </span>}
-          {speedName(game.speed)} · {timeAgo(game.playedAt)} · {game.source === 'lichess' ? 'Lichess' : 'Chess.com'}
+          {speedName(game.speed)} · {timeAgo(game.playedAt)} · {game.source === 'lichess' ? 'Lichess' : game.source === 'chesscom' ? 'Chess.com' : 'Jaque'}
           {game.opening ? ` · ${openingName(game.opening)}` : ''}
         </span>
       </span>

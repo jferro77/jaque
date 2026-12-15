@@ -8,7 +8,9 @@ import Notice from '../../ui/Notice'
 import { lessonXp } from '../../lib/xp'
 import { lessonOutcome, type ObjectiveState } from '../../lib/lessonObjectives'
 import { award } from '../gamification/store'
-import type { Lesson } from '../../content/schema'
+import { Chess } from 'chess.js'
+import { gameStatus, isValidFen, turnColor, type Color } from '../../lib/chess'
+import type { Lesson, LessonStep } from '../../content/schema'
 import { PillarTile } from './visual'
 import StepView from './steps/StepView'
 import { PILLAR_NAMES } from './look'
@@ -21,6 +23,8 @@ interface ViewerProps {
   onPractice: (theme: string) => void
   /** Abre una tarea del plan de hoy (B-10: «Siguiente: …» al terminar). */
   onTask?: (t: PlanTask) => void
+  /** MEJ-003: juega la posición del paso contra el rival de tu nivel. */
+  onPlay?: (fen: string, color: Color) => void
 }
 
 /** Carga la lección (cada una es un fichero aparte) y la muestra. */
@@ -62,7 +66,7 @@ export default function LessonViewer({ lessonId, ...props }: ViewerProps & { les
   return <LessonPlayer key={lessonId} lesson={state.lesson} {...props} />
 }
 
-function LessonPlayer({ lesson, onExit, onPractice, onTask }: ViewerProps & { lesson: Lesson }) {
+function LessonPlayer({ lesson, onExit, onPractice, onTask, onPlay }: ViewerProps & { lesson: Lesson }) {
   const [i, setI] = useState(0)
   const [started, setStarted] = useState(false)
   const [stepDone, setStepDone] = useState(false)
@@ -284,6 +288,16 @@ function LessonPlayer({ lesson, onExit, onPractice, onTask }: ViewerProps & { le
               <button className="btn min-h-12 px-4" disabled={pos === 0} onClick={() => (queue ? setQi(qi - 1) : setI(i - 1), setStepDone(false))} aria-label={t('Paso anterior')}>
                 <Icon name="back" size={18} />
               </button>
+              {onPlay && stepDone && playable(step) && (
+                <button
+                  className="btn min-h-12 px-4"
+                  onClick={() => onPlay(step.fen!, step.orientation ?? turnColor(new Chess(step.fen!)))}
+                  aria-label={t('Juega esta posición')}
+                  title={t('Juega esta posición')}
+                >
+                  <Icon name="play" size={18} />
+                </button>
+              )}
               <button
                 className={`btn btn-primary min-h-12 flex-1 rounded-full text-base ${stepDone ? 'animate-pop' : ''}`}
                 disabled={!stepDone}
@@ -297,6 +311,12 @@ function LessonPlayer({ lesson, onExit, onPractice, onTask }: ViewerProps & { le
       )}
     </div>
   )
+}
+
+/** Paso con una posición jugable (legal y sin terminar) para «Juega esta posición». */
+function playable(step: LessonStep | undefined): step is LessonStep & { fen: string } {
+  const board = step?.fen?.split(' ')[0] ?? ''
+  return !!step?.fen && board.includes('K') && board.includes('k') && isValidFen(step.fen) && !gameStatus(step.fen).over
 }
 
 /** Objetivo en la pantalla final: logrado (verde), por repasar (ámbar) o sin datos (neutro). */

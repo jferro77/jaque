@@ -138,9 +138,11 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
     <div className="space-y-3">
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
         <button className="btn min-h-10" onClick={nav.onBack}>← {t('Partidas')}</button>
-        <button className="btn btn-ghost min-h-10" onClick={() => nav.onScout(rival, game.source)}>
-          {t('Estudiar a {name}', { name: rival })}
-        </button>
+        {game.source !== 'jaque' && (
+          <button className="btn btn-ghost min-h-10" onClick={() => nav.onScout(rival, game.source as 'lichess' | 'chesscom')}>
+            {t('Estudiar a {name}', { name: rival })}
+          </button>
+        )}
         <span className="min-w-0 text-sm text-gray-400">
           <b className={RESULT[outcomeOf(game)].text}>{RESULT[outcomeOf(game)].label}</b> · {speedName(game.speed)} ·{' '}
           {new Date(game.playedAt).toLocaleDateString('es', { day: 'numeric', month: 'short', year: 'numeric' })}

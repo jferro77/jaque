@@ -3,7 +3,7 @@ import { Chess } from 'chess.js'
 import Board from '../board/Board'
 import EvalPanel from './EvalPanel'
 import Icon from '../../ui/Icon'
-import { moveToUci, playUci } from '../../lib/chess'
+import { gameStatus, moveToUci, playUci, turnColor, type Color } from '../../lib/chess'
 import { decimal } from '../../lib/format'
 import { navArrow } from '../../lib/keys'
 import { localSan } from '../../lib/openings'
@@ -59,7 +59,7 @@ function EvalBar({ score, flip }: { score: Score | null; flip: boolean }) {
 }
 
 /** Tablero libre con jugadas legales, análisis de Stockfish, lista de jugadas y carga de FEN o PGN. */
-export default function AnalysisPage() {
+export default function AnalysisPage({ onPlay }: { onPlay?: (fen: string, color: Color) => void }) {
   const [history, setHistory] = useState<Position[]>([{ fen: START }])
   const [at, setAt] = useState(0)
   const [flip, setFlip] = useState(false)
@@ -133,6 +133,11 @@ export default function AnalysisPage() {
             <button className="btn" aria-pressed={engineOn} onClick={() => setEngineOn(!engineOn)}>
               {engineOn ? t('Apagar motor') : t('Encender motor')}
             </button>
+            {onPlay && !gameStatus(cur.fen).over && (
+              <button className="btn btn-primary" onClick={() => onPlay(cur.fen, turnColor(new Chess(cur.fen)))}>
+                <Icon name="play" size={18} /> {t('Juega esta posición')}
+              </button>
+            )}
           </div>
           {engineOn && <EvalPanel fen={cur.fen} onScore={setScore} />}
           <ol className="flex max-h-44 flex-wrap content-start items-center gap-x-1 gap-y-0.5 overflow-y-auto rounded-[12px] bg-gray-800 p-2 text-sm" aria-label={t('Jugadas')}>

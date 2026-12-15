@@ -1,9 +1,9 @@
-// Genera todos los iconos a partir de las imágenes maestras de assets/logo/ (hechas a partir de la ilustración
-// elegida: lupa, piezas, flecha y «!!» sobre melocotón; las originales en naranja, en assets/logo/original-naranja/).
+// Genera todos los iconos a partir de las imágenes maestras de assets/logo/ (las genera scripts/build-logo.ts:
+// rey lima con el «+» magenta sobre noche violácea; el logo anterior, en assets/logo/original-naranja/).
 //   icon.png        icono normal (el dibujo llega al 90 % del radio)
 //   icon-padded.png con más margen: maskable de la PWA y primer plano adaptativo de Android
 //   splash.png      pantalla de carga
-//   icon-small.svg  variante simplificada (solo el caballo) para favicon y logo dentro de la app
+//   icon-small.svg  el mismo dibujo con esquinas redondeadas, para favicon y logo dentro de la app
 // Uso: node scripts/make-icons.ts && npx capacitor-assets generate --android
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import sharp from 'sharp'
@@ -48,10 +48,11 @@ await sharp(`${L}/icon-padded.png`).resize(1, 1).resize(1024, 1024, { kernel: 'n
 await sharp(`${L}/splash.png`).png().toFile('assets/splash.png')
 await sharp(`${L}/splash.png`).png().toFile('assets/splash-dark.png')
 
-// Icono pequeño de las notificaciones: lupa con flecha que sube, en blanco sobre transparente (24 dp).
-const stat = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
-<circle cx="40" cy="40" r="27" stroke-width="9"/><path d="M60 60L84 84" stroke-width="12"/><path d="M26 50L36 38L44 45L56 30" stroke-width="7"/></g>
-<path d="M50 26L60 24L58 34Z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg>`
+// Icono pequeño de las notificaciones: el rey del logo, en blanco sobre transparente (24 dp).
+const stat = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><g fill="#fff">
+<rect x="44" y="6" width="8" height="20" rx="2"/><rect x="37" y="12" width="22" height="8" rx="2"/>
+<path d="M27 32C27 25 69 25 69 32L63 60H33Z"/><rect x="30" y="63" width="36" height="7" rx="3.5"/>
+<path d="M35 73H61L67 84H29Z"/><rect x="22" y="85" width="52" height="9" rx="4"/></g></svg>`
 if (existsSync('android/app/src/main/res')) {
   for (const [dpi, px] of [['mdpi', 24], ['hdpi', 36], ['xhdpi', 48], ['xxhdpi', 72], ['xxxhdpi', 96]] as const) {
     const dir = `android/app/src/main/res/drawable-${dpi}`

@@ -1,15 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- Variante para tamaños pequeños (logo de la interfaz y favicon): solo el caballo del icono sobre melocotón. -->
-  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#f3c79a"/>
-    <stop offset="1" stop-color="#dd9a63"/>
-  </linearGradient>
-  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
-  <g transform="translate(32 33) scale(1.14) translate(-31 -33)" fill="#16243d">
-    <path d="M19 49C19 43.5 22 40 27 36.5C24.5 36.5 22 37.5 19.5 39.5C16 42 11.5 41 10 37C8.8 33.8 10 31 12.5 28.5C15.5 25 18 20.5 22 17L23.5 7.5L29.5 12.5L34 6.5L37 13.5C45.5 17 49.5 25 49 33C48.6 40 45.5 43 45 49Z"/>
-    <rect x="17" y="47" width="30" height="6" rx="2.5"/>
-    <rect x="13" y="52" width="38" height="7" rx="3"/>
-    <ellipse cx="27.5" cy="23" rx="3.8" ry="4.2" fill="#fff"/>
-    <path d="M38 17C43.5 20.5 46 26 45.6 33C45.3 38 43.2 41 42.4 44.5" fill="none" stroke="#2fd6c8" stroke-width="3.6" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"><defs>
+  <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2e2660"/><stop offset="1" stop-color="#14121f"/></linearGradient>
+  <radialGradient id="r" cx="0.45" cy="0.55" r="0.5"><stop offset="0" stop-color="#c6f432" stop-opacity="0.16"/><stop offset="1" stop-color="#c6f432" stop-opacity="0"/></radialGradient>
+</defs><rect width="1024" height="1024" rx="225" fill="url(#g)"/><rect width="1024" height="1024" rx="225" fill="url(#r)"/><g transform="translate(512 512) scale(1.02) translate(-512 -512)">
+  <g fill="#c6f432">
+    <rect x="452" y="150" width="56" height="170" rx="14"/>
+    <rect x="400" y="200" width="160" height="54" rx="14"/>
+    <path d="M330 352C330 300 630 300 630 352L588 590H372Z"/>
+    <rect x="352" y="606" width="256" height="50" rx="25"/>
+    <path d="M392 672H568L618 800H342Z"/>
+    <rect x="282" y="812" width="396" height="78" rx="34"/>
   </g>
-</svg>
+  <g fill="#ff4d94">
+    <rect x="723" y="222" width="46" height="170" rx="23"/>
+    <rect x="661" y="284" width="170" height="46" rx="23"/>
+  </g>
+</g></svg>

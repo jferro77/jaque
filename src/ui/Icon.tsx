@@ -49,6 +49,10 @@ const PATHS = {
   rook: 'M6 20.5h12M7.5 20.5 8.5 11h7l1 9.5M7 11V4.5h2.5v2H11v-2h2v2h1.5v-2H17V11',
   sliders: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4',
   bolt: 'M13.5 3 5.5 13.5h6L10.5 21l8-10.5h-6z',
+  // Fase 6c: pista, ver solución, corazón (vidas) y libro abierto
+  bulb: 'M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.4 1.1 2.2h5c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3z',
+  eye: 'M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+  heart: 'M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z',
 } as const
 
 export type IconName = keyof typeof PATHS

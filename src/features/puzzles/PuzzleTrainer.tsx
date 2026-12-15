@@ -3,6 +3,10 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { Chess } from 'chess.js'
 import Board from '../board/Board'
 import KingChip from '../../ui/KingChip'
+import Icon from '../../ui/Icon'
+import Coach from '../../ui/Coach'
+import { CoachSays, HeroCard, IconTabs } from '../../ui/kit'
+import { pillarSoft as soft } from '../lessons/look'
 import EvalPanel from '../engine/EvalPanel'
 import { playUci } from '../../lib/chess'
 import { db, dueCards, getProfile, gradeCard, recordPuzzleAttempt, seenPuzzleIds } from '../../lib/db'
@@ -18,6 +22,7 @@ import { t } from '../../i18n'
 
 type Status = 'loading' | 'play' | 'solved' | 'failed' | 'empty' | 'error'
 type Mode = 'rated' | 'review'
+const TACTICS = 'var(--color-tactics)'
 
 interface Run {
   puzzle: Puzzle
@@ -255,6 +260,9 @@ export default function PuzzleTrainer({ initialTheme = '', initialMode = 'rated'
   const expected = run && status === 'play' ? run.puzzle.moves[run.ply] : undefined
   const finished = status === 'solved' || status === 'failed'
 
+  const mood = !run || status === 'loading' ? 'piensa' : status === 'solved' ? (hintCost ? 'corrige' : 'acierto') : status === 'failed' ? 'corrige' : hint ? 'pista' : wrongMove ? 'corrige' : 'piensa'
+  const tone = status === 'solved' && !hintCost ? 'ok' : failed || hintCost ? 'bad' : undefined
+
   return (
     <div className="grid gap-4 md:grid-cols-[minmax(0,560px)_1fr]">
       <div>
@@ -268,7 +276,7 @@ export default function PuzzleTrainer({ initialTheme = '', initialMode = 'rated'
             onMove={onMove}
           />
         ) : status === 'error' ? (
-          <div className="flex aspect-square w-full items-center justify-center rounded-[14px] bg-gray-800">
+          <div className="flex aspect-square w-full items-center justify-center rounded-[var(--radius-card)] bg-gray-800">
             <Notice
               compact
               title={PUZZLES_LOAD_ERROR}
@@ -287,7 +295,8 @@ export default function PuzzleTrainer({ initialTheme = '', initialMode = 'rated'
             </Notice>
           </div>
         ) : (
-          <div className="flex aspect-square w-full items-center justify-center rounded-[14px] bg-gray-800 text-gray-400">
+          <div className="flex aspect-square w-full flex-col items-center justify-center gap-3 rounded-[var(--radius-card)] bg-gray-800 p-6 text-center font-semibold text-gray-300">
+            <Coach mood={status === 'empty' ? 'celebra' : 'piensa'} size={88} />
             {status === 'empty'
               ? mode === 'review'
                 ? t('No tienes puzzles pendientes de repaso.')
@@ -304,102 +313,114 @@ export default function PuzzleTrainer({ initialTheme = '', initialMode = 'rated'
           </p>
         )}
         {run && (
-          <div className="card">
-            <p className="flex items-center gap-2 font-display text-lg font-bold">
-              {(status === 'play' || status === 'loading') && (
-                <KingChip color={run.userColor} />
-              )}
-              {status === 'play' || status === 'loading'
-                ? run.userColor === 'white' ? t('Juegan las blancas') : t('Juegan las negras')
-                : t('Dificultad {rating}', { rating: run.puzzle.rating })}
-            </p>
+          <CoachSays
+            mood={mood}
+            tone={tone}
+            title={
+              status === 'play' || status === 'loading' ? (
+                <span className="flex items-center gap-2">
+                  <KingChip color={run.userColor} />
+                  {run.userColor === 'white' ? t('Juegan las blancas') : t('Juegan las negras')}
+                </span>
+              ) : (
+                message
+              )
+            }
+          >
             {hint && status === 'play' && (
-              <p className="mt-1 font-medium text-brand">
+              <p className="font-semibold text-brand">
                 {t('Pista: mueve la pieza marcada.')}{mode === 'rated' && ' ' + t('Este puzzle ya no suma rating.')}
               </p>
             )}
-            {message && (
-              <p role="status" className={`mt-1 font-medium ${status === 'solved' && !hintCost ? 'text-ok' : failed ? 'text-coral' : 'text-gray-200'}`}>
-                {message}
-              </p>
+            {message && (status === 'play' || status === 'loading') && (
+              <p className={`font-semibold ${wrongMove ? 'text-coral' : 'text-ok'}`}>{message}</p>
             )}
-            {wrongMove && (
-              <div className="mt-2">
-                <WhyWrong move={wrongMove} showIdea={finished} />
-              </div>
-            )}
+            {wrongMove && <WhyWrong move={wrongMove} showIdea={finished} />}
             {finished && (
-              <p className="mt-1 text-sm text-gray-400">
-                {t('Temas:')} {visibleThemes(run.puzzle.themes).join(', ')}
+              <p className="flex flex-wrap items-center gap-1.5 text-sm">
+                <span className="rounded-full px-2.5 py-0.5 font-bold text-gray-900" style={{ background: TACTICS }}>
+                  {run.puzzle.rating}
+                </span>
+                {visibleThemes(run.puzzle.themes).map((th) => (
+                  <span key={th} className="rounded-full px-2.5 py-0.5 font-semibold" style={{ background: soft(TACTICS, 14) }}>
+                    {th}
+                  </span>
+                ))}
               </p>
             )}
-          </div>
+          </CoachSays>
         )}
 
         <div className="flex flex-wrap gap-2">
           {status === 'play' && (
             <>
-              <button className="btn" onClick={() => {
+              <button
+                className="btn"
+                disabled={hint}
+                onClick={() => {
                   usedHint.current = true
                   setHint(true)
                   if (mode === 'rated') setHintCost(true)
-                }}>
+                }}
+              >
+                <Icon name="bulb" size={18} />
                 {t('Pista')}
               </button>
               <button className="btn" onClick={showSolution}>
+                <Icon name="eye" size={18} />
                 {t('Ver solución')}
               </button>
             </>
           )}
           {finished && (
             <>
-              <button className="btn btn-primary" onClick={next}>
+              <button className="btn btn-primary min-h-12 flex-1 text-base sm:flex-none sm:px-8" onClick={next}>
                 {t('Siguiente')}
+                <Icon name="arrow" size={18} />
               </button>
-              <button className="btn" onClick={() => setAnalyse(!analyse)}>
+              <button className="btn" aria-pressed={analyse} onClick={() => setAnalyse(!analyse)}>
+                <Icon name="analysis" size={18} />
                 {analyse ? t('Ocultar análisis') : t('Analizar')}
               </button>
             </>
           )}
-          {status === 'empty' && (
-            <button className="btn" onClick={() => changeMode('rated')}>
+          {status === 'empty' && mode === 'review' && (
+            <button className="btn btn-primary" onClick={() => changeMode('rated')}>
               {t('Volver a entrenar')}
             </button>
           )}
         </div>
-        <div className="card">
-          <p className="text-sm text-gray-400">{t('Tu rating de puzzles')}</p>
-          <p className="figure text-3xl">
-            {rating ? Math.round(rating.rating) : '…'}
-            {rating && isProvisional(rating) && (
-              <span className="ml-2 inline-block rounded-full border-2 border-dashed border-gray-500 px-2.5 py-0.5 align-middle font-sans text-xs font-bold text-gray-400">
-                {t('provisional')}
-              </span>
-            )}
-            {delta !== null && (
-              <span className={`ml-2 text-lg ${delta >= 0 ? 'text-ok' : 'text-coral'}`}>
-                {delta >= 0 ? `+${delta}` : delta}
-              </span>
-            )}
-          </p>
-          <p className="mt-1 text-xs text-gray-400">
-            {t('Escala de puzzles, distinta de tu nivel en partidas.')}
-            {rating && isProvisional(rating) && ' ' + t('Se ajusta en los primeros intentos.')}
-          </p>
-        </div>
 
-        <div className="flex flex-wrap gap-2" role="group" aria-label={t('Modo')}>
-          <button className="chip" aria-pressed={mode === 'rated'} onClick={() => changeMode('rated')}>
-            {t('Con rating')}
-          </button>
-          <button className="chip" aria-pressed={mode === 'review'} onClick={() => changeMode('review')}>
-            {t('Repaso ({n})', { n: dueCount })}
-          </button>
-        </div>
+        {analyse && run && <EvalPanel fen={run.fen} />}
+
+        <HeroCard color={TACTICS} icon="swords">
+          <p className="eyebrow !text-white/75">{t('Tu rating de puzzles')}</p>
+          <p className="mt-0.5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <span className="figure text-5xl leading-none text-[#c6f432]">{rating ? Math.round(rating.rating) : '…'}</span>
+            {delta !== null && (
+              <span className={`figure animate-pop text-2xl ${delta >= 0 ? 'text-[#c6f432]' : 'text-[#ff8fbd]'}`}>{delta >= 0 ? `+${delta}` : delta}</span>
+            )}
+            {rating && isProvisional(rating) && (
+              <span className="rounded-full border-2 border-dashed border-white/40 px-2.5 py-0.5 text-xs font-bold text-white/80">{t('provisional')}</span>
+            )}
+          </p>
+          <p className="mt-2 max-w-[30ch] text-xs text-white/70">{t('Escala de puzzles, distinta de tu nivel en partidas.')}</p>
+        </HeroCard>
+
+        <IconTabs
+          items={[
+            { id: 'rated', label: t('Con rating'), icon: 'star' },
+            { id: 'review', label: t('Repaso'), icon: 'refresh', badge: dueCount },
+          ]}
+          active={mode}
+          onPick={changeMode}
+          color={TACTICS}
+          label={t('Modo')}
+        />
 
         {mode === 'rated' && (
-          <label className="block text-sm">
-            <span className="text-gray-400">{t('Tema')}</span>
+          <label className="block">
+            <span className="eyebrow">{t('Tema')}</span>
             <select className="input mt-1 w-full" value={theme} onChange={(e) => changeTheme(e.target.value)}>
               <option value="">{t('Mezcla')}</option>
               {themeMenu(themes).map((g) => (
@@ -414,8 +435,6 @@ export default function PuzzleTrainer({ initialTheme = '', initialMode = 'rated'
             </select>
           </label>
         )}
-
-        {analyse && run && <EvalPanel fen={run.fen} />}
       </div>
     </div>
   )

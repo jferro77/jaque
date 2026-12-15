@@ -6,6 +6,7 @@ import MoveBadge from './MoveBadge'
 import { RESULT } from './result'
 import { openingName } from '../../lib/openingNames'
 import { t } from '../../i18n'
+import Icon from '../../ui/Icon'
 
 /** Fila de una partida: resultado bien visible, rival, ritmo, cuándo y la precisión si está analizada. */
 export default function GameRow({
@@ -27,7 +28,7 @@ export default function GameRow({
       <span className={`absolute inset-y-0 left-0 w-1.5 ${res.stripe}`} aria-hidden="true" />
       <span className="flex w-14 shrink-0 flex-col items-center gap-0.5">
         <span className={`grid h-10 w-10 place-items-center rounded-[12px] text-lg font-black shadow-sm ${res.badge}`} aria-hidden="true">
-          {res.mark}
+          {res.icon ? <Icon name={res.icon} size={22} /> : res.mark}
         </span>
         <span className={`text-xs font-bold uppercase tracking-wide ${res.text}`}>{res.label}</span>
       </span>

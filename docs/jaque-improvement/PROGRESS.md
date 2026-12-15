@@ -159,3 +159,23 @@
 - Visto en la vista previa (móvil 375 px oscuro y escritorio claro), perfil limpio con cuenta simulada y con 2
   lecciones hechas (simuladas en IndexedDB y borradas después). 336 tests, lint 0, build ✅.
 
+## 2026-12-15 · Fase 6c — Puzzles, Aperturas y Partidas con «Nocturno» ✅
+- **Kit común** `src/ui/kit.tsx`: `IconTabs` (pestañas con glifo, la activa rellena del color del pilar), `CoachSays`
+  (entrenador + bocadillo con tono ok/error/lima), `HeroCard` (noche índigo con brillo y glifo del pilar, cifras en
+  lima) y `GlyphTile`. Iconos nuevos: `bulb`, `eye`, `heart`. Textos nuevos en `i18n/en/look.ts`.
+- **Tablero «Nocturno»** por defecto (lavanda `#ebe7f6` / violeta `#9284cb`; en oscuro `#dcd6ee`/`#7666b6`): última
+  jugada y selección en lima, jaque en magenta, puntos de destino en índigo. «Pizarra» queda como opción en Ajustes
+  (quien la tenía guardada la conserva).
+- **Puzzles** (color `tactics`): modos como pestañas (Entrenar · Del día · Retos); el estado lo cuenta el entrenador
+  (piensa/pista/acierto/corrige) con los temas como píldoras; rating en tarjeta héroe con el ± animado; Pista/Ver
+  solución/Siguiente/Analizar con icono; vacío y carga con `Coach`. **Del día**: héroe con fecha, franja y +XP;
+  resultado con `Coach` (celebra/anima). **Retos**: tarjetas con glifo por modo y récord con trofeo; en juego, héroe
+  con marcador, reloj y vidas como corazones; historial en bolitas ✓/✕; fin con `Coach`. Fuera ✓ ❤ 🏆 ↷ ✗.
+- **Aperturas** (color `openings`): cabecera con glifo, héroe con cifras en lima y botón lima, «Nueva» en verde, Quitar
+  como icono; en la sesión, barra de avance de la línea, todas las indicaciones con el entrenador, error y «¡Línea
+  completada!» con `CoachSays`; 📖 sustituido por una fila con glifo de lección.
+- **Partidas** (color `analysis`): cabecera con glifo y sin subtítulo, pestañas con `IconTabs`, ⚙ → `sliders`,
+  ★ → icono estrella; `GameRow` con iconos ✓/✕; resumen de partida con `Coach`; `WhyWrong` sin 💡; Análisis con glifo.
+- Visto en la vista previa: Puzzles (fallo con «¿Por qué no?»), Del día, Retos (menú y partida), Aperturas (vacía, con
+  una línea, aprender y completar) en móvil 375 px oscuro; Partidas y Puzzles en escritorio claro. Sin errores de consola.
+  336 tests, lint 0, build ✅.

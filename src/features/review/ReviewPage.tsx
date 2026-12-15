@@ -37,7 +37,9 @@ import Icon from '../../ui/Icon'
 
 import type { ReviewTab } from '../../lib/route'
 import { t } from '../../i18n'
+import { GlyphTile, IconTabs, type TabItem } from '../../ui/kit'
 import { isNative } from '../../lib/native'
+const ANALYSIS = 'var(--color-analysis)'
 export type { ReviewTab }
 
 /** Pestaña "Partidas": lista y análisis por lotes, informe y árbol de aperturas. */
@@ -100,19 +102,19 @@ export default function ReviewPage({
     setPending((await pendingGames(s.limit)).length)
   }
 
-  const tabs: [ReviewTab, string][] = [
-    ['games', t('Partidas')],
-    ['report', t('Tus puntos débiles')],
-    ['tree', t('Tus aperturas')],
-    ['scout', t('Estudia a un rival')],
+  const tabs: TabItem<ReviewTab>[] = [
+    { id: 'games', label: t('Partidas'), icon: 'games' },
+    { id: 'report', label: t('Tus puntos débiles'), icon: 'target' },
+    { id: 'tree', label: t('Tus aperturas'), icon: 'branches' },
+    { id: 'scout', label: t('Estudia a un rival'), icon: 'analysis' },
   ]
 
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
+        <div className="flex items-center gap-3">
+          <GlyphTile icon="games" color={ANALYSIS} size={48} />
           <h1 className="page-title">{t('Partidas')}</h1>
-          <p className="mt-1 text-gray-400">{t('Tus partidas de Lichess y Chess.com, analizadas jugada a jugada.')}</p>
         </div>
         <div className="flex w-full gap-2 sm:w-auto">
           {games.length > 0 && (
@@ -139,13 +141,7 @@ export default function ReviewPage({
           </button>
         </div>
       </div>
-      <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap" role="tablist" aria-label={t('Secciones')}>
-        {tabs.map(([t, label]) => (
-          <button key={t} role="tab" aria-selected={tab === t} className="chip justify-center" aria-pressed={tab === t} onClick={() => setTab(t)}>
-            {label}
-          </button>
-        ))}
-      </div>
+      <IconTabs items={tabs} active={tab} onPick={setTab} color={ANALYSIS} label={t('Secciones')} />
 
       {tab === 'scout' ? null : games.length === 0 ? (
         <div className="card border-2 border-dashed border-brand/40">
@@ -204,7 +200,7 @@ export default function ReviewPage({
               </>
             )}
             <button className={`btn btn-ghost px-2 ${showSettings ? 'btn-active' : ''}`} aria-expanded={showSettings} onClick={() => setShowSettings(!showSettings)} aria-label={t('Ajustes del análisis')}>
-              ⚙
+              <Icon name="sliders" size={20} />
             </button>
           </div>
           {showSettings && (
@@ -385,7 +381,12 @@ function OpeningTree({ games }: { games: ImportedGame[] }) {
   const myTurn = (sans.length % 2 === 0) === (color === 'white')
   return (
     <div className="space-y-2 card">
-      <p className="text-sm text-gray-400">{t('Tus partidas reales jugada a jugada, con tus resultados. ★ = jugada de tu repertorio.')}</p>
+      <p className="flex flex-wrap items-center gap-1 text-sm text-gray-400">
+        {t('Tus partidas reales jugada a jugada, con tus resultados.')}
+        <span className="inline-flex items-center gap-1">
+          <Icon name="star" size={14} className="text-strategy" /> {t('= de tu repertorio')}
+        </span>
+      </p>
       <div className="flex gap-2">
         {(['white', 'black'] as const).map((c) => (
           <button
@@ -435,7 +436,7 @@ function OpeningTree({ games }: { games: ImportedGame[] }) {
                   <td className="text-left">
                     {c.ply % 2 === 0 ? `${c.ply / 2 + 1}. ` : `${Math.floor(c.ply / 2) + 1}… `}
                     {localSan(c.san)}
-                    {expected.has(c.san) && <span className="ml-1 text-amber-300">★</span>}
+                    {expected.has(c.san) && <Icon name="star" size={14} className="ml-1 inline text-strategy" label={t('De tu repertorio')} />}
                   </td>
                   <td>{c.games}</td>
                   <td>

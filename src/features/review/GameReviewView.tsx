@@ -1,3 +1,4 @@
+import Coach from '../../ui/Coach'
 import { useEffect, useMemo, useState } from 'react'
 import { Chess } from 'chess.js'
 import Board from '../board/Board'
@@ -389,12 +390,15 @@ const MOMENT: Record<MomentKind, { icon: IconName; cls: string }> = {
 function CoachCard({ summary, current, onGo }: { summary: GameSummary; current: number; onGo: (ply: number) => void }) {
   return (
     <section className="card space-y-3" aria-labelledby="coach-title">
-      <div>
-        <p className="eyebrow">{t('Resumen de la partida')}</p>
-        <h2 id="coach-title" className="text-2xl font-extrabold">
-          {summary.headline}
-        </h2>
-        <p className="mt-1 text-sm text-gray-300">{summary.sentences.join(' ')}</p>
+      <div className="flex items-start gap-3">
+        <Coach mood="explica" size={56} />
+        <div className="min-w-0 flex-1">
+          <p className="eyebrow">{t('Resumen de la partida')}</p>
+          <h2 id="coach-title" className="text-2xl font-extrabold">
+            {summary.headline}
+          </h2>
+          <p className="mt-1 text-sm text-gray-300">{summary.sentences.join(' ')}</p>
+        </div>
       </div>
       {summary.moments.length > 0 && (
         <ol className="grid gap-2">

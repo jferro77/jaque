@@ -1,3 +1,4 @@
+import Icon from '../../ui/Icon'
 import { useEffect, useRef, useState } from 'react'
 import { Chess } from 'chess.js'
 import Board from '../board/Board'
@@ -112,7 +113,8 @@ function Solver({
           aria-hidden="true"
           data-testid="puzzle-go-on"
         >
-          ✓ {t('¡Bien, sigue!')}
+          <Icon name="check" size={18} className="-mt-0.5 mr-1 inline" />
+          {t('¡Bien, sigue!')}
         </span>
       )}
       <Board

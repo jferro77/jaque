@@ -1469,3 +1469,8 @@ Las mediciones de rendimiento de la app (`jaque:perf`) se quedan con las de la p
   héroe con brillo del pilar y número en su color. Conectado = píldora «✓ usuario · sitio»; «Tu nivel» sin partidas
   ya no dice «mientras analizamos». 336 tests, lint 0, build ✅. Siguiente: Fase 6c (Puzzles, Aperturas, Partidas).
 
+## Transformación integral · Fase 6c: Puzzles, Aperturas y Partidas (2026-12-15)
+- Kit `ui/kit.tsx` (pestañas con glifo, entrenador con bocadillo, tarjeta héroe). Tablero «Nocturno» por defecto
+  (lavanda/violeta, marcas lima y magenta). Puzzles, Del día y Retos en magenta táctico con el entrenador y sin emojis;
+  Aperturas en verde con barra de avance; Partidas en azul con pestañas e iconos. 336 tests, lint 0, build ✅.
+  Siguiente: Fase 6d (Progreso, Logros, Cuenta/Ajustes, Onboarding).

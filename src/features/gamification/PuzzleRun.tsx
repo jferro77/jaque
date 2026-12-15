@@ -10,8 +10,15 @@ import { runXp } from '../../lib/xp'
 import PuzzleSolver from '../puzzles/PuzzleSolver'
 import { bandsByDistance, loadBand, PUZZLES_LOAD_ERROR } from '../puzzles/data'
 import Notice from '../../ui/Notice'
+import Coach from '../../ui/Coach'
+import { CoachSays, GlyphTile, HeroCard } from '../../ui/kit'
+import { pillarSoft as soft } from '../lessons/look'
+import type { IconName } from '../../ui/Icon'
 import { saveRun, useGami } from './store'
 import { t } from '../../i18n'
+
+const TACTICS = 'var(--color-tactics)'
+const RUN_ICON: Record<RunMode, IconName> = { rush3: 'bolt', rush5: 'clock', survival: 'heart', streak: 'diamond' }
 
 const fmt = (ms: number) => {
   const s = Math.ceil(ms / 1000)
@@ -141,23 +148,33 @@ export default function PuzzleRun({ initialMode }: { initialMode?: RunMode }) {
 
   if (!run) {
     return (
-      <div className="space-y-3">
-        <h1 className="page-title">{t('Modos de puzzles')}</h1>
-        <p className="text-sm text-gray-400">{t('La dificultad sube con cada puzzle. No cambian tu rating; dan XP y récords. Elige uno para empezar.')}</p>
+      <div className="space-y-4">
+        <div className="flex items-center gap-3">
+          <Coach mood="anima" size={64} />
+          <div>
+            <h1 className="page-title">{t('Retos')}</h1>
+            <p className="text-sm font-semibold text-gray-400">{t('Sube la dificultad. Bate tu récord.')}</p>
+          </div>
+        </div>
         <div className="grid gap-3 sm:grid-cols-2">
-          {(Object.keys(RUN_MODES) as RunMode[]).map((m) => (
-            <button key={m} className={`card flex gap-4 text-left transition-colors hover:bg-gray-700 ${m === mode ? 'ring-2 ring-brand' : ''}`} onClick={() => start(m)}>
-              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-[12px] bg-brand-soft text-brand-strong">
-                <Icon name={m === 'streak' ? 'diamond' : m === 'survival' ? 'target' : 'clock'} size={24} />
-              </span>
+          {(Object.keys(RUN_MODES) as RunMode[]).map((m, i) => (
+            <button
+              key={m}
+              className="relative flex animate-rise items-center gap-4 overflow-hidden rounded-[var(--radius-card)] border-2 border-gray-700 bg-gray-800 p-4 text-left shadow-[var(--shadow-card)] transition-transform active:scale-[0.99]"
+              style={{ animationDelay: `${i * 60}ms`, ...(m === mode ? { borderColor: TACTICS } : {}) }}
+              onClick={() => start(m)}
+            >
+              <GlyphTile icon={RUN_ICON[m]} color={TACTICS} size={52} />
               <span className="min-w-0 flex-1">
                 <span className="block font-display text-lg font-bold">{RUN_MODES[m].name}</span>
                 <span className="block text-sm text-gray-400">{RUN_MODES[m].description}</span>
-                <span className="block text-xs text-gray-500">{t('Empieza en puzzles de {rating}', { rating: startRating(m, baseShown) })}</span>
+                <span className="mt-1 inline-block rounded-full px-2 py-0.5 text-xs font-bold" style={{ background: soft(TACTICS, 14) }}>
+                  {t('Desde {rating}', { rating: startRating(m, baseShown) })}
+                </span>
               </span>
-              <span className="text-right">
+              <span className="text-center">
+                <Icon name="trophy" size={18} className="mx-auto text-flame" />
                 <span className="figure block text-2xl leading-none">{g?.best[m] ?? 0}</span>
-                <span className="text-xs text-gray-400">{t('récord')}</span>
               </span>
             </button>
           ))}
@@ -177,7 +194,7 @@ export default function PuzzleRun({ initialMode }: { initialMode?: RunMode }) {
         {puzzle && !over ? (
           <PuzzleSolver key={puzzle.id} puzzle={puzzle} onDone={onDone} />
         ) : loadError && !over ? (
-          <div className="flex aspect-square w-full items-center justify-center rounded-[14px] bg-gray-800">
+          <div className="flex aspect-square w-full items-center justify-center rounded-[var(--radius-card)] bg-gray-800">
             <Notice
               compact
               title={PUZZLES_LOAD_ERROR}
@@ -187,46 +204,55 @@ export default function PuzzleRun({ initialMode }: { initialMode?: RunMode }) {
             </Notice>
           </div>
         ) : (
-          <div className="flex aspect-square w-full items-center justify-center rounded-[14px] bg-gray-800 text-gray-400">
-            {over ? `Fin: ${run.score} ${run.score === 1 ? 'puzzle' : 'puzzles'}` : t('Cargando…')}
+          <div className="flex aspect-square w-full items-center justify-center rounded-[var(--radius-card)] bg-gray-800 text-gray-400">
+            {over ? t('Fin: {n} puzzles', { n: run.score }) : t('Cargando…')}
           </div>
         )}
       </div>
-      <div className="space-y-3">
-        <div className="card">
-          <p className="text-sm text-gray-400">{info.name}</p>
-          <div className="flex items-end justify-between">
-            <p className="text-4xl font-bold">{run.score}</p>
-            {left !== null && <p className={`font-mono text-2xl ${left < 20_000 ? 'text-red-400' : ''}`}>{fmt(left)}</p>}
-          </div>
-          <p className="mt-1 text-sm">
-            {info.lives > 1 ? (
-              <>
-                {t('Vidas:')} {'❤'.repeat(Math.max(0, lives))}
-                <span className="text-gray-600">{'❤'.repeat(info.lives - Math.max(0, lives))}</span>
-              </>
-            ) : (
-              t('Un fallo y se acaba')
+      <div className="space-y-4">
+        <HeroCard color={TACTICS} icon={RUN_ICON[run.mode]}>
+          <p className="eyebrow !text-white/75">{info.name}</p>
+          <div className="flex items-end justify-between gap-3">
+            <p className="figure text-6xl leading-none text-[#c6f432]">{run.score}</p>
+            {left !== null && (
+              <p className={`figure flex items-center gap-1.5 text-3xl ${left < 20_000 ? 'animate-pulse text-[#ff8fbd]' : ''}`}>
+                <Icon name="clock" size={24} />
+                {fmt(left)}
+              </p>
             )}
-            {puzzle && !over && <span className="ml-2 text-gray-400">· {t('puzzle')} {puzzle.rating}</span>}
-          </p>
-        </div>
-        <div className="flex flex-wrap gap-1">
-          {played.map((x, i) => (
-            <span
-              key={i}
-              title={`${x.p.rating}`}
-              className={`rounded-lg px-1.5 py-0.5 text-xs ${x.ok === null ? 'bg-gray-700' : x.ok ? 'bg-green-700' : 'bg-red-800'}`}
-            >
-              {x.ok === null ? '↷' : x.ok ? '✓' : '✗'}
-            </span>
-          ))}
-        </div>
+          </div>
+          <div className="mt-3 flex items-center gap-1" aria-label={info.lives > 1 ? t('Vidas: {n}', { n: Math.max(0, lives) }) : t('Un fallo y se acaba')}>
+            {info.lives > 1 ? (
+              Array.from({ length: info.lives }, (_, i) => (
+                <span key={i} className={i < lives ? 'text-[#ff4d94]' : 'text-white/25'}>
+                  <Icon name="heart" size={22} />
+                </span>
+              ))
+            ) : (
+              <span className="text-sm font-semibold text-white/80">{t('Un fallo y se acaba')}</span>
+            )}
+            {puzzle && !over && <span className="ml-auto rounded-full bg-white/15 px-2.5 py-0.5 text-sm font-bold">{puzzle.rating}</span>}
+          </div>
+        </HeroCard>
+        {played.length > 0 && (
+          <div className="flex flex-wrap gap-1.5">
+            {played.map((x, i) => (
+              <span
+                key={i}
+                title={`${x.p.rating}`}
+                className={`grid h-7 w-7 place-items-center rounded-full text-gray-900 ${x.ok === null ? 'bg-gray-600' : x.ok ? 'bg-ok' : 'bg-coral'}`}
+              >
+                <Icon name={x.ok === null ? 'next' : x.ok ? 'check' : 'close'} size={15} />
+              </span>
+            ))}
+          </div>
+        )}
         {!over && (
           <div className="flex flex-wrap gap-2">
             {run.skipsLeft > 0 && (
               <button className="btn" onClick={onSkip} disabled={!puzzle}>
-                Saltar ({run.skipsLeft})
+                <Icon name="next" size={18} />
+                {t('Saltar ({n})', { n: run.skipsLeft })}
               </button>
             )}
             <button className="btn" onClick={() => setRun(end(run, Date.now()))}>
@@ -235,27 +261,31 @@ export default function PuzzleRun({ initialMode }: { initialMode?: RunMode }) {
           </div>
         )}
         {over && (
-          <div className="space-y-2 card">
-            {record && (
-              <>
-                <p className="text-lg font-semibold">
-                  {run.score > record.best ? `🏆 ${t('¡Nuevo récord! (antes {n})', { n: record.best })}` : t('Récord: {n}', { n: record.best })}
-                </p>
-                <p className="text-sm text-gray-300">+{record.xp} XP</p>
-              </>
-            )}
+          <CoachSays
+            mood={record && run.score > record.best ? 'celebra' : 'anima'}
+            tone={record && run.score > record.best ? 'ok' : 'brand'}
+            title={
+              record && run.score > record.best ? (
+                <span className="flex items-center gap-2">
+                  <Icon name="trophy" size={22} className="text-flame" />
+                  {t('¡Nuevo récord! (antes {n})', { n: record.best })}
+                </span>
+              ) : record ? (
+                t('Récord: {n}', { n: record.best })
+              ) : undefined
+            }
+          >
+            {record && <p className="figure text-xl text-brand">+{record.xp} XP</p>}
             <div className="flex flex-wrap gap-2">
               <button className="btn btn-primary" onClick={() => start(run.mode)}>
+                <Icon name="refresh" size={18} />
                 {t('Otra vez')}
               </button>
-              <button
-                className="btn"
-                onClick={() => setRun(null)}
-              >
+              <button className="btn" onClick={() => setRun(null)}>
                 {t('Elegir modo')}
               </button>
             </div>
-          </div>
+          </CoachSays>
         )}
       </div>
     </div>

@@ -15,6 +15,12 @@ Elegido por el usuario entre 3 propuestas (Eléctrico, Nocturno, Deportivo). Tok
 - Tarjeta héroe: `bg-brand-field` + `radial-gradient` del color del pilar + glifo grande al 25 %; cifras en lima fija
   `#c6f432` (el campo es oscuro en ambos modos).
 
+- **Tablero** (6c): «Nocturno» por defecto, lavanda `#ebe7f6` / violeta `#9284cb` (oscuro `#dcd6ee` / `#7666b6`);
+  última jugada y selección en lima, jaque magenta. Alternativas en Ajustes: Pizarra, Madera, Mar (`data-board`).
+- **Kit** (6c, `src/ui/kit.tsx`): `IconTabs` (pestañas de pantalla, color del pilar), `CoachSays` (estado/feedback),
+  `HeroCard` (cifra principal de la pantalla), `GlyphTile` (glifo de cabecera). Usarlos en 6d en vez de chips y tarjetas
+  sueltas.
+
 ## Tipografía
 - Titulares y cifras (`font-display`, `.figure`): **Space Grotesk Variable** (300–700; los pesos 800–900 de las
   clases se quedan en 700). Texto (`font-sans`): **Inter Variable**. Autoalojadas con `@fontsource-variable`, OFL.

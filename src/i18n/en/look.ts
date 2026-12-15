@@ -1,0 +1,21 @@
+// Traducciones al inglés de los textos nuevos del rediseño «Nocturno» (fase 6c).
+export default {
+  "Del día": "Daily",
+  "Repaso": "Review",
+  "Repasar": "Review",
+  "Solo cuenta el primer intento": "Only your first try counts",
+  "Repetir (sin XP)": "Replay (no XP)",
+  "Sube la dificultad. Bate tu récord.": "Rising difficulty. Beat your record.",
+  "Desde {rating}": "From {rating}",
+  "Vidas: {n}": "Lives: {n}",
+  "Saltar ({n})": "Skip ({n})",
+  "Fin: {n} puzzles": "End: {n} puzzles",
+  "Quitar {name}": "Remove {name}",
+  "Aprender: juega la flecha": "Learn: play the arrow",
+  "Repaso: recuerda tu jugada": "Review: recall your move",
+  "Progreso de la línea": "Line progress",
+  "Los fallos volverán antes en tu repaso.": "Misses come back sooner in your review.",
+  "De tu repertorio": "From your repertoire",
+  "Tus partidas reales jugada a jugada, con tus resultados.": "Your real games move by move, with your results.",
+  "= de tu repertorio": "= from your repertoire",
+} satisfies Record<string, string>

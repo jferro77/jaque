@@ -1,3 +1,4 @@
+import { IconTabs, type TabItem } from './ui/kit'
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { isLichessCallback, startGamesRefresh } from './features/account/links'
 import { startSync, useSyncState } from './features/account/syncStore'
@@ -114,10 +115,10 @@ function initialView(): View {
 
 const routeIdx = () => (isRouteState(history.state) ? history.state.idx : 0)
 
-const PUZZLE_MODES: { label: string; view: View }[] = [
-  { label: t('Entrenar'), view: { name: 'puzzles' } },
-  { label: t('Puzzle del día'), view: { name: 'daily' } },
-  { label: t('Retos'), view: { name: 'run' } },
+const PUZZLE_MODES: TabItem<'puzzles' | 'daily' | 'run'>[] = [
+  { id: 'puzzles', label: t('Entrenar'), icon: 'swords' },
+  { id: 'daily', label: t('Del día'), icon: 'calendar' },
+  { id: 'run', label: t('Retos'), icon: 'bolt' },
 ]
 
 function SyncStatus() {
@@ -382,12 +383,14 @@ export default function App() {
           </div>
         )}
         {puzzleArea && (
-          <div className="mb-4 flex flex-wrap gap-2" role="group" aria-label={t('Modos de puzzles')}>
-            {PUZZLE_MODES.map((m) => (
-              <button key={m.label} className="chip" aria-pressed={m.view.name === view.name} onClick={() => go(m.view)}>
-                {m.label}
-              </button>
-            ))}
+          <div className="mb-4">
+            <IconTabs
+              items={PUZZLE_MODES}
+              active={view.name as 'puzzles' | 'daily' | 'run'}
+              onPick={(name) => go({ name })}
+              color="var(--color-tactics)"
+              label={t('Modos de puzzles')}
+            />
           </div>
         )}
         {view.name === 'daily' && <DailyPuzzle />}

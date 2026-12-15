@@ -77,6 +77,7 @@ export default {
   "Claro": "Light",
   "Oscuro": "Dark",
   "Pizarra": "Slate",
+  "Nocturno": "Night",
   "Madera": "Wood",
   "Mar": "Sea",
   "Apariencia": "Appearance",

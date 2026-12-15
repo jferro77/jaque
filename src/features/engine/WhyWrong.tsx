@@ -1,3 +1,4 @@
+import Icon from '../../ui/Icon'
 import { useEffect, useMemo, useState } from 'react'
 import { Chess } from 'chess.js'
 import { playUci } from '../../lib/chess'
@@ -57,7 +58,12 @@ export default function WhyWrong({ move, showIdea = true }: { move: WrongMove | 
           {e.refutation}
         </p>
       )}
-      {showIdea && e.idea && <p>💡 {e.idea}</p>}
+      {showIdea && e.idea && (
+        <p className="flex items-start gap-1.5">
+          <Icon name="bulb" size={16} className="mt-0.5 shrink-0 text-brand" />
+          <span>{e.idea}</span>
+        </p>
+      )}
     </div>
   )
 }

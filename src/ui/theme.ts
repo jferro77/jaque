@@ -46,12 +46,12 @@ export function useThemePref(): ThemePref {
 
 // ---------- Colores del tablero ----------
 
-export type BoardTheme = 'slate' | 'wood' | 'sea'
+export type BoardTheme = 'night' | 'slate' | 'wood' | 'sea'
 const BOARD_KEY = 'jaque:board'
 
 export function getBoardTheme(): BoardTheme {
   const v = localStorage.getItem(BOARD_KEY)
-  return v === 'wood' || v === 'sea' ? v : 'slate'
+  return v === 'slate' || v === 'wood' || v === 'sea' ? v : 'night'
 }
 
 export function setBoardTheme(t: BoardTheme) {

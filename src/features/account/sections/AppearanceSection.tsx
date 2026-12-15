@@ -17,6 +17,7 @@ const THEMES: { id: ThemePref; label: string; icon: IconName }[] = [
 ]
 
 const BOARDS: { id: BoardTheme; label: string; light: string; dark: string }[] = [
+  { id: 'night', label: t('Nocturno'), light: '#ebe7f6', dark: '#9284cb' },
   { id: 'slate', label: t('Pizarra'), light: '#e9eaf1', dark: '#8796c4' },
   { id: 'wood', label: t('Madera'), light: '#edd6b0', dark: '#a97a52' },
   { id: 'sea', label: t('Mar'), light: '#e3f0ee', dark: '#5f9ea0' },

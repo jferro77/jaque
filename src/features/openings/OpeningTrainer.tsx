@@ -29,6 +29,10 @@ import { moveIdea } from '../../lib/moveIdea'
 import { LESSONS } from '../../content/lessons'
 import WhyWrong, { type WrongMove } from '../engine/WhyWrong'
 import { t } from '../../i18n'
+import { CoachSays, GlyphTile, HeroCard } from '../../ui/kit'
+import { pillarSoft as soft } from '../lessons/look'
+
+const OPENINGS = 'var(--color-openings)'
 
 const lessonTitle = new Map(LESSONS.map((l) => [l.id, l.title]))
 /** Lección del curso sobre la opción de repertorio de la línea (M-07), si existe. */
@@ -49,7 +53,7 @@ function CoachTip({ text, mood = 'explica', testId }: { text: string; mood?: Coa
   return (
     <div className="flex items-start gap-2" data-testid={testId}>
       <Coach mood={mood} size={40} />
-      <p className="rounded-[14px] bg-brand-soft p-3 text-sm text-gray-100">{text}</p>
+      <p className="animate-rise rounded-[16px] rounded-tl-[6px] p-3 text-sm text-gray-100" style={{ background: soft(OPENINGS, 16) }}>{text}</p>
     </div>
   )
 }
@@ -106,50 +110,49 @@ export default function OpeningTrainer({ onChooseRepertoire, onLesson }: { onCho
   const toLearn = groupLines(lines).flatMap(([, g]) => g).filter((l) => !l.learned)
   return (
     <div className="space-y-5">
-      <h1 className="page-title">{t('Aperturas')}</h1>
+      <div className="flex items-center gap-3">
+        <GlyphTile icon="lessons" color={OPENINGS} size={48} />
+        <h1 className="page-title">{t('Aperturas')}</h1>
+      </div>
       {lines.length > 0 && (
-        <section className="flex flex-wrap items-center gap-4 overflow-hidden rounded-[20px] bg-brand-field p-4 text-white sm:p-5">
-          {(() => {
-            const first = lines.find((l) => l.due > 0) ?? lines[0]
-            return <MiniBoard fen={endFen(first)} orientation={first.color} size={112} className="shadow-lg" />
-          })()}
-          <div className="min-w-0 flex-1 space-y-3">
-            <div className="flex gap-2">
-              <span className="rounded-[12px] bg-white/12 px-3 py-2">
-                <span className="figure block text-2xl leading-none">{lines.length}</span>
-                <span className="text-xs text-white/80">{lines.length === 1 ? t('línea') : t('líneas')}</span>
-              </span>
-              {(due > 0 || toLearn.length === 0) && (
-                <span className={`rounded-[12px] px-3 py-2 ${due > 0 ? 'bg-[#ff7a5c] text-gray-900' : 'bg-[#5be39a] text-gray-900'}`}>
-                  <span className="figure block text-2xl leading-none">{due > 0 ? due : '✓'}</span>
-                  <span className="text-xs font-semibold">{due > 0 ? (due === 1 ? t('jugada por repasar') : t('jugadas por repasar')) : t('todo al día')}</span>
+        <HeroCard color={OPENINGS} icon="lessons" className="animate-rise">
+          <div className="flex flex-wrap items-center gap-4">
+            {(() => {
+              const first = lines.find((l) => l.due > 0) ?? lines[0]
+              return <MiniBoard fen={endFen(first)} orientation={first.color} size={112} className="shadow-lg" />
+            })()}
+            <div className="min-w-0 flex-1 space-y-3">
+              <div className="flex flex-wrap gap-2">
+                <span className="rounded-[14px] bg-white/12 px-3 py-2">
+                  <span className="figure block text-3xl leading-none text-[#c6f432]">{lines.length}</span>
+                  <span className="text-xs font-semibold text-white/80">{lines.length === 1 ? t('línea') : t('líneas')}</span>
                 </span>
+                {(due > 0 || toLearn.length === 0) && (
+                  <span className={`rounded-[14px] px-3 py-2 text-gray-900 ${due > 0 ? 'bg-[#ff4d94]' : 'bg-[#4ade80]'}`}>
+                    <span className="figure block text-3xl leading-none">{due > 0 ? due : <Icon name="check" size={28} />}</span>
+                    <span className="text-xs font-bold">{due > 0 ? (due === 1 ? t('jugada por repasar') : t('jugadas por repasar')) : t('todo al día')}</span>
+                  </span>
+                )}
+                {toLearn.length > 0 && (
+                  <span className="rounded-[14px] bg-[#4ade80] px-3 py-2 text-gray-900" data-testid="lines-to-learn">
+                    <span className="figure block text-3xl leading-none">{toLearn.length}</span>
+                    <span className="text-xs font-bold">{t('por aprender')}</span>
+                  </span>
+                )}
+              </div>
+              {due === 0 && toLearn.length > 0 && (
+                <button className="btn btn-primary min-h-12 rounded-full px-6 text-base" onClick={() => setSession({ line: toLearn[0], learn: true })}>
+                  <Icon name="play" size={18} /> {t('Aprender la siguiente')}
+                </button>
               )}
-              {toLearn.length > 0 && (
-                <span className="rounded-[12px] bg-[#ffd25c] px-3 py-2 text-gray-900" data-testid="lines-to-learn">
-                  <span className="figure block text-2xl leading-none">{toLearn.length}</span>
-                  <span className="text-xs font-semibold">{t('por aprender')}</span>
-                </span>
+              {due > 0 && (
+                <button className="btn btn-primary min-h-12 rounded-full px-6 text-base" onClick={() => setSession({ line: lines.find((l) => l.due > 0)!, learn: false })}>
+                  <Icon name="play" size={18} /> {t('Repasar ahora')}
+                </button>
               )}
             </div>
-            {due === 0 && toLearn.length > 0 && (
-              <button
-                className="btn min-h-11 rounded-full bg-white px-5 text-base text-[#1d2459] hover:bg-white/90"
-                onClick={() => setSession({ line: toLearn[0], learn: true })}
-              >
-                <Icon name="play" size={16} /> {t('Aprender la siguiente')}
-              </button>
-            )}
-            {due > 0 && (
-              <button
-                className="btn min-h-11 rounded-full bg-white px-5 text-base text-[#1d2459] hover:bg-white/90"
-                onClick={() => setSession({ line: lines.find((l) => l.due > 0)!, learn: false })}
-              >
-                <Icon name="play" size={16} /> {t('Repasar ahora')}
-              </button>
-            )}
           </div>
-        </section>
+        </HeroCard>
       )}
       <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <section aria-labelledby="rep-title">
@@ -157,8 +160,9 @@ export default function OpeningTrainer({ onChooseRepertoire, onLesson }: { onCho
             {t('Mi repertorio')}
           </h2>
           {lines.length === 0 && (
-            <div className="card space-y-3">
-              <p className="text-gray-300">{t('Aún no tienes líneas. Elige un repertorio para tu nivel o busca una apertura suelta.')}</p>
+            <div className="card flex flex-wrap items-center gap-4">
+              <Coach mood="explica" size={72} />
+              <p className="min-w-0 flex-1 font-semibold text-gray-200">{t('Aún no tienes líneas. Elige un repertorio para tu nivel o busca una apertura suelta.')}</p>
               {onChooseRepertoire && (
                 <button className="btn btn-primary" onClick={onChooseRepertoire}>
                   {t('Elegir repertorio')}
@@ -178,7 +182,7 @@ export default function OpeningTrainer({ onChooseRepertoire, onLesson }: { onCho
                         {group.length} {group.length === 1 ? t('línea') : t('líneas')}
                       </span>
                     </span>
-                    {gDue > 0 && <span className="rounded-full bg-coral-soft px-2.5 py-0.5 text-sm font-semibold text-coral">{gDue} {gDue === 1 ? "pendiente" : "pendientes"}</span>}
+                    {gDue > 0 && <span className="rounded-full bg-coral px-2.5 py-0.5 text-sm font-bold text-gray-900">{gDue}</span>}
                     <span className="text-gray-400 transition-transform group-open/det:rotate-90">
                       <Icon name="arrow" size={18} />
                     </span>
@@ -189,7 +193,7 @@ export default function OpeningTrainer({ onChooseRepertoire, onLesson }: { onCho
                         <button onClick={() => setSession({ line: l, learn: false })} aria-label={t('Repasar {name}', { name: l.name })} className="relative h-fit rounded-[8px]">
                           <MiniBoard fen={endFen(l)} orientation={l.color} size={84} />
                           {!l.learned && (
-                            <span className="absolute -right-1.5 -top-1.5 rounded-full bg-[#ffd25c] px-1.5 text-[11px] font-black text-gray-900 ring-2 ring-gray-800">
+                            <span className="absolute -right-1.5 -top-1.5 rounded-full bg-openings px-1.5 text-[11px] font-black text-gray-900 ring-2 ring-gray-800">
                               {t('Nueva')}
                             </span>
                           )}
@@ -209,20 +213,24 @@ export default function OpeningTrainer({ onChooseRepertoire, onLesson }: { onCho
                         </p>
                         <div className="mt-2 flex flex-wrap gap-2">
                           <button className={`btn ${l.due > 0 ? 'btn-primary' : ''}`} onClick={() => setSession({ line: l, learn: false })}>
-                            Repasar{l.due > 0 ? ` (${l.due})` : ''}
+                            <Icon name="refresh" size={16} />
+                            {t('Repasar')}
                           </button>
                           <button className={`btn ${!l.learned && !l.due ? 'btn-primary' : ''}`} onClick={() => setSession({ line: l, learn: true })}>
+                            <Icon name="play" size={16} />
                             {t('Aprender')}
                           </button>
                           <button
                             className="btn btn-ghost text-gray-400"
+                            aria-label={t('Quitar {name}', { name: l.name })}
+                            title={t('Quitar')}
                             onClick={async () => {
                               await db.repertoire.delete(l.id)
                               await db.cards.where('ref').equals(l.id).delete()
                               reload()
                             }}
                           >
-                            {t('Quitar')}
+                            <Icon name="trash" size={18} />
                           </button>
                         </div>
                         </div>
@@ -279,8 +287,10 @@ function AddLine({ onAdded }: { onAdded: () => void }) {
   const results = q.length >= 2 ? searchOpenings(all, q, 20) : []
   return (
     <section className="card h-fit lg:sticky lg:top-8">
-      <h2 className="mb-1 text-xl">{t('Añadir una línea')}</h2>
-      <p className="mb-3 text-sm text-gray-400">{t('Busca cualquier apertura por nombre o código ECO.')}</p>
+      <div className="mb-3 flex items-center gap-3">
+        <GlyphTile icon="analysis" color={OPENINGS} size={40} />
+        <h2 className="text-xl">{t('Añadir una línea')}</h2>
+      </div>
       <div className="mb-2 flex flex-wrap gap-2">
         <input
           className="input min-w-40 flex-1"
@@ -428,35 +438,47 @@ function TrainSession({ line, learn, onExit, onLesson }: { line: RepertoireLine;
         onMove={onMove}
       />
       <div className="space-y-3">
-        <h2 className="text-xl">{line.name}</h2>
-        <p className="text-sm text-gray-400">
-          {learn ? t('Modo aprender: juega la jugada de la flecha.') : t('Modo repaso: recuerda tu jugada.')}
-        </p>
-        <p className="font-mono text-gray-200">{formatLine(steps, ply) || '—'}</p>
+        <div className="flex items-center gap-3">
+          <GlyphTile icon={learn ? 'play' : 'refresh'} color={OPENINGS} size={44} />
+          <div className="min-w-0 flex-1">
+            <h2 className="text-xl leading-tight">{line.name}</h2>
+            <p className="text-sm font-bold" style={{ color: OPENINGS }}>
+              {learn ? t('Aprender: juega la flecha') : t('Repaso: recuerda tu jugada')}
+            </p>
+          </div>
+        </div>
+        <div className="h-2.5 overflow-hidden rounded-full bg-gray-700" role="progressbar" aria-valuemin={0} aria-valuemax={steps.length} aria-valuenow={Math.min(ply, steps.length)} aria-label={t('Progreso de la línea')}>
+          <div className="h-full rounded-full bg-openings transition-[width] duration-300" style={{ width: `${(Math.min(ply, steps.length) / Math.max(1, steps.length)) * 100}%` }} />
+        </div>
+        <p className="font-mono text-sm text-gray-300">{formatLine(steps, ply) || '—'}</p>
         {learn && !done && current?.byUser &&
           (keyNote(ply) ? (
             <CoachTip mood="pista" testId="move-note" text={`${t('Juega')} ${localSan(current.san)}: ${keyNote(ply)}`} />
           ) : (
-            <p className="text-sm text-gray-300">
-              {t('Juega')} <span className="font-semibold">{localSan(current.san)}</span>: {moveIdea(current.fen, current.uci).toLowerCase()}
-            </p>
+            <CoachTip mood="pista" text={`${t('Juega')} ${localSan(current.san)}: ${moveIdea(current.fen, current.uci).toLowerCase()}`} />
           ))}
         {idea && !learn && !message && !done && <CoachTip mood="acierto" testId="move-idea" text={idea} />}
         {note && (learn || done) && <CoachTip text={note} />}
-        {message && <p className="text-red-300">{message}</p>}
-        {message && <WhyWrong move={offBook} showIdea={false} />}
-        {lesson && onLesson && (learn || done) && (
-          <button className="btn btn-ghost text-left" onClick={() => onLesson(lesson.id)}>
-            📖 {t('Lección de esta apertura: {title}', { title: lesson.title })}
-          </button>
+        {message && (
+          <CoachSays mood="corrige" tone="bad" size={44}>
+            <p className="font-semibold text-gray-100">{message}</p>
+            <WhyWrong move={offBook} showIdea={false} />
+          </CoachSays>
         )}
         {done && (
-          <div className="card">
-            <p className="font-semibold text-green-400">{t('¡Línea completada!')}</p>
-            <p className="text-sm text-gray-300">
-              {t('Aciertos: {ok}/{total}. Los fallos volverán antes en tu repaso.', { ok: userCount - errors.size, total: userCount })}
+          <CoachSays mood={errors.size === 0 ? 'celebra' : 'acierto'} tone="ok" title={t('¡Línea completada!')}>
+            <p className="figure text-2xl text-ok">
+              {userCount - errors.size}/{userCount}
             </p>
-          </div>
+            {errors.size > 0 && <p className="text-sm">{t('Los fallos volverán antes en tu repaso.')}</p>}
+          </CoachSays>
+        )}
+        {lesson && onLesson && (learn || done) && (
+          <button className="flex w-full items-center gap-3 rounded-[16px] p-2 text-left font-semibold hover:bg-gray-800" onClick={() => onLesson(lesson.id)}>
+            <GlyphTile icon="lessons" color="var(--color-brand)" size={36} />
+            <span className="min-w-0 flex-1">{t('Lección de esta apertura: {title}', { title: lesson.title })}</span>
+            <Icon name="arrow" size={18} />
+          </button>
         )}
         <div className="flex gap-2">
           {!done && !learn && current?.byUser && (
@@ -467,6 +489,7 @@ function TrainSession({ line, learn, onExit, onLesson }: { line: RepertoireLine;
                 setShowAnswer(true)
               }}
             >
+              <Icon name="bulb" size={18} />
               {t('No me acuerdo')}
             </button>
           )}

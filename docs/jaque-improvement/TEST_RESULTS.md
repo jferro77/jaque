@@ -124,3 +124,14 @@ consejos del rival, aviso de Android (solo nativo) ni el cierre del motor (memor
 
 No ejecutado: `npm run e2e`, `validate:content`. No visto en la app: 0 XP por fallo rápido, plan rehecho a mitad del
 día, prueba de nivel, conexión real de una cuenta.
+
+## 2026-12-15 · Fase 6c
+| Comprobación | Resultado |
+|---|---|
+| `npm test` | ✅ 336 (+2 saltados) |
+| `npm run lint` | ✅ 0 avisos |
+| `npm run build` | ✅ |
+| Vista previa | ✅ Puzzles, Del día, Retos, Aperturas (móvil oscuro); Partidas y Puzzles (escritorio claro) |
+
+No visto: lista de partidas con partidas reales (`GameRow`, resumen con `Coach`), fin de un reto con récord, repaso de
+aperturas con fallo. No ejecutado: `npm run e2e`.

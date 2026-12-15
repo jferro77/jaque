@@ -8,6 +8,9 @@ import WhyWrong, { type WrongMove } from '../engine/WhyWrong'
 import { loadBand, loadPuzzleIndex, PUZZLES_LOAD_ERROR } from '../puzzles/data'
 import { award, useGamiState } from './store'
 import Notice from '../../ui/Notice'
+import Icon from '../../ui/Icon'
+import KingChip from '../../ui/KingChip'
+import { CoachSays, HeroCard } from '../../ui/kit'
 import { locale, t } from '../../i18n'
 
 /** Puzzle del día: el mismo para todos los de tu franja de nivel; un intento cuenta para la XP. */
@@ -67,7 +70,7 @@ export default function DailyPuzzle() {
         {puzzle ? (
           <PuzzleSolver key={`${puzzle.id}:${replay}`} puzzle={puzzle} onDone={onDone} />
         ) : (
-          <div className="flex aspect-square w-full items-center justify-center rounded-[14px] bg-gray-800 text-gray-400">
+          <div className="flex aspect-square w-full items-center justify-center rounded-[var(--radius-card)] bg-gray-800 text-gray-400">
             {error === PUZZLES_LOAD_ERROR ? (
               <Notice compact title={error} actions={[{ label: t('Reintentar'), primary: true, onClick: retry }]}>
                 {t('Comprueba la conexión e inténtalo de nuevo.')}
@@ -78,31 +81,52 @@ export default function DailyPuzzle() {
           </div>
         )}
       </div>
-      <div className="space-y-3">
-        <div className="card">
-          <h1 className="page-title">{t('Puzzle del día')}</h1>
-          <p className="text-sm text-gray-400">
-            {new Date(`${g.today}T12:00`).toLocaleDateString(locale(), { weekday: 'long', day: 'numeric', month: 'long' })} · {t('el mismo para todos los de tu nivel')}
-            {tier ? ` (${t('franja {name}', { name: DAILY_TIERS[tier].name.toLowerCase() })})` : ''}. {t('Solo cuenta el primer intento: {xp} XP si lo resuelves.', { xp: XP.daily })}
+      <div className="space-y-4">
+        <HeroCard color="var(--color-tactics)" icon="calendar">
+          <h1 className="font-display text-[28px] font-bold leading-tight">{t('Puzzle del día')}</h1>
+          <p className="mt-1 text-sm font-semibold text-white/75 first-letter:uppercase">
+            {new Date(`${g.today}T12:00`).toLocaleDateString(locale(), { weekday: 'long', day: 'numeric', month: 'long' })}
           </p>
-          {puzzle && <p className="mt-2 font-semibold">{puzzleStart(puzzle).userColor === 'white' ? t('Juegan las blancas') : t('Juegan las negras')}</p>}
-        </div>
+          <p className="mt-3 flex flex-wrap items-center gap-2 text-sm font-bold">
+            {tier && <span className="rounded-full bg-white/15 px-2.5 py-0.5">{DAILY_TIERS[tier].name}</span>}
+            <span className="rounded-full bg-white/15 px-2.5 py-0.5 text-[#c6f432]">+{XP.daily} XP</span>
+            <span className="text-white/70">{t('Solo cuenta el primer intento')}</span>
+          </p>
+        </HeroCard>
+        {puzzle && !done && (
+          <CoachSays
+            mood="piensa"
+            title={
+              <span className="flex items-center gap-2">
+                <KingChip color={puzzleStart(puzzle).userColor} />
+                {puzzleStart(puzzle).userColor === 'white' ? t('Juegan las blancas') : t('Juegan las negras')}
+              </span>
+            }
+          />
+        )}
         {done && puzzle && (
-          <div className="card">
-            <p className={solved ? 'text-green-400' : 'text-red-300'}>
-              {solved ? t('¡Resuelto! Vuelve mañana para el siguiente.') : t('Hoy no salió. Mañana hay otro.')}
+          <CoachSays
+            mood={solved ? 'celebra' : 'anima'}
+            tone={solved ? 'ok' : 'bad'}
+            title={solved ? t('¡Resuelto! Vuelve mañana para el siguiente.') : t('Hoy no salió. Mañana hay otro.')}
+          >
+            {wrong && <WhyWrong move={wrong} />}
+            <p className="text-sm">
+              {t('Solución:')} <span className="font-mono font-bold">{solutionText(puzzle)}</span>
             </p>
-            {wrong && <div className="mt-2"><WhyWrong move={wrong} /></div>}
-            <p className="mt-1 text-sm text-gray-300">
-              {t('Solución:')} <span className="font-mono">{solutionText(puzzle)}</span>
+            <p className="flex flex-wrap gap-1.5 text-sm">
+              <span className="rounded-full bg-tactics px-2.5 py-0.5 font-bold text-gray-900">{puzzle.rating}</span>
+              {visibleThemes(puzzle.themes).map((th) => (
+                <span key={th} className="rounded-full bg-gray-700 px-2.5 py-0.5 font-semibold">
+                  {th}
+                </span>
+              ))}
             </p>
-            <p className="mt-1 text-sm text-gray-400">
-              {t('Rating')} {puzzle.rating} · {visibleThemes(puzzle.themes).join(', ')}
-            </p>
-            <button className="btn mt-2" onClick={() => setReplay((r) => r + 1)}>
-              Repetir (sin XP)
+            <button className="btn" onClick={() => setReplay((r) => r + 1)}>
+              <Icon name="refresh" size={18} />
+              {t('Repetir (sin XP)')}
             </button>
-          </div>
+          </CoachSays>
         )}
       </div>
     </div>

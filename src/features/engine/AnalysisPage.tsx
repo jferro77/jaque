@@ -9,6 +9,7 @@ import { navArrow } from '../../lib/keys'
 import { localSan } from '../../lib/openings'
 import { winProb, type Score } from '../../lib/review'
 import { t } from '../../i18n'
+import { GlyphTile } from '../../ui/kit'
 
 const START = new Chess().fen()
 
@@ -97,7 +98,10 @@ export default function AnalysisPage() {
 
   return (
     <div className="space-y-3">
-      <h1 className="page-title">{t('Análisis')}</h1>
+      <div className="flex items-center gap-3">
+        <GlyphTile icon="analysis" color="var(--color-analysis)" size={48} />
+        <h1 className="page-title">{t('Análisis')}</h1>
+      </div>
       <div className="grid gap-4 md:grid-cols-[auto_minmax(0,1fr)] md:items-start">
         <div className="space-y-2 md:w-[clamp(300px,calc(100dvh-245px),min(560px,55vw))]">
           <div className="flex gap-2">

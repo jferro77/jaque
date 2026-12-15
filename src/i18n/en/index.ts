@@ -4,6 +4,7 @@ import gamification from './gamification.ts'
 import plan from './plan.ts'
 import screens from './screens.ts'
 import analysis from './analysis.ts'
+import look from './look.ts'
 
-const en: Record<string, string> = { ...app, ...review, ...gamification, ...plan, ...screens, ...analysis }
+const en: Record<string, string> = { ...app, ...review, ...gamification, ...plan, ...screens, ...analysis, ...look }
 export default en

@@ -1456,3 +1456,9 @@ Las mediciones de rendimiento de la app (`jaque:perf`) se quedan con las de la p
 - «Estudia a un rival» solo da consejos con ≥ 8 partidas con ese color; el motor compartido se cierra tras 60 s sin uso;
   aviso en Android de que «Analizar todas» solo avanza con la app abierta. Chess.com probado con la API real
   (`npm run check:chesscom`). 329 tests, lint 0, build ✅. Siguiente: Fase 5 (onboarding, plan, gamificación).
+
+## Transformación integral · Fase 5: onboarding, plan y gamificación (2026-12-15)
+- Un fallo en menos de 3 s ya no da XP ni mantiene la racha; si el plan de hoy se rehace (nivel o ajustes), se
+  conserva lo hecho y la celebración sigue a tu alcance.
+- Con Lichess/Chess.com conectado ya no se invita a conectar: se ve «Conectado como X». 336 tests, lint 0, build ✅.
+  Siguiente: Fase 6b (Inicio, Plan, Lecciones).

@@ -5,6 +5,7 @@ import { db, dueCards, getSetting, setSetting } from '../../lib/db'
 import { buildReport, type Weakness } from '../../lib/insights'
 import { LEVELS } from '../../lib/levels'
 import {
+  carryOverPlan,
   courseOrder,
   dailyPlan,
   DEFAULT_PLAN_SETTINGS,
@@ -68,7 +69,7 @@ export function loadTodayPlan(force = false): Promise<TodayPlan> {
 
 async function build(force: boolean): Promise<TodayPlan> {
   const today = dayKey()
-  const [{ level, source }, settings, chosen, games, reviews, dp, dop, dm, dl, lessons, repLines, openingCards, repChoice, saved, events] = await Promise.all([
+  const [{ level, source }, settings, chosen, games, reviews, dp, dop, dm, dl, lessons, repLines, openingCards, repChoice, saved, events, linkedAccounts] = await Promise.all([
     currentLevel(),
     getSetting<PlanSettings>('plan', DEFAULT_PLAN_SETTINGS),
     getSetting<number | null>('level', null),
@@ -84,6 +85,7 @@ async function build(force: boolean): Promise<TodayPlan> {
     getSetting<Partial<Record<RepSlot, string>>>('repertoireChoice', {}),
     getSetting<DayPlan | null>(PLAN_KEY, null),
     db.xp.where('day').equals(today).toArray(),
+    db.links.count(),
   ])
   void noticeLevelChange(level, source)
   const byId = new Map(reviews.map((r) => [r.gameId, r]))
@@ -106,15 +108,19 @@ async function build(force: boolean): Promise<TodayPlan> {
     express: source === 'elegido' ? [] : expressPending(level.id, done, available).map((id) => ({ id, title: lessonTitle.get(id)! })),
     reviewedGames: reviewed.length,
     importedGames: games.length,
+    linkedAccounts,
     openingLessons: await openingLessonsFor(repChoice),
   }
+  const activity = { events, done, hasRepertoire: input.hasRepertoire, reviewedGames: reviewed.length }
   let plan: DailyPlan
   if (!force && samePlanDay(saved, today, level.id, merged.minutes)) plan = saved.plan
   else {
     plan = dailyPlan(input)
+    // JQ-016: si ya había plan hoy, lo hecho se conserva (y la celebración sigue siendo alcanzable).
+    if (saved?.day === today) plan = carryOverPlan(saved.plan, planProgress(saved.plan.tasks, activity), plan)
     await setSetting(PLAN_KEY, { day: today, level: level.id, minutes: merged.minutes, plan } satisfies DayPlan)
   }
-  const progress = planProgress(plan.tasks, { events, done, hasRepertoire: input.hasRepertoire, reviewedGames: reviewed.length })
+  const progress = planProgress(plan.tasks, activity)
   return {
     level,
     source,

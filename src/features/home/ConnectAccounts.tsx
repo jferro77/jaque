@@ -2,11 +2,16 @@ import { useState } from 'react'
 import Icon from '../../ui/Icon'
 import { connectChesscom, connectLichessUser, startLichessConnect } from '../account/links'
 import UsernameForm from '../account/UsernameForm'
+import { SITE_NAME, useLinkedAccounts } from '../account/useLinkedAccounts'
 import { t } from '../../i18n'
 
-/** Conectar Lichess o Chess.com en un paso, desde Inicio. */
+/**
+ * Conectar Lichess o Chess.com en un paso, desde Inicio y Partidas. Con una cuenta ya enlazada no invita a
+ * conectar: muestra un estado discreto «Conectado como X» (JQ-030).
+ */
 export default function ConnectAccounts({ compact = false }: { compact?: boolean }) {
   const [busy, setBusy] = useState<'lichess' | 'chesscom' | null>(null)
+  const links = useLinkedAccounts()
 
   const connect = (site: 'lichess' | 'chesscom') => async (username: string) => {
     setBusy(site)
@@ -16,6 +21,22 @@ export default function ConnectAccounts({ compact = false }: { compact?: boolean
       setBusy(null)
     }
   }
+
+  if (links === null) return <div className="h-24 animate-pulse" aria-busy="true" />
+  if (links.length > 0)
+    return (
+      <div className="flex min-w-0 items-center gap-3" data-testid="connected-state">
+        <span className="grid size-10 shrink-0 place-items-center rounded-full bg-ok/15 text-ok">
+          <Icon name="check" size={22} />
+        </span>
+        <div className="min-w-0">
+          <p className="font-semibold">
+            {links.map((l) => t('Conectado como {name}', { name: l.username }) + ` · ${SITE_NAME[l.id]}`).join(' — ')}
+          </p>
+          <p className="text-sm text-gray-400">{t('Tus partidas nuevas llegan solas.')}</p>
+        </div>
+      </div>
+    )
 
   return (
     <div className="min-w-0 space-y-3">

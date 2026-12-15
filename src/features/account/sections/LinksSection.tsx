@@ -19,6 +19,8 @@ export default function LinksSection() {
   const [busy, setBusy] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [strength, setStrength] = useState<Strength | null>(null)
+  /** Con una cuenta ya enlazada, conectar la otra queda plegado (JQ-030). */
+  const [addOther, setAddOther] = useState(false)
   const handled = useRef(false)
 
   const load = useCallback(
@@ -107,9 +109,7 @@ export default function LinksSection() {
   return (
     <section className={box}>
       <h2 className="text-lg">{t('Lichess y Chess.com')}</h2>
-      <p className="text-sm text-gray-300">
-        {t('Con tu usuario importamos tu rating y tus partidas.')}
-      </p>
+      {links.length === 0 && <p className="text-sm text-gray-300">{t('Con tu usuario importamos tu rating y tus partidas.')}</p>}
       {strength?.fromGames && (
         <p className="rounded-lg bg-gray-900 p-3">
           {t('Nivel estimado:')} <strong>{strength.level.name}</strong> <span className="text-sm text-gray-400">(≈{strength.rating})</span>
@@ -120,8 +120,11 @@ export default function LinksSection() {
         (l) =>
           l && (
             <div key={l.id} className="space-y-1 rounded-lg bg-gray-900 p-3 text-sm">
-              <p>
-                <strong>{l.id === 'lichess' ? 'Lichess' : 'Chess.com'}</strong>: {l.username}
+              <p className="flex items-center gap-1.5">
+                <span className="text-ok" aria-hidden="true">✓</span>
+                <span>
+                  <strong>{l.id === 'lichess' ? 'Lichess' : 'Chess.com'}</strong>: {t('Conectado como {name}', { name: l.username })}
+                </span>
               </p>
               <p className="text-gray-400">
                 {Object.entries(l.ratings)
@@ -140,15 +143,23 @@ export default function LinksSection() {
           ),
       )}
 
-      {!lichess && (
-        <div className="space-y-1.5">
-          <UsernameForm site="lichess" busy={busy === 'lichess'} disabled={!!busy} label={t('Conectar Lichess')} onConnect={connectLi} />
-          <button className="text-sm font-semibold text-brand underline-offset-4 hover:underline" onClick={() => startLichessConnect()}>
-            {t('O entrar con tu cuenta de Lichess')}
-          </button>
-        </div>
+      {links.length > 0 && !addOther && (!lichess || !chesscom) ? (
+        <button className="text-sm font-semibold text-brand underline-offset-4 hover:underline" onClick={() => setAddOther(true)}>
+          + {lichess ? t('Conectar también Chess.com') : t('Conectar también Lichess')}
+        </button>
+      ) : (
+        <>
+        {!lichess && (
+          <div className="space-y-1.5">
+            <UsernameForm site="lichess" busy={busy === 'lichess'} disabled={!!busy} label={t('Conectar Lichess')} onConnect={connectLi} />
+            <button className="text-sm font-semibold text-brand underline-offset-4 hover:underline" onClick={() => startLichessConnect()}>
+              {t('O entrar con tu cuenta de Lichess')}
+            </button>
+          </div>
+        )}
+        {!chesscom && <UsernameForm site="chesscom" busy={busy === 'chesscom'} disabled={!!busy} label={t('Conectar Chess.com')} onConnect={connectCc} />}
+        </>
       )}
-      {!chesscom && <UsernameForm site="chesscom" busy={busy === 'chesscom'} disabled={!!busy} label={t('Conectar Chess.com')} onConnect={connectCc} />}
       {games > 0 && <p className="text-sm text-gray-400">{t('{n} partidas importadas en este dispositivo.', { n: games })}</p>}
       {error && <p className="text-sm text-red-400">{error}</p>}
     </section>

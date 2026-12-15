@@ -5,6 +5,7 @@ import LevelChart from './LevelChart'
 import Icon from '../../ui/Icon'
 import { GAMES_EVENT } from '../account/links'
 import { SYNCED_EVENT } from '../account/syncStore'
+import { useLinkedAccounts } from '../account/useLinkedAccounts'
 import { currentLevel, loadGamePerformances, SOURCE_TEXT, type LevelSource } from '../plan/level'
 import type { LEVELS } from '../../lib/levels'
 
@@ -27,6 +28,7 @@ export default function LevelCard({ onPlacement }: { onPlacement: () => void }) 
   const [history, setHistory] = useState<StrengthPoint[]>([])
   const [goal, setGoal] = useState<number | null>(null)
   const [editGoal, setEditGoal] = useState(false)
+  const linked = (useLinkedAccounts()?.length ?? 0) > 0
 
   useEffect(() => {
     const load = () => {
@@ -50,7 +52,9 @@ export default function LevelCard({ onPlacement }: { onPlacement: () => void }) 
       <section className="card space-y-2">
         <p className="eyebrow">{t('Tu nivel')}</p>
         <LevelBadge lv={lv} />
-        <p className="text-sm text-gray-400">{t('Afínalo: conecta tu cuenta o haz la prueba (12 puzzles, 5 min).')}</p>
+        <p className="text-sm text-gray-400">
+          {linked ? t('Afínalo con la prueba (12 puzzles, 5 min) mientras analizamos tus partidas.') : t('Afínalo: conecta tu cuenta o haz la prueba (12 puzzles, 5 min).')}
+        </p>
         <button className="btn w-full" onClick={onPlacement}>
           {t('Hacer la prueba de nivel')}
         </button>

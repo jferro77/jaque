@@ -8,7 +8,7 @@ import { acceptableAlternative, CLASS_INFO, type Score } from '../../lib/review'
 import { gradeFromResult, Rating } from '../../lib/srs'
 import { getEngine } from '../engine/engine'
 import MoveBadge from './MoveBadge'
-import { XP } from '../../lib/xp'
+import { failXp, XP } from '../../lib/xp'
 import { award } from '../gamification/store'
 import Notice from '../../ui/Notice'
 import { t } from '../../i18n'
@@ -93,7 +93,7 @@ export default function MistakeTrainer({
     if (!p) return
     const grade = correct ? gradeFromResult({ correct, hinted: hint, ms: Date.now() - started }) : Rating.Again
     await gradeCard('mistake', `mistake:${p.id}`, p.id, grade)
-    award('mistake', gaveUp ? 0 : correct ? XP.mistakeSolved : XP.mistakeFailed, `${p.id}:${correct ? 'ok' : 'ko'}`)
+    award('mistake', gaveUp ? 0 : correct ? XP.mistakeSolved : failXp(XP.mistakeFailed, Date.now() - started), `${p.id}:${correct ? 'ok' : 'ko'}`)
   }
 
   async function onMove(uci: string) {

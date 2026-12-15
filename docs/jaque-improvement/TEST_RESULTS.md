@@ -113,3 +113,14 @@ No ejecutado: `npm run e2e`. No visto en la app: quiz con los distractores nuevo
 
 No ejecutado: `npm run e2e`, `validate:content` (sin cambios de contenido). No visto en la app: clase «Inevitable»,
 consejos del rival, aviso de Android (solo nativo) ni el cierre del motor (memoria sin medir).
+
+## 2026-12-15 · Fase 5
+| Prueba | Resultado |
+|---|---|
+| `npm test` (Vitest) | ✅ 45 ficheros, 336 tests (+7: 2 de JQ-007, 4 de JQ-016, 1 de JQ-030); 1 fichero en vivo saltado |
+| `npm run lint` (oxlint) | ✅ 0 avisos |
+| `npm run build` | ✅ |
+| Vista previa, perfil limpio | ✅ onboarding completo; estado «Conectado como…» en onboarding, Inicio y Partidas (cuenta simulada) |
+
+No ejecutado: `npm run e2e`, `validate:content`. No visto en la app: 0 XP por fallo rápido, plan rehecho a mitad del
+día, prueba de nivel, conexión real de una cuenta.

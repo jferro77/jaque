@@ -12,7 +12,7 @@ import { gradeFromResult, Rating } from '../../lib/srs'
 import { bandsByDistance, findPuzzle, loadBand, loadPuzzleIndex, PUZZLES_LOAD_ERROR } from './data'
 import Notice from '../../ui/Notice'
 import { award } from '../gamification/store'
-import { XP } from '../../lib/xp'
+import { failXp, XP } from '../../lib/xp'
 import { seedPuzzleRatingIfNew } from '../plan/level'
 import { t } from '../../i18n'
 
@@ -178,19 +178,20 @@ export default function PuzzleTrainer({ initialTheme = '', initialMode = 'rated'
   async function finish(solved: boolean, gaveUp = false) {
     if (!run) return
     const xp = gaveUp ? 0 : undefined
+    const failAmount = failXp(XP.puzzleFailed, Date.now() - startedAt.current)
     if (mode === 'rated') {
       // Con pista no cuenta como acierto (como en Lichess): baja el rating y el puzzle va al repaso.
       const counts = solved && !usedHint.current
       const before = rating?.rating ?? 0
       const p = await recordPuzzleAttempt(run.puzzle, counts)
       setDelta(Math.round(p.puzzle.rating - before))
-      award('puzzle', xp ?? (counts ? XP.puzzleSolved : XP.puzzleFailed), run.puzzle.id)
+      award('puzzle', xp ?? (counts ? XP.puzzleSolved : failAmount), run.puzzle.id)
     } else {
       const grade = solved
         ? gradeFromResult({ correct: true, hinted: usedHint.current, ms: Date.now() - startedAt.current })
         : Rating.Again
       await gradeCard('puzzle', `puzzle:${run.puzzle.id}`, run.puzzle.id, grade)
-      award('review', xp ?? (solved ? XP.review : XP.puzzleFailed), run.puzzle.id)
+      award('review', xp ?? (solved ? XP.review : failAmount), run.puzzle.id)
     }
     refreshStats()
   }

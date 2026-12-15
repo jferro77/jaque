@@ -42,6 +42,8 @@ export interface PlanInput {
   reviewedGames: number
   /** Partidas importadas (de una cuenta conectada o de un PGN), analizadas o no. */
   importedGames?: number
+  /** Cuentas de Lichess/Chess.com enlazadas: con alguna, no se invita a conectar (JQ-030). */
+  linkedAccounts?: number
   /** Lecciones de aperturas (`APE`) de las opciones de repertorio elegidas, en orden. */
   openingLessons?: { id: string; title: string }[]
   /** Líneas del repertorio que aún no se han aprendido nunca (sin tarjetas, M-06). */
@@ -261,7 +263,9 @@ export function dailyPlan(input: PlanInput): DailyPlan {
       title: t('Analiza tus partidas'),
       reason: n
         ? n === 1 ? t('Ya tienes 1 partida: analízala para personalizar el plan.') : t('Ya tienes {n} partidas: analízalas para personalizar el plan.', { n })
-        : t('Conecta Lichess o Chess.com y analiza tus partidas para personalizar el plan.'),
+        : input.linkedAccounts
+          ? t('Ya estás conectado: cuando juegues partidas, las analizamos para personalizar el plan.')
+          : t('Conecta Lichess o Chess.com y analiza tus partidas para personalizar el plan.'),
       minutes: 0,
     })
   }
@@ -339,4 +343,26 @@ export function nextTask(tasks: PlanTask[], progress: TaskProgress[], skipLesson
 /** ¿Sirve el plan guardado para hoy? Solo si es de hoy, del mismo nivel y de la misma duración. */
 export function samePlanDay(saved: DayPlan | null, day: string, level: number, minutes: number): saved is DayPlan {
   return !!saved && saved.day === day && saved.level === level && saved.minutes === minutes
+}
+
+const sameTask = (a: PlanTask, b: PlanTask) => a.kind === b.kind && (a.kind !== 'lesson' || a.lessonId === b.lessonId)
+
+/**
+ * Rehacer el plan a mitad del día (cambió el nivel, la duración o los ajustes) sin perder lo hecho (JQ-016):
+ * si el plan de hoy ya estaba terminado, se queda tal cual; si no, se conservan las tareas empezadas o hechas y se
+ * completan con las del plan nuevo que no estén ya, hasta llenar sus minutos. Las tareas sin empezar se sustituyen.
+ */
+export function carryOverPlan(old: DailyPlan, oldProgress: TaskProgress[], fresh: DailyPlan): DailyPlan {
+  if (planComplete(old.tasks, oldProgress)) return old
+  const kept = old.tasks.filter((_, i) => (oldProgress[i]?.done ?? 0) > 0)
+  if (kept.length === 0) return fresh
+  let minutes = kept.reduce((a, t) => a + t.minutes, 0)
+  const tasks = [...kept]
+  for (const t of fresh.tasks) {
+    if (tasks.some((k) => sameTask(k, t))) continue
+    if (t.kind !== 'analyze' && minutes + t.minutes > fresh.minutes) continue
+    tasks.push(t)
+    if (t.kind !== 'analyze') minutes += t.minutes
+  }
+  return { ...fresh, tasks }
 }

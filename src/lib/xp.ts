@@ -41,6 +41,12 @@ export const XP = {
   placement: 30,
 } as const
 
+/** Un fallo más rápido que esto se considera jugada al azar: no da XP (ni mantiene la racha). */
+export const RANDOM_FAIL_MS = 3000
+
+/** XP de un fallo: `base` si se pensó al menos `RANDOM_FAIL_MS`; 0 si se respondió al azar (JQ-007). */
+export const failXp = (base: number, ms: number) => (ms >= RANDOM_FAIL_MS ? base : 0)
+
 /** XP de un quiz: completa si se acierta a la primera, la mitad si hubo fallos. */
 export const quizXp = (firstTry: boolean) => (firstTry ? XP.quiz : XP.quiz / 2)
 

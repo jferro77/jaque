@@ -163,6 +163,7 @@ export default {
   "Ya tienes 1 partida: analízala para personalizar el plan.": "You have 1 game: analyze it to personalize your plan.",
   "Ya tienes {n} partidas: analízalas para personalizar el plan.": "You have {n} games: analyze them to personalize your plan.",
   "Conecta Lichess o Chess.com y analiza tus partidas para personalizar el plan.": "Connect Lichess or Chess.com and analyze your games to personalize your plan.",
+  "Ya estás conectado: cuando juegues partidas, las analizamos para personalizar el plan.": "You're connected: once you play games, we'll analyze them to personalize your plan.",
   "Gran jugada": "Great move",
   "Mejor": "Best",
   "Excelente": "Excellent",

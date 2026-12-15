@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import curriculum from '../content/curriculum.json'
 import type { Weakness } from './insights'
-import { courseOrder, dailyPlan, DEFAULT_PLAN_SETTINGS, EXPRESS_REVIEW, expressPending, nextTask, planComplete, planProgress, REPERTOIRE_AFTER, samePlanDay, type PlanInput, type PlanTask } from './plan'
+import { carryOverPlan, courseOrder, dailyPlan, DEFAULT_PLAN_SETTINGS, EXPRESS_REVIEW, expressPending, nextTask, planComplete, planProgress, REPERTOIRE_AFTER, samePlanDay, type PlanInput, type PlanTask } from './plan'
 
 const hanging: Weakness = { id: 'hangingPiece', label: 'Piezas colgadas', detail: '', severity: 0.9, themes: ['hangingPiece'], pillar: 'TAC' }
 const endgame: Weakness = { id: 'endgame', label: 'Finales', detail: '', severity: 0.6, themes: ['endgame'], pillar: 'FIN' }
@@ -159,5 +159,37 @@ describe('plan fijo del día (M-11)', () => {
     expect(kinds({ level: 1, done })).toContain('repertoire')
     const r = dailyPlan(base({ due: { puzzle: 3, opening: 0, mistake: 0 } })).tasks.find((t) => t.kind === 'review')
     expect(r?.reason).toBe('Para que no se te olvide.')
+  })
+})
+
+describe('plan rehecho a mitad del día (JQ-016)', () => {
+  const task = (kind: PlanTask['kind'], minutes: number, extra: Partial<PlanTask> = {}): PlanTask => ({ kind, title: kind, reason: '', minutes, ...extra })
+  const prog = (done: number, total = 1) => ({ done, total, complete: done >= total })
+  const old = { minutes: 10, tasks: [task('lesson', 4, { lessonId: 'N1-A' }), task('puzzles', 4, { count: 4 }), task('review', 2, { count: 2 })] }
+  const fresh = { minutes: 10, tasks: [task('lesson', 4, { lessonId: 'N2-A' }), task('puzzles', 4, { count: 4 }), task('mistakes', 2, { count: 2 })] }
+
+  it('conserva las tareas empezadas y completa con las nuevas hasta los minutos del plan', () => {
+    const plan = carryOverPlan(old, [prog(1), prog(2, 4), prog(0, 2)], fresh)
+    expect(plan.tasks.map((t) => t.lessonId ?? t.kind)).toEqual(['N1-A', 'puzzles', 'mistakes'])
+  })
+  it('si el plan ya estaba terminado, no cambia', () => {
+    expect(carryOverPlan(old, [prog(1), prog(4, 4), prog(2, 2)], fresh)).toBe(old)
+  })
+  it('sin nada hecho, el plan nuevo entero', () => {
+    expect(carryOverPlan(old, [prog(0), prog(0, 4), prog(0, 2)], fresh)).toBe(fresh)
+  })
+  it('lo conservado sigue contando: terminarlo da el plan por terminado', () => {
+    const plan = carryOverPlan(old, [prog(1), prog(4, 4), prog(0, 2)], { minutes: 10, tasks: [task('lesson', 6, { lessonId: 'N2-A' })] })
+    expect(plan.tasks.map((t) => t.kind)).toEqual(['lesson', 'puzzles'])
+    const p = planProgress(plan.tasks, { events: Array(4).fill({ source: 'puzzle' }), done: new Set(['N1-A']), hasRepertoire: false, reviewedGames: 0 })
+    expect(planComplete(plan.tasks, p)).toBe(true)
+  })
+})
+
+describe('invitación a conectar (JQ-030)', () => {
+  const reason = (o: Partial<PlanInput>) => dailyPlan(base({ reviewedGames: 0, importedGames: 0, ...o })).tasks.find((t) => t.kind === 'analyze')?.reason
+  it('sin cuenta enlazada invita a conectar; con cuenta, no', () => {
+    expect(reason({})).toMatch(/^Conecta/)
+    expect(reason({ linkedAccounts: 1 })).toMatch(/^Ya estás conectado/)
   })
 })

@@ -73,7 +73,7 @@ async function linkAccount(acc: LinkedAccount) {
   const r = accountRating(acc)
   const strength = await loadStrength()
   celebrate({
-    title: `${SITE[acc.id]} conectado`,
+    title: t('{site} conectado', { site: SITE[acc.id] }),
     subtitle: t('Hola, {name}. Ya tenemos tus partidas.', { name: acc.username }),
     icon: 'link',
     details: [

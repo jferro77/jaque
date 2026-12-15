@@ -54,7 +54,8 @@ fijarlo **antes** de tocar mucho la UI de lecciones (fase 3) y del plan (fase 5)
 **Fase 4 — Análisis** ✅ (2026-12-15): JQ-009, JQ-010, JQ-011; importación Chess.com (no probada en la auditoría);
 mínimo de partidas en rivales (JQ-006).
 
-**Fase 5 — Onboarding/plan/gamificación** (1 sesión): recorrido de usuario casual con perfil limpio; JQ-007, JQ-016.
+**Fase 5 — Onboarding/plan/gamificación** ✅ (2026-12-15): recorrido con perfil limpio; JQ-007, JQ-016, JQ-030
+(estado «conectado», petición del usuario).
 
 **Fase 6 — Identidad visual** (3–4 sesiones)
 - 6a. `DESIGN_SYSTEM.md` definitivo + tokens en `src/index.css` + componente `Coach` con expresiones; retirar

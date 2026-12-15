@@ -128,3 +128,16 @@
   erik 5 partidas diarias, hikaru 357 (blitz/bullet/rápidas) en 2,6 s, 0 incompletas; CORS `*` con cabecera Origin.
   Usuario inexistente: el 404 de `chesscomGames` daba «No se pudieron leer… (404)» → ahora «Ese usuario no existe en
   Chess.com.». Sin red: `friendlyError` ya lo traduce a error de red (no probado aparte).
+
+## 2026-12-15 · Fase 5 — onboarding, plan y gamificación ✅
+- **Recorrido** con perfil limpio en la vista previa: introducción → nivel (Iniciación) → conectar → objetivo →
+  Inicio con plan (lección + 5 puzzles + analizar). Sin errores; fricciones nuevas JQ-031 (mucho texto en el
+  onboarding) y JQ-032. No recorridos: prueba de nivel, primera lección/puzzle hasta el final.
+- **JQ-007**: `failXp(base, ms)` en `lib/xp.ts`: un fallo en < 3 s da 0 XP (y sin XP no mantiene la racha). Puzzles
+  (puntuados y repaso) y errores propios.
+- **JQ-016**: `carryOverPlan` en `lib/plan.ts`: al rehacer el plan de hoy (nivel, minutos o ajustes), si estaba
+  terminado se queda; si no, conserva lo empezado y completa con tareas nuevas hasta los minutos.
+- **JQ-030** (petición del usuario): con cuenta de Lichess/Chess.com enlazada ya no sale la invitación; estado ✓
+  «Conectado como X» en Inicio y Partidas, el otro sitio plegado en Cuenta/onboarding, y el plan y «Tu nivel» sin
+  «conecta». Visto en la vista previa con una cuenta simulada en IndexedDB (sin conexión real). Título de la
+  celebración de conectar ahora traducible.

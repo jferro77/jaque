@@ -7,7 +7,7 @@ Implementada · Verificada. **Solo el usuario cambia una propuesta a «Aprobada�
 | ID | Nombre | Grupo | Complejidad | Impacto | Estado | Fecha | Notas del usuario |
 |---|---|---|---|---|---|---|---|
 | NEW-001 | Jugar contra el entrenador | A | Media | Muy alto | Implementada | 2026-12-15 | I1 (2026-12-15) |
-| NEW-002 | Prácticas jugables (finales y posiciones clave) | A | Media | Alto | Aprobada | 2026-12-15 | Depende de NEW-001 |
+| NEW-002 | Prácticas jugables (finales y posiciones clave) | A | Media | Alto | En implementación | 2026-12-15 | I3 (2026-12-15): paso `play`, validador, «Prácticas» y N1–N2; falta N3 en I4 |
 | NEW-003 | Remata tu ventaja | A | Baja-Media | Alto | Aprobada | 2026-12-15 | Depende de NEW-002 |
 | NEW-004 | Visión del tablero | A | Baja | Medio-Alto | Aprobada | 2026-12-15 | |
 | NEW-005 | Ruta del nivel con requisitos | A | Baja | Alto | Aprobada | 2026-12-15 | |

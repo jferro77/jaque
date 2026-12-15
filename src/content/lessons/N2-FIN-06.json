@@ -56,6 +56,14 @@
       "answer": 0,
       "explanation": "Juegan las blancas, así que el cuadrado se cuenta después de g5. El rey negro necesitaría entrar en d5–d8–g8–g5 y desde c3 no llega: el peón corona solo.",
       "why": ["", "Cuenta el cuadrado después de que el peón avance: ¿puede entrar el rey?", "El peón no necesita ayuda si el rey rival no alcanza el cuadrado."]
+    },
+    {
+      "type": "play",
+      "fen": "8/8/8/1P6/6p1/8/7k/K7 w - - 0 1",
+      "text": "Carrera de peones: los dos necesitáis tres jugadas para coronar, pero mueves tú. No pierdas ni un tiempo.",
+      "goal": "promote",
+      "side": "white",
+      "success": "Primero en coronar, y además el rey negro tiene que apartarse."
     }
   ]
 }

@@ -1519,3 +1519,10 @@ Las mediciones de rendimiento de la app (`jaque:perf`) se quedan con las de la p
   umbrales que el análisis), un veredicto corto, flecha de la mejor si es «buena» o peor y de tu mejor respuesta tras
   la del rival; «Respuesta del rival» opcional. Ramas guardadas en Dexie; Análisis ya no borra lo posterior al jugar en
   medio. Detalle en `docs/jaque-improvement/IMPLEMENTATION_LOG.md`. Siguiente: I3.
+
+## Mejora continua · I3: Prácticas jugables N1–N2 (2026-12-15)
+- Nuevo paso de lección `play`: juegas la posición contra el motor a fuerza completa con un objetivo (mate, ganar,
+  coronar, tablas); si fallas, el entrenador señala la jugada crítica y reintentas desde ahí. Superadas → repaso FSRS.
+  Pestaña «Prácticas» en Lecciones; 15 prácticas en las lecciones FIN de N1–N2 (validadas con Stockfish).
+  Detalle en `docs/jaque-improvement/IMPLEMENTATION_LOG.md`. Siguiente: I4.
+

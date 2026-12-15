@@ -62,3 +62,34 @@ Decisiones:
 Pruebas: `npm test` (357), `npm run lint`, `npm run build` pasan. Vista previa a 375 px (variante De7 «error» con
 flecha verde y azul, Cxf7 «mejor», «Respuesta del rival» → Dxe4+, teclado ←, recarga conserva la rama, Play se para
 en el momento importante) y a 1280 px (revisión en variante; Análisis con PGN y rama 2.Ac4 Cf6). Sin errores en consola.
+
+## I3 · NEW-002 Prácticas jugables, parte 1: paso `play` y prácticas N1–N2 (2026-12-15)
+**Ficheros nuevos**: `src/lib/practice.ts` (+ `practice.test.ts`, 10 tests), `src/features/lessons/steps/PlayStep.tsx`,
+`lessons/{PracticeList,PracticeRunner}.tsx`, `lessons/{practices,practiceLook}.ts`, `src/i18n/en/practices.ts`.
+**Modificados**: `content/schema.ts` (`PlayStep`), `lib/lesson.ts` (estructura + `assessPlayStart`, tests),
+`scripts/validate-content.ts` (motor a profundidad 24 en la posición inicial), `play/BotGame.tsx` (`judge`, `renderEnd`,
+`drawOffer`, `botSub`, `before`/`after`, evaluaciones del rival en el resultado; columna derecha más ancha a 1024 px),
+`lib/bot.ts` (`FULL_STRENGTH`), `lessons/{StepView,LessonViewer,LessonReview,LessonList}.tsx`, `lib/lessonObjectives.ts`
+y `lessonRules.ts` (cuentan `play`), `content/lessons.ts` + `vite.config.ts` (prácticas en el índice), `lib/route.ts`
+(`pestana=practicas`, `practica=`), `App.tsx`, 15 lecciones `N1-FIN-*`/`N2-FIN-*` (un paso `play` al final de cada una).
+
+Decisiones:
+- Objetivos: `mate`; `win` = mate o rey solo contra tu dama/torre; `promote` = coronar sin que la pieza nueva se pueda
+  capturar; `draw` = aguantar `maxMoves` (obligatorio) o llegar a tablas / dejar al rival sin material. Fallo si el
+  motor, tras tu jugada, ya no ve el objetivo (< +200 cp; con tablas, ≤ −400), por ahogado/repetición, o al agotar
+  `maxMoves`. Las evaluaciones salen gratis de la búsqueda del rival (sin motor extra).
+- Rival a fuerza completa: `FULL_STRENGTH` (MultiPV 1, prof. 18, 1,2 s) con `pickBotMove`. Ayudas: solo pista.
+- Fallo: el entrenador dice el motivo y la jugada crítica (la primera tras la que el objetivo deja de verse, o la última
+  en ahogado/pieza perdida) y `explainWrong` si aplica; «Reintentar desde el fallo» (descuenta las jugadas ya hechas) o
+  «Desde el principio». En la lección, tras 2 intentos, «Seguir sin superarla».
+- Repaso: al superarla se califica la tarjeta `lesson:<id>#<paso>` (Bien a la primera, Difícil con reintentos/pista);
+  el repaso de lecciones ya existente las sirve (y el plan diario las cuenta). Pestaña «Prácticas» en Lecciones (miniatura,
+  objetivo, estado superada / toca repasar; insignia con las pendientes) y vista suelta con «Siguiente práctica».
+- Contenido: 15 posiciones originales comprobadas con `probe-position` (KQK, KRK, escalera, ahogado, cuadrado, KPK,
+  oposición, peón de torre, dos peones, carrera, D contra peón en 7.ª, idea de Réti con otra geometría, dos alfiles).
+- Pendiente para I4: prácticas de las lecciones FIN de N3 y pasar NEW-002 a «Implementada».
+
+Pruebas: `npm test` (372), `npm run lint`, `npm run build` y `npm run validate:content` pasan. Vista previa a 1024 px
+(N1-FIN-01: Db6 → «¡Ahogado!» con la jugada fallida, reintento y mate; tarjeta FSRS creada) y a 375 px (N1-FIN-06: Rc5 y
+Rf5 → «Se escapó la victoria», «Reintentar desde el fallo» vuelve a la posición correcta; N1-FIN-05 dentro de la lección
+con negras → superada y «Terminar» activo; pestaña «Prácticas»). Sin errores en consola.

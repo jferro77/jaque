@@ -3,10 +3,11 @@ import { dueCards, gradeCard } from '../../lib/db'
 import { lessonCardId, parseLessonCardId, Rating } from '../../lib/srs'
 import { XP } from '../../lib/xp'
 import { loadLesson } from '../../content/lessons'
-import type { GuessStep, Lesson } from '../../content/schema'
+import type { GuessStep, Lesson, PlayStep } from '../../content/schema'
 import Notice from '../../ui/Notice'
 import { award } from '../gamification/store'
 import Guess from './steps/GuessStep'
+import Play from './steps/PlayStep'
 import { t } from '../../i18n'
 
 /** Ejercicios por sesión de repaso. */
@@ -15,7 +16,8 @@ export const LESSON_REVIEW_MAX = 8
 interface Item {
   lesson: Lesson
   step: number
-  guess: GuessStep
+  /** Ejercicio de tablero o práctica jugable (NEW-002). */
+  guess: GuessStep | PlayStep
 }
 
 /** Ejercicios de lección que tocan hoy (FSRS), los más atrasados primero. */
@@ -29,7 +31,7 @@ async function loadDue(): Promise<Item[]> {
     if (!cache.has(ref.lessonId)) cache.set(ref.lessonId, await loadLesson(ref.lessonId).catch(() => null))
     const lesson = cache.get(ref.lessonId)
     const s = lesson?.steps[ref.step]
-    if (lesson && s?.type === 'guess') out.push({ lesson, step: ref.step, guess: s })
+    if (lesson && (s?.type === 'guess' || s?.type === 'play')) out.push({ lesson, step: ref.step, guess: s })
   }
   return out
 }
@@ -96,7 +98,7 @@ export default function LessonReview({ onExit, onLesson }: { onExit: () => void;
           <span key={i} className={`h-2.5 flex-1 rounded-full ${i < k ? 'bg-ok' : i === k ? 'bg-brand' : 'bg-gray-700'}`} />
         ))}
       </div>
-      <Guess
+      <Exercise
         key={`${it.lesson.id}#${it.step}`}
         step={it.guess}
         onDone={() => setDone(true)}
@@ -116,4 +118,9 @@ export default function LessonReview({ onExit, onLesson }: { onExit: () => void;
       />
     </div>
   )
+}
+
+/** Un ejercicio del repaso: «guess» o práctica jugable (que en el repaso no se puede saltar). */
+function Exercise({ step, ...p }: { step: GuessStep | PlayStep; onDone: () => void; onResult: (first: boolean) => void; footer: React.ReactNode }) {
+  return step.type === 'play' ? <Play step={step} allowSkip={false} {...p} /> : <Guess step={step} {...p} />
 }

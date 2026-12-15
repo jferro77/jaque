@@ -1,6 +1,7 @@
 // Valida todas las lecciones de src/content/lessons/: estructura y legalidad (chess.js), etiquetas de puzzles
 // y, con Stockfish, que cada jugada del alumno en los pasos "guess" sea la mejor o casi (y avisa si hay otra
-// jugada igual de buena, porque el visor solo acepta la de la solución).
+// jugada igual de buena, porque el visor solo acepta la de la solución), y que el objetivo de cada paso "play"
+// (NEW-002) se pueda cumplir desde su posición (--play-depth, 24 por defecto).
 // Después valida los repertorios (src/content/repertoires/*.json): estructura, legalidad y coherencia
 // (src/lib/repertoire.ts) y, con Stockfish, que cada jugada del alumno sea sana (cache en .cache/).
 // También aplica las reglas pedagógicas de src/lib/lessonRules.ts (auditoría 14-12-2026): A-01 (la correcta
@@ -16,7 +17,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { createRequire } from 'node:module'
 import { join } from 'node:path'
 import { Chess } from 'chess.js'
-import { assessGuessMove, engineScore, guessUserPositions, MATE_SCORE, unknownThemes, validateLesson } from '../src/lib/lesson.ts'
+import { assessGuessMove, assessPlayStart, engineScore, guessUserPositions, MATE_SCORE, unknownThemes, validateLesson } from '../src/lib/lesson.ts'
 import { parseInfo } from '../src/lib/uci.ts'
 import { practiceWarnings, quizLengthStats, quizLengthWarnings } from '../src/lib/lessonRules.ts'
 import { translationErrors } from '../src/lib/lessonI18n.ts'
@@ -37,6 +38,8 @@ const ENGINE = !flag('no-engine')
 const REP_ONLY = flag('repertoires')
 const DO_REPS = REP_ONLY || (!ONLY && !flag('no-repertoires'))
 const REP_DEPTH = Number(opt('rep-depth') ?? 12)
+/** Profundidad para comprobar que el objetivo de un paso `play` es alcanzable (los mates largos piden más). */
+const PLAY_DEPTH = Number(opt('play-depth') ?? 24)
 const REP_TOLERANCE = Number(opt('rep-tolerance') ?? 80)
 const ROOT = join(import.meta.dirname, '..')
 const DIR = join(ROOT, 'src', 'content', 'lessons')
@@ -111,7 +114,7 @@ for (const f of files) {
   loaded.push(lesson)
   if (`${lesson.id}.json` !== f) errs.push(`el fichero debe llamarse ${lesson.id}.json`)
   for (const t of unknownThemes(lesson, THEMES)) errs.push(`etiqueta de puzzle desconocida: ${t}`)
-  if (!lesson.steps?.some((s) => s.type === 'guess' || s.type === 'quiz')) errs.push('la lección no tiene ejercicios')
+  if (!lesson.steps?.some((s) => s.type === 'guess' || s.type === 'quiz' || s.type === 'play')) errs.push('la lección no tiene ejercicios')
   const structureOk = !errs.length
   if (structureOk) {
     const a01 = quizLengthWarnings(lesson).map((w) => `A-01 ${w}`)
@@ -126,6 +129,11 @@ for (const f of files) {
         const r = await checkGuess(s.fen, s.solution, s.alsoAccept)
         errs.push(...r.errors.map((e) => `paso ${i + 1}: ${e}`))
         if (!s.exact) warns.push(...r.warnings.map((e) => `paso ${i + 1}: ${e}`))
+      } else if (s.type === 'play') {
+        // NEW-002: el objetivo debe poderse cumplir desde la posición inicial contra el mejor juego.
+        const best = (await analyseAt(s.fen, PLAY_DEPTH))[0]
+        const e = best ? assessPlayStart({ goal: s.goal, maxMoves: s.maxMoves, score: best.score }) : 'sin evaluación del motor'
+        if (e) errs.push(`paso ${i + 1}: ${e} (${s.fen})`)
       }
   }
   if (STRICT) errs.push(...warns.splice(0))

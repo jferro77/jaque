@@ -43,6 +43,7 @@ const AccountPage = lazy(() => import('./features/account/AccountPage'))
 const LessonViewer = lazy(() => import('./features/lessons/LessonViewer'))
 const LessonList = lazy(() => import('./features/lessons/LessonList'))
 const LessonReview = lazy(() => import('./features/lessons/LessonReview'))
+const PracticeRunner = lazy(() => import('./features/lessons/PracticeRunner'))
 const PuzzleRun = lazy(() => import('./features/gamification/PuzzleRun'))
 const Onboarding = lazy(() => import('./features/onboarding/Onboarding'))
 const PrivacyPage = lazy(() => import('./features/account/PrivacyPage'))
@@ -457,7 +458,14 @@ export default function App() {
         {view.name === 'account' && <AccountPage onPrivacy={() => go({ name: 'privacy' })} />}
         {view.name === 'privacy' && <PrivacyPage onBack={() => go({ name: 'account' })} />}
         {view.name === 'lessons' &&
-          (view.lessonId ? (
+          (view.practice ? (
+            <PracticeRunner
+              id={view.practice}
+              onExit={() => go({ name: 'lessons', tab: 'practices' })}
+              onOpen={(practice) => go({ name: 'lessons', tab: 'practices', practice }, true)}
+              onLesson={(lessonId) => go({ name: 'lessons', lessonId })}
+            />
+          ) : view.lessonId ? (
             <LessonViewer
               lessonId={view.lessonId}
               onExit={() => setView({ name: 'lessons' })}
@@ -466,7 +474,14 @@ export default function App() {
               onPlay={(fen, color) => go({ name: 'play', fen, color, back: view })}
             />
           ) : (
-            <LessonList key={level} level={level} onOpen={(lessonId) => setView({ name: 'lessons', lessonId })} />
+            <LessonList
+              key={level}
+              level={level}
+              tab={view.tab === 'practices' ? 'practices' : 'course'}
+              onTab={(tab) => setView(tab === 'practices' ? { name: 'lessons', tab } : { name: 'lessons' }, true)}
+              onOpen={(lessonId) => setView({ name: 'lessons', lessonId })}
+              onOpenPractice={(practice) => go({ name: 'lessons', tab: 'practices', practice })}
+            />
           ))}
           </Suspense>
           </ErrorBoundary>

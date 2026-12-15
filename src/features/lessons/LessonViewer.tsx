@@ -146,6 +146,8 @@ function LessonPlayer({ lesson, onExit, onPractice, onTask, onPlay }: ViewerProp
     // M-05: cada ejercicio de tablero entra en el repaso espaciado con su primer intento (lo fallado vuelve antes).
     if (!seen && !(cur in first) && step?.type === 'guess')
       void gradeCard('lesson', lessonCardId(lesson.id, cur), lesson.id, ok ? Rating.Good : Rating.Again).catch(() => {})
+    // NEW-002: una práctica jugable entra en el repaso cuando se supera (con reintentos o pista, «difícil»).
+    if (step?.type === 'play') void gradeCard('lesson', lessonCardId(lesson.id, cur), lesson.id, ok ? Rating.Good : Rating.Hard).catch(() => {})
     if (!seen) setFirst((q) => (cur in q ? q : { ...q, [cur]: ok }))
     else if (!seen.has(cur)) {
       seen.add(cur)
@@ -288,7 +290,7 @@ function LessonPlayer({ lesson, onExit, onPractice, onTask, onPlay }: ViewerProp
               <button className="btn min-h-12 px-4" disabled={pos === 0} onClick={() => (queue ? setQi(qi - 1) : setI(i - 1), setStepDone(false))} aria-label={t('Paso anterior')}>
                 <Icon name="back" size={18} />
               </button>
-              {onPlay && stepDone && playable(step) && (
+              {onPlay && stepDone && step?.type !== 'play' && playable(step) && (
                 <button
                   className="btn min-h-12 px-4"
                   onClick={() => onPlay(step.fen!, step.orientation ?? turnColor(new Chess(step.fen!)))}

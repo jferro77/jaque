@@ -64,6 +64,15 @@
       "answer": 1,
       "explanation": "Como el peón puede saltar dos casillas en su primera jugada, el cuadrado se dibuja como si ya estuviera en b3 (o en g6 para un peón negro en g7).",
       "why": ["Ojo: desde su casilla inicial el peón puede avanzar dos de golpe.", "", "Llegar a b4 ya le cuesta una jugada: el cuadrado se dibuja desde b3."]
+    },
+    {
+      "type": "play",
+      "fen": "8/8/8/4k3/P7/8/8/7K b - - 0 1",
+      "text": "Juegas con negras y te toca. El peón blanco de a4 corre a coronar: ¿estás dentro de su cuadrado? Entra con el rey y caza el peón.",
+      "goal": "draw",
+      "maxMoves": 6,
+      "side": "black",
+      "success": "Peón cazado. Moviendo tú, un paso bastaba para entrar en el cuadrado."
     }
   ]
 }

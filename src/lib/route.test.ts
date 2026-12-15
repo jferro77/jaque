@@ -11,6 +11,7 @@ describe('rutas', () => {
 
   it('ida y vuelta de las pantallas con datos', () => {
     expect(roundTrip({ name: 'lessons', lessonId: 'N1-TAC-03' })).toEqual({ name: 'lessons', lessonId: 'N1-TAC-03' })
+    expect(roundTrip({ name: 'lessons', tab: 'practices', practice: 'N1-FIN-03#5' })).toEqual({ name: 'lessons', tab: 'practices', practice: 'N1-FIN-03#5' })
     expect(roundTrip({ name: 'puzzles', theme: 'fork', review: true })).toEqual({ name: 'puzzles', theme: 'fork', review: true })
     expect(roundTrip({ name: 'review', gameId: 'lichess:abc', ply: 0 })).toEqual({ name: 'review', gameId: 'lichess:abc', ply: 0, tab: undefined })
     expect(roundTrip({ name: 'review', tab: 'tree' })).toEqual({ name: 'review', tab: 'tree', gameId: undefined, ply: undefined })

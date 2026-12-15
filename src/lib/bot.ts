@@ -34,6 +34,12 @@ export const BOTS: readonly BotProfile[] = [
   { level: 5, rating: 2200, multipv: 4, depth: 14, movetime: 700, maxLoss: 30, temperature: 12, missMate: 0 },
 ]
 
+/**
+ * Rival de las prácticas jugables (NEW-002): siempre la mejor jugada del motor (fuerza completa). Con
+ * `maxLoss` 0 y una sola línea, `pickBotMove` no sortea nada.
+ */
+export const FULL_STRENGTH: BotProfile = { level: 5, rating: 2800, multipv: 1, depth: 18, movetime: 1200, maxLoss: 0, temperature: 1, missMate: 0 }
+
 export const botFor = (level: number): BotProfile => BOTS.find((b) => b.level === level) ?? BOTS[0]
 
 const MATE = 100_000

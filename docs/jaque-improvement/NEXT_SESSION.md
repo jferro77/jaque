@@ -1,8 +1,11 @@
 # Siguiente sesión
 
 ## Etapa «Mejora continua» — estado (2026-12-15)
-**I1 y I2 hechas (2026-12-15)**: NEW-001 «Jugar» + MEJ-003, y NEW-020 «¿Y si…?» (ver `IMPLEMENTATION_LOG.md`;
-árbol de variantes en `lib/variationTree.ts`). **Siguiente: sesión I3** (NEW-002 paso `play` + prácticas N1–N2). `BotGame` (`features/play/`) y `pickBotMove` (`lib/bot.ts`) sirven de base para I3 (paso `play`).
+**I1, I2 e I3 hechas (2026-12-15)**: NEW-001 «Jugar» + MEJ-003, NEW-020 «¿Y si…?» y NEW-002 (paso `play` + prácticas
+N1–N2; ver `IMPLEMENTATION_LOG.md`). **Siguiente: sesión I4** (prácticas N3 de NEW-002 → «Implementada», NEW-003 Remata
+tu ventaja, NEW-005 Ruta del nivel). Para I4: reglas en `lib/practice.ts`, paso en `lessons/steps/PlayStep.tsx`,
+validador con `--play-depth` (24); el índice de lecciones ya lista las prácticas (`practices`), así que la pestaña
+«Prácticas» recoge solas las nuevas.
 
 **Etapa 1 terminada. Aprobadas** NEW-001…007, NEW-009…015, NEW-020 (con modificaciones, `FEATURE_IDEAS.md` §10
 al final) y MEJ-001…012; **rechazada** NEW-008; grupo D sin decisión (no implementar). Plan por sesiones en

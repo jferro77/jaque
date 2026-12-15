@@ -5,6 +5,7 @@ import Explain from './ExplainStep'
 import Demo from './DemoStep'
 import Guess from './GuessStep'
 import Quiz from './QuizStep'
+import Play from './PlayStep'
 
 /** Muestra un paso de la lección según su tipo. */
 export default function StepView({
@@ -15,7 +16,7 @@ export default function StepView({
 }: {
   step: LessonStep
   onDone: () => void
-  /** Un ejercicio (quiz o guess) resuelto: true si fue a la primera. */
+  /** Un ejercicio (quiz, guess o play) resuelto: true si fue a la primera. */
   onResult: (firstTry: boolean) => void
   footer: React.ReactNode
 }) {
@@ -34,5 +35,7 @@ export default function StepView({
       return <Guess step={step} onDone={onDone} onResult={onResult} footer={footer} />
     case 'quiz':
       return <Quiz step={step} onDone={onDone} onResult={onResult} footer={footer} />
+    case 'play':
+      return <Play step={step} onDone={onDone} onResult={onResult} footer={footer} />
   }
 }

@@ -11,12 +11,12 @@ import type { Lesson } from '../content/schema.ts'
 export type ObjectiveState = 'ok' | 'review' | 'pending' | 'mixed'
 
 export function lessonOutcome(lesson: Pick<Lesson, 'objectives' | 'steps'>, results: Record<number, boolean>) {
-  const exercises = lesson.steps.flatMap((s, k) => (s.type === 'guess' || s.type === 'quiz' ? [k] : []))
+  const exercises = lesson.steps.flatMap((s, k) => (s.type === 'guess' || s.type === 'quiz' || s.type === 'play' ? [k] : []))
   const played = exercises.filter((k) => k in results)
   const failed = played.filter((k) => !results[k])
   const mapped = exercises.some((k) => {
     const s = lesson.steps[k]
-    return (s.type === 'guess' || s.type === 'quiz') && s.objective !== undefined
+    return (s.type === 'guess' || s.type === 'quiz' || s.type === 'play') && s.objective !== undefined
   })
   const stateOf = (ks: number[]): ObjectiveState => {
     const known = ks.filter((k) => k in results)
@@ -28,7 +28,7 @@ export function lessonOutcome(lesson: Pick<Lesson, 'objectives' | 'steps'>, resu
       return stateOf(
         exercises.filter((k) => {
           const s = lesson.steps[k]
-          return (s.type === 'guess' || s.type === 'quiz') && s.objective === j
+          return (s.type === 'guess' || s.type === 'quiz' || s.type === 'play') && s.objective === j
         }),
       )
     const all = stateOf(exercises)

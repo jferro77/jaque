@@ -69,6 +69,14 @@
       "answer": 1,
       "explanation": "Misma columna y número impar de casillas en medio: oposición a distancia. La tiene quien no mueve.",
       "why": ["No están en diagonal: están en la misma columna.", "", "La distancia no la anula: cuenta las casillas que hay en medio."]
+    },
+    {
+      "type": "play",
+      "fen": "5k2/8/8/8/8/8/4P3/2K5 w - - 0 1",
+      "text": "Tu rey está lejos. Llévalo a las casillas clave antes que el rey negro y aparta al rival con la oposición cuando haga falta.",
+      "goal": "promote",
+      "side": "white",
+      "success": "Rey primero, peón después: lo has coronado."
     }
   ]
 }

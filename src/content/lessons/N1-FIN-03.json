@@ -107,6 +107,15 @@
       "type": "explain",
       "fen": "k7/8/1K6/8/8/8/8/2Q5 w - - 0 1",
       "text": "Practica este final contra el motor hasta que lo des en menos de diez jugadas. Regla de oro: cuando el rey rival tenga solo dos o tres casillas, comprueba siempre que después de tu jugada le quede alguna."
+    },
+    {
+      "type": "play",
+      "fen": "8/8/8/4k3/8/8/8/3QK3 w - - 0 1",
+      "text": "Ahora juega tú todo el final. Encierra al rey con la dama a salto de caballo, acércale tu rey y no des jaques sin plan. Tienes 20 jugadas.",
+      "goal": "mate",
+      "maxMoves": 20,
+      "side": "white",
+      "success": "¡Mate con dama! Encerrar, acercar el rey y rematar: ese es el método."
     }
   ]
 }

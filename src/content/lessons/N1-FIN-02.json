@@ -64,6 +64,15 @@
       "answer": 2,
       "explanation": "Si el rey rival está cerca, puede atacar tus torres. Llévalas lejos, a la otra punta de la fila, y desde allí haz la escalera. No hace falta el rey.",
       "why": ["Una torre al alcance del rey se pierde: aléjala antes de dar jaque.", "Con dos torres tu rey no hace falta: ellas solas pueden dar mate.", ""]
+    },
+    {
+      "type": "play",
+      "fen": "8/8/4k3/8/8/8/8/R3K2R w - - 0 1",
+      "text": "Te toca jugarlo. Usa las dos torres como una escalera: una corta una fila y la otra da jaque en la siguiente. Si el rey se acerca a una torre, llévala lejos por el otro lado. Mate en 10 o menos.",
+      "goal": "mate",
+      "maxMoves": 10,
+      "side": "white",
+      "success": "Escalera completa: jaque, corte, jaque… hasta el borde."
     }
   ]
 }

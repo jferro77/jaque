@@ -1,10 +1,13 @@
 import index from 'virtual:lesson-index'
 import { getLang } from '../i18n'
 import { localizeLesson } from '../lib/lessonI18n'
-import type { Lesson } from './schema'
+import type { Lesson, PlayStep } from './schema'
 
 /** Metadatos de una lección (sin pasos, objetivos ni resumen): lo que necesitan la lista, el plan y los informes. */
-export type LessonMeta = Pick<Lesson, 'id' | 'title' | 'level' | 'pillar' | 'puzzleThemes'>
+export type LessonMeta = Pick<Lesson, 'id' | 'title' | 'level' | 'pillar' | 'puzzleThemes'> & { practices?: PracticeMeta[] }
+
+/** Práctica jugable de una lección (NEW-002), tal como va en el índice. */
+export type PracticeMeta = Pick<PlayStep, 'goal' | 'side' | 'fen' | 'maxMoves'> & { step: number }
 
 /** Índice de todas las lecciones de src/content/lessons/, ordenado por id (lo genera vite.config.ts). */
 export const LESSONS: LessonMeta[] = index.map(({ titles, ...l }) => ({ ...l, title: titles?.[getLang()] ?? l.title }))

@@ -71,6 +71,14 @@
       "answer": 1,
       "explanation": "A veces el rey rival está a un paso de la oposición. Una jugada de torre que mantiene el corte obliga al rival a mover, y su rey acaba frente al tuyo, listo para el mate.",
       "why": ["La jugada de espera mantiene el corte: no quita casillas nuevas.", "", "Más jaques no acercan el mate: a veces conviene no darlo."]
+    },
+    {
+      "type": "play",
+      "fen": "8/8/8/4k3/8/8/8/R3K3 w - - 0 1",
+      "text": "Ahora el final completo contra el motor. La torre corta, tu rey se acerca y la oposición permite el jaque que empuja. Si el rey ataca a la torre, apártala lejos.",
+      "goal": "mate",
+      "side": "white",
+      "success": "¡Mate con torre! Es el final más largo de los básicos y ya lo sabes ganar."
     }
   ]
 }

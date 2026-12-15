@@ -7,10 +7,54 @@ import { XP } from '../../lib/xp'
 import { PillarTile } from './visual'
 import { PILLAR_LOOK, PILLAR_NAMES, heroGlow, pillarInk, pillarSoft } from './look'
 import Coach from '../../ui/Coach'
+import { IconTabs } from '../../ui/kit'
+import PracticeList from './PracticeList'
+import { PRACTICES, usePracticeStatus } from './practices'
 import { t } from '../../i18n'
 
+type LessonTab = 'course' | 'practices'
+
+/** Pestañas de Lecciones: el curso y las prácticas jugables (NEW-002). */
+export default function LessonList({
+  onOpen,
+  level,
+  tab = 'course',
+  onTab,
+  onOpenPractice,
+}: {
+  onOpen: (id: string) => void
+  level: number
+  tab?: LessonTab
+  onTab?: (tab: LessonTab) => void
+  onOpenPractice?: (id: string) => void
+}) {
+  const { cards, now } = usePracticeStatus()
+  const due = cards ? PRACTICES.filter((p) => (cards.get(p.id) ?? Infinity) <= now).length : 0
+  const tabs = onTab && PRACTICES.length > 0 && (
+    <IconTabs<LessonTab>
+      items={[
+        { id: 'course', label: t('Curso'), icon: 'lessons' },
+        { id: 'practices', label: t('Prácticas'), icon: 'swords', badge: due || undefined },
+      ]}
+      active={tab}
+      onPick={onTab}
+      color="var(--color-endgames)"
+      label={t('Lecciones')}
+    />
+  )
+  if (tab === 'practices' && onOpenPractice)
+    return (
+      <div className="space-y-5">
+        <h1 className="page-title">{t('Lecciones')}</h1>
+        {tabs}
+        <PracticeList onOpen={onOpenPractice} />
+      </div>
+    )
+  return <CourseList onOpen={onOpen} level={level} tabs={tabs} />
+}
+
 /** Lista de lecciones por nivel y pilar, con la siguiente destacada. */
-export default function LessonList({ onOpen, level }: { onOpen: (id: string) => void; level: number }) {
+function CourseList({ onOpen, level, tabs }: { onOpen: (id: string) => void; level: number; tabs: React.ReactNode }) {
   const [done, setDone] = useState<Set<string>>(new Set())
   const [lv, setLv] = useState(level)
   const [pillar, setPillar] = useState<string | null>(null)
@@ -61,6 +105,7 @@ export default function LessonList({ onOpen, level }: { onOpen: (id: string) => 
           </svg>
         </div>
       </div>
+      {tabs}
       <div className="grid grid-cols-5 gap-1.5 sm:flex sm:flex-wrap sm:gap-2" role="group" aria-label={t('Nivel')}>
         {LEVELS.map((l) => (
           <button

@@ -81,6 +81,14 @@
       "answer": 1,
       "explanation": "Para un peón en la cuarta fila, las casillas clave están dos filas por delante: d6, e6 y f6.",
       "why": ["Están en la columna del peón, pero solo una de ellas es clave.", "", "Esas están demasiado cerca: las clave van dos filas por delante."]
+    },
+    {
+      "type": "play",
+      "fen": "8/8/4k3/8/4K3/8/4P3/8 w - - 0 1",
+      "text": "Tu rey ya pisa una casilla clave del peón de e2. No lo empujes pronto: avanza con el rey primero y corona.",
+      "goal": "promote",
+      "side": "white",
+      "success": "Con el rey en las casillas clave, el peón corona solo."
     }
   ]
 }

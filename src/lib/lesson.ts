@@ -33,7 +33,8 @@ export function validateLesson(l: unknown): string[] {
       const o = (s as { objective?: unknown }).objective
       if (o !== undefined && (!Number.isInteger(o) || (o as number) < 0 || (o as number) >= (lesson.objectives?.length ?? 0)))
         errs.push(`paso ${i + 1}: objective debe ser el índice (desde 0) de un objetivo de la lección`)
-      if (o !== undefined && s.type !== 'guess' && s.type !== 'quiz') errs.push(`paso ${i + 1}: objective solo vale en guess y quiz`)
+      if (o !== undefined && s.type !== 'guess' && s.type !== 'quiz' && s.type !== 'play')
+        errs.push(`paso ${i + 1}: objective solo vale en guess, quiz y play`)
     })
   return errs
 }
@@ -117,6 +118,21 @@ export function validateStep(s: LessonStep): string[] {
           })
       }
       break
+    case 'play': {
+      const c = loadFen(s.fen, errs)
+      if (!['win', 'draw', 'mate', 'promote'].includes(s.goal)) errs.push(`goal inválido: ${s.goal}`)
+      if (s.side !== 'white' && s.side !== 'black') errs.push('side debe ser white o black')
+      if (s.maxMoves !== undefined && (!Number.isInteger(s.maxMoves) || s.maxMoves < 1)) errs.push('maxMoves debe ser un entero ≥ 1')
+      if (s.goal === 'draw' && s.maxMoves === undefined) errs.push('con goal draw hace falta maxMoves (las jugadas que hay que aguantar)')
+      if (!isStr(s.success)) errs.push('falta success')
+      if (c) {
+        if ((c.turn() === 'w' ? 'white' : 'black') !== s.side) errs.push('side debe ser el bando que mueve en fen')
+        if (c.isGameOver()) errs.push('la posición ya está terminada')
+        if (s.goal === 'promote' && !c.board().flat().some((p) => p?.type === 'p' && p.color === c.turn()))
+          errs.push('goal promote sin peones del alumno')
+      }
+      break
+    }
     default:
       errs.push(`tipo desconocido ${(s as { type: string }).type}`)
   }
@@ -178,4 +194,23 @@ export function assessGuessMove(c: GuessMoveCheck, tolerance = 60, ambiguity = 3
 export function unknownThemes(lesson: Pick<Lesson, 'puzzleThemes'>, known: Iterable<string>): string[] {
   const set = new Set(known)
   return (lesson.puzzleThemes ?? []).filter((t) => !set.has(t))
+}
+
+/** Con objetivo de tablas, la posición inicial no puede ser peor que esto (cp desde el alumno). */
+export const PLAY_DRAW_MIN = -60
+
+/**
+ * ¿Se puede cumplir el objetivo de un paso `play` desde su posición inicial? `score`: evaluación de Stockfish
+ * desde el bando del alumno (mate en N = MATE_SCORE − N). Devuelve el error o null.
+ */
+export function assessPlayStart(s: { goal: string; maxMoves?: number; score: number }): string | null {
+  const mate = s.score > MATE_SCORE / 2 ? MATE_SCORE - s.score : null
+  if (s.goal === 'draw')
+    return s.score >= PLAY_DRAW_MIN ? null : `objetivo no alcanzable: tablas pedidas pero la evaluación es ${s.score}`
+  if (s.score < WIN_SCORE) return `objetivo no alcanzable: hace falta ventaja ganadora (≥ ${WIN_SCORE}) y la evaluación es ${s.score}`
+  if (s.goal === 'mate' && s.maxMoves !== undefined) {
+    if (mate === null) return `no se ve mate en ≤ ${s.maxMoves} (evaluación ${s.score}); sube maxMoves o acorta la posición`
+    if (mate > s.maxMoves) return `el mate más rápido es en ${mate} y maxMoves es ${s.maxMoves}`
+  }
+  return null
 }

@@ -53,6 +53,15 @@
       "answer": 1,
       "explanation": "Ir de h8 a e5 cuesta 3 jugadas, igual en diagonal que en línea recta, pero por la diagonal cada paso acerca el rey a los dos objetivos.",
       "why": ["Empieza lejos del peón: la clave está en el camino que elige.", "", "El peón negro sí puede avanzar: el rey blanco debe vigilarlo."]
+    },
+    {
+      "type": "play",
+      "fen": "7K/8/1k1P4/6p1/8/8/8/8 w - - 0 1",
+      "text": "Parece perdido: el peón de g5 corre y tu rey está en la esquina. Busca una ruta que persiga al peón y a la vez ayude al tuyo. Aguanta 8 jugadas.",
+      "goal": "draw",
+      "maxMoves": 8,
+      "side": "white",
+      "success": "Una diagonal, dos objetivos: el rey llega a tiempo a todo."
     }
   ]
 }

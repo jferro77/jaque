@@ -57,6 +57,14 @@
       "answer": 0,
       "explanation": "Los peones separados por una columna también se defienden \"a distancia\": capturar uno deja al rey lejos del otro, que avanza. El resultado depende de los tiempos, así que hay que contar, pero el rey defensor está muy incómodo.",
       "why": ["", "Al comer uno, el rey queda lejos del otro, que avanza.", "El rey negro tiene jugadas: no hay ahogado."]
+    },
+    {
+      "type": "play",
+      "fen": "8/8/8/3k4/8/8/2PP4/3K4 w - - 0 1",
+      "text": "Dos peones contra el rey. Avanza con calma, que se protejan entre ellos y acompaña con el rey. Corona uno.",
+      "goal": "promote",
+      "side": "white",
+      "success": "Los dos peones juntos son imparables cuando el rey ayuda."
     }
   ]
 }

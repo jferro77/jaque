@@ -12,7 +12,7 @@ export type View =
   | { name: 'home' }
   | { name: 'puzzles'; theme?: string; review?: boolean }
   | { name: 'openings' }
-  | { name: 'lessons'; lessonId?: string }
+  | { name: 'lessons'; lessonId?: string; tab?: 'practices'; practice?: string }
   | { name: 'lessonReview' }
   | { name: 'analysis' }
   | { name: 'account' }
@@ -44,6 +44,8 @@ export function viewToSearch(v: View): string {
       break
     case 'lessons':
       if (v.lessonId) p.set('id', v.lessonId)
+      if (v.tab) p.set('pestana', 'practicas')
+      if (v.practice) p.set('practica', v.practice)
       break
     case 'review':
       if (v.gameId) p.set('partida', v.gameId)
@@ -77,7 +79,12 @@ export function viewFromSearch(search: string): View {
     case 'puzzles':
       return { name, theme: opt('tema'), review: p.get('repaso') === '1' || undefined }
     case 'lessons':
-      return { name, lessonId: opt('id') }
+      return {
+        name,
+        lessonId: opt('id'),
+        ...(p.get('pestana') === 'practicas' && { tab: 'practices' as const }),
+        ...(opt('practica') && { practice: opt('practica') }),
+      }
     case 'review': {
       const ply = Number(p.get('jugada'))
       const tab = p.get('pestana') as ReviewTab | null

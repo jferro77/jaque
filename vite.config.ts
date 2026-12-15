@@ -35,7 +35,19 @@ function lessonIndex(): Plugin {
             this.addWatchFile(tr)
             titles[lang] = JSON.parse(readFileSync(tr, 'utf8')).title
           }
-          return { id: l.id, title: l.title, ...(Object.keys(titles).length && { titles }), level: l.level, pillar: l.pillar, puzzleThemes: l.puzzleThemes }
+          // Prácticas jugables (NEW-002): la pestaña «Prácticas» las lista sin cargar cada lección.
+          const practices = (l.steps as { type: string; goal?: string; side?: string; fen?: string; maxMoves?: number }[]).flatMap((s, step) =>
+            s.type === 'play' ? [{ step, goal: s.goal, side: s.side, fen: s.fen, ...(s.maxMoves !== undefined && { maxMoves: s.maxMoves }) }] : [],
+          )
+          return {
+            id: l.id,
+            title: l.title,
+            ...(Object.keys(titles).length && { titles }),
+            level: l.level,
+            pillar: l.pillar,
+            puzzleThemes: l.puzzleThemes,
+            ...(practices.length && { practices }),
+          }
         })
         .sort((a, b) => a.id.localeCompare(b.id))
       // El resumen no va: solo lo enseña la portada de la lección, que ya tiene la lección completa.

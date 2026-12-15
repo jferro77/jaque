@@ -24,6 +24,15 @@ export interface GameResult {
   /** Jugadas en SAN inglesa desde `startFen`. */
   moves: string[]
   practice: boolean
+  /** Evaluaciones del rival (cp desde su lado, `lineScore`) por índice de posición. */
+  evals: Record<number, number>
+}
+
+/** Lo que ve un árbitro externo (`judge`): la partida hasta ahora. */
+export interface JudgeInput {
+  fens: string[]
+  sans: string[]
+  evals: Record<number, number>
 }
 
 interface Props {
@@ -39,6 +48,20 @@ interface Props {
   onEnd?: (r: GameResult) => void
   /** Botones bajo el resultado (revancha, ver análisis…). */
   endActions?: (r: GameResult) => ReactNode
+  /**
+   * NEW-002: decide el final en lugar de las reglas normales (objetivo de una práctica). Devuelve null para
+   * seguir; se llama en cada posición, también cuando la partida ha terminado por las reglas.
+   */
+  judge?: (g: JudgeInput) => { outcome: GameOutcome; termination: string } | null
+  /** Sustituye el bocadillo del resultado (y `endActions`). */
+  renderEnd?: (r: GameResult) => ReactNode
+  /** Botón de ofrecer tablas (por defecto, sí). */
+  drawOffer?: boolean
+  /** Texto bajo el nombre del rival (por defecto, su nivel). */
+  botSub?: string
+  /** Encima y debajo de la columna de la partida (enunciado, pie de la lección…). */
+  before?: ReactNode
+  after?: ReactNode
 }
 
 interface Ply {
@@ -64,7 +87,7 @@ function replay(startFen: string, sans: string[]): Ply[] {
 const sideOf = (fen: string): Color => (fen.split(' ')[1] === 'w' ? 'white' : 'black')
 
 /** Partida contra un rival del entrenador desde `startFen`, con ayudas opcionales. */
-export default function BotGame({ startFen, color, bot, aids, initialMoves, initialPractice, onProgress, onEnd, endActions }: Props) {
+export default function BotGame({ startFen, color, bot, aids, initialMoves, initialPractice, onProgress, onEnd, endActions, judge, renderEnd, drawOffer = true, botSub, before, after }: Props) {
   const [plies, setPlies] = useState<Ply[]>(() => replay(startFen, initialMoves ?? []))
   const [practice, setPractice] = useState(!!initialPractice)
   const [warning, setWarning] = useState<{ uci: string; text: string; square?: string } | null>(null)
@@ -73,6 +96,7 @@ export default function BotGame({ startFen, color, bot, aids, initialMoves, init
   const [manualEnd, setManualEnd] = useState<{ outcome: GameOutcome; termination: string } | null>(null)
   const [drawRefused, setDrawRefused] = useState(false)
   const [confirmResign, setConfirmResign] = useState(false)
+  const [evals, setEvals] = useState<Record<number, number>>({})
   const botEval = useRef<number | null>(null)
   /** Sube con cada deshacer/reinicio: una respuesta del motor ya pedida se descarta. */
   const gen = useRef(0)
@@ -83,16 +107,20 @@ export default function BotGame({ startFen, color, bot, aids, initialMoves, init
   const pos = plies[plies.length - 1].fen
   const fens = plies.map((p) => p.fen)
   const status = gameStatus(pos, fens)
+  const judged = !manualEnd && judge ? judge({ fens, sans: sans(plies), evals }) : null
   const result: GameResult | null = manualEnd
-    ? { ...manualEnd, moves: sans(plies), practice }
-    : status.over
-      ? {
-          outcome: status.reason === 'checkmate' ? (status.winner === color ? 'win' : 'loss') : 'draw',
-          termination: status.reason === 'checkmate' ? 'mate' : status.reason,
-          moves: sans(plies),
-          practice,
-        }
-      : null
+    ? { ...manualEnd, moves: sans(plies), practice, evals }
+    : judged
+      ? { ...judged, moves: sans(plies), practice, evals }
+      : status.over && !judge
+        ? {
+            outcome: status.reason === 'checkmate' ? (status.winner === color ? 'win' : 'loss') : 'draw',
+            termination: status.reason === 'checkmate' ? 'mate' : status.reason,
+            moves: sans(plies),
+            practice,
+            evals,
+          }
+        : null
 
   useEffect(() => {
     alive.current = true
@@ -111,6 +139,9 @@ export default function BotGame({ startFen, color, bot, aids, initialMoves, init
       if (!alive.current || my !== gen.current) return
       const uci = pickBotMove(ev.lines, bot)
       botEval.current = ev.lines.length ? Math.max(...ev.lines.map(lineScore)) : null
+      const at = plies.length - 1
+      const score = botEval.current
+      if (score !== null) setEvals((e) => ({ ...e, [at]: score }))
       const c = new Chess(pos)
       const m = uci ? playUci(c, uci) : null
       if (m && uci) setPlies((p) => [...p, { fen: c.fen(), san: m.san, uci }])
@@ -210,12 +241,12 @@ export default function BotGame({ startFen, color, bot, aids, initialMoves, init
 
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-3 lg:grid-cols-[auto_minmax(0,1fr)] lg:items-start lg:gap-5">
-      <div className="mx-auto w-full max-w-[560px] space-y-2 lg:w-[clamp(300px,calc(100dvh-230px),min(560px,48vw))]">
+      <div className="mx-auto w-full max-w-[560px] space-y-2 lg:w-[clamp(300px,calc(100dvh-230px),min(560px,48vw,calc(100vw-600px)))]">
         <PlayerBar
           icon={look.icon}
           color={look.color}
           name={look.name}
-          sub={t('Nivel {id}', { id: bot.level })}
+          sub={botSub ?? t('Nivel {id}', { id: bot.level })}
           active={thinking}
           activeText={t('Pensando…')}
         />
@@ -231,6 +262,7 @@ export default function BotGame({ startFen, color, bot, aids, initialMoves, init
       </div>
 
       <div className="mx-auto w-full min-w-0 max-w-[560px] space-y-3 lg:max-w-none">
+        {before}
         {warning ? (
           <div className="space-y-3">
             <CoachSays mood="pista" tone="bad" title={t('¡Cuidado!')}>
@@ -245,6 +277,8 @@ export default function BotGame({ startFen, color, bot, aids, initialMoves, init
               </button>
             </div>
           </div>
+        ) : result && renderEnd ? (
+          renderEnd(result)
         ) : result ? (
           <div className="space-y-3">
             <CoachSays mood={mood!} tone={result.outcome === 'win' ? 'ok' : result.outcome === 'loss' ? 'bad' : 'brand'} title={title} size={64}>
@@ -284,12 +318,13 @@ export default function BotGame({ startFen, color, bot, aids, initialMoves, init
             <div className="grid grid-cols-[repeat(auto-fit,minmax(64px,1fr))] gap-2">
               {aids.hint && <ToolButton icon="bulb" label={t('Pista')} disabled={!myTurn || hintBusy} onClick={askHint} />}
               {aids.undo && <ToolButton icon="back" label={t('Deshacer')} disabled={!canUndo} onClick={undo} />}
-              <ToolButton icon="heart" label={t('Tablas')} disabled={!myTurn} onClick={offerDraw} />
+              {drawOffer && <ToolButton icon="heart" label={t('Tablas')} disabled={!myTurn} onClick={offerDraw} />}
               <ToolButton icon="close" label={t('Rendirse')} disabled={!!result} onClick={() => setConfirmResign(true)} />
             </div>
             <MoveList plies={plies} />
           </>
         )}
+        {after}
       </div>
     </div>
   )

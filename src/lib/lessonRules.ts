@@ -49,7 +49,7 @@ export function practiceCount(lesson: Pick<Lesson, 'steps'>) {
   let guesses = 0
   let positionQuizzes = 0
   for (const s of lesson.steps)
-    if (s.type === 'guess') guesses++
+    if (s.type === 'guess' || s.type === 'play') guesses++
     else if (s.type === 'quiz' && isPositionQuiz(s)) positionQuizzes++
   return { guesses, positionQuizzes }
 }

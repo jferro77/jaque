@@ -63,6 +63,15 @@
       "type": "explain",
       "fen": "7k/5Q2/5K2/8/8/8/8/8 w - - 0 1",
       "text": "Hábito anti-ahogado: cuando el rival tenga solo el rey (o piezas bloqueadas), antes de cada jugada pregúntate: después de mi jugada, ¿le queda alguna jugada legal? Si la respuesta es no y no le das jaque, busca otra jugada. Y si eres tú quien va perdiendo, ¡el ahogado puede salvarte medio punto!"
+    },
+    {
+      "type": "play",
+      "fen": "k7/8/2K5/8/8/8/8/6Q1 w - - 0 1",
+      "text": "Ahora tú, contra el motor. Su rey ya está en la esquina: da mate en 4 jugadas o menos. Antes de cada jugada de dama, cuenta las casillas libres del rey: si no le dejas ninguna y no está en jaque, es ahogado.",
+      "goal": "mate",
+      "maxMoves": 4,
+      "side": "white",
+      "success": "Mate sin ahogado. Siempre comprueba que el rey rival tenga alguna jugada hasta el momento del jaque final."
     }
   ]
 }

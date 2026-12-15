@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { assessGuessMove, engineScore, guessUserPositions, MATE_SCORE, unknownThemes, validateLesson } from './lesson'
+import { assessGuessMove, assessPlayStart, engineScore, guessUserPositions, MATE_SCORE, unknownThemes, validateLesson, validateStep } from './lesson'
 import example from '../content/lessons/N1-TAC-02.json'
 
 describe('lesson', () => {
@@ -89,5 +89,34 @@ describe('comprobación con motor', () => {
 
   it('detecta etiquetas de puzzles desconocidas', () => {
     expect(unknownThemes({ puzzleThemes: ['fork', 'smothered'] }, ['fork', 'pin'])).toEqual(['smothered'])
+  })
+})
+
+describe('assessPlayStart (NEW-002)', () => {
+  it('ganar o coronar pide ventaja decisiva', () => {
+    expect(assessPlayStart({ goal: 'promote', score: 800 })).toBeNull()
+    expect(assessPlayStart({ goal: 'win', score: 120 })).toMatch(/no alcanzable/)
+  })
+  it('mate en un máximo de jugadas: el mate más rápido debe caber', () => {
+    expect(assessPlayStart({ goal: 'mate', maxMoves: 10, score: MATE_SCORE - 8 })).toBeNull()
+    expect(assessPlayStart({ goal: 'mate', maxMoves: 5, score: MATE_SCORE - 8 })).toMatch(/más rápido es en 8/)
+    expect(assessPlayStart({ goal: 'mate', maxMoves: 5, score: 900 })).toMatch(/no se ve mate/)
+    expect(assessPlayStart({ goal: 'mate', score: 900 })).toBeNull()
+  })
+  it('tablas: la posición no puede estar perdida', () => {
+    expect(assessPlayStart({ goal: 'draw', maxMoves: 10, score: 0 })).toBeNull()
+    expect(assessPlayStart({ goal: 'draw', maxMoves: 10, score: -700 })).toMatch(/no alcanzable/)
+  })
+})
+
+describe('validateStep play', () => {
+  const base = { type: 'play' as const, text: 'Ahora tú', success: '¡Bien!', side: 'white' as const }
+  it('acepta un paso correcto', () => {
+    expect(validateStep({ ...base, fen: '8/8/8/4k3/8/8/8/3QK3 w - - 0 1', goal: 'mate', maxMoves: 12 })).toEqual([])
+  })
+  it('detecta bando, maxMoves y peones', () => {
+    expect(validateStep({ ...base, fen: '8/8/8/4k3/8/8/8/3QK3 b - - 0 1', goal: 'mate' })).toContain('side debe ser el bando que mueve en fen')
+    expect(validateStep({ ...base, fen: '8/8/8/4k3/8/8/8/3QK3 w - - 0 1', goal: 'draw' }).join()).toMatch(/maxMoves/)
+    expect(validateStep({ ...base, fen: '8/8/8/4k3/8/8/8/3QK3 w - - 0 1', goal: 'promote' })).toContain('goal promote sin peones del alumno')
   })
 })

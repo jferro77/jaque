@@ -81,6 +81,15 @@
       "objective": 2,
       "success": "¡Tablas! Con tu rey en h8 o g8 el blanco no puede ganar.",
       "failure": "El camino es …Rg7 (o …Rf7) hacia h8. Con el rey en la esquina son tablas."
+    },
+    {
+      "type": "play",
+      "fen": "8/8/8/4k3/7P/8/6K1/8 b - - 0 1",
+      "text": "Juegas con negras contra un peón de torre. Llega a la esquina de coronación y quédate allí. Aguanta 10 jugadas.",
+      "goal": "draw",
+      "maxMoves": 10,
+      "side": "black",
+      "success": "Rey en la esquina: contra el peón de torre, eso son tablas."
     }
   ]
 }

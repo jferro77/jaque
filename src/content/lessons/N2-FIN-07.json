@@ -71,6 +71,14 @@
       "answer": 1,
       "explanation": "Con peones centrales y de caballo la técnica del ciclo funciona. Con peones de alfil y de torre, el rey defensor encuentra ahogados en la esquina, salvo que tu rey esté ya muy cerca.",
       "why": ["Con peones de alfil y de torre aparecen ahogados y suelen ser tablas.", "", "Con el peón de torre aparece el ahogado y suelen ser tablas."]
+    },
+    {
+      "type": "play",
+      "fen": "8/8/8/K7/8/8/3pk3/7Q w - - 0 1",
+      "text": "El peón negro está a un paso de coronar. Con jaques, obliga al rey a ponerse delante de su peón y acerca tu rey en cada tiempo libre. Gana el peón.",
+      "goal": "win",
+      "side": "white",
+      "success": "Jaque, rey delante del peón, tu rey se acerca… y el peón cae."
     }
   ]
 }

@@ -82,4 +82,27 @@ export interface QuizStep extends StepBase {
   why?: string[]
 }
 
-export type LessonStep = ExplainStep | DemoStep | GuessStep | QuizStep
+/** Objetivo de una práctica jugable (NEW-002). */
+export type PlayGoal = 'win' | 'draw' | 'mate' | 'promote'
+
+/**
+ * Práctica jugable (NEW-002): el alumno juega la posición contra el motor a fuerza completa hasta cumplir
+ * el objetivo. `mate`: dar mate · `win`: dar mate o dejar al rival con el rey solo contra tu dama o torre ·
+ * `promote`: coronar sin que el rival se coma la pieza nueva · `draw`: no perder durante `maxMoves` jugadas
+ * (o llegar antes a tablas). `maxMoves` cuenta las jugadas del alumno. El validador comprueba con
+ * Stockfish que el objetivo se puede cumplir desde la posición inicial.
+ */
+export interface PlayStep extends StepBase {
+  type: 'play'
+  fen: string
+  goal: PlayGoal
+  /** Jugadas del alumno como máximo (obligatorio con `draw`: las que debe aguantar). */
+  maxMoves?: number
+  /** Bando del alumno: debe ser el que mueve en `fen`. */
+  side: 'white' | 'black'
+  /** Índice (desde 0) del objetivo de la lección que practica; marca ese objetivo al terminar. */
+  objective?: number
+  success: string
+}
+
+export type LessonStep = ExplainStep | DemoStep | GuessStep | QuizStep | PlayStep

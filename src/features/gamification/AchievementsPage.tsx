@@ -3,6 +3,9 @@ import { ACHIEVEMENTS, progress, type Achievement } from '../../lib/achievements
 import { useGamiState } from './store'
 import Notice from '../../ui/Notice'
 import Icon from '../../ui/Icon'
+import { HeroCard } from '../../ui/kit'
+import { Medal } from './medals'
+import { FAMILY_LOOK, familyOf } from './medalLook'
 import { locale, t } from '../../i18n'
 
 const FAMILY: Record<string, string> = {
@@ -34,49 +37,6 @@ const ratio = (a: Achievement, stats: Parameters<typeof progress>[1]) => (isFeat
 /** Lo que distingue a cada medalla de su familia (7 días, 30 días…). */
 const shortGoal = (a: Achievement) => (a.goal >= 1000 ? `${a.goal / 1000}k` : String(a.goal))
 
-/** Bronce, plata, oro, platino y diamante según el escalón del logro. */
-const TIER = [
-  'from-[#e7a36a] to-[#9c5a2b]',
-  'from-[#eef1f6] to-[#9aa3b5]',
-  'from-[#ffe17a] to-[#d99a12]',
-  'from-[#b9f3ff] to-[#4fa8c9]',
-  'from-[#e6c8ff] to-[#8a4fe0]',
-]
-
-/** El congelador va con la racha: solo tendría una medalla suelta. */
-const familyOf = (a: Achievement) => (a.id.startsWith('freeze') ? 'streak' : a.id.replace(/-\d+$/, ''))
-const tierOf = (a: Achievement) => Number(a.id.match(/-(\d+)$/)?.[1] ?? 1) - 1
-
-function Medal({ a, at, p, size = 64 }: { a: Achievement; at?: number; p: number; size?: number }) {
-  const r = 46
-  const c = 2 * Math.PI * r
-  return (
-    <span className="relative grid shrink-0 place-items-center" style={{ width: size, height: size }}>
-      {!at && (
-        <svg viewBox="0 0 100 100" className="absolute inset-0 -rotate-90" aria-hidden="true">
-          <circle cx="50" cy="50" r={r} fill="none" stroke="var(--color-gray-700)" strokeWidth="6" />
-          {p > 0 && <circle cx="50" cy="50" r={r} fill="none" stroke="var(--color-brand)" strokeWidth="6" strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c * (1 - p)} />}
-        </svg>
-      )}
-      <span
-        className={`relative grid place-items-center rounded-full ${at ? `bg-gradient-to-br ${TIER[tierOf(a)] ?? TIER[0]} shadow-[inset_0_-3px_0_rgb(0_0_0/0.2),0_3px_8px_rgb(0_0_0/0.25)]` : 'bg-gray-900'}`}
-        style={{ width: size * 0.78, height: size * 0.78, fontSize: size * 0.36 }}
-      >
-        {/* Bloqueada: se intuye el metal que tendrá, para distinguir unas de otras. */}
-        {!at && <span className={`absolute inset-0 rounded-full bg-gradient-to-br opacity-35 ${TIER[tierOf(a)] ?? TIER[0]}`} />}
-        <span className={`relative ${at ? 'drop-shadow' : 'opacity-80 grayscale-[0.6]'}`} aria-hidden="true">
-          {a.icon}
-        </span>
-      </span>
-      {!at && (
-        <span className="absolute -bottom-0.5 -right-0.5 grid h-5 w-5 place-items-center rounded-full bg-gray-700 text-gray-300">
-          <Icon name="lock" size={12} />
-        </span>
-      )}
-    </span>
-  )
-}
-
 /** Logros: colección de medallas por familia, con el progreso hacia la siguiente. */
 export default function AchievementsPage() {
   const { data: g, error, retry } = useGamiState()
@@ -94,18 +54,13 @@ export default function AchievementsPage() {
 
   return (
     <div className="space-y-6">
-      <section className="overflow-hidden rounded-[20px] bg-gradient-to-br from-[#2a1f6b] to-[#1d2459] p-5 text-white sm:p-6">
-        <div className="flex items-center gap-4">
-          <span className="grid h-16 w-16 place-items-center rounded-full bg-gradient-to-br from-[#ffe17a] to-[#d99a12] text-3xl shadow-lg">🏆</span>
-          <div className="min-w-0 flex-1">
-            <h1 className="text-[28px] leading-tight">{t('Logros')}</h1>
-            <p className="text-white/80">
-              <b className="figure text-xl text-white">{got.length}</b> {t('de {total} medallas', { total: ACHIEVEMENTS.length })}
-            </p>
-            <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-white/15">
-              <div className="h-full rounded-full bg-gradient-to-r from-[#ffe17a] to-[#ffb02e]" style={{ width: `${(got.length / ACHIEVEMENTS.length) * 100}%` }} />
-            </div>
-          </div>
+      <HeroCard color="var(--color-strategy)" icon="trophy">
+        <h1 className="font-display text-[26px] font-bold leading-tight">{t('Logros')}</h1>
+        <p className="mt-1 text-white/80">
+          <b className="figure text-5xl leading-none text-[#c6f432]">{got.length}</b> <span className="text-lg">/ {ACHIEVEMENTS.length}</span>
+        </p>
+        <div className="mt-3 h-2.5 overflow-hidden rounded-full bg-white/15">
+          <div className="h-full rounded-full bg-[#c6f432]" style={{ width: `${(got.length / ACHIEVEMENTS.length) * 100}%` }} />
         </div>
         {next.length > 0 && (
           <div className="mt-5">
@@ -121,7 +76,7 @@ export default function AchievementsPage() {
             </div>
           </div>
         )}
-      </section>
+      </HeroCard>
 
       {shown && (
         <div className="card flex items-center gap-4 animate-rise" aria-live="polite" key={shown.id}>
@@ -150,8 +105,11 @@ export default function AchievementsPage() {
           const have = list.filter((a) => g.unlocked.has(a.id)).length
           return (
             <div key={f} className="card">
-              <div className="mb-3 flex items-baseline justify-between">
-                <h2 className="text-base">{FAMILY[f] ?? f}</h2>
+              <div className="mb-3 flex items-center gap-2.5">
+                <span className="grid h-8 w-8 place-items-center rounded-[30%]" style={{ color: FAMILY_LOOK[f]?.color, background: `color-mix(in oklab, ${FAMILY_LOOK[f]?.color} 18%, transparent)` }} aria-hidden="true">
+                  <Icon name={FAMILY_LOOK[f]?.icon ?? 'trophy'} size={18} />
+                </span>
+                <h2 className="flex-1 text-base">{FAMILY[f] ?? f}</h2>
                 <span className="text-sm text-gray-400 tabular-nums">
                   {have}/{list.length}
                 </span>

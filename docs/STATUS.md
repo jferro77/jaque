@@ -1474,3 +1474,9 @@ Las mediciones de rendimiento de la app (`jaque:perf`) se quedan con las de la p
   (lavanda/violeta, marcas lima y magenta). Puzzles, Del día y Retos en magenta táctico con el entrenador y sin emojis;
   Aperturas en verde con barra de avance; Partidas en azul con pestañas e iconos. 336 tests, lint 0, build ✅.
   Siguiente: Fase 6d (Progreso, Logros, Cuenta/Ajustes, Onboarding).
+
+## Transformación integral · Fase 6d: Progreso, Logros, Cuenta y Onboarding (2026-12-15)
+- Medallas con glifo por familia (adiós emojis de logros); Progreso con héroe de racha y entrenador; Logros con
+  tarjeta héroe; onboarding visual (losetas por nivel, objetivo con llamas, una línea por paso); prueba de nivel y
+  repertorio con el kit; selector de temas de Puzzles en losetas; Ajustes con glifo por sección. 336 tests, lint 0,
+  build ✅. Siguiente: Fase 7 (seguridad, rendimiento, accesibilidad).

@@ -14,6 +14,9 @@ import { XP } from '../../lib/xp'
 import { readJson } from '../../lib/storage'
 import { award } from '../gamification/store'
 import { t } from '../../i18n'
+import Icon from '../../ui/Icon'
+import { CoachSays, GlyphTile, HeroCard } from '../../ui/kit'
+import { LEVEL_LOOK } from './levelLook'
 
 /** Respuestas a medias: se puede salir y retomar la prueba donde estaba. */
 const PROGRESS_KEY = 'jaque:placement'
@@ -97,10 +100,13 @@ export default function PlacementTest({ onFinish, onLesson }: { onFinish: () => 
   if (!started)
     return (
       <div className="max-w-2xl space-y-4">
-        <h1 className="page-title">{t('Prueba de nivel')}</h1>
-        <p className="text-lg text-gray-300">
-          {t('{n} puzzles que se adaptan a ti. Mide tu táctica; el resultado es el punto de partida de tu nivel y de tu rating de puzzles. Puedes dejarla a medias.', { n: PLACEMENT_QUESTIONS })}
-        </p>
+        <div className="flex items-center gap-3">
+          <GlyphTile icon="target" color="var(--color-brand)" size={48} />
+          <h1 className="page-title">{t('Prueba de nivel')}</h1>
+        </div>
+        <CoachSays mood="piensa" size={64} title={t('{n} puzzles que se adaptan a ti', { n: PLACEMENT_QUESTIONS })}>
+          <p>{t('Mide tu táctica. Puedes dejarla a medias.')}</p>
+        </CoachSays>
         <div className="flex flex-wrap gap-2">
           <button className="btn btn-primary min-h-12 px-6 text-base" onClick={() => setStarted(true)}>
             {resume ? t('Continuar (puzzle {n} de {total})', { n: state.answers.length + 1, total: PLACEMENT_QUESTIONS }) : t('Empezar la prueba')}
@@ -129,33 +135,39 @@ export default function PlacementTest({ onFinish, onLesson }: { onFinish: () => 
     const lesson = firstLesson(r.level.id, r.weakIds)
     const express = EXPRESS_REVIEW[r.level.id]?.length ?? 0
     return (
-      <div className="card animate-pop max-w-xl space-y-4" data-testid="placement-result">
-        <p className="text-gray-400">
-          {t('Has resuelto {n} de {total}', { n: r.solved, total: state.answers.length })}
-        </p>
-        <div>
-          <h1 className="page-title">{t('Tu nivel: {name}', { name: r.level.name })}</h1>
-          <p className="figure text-2xl text-brand">
-            ≈ {r.rating} <span className="text-base font-semibold text-gray-400">± {r.margin}</span>
+      <div className="max-w-xl animate-pop space-y-4" data-testid="placement-result">
+        <HeroCard color={(LEVEL_LOOK[r.level.id] ?? LEVEL_LOOK[1]).color} icon={(LEVEL_LOOK[r.level.id] ?? LEVEL_LOOK[1]).icon}>
+          <p className="text-sm font-semibold text-white/75">{t('Has resuelto {n} de {total}', { n: r.solved, total: state.answers.length })}</p>
+          <h1 className="mt-1 font-display text-[28px] font-bold leading-tight">{t('Tu nivel: {name}', { name: r.level.name })}</h1>
+          <p className="figure mt-2 text-5xl leading-none text-[#c6f432]">
+            ≈ {r.rating} <span className="text-lg font-semibold text-white/70">± {r.margin}</span>
           </p>
-          <p className="mt-1 text-sm text-gray-300">
+        </HeroCard>
+        <CoachSays mood={r.solved * 2 >= state.answers.length ? 'celebra' : 'anima'} size={52}>
+          <p>
             {r.low.id === r.high.id
               ? t('Con {n} puzzles el margen es de unos {margin} puntos, y aun así sigues en {level}.', { n: PLACEMENT_QUESTIONS, margin: r.margin, level: r.level.name })
               : t('Estás cerca de una frontera: tu nivel está entre {low} y {high}. Te ponemos en {level}; tus partidas y puzzles lo irán afinando.', { low: r.low.name, high: r.high.name, level: r.level.name })}
           </p>
-        </div>
+        </CoachSays>
         {(r.strong.length > 0 || r.weak.length > 0) && (
           <div className="grid gap-2 sm:grid-cols-2">
             {r.strong.length > 0 && (
-              <div className="rounded-[14px] bg-ok/15 p-3 text-sm">
-                <p className="font-bold text-ok">💪 {t('Fuerte en')}</p>
-                <p className="text-gray-200">{r.strong.join(', ')}</p>
+              <div className="flex items-start gap-3 rounded-[var(--radius-card)] bg-ok-soft p-3 text-sm">
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-ok text-gray-900" aria-hidden="true"><Icon name="check" size={20} /></span>
+                <span>
+                  <span className="block font-bold text-ok">{t('Fuerte en')}</span>
+                  <span className="text-gray-200">{r.strong.join(', ')}</span>
+                </span>
               </div>
             )}
             {r.weak.length > 0 && (
-              <div className="rounded-[14px] bg-coral-soft p-3 text-sm">
-                <p className="font-bold text-coral">🎯 {t('A mejorar')}</p>
-                <p className="text-gray-200">{r.weak.join(', ')}</p>
+              <div className="flex items-start gap-3 rounded-[var(--radius-card)] bg-coral-soft p-3 text-sm">
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-coral text-white" aria-hidden="true"><Icon name="target" size={20} /></span>
+                <span>
+                  <span className="block font-bold text-coral">{t('A mejorar')}</span>
+                  <span className="text-gray-200">{r.weak.join(', ')}</span>
+                </span>
               </div>
             )}
           </div>
@@ -235,9 +247,9 @@ export default function PlacementTest({ onFinish, onLesson }: { onFinish: () => 
             : t('Mira la jugada del rival…')}
         </p>
         {feedback && (
-          <p role="status" className={`font-semibold ${feedback.solved ? 'text-ok' : 'text-coral'}`}>
-            {feedback.solved ? t('¡Correcto!') : t('No es la jugada. Era {move}.', { move: feedback.correct ?? '' })}
-          </p>
+          <CoachSays mood={feedback.solved ? 'acierto' : 'corrige'} tone={feedback.solved ? 'ok' : 'bad'} size={48}>
+            <p className="font-semibold">{feedback.solved ? t('¡Correcto!') : t('No es la jugada. Era {move}.', { move: feedback.correct ?? '' })}</p>
+          </CoachSays>
         )}
         {feedback && !feedback.solved && <WhyWrong move={feedback.wrong ?? null} />}
         <div className="flex flex-wrap gap-2">

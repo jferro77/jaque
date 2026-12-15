@@ -9,6 +9,9 @@ import { lineId, localSan } from '../../lib/openings'
 import MiniBoard from '../board/MiniBoard'
 import Footer from '../onboarding/Footer'
 import Icon from '../../ui/Icon'
+import KingChip from '../../ui/KingChip'
+import { CoachSays, GlyphTile, IconTabs } from '../../ui/kit'
+import { LEVEL_LOOK } from './levelLook'
 import { ecoForLine, loadOpenings } from '../openings/openingsData'
 import { t } from '../../i18n'
 
@@ -89,20 +92,25 @@ export default function RepertoireChooser({ level: initialLevel, onDone, onboard
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center gap-3">
-        {!onboarding && <h1 className="page-title">{t('Tu repertorio')}</h1>}
-        <select className="input" aria-label={t('Nivel de las opciones')} value={level} onChange={(e) => setLevel(Number(e.target.value))}>
-          {LEVELS.map((l) => (
-            <option key={l.id} value={l.id}>
-              {t('Opciones de nivel {id}: {name}', { id: l.id, name: l.name })}
-            </option>
-          ))}
-        </select>
-      </div>
+      {!onboarding && (
+        <div className="flex items-center gap-3">
+          <GlyphTile icon="openings" color="var(--color-openings)" size={48} />
+          <h1 className="page-title">{t('Tu repertorio')}</h1>
+        </div>
+      )}
+      <IconTabs
+        label={t('Nivel de las opciones')}
+        color="var(--color-openings)"
+        active={String(level)}
+        onPick={(id) => setLevel(Number(id))}
+        items={LEVELS.map((l) => ({ id: String(l.id), label: l.name, icon: LEVEL_LOOK[l.id]?.icon ?? 'openings' }))}
+      />
       {loaded &&
         SLOTS.map((slot) => (
           <section key={slot} className="card min-w-0">
-            <h2 className="mb-3 text-lg">{SLOT_NAMES[slot]}</h2>
+            <h2 className="mb-3 flex items-center gap-2 text-lg">
+              <KingChip color={SLOT_COLOR[slot]} /> {SLOT_NAMES[slot]}
+            </h2>
             <div className="grid gap-2 md:grid-cols-2" role="radiogroup" aria-label={SLOT_NAMES[slot]}>
               {optionsFor(level, slot).map((o) => {
                 const on = picked[slot] === o.id
@@ -141,7 +149,11 @@ export default function RepertoireChooser({ level: initialLevel, onDone, onboard
           </button>
         </div>
       )}
-      {msg && <p className="text-ok" role="status">{msg}</p>}
+      {msg && (
+        <CoachSays mood="acierto" tone="ok" size={48}>
+          <p>{msg}</p>
+        </CoachSays>
+      )}
     </div>
   )
 }

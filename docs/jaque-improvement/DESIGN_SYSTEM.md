@@ -19,7 +19,10 @@ Elegido por el usuario entre 3 propuestas (Eléctrico, Nocturno, Deportivo). Tok
   última jugada y selección en lima, jaque magenta. Alternativas en Ajustes: Pizarra, Madera, Mar (`data-board`).
 - **Kit** (6c, `src/ui/kit.tsx`): `IconTabs` (pestañas de pantalla, color del pilar), `CoachSays` (estado/feedback),
   `HeroCard` (cifra principal de la pantalla), `GlyphTile` (glifo de cabecera). Usarlos en 6d en vez de chips y tarjetas
-  sueltas.
+  sueltas. En 6d se añadió `SectionHead` (título de sección con glifo).
+- **Medallas** (6d, `gamification/medals.tsx`): metal por escalón (bronce→diamante) con el glifo de la familia
+  (`medalLook.ts`); el campo `icon` (emoji) de `lib/achievements.ts` ya no se pinta.
+- **Niveles** (6d, `plan/levelLook.ts`): glifo, color y etiqueta corta por nivel (onboarding, prueba, repertorio).
 
 ## Tipografía
 - Titulares y cifras (`font-display`, `.figure`): **Space Grotesk Variable** (300–700; los pesos 800–900 de las

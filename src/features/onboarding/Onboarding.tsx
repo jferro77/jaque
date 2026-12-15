@@ -6,12 +6,17 @@ import LinksBox from '../account/sections/LinksSection'
 import { PrivacyLink } from '../account/sections/AboutSection'
 import { getGoal, setGoal } from '../gamification/store'
 import { loadStrength } from '../plan/level'
+import { LEVEL_LOOK } from '../plan/levelLook'
 import { GAMES_EVENT } from '../account/links'
 import { REVIEWS_EVENT } from '../review/analysisQueue'
 import type { Strength } from '../../lib/strength'
 import Footer from './Footer'
 import Board from '../board/Board'
-import Icon from '../../ui/Icon'
+import Icon, { type IconName } from '../../ui/Icon'
+import Coach from '../../ui/Coach'
+import type { CoachMood } from '../../ui/coachPrefs'
+import Flame from '../../ui/Flame'
+import { pillarSoft } from '../lessons/look'
 import Logo from '../../ui/Logo'
 import { historyStep, KEY, TEST_KEY } from './state'
 import { getLang, LANGS, t } from '../../i18n'
@@ -28,20 +33,14 @@ const savedStep = (): Step => {
   return s && STEPS.includes(s) ? s : 'welcome'
 }
 
-const LEVEL_TEXT: Record<number, string> = {
-  1: t('Sabes mover las piezas o estás aprendiendo. Empezamos por el jaque mate y la táctica básica.'),
-  2: t('Juegas partidas completas pero aún se escapan piezas. Táctica, aperturas sanas y finales esenciales.'),
-  3: t('Ganas a menudo en tu club. Planes, estructuras de peones y cálculo más profundo.'),
-  4: t('Torneos con rating. Estrategia fina, finales técnicos y preparación de aperturas.'),
-  5: t('Juego fuerte. Cálculo exigente, profilaxis y finales de nivel maestro.'),
-}
+const WELCOME_PERKS: { icon: IconName; color: string; label: string }[] = [
+  { icon: 'lessons', color: 'var(--color-endgames)', label: t('Lecciones') },
+  { icon: 'puzzles', color: 'var(--color-tactics)', label: t('Puzzles') },
+  { icon: 'calendar', color: 'var(--color-strategy)', label: t('Plan diario') },
+]
 
-const GOAL_TEXT: Record<number, string> = {
-  30: t('unos {n} min al día', { n: 5 }),
-  50: t('unos {n} min al día', { n: 10 }),
-  100: t('unos {n} min al día', { n: 20 }),
-  150: t('unos {n} min al día', { n: 30 }),
-}
+/** Minutos al día de cada objetivo: tantas llamas como escalón. */
+const GOAL_MIN: Record<number, number> = { 30: 5, 50: 10, 100: 20, 150: 30 }
 
 /** Primer arranque: nivel (o test), cuentas de Lichess/Chess.com, repertorio y objetivo diario. */
 export default function Onboarding({ onDone, onPrivacy }: { onDone: (next: 'home' | 'placement') => void; onPrivacy: () => void }) {
@@ -119,12 +118,15 @@ export default function Onboarding({ onDone, onPrivacy }: { onDone: (next: 'home
     onDone('home')
   }
 
-  const title = (text: string, sub: string) => (
-    <div className="mb-6 space-y-2">
-      <h1 ref={heading} tabIndex={-1} className="page-title outline-none">
-        {text}
-      </h1>
-      <p className="max-w-prose text-gray-300">{sub}</p>
+  const title = (text: string, sub: string, mood: CoachMood) => (
+    <div className="mb-6 flex items-center gap-4">
+      <Coach mood={mood} size={72} key={mood} className="animate-pop" />
+      <div className="min-w-0 space-y-1">
+        <h1 ref={heading} tabIndex={-1} className="page-title outline-none">
+          {text}
+        </h1>
+        <p className="text-gray-300">{sub}</p>
+      </div>
     </div>
   )
 
@@ -145,9 +147,17 @@ export default function Onboarding({ onDone, onPrivacy }: { onDone: (next: 'home
             <span className="figure text-3xl">Jaque</span>
           </div>
           <h1 className="text-[34px] leading-[1.05] sm:text-[52px]">{t('Mejora en ajedrez un poco cada día')}</h1>
-          <p className="max-w-md text-lg text-gray-300">
-            {t('Lecciones por niveles, puzzles que se adaptan a ti y un plan diario que aprende de tus propias partidas. Gratis y sin anuncios.')}
-          </p>
+          <ul className="flex flex-wrap gap-2" aria-label={t('Gratis y sin anuncios')}>
+            {WELCOME_PERKS.map((x) => (
+              <li key={x.label} className="flex items-center gap-2 rounded-full py-1 pl-1 pr-3.5 text-[15px] font-bold" style={{ background: pillarSoft(x.color, 14), boxShadow: `inset 0 0 0 1.5px ${pillarSoft(x.color, 35)}` }}>
+                <span className="grid h-8 w-8 place-items-center rounded-full" style={{ color: x.color, background: pillarSoft(x.color, 22) }} aria-hidden="true">
+                  <Icon name={x.icon} size={18} />
+                </span>
+                {x.label}
+              </li>
+            ))}
+          </ul>
+          <p className="text-sm font-semibold text-gray-300">{t('Gratis y sin anuncios')}</p>
           <div className="flex flex-wrap gap-3">
             <button className="btn btn-primary min-h-12 px-6 text-base" onClick={() => setStep('level')}>
               {t('Empezar')}
@@ -197,24 +207,28 @@ export default function Onboarding({ onDone, onPrivacy }: { onDone: (next: 'home
       <div key={step} className="view-enter">
         {step === 'level' && (
           <>
-            {title(t('¿Cuál es tu nivel?'), t('Elige el que más se parezca a ti. Puedes cambiarlo cuando quieras desde Inicio.'))}
-            <div className="grid gap-2" role="radiogroup" aria-label={t('Nivel')}>
+            {title(t('¿Cuál es tu nivel?'), t('Puedes cambiarlo luego.'), 'piensa')}
+            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3" role="radiogroup" aria-label={t('Nivel')}>
               {LEVELS.map((l) => (
-                <OptionCard
+                <LevelTile
                   key={l.id}
                   selected={chosenLevel === l.id}
                   onSelect={() => setChosenLevel(l.id)}
-                  title={`${l.id}. ${l.name}`}
+                  icon={LEVEL_LOOK[l.id].icon}
+                  color={LEVEL_LOOK[l.id].color}
+                  title={l.name}
+                  tag={LEVEL_LOOK[l.id].tag}
                   meta={l.max === Infinity ? `${l.min}+` : `${l.min}–${l.max}`}
-                  text={LEVEL_TEXT[l.id]}
                 />
               ))}
-              <OptionCard
+              <LevelTile
                 selected={chosenLevel === 'test'}
                 onSelect={() => setChosenLevel('test')}
-                title={t('No lo sé: hacer una prueba')}
-                meta="12 puzzles · 5 min"
-                text={t('La prueba de nivel se adapta a tus respuestas. Se hace al terminar.')}
+                icon="target"
+                color="var(--color-brand)"
+                title={t('No lo sé')}
+                tag={t('Prueba de 5 min')}
+                meta="12 puzzles"
               />
             </div>
             <Footer
@@ -229,10 +243,7 @@ export default function Onboarding({ onDone, onPrivacy }: { onDone: (next: 'home
 
         {step === 'connect' && (
           <>
-            {title(
-              t('Conecta tus partidas'),
-              t('Opcional: así tu nivel y tus ejercicios salen de tus partidas reales.'),
-            )}
+            {title(t('Conecta tus partidas'), t('Opcional: tu plan saldrá de tus partidas.'), 'explica')}
             <LinksBox />
             <Footer onNext={() => setStep('goal')} />
           </>
@@ -240,17 +251,26 @@ export default function Onboarding({ onDone, onPrivacy }: { onDone: (next: 'home
 
         {step === 'goal' && (
           <>
-            {title(t('Tu objetivo diario'), t('Cuánta XP quieres ganar cada día. Lo importante es la constancia: mejor poco y a diario.'))}
-            <div className="grid gap-2 sm:grid-cols-2" role="radiogroup" aria-label={t('Objetivo diario')}>
-              {GOALS.map((g) => (
-                <OptionCard
+            {title(t('Tu objetivo diario'), t('Mejor poco y a diario.'), 'anima')}
+            <div className="grid grid-cols-2 gap-2.5" role="radiogroup" aria-label={t('Objetivo diario')}>
+              {GOALS.map((g, i) => (
+                <button
                   key={g.xp}
-                  selected={goal === g.xp}
-                  onSelect={() => setGoalState(g.xp)}
-                  title={g.name}
-                  meta={`${g.xp} XP`}
-                  text={GOAL_TEXT[g.xp]}
-                />
+                  role="radio"
+                  aria-checked={goal === g.xp}
+                  aria-label={t('{name}, {xp} XP al día', { name: g.name, xp: g.xp })}
+                  onClick={() => setGoalState(g.xp)}
+                  className={`flex flex-col items-center gap-1 rounded-[var(--radius-card)] border-2 px-3 py-4 text-center transition-[border-color,background-color,transform] active:scale-[0.97] ${goal === g.xp ? 'border-brand bg-brand-soft' : 'border-gray-700 bg-gray-800 hover:border-gray-600'}`}
+                >
+                  <span className="flex h-9 items-end" aria-hidden="true">
+                    {Array.from({ length: i + 1 }, (_, k) => (
+                      <Flame key={k} size={22 + k * 4} lit={goal === g.xp} className="-mx-0.5" />
+                    ))}
+                  </span>
+                  <span className="font-display text-lg font-bold">{g.name}</span>
+                  <span className="figure text-2xl leading-none text-brand">{g.xp} XP</span>
+                  <span className="text-sm text-gray-400">{t('~{n} min', { n: GOAL_MIN[g.xp] ?? 10 })}</span>
+                </button>
               ))}
             </div>
             <Footer
@@ -268,28 +288,32 @@ export default function Onboarding({ onDone, onPrivacy }: { onDone: (next: 'home
   )
 }
 
-function OptionCard(p: { selected: boolean; onSelect: () => void; title: string; meta: string; text: string }) {
+function LevelTile(p: { selected: boolean; onSelect: () => void; icon: IconName; color: string; title: string; tag: string; meta: string }) {
   return (
     <button
       role="radio"
       aria-checked={p.selected}
       aria-label={`${p.title}, ${p.meta}`}
-      aria-description={p.text}
+      aria-description={p.tag}
       onClick={p.onSelect}
-      className={`flex w-full items-start gap-3 rounded-[14px] border-2 p-4 text-left transition-colors ${p.selected ? 'border-brand bg-brand-soft' : 'border-gray-700 bg-gray-800 hover:border-gray-600'}`}
+      className="relative flex flex-col items-center gap-1.5 rounded-[var(--radius-card)] border-2 px-3 py-4 text-center transition-[border-color,background-color,transform] active:scale-[0.97]"
+      style={p.selected ? { borderColor: p.color, background: pillarSoft(p.color, 16) } : { borderColor: 'var(--color-gray-700)', background: 'var(--color-gray-800)' }}
     >
-      <span
-        className={`mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full border-2 ${p.selected ? 'border-brand bg-brand text-on-brand' : 'border-gray-500'}`}
-      >
-        {p.selected && <Icon name="check" size={14} />}
-      </span>
-      <span className="min-w-0 flex-1">
-        <span className="flex flex-wrap items-baseline justify-between gap-x-3">
-          <span className="font-display text-lg font-bold">{p.title}</span>
-          <span className="whitespace-nowrap text-sm font-semibold text-gray-400 tabular-nums">{p.meta}</span>
+      {p.selected && (
+        <span className="absolute right-2 top-2 grid h-6 w-6 place-items-center rounded-full text-gray-900" style={{ background: p.color }} aria-hidden="true">
+          <Icon name="check" size={14} />
         </span>
-        <span className="mt-0.5 block text-[15px] text-gray-300">{p.text}</span>
+      )}
+      <span
+        className="grid h-14 w-14 place-items-center rounded-full"
+        style={{ color: p.selected ? 'var(--color-gray-900)' : p.color, background: p.selected ? p.color : pillarSoft(p.color), boxShadow: `inset 0 0 0 2px ${pillarSoft(p.color, 45)}` }}
+        aria-hidden="true"
+      >
+        <Icon name={p.icon} size={30} />
       </span>
+      <span className="font-display text-lg font-bold leading-tight">{p.title}</span>
+      <span className="text-sm leading-tight text-gray-300">{p.tag}</span>
+      <span className="text-xs font-semibold text-gray-400 tabular-nums">{p.meta}</span>
     </button>
   )
 }

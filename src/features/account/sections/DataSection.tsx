@@ -8,6 +8,7 @@ import { box, btn } from './styles'
 import { LESSONS } from '../../../content/lessons'
 import { downloadAll, offlineDownloadAvailable, offlineDownloadedAt } from '../offline'
 import { locale, t } from '../../../i18n'
+import { SectionHead } from '../../../ui/kit'
 
 type DataAsk = 'import' | 'clear' | 'delete' | null
 
@@ -73,7 +74,7 @@ export default function DataSection() {
 
   return (
     <section className={box}>
-      <h2 className="text-lg">{t('Tus datos')}</h2>
+      <SectionHead icon="download" color="var(--color-endgames)">{t('Tus datos')}</SectionHead>
       {offlineDownloadAvailable() && <OfflineDownload />}
       <div className="flex flex-wrap gap-2">
         <button className={btn} onClick={doExport}>

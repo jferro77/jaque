@@ -10,7 +10,8 @@ import { pillarSoft as soft } from '../lessons/look'
 import EvalPanel from '../engine/EvalPanel'
 import { playUci } from '../../lib/chess'
 import { db, dueCards, getProfile, gradeCard, recordPuzzleAttempt, seenPuzzleIds } from '../../lib/db'
-import { checkPuzzleMove, META_THEMES, themeMenu, puzzleStart, selectPuzzle, solutionText, themeName, visibleThemes, type Puzzle } from '../../lib/puzzles'
+import ThemePicker from './ThemePicker'
+import { checkPuzzleMove, META_THEMES, puzzleStart, selectPuzzle, solutionText, visibleThemes, type Puzzle } from '../../lib/puzzles'
 import { isProvisional } from '../../lib/glicko'
 import { gradeFromResult, Rating } from '../../lib/srs'
 import { bandsByDistance, findPuzzle, loadBand, loadPuzzleIndex, PUZZLES_LOAD_ERROR } from './data'
@@ -419,21 +420,7 @@ export default function PuzzleTrainer({ initialTheme = '', initialMode = 'rated'
         />
 
         {mode === 'rated' && (
-          <label className="block">
-            <span className="eyebrow">{t('Tema')}</span>
-            <select className="input mt-1 w-full" value={theme} onChange={(e) => changeTheme(e.target.value)}>
-              <option value="">{t('Mezcla')}</option>
-              {themeMenu(themes).map((g) => (
-                <optgroup key={g.name} label={g.name}>
-                  {g.themes.map(([t]) => (
-                    <option key={t} value={t}>
-                      {themeName(t)}
-                    </option>
-                  ))}
-                </optgroup>
-              ))}
-            </select>
-          </label>
+<ThemePicker themes={themes} value={theme} onPick={changeTheme} />
         )}
       </div>
     </div>

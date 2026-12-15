@@ -179,3 +179,23 @@
 - Visto en la vista previa: Puzzles (fallo con «¿Por qué no?»), Del día, Retos (menú y partida), Aperturas (vacía, con
   una línea, aprender y completar) en móvil 375 px oscuro; Partidas y Puzzles en escritorio claro. Sin errores de consola.
   336 tests, lint 0, build ✅.
+
+## 2026-12-15 · Fase 6d — Progreso, Logros, Cuenta/Ajustes, Onboarding ✅
+- **Medallas** (`gamification/medals.tsx`, `medalLook.ts`): glifo y color por familia en vez del emoji de los datos
+  (racha llama, XP estrella, puzzles, lecciones…; congelador copo). Se usan en Logros, Progreso y los avisos de logro.
+- **Progreso**: héroe de racha arriba del todo (cifra en lima) + `CoachSays` (celebra/anima/explica); 🏅🏆 → `GlyphTile`
+  trofeo; últimas medallas reales; títulos de Experiencia, Récords y Recordatorios con glifo. `LearningProgress`
+  (ahora debajo): 🧩🎯🗺️ → glifos; mapa de lecciones relleno con el color de cada pilar y ✓ como icono.
+- **Logros**: cabecera en `HeroCard` (cifra en lima, barra lima), cada familia con su glifo.
+- **Onboarding (JQ-031)**: bienvenida con píldoras de glifo (Lecciones, Puzzles, Plan diario) en vez del párrafo;
+  cada paso con el entrenador y una línea; niveles en losetas 2×3 con glifo y color (`plan/levelLook.ts`) y etiqueta
+  corta; objetivo diario en losetas con 1–4 llamas, XP y minutos.
+- **Prueba de nivel**: intro con `CoachSays`; resultado en `HeroCard` (glifo y color del nivel), comentario del
+  entrenador, fuerte/a mejorar con iconos (fuera 💪🎯); acierto/fallo con `CoachSays`.
+- **Repertorio**: el `<select>` de nivel → `IconTabs` con el glifo de cada nivel; color de cada hueco con `KingChip`;
+  guardado con `CoachSays`.
+- **Puzzles (JQ-008)**: `puzzles/ThemePicker.tsx`: losetas con glifo por grupo (Mezcla + grupos de `themeMenu`); el
+  grupo se despliega en píldoras de tema. Fuera el `<select>`.
+- **Cuenta/Ajustes**: cabecera con glifo y `SectionHead` (nuevo en el kit) en cada sección.
+- Visto en la vista previa (móvil 375 px): Progreso (claro y oscuro), Logros, onboarding completo, selector de temas
+  (elegir y volver a Mezcla), Cuenta (oscuro). Sin errores de consola. 336 tests, lint 0, build ✅.

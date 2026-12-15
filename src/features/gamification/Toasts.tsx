@@ -1,4 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
+import Icon from '../../ui/Icon'
+import { Medal } from './medals'
 import { XP_EVENT, type XpAward } from './store'
 import { buzz } from '../../lib/haptics'
 import { t } from '../../i18n'
@@ -7,7 +9,7 @@ interface Toast {
   id: number
   text: string
   tone: 'xp' | 'goal' | 'achievement'
-  icon?: string
+  icon?: ReactNode
 }
 
 /** Cuánto se queda cada aviso (ms). */
@@ -32,8 +34,8 @@ export default function Toasts() {
       if (d.amount > 0) add.push({ id: nextId++, text: `+${d.amount} XP`, tone: 'xp' })
       // La racha no lleva aviso: se enciende la llama de la cabecera y el móvil vibra.
       if (d.streak || d.goalReached || d.achievements.length) buzz(d.streak ? 'success' : 'light')
-      if (d.goalReached) add.push({ id: nextId++, text: t('¡Objetivo diario cumplido!'), tone: 'goal', icon: '🎯' })
-      for (const a of d.achievements) add.push({ id: nextId++, text: a.name, tone: 'achievement', icon: a.icon })
+      if (d.goalReached) add.push({ id: nextId++, text: t('¡Objetivo diario cumplido!'), tone: 'goal', icon: <Icon name="target" size={24} /> })
+      for (const a of d.achievements) add.push({ id: nextId++, text: a.name, tone: 'achievement', icon: <Medal a={a} at={1} size={44} /> })
       if (add.length) setQueue((q) => [...q, ...add])
     }
     window.addEventListener(XP_EVENT, on)
@@ -60,7 +62,7 @@ export default function Toasts() {
             className="pointer-events-auto flex w-full max-w-sm animate-pop items-center gap-3 rounded-[16px] border-2 border-brand bg-gray-800 px-3 py-1.5 text-left shadow-2xl lg:p-3"
             onClick={next}
           >
-            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-brand-soft text-xl lg:h-12 lg:w-12 lg:text-2xl" aria-hidden="true">
+            <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-full lg:h-12 lg:w-12 ${head.tone === 'goal' ? 'bg-brand-soft text-brand' : ''}`} aria-hidden="true">
               {head.icon}
             </span>
             <span className="min-w-0 flex-1">

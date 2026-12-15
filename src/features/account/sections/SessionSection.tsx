@@ -7,6 +7,7 @@ import { markLoginPending, replaceLocalWithAccount, signOut, syncNow, useSyncSta
 import { box, btn, primary, input } from './styles'
 import { PrivacyLink } from './AboutSection'
 import { locale, t } from '../../../i18n'
+import { SectionHead } from '../../../ui/kit'
 
 function GoogleLogo() {
   return (
@@ -40,7 +41,7 @@ export default function SessionSection({ onPrivacy }: { onPrivacy: () => void })
   if (!s.configured) {
     return (
       <section className={box}>
-        <h2 className="text-lg">{t('Modo local')}</h2>
+        <SectionHead icon="lock" color="var(--color-strategy)">{t('Modo local')}</SectionHead>
         <p className="text-sm text-gray-300">
           {t('Tu progreso se guarda solo en este dispositivo. La cuenta y la sincronización entre dispositivos se activan cuando la app se configura con Supabase (ver')} <code>docs/supabase.md</code>).
         </p>
@@ -60,7 +61,7 @@ export default function SessionSection({ onPrivacy }: { onPrivacy: () => void })
     }
     return (
       <section className={box}>
-        <h2 className="text-lg">{t('Entra para guardar tu progreso en la nube')}</h2>
+        <SectionHead icon="cloud" color="var(--color-brand)">{t('Entra para guardar tu progreso en la nube')}</SectionHead>
         <p className="text-sm text-gray-300">
           {t('Con una cuenta, tu progreso se sincroniza entre el móvil y el ordenador. Lo que ya has hecho en este dispositivo se añade a tu cuenta.')}
         </p>
@@ -103,7 +104,7 @@ export default function SessionSection({ onPrivacy }: { onPrivacy: () => void })
 
   return (
     <section className={box}>
-      <h2 className="text-lg">{t('Tu cuenta')}</h2>
+      <SectionHead icon="account" color="var(--color-brand)">{t('Tu cuenta')}</SectionHead>
       <p className="text-sm text-gray-300">{s.user.email}</p>
       {s.status === 'other-account' ? (
         <div className="space-y-2 rounded-lg bg-amber-900/40 p-3 text-sm">

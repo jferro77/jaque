@@ -135,3 +135,14 @@ día, prueba de nivel, conexión real de una cuenta.
 
 No visto: lista de partidas con partidas reales (`GameRow`, resumen con `Coach`), fin de un reto con récord, repaso de
 aperturas con fallo. No ejecutado: `npm run e2e`.
+
+## 2026-12-15 · Fase 6d
+| Prueba | Resultado |
+|---|---|
+| `npm test` | ✅ 336 (+2 saltados) |
+| `npm run lint` | ✅ 0 avisos |
+| `npm run build` | ✅ |
+| Vista previa | ✅ Progreso (claro/oscuro), Logros, onboarding, selector de temas, Cuenta (móvil 375 px) |
+
+No visto: medallas desbloqueadas (perfil sin logros) y aviso de logro; prueba de nivel por dentro y su resultado;
+repertorio con `IconTabs`; escritorio. No ejecutado: `npm run e2e`.

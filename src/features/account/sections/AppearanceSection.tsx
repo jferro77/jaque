@@ -9,6 +9,7 @@ import { COACHES, setCoach, useCoach } from '../../../ui/coachPrefs'
 import { box } from './styles'
 import { getLang, LANGS, t } from '../../../i18n'
 import { setLang } from '../../../i18n/prefs'
+import { SectionHead } from '../../../ui/kit'
 
 const THEMES: { id: ThemePref; label: string; icon: IconName }[] = [
   { id: 'system', label: t('Como el sistema'), icon: 'contrast' },
@@ -32,7 +33,7 @@ export default function AppearanceSection() {
   const coach = useCoach()
   return (
     <section className={box}>
-      <h2 className="text-lg">{t('Apariencia')}</h2>
+      <SectionHead icon="contrast" color="var(--color-calc)">{t('Apariencia')}</SectionHead>
       <h3 className="font-semibold">{t('Idioma')}</h3>
       <div className="flex flex-wrap gap-2" role="radiogroup" aria-label={t('Idioma')}>
         {LANGS.map((l) => (

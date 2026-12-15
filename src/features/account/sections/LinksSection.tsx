@@ -11,6 +11,8 @@ import UsernameForm from '../UsernameForm'
 import { SYNCED_EVENT } from '../syncStore'
 import { box, btn } from './styles'
 import { t } from '../../../i18n'
+import { SectionHead } from '../../../ui/kit'
+import Icon from '../../../ui/Icon'
 
 /** Cuentas externas (Lichess y Chess.com). También la usa la introducción. */
 export default function LinksSection() {
@@ -108,7 +110,7 @@ export default function LinksSection() {
 
   return (
     <section className={box}>
-      <h2 className="text-lg">{t('Lichess y Chess.com')}</h2>
+      <SectionHead icon="link" color="var(--color-openings)">{t('Lichess y Chess.com')}</SectionHead>
       {links.length === 0 && <p className="text-sm text-gray-300">{t('Con tu usuario importamos tu rating y tus partidas.')}</p>}
       {strength?.fromGames && (
         <p className="rounded-lg bg-gray-900 p-3">
@@ -121,7 +123,7 @@ export default function LinksSection() {
           l && (
             <div key={l.id} className="space-y-1 rounded-lg bg-gray-900 p-3 text-sm">
               <p className="flex items-center gap-1.5">
-                <span className="text-ok" aria-hidden="true">✓</span>
+                <span className="text-ok" aria-hidden="true"><Icon name="check" size={16} /></span>
                 <span>
                   <strong>{l.id === 'lichess' ? 'Lichess' : 'Chess.com'}</strong>: {t('Conectado como {name}', { name: l.username })}
                 </span>

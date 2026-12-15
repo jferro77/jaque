@@ -120,3 +120,13 @@ export function GlyphTile({ icon, color, size = 44 }: { icon: IconName; color: s
     </span>
   )
 }
+
+/** Título de sección con su glifo (Ajustes, Progreso…). */
+export function SectionHead({ icon, color, children }: { icon: IconName; color: string; children: ReactNode }) {
+  return (
+    <h2 className="flex items-center gap-2.5 text-lg">
+      <GlyphTile icon={icon} color={color} size={34} />
+      <span className="min-w-0">{children}</span>
+    </h2>
+  )
+}

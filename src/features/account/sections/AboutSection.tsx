@@ -2,6 +2,7 @@ import Icon from '../../../ui/Icon'
 import { box } from './styles'
 import PerfDetails from './PerfDetails'
 import { t } from '../../../i18n'
+import { SectionHead } from '../../../ui/kit'
 
 /**
  * Dirección pública del código fuente (`VITE_SOURCE_URL`). Chessground y Stockfish son GPL-3.0: al distribuir
@@ -46,7 +47,7 @@ export default function AboutSection({ onPrivacy }: { onPrivacy: () => void }) {
   return (
     <section className={box}>
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="text-lg">{t('Acerca de y licencias')}</h2>
+        <SectionHead icon="bulb" color="var(--color-analysis)">{t('Acerca de y licencias')}</SectionHead>
         <button className="btn btn-ghost min-h-9 px-2 text-sm" onClick={onPrivacy}>
           <Icon name="lock" size={16} />
           {t('Privacidad')}

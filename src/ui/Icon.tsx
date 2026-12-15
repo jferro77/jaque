@@ -42,6 +42,13 @@ const PATHS = {
   download: 'M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14',
   upload: 'M12 15V4M7.5 8.5 12 4l4.5 4.5M5 19.5h14',
   refresh: 'M19.5 12a7.5 7.5 0 0 1-13.3 4.8M4.5 12a7.5 7.5 0 0 1 13.3-4.8M18 3.5v4h-4M6 20.5v-4h4',
+  // Pilares del temario (6b): sustituyen a los emojis ⚔️🧠👑🏰⚡
+  swords: 'M19.5 4.5 9.5 14.5M4.5 4.5l10 10M7 12l5 5M17 12l-5 5M8.5 15.5l-4 4M15.5 15.5l4 4',
+  branches: 'M6 20v-5.5M6 14.5 12 9M6 14.5l6 2M12 9l6-4.5M12 9l6 1.5M12 16.5l6 3M6 20h.01',
+  crown: 'M4 19h16M5 16 3.5 7.5l5 3.5L12 4.5l3.5 6.5 5-3.5L19 16z',
+  rook: 'M6 20.5h12M7.5 20.5 8.5 11h7l1 9.5M7 11V4.5h2.5v2H11v-2h2v2h1.5v-2H17V11',
+  sliders: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4',
+  bolt: 'M13.5 3 5.5 13.5h6L10.5 21l8-10.5h-6z',
 } as const
 
 export type IconName = keyof typeof PATHS

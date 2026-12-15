@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { getSetting, setSetting } from '../../lib/db'
+import { db, getSetting, setSetting } from '../../lib/db'
 import { strengthHistory, type Strength, type StrengthPoint } from '../../lib/strength'
 import LevelChart from './LevelChart'
 import Icon from '../../ui/Icon'
@@ -29,6 +29,8 @@ export default function LevelCard({ onPlacement }: { onPlacement: () => void }) 
   const [goal, setGoal] = useState<number | null>(null)
   const [editGoal, setEditGoal] = useState(false)
   const linked = (useLinkedAccounts()?.length ?? 0) > 0
+  /** JQ-032: con cuenta enlazada pero sin partidas no se dice «mientras analizamos tus partidas». */
+  const [games, setGames] = useState(0)
 
   useEffect(() => {
     const load = () => {
@@ -38,6 +40,7 @@ export default function LevelCard({ onPlacement }: { onPlacement: () => void }) 
       })
       loadGamePerformances().then((g) => setHistory(strengthHistory(g)))
       getSetting<number | null>('ratingGoal', null).then(setGoal)
+      db.games.count().then(setGames)
     }
     load()
     const evs = [GAMES_EVENT, REVIEWS_EVENT, SYNCED_EVENT]
@@ -53,7 +56,11 @@ export default function LevelCard({ onPlacement }: { onPlacement: () => void }) 
         <p className="eyebrow">{t('Tu nivel')}</p>
         <LevelBadge lv={lv} />
         <p className="text-sm text-gray-400">
-          {linked ? t('Afínalo con la prueba (12 puzzles, 5 min) mientras analizamos tus partidas.') : t('Afínalo: conecta tu cuenta o haz la prueba (12 puzzles, 5 min).')}
+          {!linked
+            ? t('Afínalo: conecta tu cuenta o haz la prueba (12 puzzles, 5 min).')
+            : games > 0
+              ? t('Afínalo con la prueba (12 puzzles, 5 min) mientras analizamos tus partidas.')
+              : t('Afínalo con la prueba (12 puzzles, 5 min). Tus próximas partidas también cuentan.')}
         </p>
         <button className="btn w-full" onClick={onPlacement}>
           {t('Hacer la prueba de nivel')}

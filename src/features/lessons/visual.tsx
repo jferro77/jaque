@@ -1,18 +1,18 @@
 import { Fragment, useEffect, useState } from 'react'
 import Icon from '../../ui/Icon'
 import Coach from '../../ui/Coach'
-import { chunkText, PILLAR_LOOK } from './look'
+import { chunkText, PILLAR_LOOK, pillarSoft } from './look'
 import { t } from '../../i18n'
 
 export function PillarTile({ pillar, size = 48 }: { pillar: string; size?: number }) {
   const look = PILLAR_LOOK[pillar] ?? PILLAR_LOOK.TAC
   return (
     <span
-      className={`grid shrink-0 place-items-center rounded-[28%] bg-gradient-to-br ${look.grad} shadow-[inset_0_-3px_0_rgb(0_0_0/0.18)]`}
-      style={{ width: size, height: size, fontSize: size * 0.48 }}
+      className="grid shrink-0 place-items-center rounded-[30%]"
+      style={{ width: size, height: size, color: look.color, background: pillarSoft(look.color), boxShadow: `inset 0 0 0 1.5px ${pillarSoft(look.color, 40)}` }}
       aria-hidden="true"
     >
-      {look.emoji}
+      <Icon name={look.icon} size={Math.round(size * 0.56)} />
     </span>
   )
 }

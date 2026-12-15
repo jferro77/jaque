@@ -5,8 +5,8 @@ import { LEVELS } from '../../lib/levels'
 import Icon from '../../ui/Icon'
 import { XP } from '../../lib/xp'
 import { PillarTile } from './visual'
-import { PILLAR_LOOK } from './look'
-import { PILLAR_NAMES } from './look'
+import { PILLAR_LOOK, PILLAR_NAMES, pillarSoft } from './look'
+import Coach from '../../ui/Coach'
 import { t } from '../../i18n'
 
 /** Lista de lecciones por nivel y pilar, con la siguiente destacada. */
@@ -24,36 +24,58 @@ export default function LessonList({ onOpen, level }: { onOpen: (id: string) => 
   const doneCount = ofLevel.filter((l) => done.has(l.id)).length
   const pct = ofLevel.length ? Math.round((doneCount / ofLevel.length) * 100) : 0
   const nextUp = ofLevel.find((l) => !done.has(l.id))
+  const R = 22
+  const C = 2 * Math.PI * R
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="page-title">{t('Lecciones')}</h1>
-        </div>
-        <div className="min-w-[220px] flex-1 sm:max-w-xs">
-          <div className="flex justify-between text-sm">
-            <span className="text-gray-300">{t('Tu avance en el nivel {level}', { level: lv })}</span>
-            <span className="font-semibold tabular-nums">
-              {t('{done} de {total}', { done: doneCount, total: ofLevel.length })}
+      <div className="flex items-center justify-between gap-4">
+        <h1 className="page-title">{t('Lecciones')}</h1>
+        <div
+          className="flex items-center gap-2.5"
+          role="progressbar"
+          aria-valuenow={pct}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-label={t('Lecciones completadas del nivel')}
+        >
+          <span className="text-right leading-tight">
+            <span className="figure block text-lg tabular-nums">
+              {doneCount}
+              <span className="text-sm text-gray-400">/{ofLevel.length}</span>
             </span>
-          </div>
-          <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-gray-700" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label={t('Lecciones completadas del nivel')}>
-            <div className="h-full rounded-full bg-brand transition-[width] duration-500" style={{ width: `${pct}%` }} />
-          </div>
+            <span className="block text-xs text-gray-400">{LEVELS.find((l) => l.id === lv)?.name}</span>
+          </span>
+          <svg width="52" height="52" viewBox="0 0 52 52" className="-rotate-90" aria-hidden="true">
+            <circle cx="26" cy="26" r={R} fill="none" strokeWidth="6" className="stroke-gray-700" />
+            <circle
+              cx="26"
+              cy="26"
+              r={R}
+              fill="none"
+              strokeWidth="6"
+              strokeLinecap="round"
+              strokeDasharray={C}
+              strokeDashoffset={C * (1 - pct / 100)}
+              className={`transition-[stroke-dashoffset] duration-700 ${pct === 100 ? 'stroke-ok' : 'stroke-brand'}`}
+            />
+          </svg>
         </div>
       </div>
-      <div className="flex flex-wrap gap-2" role="group" aria-label={t('Nivel')}>
+      <div className="grid grid-cols-5 gap-1.5 sm:flex sm:flex-wrap sm:gap-2" role="group" aria-label={t('Nivel')}>
         {LEVELS.map((l) => (
           <button
             key={l.id}
-            className="chip"
+            className="chip justify-center px-2 sm:px-3.5"
             aria-pressed={lv === l.id}
+            aria-label={`${l.id}. ${l.name}`}
+            title={l.name}
             onClick={() => {
               setLv(l.id)
               setPillar(null)
             }}
           >
-            <span className="figure">{l.id}</span> {l.name}
+            <span className="figure">{l.id}</span>
+            <span className="hidden sm:inline">{l.name}</span>
           </button>
         ))}
       </div>
@@ -61,63 +83,70 @@ export default function LessonList({ onOpen, level }: { onOpen: (id: string) => 
         <button className="chip shrink-0" aria-pressed={pillar === null} onClick={() => setPillar(null)}>
           {t('Todos')} <span className="opacity-80">{ofLevel.length}</span>
         </button>
-        {pillars.map((p) => (
-          <button key={p} className="chip shrink-0" aria-pressed={pillar === p} onClick={() => setPillar(p)}>
-            {PILLAR_NAMES[p]} <span className="opacity-80">{ofLevel.filter((l) => l.pillar === p).length}</span>
-          </button>
-        ))}
+        {pillars.map((p) => {
+          const look = PILLAR_LOOK[p] ?? PILLAR_LOOK.TAC
+          return (
+            <button key={p} className="chip shrink-0" aria-pressed={pillar === p} onClick={() => setPillar(p)}>
+              <span style={{ color: look.color }}>
+                <Icon name={look.icon} size={16} />
+              </span>
+              {PILLAR_NAMES[p]} <span className="opacity-80">{ofLevel.filter((l) => l.pillar === p).length}</span>
+            </button>
+          )
+        })}
       </div>
-      {nextUp && !pillar && (
-        <button
-          className={`relative flex w-full items-center gap-4 overflow-hidden rounded-[20px] bg-gradient-to-br ${(PILLAR_LOOK[nextUp.pillar] ?? PILLAR_LOOK.TAC).grad} p-5 text-left text-white shadow-lg transition-transform active:scale-[0.99]`}
-          onClick={() => onOpen(nextUp.id)}
-        >
-          <span className="pointer-events-none absolute -right-6 -top-8 text-[130px] opacity-20" aria-hidden="true">
-            {(PILLAR_LOOK[nextUp.pillar] ?? PILLAR_LOOK.TAC).emoji}
-          </span>
-          <span className="relative min-w-0 flex-1">
-            <span className="block text-sm font-bold uppercase tracking-wide text-white/85">{t('Tu siguiente lección')}</span>
-            <span className="mt-0.5 block font-display text-2xl font-extrabold leading-tight">{nextUp.title}</span>
-            <span className="mt-1 block text-sm text-white/85">{PILLAR_NAMES[nextUp.pillar]} · +{XP.lesson} XP</span>
-          </span>
-          <span className="relative grid h-14 w-14 shrink-0 place-items-center rounded-full bg-white text-gray-900 shadow-lg">
-            <Icon name="play" size={26} />
-          </span>
-        </button>
+      {nextUp && !pillar && <NextUp lesson={nextUp} onOpen={() => onOpen(nextUp.id)} />}
+      {!nextUp && ofLevel.length > 0 && (
+        <div className="flex items-center gap-3 rounded-[20px] bg-ok-soft p-4 animate-pop">
+          <Coach mood="celebra" size={56} />
+          <p className="font-display text-xl font-bold">{t('¡Nivel {level} completado!', { level: lv })}</p>
+        </div>
       )}
       {pillars
         .filter((p) => !pillar || p === pillar)
         .map((p) => {
           const list = shown.filter((l) => l.pillar === p)
           const look = PILLAR_LOOK[p] ?? PILLAR_LOOK.TAC
+          const n = list.filter((l) => done.has(l.id)).length
           return (
-            <section key={p} aria-labelledby={`pillar-${p}`} className="space-y-2">
+            <section key={p} aria-labelledby={`pillar-${p}`} className="space-y-2.5">
               <div className="flex items-center gap-2.5">
                 <PillarTile pillar={p} size={36} />
                 <h2 id={`pillar-${p}`} className="text-lg">
                   {PILLAR_NAMES[p]}
                 </h2>
-                <span className="ml-auto text-sm text-gray-400 tabular-nums">
-                  {t('{done} de {total}', { done: list.filter((l) => done.has(l.id)).length, total: list.length })}
+                <span className="ml-auto flex items-center gap-2 text-sm text-gray-400 tabular-nums">
+                  <span className="hidden h-1.5 w-16 overflow-hidden rounded-full bg-gray-700 min-[360px]:block" aria-hidden="true">
+                    <span className={`block h-full rounded-full ${look.bg}`} style={{ width: `${(n / list.length) * 100}%` }} />
+                  </span>
+                  {t('{done} de {total}', { done: n, total: list.length })}
                 </span>
               </div>
               <ul className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
                 {list.map((l, k) => {
                   const isDone = done.has(l.id)
+                  const isNext = l.id === nextUp?.id
                   return (
                     <li key={l.id}>
                       <button
-                        className={`card flex h-full w-full items-center gap-3 p-3 text-left transition-[background-color,transform] hover:bg-gray-700 active:scale-[0.98] sm:p-3 ${l.id === nextUp?.id ? 'ring-2 ring-brand' : ''}`}
+                        className={`card flex h-full w-full items-center gap-3 p-3 text-left transition-[background-color,transform] hover:bg-gray-700 active:scale-[0.98] sm:p-3 ${isDone ? 'opacity-80' : ''}`}
+                        style={isNext ? { boxShadow: `inset 0 0 0 2px ${look.color}, var(--shadow-card)` } : undefined}
                         onClick={() => onOpen(l.id)}
                       >
                         <span
-                          className={`grid h-10 w-10 shrink-0 place-items-center rounded-full font-black tabular-nums ${isDone ? 'bg-ok text-gray-900' : `bg-gradient-to-br ${look.grad} text-white`}`}
+                          className={`figure grid h-10 w-10 shrink-0 place-items-center rounded-full tabular-nums ${isDone ? 'bg-ok text-gray-900' : isNext ? `${look.bg} text-gray-900` : ''}`}
+                          style={isDone || isNext ? undefined : { color: look.color, background: pillarSoft(look.color) }}
                           aria-label={isDone ? t('Completada') : undefined}
                           role={isDone ? 'img' : undefined}
                         >
                           {isDone ? <Icon name="check" size={18} /> : k + 1}
                         </span>
                         <span className="min-w-0 flex-1 font-semibold leading-snug">{l.title}</span>
+                        {isNext && (
+                          <span style={{ color: look.color }}>
+                            <Icon name="play" size={18} />
+                          </span>
+                        )}
                       </button>
                     </li>
                   )
@@ -127,5 +156,35 @@ export default function LessonList({ onOpen, level }: { onOpen: (id: string) => 
           )
         })}
     </div>
+  )
+}
+
+/** Tarjeta héroe «Tu siguiente lección»: noche índigo con el brillo y el glifo del pilar. */
+function NextUp({ lesson, onOpen }: { lesson: (typeof LESSONS)[number]; onOpen: () => void }) {
+  const look = PILLAR_LOOK[lesson.pillar] ?? PILLAR_LOOK.TAC
+  return (
+    <button
+      className="relative flex w-full items-center gap-4 overflow-hidden rounded-[var(--radius-lg)] bg-brand-field p-5 text-left text-white shadow-[var(--shadow-card)] transition-transform animate-rise active:scale-[0.99]"
+      style={{ backgroundImage: `radial-gradient(120% 140% at 100% 0%, ${pillarSoft(look.color, 45)}, transparent 60%)` }}
+      onClick={onOpen}
+    >
+      <span className="pointer-events-none absolute -bottom-6 -right-4 opacity-25" style={{ color: look.color }} aria-hidden="true">
+        <Icon name={look.icon} size={140} />
+      </span>
+      <Coach mood="explica" size={60} className="relative hidden min-[360px]:block" />
+      <span className="relative min-w-0 flex-1">
+        <span className="eyebrow block !text-white/75">{t('Tu siguiente lección')}</span>
+        <span className="mt-0.5 block font-display text-2xl font-bold leading-tight">{lesson.title}</span>
+        <span className="mt-2 flex flex-wrap items-center gap-2 text-sm font-semibold">
+          <span className="rounded-full px-2.5 py-0.5 text-gray-900" style={{ background: look.color }}>
+            {PILLAR_NAMES[lesson.pillar]}
+          </span>
+          <span className="text-[#c6f432]">+{XP.lesson} XP</span>
+        </span>
+      </span>
+      <span className="relative grid h-14 w-14 shrink-0 place-items-center rounded-full bg-brand text-on-brand shadow-[0_4px_0_var(--color-brand-shade)]">
+        <Icon name="play" size={26} />
+      </span>
+    </button>
   )
 }

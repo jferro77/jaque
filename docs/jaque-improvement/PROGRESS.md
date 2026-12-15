@@ -141,3 +141,21 @@
   «Conectado como X» en Inicio y Partidas, el otro sitio plegado en Cuenta/onboarding, y el plan y «Tu nivel» sin
   «conecta». Visto en la vista previa con una cuenta simulada en IndexedDB (sin conexión real). Título de la
   celebración de conectar ahora traducible.
+
+## 2026-12-15 · Fase 6b — identidad visual de Inicio, Plan y Lecciones ✅
+- **Pilares sin emojis**: glifos SVG propios en `ui/Icon.tsx` (`swords`, `branches`, `crown`, `rook`, `bolt`; ANA y
+  APE usan `analysis` y `lessons`) y color `--color-<pilar>` de Nocturno (nuevo `--color-openings`, verde). `PILLAR_LOOK`
+  (`lessons/look.ts`) pasa a `{ icon, color, bg }` + `pillarSoft()` (fondo `color-mix`, vale en claro y oscuro);
+  `PillarTile` lo usa (lo heredan la portada de lección, el curso del plan y Progreso).
+- **Inicio**: saludo del entrenador sin emojis, bocadillo con borde lima; tarjeta «Hoy» con anillo y botón «Puzzle del
+  día» en lima. **Plan**: cada tarea con glifo y color por tipo (lección = su pilar), barra segmentada de tareas,
+  minutos en píldora, «Ajustar plan» como icono en móvil, foco con `Coach` (pista) y plan terminado con `Coach`
+  (celebra) + trofeo en lugar de 🏆; menos texto (sin «nivel X (origen)» ni la explicación del curso).
+- **Lecciones**: anillo de avance del nivel, niveles como 5 botones numerados en móvil, filtros con glifo de pilar,
+  héroe «Tu siguiente lección» sobre `brand-field` con brillo y glifo del pilar + `Coach`, mini barra por pilar,
+  número en el color del pilar y siguiente resaltada; aviso con `Coach` al completar un nivel.
+- **JQ-030**: estado conectado como píldora verde «✓ usuario · sitio» + «Sincroniza solo». **JQ-032**: «Tu nivel» con
+  cuenta y 0 partidas dice «Tus próximas partidas también cuentan».
+- Visto en la vista previa (móvil 375 px oscuro y escritorio claro), perfil limpio con cuenta simulada y con 2
+  lecciones hechas (simuladas en IndexedDB y borradas después). 336 tests, lint 0, build ✅.
+

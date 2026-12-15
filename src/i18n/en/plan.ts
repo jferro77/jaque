@@ -230,4 +230,5 @@ export default {
   "Tenías ganancia de material: {line}.": "You could win material: {line}.",
   "El rival tenía ganancia de material: {line}.": "Your opponent could win material: {line}.",
   "Mejor era {line}.": "Better was {line}.",
+  "¡Nivel {level} completado!": "Level {level} complete!",
 } satisfies Record<string, string>

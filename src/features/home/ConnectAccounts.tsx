@@ -25,16 +25,24 @@ export default function ConnectAccounts({ compact = false }: { compact?: boolean
   if (links === null) return <div className="h-24 animate-pulse" aria-busy="true" />
   if (links.length > 0)
     return (
-      <div className="flex min-w-0 items-center gap-3" data-testid="connected-state">
-        <span className="grid size-10 shrink-0 place-items-center rounded-full bg-ok/15 text-ok">
-          <Icon name="check" size={22} />
+      <div className="flex min-w-0 flex-wrap items-center gap-2" data-testid="connected-state">
+        {links.map((l) => (
+          <span
+            key={l.id}
+            className="flex min-w-0 items-center gap-2 rounded-full bg-ok-soft py-1 pl-1 pr-3.5 text-sm font-semibold"
+            title={t('Tus partidas nuevas llegan solas.')}
+            aria-label={`${t('Conectado como {name}', { name: l.username })} · ${SITE_NAME[l.id]}`}
+          >
+            <span className="grid size-7 shrink-0 place-items-center rounded-full bg-ok text-gray-900">
+              <Icon name="check" size={16} />
+            </span>
+            <span className="truncate">{l.username}</span>
+            <span className="shrink-0 text-gray-400">· {SITE_NAME[l.id]}</span>
+          </span>
+        ))}
+        <span className="flex items-center gap-1 text-xs font-semibold text-gray-400">
+          <Icon name="refresh" size={14} /> {t('Sincroniza solo')}
         </span>
-        <div className="min-w-0">
-          <p className="font-semibold">
-            {links.map((l) => t('Conectado como {name}', { name: l.username }) + ` · ${SITE_NAME[l.id]}`).join(' — ')}
-          </p>
-          <p className="text-sm text-gray-400">{t('Tus partidas nuevas llegan solas.')}</p>
-        </div>
       </div>
     )
 

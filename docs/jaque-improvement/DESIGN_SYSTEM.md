@@ -9,7 +9,11 @@ Elegido por el usuario entre 3 propuestas (Eléctrico, Nocturno, Deportivo). Tok
   `brand-field` (tarjeta héroe, onboarding): noche índigo `#1f1a3a` en ambos modos, texto blanco.
 - **Magenta** (`coral`, nombre conservado): jaque, error, borrar — `#ff4d94` / `#c0175d`. Racha: `flame` naranja.
 - **Un color por pilar**: `tactics` magenta, `endgames` cian, `strategy` ámbar, `calc` violeta, `middlegame` lima,
-  `analysis` azul (`--color-<pilar>`, ya definidos; se aplican en 6b).
+  `analysis` azul, `openings` verde (`--color-<pilar>`). Aplicados en 6b con `PILLAR_LOOK` (`lessons/look.ts`):
+  glifo SVG por pilar (`swords`, `branches`, `crown`, `rook`, `bolt`, `analysis`, `lessons`) sobre fondo
+  `pillarSoft(color)` (`color-mix` al 18 %, borde al 40 %); relleno sólido con texto `text-gray-900` (invierte en claro).
+- Tarjeta héroe: `bg-brand-field` + `radial-gradient` del color del pilar + glifo grande al 25 %; cifras en lima fija
+  `#c6f432` (el campo es oscuro en ambos modos).
 
 ## Tipografía
 - Titulares y cifras (`font-display`, `.figure`): **Space Grotesk Variable** (300–700; los pesos 800–900 de las

@@ -75,7 +75,7 @@ export default function TodayCard({ nav }: { nav: GamiNav }) {
               cy="40"
               r={R}
               fill="none"
-              stroke={g.xp.goalMet ? '#5be39a' : '#fff'}
+              stroke={g.xp.goalMet ? '#4fd58c' : '#c6f432'}
               strokeWidth="9"
               strokeLinecap="round"
               strokeDasharray={C}
@@ -93,7 +93,7 @@ export default function TodayCard({ nav }: { nav: GamiNav }) {
         </button>
       </div>
       <div className="grid grid-cols-3 gap-2 xl:flex xl:justify-end">
-        <button className="btn min-h-11 flex-col whitespace-nowrap px-1 text-xs min-[400px]:text-[13px] sm:flex-row sm:px-4 sm:text-sm bg-white text-[#1d2459] hover:bg-white/90" onClick={nav.onDaily}>
+        <button className="btn min-h-11 flex-col whitespace-nowrap px-1 text-xs min-[400px]:text-[13px] sm:flex-row sm:px-4 sm:text-sm bg-[#c6f432] text-[#14121f] hover:bg-[#dbff6e] [--btn-shade:#86a81c]" onClick={nav.onDaily}>
           {g.dailyDone ? <Icon name="check" size={18} /> : <Icon name="puzzles" size={18} />}
           {t('Puzzle del día')}
         </button>

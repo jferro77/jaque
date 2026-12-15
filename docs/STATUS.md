@@ -1462,3 +1462,10 @@ Las mediciones de rendimiento de la app (`jaque:perf`) se quedan con las de la p
   conserva lo hecho y la celebración sigue a tu alcance.
 - Con Lichess/Chess.com conectado ya no se invita a conectar: se ve «Conectado como X». 336 tests, lint 0, build ✅.
   Siguiente: Fase 6b (Inicio, Plan, Lecciones).
+
+## Transformación integral · Fase 6b: Inicio, Plan y Lecciones (2026-12-15)
+- Pilares con glifo SVG y color propio (adiós ⚔️🧠👑…); el entrenador sustituye a emojis en saludo, foco del plan y
+  plan terminado; tareas del plan con icono y color por tipo y barra segmentada; Lecciones con anillo de avance,
+  héroe con brillo del pilar y número en su color. Conectado = píldora «✓ usuario · sitio»; «Tu nivel» sin partidas
+  ya no dice «mientras analizamos». 336 tests, lint 0, build ✅. Siguiente: Fase 6c (Puzzles, Aperturas, Partidas).
+

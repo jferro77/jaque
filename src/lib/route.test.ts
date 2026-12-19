@@ -16,6 +16,7 @@ describe('rutas', () => {
     expect(roundTrip({ name: 'review', gameId: 'lichess:abc', ply: 0 })).toEqual({ name: 'review', gameId: 'lichess:abc', ply: 0, tab: undefined })
     expect(roundTrip({ name: 'review', tab: 'tree' })).toEqual({ name: 'review', tab: 'tree', gameId: undefined, ply: undefined })
     expect(roundTrip({ name: 'run', mode: 'survival' })).toEqual({ name: 'run', mode: 'survival' })
+    expect(roundTrip({ name: 'mistakes', mode: 'safe' })).toEqual({ name: 'mistakes', gameId: undefined, mode: 'safe' })
     expect(roundTrip({ name: 'progress' })).toEqual({ name: 'progress' })
     expect(roundTrip({ name: 'achievements' })).toEqual({ name: 'achievements' })
     expect(viewToSearch({ name: 'privacy' })).toBe('v=privacy')

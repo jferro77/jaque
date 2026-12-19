@@ -60,6 +60,21 @@ export function themeMastery(attempts: AttemptLike[]): { mastered: ThemeStat[]; 
   }
 }
 
+/** MEJ-002: el tema con peor acierto entre los que tienen intentos suficientes (null si aún no hay ninguno). */
+export function weakestTheme(attempts: AttemptLike[]): ThemeStat | null {
+  const { mastered, learning } = themeMastery(attempts)
+  const all = [...learning, ...mastered]
+  if (!all.length) return null
+  return all.reduce((w, s) => (s.solved / s.total < w.solved / w.total || (s.solved / s.total === w.solved / w.total && s.total > w.total) ? s : w))
+}
+
+/** MEJ-005: la lección que enseña un tema de puzzle (la de nivel más bajo que lo practica; null si ninguna). */
+export function lessonForTheme<L extends { id: string; level: number; puzzleThemes?: string[] }>(lessons: L[], theme: string): L | null {
+  let best: L | null = null
+  for (const l of lessons) if (l.puzzleThemes?.includes(theme) && (!best || l.level < best.level || (l.level === best.level && l.id < best.id))) best = l
+  return best
+}
+
 export interface MapCell {
   pillar: string
   done: number

@@ -9,9 +9,11 @@ import { CoachSays, HeroCard, IconTabs } from '../../ui/kit'
 import { pillarSoft as soft } from '../lessons/look'
 import EvalPanel from '../engine/EvalPanel'
 import { playUci } from '../../lib/chess'
-import { db, dueCards, getProfile, gradeCard, recordPuzzleAttempt, seenPuzzleIds } from '../../lib/db'
+import { db, dueCards, getProfile, gradeCard, recordPuzzleAttempt, seenPuzzleIds, type PuzzleAttempt } from '../../lib/db'
+import { lessonForTheme, weakestTheme, type ThemeStat } from '../../lib/learning'
+import { LESSONS } from '../../content/lessons'
 import ThemePicker from './ThemePicker'
-import { checkPuzzleMove, META_THEMES, puzzleStart, selectPuzzle, solutionText, visibleThemes, type Puzzle } from '../../lib/puzzles'
+import { checkPuzzleMove, META_THEMES, puzzleStart, selectPuzzle, solutionText, themeName, type Puzzle } from '../../lib/puzzles'
 import { isProvisional } from '../../lib/glicko'
 import { gradeFromResult, Rating } from '../../lib/srs'
 import { bandsByDistance, findPuzzle, loadBand, loadPuzzleIndex, PUZZLES_LOAD_ERROR } from './data'
@@ -21,8 +23,16 @@ import { failXp, XP } from '../../lib/xp'
 import { seedPuzzleRatingIfNew } from '../plan/level'
 import { t } from '../../i18n'
 
-type Status = 'loading' | 'play' | 'solved' | 'failed' | 'empty' | 'error'
-type Mode = 'rated' | 'review'
+type Status = 'loading' | 'play' | 'solved' | 'failed' | 'empty' | 'error' | 'pick'
+/** `history` (MEJ-001): los últimos puzzles; «Repetir» carga uno sin tocar el rating. */
+type Mode = 'rated' | 'review' | 'history'
+const HISTORY = 50
+const PHASES = new Set(['opening', 'middlegame', 'endgame'])
+/** Puzzle a repetir desde el historial. */
+interface Replay {
+  id: string
+  rating: number
+}
 const TACTICS = 'var(--color-tactics)'
 
 interface Run {
@@ -33,7 +43,7 @@ interface Run {
   userColor: 'white' | 'black'
 }
 
-type Pick = { kind: 'puzzle'; puzzle: Puzzle } | { kind: 'empty' } | { kind: 'error' } | { kind: 'unknownTheme' }
+type Pick = { kind: 'puzzle'; puzzle: Puzzle } | { kind: 'empty' } | { kind: 'error' } | { kind: 'unknownTheme' } | { kind: 'pick' }
 
 async function loadStats() {
   await seedPuzzleRatingIfNew()
@@ -42,9 +52,14 @@ async function loadStats() {
 }
 
 /** Elige el siguiente puzzle: uno de repaso vencido o uno nuevo cerca de tu rating (y del tema, si hay). */
-async function pickPuzzle(mode: Mode, theme: string): Promise<Pick> {
+async function pickPuzzle(mode: Mode, theme: string, replay: Replay | null): Promise<Pick> {
   let puzzle: Puzzle | undefined
   try {
+    if (mode === 'history') {
+      if (!replay) return { kind: 'pick' }
+      puzzle = await findPuzzle(replay.id, replay.rating)
+      return puzzle ? { kind: 'puzzle', puzzle } : { kind: 'error' }
+    }
     await seedPuzzleRatingIfNew()
     const prof = await getProfile()
     if (mode === 'review') {
@@ -70,13 +85,26 @@ async function pickPuzzle(mode: Mode, theme: string): Promise<Pick> {
   return puzzle ? { kind: 'puzzle', puzzle } : { kind: 'empty' }
 }
 
-export default function PuzzleTrainer({ initialTheme = '', initialMode = 'rated' }: { initialTheme?: string; initialMode?: Mode }) {
+export default function PuzzleTrainer({
+  initialTheme = '',
+  initialMode = 'rated',
+  onLesson,
+}: {
+  initialTheme?: string
+  initialMode?: 'rated' | 'review'
+  /** MEJ-005: abre la lección que enseña el tema del puzzle. */
+  onLesson?: (lessonId: string) => void
+}) {
   const [themes, setThemes] = useState<[string, number][]>([])
   const [theme, setTheme] = useState(initialTheme)
   const [mode, setMode] = useState<Mode>(initialMode)
   const [rating, setRating] = useState<{ rating: number; rd: number } | null>(null)
   const [delta, setDelta] = useState<number | null>(null)
   const [dueCount, setDueCount] = useState(0)
+  const [replay, setReplay] = useState<Replay | null>(null)
+  /** MEJ-001 y MEJ-002: últimos intentos y tema más flojo (se recargan al terminar cada puzzle). */
+  const [history, setHistory] = useState<PuzzleAttempt[] | null>(null)
+  const [weakest, setWeakest] = useState<ThemeStat | null>(null)
   const [run, setRun] = useState<Run | null>(null)
   const [status, setStatus] = useState<Status>('loading')
   const [failed, setFailed] = useState(false)
@@ -105,6 +133,10 @@ export default function PuzzleTrainer({ initialTheme = '', initialMode = 'rated'
       setRating(s.rating)
       setDueCount(s.due)
     })
+    void db.puzzleAttempts.toArray().then((all) => {
+      setWeakest(weakestTheme(all))
+      setHistory(all.sort((a, b) => b.at - a.at).slice(0, HISTORY))
+    })
   }, [])
 
   /** Puzzle que toca: cambia con el modo, el tema o al pedir el siguiente (`round`). */
@@ -128,11 +160,23 @@ export default function PuzzleTrainer({ initialTheme = '', initialMode = 'rated'
     setRound((r) => r + 1)
   }
   function changeMode(m: Mode) {
-    if (m === mode) return
+    if (m === mode && !replay) return
     resetRound()
+    setReplay(null)
     setMode(m)
   }
+  function repeat(a: PuzzleAttempt) {
+    resetRound()
+    setReplay({ id: a.puzzleId, rating: a.puzzleRating })
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
   function changeTheme(t: string) {
+    if (mode !== 'rated') {
+      resetRound()
+      setMode('rated')
+      setTheme(t)
+      return
+    }
     if (t === theme) return
     resetRound()
     setTheme(t)
@@ -151,12 +195,17 @@ export default function PuzzleTrainer({ initialTheme = '', initialMode = 'rated'
 
   useEffect(() => {
     let live = true
-    void pickPuzzle(mode, theme).then((r) => {
+    void pickPuzzle(mode, theme, replay).then((r) => {
       if (!live) return
       if (r.kind === 'unknownTheme') {
         // Un tema que no existe (enlace viejo o mal escrito) vuelve a Mezcla en vez de decir que no quedan.
         setUnknownTheme(theme)
         setTheme('')
+        return
+      }
+      if (r.kind === 'pick') {
+        setRun(null)
+        setStatus('pick')
         return
       }
       if (r.kind !== 'puzzle') {
@@ -178,13 +227,15 @@ export default function PuzzleTrainer({ initialTheme = '', initialMode = 'rated'
       live = false
       clearTimers()
     }
-  }, [mode, theme, round])
+  }, [mode, theme, round, replay])
 
   /** `gaveUp`: ver la solución sin haber jugado nada; cuenta como fallo pero no da XP ni racha. */
   async function finish(solved: boolean, gaveUp = false) {
     if (!run) return
     const xp = gaveUp ? 0 : undefined
     const failAmount = failXp(XP.puzzleFailed, Date.now() - startedAt.current)
+    // Repetir desde el historial es práctica libre: ni rating, ni repaso, ni XP.
+    if (mode === 'history') return
     if (mode === 'rated') {
       // Con pista no cuenta como acierto (como en Lichess): baja el rating y el puzzle va al repaso.
       const counts = solved && !usedHint.current
@@ -224,7 +275,9 @@ export default function PuzzleTrainer({ initialTheme = '', initialMode = 'rated'
       setStatus(failed ? 'failed' : 'solved')
       setMessage(
         failed
-          ? t('Resuelto, pero con un error: irá a tu repaso.')
+          ? mode === 'history'
+            ? t('Resuelto, pero con un error.')
+            : t('Resuelto, pero con un error: irá a tu repaso.')
           : usedHint.current && mode === 'rated'
             ? t('Resuelto con pista: cuenta como fallo e irá a tu repaso.')
             : t('¡Correcto!'),
@@ -295,6 +348,11 @@ export default function PuzzleTrainer({ initialTheme = '', initialMode = 'rated'
               {t('Comprueba la conexión e inténtalo de nuevo.')}
             </Notice>
           </div>
+        ) : status === 'pick' ? (
+          <div className="hidden aspect-square w-full flex-col items-center justify-center gap-3 rounded-[var(--radius-card)] bg-gray-800 p-6 text-center font-semibold text-gray-300 md:flex">
+            <Coach mood="explica" size={88} />
+            {t('Elige un puzzle para repetirlo.')}
+          </div>
         ) : (
           <div className="flex aspect-square w-full flex-col items-center justify-center gap-3 rounded-[var(--radius-card)] bg-gray-800 p-6 text-center font-semibold text-gray-300">
             <Coach mood={status === 'empty' ? 'celebra' : 'piensa'} size={88} />
@@ -342,11 +400,31 @@ export default function PuzzleTrainer({ initialTheme = '', initialMode = 'rated'
                 <span className="rounded-full px-2.5 py-0.5 font-bold text-gray-900" style={{ background: TACTICS }}>
                   {run.puzzle.rating}
                 </span>
-                {visibleThemes(run.puzzle.themes).map((th) => (
-                  <span key={th} className="rounded-full px-2.5 py-0.5 font-semibold" style={{ background: soft(TACTICS, 14) }}>
-                    {th}
-                  </span>
-                ))}
+                {run.puzzle.themes
+                  .filter((th) => !META_THEMES.has(th))
+                  .map((th) => {
+                    // MEJ-005: el tema enlaza con la lección que lo enseña (la fase de la partida es demasiado general).
+                    const lesson = onLesson && !PHASES.has(th) ? lessonForTheme(LESSONS, th) : null
+                    return lesson ? (
+                      <button
+                        key={th}
+                        className="flex min-h-8 items-center gap-1 rounded-full py-0.5 pl-2 pr-2.5 font-semibold transition-transform active:scale-[0.96]"
+                        style={{ background: soft(TACTICS, 14), boxShadow: `inset 0 0 0 1.5px ${soft(TACTICS, 45)}` }}
+                        onClick={() => onLesson?.(lesson.id)}
+                        title={lesson.title}
+                        aria-label={t('{theme}: abrir la lección «{lesson}»', { theme: themeName(th), lesson: lesson.title })}
+                      >
+                        <span style={{ color: TACTICS }} aria-hidden="true">
+                          <Icon name="lessons" size={15} />
+                        </span>
+                        {themeName(th)}
+                      </button>
+                    ) : (
+                      <span key={th} className="rounded-full px-2.5 py-0.5 font-semibold" style={{ background: soft(TACTICS, 14) }}>
+                        {themeName(th)}
+                      </span>
+                    )
+                  })}
               </p>
             )}
           </CoachSays>
@@ -375,10 +453,17 @@ export default function PuzzleTrainer({ initialTheme = '', initialMode = 'rated'
           )}
           {finished && (
             <>
-              <button className="btn btn-primary min-h-12 flex-1 text-base sm:flex-none sm:px-8" onClick={next}>
-                {t('Siguiente')}
-                <Icon name="arrow" size={18} />
-              </button>
+              {mode === 'history' ? (
+                <button className="btn btn-primary min-h-12 flex-1 text-base sm:flex-none sm:px-8" onClick={() => changeMode('history')}>
+                  <Icon name="back" size={18} />
+                  {t('Últimos puzzles')}
+                </button>
+              ) : (
+                <button className="btn btn-primary min-h-12 flex-1 text-base sm:flex-none sm:px-8" onClick={next}>
+                  {t('Siguiente')}
+                  <Icon name="arrow" size={18} />
+                </button>
+              )}
               <button className="btn" aria-pressed={analyse} onClick={() => setAnalyse(!analyse)}>
                 <Icon name="analysis" size={18} />
                 {analyse ? t('Ocultar análisis') : t('Analizar')}
@@ -412,6 +497,7 @@ export default function PuzzleTrainer({ initialTheme = '', initialMode = 'rated'
           items={[
             { id: 'rated', label: t('Con rating'), icon: 'star' },
             { id: 'review', label: t('Repaso'), icon: 'refresh', badge: dueCount },
+            { id: 'history', label: t('Últimos'), icon: 'clock' },
           ]}
           active={mode}
           onPick={changeMode}
@@ -419,10 +505,78 @@ export default function PuzzleTrainer({ initialTheme = '', initialMode = 'rated'
           label={t('Modo')}
         />
 
-        {mode === 'rated' && (
-<ThemePicker themes={themes} value={theme} onPick={changeTheme} />
+        {mode === 'rated' && weakest && weakest.theme !== theme && (
+          <WeakestTile stat={weakest} onPick={() => changeTheme(weakest.theme)} />
         )}
+        {mode === 'rated' && <ThemePicker themes={themes} value={theme} onPick={changeTheme} />}
+        {mode === 'history' && <HistoryList list={history} current={replay?.id} onRepeat={repeat} />}
       </div>
     </div>
+  )
+}
+
+/** MEJ-002: botón «Entrenar mi tema más flojo» con su acierto. */
+function WeakestTile({ stat, onPick }: { stat: ThemeStat; onPick: () => void }) {
+  const pct = Math.round((stat.solved / stat.total) * 100)
+  return (
+    <button
+      className="flex w-full items-center gap-3 rounded-[18px] p-3 text-left transition-transform active:scale-[0.98]"
+      style={{ background: soft(TACTICS, 14), boxShadow: `inset 0 0 0 1.5px ${soft(TACTICS, 40)}` }}
+      onClick={onPick}
+    >
+      <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full text-gray-900" style={{ background: TACTICS }} aria-hidden="true">
+        <Icon name="target" size={24} />
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="eyebrow block">{t('Entrena tu tema más flojo')}</span>
+        <span className="block truncate font-display text-lg font-bold">{themeName(stat.theme)}</span>
+      </span>
+      <span className="figure text-2xl tabular-nums" style={{ color: TACTICS }} aria-label={t('{pct} % de acierto', { pct })}>
+        {pct}%
+      </span>
+    </button>
+  )
+}
+
+/** MEJ-001: los últimos puzzles (acierto o fallo, rating y tema) con «Repetir». */
+function HistoryList({ list, current, onRepeat }: { list: PuzzleAttempt[] | null; current?: string; onRepeat: (a: PuzzleAttempt) => void }) {
+  if (!list) return <p className="text-gray-400">{t('Cargando…')}</p>
+  if (!list.length)
+    return (
+      <div className="flex items-center gap-3 rounded-[18px] bg-gray-800 p-4">
+        <Coach mood="anima" size={56} />
+        <p className="font-semibold text-gray-300">{t('Aún no has hecho puzzles.')}</p>
+      </div>
+    )
+  return (
+    <ul className="space-y-1.5" aria-label={t('Últimos puzzles')}>
+      {list.map((a) => {
+        // El motivo táctico dice más que la fase de la partida («Final»): va primero si lo hay.
+        const shown = (a.themes ?? []).filter((th) => !META_THEMES.has(th))
+        const theme = shown.find((th) => !PHASES.has(th)) ?? shown[0]
+        const on = a.puzzleId === current
+        return (
+          <li
+            key={a.id ?? `${a.puzzleId}:${a.at}`}
+            className="flex items-center gap-2.5 rounded-[14px] bg-gray-800 p-2 pl-2.5"
+            style={on ? { boxShadow: `inset 0 0 0 2px ${TACTICS}` } : undefined}
+          >
+            <span
+              className={`grid h-8 w-8 shrink-0 place-items-center rounded-full text-gray-900 ${a.solved ? 'bg-ok' : 'bg-coral'}`}
+              role="img"
+              aria-label={a.solved ? t('Resuelto') : t('Fallado')}
+            >
+              <Icon name={a.solved ? 'check' : 'close'} size={16} />
+            </span>
+            <span className="figure w-12 shrink-0 tabular-nums">{a.puzzleRating}</span>
+            <span className="min-w-0 flex-1 truncate text-sm font-semibold text-gray-300">{theme ? themeName(theme) : ''}</span>
+            <button className="btn min-h-10 shrink-0 px-3 text-sm" onClick={() => onRepeat(a)} aria-label={t('Repetir el puzzle de {rating}', { rating: a.puzzleRating })}>
+              <Icon name="refresh" size={16} />
+              <span className="hidden min-[400px]:inline">{t('Repetir')}</span>
+            </button>
+          </li>
+        )
+      })}
+    </ul>
   )
 }

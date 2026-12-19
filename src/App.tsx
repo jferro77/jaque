@@ -35,6 +35,7 @@ const OpeningTrainer = lazy(() => import('./features/openings/OpeningTrainer'))
 const PlacementTest = lazy(() => import('./features/plan/PlacementTest'))
 const GameReviewView = lazy(() => import('./features/review/GameReviewView'))
 const MistakeTrainer = lazy(() => import('./features/review/MistakeTrainer'))
+const SafeMoveGame = lazy(() => import('./features/review/SafeMoveGame'))
 const ConvertPage = lazy(() => import('./features/review/ConvertPage'))
 const PlayVsEngine = lazy(() => import('./features/review/PlayVsEngine'))
 const PlayPage = lazy(() => import('./features/play/PlayPage'))
@@ -127,6 +128,11 @@ const PUZZLE_MODES: TabItem<'puzzles' | 'daily' | 'run' | 'vision'>[] = [
   { id: 'daily', label: t('Del día'), icon: 'calendar' },
   { id: 'run', label: t('Retos'), icon: 'bolt' },
   { id: 'vision', label: t('Visión'), icon: 'eye' },
+]
+
+const MISTAKE_MODES: TabItem<'retry' | 'safe'>[] = [
+  { id: 'retry', label: t('Reintentar'), icon: 'refresh' },
+  { id: 'safe', label: t('¿Cuál no pierde?'), icon: 'swords' },
 ]
 
 function SyncStatus() {
@@ -422,7 +428,7 @@ export default function App() {
         {view.name === 'progress' && <ProgressPage onAchievements={() => go({ name: 'achievements' })} pathNav={pathNav} />}
         {view.name === 'achievements' && <AchievementsPage />}
         {view.name === 'puzzles' && (
-          <PuzzleTrainer key={`${view.theme ?? ''}:${view.review ? 'r' : ''}`} initialTheme={view.theme} initialMode={view.review ? 'review' : 'rated'} />
+          <PuzzleTrainer key={`${view.theme ?? ''}:${view.review ? 'r' : ''}`} initialTheme={view.theme} initialMode={view.review ? 'review' : 'rated'} onLesson={openLesson} />
         )}
         {view.name === 'review' &&
           (view.gameId ? (
@@ -456,7 +462,20 @@ export default function App() {
         {view.name === 'mistakes' && (
           <div className="space-y-3">
             <h2 className="text-xl font-semibold">{view.gameId ? t('Reintentar errores de la partida') : t('Tus errores para repasar')}</h2>
-            <MistakeTrainer key={view.gameId ?? 'due'} gameId={view.gameId} onOpenGame={openGame} onGames={() => go({ name: 'review' })} />
+            {!view.gameId && (
+              <IconTabs
+                items={MISTAKE_MODES}
+                active={view.mode ?? 'retry'}
+                onPick={(m) => setView(m === 'safe' ? { name: 'mistakes', mode: 'safe' } : { name: 'mistakes' }, true)}
+                color="var(--color-tactics)"
+                label={t('Modo')}
+              />
+            )}
+            {view.mode === 'safe' && !view.gameId ? (
+              <SafeMoveGame onOpenGame={openGame} />
+            ) : (
+              <MistakeTrainer key={view.gameId ?? 'due'} gameId={view.gameId} onOpenGame={openGame} onGames={() => go({ name: 'review' })} />
+            )}
           </div>
         )}
         {view.name === 'convert' && (

@@ -11,6 +11,7 @@ import practices from './practices.ts'
 import convert from './convert.ts'
 import levelPath from './levelPath.ts'
 import vision from './vision.ts'
+import improve6 from './improve6.ts'
 
-const en: Record<string, string> = { ...app, ...review, ...gamification, ...plan, ...screens, ...analysis, ...look, ...play, ...variations, ...practices, ...convert, ...levelPath, ...vision }
+const en: Record<string, string> = { ...app, ...review, ...gamification, ...plan, ...screens, ...analysis, ...look, ...play, ...variations, ...practices, ...convert, ...levelPath, ...vision, ...improve6 }
 export default en

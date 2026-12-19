@@ -159,3 +159,30 @@ Decisiones:
 Pruebas: `npm test` (400), `npm run lint` y `npm run build` pasan. Vista previa a 375 px (los cuatro juegos, fin de
 partida con récord, mapa de calor y repaso; Ver lejos con fantasma y respuesta escrita; Memoria) y a 1024 px (Retos
 con la tarjeta en N3 y sin ella en N1, A ciegas, ruta del caballo, tarea del plan en Inicio → Visión).
+
+## I6 · MEJ-001, MEJ-002, MEJ-005, MEJ-010 + NEW-006 ¿Cuál no pierde? (2026-12-20)
+Archivos: `features/puzzles/PuzzleTrainer.tsx` (modo «Últimos», «Repetir», tema más flojo, temas con enlace),
+`lib/learning.ts` (`weakestTheme`, `lessonForTheme`, + test), `lib/lessonSearch.ts` (+ test),
+`features/lessons/LessonList.tsx` (buscador), `lib/safeMove.ts` (+ test), `features/review/SafeMoveGame.tsx`,
+`scripts/build-safe-moves.ts` (`npm run data:safe-moves`) → `public/data/safe-moves.json` (315 posiciones, 29 KB),
+`features/board/Board.tsx` (prop `brushArrows`), `lib/route.ts` (`?v=mistakes&modo=nopierde`, + test), `App.tsx`
+(pestañas «Reintentar» / «¿Cuál no pierde?» en Tus errores; `onLesson` a Puzzles), `ui/Icon.tsx` (`search`),
+`i18n/en/improve6.ts`.
+
+Decisiones:
+- MEJ-001: tercera pestaña «Últimos» en Puzzles con los 50 últimos intentos (✓/✗, rating, tema; el motivo táctico
+  antes que la fase). «Repetir» carga el puzzle sin tocar rating, repaso ni XP; al terminar, «Últimos puzzles» vuelve.
+- MEJ-002: tarjeta «Entrena tu tema más flojo» (peor acierto con ≥ 6 intentos, `MASTERY`) encima del selector de tema.
+- MEJ-005: al terminar un puzzle, cada tema es una píldora con icono de libro que abre la lección de nivel más bajo
+  cuyo `puzzleThemes` lo incluye; las fases (apertura, medio juego, final) no enlazan.
+- MEJ-010: búsqueda sin tildes por título, id, pilar y temas de puzzles (todas las palabras); resultados de todos los
+  niveles, primero los que coinciden en el título.
+- NEW-006: tandas de 10; primero tus errores (`db.mistakes`, solo `blunder`/`mistake`: la jugada hecha frente a la
+  mejor), luego posiciones de puzzles cerca de tu rating. En el script, `moves[0]` del puzzle (el fallo del rival) es
+  la que pierde y la mejor de Stockfish (prof. 14, ≥ −80 cp y ≥ 250 cp mejor que el fallo) la que no. Flechas A
+  (azul) y B (amarilla) y dos botones grandes; también vale mover la pieza. Cuenta la racha (récord en `settings`,
+  `safe:best`) y da XP `mistake` solo al llegar a 3, 5 y 10 seguidas. «¿Por qué pierde?» juega el fallo, pinta la
+  refutación y la explica con `WhyWrong`. No se pide «marcar la pieza en peligro» (la racha ya reduce el azar).
+
+Pruebas: `npm test` (409), `npm run lint` y `npm run build` pasan. Vista previa a 375 px (Últimos, Repetir sin
+nuevo intento, enlace a la lección, tema más flojo, buscador, tanda completa con récord y XP) y a 1024 px.

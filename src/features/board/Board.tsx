@@ -21,6 +21,8 @@ export interface BoardProps {
   redArrows?: string[]
   /** Flechas en azul (p. ej. tu mejor respuesta en una variante). */
   blueArrows?: string[]
+  /** Flechas con pincel propio de chessground (p. ej. A en azul y B en amarillo en «¿Cuál no pierde?»). */
+  brushArrows?: { uci: string; brush: string }[]
   onMove?: (uci: string) => void
   /** Insignia en la esquina superior derecha de una casilla (p. ej. la clasificación de la última jugada). */
   badge?: { square: string; node: React.ReactNode }
@@ -65,7 +67,7 @@ export default function Board(props: BoardProps) {
     return () => api.current?.destroy()
   }, [])
 
-  const { fen, orientation = 'white', movable = 'none', lastMove, arrows, highlights, redArrows, blueArrows } = props
+  const { fen, orientation = 'white', movable = 'none', lastMove, arrows, highlights, redArrows, blueArrows, brushArrows } = props
   // Se re-sincroniza en cada render: si el padre rechaza una jugada, la pieza vuelve atrás.
   useEffect(() => {
     const chess = new Chess(fen)
@@ -75,6 +77,7 @@ export default function Board(props: BoardProps) {
       ...(arrows ?? []).map((a) => ({ orig: a.slice(0, 2) as Key, dest: a.slice(2, 4) as Key, brush: 'green' })),
       ...(redArrows ?? []).map((a) => ({ orig: a.slice(0, 2) as Key, dest: a.slice(2, 4) as Key, brush: 'red' })),
       ...(blueArrows ?? []).map((a) => ({ orig: a.slice(0, 2) as Key, dest: a.slice(2, 4) as Key, brush: 'blue' })),
+      ...(brushArrows ?? []).map((a) => ({ orig: a.uci.slice(0, 2) as Key, dest: a.uci.slice(2, 4) as Key, brush: a.brush })),
       ...(highlights ?? []).map((s) => ({ orig: s as Key, brush: 'yellow' })),
     ]
     api.current?.set({

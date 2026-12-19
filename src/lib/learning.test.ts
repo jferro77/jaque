@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { lessonMap, ratingCurve, themeMastery } from './learning'
+import { lessonForTheme, lessonMap, ratingCurve, themeMastery, weakestTheme } from './learning'
 
 const DAY = 86_400_000
 const now = 100 * DAY
@@ -39,5 +39,27 @@ describe('progreso de aprendizaje (M-14)', () => {
       { level: 1, cells: [{ pillar: 'TAC', done: 1, total: 2 }, { pillar: 'FIN', done: 0, total: 0 }] },
       { level: 2, cells: [{ pillar: 'TAC', done: 0, total: 0 }, { pillar: 'FIN', done: 0, total: 1 }] },
     ])
+  })
+})
+
+describe('tema más flojo y lección del tema (MEJ-002, MEJ-005)', () => {
+  const att = (themes: string[], solved: boolean) => ({ at: 0, solved, ratingAfter: 1500, themes })
+  it('elige el tema con peor acierto entre los que tienen intentos suficientes', () => {
+    const list = [
+      ...Array.from({ length: 6 }, (_, i) => att(['fork'], i < 5)),
+      ...Array.from({ length: 6 }, (_, i) => att(['pin'], i < 2)),
+      ...Array.from({ length: 2 }, () => att(['skewer'], false)),
+    ]
+    expect(weakestTheme(list)?.theme).toBe('pin')
+    expect(weakestTheme([att(['fork'], false)])).toBeNull()
+  })
+  it('enlaza el tema con la lección de nivel más bajo que lo practica', () => {
+    const lessons = [
+      { id: 'N2-TAC-01', level: 2, puzzleThemes: ['fork'] },
+      { id: 'N1-TAC-04', level: 1, puzzleThemes: ['pin', 'fork'] },
+      { id: 'N1-FIN-01', level: 1 },
+    ]
+    expect(lessonForTheme(lessons, 'fork')?.id).toBe('N1-TAC-04')
+    expect(lessonForTheme(lessons, 'mateIn2')).toBeNull()
   })
 })

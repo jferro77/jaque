@@ -10,6 +10,8 @@ import Coach from '../../ui/Coach'
 import { IconTabs } from '../../ui/kit'
 import PracticeList from './PracticeList'
 import { PRACTICES, usePracticeStatus } from './practices'
+import { searchLessons } from '../../lib/lessonSearch'
+import { themeName } from '../../lib/puzzles'
 import { t } from '../../i18n'
 
 type LessonTab = 'course' | 'practices'
@@ -58,6 +60,7 @@ function CourseList({ onOpen, level, tabs }: { onOpen: (id: string) => void; lev
   const [done, setDone] = useState<Set<string>>(new Set())
   const [lv, setLv] = useState(level)
   const [pillar, setPillar] = useState<string | null>(null)
+  const [query, setQuery] = useState('')
   useEffect(() => {
     db.lessons.toArray().then((ls) => setDone(new Set(ls.filter((l) => l.completedAt).map((l) => l.lessonId))))
   }, [])
@@ -106,6 +109,11 @@ function CourseList({ onOpen, level, tabs }: { onOpen: (id: string) => void; lev
         </div>
       </div>
       {tabs}
+      <SearchBox value={query} onChange={setQuery} />
+      {query.trim() ? (
+        <SearchResults query={query} done={done} onOpen={onOpen} />
+      ) : (
+        <>
       <div className="grid grid-cols-5 gap-1.5 sm:flex sm:flex-wrap sm:gap-2" role="group" aria-label={t('Nivel')}>
         {LEVELS.map((l) => (
           <button
@@ -200,7 +208,70 @@ function CourseList({ onOpen, level, tabs }: { onOpen: (id: string) => void; lev
             </section>
           )
         })}
+        </>
+      )}
     </div>
+  )
+}
+
+/** MEJ-010: campo de búsqueda de lecciones (título, tema o id). */
+function SearchBox({ value, onChange }: { value: string; onChange: (v: string) => void }) {
+  return (
+    <div className="relative">
+      <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" aria-hidden="true">
+        <Icon name="search" size={20} />
+      </span>
+      <input
+        type="search"
+        className="min-h-12 w-full rounded-full bg-gray-800 pl-11 pr-11 [&::-webkit-search-cancel-button]:appearance-none text-[16px] font-semibold text-gray-100 shadow-[var(--shadow-card)] outline-none placeholder:font-normal placeholder:text-gray-400 focus-visible:ring-2 focus-visible:ring-brand"
+        placeholder={t('Buscar lección o tema')}
+        aria-label={t('Buscar lección')}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        onKeyDown={(e) => e.key === 'Escape' && onChange('')}
+      />
+      {value && (
+        <button className="absolute right-1.5 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full text-gray-300 hover:bg-gray-700" aria-label={t('Borrar búsqueda')} onClick={() => onChange('')}>
+          <Icon name="close" size={18} />
+        </button>
+      )}
+    </div>
+  )
+}
+
+function SearchResults({ query, done, onOpen }: { query: string; done: Set<string>; onOpen: (id: string) => void }) {
+  const hits = searchLessons(LESSONS, query, (p) => PILLAR_NAMES[p] ?? p, themeName).slice(0, 40)
+  if (!hits.length)
+    return (
+      <div className="flex items-center gap-3 rounded-[20px] bg-gray-800 p-4" role="status">
+        <Coach mood="piensa" size={56} />
+        <p className="font-semibold text-gray-300">{t('Ninguna lección con «{q}».', { q: query.trim() })}</p>
+      </div>
+    )
+  return (
+    <ul className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3" aria-label={t('{n} lecciones', { n: hits.length })}>
+      {hits.map((l) => {
+        const isDone = done.has(l.id)
+        return (
+          <li key={l.id}>
+            <button className="card flex h-full w-full items-center gap-3 p-3 text-left transition-[background-color,transform] hover:bg-gray-700 active:scale-[0.98] sm:p-3" onClick={() => onOpen(l.id)}>
+              <PillarTile pillar={l.pillar} size={40} />
+              <span className="min-w-0 flex-1">
+                <span className="block font-semibold leading-snug">{l.title}</span>
+                <span className="block text-xs text-gray-400">
+                  {t('Nivel {level}', { level: l.level })} · {PILLAR_NAMES[l.pillar]}
+                </span>
+              </span>
+              {isDone && (
+                <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-ok text-gray-900" role="img" aria-label={t('Completada')}>
+                  <Icon name="check" size={15} />
+                </span>
+              )}
+            </button>
+          </li>
+        )
+      })}
+    </ul>
   )
 }
 

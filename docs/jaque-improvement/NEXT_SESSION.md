@@ -1,11 +1,12 @@
 # Siguiente sesión
 
 ## Etapa «Mejora continua» — estado (2026-12-15)
-**I1–I5 hechas**: NEW-001 «Jugar» + MEJ-003, NEW-020 «¿Y si…?», NEW-002 (paso `play` + prácticas N1–N3), NEW-003
-«Remata tu ventaja», NEW-005 «Ruta del nivel» (2026-12-15), NEW-004 «Visión del tablero» y NEW-007 «Tácticas a
-ciegas» (2026-12-20) (ver `IMPLEMENTATION_LOG.md`). **Siguiente: sesión I6** (MEJ-001, MEJ-002, MEJ-005, MEJ-010 +
-NEW-006 ¿Cuál no pierde?). Pistas: `features/vision/GridBoard.tsx` es un tablero de casillas tocables reutilizable;
-el paso `play` (`PlayStep.tsx`) admite `winAt`/`onFail`; los requisitos de nivel son datos en `lib/levelPath.ts`.
+**I1–I6 hechas**: NEW-001 «Jugar» + MEJ-003, NEW-020 «¿Y si…?», NEW-002 (paso `play` + prácticas N1–N3), NEW-003
+«Remata tu ventaja», NEW-005 «Ruta del nivel», NEW-004 «Visión del tablero», NEW-007 «Tácticas a ciegas», MEJ-001,
+MEJ-002, MEJ-005, MEJ-010 y NEW-006 «¿Cuál no pierde?» (2026-12-20) (ver `IMPLEMENTATION_LOG.md`). **Siguiente:
+sesión I7** (MEJ-004, MEJ-006, MEJ-007, MEJ-008, MEJ-009, MEJ-011, MEJ-012). Pistas: `features/vision/GridBoard.tsx`
+es un tablero de casillas tocables reutilizable; `Board` admite `brushArrows` (flechas de cualquier pincel);
+`lib/lessonSearch.ts` y `lib/learning.ts` (`weakestTheme`, `lessonForTheme`) son reutilizables.
 
 **Etapa 1 terminada. Aprobadas** NEW-001…007, NEW-009…015, NEW-020 (con modificaciones, `FEATURE_IDEAS.md` §10
 al final) y MEJ-001…012; **rechazada** NEW-008; grupo D sin decisión (no implementar). Plan por sesiones en

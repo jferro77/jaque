@@ -1535,3 +1535,8 @@ Las mediciones de rendimiento de la app (`jaque:perf`) se quedan con las de la p
 - «Visión» en Puzzles: cuatro minijuegos de 60 s con récords y medallas, mapa de las casillas que más fallas y repaso;
   calentamiento en el plan de N1. «A ciegas» como 4.º modo de Retos (desde N3): «Ver lejos» (k = 1…3) y «Memoria»,
   con rating propio y tablero fantasma. Detalle en `docs/jaque-improvement/IMPLEMENTATION_LOG.md`. Siguiente: I6.
+
+## Mejora continua · I6: Puzzles, buscador de lecciones y ¿Cuál no pierde? (2026-12-20)
+- Puzzles: «Últimos» (50 intentos con «Repetir»), «Entrena tu tema más flojo» y temas con enlace a su lección.
+  Buscador en Lecciones. «¿Cuál no pierde?» en Tus errores (tus errores + 315 posiciones de puzzles precalculadas,
+  rachas). Detalle en `docs/jaque-improvement/IMPLEMENTATION_LOG.md`. Siguiente: I7.

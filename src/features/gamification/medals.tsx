@@ -1,21 +1,13 @@
 import type { Achievement } from '../../lib/achievements'
 import Icon from '../../ui/Icon'
-import { medalIcon, tierOf } from './medalLook'
+import { MEDAL_METAL, medalIcon, tierOf } from './medalLook'
 
-/** Bronce, plata, oro, platino y diamante según el escalón del logro. */
-const TIER = [
-  'from-[#e7a36a] to-[#9c5a2b]',
-  'from-[#eef1f6] to-[#9aa3b5]',
-  'from-[#ffe17a] to-[#d99a12]',
-  'from-[#b9f3ff] to-[#4fa8c9]',
-  'from-[#e6c8ff] to-[#8a4fe0]',
-]
 
 /** Medalla: metal según el escalón y glifo de la familia. Bloqueada, anillo de progreso y candado. */
 export function Medal({ a, at, p = 0, size = 64 }: { a: Achievement; at?: number; p?: number; size?: number }) {
   const r = 46
   const c = 2 * Math.PI * r
-  const metal = TIER[tierOf(a)] ?? TIER[0]
+  const metal = MEDAL_METAL[tierOf(a)] ?? MEDAL_METAL[0]
   return (
     <span className="relative grid shrink-0 place-items-center" style={{ width: size, height: size }}>
       {!at && (

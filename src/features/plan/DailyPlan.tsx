@@ -34,6 +34,7 @@ const TASK_LOOK: Record<TaskKind, { icon: IconName; color: string }> = {
   lessonReview: { icon: 'refresh', color: 'var(--color-calc)' },
   puzzles: { icon: 'puzzles', color: 'var(--color-tactics)' },
   lesson: { icon: 'lessons', color: 'var(--color-brand)' },
+  vision: { icon: 'eye', color: 'var(--color-calc)' },
 }
 function taskLook(task: PlanTask) {
   const pillar = task.kind === 'lesson' ? task.lessonId?.split('-')[1] : undefined

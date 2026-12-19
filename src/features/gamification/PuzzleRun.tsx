@@ -18,6 +18,8 @@ import { saveRun, useGami } from './store'
 import { t } from '../../i18n'
 
 const TACTICS = 'var(--color-tactics)'
+/** Nivel desde el que se ve «A ciegas» (NEW-007). */
+const BLIND_FROM = 3
 const RUN_ICON: Record<RunMode, IconName> = { rush3: 'bolt', rush5: 'clock', survival: 'heart', streak: 'diamond' }
 
 const fmt = (ms: number) => {
@@ -45,7 +47,7 @@ async function pickPuzzle(target: number, used: Set<string>): Promise<Puzzle | u
 }
 
 /** Contrarreloj (3/5 min), Supervivencia y Sin fallos. No cambian el rating de puzzles. */
-export default function PuzzleRun({ initialMode }: { initialMode?: RunMode }) {
+export default function PuzzleRun({ initialMode, level = 1, onBlind }: { initialMode?: RunMode; level?: number; onBlind?: () => void }) {
   const g = useGami()
   const [mode, setMode] = useState<RunMode | null>(initialMode ?? null)
   const [run, setRun] = useState<RunState | null>(null)
@@ -178,6 +180,21 @@ export default function PuzzleRun({ initialMode }: { initialMode?: RunMode }) {
               </span>
             </button>
           ))}
+          {/* NEW-007: cuarto modo, desde N3. */}
+          {level >= BLIND_FROM && onBlind && (
+            <button
+              className="relative flex animate-rise items-center gap-4 overflow-hidden rounded-[var(--radius-card)] border-2 border-gray-700 bg-gray-800 p-4 text-left shadow-[var(--shadow-card)] transition-transform active:scale-[0.99]"
+              style={{ animationDelay: '240ms' }}
+              onClick={onBlind}
+            >
+              <GlyphTile icon="eye" color="var(--color-calc)" size={52} />
+              <span className="min-w-0 flex-1">
+                <span className="block font-display text-lg font-bold">{t('A ciegas')}</span>
+                <span className="block text-sm text-gray-400">{t('Calcula sin mover las piezas. Rating propio.')}</span>
+              </span>
+              <Icon name="next" size={22} className="text-gray-400" />
+            </button>
+          )}
         </div>
       </div>
     )

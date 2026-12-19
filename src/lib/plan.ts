@@ -82,7 +82,7 @@ export interface CourseItem {
   weak?: boolean
 }
 
-export type TaskKind = 'mistakes' | 'convert' | 'openings' | 'learnLine' | 'review' | 'lessonReview' | 'lesson' | 'puzzles' | 'analyze' | 'repertoire'
+export type TaskKind = 'mistakes' | 'convert' | 'openings' | 'learnLine' | 'review' | 'lessonReview' | 'lesson' | 'puzzles' | 'analyze' | 'repertoire' | 'vision'
 
 export interface PlanTask {
   kind: TaskKind
@@ -157,6 +157,8 @@ export function dailyPlan(input: PlanInput): DailyPlan {
     tasks.push(t)
   }
 
+  // NEW-004: en N1, calentamiento de visión del tablero (un minijuego de 60 s) antes de lo demás.
+  if (input.level === 1) take({ kind: 'vision', title: t('Calentamiento: visión del tablero'), reason: t('Un minijuego de 60 s para leer el tablero.'), minutes: 1 })
   if (input.due.mistake > 0) {
     const n = Math.min(input.due.mistake, Math.max(2, Math.round(M * 0.3)))
     take({ kind: 'mistakes', title: n === 1 ? t('Repasa 1 error de tus partidas') : t('Repasa {n} errores de tus partidas', { n }), reason: t('Posiciones reales donde fallaste: lo que más rinde.'), minutes: n, count: n })
@@ -318,6 +320,7 @@ const POOL: Partial<Record<TaskKind, (e: { source: string; ref?: string }) => bo
   convert: (e) => e.source === 'mistake' && !!e.ref?.startsWith('convert:'),
   openings: (e) => e.source === 'opening',
   learnLine: (e) => e.source === 'opening',
+  vision: (e) => e.source === 'vision',
 }
 
 /** Cuánto lleva cada tarea; dos tareas del mismo tipo se reparten los eventos por orden (no cuentan dos veces). */

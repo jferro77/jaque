@@ -8,6 +8,7 @@ import type { XpEvent } from './xp'
 import type { StoredMove, TryJudge } from './variationTree'
 import { chesscomOpeningName } from './external'
 import { changeTracker } from './syncSpecs'
+import type { SquareStat } from './vision'
 
 export type { ImportedGame, MistakePuzzle, RunRecord, XpEvent }
 import { newSrsCard, Rating, reviewCard, type Grade, type SrsCard } from './srs'
@@ -104,6 +105,7 @@ export class JaqueDB extends Dexie {
   runs!: EntityTable<RunRecord, 'id'>
   achievements!: EntityTable<UnlockedAchievement, 'id'>
   variations!: EntityTable<GameVariations, 'gameId'>
+  visionStats!: EntityTable<SquareStat, 'square'>
 
   constructor(name = 'jaque') {
     super(name)
@@ -159,6 +161,8 @@ export class JaqueDB extends Dexie {
       })
     // NEW-020: variantes «¿Y si…?» de cada partida.
     this.version(6).stores({ variations: 'gameId' })
+    // NEW-004: aciertos, fallos y tiempo por casilla de «Visión del tablero» (solo en el dispositivo).
+    this.version(7).stores({ visionStats: 'square' })
   }
 }
 

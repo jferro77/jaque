@@ -11,6 +11,8 @@ export type XpSource =
   | 'rush'
   | 'streak'
   | 'placement'
+  | 'vision'
+  | 'blind'
 
 /** Evento de XP: registro de solo añadir (se sincroniza sin conflictos entre dispositivos). */
 export interface XpEvent {

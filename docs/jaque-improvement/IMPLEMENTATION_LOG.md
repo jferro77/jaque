@@ -128,3 +128,34 @@ servidor ya abierto (otra sesión tenía el 5173): 1280 px (Inicio con la ruta, 
 de prueba con mate en 2: fallo con Rxd1 → «Se escapó la victoria», reintento y mate → tarjeta `convert` y XP; Progreso)
 y 375 px (resultado superado, lista «¡Todas rematadas!», anillos de la ruta, anillo → Partidas; práctica N3-FIN-10: a8=D
 → «La pieza nueva se pierde», reintento con Tb8 y coronación). Sin errores en consola. Datos de prueba borrados.
+
+## I5 · NEW-004 Visión del tablero + NEW-007 Tácticas a ciegas (2026-12-20)
+Archivos: `lib/vision.ts` (+ test: casillas, colores, saltos de caballo por BFS, casillas atacadas en tablero vacío,
+medallas, estadística por casilla y pesos de repaso), `lib/blind.ts` (+ test: «Ver lejos», profundidad, rating,
+preguntas de Memoria), `features/vision/` (`GridBoard.tsx` tablero de casillas tocables sin chessground con piezas,
+fantasmas y marcas; `VisionPage.tsx`; `BlindPage.tsx`; `store.ts`), `lib/db.ts` (versión 7: tabla `visionStats`,
+solo en el dispositivo), `lib/xp.ts` (fuentes `vision` y `blind`), `lib/plan.ts` (tarea `vision`, + test),
+`plan/DailyPlan.tsx`, `lib/route.ts` (`?v=vision`, `?v=blind`), `App.tsx` (pestaña «Visión» en Puzzles),
+`gamification/PuzzleRun.tsx` (4.º modo «A ciegas» desde N3), `gamification/medalLook.ts` (`MEDAL_METAL` compartido),
+`index.css` (`.piece-icon`), `i18n/en/vision.ts`.
+
+Decisiones:
+- NEW-004: cuatro juegos de 60 s. Encuentra la casilla (tablero sin coordenadas), ¿de qué color es? (dos botones con
+  los colores del tablero; fallo −1), ruta del caballo (de 2 a 4 saltos; punto si llegas en el mínimo) y ¿qué ataca?
+  (pieza sola; un punto por casilla, fallo −1). Medallas bronce/plata/oro por récord (`MEDAL_AT`); récords en
+  `settings` (`vision:best`, se sincronizan). Estadística por casilla (aciertos, fallos, tiempo) en las dos primeras;
+  «Tus casillas difíciles» con mapa de calor y repaso de «Encuentra la casilla» ponderado por fallos y lentitud.
+  Botón para girar el tablero. XP `vision` (mín. 1 por partida) → cuenta para la tarea «Calentamiento» del plan,
+  que sale primera solo en N1 (1 min). No se añadieron logros a `achievements.ts`: las medallas viven en la pantalla.
+- NEW-007: «Ver lejos» muestra la posición inicial del puzzle; la jugada del rival y las forzadas van en texto
+  (2k−1 medias jugadas) y se juega la k-ésima tuya tocando origen y destino (o escribiéndola). Jugada ilegal en la
+  posición imaginada: aviso sin penalizar. k = 1…3: sube con 2 aciertos seguidos, baja con un fallo; solo puzzles
+  con solución larga (`fitsDepth`); se busca rating − 150·(k−1) y la dificultad Glicko es rating + 150·(k−1).
+  Fantasma opcional: piezas que se van, translúcidas; las que llegan, al 50 % con borde. «Memoria»: posición 5 s
+  (o «Ya lo tengo»), luego 3 preguntas (¿dónde está…? con piezas únicas; ¿qué hay en…? con 4 opciones); el número
+  de piezas crece con el rating; cuenta como acierto si aciertas las 3. Rating propio Glicko-2 (`blind:progress` en
+  `settings`), 6 XP `blind` por acierto. La tarjeta «A ciegas» de Retos solo se ve con nivel ≥ 3.
+
+Pruebas: `npm test` (400), `npm run lint` y `npm run build` pasan. Vista previa a 375 px (los cuatro juegos, fin de
+partida con récord, mapa de calor y repaso; Ver lejos con fantasma y respuesta escrita; Memoria) y a 1024 px (Retos
+con la tarjeta en N3 y sin ella en N1, A ciegas, ruta del caballo, tarea del plan en Inicio → Visión).

@@ -48,6 +48,8 @@ const LessonReview = lazy(() => import('./features/lessons/LessonReview'))
 const PracticeRunner = lazy(() => import('./features/lessons/PracticeRunner'))
 const PuzzleRun = lazy(() => import('./features/gamification/PuzzleRun'))
 const Onboarding = lazy(() => import('./features/onboarding/Onboarding'))
+const VisionPage = lazy(() => import('./features/vision/VisionPage'))
+const BlindPage = lazy(() => import('./features/vision/BlindPage'))
 const PrivacyPage = lazy(() => import('./features/account/PrivacyPage'))
 
 const TABS: { name: View['name']; label: string; icon: IconName; primary?: boolean; hint: string }[] = [
@@ -80,7 +82,7 @@ const OWN_TITLE: Partial<Record<View['name'], string>> = {
 }
 
 function tabOf(v: View['name']): View['name'] {
-  if (v === 'daily' || v === 'run') return 'puzzles'
+  if (v === 'daily' || v === 'run' || v === 'vision' || v === 'blind') return 'puzzles'
   if (v === 'mistakes' || v === 'play' || v === 'convert') return 'review'
   if (v === 'repertoire') return 'home'
   if (v === 'lessonReview') return 'lessons'
@@ -120,10 +122,11 @@ function initialView(): View {
 
 const routeIdx = () => (isRouteState(history.state) ? history.state.idx : 0)
 
-const PUZZLE_MODES: TabItem<'puzzles' | 'daily' | 'run'>[] = [
+const PUZZLE_MODES: TabItem<'puzzles' | 'daily' | 'run' | 'vision'>[] = [
   { id: 'puzzles', label: t('Entrenar'), icon: 'swords' },
   { id: 'daily', label: t('Del día'), icon: 'calendar' },
   { id: 'run', label: t('Retos'), icon: 'bolt' },
+  { id: 'vision', label: t('Visión'), icon: 'eye' },
 ]
 
 function SyncStatus() {
@@ -207,7 +210,7 @@ export default function App() {
     window.addEventListener(GO_EVENT, on)
     return () => window.removeEventListener(GO_EVENT, on)
   }, [])
-  const puzzleArea = view.name === 'puzzles' || view.name === 'daily' || view.name === 'run'
+  const puzzleArea = view.name === 'puzzles' || view.name === 'daily' || view.name === 'run' || view.name === 'vision' || view.name === 'blind'
   const current = tabOf(view.name)
   const currentTab = TABS.find((tab) => tab.name === current)
   const ownTitle = OWN_TITLE[view.name]
@@ -264,6 +267,8 @@ export default function App() {
         return go({ name: 'review' })
       case 'repertoire':
         return go({ name: 'repertoire' })
+      case 'vision':
+        return go({ name: 'vision' })
     }
   }
 
@@ -402,7 +407,7 @@ export default function App() {
           <div className="mb-4">
             <IconTabs
               items={PUZZLE_MODES}
-              active={view.name as 'puzzles' | 'daily' | 'run'}
+              active={view.name === 'blind' ? 'run' : (view.name as 'puzzles' | 'daily' | 'run' | 'vision')}
               onPick={(name) => go({ name })}
               color="var(--color-tactics)"
               label={t('Modos de puzzles')}
@@ -411,7 +416,9 @@ export default function App() {
         )}
         {view.name === 'daily' && <DailyPuzzle />}
         {view.name === 'lessonReview' && <LessonReview onExit={() => go({ name: 'home' })} onLesson={openLesson} />}
-        {view.name === 'run' && <PuzzleRun key={view.mode ?? ''} initialMode={view.mode} />}
+        {view.name === 'run' && <PuzzleRun key={view.mode ?? ''} initialMode={view.mode} level={level} onBlind={() => go({ name: 'blind' })} />}
+        {view.name === 'vision' && <VisionPage />}
+        {view.name === 'blind' && <BlindPage onBack={() => go({ name: 'run' })} />}
         {view.name === 'progress' && <ProgressPage onAchievements={() => go({ name: 'achievements' })} pathNav={pathNav} />}
         {view.name === 'achievements' && <AchievementsPage />}
         {view.name === 'puzzles' && (

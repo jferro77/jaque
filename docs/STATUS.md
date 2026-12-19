@@ -1530,3 +1530,8 @@ Las mediciones de rendimiento de la app (`jaque:perf`) se quedan con las de la p
 - 10 prácticas `play` nuevas en las lecciones FIN de N3 (NEW-002 completa). «Remata tu ventaja»: posiciones de tus
   partidas no ganadas en las que ibas ≥ +3, para jugarlas hasta ganar (FSRS, Informe y plan diario). «Ruta del nivel»:
   anillos de requisitos en Inicio y Progreso. Detalle en `docs/jaque-improvement/IMPLEMENTATION_LOG.md`. Siguiente: I5.
+
+## Mejora continua · I5: Visión del tablero y Tácticas a ciegas (2026-12-20)
+- «Visión» en Puzzles: cuatro minijuegos de 60 s con récords y medallas, mapa de las casillas que más fallas y repaso;
+  calentamiento en el plan de N1. «A ciegas» como 4.º modo de Retos (desde N3): «Ver lejos» (k = 1…3) y «Memoria»,
+  con rating propio y tablero fantasma. Detalle en `docs/jaque-improvement/IMPLEMENTATION_LOG.md`. Siguiente: I6.

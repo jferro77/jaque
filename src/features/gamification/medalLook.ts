@@ -26,3 +26,12 @@ export const FAMILY_LOOK: Record<string, { icon: IconName; color: string }> = {
 }
 
 export const medalIcon = (a: Achievement): IconName => (a.id.startsWith('freeze') ? 'snow' : (FAMILY_LOOK[familyOf(a)]?.icon ?? 'trophy'))
+
+/** Bronce, plata, oro, platino y diamante según el escalón del logro. */
+export const MEDAL_METAL = [
+  'from-[#e7a36a] to-[#9c5a2b]',
+  'from-[#eef1f6] to-[#9aa3b5]',
+  'from-[#ffe17a] to-[#d99a12]',
+  'from-[#b9f3ff] to-[#4fa8c9]',
+  'from-[#e6c8ff] to-[#8a4fe0]',
+]

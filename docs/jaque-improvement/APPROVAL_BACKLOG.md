@@ -9,10 +9,10 @@ Implementada · Verificada. **Solo el usuario cambia una propuesta a «Aprobada�
 | NEW-001 | Jugar contra el entrenador | A | Media | Muy alto | Implementada | 2026-12-15 | I1 (2026-12-15) |
 | NEW-002 | Prácticas jugables (finales y posiciones clave) | A | Media | Alto | Implementada | 2026-12-15 | I3 (2026-12-15): paso `play`, validador, «Prácticas» y N1–N2; I4 (2026-12-15): prácticas N3 |
 | NEW-003 | Remata tu ventaja | A | Baja-Media | Alto | Implementada | 2026-12-15 | I4 (2026-12-15) |
-| NEW-004 | Visión del tablero | A | Baja | Medio-Alto | Aprobada | 2026-12-15 | |
+| NEW-004 | Visión del tablero | A | Baja | Medio-Alto | Implementada | 2026-12-15 | I5 (2026-12-20) |
 | NEW-005 | Ruta del nivel con requisitos | A | Baja | Alto | Implementada | 2026-12-15 | I4 (2026-12-15) |
 | NEW-006 | ¿Cuál no pierde? | B | Baja-Media | Medio | Aprobada | 2026-12-15 | «aprobamos todas menos new 8» |
-| NEW-007 | Tácticas a ciegas | B | Baja-Media | Medio | Aprobada | 2026-12-15 | Con el diseño ampliado (FEATURE_IDEAS §10); desde N3 |
+| NEW-007 | Tácticas a ciegas | B | Baja-Media | Medio | Implementada | 2026-12-15 | Con el diseño ampliado (FEATURE_IDEAS §10); desde N3. I5 (2026-12-20) |
 | NEW-008 | Ciclos de puzzles | B | Baja | Bajo-Medio | Rechazada | 2026-12-15 | «porque choca» con el repaso FSRS |
 | NEW-009 | Huecos del repertorio | B | Media | Medio | Aprobada | 2026-12-15 | «aprobamos todas menos new 8» |
 | NEW-010 | Adivina la jugada del maestro | B | Media | Medio | Aprobada | 2026-12-15 | «aprobamos todas menos new 8» |

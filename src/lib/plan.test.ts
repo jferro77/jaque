@@ -19,6 +19,15 @@ const base = (over: Partial<PlanInput> = {}): PlanInput => ({
   ...over,
 })
 
+describe('calentamiento de visión (NEW-004)', () => {
+  it('solo en N1, primero y de 1 minuto', () => {
+    const n1 = dailyPlan(base({ level: 1 }))
+    expect(n1.tasks[0]).toMatchObject({ kind: 'vision', minutes: 1 })
+    expect(dailyPlan(base({ level: 2 })).tasks.some((t) => t.kind === 'vision')).toBe(false)
+    expect(planProgress([n1.tasks[0]], { events: [{ source: 'vision' }], done: new Set(), hasRepertoire: false, reviewedGames: 0 })[0].complete).toBe(true)
+  })
+})
+
 describe('curso adaptado', () => {
   it('sin debilidades respeta el orden de cada pilar', () => {
     const c = courseOrder(base())

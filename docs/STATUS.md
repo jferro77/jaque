@@ -1591,3 +1591,12 @@ en Android real. Detalle en `docs/jaque-improvement/MODIFIED_SCOPE_AUDIT.md`.
 - Causas localizadas en `src/lib/review.ts`: `hangingValue` cuenta atacantes clavados (brillantes falsos);
   «Inevitable» = mate en contra en vez de «una sola jugada legal»; detección de sacrificio demasiado estrecha.
 - Siguiente: Fase 1 (investigación a fondo de Chess.com y demás apps).
+
+## Diversión y motivación — Fase 0: planificación ✅ (2026-12-20)
+- Plan en `docs/plan-diversion.md` (fases 1–9: investigación de incentivos, dirección visual a elegir, sistema de
+  diseño y «jugosidad», mapa de lecciones con cofres y jefes, pantalla de recompensa y combos, repaso que engancha,
+  niveles y desbloqueables, resto de pantallas, auditoría en móvil).
+- Diagnóstico: las mecánicas ya existen (XP, racha, logros, retos); fallan la paleta apagada, las listas de texto,
+  la falta de un camino visible, de un momento de recompensa al terminar y de sonido, y un repaso sin gancho.
+- El icono queda fuera: lo aportará el usuario.
+- Siguiente: Fase 1 (investigación de incentivos con deep-research).

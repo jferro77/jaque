@@ -1556,3 +1556,8 @@ Las mediciones de rendimiento de la app (`jaque:perf`) se quedan con las de la p
 - Aperturas enseña lo que te juegan y no tienes (contado al analizar partidas, tabla `repReplies` en la copia de
   seguridad) con «Añadir respuesta» (mejor jugada del motor + nombre del libro), anillo de cobertura por repertorio y
   tope de crecimiento por nivel. Detalle en `docs/jaque-improvement/IMPLEMENTATION_LOG.md`. Siguiente: I9.
+
+## Mejora continua · I9: Glosario enlazado y Voz del entrenador (2026-12-20)
+- 96 términos (`content/glossary.json`, validados) marcados en las lecciones con hoja inferior y buscador en
+  Lecciones; altavoz del entrenador y anuncio opcional de jugadas con la voz del sistema (no hay en la WebView de
+  Android). Detalle en `docs/jaque-improvement/IMPLEMENTATION_LOG.md`. Siguiente: I10.

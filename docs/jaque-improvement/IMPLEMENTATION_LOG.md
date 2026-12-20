@@ -246,3 +246,30 @@ confirmación y U, Inicio).
 Pruebas: `npm test` (433), `npm run lint` y `npm run build` pasan. Vista previa con partidas sembradas: lista de
 huecos, cobertura, añadir respuesta (motor → 2…Cf6 «Variante Alapin», elegir otra y volver a la del motor), Aprender
 la línea nueva y tope de nivel, a 375 px y en escritorio.
+
+
+## I9 · NEW-011 Glosario enlazado + NEW-012 Voz del entrenador (2026-12-20)
+- NEW-011: `src/content/glossary.json` con 96 términos originales (definición de una línea, 31 con mini-tablero, id
+  de la lección que lo enseña) y su traducción en `src/i18n/en/glossary.ts`. `lib/glossary.ts` (+tests): marcado
+  (formas más largas primero, sin partir palabras), búsqueda sin tildes y `glossaryErrors`. `validate:content` valida
+  el glosario: ids y formas únicos, lecciones existentes, traducción completa y FEN legal (chess.js).
+- Marcado: `features/glossary/Glossary.tsx`. `GlossaryScope` envuelve cada paso de lección (se reinicia al cambiar de
+  paso) y `GlossText` marca solo la primera aparición de cada término en la pantalla: en `CoachText` (también en las
+  palabras en MAYÚSCULAS), `Feedback`, notas de demo, pistas y éxito de las prácticas. Subrayado de puntos violeta
+  (`.gloss-term`); al tocarlo, hoja inferior con mini-tablero, definición, altavoz y «Lo aprendes en» (abre la lección;
+  «Estás en esta lección» si es la actual). No se marca en las opciones de los quiz (son botones).
+- Lecciones: botón de libro junto al buscador (lista de todo el glosario, que filtra el mismo buscador); al buscar,
+  hasta 4 términos encima de las lecciones.
+- NEW-012: `ui/speech.ts` (Web Speech API, voz local del idioma de la interfaz, `voiceschanged`) y `ui/SpeakButton.tsx`
+  (se oculta sin voz del idioma). Altavoz bajo el entrenador en `CoachText` (lee los bocadillos visibles) y en
+  `CoachSays` (lee el bocadillo), y en la hoja del glosario. `lib/speech.ts` (+tests) lee «Cxe5» como «caballo
+  captura en e5» y quita emojis. Ajuste «Anunciar las jugadas en voz alta» en Cuenta → Apariencia (solo con voz):
+  `Board` dice cada jugada nueva con `spokenMove`.
+- Android: la WebView de Android (Chromium) no implementa `speechSynthesis`, así que en el APK el altavoz y el ajuste
+  no aparecen (no se ha visto en el dispositivo). Tenerlo exigiría un plugin nativo de TTS
+  (p. ej. `@capacitor-community/text-to-speech`); no se ha añadido.
+
+Pruebas: `npm test` (442), `npm run lint`, `npm run build` y `validate:content` pasan (N2-EST-03, sin tocar, falló a profundidad 14 por 10 cp y pasa con `--depth=18`). Vista previa en escritorio
+(marcado en «La clavada», hoja, altavoz con voces es-ES de Windows, ajuste y anuncio de la jugada del rival en
+Puzzles) y a 375 px (lista y búsqueda del glosario, hoja inferior, «Lo aprendes en» desde Lecciones y desde otra
+lección, inglés: «Passed pawn» marcado y altavoz oculto al no haber voz inglesa).

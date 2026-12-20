@@ -1,4 +1,5 @@
-import type { ReactNode } from 'react'
+import { useRef, type ReactNode } from 'react'
+import SpeakButton from './SpeakButton'
 import Icon, { type IconName } from './Icon'
 import Coach from './Coach'
 import type { CoachMood } from './coachPrefs'
@@ -78,11 +79,16 @@ export function CoachSays({
   children?: ReactNode
   size?: number
 }) {
+  const bubble = useRef<HTMLDivElement>(null)
   const ring = tone === 'ok' ? 'border-ok bg-ok-soft' : tone === 'bad' ? 'border-coral bg-coral-soft' : tone === 'brand' ? 'border-brand bg-brand-soft' : 'border-gray-700 bg-gray-800'
   return (
     <div className="flex items-start gap-3" role="status">
-      <Coach mood={mood} size={size} key={mood} className="animate-pop" />
-      <div className={`min-w-0 flex-1 animate-rise rounded-[18px] rounded-tl-[6px] border-2 px-4 py-3 shadow-[var(--shadow-card)] ${ring}`}>
+      <div className="flex shrink-0 flex-col items-center gap-2">
+        <Coach mood={mood} size={size} key={mood} className="animate-pop" />
+        {/* NEW-012: el entrenador lee el bocadillo (se oculta si no hay voz del idioma). */}
+        <SpeakButton text={() => bubble.current?.innerText ?? ''} size={32} />
+      </div>
+      <div ref={bubble} className={`min-w-0 flex-1 animate-rise rounded-[18px] rounded-tl-[6px] border-2 px-4 py-3 shadow-[var(--shadow-card)] ${ring}`}>
         {title && <p className="font-display text-lg font-bold leading-snug text-gray-50">{title}</p>}
         {children && <div className={`${title ? 'mt-1 ' : ''}space-y-2 text-[15px] text-gray-200`}>{children}</div>}
       </div>

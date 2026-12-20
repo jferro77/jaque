@@ -521,6 +521,7 @@ export default function App() {
           ) : view.lessonId ? (
             <LessonViewer
               lessonId={view.lessonId}
+              onLesson={(lessonId) => go({ name: 'lessons', lessonId })}
               onExit={() => setView({ name: 'lessons' })}
               onPractice={(theme) => setView({ name: 'puzzles', theme })}
               onTask={onTask}

@@ -6,6 +6,7 @@ import type { DrawShape } from 'chessground/draw'
 import type { Key } from 'chessground/types'
 import { describeBoard, isPromotion, legalDests, parseMoveInput, sanOf, spokenMove, turnColor, type Color } from '../../lib/chess'
 import { moveSound } from '../../ui/sound'
+import { getSpeakMoves, speak } from '../../ui/speech'
 import Icon from '../../ui/Icon'
 import { useHotkeys } from '../../ui/hotkeys'
 import { t } from '../../i18n'
@@ -149,6 +150,8 @@ export default function Board(props: BoardProps) {
     moveSound(pieces(propFen) < pieces(before))
     const san = sanOf(before, propLast)
     if (san) setLastSan({ uci: propLast, san })
+    // NEW-012: con «Anunciar las jugadas» la voz dice cada jugada («caballo captura en e5»).
+    if (san && getSpeakMoves()) speak(spokenMove(san))
     const mine = ownMove.current === propLast
     ownMove.current = null
     const chess = new Chess(propFen)

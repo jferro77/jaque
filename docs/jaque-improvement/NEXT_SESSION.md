@@ -1,9 +1,11 @@
 # Siguiente sesión
 
 ## Etapa «Mejora continua» — estado (2026-12-20)
-**I1–I8 y A1 hechas** (I8: NEW-009 «Huecos del repertorio», «Implementada»; I1–I7 «Verificada» por A1).
-**Siguiente: sesión I9**, NEW-011 Glosario enlazado + NEW-012 Voz del entrenador (fichas en `FEATURE_IDEAS.md`).
-Después, I10–I13 y la auditoría A2. Huecos del repertorio: `lib/deviations.ts` y tabla `repReplies` (I13 puede
+**I1–I9 y A1 hechas** (I8–I9: NEW-009, NEW-011 y NEW-012 «Implementada»; I1–I7 «Verificada» por A1).
+**Siguiente: sesión I10**, NEW-010 Adivina la jugada del maestro (ficha en `FEATURE_IDEAS.md`).
+Después, I11–I13 y la auditoría A2. Glosario: `content/glossary.json` + `i18n/en/glossary.ts` (validados por
+`validate:content`), `GlossText`/`GlossaryScope` en `features/glossary/`. Voz: `ui/speech.ts` y `ui/SpeakButton.tsx`
+(ya en `CoachSays` y `CoachText`). Huecos del repertorio: `lib/deviations.ts` y tabla `repReplies` (I13 puede
 usarlos). Pistas: `ui/hotkeys.ts` (`useHotkeys`) y `ui/ShortcutsHelp.tsx` para atajos nuevos; `Board` admite
 `confirm`; `dueCards` ya aplica el tope de repasos (MEJ-006); `lib/share.ts` (`toPgn`). Al añadir una vista nueva,
 añadirla a `e2e/views.spec.ts`; al añadir datos en `public/data/` que deban ir sin conexión, a `account/offline.ts`;

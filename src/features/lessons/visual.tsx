@@ -1,8 +1,10 @@
-import { Fragment, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import Icon from '../../ui/Icon'
 import Coach from '../../ui/Coach'
 import { chunkText, PILLAR_LOOK, pillarSoft } from './look'
 import { t } from '../../i18n'
+import SpeakButton from '../../ui/SpeakButton'
+import { GlossText } from '../glossary/Glossary'
 
 export function PillarTile({ pillar, size = 48 }: { pillar: string; size?: number }) {
   const look = PILLAR_LOOK[pillar] ?? PILLAR_LOOK.TAC
@@ -17,7 +19,10 @@ export function PillarTile({ pillar, size = 48 }: { pillar: string; size?: numbe
   )
 }
 
-/** Resalta las palabras en MAYÚSCULAS (énfasis del autor) y las jugadas tipo «Cf3», «e4». */
+/**
+ * Resalta las palabras en MAYÚSCULAS (énfasis del autor) y marca los términos del glosario (NEW-011: solo la primera
+ * vez en la pantalla).
+ */
 function Rich({ text }: { text: string }) {
   const parts = text.split(/(\b[A-ZÁÉÍÓÚÑ]{3,}(?:\s+[A-ZÁÉÍÓÚÑ]{2,})*\b)/)
   return (
@@ -25,10 +30,10 @@ function Rich({ text }: { text: string }) {
       {parts.map((p, i) =>
         i % 2 ? (
           <mark key={i} className="rounded bg-[#ffd25c]/25 px-1 font-bold text-gray-50">
-            {p.charAt(0) + p.slice(1).toLowerCase()}
+            <GlossText text={p.charAt(0) + p.slice(1).toLowerCase()} />
           </mark>
         ) : (
-          <Fragment key={i}>{p}</Fragment>
+          <GlossText key={i} text={p} />
         ),
       )}
     </>
@@ -49,7 +54,10 @@ export function CoachText({ text, onAllShown, tone = 'normal' }: { text: string;
   }, [all])
   return (
     <div className="flex items-start gap-3">
-      <Coach size={52} mood={tone === 'question' ? 'piensa' : 'explica'} />
+      <div className="flex shrink-0 flex-col items-center gap-2">
+        <Coach size={52} mood={tone === 'question' ? 'piensa' : 'explica'} />
+        <SpeakButton text={() => chunks.slice(0, n).join(' ')} />
+      </div>
       <div className="min-w-0 flex-1 space-y-2">
         {chunks.slice(0, n).map((c, i) => (
           <p
@@ -84,7 +92,9 @@ export function Feedback({ ok, text }: { ok: boolean; text: string }) {
       <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-full ${ok ? 'bg-ok' : 'bg-coral'} text-gray-900`}>
         <Icon name={ok ? 'check' : 'close'} size={18} />
       </span>
-      <span className="pt-1 text-gray-100">{text}</span>
+      <span className="pt-1 text-gray-100">
+        <GlossText text={text} />
+      </span>
     </div>
   )
 }

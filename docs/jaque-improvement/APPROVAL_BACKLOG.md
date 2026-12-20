@@ -16,8 +16,8 @@ Implementada · Verificada. **Solo el usuario cambia una propuesta a «Aprobada�
 | NEW-008 | Ciclos de puzzles | B | Baja | Bajo-Medio | Rechazada | 2026-12-15 | «porque choca» con el repaso FSRS |
 | NEW-009 | Huecos del repertorio | B | Media | Medio | Implementada | 2026-12-15 | «aprobamos todas menos new 8». I8 (2026-12-20) |
 | NEW-010 | Adivina la jugada del maestro | B | Media | Medio | Aprobada | 2026-12-15 | «aprobamos todas menos new 8» |
-| NEW-011 | Glosario enlazado | B | Baja-Media | Medio | Aprobada | 2026-12-15 | «aprobamos todas menos new 8» |
-| NEW-012 | Voz del entrenador | C | Baja-Media | Bajo-Medio | Aprobada | 2026-12-15 | «aprobamos todas menos new 8» |
+| NEW-011 | Glosario enlazado | B | Baja-Media | Medio | Implementada | 2026-12-15 | «aprobamos todas menos new 8». I9 (2026-12-20) |
+| NEW-012 | Voz del entrenador | C | Baja-Media | Bajo-Medio | Implementada | 2026-12-15 | «aprobamos todas menos new 8». I9 (2026-12-20) |
 | NEW-013 | Retos semanales temáticos | C | Baja-Media | Incierto | Aprobada | 2026-12-15 | Con el diseño ampliado (misiones dentro del plan, FEATURE_IDEAS §10) |
 | NEW-014 | Rival «humano» con red neuronal | C | Alta | Alto si funciona | Aprobada | 2026-12-15 | «aprobamos todas menos new 8» |
 | NEW-015 | Estadísticas de apertura precalculadas | C | Alta | Medio | Aprobada | 2026-12-15 | «aprobamos todas menos new 8» |

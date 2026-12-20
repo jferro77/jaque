@@ -13,6 +13,7 @@ import { gameStatus, isValidFen, turnColor, type Color } from '../../lib/chess'
 import type { Lesson, LessonStep } from '../../content/schema'
 import { PillarTile } from './visual'
 import StepView from './steps/StepView'
+import { GlossaryScope } from '../glossary/Glossary'
 import { PILLAR_NAMES } from './look'
 import type { PlanTask } from '../../lib/plan'
 import { nextPlanTask } from '../plan/todayPlan'
@@ -26,6 +27,8 @@ interface ViewerProps {
   onTask?: (t: PlanTask) => void
   /** MEJ-003: juega la posición del paso contra el rival de tu nivel. */
   onPlay?: (fen: string, color: Color) => void
+  /** NEW-011: abre otra lección desde la hoja de un término del glosario. */
+  onLesson?: (id: string) => void
 }
 
 /** Carga la lección (cada una es un fichero aparte) y la muestra. */
@@ -67,7 +70,7 @@ export default function LessonViewer({ lessonId, ...props }: ViewerProps & { les
   return <LessonPlayer key={lessonId} lesson={state.lesson} {...props} />
 }
 
-function LessonPlayer({ lesson, onExit, onPractice, onTask, onPlay }: ViewerProps & { lesson: Lesson }) {
+function LessonPlayer({ lesson, onExit, onPractice, onTask, onPlay, onLesson }: ViewerProps & { lesson: Lesson }) {
   const [i, setI] = useState(0)
   const [started, setStarted] = useState(false)
   const [stepDone, setStepDone] = useState(false)
@@ -283,36 +286,37 @@ function LessonPlayer({ lesson, onExit, onPractice, onTask, onPlay }: ViewerProp
           </div>
         </div>
       ) : (
-        <StepView
-          key={`${queue ? 'r' : 'n'}${cur}`}
-          step={step}
-          onDone={() => setStepDone(true)}
-          onResult={onResult}
-          footer={
-            <div className="flex gap-2 pt-1">
-              <button className="btn min-h-12 px-4" disabled={pos === 0} onClick={() => (queue ? setQi(qi - 1) : setI(i - 1), setStepDone(false))} aria-label={t('Paso anterior')}>
-                <Icon name="back" size={18} />
-              </button>
-              {onPlay && stepDone && step?.type !== 'play' && playable(step) && (
-                <button
-                  className="btn min-h-12 px-4"
-                  onClick={() => onPlay(step.fen!, step.orientation ?? turnColor(new Chess(step.fen!)))}
-                  aria-label={t('Juega esta posición')}
-                  title={t('Juega esta posición')}
-                >
-                  <Icon name="play" size={18} />
+        <GlossaryScope key={`${queue ? 'r' : 'n'}${cur}`} onLesson={onLesson} currentLesson={lesson.id}>
+          <StepView
+            step={step}
+            onDone={() => setStepDone(true)}
+            onResult={onResult}
+            footer={
+              <div className="flex gap-2 pt-1">
+                <button className="btn min-h-12 px-4" disabled={pos === 0} onClick={() => (queue ? setQi(qi - 1) : setI(i - 1), setStepDone(false))} aria-label={t('Paso anterior')}>
+                  <Icon name="back" size={18} />
                 </button>
-              )}
-              <button
-                className={`btn btn-primary min-h-12 flex-1 rounded-full text-base ${stepDone ? 'animate-pop' : ''}`}
-                disabled={!stepDone}
-                onClick={() => (queue ? setQi(qi + 1) : setI(i + 1), setStepDone(false))}
-              >
-                {pos === total - 1 ? t('Terminar') : t('Continuar')}
-              </button>
-            </div>
-          }
-        />
+                {onPlay && stepDone && step?.type !== 'play' && playable(step) && (
+                  <button
+                    className="btn min-h-12 px-4"
+                    onClick={() => onPlay(step.fen!, step.orientation ?? turnColor(new Chess(step.fen!)))}
+                    aria-label={t('Juega esta posición')}
+                    title={t('Juega esta posición')}
+                  >
+                    <Icon name="play" size={18} />
+                  </button>
+                )}
+                <button
+                  className={`btn btn-primary min-h-12 flex-1 rounded-full text-base ${stepDone ? 'animate-pop' : ''}`}
+                  disabled={!stepDone}
+                  onClick={() => (queue ? setQi(qi + 1) : setI(i + 1), setStepDone(false))}
+                >
+                  {pos === total - 1 ? t('Terminar') : t('Continuar')}
+                </button>
+              </div>
+            }
+          />
+        </GlossaryScope>
       )}
     </div>
   )

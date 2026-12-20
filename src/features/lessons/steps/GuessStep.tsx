@@ -4,6 +4,7 @@ import Board from '../../board/Board'
 import { moveToUci, sanLineToUci, type Color } from '../../../lib/chess'
 import WhyWrong, { type WrongMove } from '../../engine/WhyWrong'
 import type { GuessStep } from '../../../content/schema'
+import { GlossText } from '../../glossary/Glossary'
 import { CoachText, Feedback } from '../visual'
 import { buzz } from '../../../lib/haptics'
 import Layout from './Layout'
@@ -132,7 +133,7 @@ export default function Guess({
       {!solved && step.hint && (
         <div>
           {hint ? (
-            <p className="animate-rise rounded-[16px] bg-[#ffd25c]/15 p-3 text-gray-100">💡 {step.hint}</p>
+            <p className="animate-rise rounded-[16px] bg-[#ffd25c]/15 p-3 text-gray-100">💡 <GlossText text={step.hint} /></p>
           ) : (
             <button className="btn btn-ghost" onClick={() => setHint(true)}>
               💡 {t('Pista')}

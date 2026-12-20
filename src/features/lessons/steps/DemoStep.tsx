@@ -5,6 +5,7 @@ import { moveToUci } from '../../../lib/chess'
 import { localSan } from '../../../lib/openings'
 import Icon from '../../../ui/Icon'
 import type { DemoStep } from '../../../content/schema'
+import { GlossText } from '../../glossary/Glossary'
 import { CoachText } from '../visual'
 import Layout from './Layout'
 import { t } from '../../../i18n'
@@ -45,7 +46,7 @@ export default function Demo({ step, onDone, footer }: { step: DemoStep; onDone:
           .map((p, k) => (k % 2 === 0 ? `${k / 2 + 1}. ` : '') + localSan(p.san))
           .join(' ') || '—'}
       </p>
-      {note && <p key={n} className="animate-rise rounded-[16px] border-l-4 border-[#ffd25c] bg-gray-800 p-3 text-gray-100">💡 {note}</p>}
+      {note && <p key={n} className="animate-rise rounded-[16px] border-l-4 border-[#ffd25c] bg-gray-800 p-3 text-gray-100">💡 <GlossText text={note} /></p>}
       <div className="flex gap-2">
         <button className="btn min-h-11" disabled={n === 0} onClick={() => setN(n - 1)} aria-label={t('Jugada anterior')}>
           <Icon name="back" size={18} />

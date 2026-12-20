@@ -10,6 +10,8 @@ import { box } from './styles'
 import { getLang, LANGS, t } from '../../../i18n'
 import { setLang } from '../../../i18n/prefs'
 import { SectionHead } from '../../../ui/kit'
+import { setSpeakMoves, speak, useSpeakMoves, useVoiceAvailable } from '../../../ui/speech'
+import { spokenMove } from '../../../lib/chess'
 
 const THEMES: { id: ThemePref; label: string; icon: IconName }[] = [
   { id: 'system', label: t('Como el sistema'), icon: 'contrast' },
@@ -31,6 +33,8 @@ export default function AppearanceSection() {
   const [board, setBoard] = useState(getBoardTheme)
   const [sound, setSound] = useState(soundEnabled)
   const coach = useCoach()
+  const voice = useVoiceAvailable()
+  const speakMoves = useSpeakMoves()
   return (
     <section className={box}>
       <SectionHead icon="contrast" color="var(--color-calc)">{t('Apariencia')}</SectionHead>
@@ -99,6 +103,21 @@ export default function AppearanceSection() {
         />
         {t('Sonido de las jugadas')}
       </label>
+      {voice && (
+        <label className="flex items-center gap-2 font-semibold">
+          <input
+            type="checkbox"
+            className="h-5 w-5 accent-[var(--color-brand)]"
+            checked={speakMoves}
+            onChange={(e) => {
+              setSpeakMoves(e.target.checked)
+              if (e.target.checked) speak(spokenMove('Nxe5'))
+            }}
+          />
+          <Icon name="speaker" size={18} className="text-gray-400" />
+          {t('Anunciar las jugadas en voz alta')}
+        </label>
+      )}
       <button
         className="block text-left text-sm font-semibold text-brand underline-offset-4 hover:underline"
         onClick={() => {

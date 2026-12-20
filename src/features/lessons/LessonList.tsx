@@ -14,6 +14,7 @@ import { PRACTICES, usePracticeStatus } from './practices'
 import { searchLessons } from '../../lib/lessonSearch'
 import { themeName } from '../../lib/puzzles'
 import { t } from '../../i18n'
+import { GlossaryList } from '../glossary/Glossary'
 
 type LessonTab = 'course' | 'practices'
 
@@ -62,6 +63,7 @@ function CourseList({ onOpen, level, tabs }: { onOpen: (id: string) => void; lev
   const [lv, setLv] = useState(level)
   const [pillar, setPillar] = useState<string | null>(null)
   const [query, setQuery] = useState('')
+  const [gloss, setGloss] = useState(false)
   useEffect(() => {
     db.lessons.toArray().then((ls) => setDone(new Set(ls.filter((l) => l.completedAt).map((l) => l.lessonId))))
   }, [])
@@ -110,9 +112,27 @@ function CourseList({ onOpen, level, tabs }: { onOpen: (id: string) => void; lev
         </div>
       </div>
       {tabs}
-      <SearchBox value={query} onChange={setQuery} />
-      {query.trim() ? (
-        <SearchResults query={query} done={done} onOpen={onOpen} />
+      <div className="flex items-center gap-2">
+        <div className="min-w-0 flex-1">
+          <SearchBox value={query} onChange={setQuery} placeholder={gloss ? t('Buscar en el glosario') : undefined} />
+        </div>
+        <button
+          className={`grid h-12 w-12 shrink-0 place-items-center rounded-full shadow-[var(--shadow-card)] transition-[background-color,transform] active:scale-90 ${gloss ? 'bg-calc text-gray-900' : 'bg-gray-800 text-calc hover:bg-gray-700'}`}
+          aria-pressed={gloss}
+          aria-label={t('Glosario')}
+          title={t('Glosario')}
+          onClick={() => setGloss(!gloss)}
+        >
+          <Icon name="book" size={24} />
+        </button>
+      </div>
+      {gloss ? (
+        <GlossaryList query={query} onLesson={onOpen} />
+      ) : query.trim() ? (
+        <>
+          <GlossaryList query={query} limit={4} onLesson={onOpen} />
+          <SearchResults query={query} done={done} onOpen={onOpen} />
+        </>
       ) : (
         <>
       <div className="grid grid-cols-5 gap-1.5 sm:flex sm:flex-wrap sm:gap-2" role="group" aria-label={t('Nivel')}>
@@ -216,7 +236,7 @@ function CourseList({ onOpen, level, tabs }: { onOpen: (id: string) => void; lev
 }
 
 /** MEJ-010: campo de búsqueda de lecciones (título, tema o id). */
-function SearchBox({ value, onChange }: { value: string; onChange: (v: string) => void }) {
+function SearchBox({ value, onChange, placeholder }: { value: string; onChange: (v: string) => void; placeholder?: string }) {
   return (
     <div className="relative">
       <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" aria-hidden="true">
@@ -225,7 +245,7 @@ function SearchBox({ value, onChange }: { value: string; onChange: (v: string) =
       <input
         type="search"
         className="min-h-12 w-full rounded-full bg-gray-800 pl-11 pr-11 [&::-webkit-search-cancel-button]:appearance-none text-[16px] font-semibold text-gray-100 shadow-[var(--shadow-card)] outline-none placeholder:font-normal placeholder:text-gray-400 focus-visible:ring-2 focus-visible:ring-brand"
-        placeholder={t('Buscar lección o tema')}
+        placeholder={placeholder ?? t('Buscar lección o tema')}
         aria-label={t('Buscar lección')}
         value={value}
         onChange={(e) => onChange(e.target.value)}

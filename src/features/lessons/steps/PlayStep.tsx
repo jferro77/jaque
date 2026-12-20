@@ -10,6 +10,7 @@ import { buzz } from '../../../lib/haptics'
 import type { PlayStep } from '../../../content/schema'
 import { CoachSays, GlyphTile } from '../../../ui/kit'
 import Icon from '../../../ui/Icon'
+import { GlossText } from '../../glossary/Glossary'
 import { CoachText } from '../visual'
 import { GOAL_ICON, goalLabel, reasonText } from '../practiceLook'
 import { t } from '../../../i18n'
@@ -124,7 +125,9 @@ export default function Play({
           <span className="success-burst" aria-hidden="true" />
           <CoachSays mood="celebra" tone="ok" title={t('¡Práctica superada!')} size={64}>
             <p className="font-semibold">{r.title}</p>
-            <p>{step.success}</p>
+            <p>
+              <GlossText text={step.success} />
+            </p>
           </CoachSays>
         </div>
       )

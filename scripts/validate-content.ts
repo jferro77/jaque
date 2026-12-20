@@ -2,7 +2,7 @@
 // y, con Stockfish, que cada jugada del alumno en los pasos "guess" sea la mejor o casi (y avisa si hay otra
 // jugada igual de buena, porque el visor solo acepta la de la solución), y que el objetivo de cada paso "play"
 // (NEW-002) se pueda cumplir desde su posición (--play-depth, 24 por defecto).
-// Después valida los repertorios (src/content/repertoires/*.json): estructura, legalidad y coherencia
+// Después valida el glosario (src/content/glossary.json, NEW-011) y los repertorios (src/content/repertoires/*.json): estructura, legalidad y coherencia
 // (src/lib/repertoire.ts) y, con Stockfish, que cada jugada del alumno sea sana (cache en .cache/).
 // También aplica las reglas pedagógicas de src/lib/lessonRules.ts (auditoría 14-12-2026): A-01 (la correcta
 // de un quiz no puede ser >1,3× la siguiente opción) y A-04 (mínimo de práctica en N3–N5). Por defecto avisan.
@@ -16,7 +16,9 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { join } from 'node:path'
-import { Chess } from 'chess.js'
+import { Chess, validateFen } from 'chess.js'
+import { glossaryErrors, type GlossaryTerm } from '../src/lib/glossary.ts'
+import glossaryEn from '../src/i18n/en/glossary.ts'
 import { assessGuessMove, assessPlayStart, engineScore, guessUserPositions, MATE_SCORE, unknownThemes, validateLesson } from '../src/lib/lesson.ts'
 import { parseInfo } from '../src/lib/uci.ts'
 import { practiceWarnings, quizLengthStats, quizLengthWarnings } from '../src/lib/lessonRules.ts'
@@ -158,9 +160,10 @@ if (files.length) {
   }
 }
 const trFailed = REP_ONLY ? 0 : validateTranslations()
+const glFailed = REP_ONLY ? 0 : validateGlossary()
 const repFailed = DO_REPS ? await validateRepertoires() : 0
 engine.terminate()
-process.exit(failed || trFailed || repFailed ? 1 : 0)
+process.exit(failed || trFailed || glFailed || repFailed ? 1 : 0)
 
 /**
  * Traducciones (src/content/lessons-<idioma>/<id>.json, Fase 6d): cada una debe tener su lección española y
@@ -186,6 +189,31 @@ function validateTranslations() {
   }
   if (total) console.log(`${total - bad}/${total} traducciones coinciden con su lección`)
   return bad
+}
+
+/**
+ * Glosario (NEW-011, src/content/glossary.json): ids y formas únicos, lecciones que existen, traducción inglesa
+ * completa (src/i18n/en/glossary.ts) y mini-tableros con FEN legal (chess.js). Devuelve el número de errores.
+ */
+function validateGlossary() {
+  const terms = (JSON.parse(readFileSync(join(ROOT, 'src', 'content', 'glossary.json'), 'utf8')) as { terms: GlossaryTerm[] }).terms
+  const ids = new Set(readdirSync(DIR).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5)))
+  const errs = glossaryErrors(terms, ids, glossaryEn)
+  for (const t of terms)
+    if (t.fen) {
+      const v = validateFen(t.fen)
+      if (!v.ok) errs.push(`${t.id}: FEN no válido (${v.error})`)
+      else {
+        try {
+          new Chess(t.fen)
+        } catch (e) {
+          errs.push(`${t.id}: FEN no válido (${(e as Error).message})`)
+        }
+      }
+    }
+  if (errs.length) console.error(`✗ glossary.json\n  ${errs.join('\n  ')}`)
+  else console.log(`✓ glossary.json: ${terms.length} términos (${terms.filter((t) => t.fen).length} con tablero)`)
+  return errs.length
 }
 
 /** Repertorios: comprobaciones puras y, salvo --fast, cada jugada del alumno con el motor. Devuelve los fallos. */

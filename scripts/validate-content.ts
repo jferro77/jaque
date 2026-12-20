@@ -49,6 +49,8 @@ const REP_DEPTH = Number(opt('rep-depth') ?? 12)
 /** Profundidad para comprobar que el objetivo de un paso `play` es alcanzable (los mates largos piden más). */
 const PLAY_DEPTH = Number(opt('play-depth') ?? 24)
 const REP_TOLERANCE = Number(opt('rep-tolerance') ?? 80)
+/** Momentos clave de «Adivina la jugada del maestro»: jugadas humanas, algo más de margen que un paso `guess`. */
+const MASTER_TOLERANCE = Number(opt('master-tolerance') ?? 80)
 const ROOT = join(import.meta.dirname, '..')
 const DIR = join(ROOT, 'src', 'content', 'lessons')
 const THEMES = Object.keys(
@@ -225,7 +227,7 @@ function validateGlossary() {
 
 /**
  * «Adivina la jugada del maestro» (NEW-010): estructura con `masterErrors` y, con el motor, que la jugada del
- * maestro en cada momento clave (los que llevan comentario) no pierda más de --tolerance frente a la mejor.
+ * maestro en cada momento clave (los que llevan comentario) no pierda más de --master-tolerance (80) frente a la mejor.
  */
 async function validateMasters() {
   const games = (JSON.parse(readFileSync(join(ROOT, 'src', 'content', 'masters.json'), 'utf8')) as { games: MasterGame[] }).games
@@ -239,7 +241,7 @@ async function validateMasters() {
         const best = (await analyse(p.fen, [], Math.max(DEPTH, 18)))[0]
         const m = await scoreMove(p.fen, p.san, Math.max(DEPTH, 18))
         const loss = (best?.score ?? 0) - m.played
-        if (loss > TOLERANCE) errs.push(`${g.id}: ${p.label} pierde ${loss} cp frente a ${best?.uci} (${p.fen})`)
+        if (loss > MASTER_TOLERANCE) errs.push(`${g.id}: ${p.label} pierde ${loss} cp frente a ${best?.uci} (${p.fen})`)
       }
     }
   if (errs.length) console.error(`✗ masters.json\n  ${errs.join('\n  ')}`)

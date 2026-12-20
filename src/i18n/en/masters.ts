@@ -71,7 +71,6 @@ const masters: MasterTranslation = {
     place: 'New York',
     keys: {
       '12...Qd3': 'The queen plants itself on d3: the d-pawn can’t advance and the c1 bishop can’t get out.',
-      '13...Bb6': 'The bishop retreats without leaving its diagonal: it still aims at f2.',
       '17...Qxf3': 'The queen for the bishop! White’s castled king loses its defenders and the rooks come in.',
       '18...Rg6+': 'The rook takes the newly opened g-file: the white king is stuck in the corner.',
       '19...Bh3': 'It threatens a check on g2 that weaves a mating net. The white king has no air.',

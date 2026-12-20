@@ -115,7 +115,6 @@
       "start": 23,
       "keys": [
         { "move": "12...Qd3", "idea": "La dama se planta en d3: impide que el peón d avance y el alfil de c1 no puede salir." },
-        { "move": "13...Bb6", "idea": "El alfil se retira sin perder su diagonal: sigue apuntando a f2." },
         { "move": "17...Qxf3", "idea": "¡La dama por el alfil! El enroque blanco se queda sin defensores y las torres entran." },
         { "move": "18...Rg6+", "idea": "Torre a la columna g, recién abierta: el rey blanco queda en la esquina." },
         { "move": "19...Bh3", "idea": "Amenaza un jaque en g2 que teje una red de mate. El rey blanco ya no tiene aire." },

@@ -2,12 +2,14 @@
 // y, con Stockfish, que cada jugada del alumno en los pasos "guess" sea la mejor o casi (y avisa si hay otra
 // jugada igual de buena, porque el visor solo acepta la de la solución), y que el objetivo de cada paso "play"
 // (NEW-002) se pueda cumplir desde su posición (--play-depth, 24 por defecto).
+// Después valida las partidas de «Adivina la jugada del maestro» (src/content/masters.json, NEW-010): legalidad,
+// tramo y traducción, y con Stockfish que cada jugada de un momento clave sea la mejor o casi (--tolerance).
 // Después valida el glosario (src/content/glossary.json, NEW-011) y los repertorios (src/content/repertoires/*.json): estructura, legalidad y coherencia
 // (src/lib/repertoire.ts) y, con Stockfish, que cada jugada del alumno sea sana (cache en .cache/).
 // También aplica las reglas pedagógicas de src/lib/lessonRules.ts (auditoría 14-12-2026): A-01 (la correcta
 // de un quiz no puede ser >1,3× la siguiente opción) y A-04 (mínimo de práctica en N3–N5). Por defecto avisan.
 // Uso: node scripts/validate-content.ts [--depth=14] [--tolerance=60] [--only=N1-TAC] [--level=3] [--strict]
-//        [--strict-rules] [--no-engine] [--repertoires | --no-repertoires] [--rep-depth=12] [--rep-tolerance=80] [--fast]
+//        [--strict-rules] [--no-engine] [--repertoires | --no-repertoires | --masters] [--rep-depth=12] [--rep-tolerance=80] [--fast]
 //   --strict convierte todos los avisos en errores; --strict-rules, solo los de las reglas pedagógicas.
 //   --only filtra lecciones por prefijo y omite los repertorios; --level=N equivale a --only=NN.
 //   --no-engine omite Stockfish con las lecciones (solo estructura y reglas: segundos en vez de minutos).
@@ -19,6 +21,8 @@ import { join } from 'node:path'
 import { Chess, validateFen } from 'chess.js'
 import { glossaryErrors, type GlossaryTerm } from '../src/lib/glossary.ts'
 import glossaryEn from '../src/i18n/en/glossary.ts'
+import mastersEn from '../src/i18n/en/masters.ts'
+import { keyIdeas, masterErrors, masterPlies, type MasterGame } from '../src/lib/masters.ts'
 import { assessGuessMove, assessPlayStart, engineScore, guessUserPositions, MATE_SCORE, unknownThemes, validateLesson } from '../src/lib/lesson.ts'
 import { parseInfo } from '../src/lib/uci.ts'
 import { practiceWarnings, quizLengthStats, quizLengthWarnings } from '../src/lib/lessonRules.ts'
@@ -38,7 +42,9 @@ const STRICT = flag('strict')
 const STRICT_RULES = STRICT || flag('strict-rules')
 const ENGINE = !flag('no-engine')
 const REP_ONLY = flag('repertoires')
-const DO_REPS = REP_ONLY || (!ONLY && !flag('no-repertoires'))
+/** --masters valida solo «Adivina la jugada del maestro». */
+const MA_ONLY = flag('masters')
+const DO_REPS = REP_ONLY || (!ONLY && !MA_ONLY && !flag('no-repertoires'))
 const REP_DEPTH = Number(opt('rep-depth') ?? 12)
 /** Profundidad para comprobar que el objetivo de un paso `play` es alcanzable (los mates largos piden más). */
 const PLAY_DEPTH = Number(opt('play-depth') ?? 24)
@@ -108,7 +114,7 @@ let warned = 0
 /** Avisos de las reglas pedagógicas por nivel y regla, para el resumen final. */
 const ruleCount = new Map<number, { a01: number; a04: number }>()
 const loaded: Lesson[] = []
-const files = REP_ONLY ? [] : readdirSync(DIR).filter((f) => f.endsWith('.json') && (!ONLY || f.startsWith(ONLY)))
+const files = REP_ONLY || MA_ONLY ? [] : readdirSync(DIR).filter((f) => f.endsWith('.json') && (!ONLY || f.startsWith(ONLY)))
 for (const f of files) {
   const lesson = JSON.parse(readFileSync(join(DIR, f), 'utf8')) as Lesson
   const errs = validateLesson(lesson)
@@ -159,11 +165,12 @@ if (files.length) {
     )
   }
 }
-const trFailed = REP_ONLY ? 0 : validateTranslations()
-const glFailed = REP_ONLY ? 0 : validateGlossary()
+const trFailed = REP_ONLY || MA_ONLY ? 0 : validateTranslations()
+const glFailed = REP_ONLY || MA_ONLY ? 0 : validateGlossary()
+const maFailed = REP_ONLY || ONLY ? 0 : await validateMasters()
 const repFailed = DO_REPS ? await validateRepertoires() : 0
 engine.terminate()
-process.exit(failed || trFailed || glFailed || repFailed ? 1 : 0)
+process.exit(failed || trFailed || glFailed || maFailed || repFailed ? 1 : 0)
 
 /**
  * Traducciones (src/content/lessons-<idioma>/<id>.json, Fase 6d): cada una debe tener su lección española y
@@ -213,6 +220,29 @@ function validateGlossary() {
     }
   if (errs.length) console.error(`✗ glossary.json\n  ${errs.join('\n  ')}`)
   else console.log(`✓ glossary.json: ${terms.length} términos (${terms.filter((t) => t.fen).length} con tablero)`)
+  return errs.length
+}
+
+/**
+ * «Adivina la jugada del maestro» (NEW-010): estructura con `masterErrors` y, con el motor, que la jugada del
+ * maestro en cada momento clave (los que llevan comentario) no pierda más de --tolerance frente a la mejor.
+ */
+async function validateMasters() {
+  const games = (JSON.parse(readFileSync(join(ROOT, 'src', 'content', 'masters.json'), 'utf8')) as { games: MasterGame[] }).games
+  const errs = masterErrors(games, mastersEn)
+  if (ENGINE && !errs.length)
+    for (const g of games) {
+      const plies = masterPlies(g)
+      for (const i of keyIdeas(g, plies).keys()) {
+        const p = plies[i]
+        const best = (await analyse(p.fen))[0]
+        const m = await scoreMove(p.fen, p.san)
+        const loss = (best?.score ?? 0) - m.played
+        if (loss > TOLERANCE) errs.push(`${g.id}: ${p.label} pierde ${loss} cp frente a ${best?.uci} (${p.fen})`)
+      }
+    }
+  if (errs.length) console.error(`✗ masters.json\n  ${errs.join('\n  ')}`)
+  else console.log(`✓ masters.json: ${games.length} partidas (${games.reduce((a, g) => a + g.keys.length, 0)} momentos clave)`)
   return errs.length
 }
 

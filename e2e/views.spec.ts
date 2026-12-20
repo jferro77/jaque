@@ -33,6 +33,9 @@ const VIEWS = [
   '/?v=convert',
   '/?v=vision',
   '/?v=blind',
+  // I10: Adivina la jugada del maestro
+  '/?v=lessons&pestana=maestros',
+  '/?v=lessons&pestana=maestros&maestro=morphy-opera-1858',
 ]
 
 test.describe('vistas', () => {

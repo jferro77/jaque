@@ -1,9 +1,9 @@
 # Siguiente sesión
 
 ## Etapa «Mejora continua» — estado (2026-12-20)
-**I1–I9 y A1 hechas** (I8–I9: NEW-009, NEW-011 y NEW-012 «Implementada»; I1–I7 «Verificada» por A1).
-**Siguiente: sesión I10**, NEW-010 Adivina la jugada del maestro (ficha en `FEATURE_IDEAS.md`).
-Después, I11–I13 y la auditoría A2. Glosario: `content/glossary.json` + `i18n/en/glossary.ts` (validados por
+**I1–I10 y A1 hechas** (I10: NEW-010 «Implementada», partidas en `content/masters.json`) (I8–I9: NEW-009, NEW-011 y NEW-012 «Implementada»; I1–I7 «Verificada» por A1).
+**Siguiente: sesión I11**, NEW-013 Retos semanales (ficha en `FEATURE_IDEAS.md`).
+Después, I12–I13 y la auditoría A2. Glosario: `content/glossary.json` + `i18n/en/glossary.ts` (validados por
 `validate:content`), `GlossText`/`GlossaryScope` en `features/glossary/`. Voz: `ui/speech.ts` y `ui/SpeakButton.tsx`
 (ya en `CoachSays` y `CoachText`). Huecos del repertorio: `lib/deviations.ts` y tabla `repReplies` (I13 puede
 usarlos). Pistas: `ui/hotkeys.ts` (`useHotkeys`) y `ui/ShortcutsHelp.tsx` para atajos nuevos; `Board` admite

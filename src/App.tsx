@@ -49,6 +49,7 @@ const LessonViewer = lazy(() => import('./features/lessons/LessonViewer'))
 const LessonList = lazy(() => import('./features/lessons/LessonList'))
 const LessonReview = lazy(() => import('./features/lessons/LessonReview'))
 const PracticeRunner = lazy(() => import('./features/lessons/PracticeRunner'))
+const MasterGameView = lazy(() => import('./features/masters/MastersPage').then((m) => ({ default: m.MasterGameView })))
 const PuzzleRun = lazy(() => import('./features/gamification/PuzzleRun'))
 const Onboarding = lazy(() => import('./features/onboarding/Onboarding'))
 const VisionPage = lazy(() => import('./features/vision/VisionPage'))
@@ -511,7 +512,13 @@ export default function App() {
         {view.name === 'account' && <AccountPage onPrivacy={() => go({ name: 'privacy' })} />}
         {view.name === 'privacy' && <PrivacyPage onBack={() => go({ name: 'account' })} />}
         {view.name === 'lessons' &&
-          (view.practice ? (
+          (view.master ? (
+            <MasterGameView
+              id={view.master}
+              onExit={() => go({ name: 'lessons', tab: 'masters' })}
+              onNext={(master) => go({ name: 'lessons', tab: 'masters', master }, true)}
+            />
+          ) : view.practice ? (
             <PracticeRunner
               id={view.practice}
               onExit={() => go({ name: 'lessons', tab: 'practices' })}
@@ -531,10 +538,11 @@ export default function App() {
             <LessonList
               key={level}
               level={level}
-              tab={view.tab === 'practices' ? 'practices' : 'course'}
-              onTab={(tab) => setView(tab === 'practices' ? { name: 'lessons', tab } : { name: 'lessons' }, true)}
+              tab={view.tab ?? 'course'}
+              onTab={(tab) => setView(tab === 'course' ? { name: 'lessons' } : { name: 'lessons', tab }, true)}
               onOpen={(lessonId) => setView({ name: 'lessons', lessonId })}
               onOpenPractice={(practice) => go({ name: 'lessons', tab: 'practices', practice })}
+              onOpenMaster={(master) => go({ name: 'lessons', tab: 'masters', master })}
             />
           ))}
           </Suspense>

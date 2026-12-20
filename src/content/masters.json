@@ -1,0 +1,211 @@
+{
+  "games": [
+    {
+      "id": "morphy-opera-1858",
+      "level": 3,
+      "name": "La partida de la Ópera",
+      "white": "Paul Morphy",
+      "black": "Duque de Brunswick y conde Isouard",
+      "place": "París",
+      "year": 1858,
+      "side": "w",
+      "moves": "e4 e5 Nf3 d6 d4 Bg4 dxe5 Bxf3 Qxf3 dxe5 Bc4 Nf6 Qb3 Qe7 Nc3 c6 Bg5 b5 Nxb5 cxb5 Bxb5+ Nbd7 O-O-O Rd8 Rxd7 Rxd7 Rd1 Qe6 Bxd7+ Nxd7 Qb8+ Nxb8 Rd8#",
+      "start": 8,
+      "keys": [
+        { "move": "7.Qb3", "idea": "La dama y el alfil apuntan a la vez a f7 y b7: dos objetivos con una sola jugada." },
+        { "move": "9.Bg5", "idea": "Otra pieza más al ataque. El caballo de f6 queda clavado y las negras siguen sin sacar el resto." },
+        { "move": "10.Nxb5", "idea": "Un caballo a cambio de dos peones y de abrir la diagonal hacia el rey, que sigue en el centro." },
+        { "move": "12.O-O-O", "idea": "Enrocar largo pone la torre directamente en la columna d, donde está la clavada." },
+        { "move": "13.Rxd7", "idea": "Se entrega la calidad para eliminar a un defensor. Cada pieza que cae deja al rey más solo." },
+        { "move": "16.Qb8+", "idea": "¡Sacrificio de dama! Obliga al caballo a irse de d7 y la columna d queda libre para la torre." },
+        { "move": "17.Rd8#", "idea": "Mate con las dos últimas piezas: torre y alfil. Desarrollo rápido y columnas abiertas." }
+      ]
+    },
+    {
+      "id": "reti-tartakower-1910",
+      "level": 3,
+      "name": "Trampa en la Caro-Kann",
+      "white": "Richard Réti",
+      "black": "Savielly Tartakower",
+      "place": "Viena",
+      "year": 1910,
+      "side": "w",
+      "moves": "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nf6 Qd3 e5 dxe5 Qa5+ Bd2 Qxe5 O-O-O Nxe4 Qd8+ Kxd8 Bg5+ Kc7 Bd8#",
+      "start": 0,
+      "keys": [
+        { "move": "7.Bd2", "idea": "Tapar el jaque desarrollando una pieza. Este alfil tendrá la última palabra." },
+        { "move": "8.O-O-O", "idea": "La torre llega a d1, frente a la dama de d3. El caballo de e4 parece regalado…" },
+        { "move": "9.Qd8+", "idea": "¡La dama se entrega! El rey tiene que capturarla y queda en la columna de la torre." },
+        { "move": "10.Bg5+", "idea": "Jaque doble: alfil y torre a la vez. El rey solo puede moverse." },
+        { "move": "11.Bd8#", "idea": "El alfil cierra la última salida. Mate en el centro con apenas tres piezas en juego." }
+      ]
+    },
+    {
+      "id": "lasker-thomas-1912",
+      "level": 3,
+      "name": "La caza del rey",
+      "white": "Edward Lasker",
+      "black": "George Thomas",
+      "place": "Londres",
+      "year": 1912,
+      "side": "w",
+      "moves": "d4 e6 Nf3 f5 Nc3 Nf6 Bg5 Be7 Bxf6 Bxf6 e4 fxe4 Nxe4 b6 Ne5 O-O Bd3 Bb7 Qh5 Qe7 Qxh7+ Kxh7 Nxf6+ Kh6 Neg4+ Kg5 h4+ Kf4 g3+ Kf3 Be2+ Kg2 Rh2+ Kg1 Kd2#",
+      "start": 6,
+      "keys": [
+        { "move": "11.Qxh7+", "idea": "¡La dama por un peón! A cambio, el rey sale de su refugio y ya no puede volver." },
+        { "move": "12.Nxf6+", "idea": "Jaque doble: caballo y alfil. El rey tiene que avanzar hacia el campo blanco." },
+        { "move": "13.Neg4+", "idea": "Cada jaque empuja al rey una fila más arriba. Sin tiempo para defenderse." },
+        { "move": "14.h4+", "idea": "Hasta los peones dan jaque: el rey negro está rodeado de piezas blancas." },
+        { "move": "15.g3+", "idea": "La red se cierra: el rey tiene cada vez menos casillas." },
+        { "move": "17.Rh2+", "idea": "La torre se suma desde su casilla de salida: el rey llega a la primera fila." },
+        { "move": "18.Kd2#", "idea": "¡Mate con un movimiento del rey! Descubre la torre de a1. El rey negro cruzó todo el tablero." }
+      ]
+    },
+    {
+      "id": "anderssen-dufresne-1852",
+      "level": 4,
+      "name": "La siempreviva",
+      "white": "Adolf Anderssen",
+      "black": "Jean Dufresne",
+      "place": "Berlín",
+      "year": 1852,
+      "side": "w",
+      "moves": "e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Ba5 d4 exd4 O-O d3 Qb3 Qf6 e5 Qg6 Re1 Nge7 Ba3 b5 Qxb5 Rb8 Qa4 Bb6 Nbd2 Bb7 Ne4 Qf5 Bxd3 Qh5 Nf6+ gxf6 exf6 Rg8 Rad1 Qxf3 Rxe7+ Nxe7 Qxd7+ Kxd7 Bf5+ Ke8 Bd7+ Kf8 Bxe7#",
+      "start": 20,
+      "keys": [
+        { "move": "12.Qxb5", "idea": "El peón cae y la dama sigue vigilando el centro. El rey negro aún no ha enrocado." },
+        { "move": "15.Ne4", "idea": "Todas las piezas blancas apuntan al flanco de rey: el caballo busca la casilla f6." },
+        { "move": "16.Bxd3", "idea": "El alfil recupera el peón y vuelve a mirar hacia el rey. Más piezas en el ataque." },
+        { "move": "20.Rxe7+", "idea": "Se entrega la torre para que el caballo de c6 abandone la defensa. Hay que ver el mate, no el material." },
+        { "move": "21.Qxd7+", "idea": "¡Dama por peón! El rey tiene que capturarla y queda a merced de los dos alfiles." },
+        { "move": "22.Bf5+", "idea": "Jaque doble con el alfil y la torre de d1: el rey no puede tapar ni capturar." },
+        { "move": "24.Bxe7#", "idea": "Mate con los dos alfiles. Las negras tenían más material, pero ninguna pieza defendía." }
+      ]
+    },
+    {
+      "id": "anderssen-kieseritzky-1851",
+      "level": 4,
+      "name": "La inmortal",
+      "white": "Adolf Anderssen",
+      "black": "Lionel Kieseritzky",
+      "place": "Londres",
+      "year": 1851,
+      "side": "w",
+      "moves": "e4 e5 f4 exf4 Bc4 Qh4+ Kf1 b5 Bxb5 Nf6 Nf3 Qh6 d3 Nh5 Nh4 Qg5 Nf5 c6 g4 Nf6 Rg1 cxb5 h4 Qg6 h5 Qg5 Qf3 Ng8 Bxf4 Qf6 Nc3 Bc5 Nd5 Qxb2 Bd6 Bxg1 e5 Qxa1+ Ke2 Na6 Nxg7+ Kd8 Qf6+ Nxf6 Be7#",
+      "start": 18,
+      "keys": [
+        { "move": "12.h4", "idea": "Los peones persiguen a la dama: cada jugada con amenaza gana un tiempo para el desarrollo." },
+        { "move": "13.h5", "idea": "La dama negra sigue sin casillas tranquilas. Las blancas avanzan sin pausa." },
+        { "move": "14.Qf3", "idea": "Prepara la captura en f4 con ataque a la dama, que se queda sin casillas. El caballo negro vuelve a g8 para dejarle f6." },
+        { "move": "15.Bxf4", "idea": "Recupera el peón y desarrolla el alfil con ataque a la dama." },
+        { "move": "21.Nxg7+", "idea": "Con dos torres menos, el caballo abre fuego: el rey tiene que huir a d8." },
+        { "move": "22.Qf6+", "idea": "La dama se entrega para desviar al caballo de g8. Queda libre la casilla e7." },
+        { "move": "23.Be7#", "idea": "Mate con tres piezas menores. Lo importante no era el material, sino la actividad." }
+      ]
+    },
+    {
+      "id": "paulsen-morphy-1857",
+      "level": 4,
+      "name": "El sacrificio de dama de Morphy",
+      "white": "Louis Paulsen",
+      "black": "Paul Morphy",
+      "place": "Nueva York",
+      "year": 1857,
+      "side": "b",
+      "moves": "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bc5 O-O O-O Nxe5 Re8 Nxc6 dxc6 Bc4 b5 Be2 Nxe4 Nxe4 Rxe4 Bf3 Re6 c3 Qd3 b4 Bb6 a4 bxa4 Qxa4 Bd7 Ra2 Rae8 Qa6 Qxf3 gxf3 Rg6+ Kh1 Bh3 Rd1 Bg2+ Kg1 Bxf3+ Kf1 Bg2+ Kg1 Bh3+ Kh1 Bxf2 Qf1 Bxf1",
+      "start": 23,
+      "keys": [
+        { "move": "12...Qd3", "idea": "La dama se planta en d3: impide que el peón d avance y el alfil de c1 no puede salir." },
+        { "move": "13...Bb6", "idea": "El alfil se retira sin perder su diagonal: sigue apuntando a f2." },
+        { "move": "17...Qxf3", "idea": "¡La dama por el alfil! El enroque blanco se queda sin defensores y las torres entran." },
+        { "move": "18...Rg6+", "idea": "Torre a la columna g, recién abierta: el rey blanco queda en la esquina." },
+        { "move": "19...Bh3", "idea": "Amenaza un jaque en g2 que teje una red de mate. El rey blanco ya no tiene aire." },
+        { "move": "20...Bg2+", "idea": "Los jaques del alfil van ganando peones sin dar tiempo a defenderse." },
+        { "move": "24...Bxf2", "idea": "El otro alfil se suma con amenaza de mate: la dama blanca tiene que volver a defender." }
+      ]
+    },
+    {
+      "id": "rotlewi-rubinstein-1907",
+      "level": 4,
+      "name": "La inmortal de Rubinstein",
+      "white": "Georg Rotlewi",
+      "black": "Akiba Rubinstein",
+      "place": "Łódź",
+      "year": 1907,
+      "side": "b",
+      "moves": "d4 d5 Nf3 e6 e3 c5 c4 Nc6 Nc3 Nf6 dxc5 Bxc5 a3 a6 b4 Bd6 Bb2 O-O Qd2 Qe7 Bd3 dxc4 Bxc4 b5 Bd3 Rd8 Qe2 Bb7 O-O Ne5 Nxe5 Bxe5 f4 Bc7 e4 Rac8 e5 Bb6+ Kh1 Ng4 Be4 Qh4 g3 Rxc3 gxh4 Rd2 Qxd2 Bxe4+ Qg2 Rh3",
+      "start": 23,
+      "keys": [
+        { "move": "15...Ne5", "idea": "El caballo deja libre la gran diagonal del alfil de b7 y se cambia por el de f3, un defensor del rey blanco." },
+        { "move": "19...Bb6+", "idea": "El alfil se coloca en la diagonal del rey blanco con jaque: ahí se quedará." },
+        { "move": "20...Ng4", "idea": "El caballo salta hacia h2. Cada vez más piezas negras apuntan al rey." },
+        { "move": "21...Qh4", "idea": "Amenaza mate en h2. Las blancas tienen que debilitar su enroque con g3." },
+        { "move": "22...Rxc3", "idea": "¡Deja la dama atacada! La torre elimina el caballo que defendía el alfil de e4." },
+        { "move": "23...Rd2", "idea": "La otra torre desvía a la dama blanca. Los dos alfiles apuntan juntos al rey." }
+      ]
+    },
+    {
+      "id": "bernstein-capablanca-1914",
+      "level": 5,
+      "name": "La dama que llega a b2",
+      "white": "Ossip Bernstein",
+      "black": "José Raúl Capablanca",
+      "place": "Moscú",
+      "year": 1914,
+      "side": "b",
+      "moves": "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 Bg5 O-O e3 Nbd7 Rc1 b6 cxd5 exd5 Qa4 Bb7 Ba6 Bxa6 Qxa6 c5 Bxf6 Nxf6 dxc5 bxc5 O-O Qb6 Qe2 c4 Rfd1 Rfd8 Nd4 Bb4 b3 Rac8 bxc4 dxc4 Rc2 Bxc3 Rxc3 Nd5 Rc2 c3 Rdc1 Rc5 Nb3 Rc6 Nd4 Rc7 Nb5 Rc5 Nxc3 Nxc3 Rxc3 Rxc3 Rxc3 Qb2",
+      "start": 33,
+      "keys": [
+        { "move": "17...Bb4", "idea": "El alfil presiona al caballo de c3, que vigila el centro y el avance del peón de c." },
+        { "move": "19...dxc4", "idea": "Ahora el peón de c4 es pasado: aislado, sí, pero con el apoyo de todas las piezas negras." },
+        { "move": "20...Bxc3", "idea": "Cambiar el bloqueador para que el caballo negro llegue a d5." },
+        { "move": "21...Nd5", "idea": "Desde d5 el caballo vigila c3 y apoya el avance del peón pasado." },
+        { "move": "22...c3", "idea": "El peón pasado avanza y ata a las piezas blancas a su defensa." },
+        { "move": "27...Nxc3", "idea": "Un cambio que parece normal… pero prepara una sorpresa en la primera fila blanca." },
+        { "move": "29...Qb2", "idea": "¡La dama se ofrece en b2! Ataca a la dama y a la torre, y tomarla abre la primera fila blanca." }
+      ]
+    },
+    {
+      "id": "steinitz-bardeleben-1895",
+      "level": 5,
+      "name": "La torre que no se puede tocar",
+      "white": "Wilhelm Steinitz",
+      "black": "Curt von Bardeleben",
+      "place": "Hastings",
+      "year": 1895,
+      "side": "w",
+      "moves": "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Nc3 d5 exd5 Nxd5 O-O Be6 Bg5 Be7 Bxd5 Bxd5 Nxd5 Qxd5 Bxe7 Nxe7 Re1 f6 Qe2 Qd7 Rac1 c6 d5 cxd5 Nd4 Kf7 Ne6 Rhc8 Qg4 g6 Ng5+ Ke8 Rxe7+ Kf8 Rf7+ Kg8 Rg7+ Kh8 Rxh7+",
+      "start": 24,
+      "keys": [
+        { "move": "14.Re1", "idea": "La torre a la columna e clava el caballo de e7 contra el rey, que sigue en el centro." },
+        { "move": "17.d5", "idea": "Entregar el peón aislado abre el centro y libera la casilla d4 para el caballo." },
+        { "move": "18.Nd4", "idea": "El caballo salta hacia e6, la casilla débil que dejó el peón de f6." },
+        { "move": "19.Ne6", "idea": "Un caballo en e6 es como una espina: vigila c7, d8, f8 y g7." },
+        { "move": "20.Qg4", "idea": "¡Deja la torre de c1 atacada! Amenaza g7 y las negras no tienen tiempo para cobrarla." },
+        { "move": "22.Rxe7+", "idea": "La torre entra en séptima y ya no se puede tocar: si la capturan, los jaques blancos lo ganan todo." },
+        { "move": "23.Rf7+", "idea": "La torre persigue al rey por la séptima fila. Las blancas pueden repetir y elegir el momento." }
+      ]
+    },
+    {
+      "id": "levitsky-marshall-1912",
+      "level": 5,
+      "name": "La lluvia de monedas",
+      "white": "Stepan Levitsky",
+      "black": "Frank Marshall",
+      "place": "Breslau",
+      "year": 1912,
+      "side": "b",
+      "moves": "d4 e6 e4 d5 Nc3 c5 Nf3 Nc6 exd5 exd5 Be2 Nf6 O-O Be7 Bg5 O-O dxc5 Be6 Nd4 Bxc5 Nxe6 fxe6 Bg4 Qd6 Bh3 Rae8 Qd2 Bb4 Bxf6 Rxf6 Rad1 Qc5 Qe2 Bxc3 bxc3 Qxc3 Rxd5 Nd4 Qh5 Ref8 Re5 Rh6 Qg5 Rxh3 Rc5 Qg3",
+      "start": 19,
+      "keys": [
+        { "move": "10...Bxc5", "idea": "Recuperar el peón con el alfil activo hacia f2. El aislado de d5 a cambio da juego a las piezas." },
+        { "move": "12...Qd6", "idea": "La dama apunta a h2 y conecta las torres. La columna f, abierta por el cambio, será clave." },
+        { "move": "15...Rxf6", "idea": "Recapturar con la torre: así ya está en la columna f, lista para el ataque." },
+        { "move": "19...Nd4", "idea": "El caballo salta al centro con amenazas. Que la torre blanca coma en d5 no importa." },
+        { "move": "20...Ref8", "idea": "Doblar torres en la columna f: f2 queda bajo fuego." },
+        { "move": "21...Rh6", "idea": "La torre cambia de columna para atacar la dama y el alfil de h3." },
+        { "move": "23...Qg3", "idea": "¡La dama se ofrece en g3! Se tome como se tome, mate o pérdida de material." }
+      ]
+    }
+  ]
+}

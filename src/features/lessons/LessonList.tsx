@@ -15,22 +15,25 @@ import { searchLessons } from '../../lib/lessonSearch'
 import { themeName } from '../../lib/puzzles'
 import { t } from '../../i18n'
 import { GlossaryList } from '../glossary/Glossary'
+import { MastersList } from '../masters/MastersPage'
 
-type LessonTab = 'course' | 'practices'
+type LessonTab = 'course' | 'practices' | 'masters'
 
-/** Pestañas de Lecciones: el curso y las prácticas jugables (NEW-002). */
+/** Pestañas de Lecciones: el curso, las prácticas jugables (NEW-002) y las partidas de maestros (NEW-010). */
 export default function LessonList({
   onOpen,
   level,
   tab = 'course',
   onTab,
   onOpenPractice,
+  onOpenMaster,
 }: {
   onOpen: (id: string) => void
   level: number
   tab?: LessonTab
   onTab?: (tab: LessonTab) => void
   onOpenPractice?: (id: string) => void
+  onOpenMaster?: (id: string) => void
 }) {
   const { cards, now } = usePracticeStatus()
   const due = cards ? PRACTICES.filter((p) => (cards.get(p.id) ?? Infinity) <= now).length : 0
@@ -39,6 +42,7 @@ export default function LessonList({
       items={[
         { id: 'course', label: t('Curso'), icon: 'lessons' },
         { id: 'practices', label: t('Prácticas'), icon: 'swords', badge: due || undefined },
+        ...(onOpenMaster ? [{ id: 'masters' as const, label: t('Maestros'), icon: 'crown' as const }] : []),
       ]}
       active={tab}
       onPick={onTab}
@@ -52,6 +56,14 @@ export default function LessonList({
         <h1 className="page-title">{t('Lecciones')}</h1>
         {tabs}
         <PracticeList onOpen={onOpenPractice} />
+      </div>
+    )
+  if (tab === 'masters' && onOpenMaster)
+    return (
+      <div className="space-y-5">
+        <h1 className="page-title">{t('Lecciones')}</h1>
+        {tabs}
+        <MastersList onOpen={onOpenMaster} />
       </div>
     )
   return <CourseList onOpen={onOpen} level={level} tabs={tabs} />

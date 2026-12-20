@@ -1,0 +1,20 @@
+// Mejora continua I10 (NEW-010 «Adivina la jugada del maestro»): textos de la interfaz.
+export default {
+  '¡Como el maestro!': 'Just like the master!',
+  '¡También muy buena!': 'Also very good!',
+  Jugable: 'Playable',
+  Imprecisa: 'Inaccurate',
+  Error: 'Mistake',
+  '{n} de 3 estrellas': '{n} of 3 stars',
+  'Adivina la jugada del maestro': 'Guess the master’s move',
+  'Juega como los campeones de la historia.': 'Play like the great champions of history.',
+  '{n} de {total} estrellas': '{n} of {total} stars',
+  'Esta partida no existe.': 'This game doesn’t exist.',
+  'Puntos: {n}': 'Points: {n}',
+  '{n} jugadas como {who}': '{n} moves like {who}',
+  'Siguiente partida': 'Next game',
+  Repetir: 'Play again',
+  '¿Qué jugó {who}?': 'What did {who} play?',
+  'Comparando con el motor…': 'Checking with the engine…',
+  Maestros: 'Masters',
+} as Record<string, string>

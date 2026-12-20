@@ -273,3 +273,13 @@ Pruebas: `npm test` (442), `npm run lint`, `npm run build` y `validate:content` 
 (marcado en «La clavada», hoja, altavoz con voces es-ES de Windows, ajuste y anuncio de la jugada del rival en
 Puzzles) y a 375 px (lista y búsqueda del glosario, hoja inferior, «Lo aprendes en» desde Lecciones y desde otra
 lección, inglés: «Passed pawn» marcado y altavoz oculto al no haber voz inglesa).
+
+## I10 — NEW-010 Adivina la jugada del maestro (2026-12-20)
+- Contenido: `src/content/masters.json` (10 partidas N3–N5, tramos de 11–15 jugadas, 67 momentos clave con ideas
+  originales) + inglés en `src/i18n/en/masters.ts`. Lógica pura y comprobaciones: `src/lib/masters.ts` (+ tests).
+- Validador: `validate:content` comprueba legalidad, tramo, bando, traducción y, con Stockfish, que cada momento clave
+  pierda ≤ `--tolerance` (pasa también a profundidad 18). `--masters` valida solo esto.
+- Pantalla: Lecciones → pestaña «Maestros» (`features/masters/MastersPage.tsx`, ruta `pestana=maestros&maestro=<id>`).
+  Puntos: 10 la del maestro; si no, 8/5/2/0 según la pérdida frente al motor; estrellas, récord en `settings`
+  (`masters:best`) y XP (fuente `masters`). Al fallar (o acertar) un momento clave, idea del entrenador con glosario.
+- Probado en vista previa a 375 px y escritorio. Más partidas (hasta ~30): sesiones de contenido aparte.

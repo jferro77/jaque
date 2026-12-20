@@ -1561,3 +1561,6 @@ Las mediciones de rendimiento de la app (`jaque:perf`) se quedan con las de la p
 - 96 términos (`content/glossary.json`, validados) marcados en las lecciones con hoja inferior y buscador en
   Lecciones; altavoz del entrenador y anuncio opcional de jugadas con la voz del sistema (no hay en la WebView de
   Android). Detalle en `docs/jaque-improvement/IMPLEMENTATION_LOG.md`. Siguiente: I10.
+
+## 2026-12-20 — Mejora continua I10
+NEW-010 «Adivina la jugada del maestro»: 10 partidas clásicas (N3–N5) en Lecciones → Maestros, validadas con Stockfish. Siguiente: I11.

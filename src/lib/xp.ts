@@ -13,6 +13,7 @@ export type XpSource =
   | 'placement'
   | 'vision'
   | 'blind'
+  | 'masters'
 
 /** Evento de XP: registro de solo añadir (se sincroniza sin conflictos entre dispositivos). */
 export interface XpEvent {

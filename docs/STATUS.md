@@ -1629,3 +1629,26 @@ oculta un «modo tranquilo» y si «Ver solución» debe seguir restando rating.
   clase y la evaluación de Chess.com por jugada, leídas de la interfaz (plan gratuito: 12 revisiones no se abren).
   Hallazgos: la clase nueva es «Complicado»; «Forzado» = única jugada legal (24/24); 19 «Genial», 1 «Brillante».
   `chesscom-games-2026-12.json` es el archivo de la API pública (PGN). Base del banco de pruebas de la Fase 2.
+
+## Diversión y motivación — Fase 2: dirección visual ⏸️ (2026-12-20, esperando elección)
+Hecho:
+- `docs/propuestas-visuales/index.html` (HTML autónomo; abrir en el navegador): 3 direcciones, cada una con
+  sistema (paleta por pilar, tipografía, iconos rellenos, botones, estilo de animación con «Reproducir animaciones»)
+  y 4 maquetas a 360 px: Inicio, mapa de lecciones, fin de lección y puzzle. Tabla comparativa al final.
+  - **A · Recreo**: claro y saturado; Baloo 2 + Nunito; botones gruesos con sombra 3D que se hunde; rebote elástico.
+  - **B · Arcade neón**: negro con rejilla y neón por pilar; Chakra Petch + Inter; esquinas cortadas, nodos
+    hexagonales; destellos y barrido de luz. Conserva el fondo oscuro y la lima actuales.
+  - **C · Cuaderno**: papel cálido con contorno de tinta; Fraunces + Nunito; botones tipo pegatina; mapa como
+    paisaje (colinas, río, castillo-jefe); sello que se estampa y confeti de papel.
+- Las maquetas incluyen los momentos que pedía la Fase 1: XP y estrellas al terminar, dominio que sube, objetivo
+  diario cumplido, racha semanal, 3 misiones con cofre, nodo agrietado y dominado, cofre con contenido visible,
+  jefe de unidad, contador 2/4 y combo ×N en puzzles, entrenadora visible y barra inferior de 4 pestañas.
+- Tablero con las piezas cburnett de chessground (las de la app). Revisado en el navegador.
+
+Decisiones:
+- Las fuentes de la maqueta se cargan de Google Fonts (sin conexión cae a fuentes del sistema); en la app irían
+  con @fontsource, como hoy.
+- Iconos y entrenadora en SVG hechos a mano; en C haría falta más ilustración (SVG o imágenes del usuario).
+
+Pendiente:
+- **El usuario elige A, B, C o una mezcla.** Hasta entonces no empieza la Fase 3.

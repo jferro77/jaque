@@ -1,4 +1,57 @@
-# Sistema de diseño — «Nocturno» (definitivo desde la fase 6a, 2026-12-14)
+# Sistema de diseño — temas «Arcade neón» y «Cuaderno» (Diversión, Fase 3, 2026-12-20)
+
+Sustituyen a «Nocturno» (abajo, como historia). Elegidos por el usuario en la Fase 2 de `docs/plan-diversion.md`
+(maquetas en `docs/propuestas-visuales/index.html`). Muestra viva: **`/?v=kit`**. Reglas resumidas para las fases
+siguientes: skill `jaque-ui` (borrador en `docs/jaque-ui-skill.md`).
+
+## Temas
+- `src/ui/theme.ts`: `ThemeId = 'arcade' | 'cuaderno'` en `localStorage['jaque:theme']` y `<html data-theme>`.
+  Cualquier valor antiguo (`light`, `dark`, «como el sistema») migra a `arcade` al arrancar, sin preguntar.
+  Ya no hay modo claro/oscuro aparte: Arcade es oscuro y Cuaderno claro.
+- Selector con vista previa (`src/ui/ThemePicker.tsx`): en la bienvenida («Elige tu estilo») y en Ajustes › Apariencia.
+- Barra del navegador/Android: `#07060f` / `#f5ead6`. Manifiesto PWA: `#07060f`.
+
+## Tokens (`src/index.css`)
+- Cada token es `light-dark(Cuaderno, Arcade)`; `color-scheme` del tema decide. La variante `dark:` = Arcade.
+- Grises (fondo 900, tarjeta 800, superficie 700, texto 100, secundario 400): B `#07060f/#110f20/#2a2645/#f3f1ff/#8d88b5`;
+  C `#f5ead6/#fffaf0/#ead8b8/#3b2a1f/#74604f`.
+- Marca: B lima `#c6f432` (texto `#0b0a14`); C teja `#c4481e` (4,7:1 sobre tarjeta; el botón de juego usa `#e5643a`
+  con texto grande). Error (`coral`) B `#ff3d9a` / C `#b8344f`; `ok` `#4fd58c` / `#2f7a4f`; `flame` `#ff8a3d` / `#c4481e`.
+- Pilares B (neón) / C (acuarela, ≥ 3:1 sobre papel): tácticas `#ff3d9a`/`#b23a6b`, finales `#22e0ff`/`#2f7fa3`,
+  estrategia `#ffb31a`/`#b07806`, cálculo `#a77bff`/`#8a55a8`, medio juego `#c6f432`/`#5a7d1a`, análisis
+  `#60a5fa`/`#3d6fb5`, aperturas `#4ade80`/`#2f7a4f`. Extras: `gold`, `sky`, `ink`.
+- Variables por tema: `--line`, `--card-bg`, `--radius-*` (B 8/14/18, C 12/18/24), `--shadow-card`, `--ease-juice`,
+  tablero `--board-light/dark/hl/sel/frame` (B lavanda `#9a90d6`/`#5e549e` con marcas cian y lima; C crema `#f8e7c5`/
+  madera `#c79a62` con marcas ámbar). El color de tablero «Nocturno» de Ajustes pasa a llamarse «Del tema».
+- Fondo: B brillo violeta arriba + rejilla de 40 px; C motas de papel.
+- Clases base tematizadas: `.card` (B degradado y borde fino; C tinta y sombra desplazada), `.btn` (C pegatina
+  redonda con tinta), `.btn-primary` (B lima con filo de luz y halo), `.chip`.
+
+## Tipografía (`@fontsource`, OFL)
+- B: **Chakra Petch** 500–700 (titulares, cifras, `GameButton` en mayúsculas) + **Inter Variable**.
+- C: **Fraunces Variable** (titulares, cifras) + **Nunito Variable**. Space Grotesk se retiró.
+
+## Iconos, entrenador y kit
+- `RichIcon` (`src/ui/RichIcon.tsx`, trazados en `richIconPaths.ts`): 20 iconos detallados (base, sombra interna,
+  brillo y detalles: gemas, herrajes, núcleo…). B: degradado, filo claro y halo; C: contorno de tinta y sombra de
+  pegatina. `Icon` (trazo) sigue para glifos pequeños.
+- `Coach` dentro del marco del tema: B fondo con rejilla, contorno cian→magenta, aro de neón con arcos y piloto; C disco
+  de papel con contorno de tinta, costura y sombra. Aro/piloto: lima/verde al acertar, magenta al corregir.
+- Kit (`src/ui/game.tsx`, CSS `.g-*`): `GameButton` (B cara cortada con base 3D, rayado y destello; C pegatina con
+  costura y barniz), `GlowBar`, `XpCounter`, `StarBadge`, `Chest` (contenido visible), `ComboBadge` (×N).
+
+## Motor de feedback (`src/ui/juice.ts`)
+- `juice(evento, { el, combo })`: `tap · correct · wrong · combo · xp · star · level · chest` → sonido (`sfx.ts`,
+  Web Audio sintetizado: onda cuadrada en B, seno tipo marimba en C; el combo sube de tono), vibración
+  (`lib/haptics.ts`: `light/success/error/heavy`) y animación del elemento (pop, shake, stamp/flash, bounce).
+  `confetti()` (canvas-confetti, colores del tema) y `flyXp()` («+N XP» que vuela a `[data-xp-target]`).
+- Respeta `prefers-reduced-motion` (sin animaciones ni confeti) y los ajustes «Sonidos (jugadas y premios)»
+  (`jaque:sound`) y «Vibración» (`jaque:haptics`, nuevo; también lo respeta `buzz`).
+
+---
+
+# Historia: «Nocturno» (fase 6a de la transformación, 2026-12-14; sustituido)
+
 
 Elegido por el usuario entre 3 propuestas (Eléctrico, Nocturno, Deportivo). Tokens en `src/index.css` (`@theme`).
 

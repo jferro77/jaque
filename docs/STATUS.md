@@ -1662,6 +1662,47 @@ Ronda 2 (2026-12-20, tras la primera opinión del usuario):
 Pendiente:
 - **El usuario elige B, C o una mezcla de las dos.** Hasta entonces no empieza la Fase 3.
 
+## Diversión y motivación — Fase 3: sistema de diseño y «jugosidad» ✅ (2026-12-20)
+Hecho:
+- **Dos temas** que sustituyen a «Nocturno»: **Arcade neón** (`arcade`, oscuro) y **Cuaderno** (`cuaderno`, papel
+  claro). `src/ui/theme.ts` (`useTheme`, `setTheme`, `migrateTheme`); tokens `light-dark(Cuaderno, Arcade)` en
+  `src/index.css` (grises, marca, error, pilares, oro, formas, sombras, tablero, fondo con rejilla o motas) y estilo
+  por tema de `.card`, `.btn`, `.btn-primary`, `.chip` y el tablero. Fuentes @fontsource: Chakra Petch + Inter (B),
+  Fraunces + Nunito (C); Space Grotesk retirada. Barra del navegador y manifiesto en `#07060f`.
+- **Migración**: cualquier valor guardado de Nocturno (claro, oscuro, sistema) pasa a Arcade al arrancar, sin preguntar
+  (test en `theme.test.ts`; probado en el navegador con `jaque:theme=light`).
+- **Selector con vista previa** (`src/ui/ThemePicker.tsx`, miniatura de cada tema con entrenador, estrellas, tablero y
+  botón): en la bienvenida («Elige tu estilo») y en Ajustes › Apariencia (sustituye a Claro/Oscuro/Sistema). El color de
+  tablero «Nocturno» pasa a «Del tema».
+- **Iconos detallados** `RichIcon` (20 iconos de la maqueta, variante por tema) y **marco del entrenador** en
+  `Coach.tsx` (B aro de neón con arcos y piloto; C disco de papel con tinta; el aro cambia con el gesto).
+- **Kit de juego** (`src/ui/game.tsx`, CSS `.g-*`): `GameButton` (B y C como la maqueta), `GlowBar`, `XpCounter`,
+  `StarBadge`, `Chest` (contenido visible), `ComboBadge`; confeti y «+XP» volador en el motor.
+- **Motor de feedback** `src/ui/juice.ts`: `juice(evento)` para tap, acierto, fallo, combo, XP, estrella, nivel y
+  cofre → sonido sintetizado (`sfx.ts`, timbre por tema, combo que sube de tono), vibración y animación;
+  `confetti()` (canvas-confetti) y `flyXp()`. Respeta movimiento reducido y los ajustes «Sonidos (jugadas y premios)» y
+  «Vibración» (nuevo, `jaque:haptics`; también lo respeta `buzz`). Tests en `juice.test.ts`.
+- **Muestra interna** `/?v=kit` (`src/features/kit/KitPage.tsx`, sin enlace): temas, botones, iconos, entrenador con sus
+  7 gestos, barras, XP volador, estrellas, cofre, combo y todos los eventos del motor. Revisada a 375 px en los dos temas
+  (cofre, combo ×4, +15 XP que llega al contador, bienvenida y Ajustes); sin errores en la consola.
+- `docs/jaque-improvement/DESIGN_SYSTEM.md` reescrito (Nocturno queda como historia). Créditos de fuentes y confeti en
+  Acerca de. Textos nuevos traducidos (`src/i18n/en/diversion3.ts`).
+- 516 tests, lint sin avisos y build OK.
+
+Decisiones:
+- Sin modo claro/oscuro aparte: el tema decide el esquema. `dark:` de Tailwind = Arcade.
+- En Cuaderno la marca es `#c4481e` (el `#e5643a` de la maqueta no llega a 4,5:1 como texto); los pilares se oscurecieron
+  hasta ≥ 3:1 sobre papel. El botón de juego de C sí usa `#e5643a` (texto grande y grueso).
+- Las pantallas existentes heredan los tokens pero no se rediseñan aquí (es la Fase 8); tampoco hay aún contador de
+  XP en la cabecera: `flyXp` sube y se desvanece si no encuentra `[data-xp-target]`.
+- Sonidos sintetizados (sin ficheros ni licencias).
+
+Pendiente:
+- **Skill `jaque-ui`**: el modo automático bloqueó crear `.claude/skills/jaque-ui/SKILL.md`. El contenido está listo en
+  `docs/jaque-ui-skill.md`; falta que el usuario apruebe copiarlo ahí (y quitar el comentario de cabecera).
+- Probar sonido y vibración en un Android real (Fase 9).
+- Siguiente: Fase 4 (mapa de lecciones), usando el kit y la skill.
+
 ## Análisis de partidas — Fase 1: investigación ✅ (2026-12-20)
 Hecho:
 - `docs/investigacion-analisis.md`: cómo clasifican y presentan las jugadas Chess.com (Classification V2 por puntos

@@ -1,7 +1,10 @@
 import { useState } from 'react'
 import { KEY as ONBOARDING_KEY } from '../../onboarding/state'
-import Icon, { type IconName } from '../../../ui/Icon'
-import { getBoardTheme, setBoardTheme, setThemePref, useThemePref, type BoardTheme, type ThemePref } from '../../../ui/theme'
+import Icon from '../../../ui/Icon'
+import { getBoardTheme, setBoardTheme, useTheme, type BoardTheme } from '../../../ui/theme'
+import ThemePicker from '../../../ui/ThemePicker'
+import { hapticsEnabled, setHapticsEnabled, buzz } from '../../../lib/haptics'
+import { juice } from '../../../ui/juice'
 import { moveSound, setSoundEnabled, soundEnabled } from '../../../ui/sound'
 import MiniBoard from '../../board/MiniBoard'
 import Coach from '../../../ui/Coach'
@@ -13,14 +16,9 @@ import { SectionHead } from '../../../ui/kit'
 import { setSpeakMoves, speak, useSpeakMoves, useVoiceAvailable } from '../../../ui/speech'
 import { spokenMove } from '../../../lib/chess'
 
-const THEMES: { id: ThemePref; label: string; icon: IconName }[] = [
-  { id: 'system', label: t('Como el sistema'), icon: 'contrast' },
-  { id: 'light', label: t('Claro'), icon: 'sun' },
-  { id: 'dark', label: t('Oscuro'), icon: 'moon' },
-]
-
 const BOARDS: { id: BoardTheme; label: string; light: string; dark: string }[] = [
-  { id: 'night', label: t('Nocturno'), light: '#ebe7f6', dark: '#9284cb' },
+  // «Del tema»: los colores del tablero de Arcade o de Cuaderno (se pintan con las variables del tema actual).
+  { id: 'night', label: t('Del tema'), light: '', dark: '' },
   { id: 'slate', label: t('Pizarra'), light: '#e9eaf1', dark: '#8796c4' },
   { id: 'wood', label: t('Madera'), light: '#edd6b0', dark: '#a97a52' },
   { id: 'sea', label: t('Mar'), light: '#e3f0ee', dark: '#5f9ea0' },
@@ -28,10 +26,11 @@ const BOARDS: { id: BoardTheme; label: string; light: string; dark: string }[] =
 
 /** Apariencia: idioma, tema, colores del tablero, sonido y repetir la introducción. */
 export default function AppearanceSection() {
-  const pref = useThemePref()
+  useTheme()
   const lang = getLang()
   const [board, setBoard] = useState(getBoardTheme)
   const [sound, setSound] = useState(soundEnabled)
+  const [haptics, setHaptics] = useState(hapticsEnabled)
   const coach = useCoach()
   const voice = useVoiceAvailable()
   const speakMoves = useSpeakMoves()
@@ -46,15 +45,8 @@ export default function AppearanceSection() {
           </button>
         ))}
       </div>
-      <h3 className="font-semibold">{t('Tema')}</h3>
-      <div className="flex flex-wrap gap-2" role="radiogroup" aria-label={t('Tema')}>
-        {THEMES.map((t) => (
-          <button key={t.id} role="radio" aria-checked={pref === t.id} className="chip" onClick={() => setThemePref(t.id)}>
-            <Icon name={t.icon} size={18} />
-            {t.label}
-          </button>
-        ))}
-      </div>
+      <h3 className="font-semibold">{t('Estilo')}</h3>
+      <ThemePicker />
       <h3 className="font-semibold">{t('Entrenador')}</h3>
       <div className="flex flex-wrap gap-2" role="radiogroup" aria-label={t('Entrenador')}>
         {COACHES.map((id) => (
@@ -83,7 +75,7 @@ export default function AppearanceSection() {
               setBoard(b.id)
             }}
           >
-            <span style={{ '--board-light': b.light, '--board-dark': b.dark } as React.CSSProperties}>
+            <span style={b.light ? ({ '--board-light': b.light, '--board-dark': b.dark } as React.CSSProperties) : undefined}>
               <MiniBoard fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w" size={80} />
             </span>
             {b.label}
@@ -99,9 +91,23 @@ export default function AppearanceSection() {
             setSoundEnabled(e.target.checked)
             setSound(e.target.checked)
             moveSound()
+            if (e.target.checked) juice('correct')
           }}
         />
-        {t('Sonido de las jugadas')}
+        {t('Sonidos (jugadas y premios)')}
+      </label>
+      <label className="flex items-center gap-2 font-semibold">
+        <input
+          type="checkbox"
+          className="h-5 w-5 accent-[var(--color-brand)]"
+          checked={haptics}
+          onChange={(e) => {
+            setHapticsEnabled(e.target.checked)
+            setHaptics(e.target.checked)
+            void buzz('success')
+          }}
+        />
+        {t('Vibración')}
       </label>
       {voice && (
         <label className="flex items-center gap-2 font-semibold">

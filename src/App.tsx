@@ -55,6 +55,7 @@ const Onboarding = lazy(() => import('./features/onboarding/Onboarding'))
 const VisionPage = lazy(() => import('./features/vision/VisionPage'))
 const BlindPage = lazy(() => import('./features/vision/BlindPage'))
 const PrivacyPage = lazy(() => import('./features/account/PrivacyPage'))
+const KitPage = lazy(() => import('./features/kit/KitPage'))
 
 const TABS: { name: View['name']; label: string; icon: IconName; primary?: boolean; hint: string }[] = [
   { name: 'home', label: t('Inicio'), icon: 'home', primary: true, hint: t('Tu día y tus partidas') },
@@ -90,7 +91,7 @@ function tabOf(v: View['name']): View['name'] {
   if (v === 'mistakes' || v === 'play' || v === 'convert') return 'review'
   if (v === 'repertoire') return 'home'
   if (v === 'lessonReview') return 'lessons'
-  if (v === 'privacy') return 'account'
+  if (v === 'privacy' || v === 'kit') return 'account'
   return v
 }
 
@@ -518,6 +519,7 @@ export default function App() {
         {view.name === 'analysis' && <AnalysisPage onPlay={(fen, color) => go({ name: 'play', fen, color, back: { name: 'analysis' } })} />}
         {view.name === 'account' && <AccountPage onPrivacy={() => go({ name: 'privacy' })} />}
         {view.name === 'privacy' && <PrivacyPage onBack={() => go({ name: 'account' })} />}
+        {view.name === 'kit' && <KitPage />}
         {view.name === 'lessons' &&
           (view.master ? (
             <MasterGameView

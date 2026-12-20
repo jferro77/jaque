@@ -1,5 +1,6 @@
 import { useId } from 'react'
 import { useCoach, type CoachId, type CoachMood } from './coachPrefs'
+import { useTheme, type ThemeId } from './theme'
 
 type Persona = {
   skin: string
@@ -184,18 +185,35 @@ function Hand({ mood, p }: { mood: CoachMood; p: Persona }) {
   }
 }
 
+/** Color del aro/estado según el gesto: lima/verde al acertar, magenta al corregir, el del personaje si no. */
+function ringColor(mood: CoachMood, paper: boolean, own: string) {
+  if (mood === 'corrige') return paper ? '#c74b7b' : '#ff3d9a'
+  if (mood === 'acierto' || mood === 'celebra') return paper ? '#3f8a5f' : '#c6f432'
+  return paper ? '#f2b234' : own
+}
+
 /**
  * Entrenador de Jaque. `mood` decide el gesto según la función de la pantalla:
  * explica · piensa (cálculo) · acierto · corrige (fallo) · pista · celebra (logro) · anima (racha en riesgo).
  * El personaje lo elige el usuario en Ajustes; `who` lo fija (p. ej. en el selector).
+ * Va dentro del marco del tema: Arcade (fondo con rejilla, aro de neón con arcos y piloto) o Cuaderno (disco de papel
+ * con contorno de tinta, costura y sombra desplazada). El aro y el piloto cambian de color con el gesto.
  */
-export default function Coach({ mood = 'explica', size = 48, who, className = '' }: { mood?: CoachMood; size?: number; who?: CoachId; className?: string }) {
+export default function Coach({ mood = 'explica', size = 48, who, frame, className = '' }: { mood?: CoachMood; size?: number; who?: CoachId; /** Fuerza el marco de un tema (vista previa). */ frame?: ThemeId; className?: string }) {
   const chosen = useCoach()
+  const theme = useTheme()
+  const paper = (frame ?? theme) === 'cuaderno'
   const p = PERSONAS[who ?? chosen]
   const f = FACE[mood]
   const uid = useId()
   const clip = `${uid}c`
   const bg = `${uid}b`
+  const grid = `${uid}g`
+  const neon = `${uid}r`
+  const glow = `${uid}f`
+  const ring = ringColor(mood, paper, p.bg)
+  /** Contornos: tinta en Cuaderno, degradado cian→magenta en Arcade. */
+  const edge = paper ? '#3b2a1f' : `url(#${neon})`
   const lx = f.look ?? 0
   const [ldy, lrot, rdy, rrot] = f.brow
   const eye = (cx: number) => (
@@ -208,17 +226,54 @@ export default function Coach({ mood = 'explica', size = 48, who, className = ''
     </g>
   )
   return (
-    <svg viewBox="0 0 96 96" width={size} height={size} className={`shrink-0 ${className}`} aria-hidden="true" data-mood={mood}>
+    <svg viewBox="-4 -4 104 104" width={size} height={size} className={`shrink-0 overflow-visible ${className}`} aria-hidden="true" data-mood={mood} data-frame={paper ? 'cuaderno' : 'arcade'}>
       <defs>
         <clipPath id={clip}>
-          <circle cx="48" cy="48" r="47" />
+          <circle cx="48" cy="48" r="44" />
         </clipPath>
-        <radialGradient id={bg} cx="0.5" cy="0.35" r="0.7">
-          <stop offset="0" stopColor={p.bg} stopOpacity="0.45" />
-          <stop offset="1" stopColor={p.bg} stopOpacity="0.18" />
+        <radialGradient id={bg} cx="0.5" cy="0.42" r="0.65">
+          {paper ? (
+            <>
+              <stop offset="0" stopColor={p.bg} stopOpacity="0.45" />
+              <stop offset="1" stopColor={p.bg} stopOpacity="0.75" />
+            </>
+          ) : (
+            <>
+              <stop offset="0" stopColor={p.bg} stopOpacity="0.55" />
+              <stop offset="0.55" stopColor="#1a1035" />
+              <stop offset="1" stopColor="#07060f" />
+            </>
+          )}
         </radialGradient>
+        {!paper && (
+          <>
+            <pattern id={grid} width="8" height="8" patternUnits="userSpaceOnUse">
+              <path d="M8 0H0V8" fill="none" stroke="#ffffff" strokeOpacity="0.07" strokeWidth="0.6" />
+            </pattern>
+            <linearGradient id={neon} x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stopColor="#22e0ff" />
+              <stop offset="0.45" stopColor="#22e0ff" stopOpacity="0" />
+              <stop offset="0.55" stopColor="#ff3d9a" stopOpacity="0" />
+              <stop offset="1" stopColor="#ff3d9a" />
+            </linearGradient>
+            <filter id={glow} x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="2.2" result="b" />
+              <feMerge>
+                <feMergeNode in="b" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </>
+        )}
       </defs>
-      <circle cx="48" cy="48" r="47" fill={`url(#${bg})`} />
+      {paper && (
+        <>
+          <circle cx="50.5" cy="51" r="46.5" fill="#3b2a1f" />
+          <circle cx="48" cy="48" r="46" fill="#fffaf0" />
+        </>
+      )}
+      <circle cx="48" cy="48" r="44" fill={`url(#${bg})`} />
+      {!paper && <circle cx="48" cy="48" r="44" fill={`url(#${grid})`} />}
       <g clipPath={`url(#${clip})`}>
         {p.hairBack && <path d={p.hairBack} fill={p.hair} />}
         {/* Cuello y sombra bajo la mandíbula */}
@@ -229,11 +284,19 @@ export default function Coach({ mood = 'explica', size = 48, who, className = ''
         <path d="M40 68.5L48 80L56 68.5L54 66.5C51 70 45 70 42 66.5Z" fill={p.shirt} />
         <path d="M40 68.5L44.5 88L48 80ZM56 68.5L51.5 88L48 80Z" fill={p.clothDark} />
         <path d="M26 74C30 82 31 92 30 100" stroke={p.clothDark} strokeWidth="1.2" fill="none" opacity="0.6" />
+        <path d="M6 100C8 80 24 72 40 68.5M56 68.5C72 72 88 80 90 100" stroke={edge} strokeWidth="1.6" fill="none" opacity="0.9" />
+        {!paper && (
+          <g>
+            <circle cx="30" cy="84" r="2.6" fill="#0b0a14" stroke="#c6f432" strokeWidth="1" />
+            <path d="M28.8 84.6l1-2 1 1.2 .8-1.4" stroke="#c6f432" strokeWidth="0.7" fill="none" />
+          </g>
+        )}
         {/* Orejas y cara */}
         <ellipse cx="33.5" cy="44" rx="3.2" ry="5" fill={p.shade} />
         <ellipse cx="62.5" cy="44" rx="3.2" ry="5" fill={p.shade} />
         <path d="M33 38C33 26 40 20 48 20C56 20 63 26 63 38C63 48 60.5 56 54.5 60.5C51.5 62.5 44.5 62.5 41.5 60.5C35.5 56 33 48 33 38Z" fill={p.skin} />
         <path d="M58 30C62 36 62.5 46 59.5 53C57.5 57.5 55 60 52 61.5C56.5 57 60 48 58 30Z" fill={p.shade} opacity="0.45" />
+        <path d="M33 38C33 26 40 20 48 20C56 20 63 26 63 38C63 48 60.5 56 54.5 60.5C51.5 62.5 44.5 62.5 41.5 60.5C35.5 56 33 48 33 38Z" fill="none" stroke={edge} strokeWidth="1.5" opacity="0.75" />
         {p.beard && <path d={p.beard} fill={p.hair} fillRule="evenodd" />}
         {p.curls && <path d="M33.5 38C33 33 33.5 30 35 28M62.5 38C63 33 62.5 30 61 28" stroke={p.hair} strokeWidth="2.4" fill="none" />}
         {p.curls?.map(([x, y, r]) => <circle key={`${x}-${y}`} cx={x} cy={y} r={r} fill={p.hair} />)}
@@ -277,7 +340,27 @@ export default function Coach({ mood = 'explica', size = 48, who, className = ''
             <circle cx="24" cy="12" r="1.8" fill="#ffb020" />
           </g>
         )}
+        {mood === 'corrige' && <rect x="4" y="4" width="88" height="88" fill={paper ? '#c74b7b' : '#ff3d9a'} opacity="0.1" />}
       </g>
+      {paper ? (
+        <g>
+          <circle cx="48" cy="48" r="44.5" stroke="#3b2a1f" strokeWidth="3" fill="none" />
+          <circle cx="48" cy="48" r="40.5" stroke="#fffaf0" strokeOpacity="0.5" strokeWidth="1.2" strokeDasharray="3 3" fill="none" />
+          <circle cx="83" cy="83" r="7" fill={ring} stroke="#3b2a1f" strokeWidth="2.2" />
+          <circle cx="81" cy="81" r="1.8" fill="#fff" opacity="0.7" />
+        </g>
+      ) : (
+        <g>
+          <g filter={`url(#${glow})`} fill="none" stroke={ring}>
+            <circle cx="48" cy="48" r="45.5" strokeWidth="2.2" />
+            <path d="M48 -0.5A48.5 48.5 0 0 1 82.3 13.7" strokeWidth="2.4" strokeLinecap="round" />
+            <path d="M13.7 82.3A48.5 48.5 0 0 1 -0.5 48" strokeWidth="2.4" strokeLinecap="round" />
+          </g>
+          <circle cx="48" cy="48" r="45.5" stroke="#fff" strokeOpacity="0.5" strokeWidth="0.6" fill="none" />
+          <circle cx="84" cy="84" r="6" fill="#0b0a14" stroke={ring} strokeWidth="1.6" />
+          <circle cx="84" cy="84" r="2.6" fill={ring} filter={`url(#${glow})`} />
+        </g>
+      )}
     </svg>
   )
 }

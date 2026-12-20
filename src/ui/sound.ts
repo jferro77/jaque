@@ -1,4 +1,4 @@
-/** Sonido de las jugadas, sintetizado (sin ficheros de audio). Se puede apagar en Cuenta. */
+/** Sonidos sintetizados (sin ficheros de audio): jugadas y efectos del kit de juego. Se pueden apagar en Ajustes. */
 const KEY = 'jaque:sound'
 
 export const soundEnabled = () => localStorage.getItem(KEY) !== 'off'
@@ -6,13 +6,26 @@ export const setSoundEnabled = (on: boolean) => (on ? localStorage.removeItem(KE
 
 let ctx: AudioContext | null = null
 
-/** Un «toc» corto de madera; más grave si hay captura. */
-export function moveSound(capture = false) {
-  // El navegador solo deja sonar después de que el usuario haya tocado la página.
-  if (!soundEnabled() || typeof AudioContext === 'undefined' || navigator.userActivation?.hasBeenActive === false) return
+/**
+ * Contexto de audio listo para sonar, o `null` si el sonido está apagado, no hay Web Audio o el usuario aún no ha
+ * tocado la página (el navegador no deja sonar antes).
+ */
+export function audio(): AudioContext | null {
+  if (!soundEnabled() || typeof AudioContext === 'undefined' || navigator.userActivation?.hasBeenActive === false) return null
   try {
     ctx ??= new AudioContext()
     if (ctx.state === 'suspended') void ctx.resume()
+    return ctx
+  } catch {
+    return null
+  }
+}
+
+/** Un «toc» corto de madera; más grave si hay captura. */
+export function moveSound(capture = false) {
+  const ctx = audio()
+  if (!ctx) return
+  try {
     const t = ctx.currentTime
     const osc = ctx.createOscillator()
     const gain = ctx.createGain()

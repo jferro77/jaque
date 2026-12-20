@@ -18,6 +18,7 @@ import type { CoachMood } from '../../ui/coachPrefs'
 import Flame from '../../ui/Flame'
 import { pillarSoft } from '../lessons/look'
 import Logo from '../../ui/Logo'
+import ThemePicker from '../../ui/ThemePicker'
 import { historyStep, KEY, TEST_KEY } from './state'
 import { getLang, LANGS, t } from '../../i18n'
 import { setLang } from '../../i18n/prefs'
@@ -158,6 +159,11 @@ export default function Onboarding({ onDone, onPrivacy }: { onDone: (next: 'home
             ))}
           </ul>
           <p className="text-sm font-semibold text-gray-300">{t('Gratis y sin anuncios')}</p>
+          <div className="space-y-2">
+            <p className="font-display text-lg font-bold">{t('Elige tu estilo')}</p>
+            <ThemePicker compact />
+            <p className="text-xs text-gray-400">{t('Puedes cambiarlo cuando quieras en Ajustes.')}</p>
+          </div>
           <div className="flex flex-wrap gap-3">
             <button className="btn btn-primary min-h-12 px-6 text-base" onClick={() => setStep('level')}>
               {t('Empezar')}

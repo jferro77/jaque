@@ -1,51 +1,65 @@
 import { useEffect, useState } from 'react'
 
-export type ThemePref = 'system' | 'light' | 'dark'
+/**
+ * Temas de Jaque (Fase 3 de diversión): **B · Arcade neón** (oscuro) y **C · Cuaderno** (papel claro).
+ * Sustituyen a «Nocturno» (que tenía modo claro, oscuro y «como el sistema»).
+ * El documento lleva `data-theme="arcade|cuaderno"`; los tokens están en `src/index.css`.
+ */
+export type ThemeId = 'arcade' | 'cuaderno'
+export const THEMES: readonly ThemeId[] = ['arcade', 'cuaderno']
 const KEY = 'jaque:theme'
 const EVENT = 'jaque:theme'
 
-export function getThemePref(): ThemePref {
-  const v = localStorage.getItem(KEY)
-  return v === 'light' || v === 'dark' ? v : 'system'
+/** Color de la barra del navegador / Android por tema. */
+export const THEME_BAR: Record<ThemeId, string> = { arcade: '#07060f', cuaderno: '#f5ead6' }
+
+const isTheme = (v: string | null): v is ThemeId => v === 'arcade' || v === 'cuaderno'
+
+/**
+ * Lo guardado → tema. Cualquier valor de «Nocturno» ('light', 'dark' o nada = «como el sistema») pasa a Arcade
+ * sin preguntar: es el más parecido (fondo oscuro y lima).
+ */
+export function migrateTheme(stored: string | null): ThemeId {
+  return isTheme(stored) ? stored : 'arcade'
 }
 
-function resolved(pref: ThemePref): 'light' | 'dark' {
-  if (pref !== 'system') return pref
-  return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+export function getTheme(): ThemeId {
+  return migrateTheme(localStorage.getItem(KEY))
 }
 
 /** Aplica el tema al documento (atributo `data-theme` y color de la barra del navegador). */
-export function applyTheme(pref = getThemePref()) {
-  const t = resolved(pref)
-  document.documentElement.dataset.theme = t
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', t === 'dark' ? '#14121f' : '#f2f3f8')
+export function applyTheme(theme = getTheme()) {
+  document.documentElement.dataset.theme = theme
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEME_BAR[theme])
 }
 
-export function setThemePref(pref: ThemePref) {
-  if (pref === 'system') localStorage.removeItem(KEY)
-  else localStorage.setItem(KEY, pref)
-  applyTheme(pref)
+export function setTheme(theme: ThemeId) {
+  localStorage.setItem(KEY, theme)
+  applyTheme(theme)
   window.dispatchEvent(new CustomEvent(EVENT))
 }
 
 export function initTheme() {
+  // Migración de «Nocturno»: se guarda ya el tema nuevo para que no dependa del sistema.
+  const stored = localStorage.getItem(KEY)
+  if (!isTheme(stored)) localStorage.setItem(KEY, migrateTheme(stored))
   applyTheme()
   document.documentElement.dataset.board = getBoardTheme()
-  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => applyTheme())
 }
 
-export function useThemePref(): ThemePref {
-  const [pref, setPref] = useState(getThemePref)
+export function useTheme(): ThemeId {
+  const [theme, set] = useState(getTheme)
   useEffect(() => {
-    const on = () => setPref(getThemePref())
+    const on = () => set(getTheme())
     window.addEventListener(EVENT, on)
     return () => window.removeEventListener(EVENT, on)
   }, [])
-  return pref
+  return theme
 }
 
 // ---------- Colores del tablero ----------
 
+/** `night` (nombre antiguo) es ahora «del tema»: los colores del tablero de Arcade o de Cuaderno. */
 export type BoardTheme = 'night' | 'slate' | 'wood' | 'sea'
 const BOARD_KEY = 'jaque:board'
 

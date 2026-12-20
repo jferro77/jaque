@@ -160,8 +160,8 @@ export default defineConfig({
         short_name: 'Jaque',
         description: 'Aprende y mejora en ajedrez cada día.',
         lang: 'es',
-        theme_color: '#151822',
-        background_color: '#151822',
+        theme_color: '#07060f',
+        background_color: '#07060f',
         display: 'standalone',
         icons: [
           { src: 'pwa-192.png', sizes: '192x192', type: 'image/png' },

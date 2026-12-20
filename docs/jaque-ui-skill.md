@@ -1,0 +1,75 @@
+<!-- Borrador de la skill de proyecto `jaque-ui` (Fase 3 de diversión). Debe ir en .claude/skills/jaque-ui/SKILL.md;
+     el modo automático bloqueó escribir ahí: pendiente de que el usuario lo apruebe. -->
+---
+name: jaque-ui
+description: Sistema de diseño y «jugosidad» de Jaque (temas Arcade neón y Cuaderno, kit de juego, motor de feedback). Úsala siempre que vayas a crear o rediseñar una pantalla, componente, botón, icono, celebración, recompensa, sonido o animación de la app Jaque (fases 4–9 de docs/plan-diversion.md: mapa de lecciones, pantalla de recompensa, combos, repaso, niveles, resto de pantallas), aunque la petición no diga «diseño» ni «tema».
+---
+
+# Jaque UI — reglas del sistema de diseño
+
+Jaque tiene **dos temas** elegidos por el usuario y nada más (no hay claro/oscuro aparte):
+
+| | B · Arcade neón (`arcade`) | C · Cuaderno (`cuaderno`) |
+|---|---|---|
+| Esquema | oscuro (`color-scheme: dark`) | claro (`color-scheme: light`) |
+| Fondo / tarjeta | `#07060f` con rejilla y brillo violeta / degradado `#16132b→#0d0b1a`, borde 1 px `#2a2645` | papel `#f5ead6` con motas / `#fffaf0`, contorno de tinta 2,5 px `#3b2a1f` y sombra desplazada `4px 4px 0` |
+| Marca | lima `#c6f432` (texto `#0b0a14`) | teja `#c4481e` (botón de juego `#e5643a`) |
+| Letra | Chakra Petch (titulares, cifras, botones en MAYÚSCULAS) + Inter | Fraunces (titulares, cifras) + Nunito |
+| Forma | esquinas cortadas, hexágonos, radios pequeños | redondo, pegatina con costura |
+| Movimiento | seco y rápido `cubic-bezier(.2,.8,.2,1)`, destellos, parpadeo | elástico `cubic-bezier(.3,1.4,.5,1)`, sello, balanceo, confeti de papel |
+
+Referencia visual: `docs/propuestas-visuales/index.html` (temas B y C). Muestra viva de todo: **`/?v=kit`**.
+Detalle de tokens: `docs/jaque-improvement/DESIGN_SYSTEM.md`.
+
+## Cómo funciona el tema
+- `src/ui/theme.ts`: `useTheme()`, `getTheme()`, `setTheme()`; `<html data-theme="arcade|cuaderno">`.
+  Quien tenía «Nocturno» pasa a `arcade` (`migrateTheme`). El selector con vista previa es `src/ui/ThemePicker.tsx`
+  (bienvenida y Ajustes › Apariencia).
+- **Tokens** en `src/index.css` como `light-dark(Cuaderno, Arcade)`. Usa SIEMPRE clases/variables de token
+  (`bg-gray-800`, `text-gray-100`, `text-brand`, `var(--color-tactics)`…), nunca hex sueltos en componentes nuevos:
+  así un componente sirve en los dos temas sin código extra.
+- La rampa de grises es «al revés» en Cuaderno: `gray-900` = fondo, `gray-800` = tarjeta, `gray-100` = texto,
+  `gray-400` = texto secundario (≥ 4,5:1), `gray-700` = superficie suave/borde.
+- Pilares: `--color-tactics|endgames|strategy|calc|middlegame|analysis|openings` (B neón, C acuarela ≥ 3:1).
+  Texto sobre fondo de pilar → `pillarInk(color)`; fondo suave → `pillarSoft(color)` (`features/lessons/look.ts`).
+- Extras: `--color-gold` (estrellas, XP), `--color-sky`, `--color-ink`, `--color-flame`; variables por tema
+  `--line`, `--card-bg`, `--ease-juice`, `--board-*`.
+- `dark:` de Tailwind = Arcade. Para estilos distintos por tema en CSS: `[data-theme='arcade'] .x {}` /
+  `[data-theme='cuaderno'] .x {}`. En TSX, `useTheme()` solo si cambia el dibujo (SVG), no para colores.
+- Clases base ya tematizadas: `.card`, `.btn`, `.btn-primary`, `.btn-ghost`, `.chip`, tablero (`--board-light/dark/hl/sel/frame`).
+
+## Kit de juego (`src/ui/game.tsx`) — úsalo antes de inventar
+- `GameButton` (icon?, variant primary|ghost): **la** acción principal de la pantalla; una por pantalla. B: cara
+  lima cortada con destello; C: pegatina naranja con costura. Para acciones secundarias, `.btn`.
+- `GlowBar value color label`: progreso con brillo que barre (objetivo diario, dominio, bloque 2/4).
+- `XpCounter value target`: cifra que cuenta; con `target` es el destino de `flyXp`.
+- `StarBadge stars(0–3)`: estrellas al terminar (estampa en C, destello en B).
+- `Chest open contents onOpen`: cofre con **contenido visible** (nunca botín opaco).
+- `ComboBadge combo`: ×N desde 2 aciertos seguidos; sube de color a ×4 y ×6.
+- `RichIcon name color size` (`src/ui/RichIcon.tsx`): iconos detallados (flame, star, bolt, crown, chest, home, map,
+  puzzle, trophy, user, castle, lock, check, book, repeat, bulb, target, crack, knight, gift). Para protagonistas
+  (≥ 24 px). Los glifos pequeños de interfaz siguen con `Icon` (trazo).
+- `Coach mood size` (`src/ui/Coach.tsx`): el entrenador va dentro del marco del tema (B aro de neón; C disco de
+  papel con tinta); el aro y el piloto se tiñen según el gesto. `CoachSays` (kit.tsx) = entrenador + bocadillo.
+
+## Motor de feedback (`src/ui/juice.ts`) — un único punto
+- `juice(event, { el, combo })` con `event` ∈ `tap | correct | wrong | combo | xp | star | level | chest`: sonido
+  sintetizado (`sfx.ts`, timbre por tema), vibración (`lib/haptics.ts`) y animación del elemento `el`.
+  Ya respeta `prefers-reduced-motion` (sin animación ni confeti), el ajuste «Sonidos» (`jaque:sound`) y
+  «Vibración» (`jaque:haptics`). **No llames a `buzz`, `AudioContext` ni `navigator.vibrate` directamente** en
+  código nuevo: pasa por `juice`.
+- `flyXp(elementoOrigen, n)`: «+n XP» vuela hasta `[data-xp-target]` y lo hace saltar.
+- `confetti('small'|'big', el?)`: confeti con los colores del tema (carga `canvas-confetti` bajo demanda).
+- Mapa: acierto → `correct`; acierto seguido → `combo` con `combo: n`; fallo → `wrong` (suave, informa, no castiga);
+  estrella ganada → `star`; subir de nivel/objetivo cumplido → `level`; abrir cofre → `chest`; botón de juego → `tap`.
+
+## Reglas de diseño (de la investigación y el plan)
+1. **Visual antes que texto**: una cifra o dibujo grande por pantalla y como mucho una frase del entrenador.
+2. Solo brilla lo importante (B): botón principal, nodo actual, racha. El resto, apagado.
+3. Recompensa ligada al acierto y a la precisión, **nunca a la velocidad**. Sin vidas, sin muros, sin rivales
+   falsos, sin cofres aleatorios opacos, sin culpa.
+4. Todo componente nuevo se mira en los dos temas (`/?v=kit` o cambiando en Ajustes) y a 375 px.
+5. Textos en español dentro de `t('…')` con traducción en `src/i18n/en/` (el test de i18n falla si falta).
+6. Contraste: texto ≥ 4,5:1 (usa `gray-400` o más oscuro en C para secundario), glifos ≥ 3:1.
+7. Al añadir piezas al kit: componente en `src/ui/game.tsx`, CSS `.g-*` por tema al final de `src/index.css`,
+   una entrada en `/?v=kit` y una línea aquí.

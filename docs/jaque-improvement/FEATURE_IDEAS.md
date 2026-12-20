@@ -295,6 +295,9 @@ progreso de «cero a experto».
 - **Impacto**: alto *si* funciona, pero NEW-001 con selección por MultiPV ya da un rival «suficientemente humano».
 - **Recomendación**: **no ahora**; prototipo solo si tras NEW-001 los usuarios dicen que el rival no se siente
   natural. Investigar antes tamaño y licencia de Maia-2.
+- **Resultado (I12, 2026-12-20)**: viable sin cambiar el alcance con **Maia-1** (GPL-3, 1,3 MB por nivel, inferencia
+  propia en TypeScript, sin runtime ni cambios de CSP). Implementada como «Estilo: Humano» en Jugar. Datos y fuentes en
+  `COMPETITIVE_RESEARCH.md` §17; Maia-2/3 descartadas por ahora (conversión propia o 45,7 MB + runtime).
 
 ### NEW-015 · Estadísticas de apertura precalculadas (explorador offline)
 - **Referencia**: explorador de Lichess (Masters/Lichess); ChessTempo sincroniza con estadísticas de explorador · **Fuentes**: §2, §4.

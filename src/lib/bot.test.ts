@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { BOTS, botAcceptsDraw, botFor, lineScore, ownGame, pickBotMove } from './bot'
+import { BOTS, botAcceptsDraw, botFor, chooseBotMove, humanBot, lineScore, MAIA_RATINGS, maiaRating, ownGame, pickBotMove } from './bot'
 import type { EngineLine } from './review'
 
 const line = (uci: string, cp?: number, mate?: number): EngineLine => ({ cp, mate, pv: [uci] })
@@ -69,5 +69,21 @@ describe('partida propia', () => {
     expect(g.practice).toBeUndefined()
     expect(ownGame({ ...base, userColor: 'white', outcome: 'loss', practice: true })).toMatchObject({ result: '0-1', practice: true, blackRating: 1000 })
     expect(ownGame({ ...base, userColor: 'white', outcome: 'draw', practice: false }).result).toBe('1/2-1/2')
+  })
+})
+
+describe('rival humano (NEW-014)', () => {
+  const lines: EngineLine[] = [{ cp: 30, pv: ['e2e4'] }]
+  it('cada nivel usa un modelo de Maia, de 1100 a 1900', () => {
+    expect(BOTS.map((b) => maiaRating(b.level))).toEqual([...MAIA_RATINGS])
+    expect(maiaRating(0)).toBe(1100)
+    expect(maiaRating(9)).toBe(1900)
+  })
+  it('el perfil humano guarda el rating del modelo y conserva el resto', () => {
+    expect(humanBot(3)).toEqual({ ...botFor(3), rating: 1500 })
+  })
+  it('juega la jugada de Maia y, si no hay, la del rival entrenador', () => {
+    expect(chooseBotMove('d2d4', lines, botFor(3))).toBe('d2d4')
+    expect(chooseBotMove(null, lines, botFor(3))).toBe('e2e4')
   })
 })

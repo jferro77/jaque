@@ -31,6 +31,7 @@ const [VERSION, BUILT] = __APP_VERSION__.split('+')
 
 const CREDITS: { name: string; what: string; license: string; url: string }[] = [
   { name: 'Stockfish', what: t('motor de análisis'), license: 'GPL-3.0', url: 'https://github.com/official-stockfish/Stockfish' },
+  { name: 'Maia Chess (Maia-1)', what: t('rival humano'), license: 'GPL-3.0', url: 'https://github.com/CSSLab/maia-chess' },
   { name: 'Chessground', what: t('tablero'), license: 'GPL-3.0', url: 'https://github.com/lichess-org/chessground' },
   { name: 'chess.js', what: t('reglas del ajedrez'), license: 'BSD-2-Clause', url: 'https://github.com/jhlywa/chess.js' },
   { name: 'ts-fsrs', what: t('repaso espaciado'), license: 'MIT', url: 'https://github.com/open-spaced-repetition/ts-fsrs' },

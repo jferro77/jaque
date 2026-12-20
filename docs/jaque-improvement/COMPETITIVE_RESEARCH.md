@@ -305,3 +305,42 @@ desviaciones de repertorio en líneas; historial de puzzles; compartir/copiar po
 - Un ex-CPO de Duolingo cuenta que un experimento de gamificación (otra mecánica) dio **resultado neutro** en retención
   ([Lenny's Newsletter](https://www.lennysnewsletter.com/p/how-duolingo-reignited-user-growth)): no toda mecánica funciona.
 - [J] Lección: retos por *actividades variadas*, no por XP; dentro del plan, no aparte.
+
+## 17. NEW-014 Rival «humano» (Maia) — viabilidad (2026-12-20, sesión I12)
+Fuentes consultadas el 2026-12-20; tamaños medidos sobre los ficheros publicados.
+
+| Modelo | Licencia (código / pesos) | Formato | Tamaño | En navegador |
+|---|---|---|---|---|
+| **Maia-1** (9 redes, 1100–1900 de 100 en 100) | GPL-3.0 (repo; sin licencia aparte para los pesos, que van en el repo) | red de lc0 `.pb.gz` (protobuf, LINEAR16) | **1,24–1,33 MB cada una**; las 9 = 11,6 MB | no hay ONNX oficial; red pequeña (6 bloques × 64 filtros, SE) |
+| **Maia-2** (modelo único, rapid y blitz) | MIT, código y pesos (`rapid_model.pt`, `blitz_model.pt`) | PyTorch `.pt` | sin cifra publicada en el README | habría que convertirlo a ONNX nosotros |
+| **Maia-3** (5M/23M/79M parámetros) | AGPL-3.0 (código; licencia de pesos no indicada en el repo) | PyTorch `.pt` | la web la usa como ONNX de **45,7 MB** (`maia3_simplified.onnx`) | maiachess.com la ejecuta con onnxruntime-web |
+
+- Maia-1: [repo CSSLab/maia-chess](https://github.com/CSSLab/maia-chess) (GPL, «saved as Leela Chess networks», se
+  carga con lc0 `go nodes 1`) · tamaños: [API del repo, `maia_weights/`](https://api.github.com/repos/CSSLab/maia-chess/contents/maia_weights)
+  · formato: [net.proto de lczero-common](https://github.com/LeelaChessZero/lczero-common/blob/master/proto/net.proto)
+  (lo comprobamos leyendo la cabecera: entrada clásica de 112 planos, red SE, política convolucional, valor WDL).
+- Maia-2: [repo CSSLab/maia2](https://github.com/CSSLab/maia2) (MIT para código y pesos; recomienda Maia-3 para
+  proyectos nuevos) · [artículo](https://arxiv.org/abs/2409.20553).
+- Maia-3: [repo CSSLab/maia3](https://github.com/CSSLab/maia3) (AGPL-3.0; motor UCI en Python) ·
+  [frontend de maiachess.com](https://github.com/CSSLab/maia-platform-frontend) (GPL-3.0; `public/maia3/maia3_simplified.onnx`
+  45,7 MB; `public/ort/ort-wasm-simd-threaded.wasm` 11,8 MB; la red se guarda en IndexedDB).
+- onnxruntime-web: [despliegue](https://onnxruntime.ai/docs/tutorials/web/deploy.html) (desde la v1.19 funciona con
+  CSP restrictiva si se sirven sus ficheros; el *proxy worker* no, porque usa Blob) ·
+  [opciones](https://onnxruntime.ai/docs/tutorials/web/env-flags-and-session-options.html) (multihilo solo con
+  `crossOriginIsolated`; `numThreads = 1` si no) · [WebGPU](https://onnxruntime.ai/docs/tutorials/web/ep-webgpu.html)
+  (contexto seguro; Chrome/Edge recientes, también Android; Firefox y Safari con bandera o en pruebas).
+
+**Conclusiones [J]**
+- *Licencia*: Maia-1 (GPL-3) es compatible con Jaque (GPL-3) y se puede redistribuir; hay que acreditarla (hecho en
+  «Acerca de»). Maia-2 (MIT) también lo sería; Maia-3 (AGPL) añadiría obligaciones de red y la licencia de sus pesos
+  no está clara: descartado por ahora.
+- *Tamaño*: Maia-1 ≈ 1,3 MB por nivel (gzip). Con 5 niveles (1100, 1300, 1500, 1700, 1900) son 6,4 MB, descargados
+  solo al jugar contra el rival humano o con «Descargar todo». Maia-3 en navegador = 45,7 MB + 11,8 MB de runtime: no
+  razonable para móvil.
+- *Runtime*: la red de Maia-1 es tan pequeña (~38 M multiplicaciones por jugada) que no hace falta onnxruntime: una
+  implementación propia en TypeScript (≈300 líneas, sin WASM) evita los 11,8 MB del runtime, no toca la CSP
+  (`script-src 'self' 'wasm-unsafe-eval'` ya existente ni `worker-src`) y funciona en cualquier WebView de Android.
+- *Latencia medida*: ≈50 ms por jugada en escritorio (Node y navegador de la vista previa); en un móvil de gama
+  media se estima 3–5× más (≈150–250 ms) [J, no medido en dispositivo], por debajo del tiempo que ya piensa el motor.
+- *Limitaciones*: Maia-1 solo cubre 1100–1900 (el nivel 1 juega como 1100, algo más fuerte que el rival «entrenador»);
+  sin búsqueda, puede dejar pasar mates (es lo que hace un humano de ese nivel).

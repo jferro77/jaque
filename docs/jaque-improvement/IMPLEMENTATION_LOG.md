@@ -300,3 +300,20 @@ lección, inglés: «Passed pawn» marcado y altavoz oculto al no haber voz ingl
   `gamification/store.ts`) y sección «Temporada» en Logros. Cargador: `features/plan/weekly.ts`.
 - Pruebas: `npm test` (463), lint y build pasan. Vista previa a 375 px y escritorio: anillos con progreso parcial,
   las 4 completas (medalla, aviso, Logros) y navegación de la tarea sugerida a Jugar.
+
+## I12 — NEW-014 Rival «humano» (Maia-1) (2026-12-20)
+- Viabilidad primero (`COMPETITIVE_RESEARCH.md` §17): Maia-1 GPL-3 (compatible), 1,3 MB por nivel, formato lc0.
+  Maia-3 en navegador pesa 45,7 MB + 11,8 MB de onnxruntime-web: descartada. Sin cambio de alcance → fase 2.
+- Inferencia propia sin dependencias en `src/lib/maia/`: `weights.ts` (lector de protobuf de lc0, LINEAR16, BN
+  plegada, gunzip con `DecompressionStream`), `policy.ts` (1858 jugadas y mapa de política convolucional, idéntico a
+  `policy_index.py` de lczero-training), `net.ts` (112 planos con historia de 8 posiciones, torre SE, política y WDL;
+  `moveProbs`, `pickMaiaMove`: la favorita o, a veces, otra ≥ 40 % de ella). Tests con la red real (`net.test.ts`).
+- Modelos en `public/maia/maia-{1100,1300,1500,1700,1900}.bin` (6,4 MB, nivel 1–5 → `maiaRating`). Se descargan al
+  jugar (`features/play/maiaModel.ts`), caché `jaque-maia` del service worker (sin guardar respuestas HTML) y en
+  «Descargar todo» (`account/offline.ts`). En la APK van dentro del paquete (+6,4 MB).
+- Jugar: selector «Estilo» Entrenador/Humano; `BotGame` recibe `maia` y elige con Maia (`chooseBotMove`); el motor
+  sigue dando la evaluación (tablas, análisis). Si el modelo falta o falla, aviso y rival «entrenador». Créditos en
+  «Acerca de». Textos en `i18n/en/improve12.ts`.
+- Pruebas: `npm test`, lint y build pasan. Vista previa a 375 px y escritorio: selector, partida contra «Humano · 1100»
+  (1.e4 e5) y «Humano · 1700» con negras (abre 1.e4), y caída al entrenador con el modelo ausente. ≈50 ms por jugada
+  en el navegador de escritorio; sin medir en un móvil real.

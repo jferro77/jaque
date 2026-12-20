@@ -1,6 +1,8 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Chess } from 'chess.js'
-import { BOTS, botFor, ownGame, type BotProfile } from '../../lib/bot'
+import { BOTS, botFor, humanBot, maiaRating, ownGame, type BotProfile } from '../../lib/bot'
+import type { MaiaWeights } from '../../lib/maia/weights'
+import { loadMaia } from './maiaModel'
 import type { Color } from '../../lib/chess'
 import { db } from '../../lib/db'
 import { runAnalysis } from '../review/analysisQueue'
@@ -19,6 +21,8 @@ type ColorChoice = Color | 'random'
 
 interface Setup {
   level: number
+  /** NEW-014: rival «humano» (Maia) en vez del rival «entrenador». */
+  human?: boolean
   color: ColorChoice
   aids: Aids
 }
@@ -27,6 +31,7 @@ interface Setup {
 interface Current {
   id: string
   level: number
+  human?: boolean
   color: Color
   aids: Aids
   moves: string[]
@@ -48,11 +53,29 @@ export default function PlayPage({ level, onOpenGame }: { level: number; onOpenG
   const [setup, setSetup] = useState<Setup>(() => (readJson(SETUP_KEY) as Setup | null) ?? { level, color: 'random', aids: { warn: true, hint: true, undo: true } })
   const [current, setCurrent] = useState<Current | null>(() => readJson(CURRENT_KEY) as Current | null)
   const [saved, setSaved] = useState<string | null>(null)
+  /** Red del rival humano por nivel: net null = no disponible (juega el rival «entrenador»). */
+  const [loadedMaia, setLoadedMaia] = useState<{ level: number; net: MaiaWeights | null } | null>(null)
+  const wantsHuman = !!current?.human
+  const humanLevel = current?.level ?? 0
+  /** undefined = cargando la red del nivel de la partida. */
+  const maia = loadedMaia?.level === humanLevel ? loadedMaia.net : undefined
+
+  useEffect(() => {
+    if (!wantsHuman) return
+    let live = true
+    loadMaia(humanLevel).then(
+      (net) => live && setLoadedMaia({ level: humanLevel, net }),
+      () => live && setLoadedMaia({ level: humanLevel, net: null }),
+    )
+    return () => {
+      live = false
+    }
+  }, [wantsHuman, humanLevel])
 
   function start(s: Setup = setup) {
     localStorage.setItem(SETUP_KEY, JSON.stringify(s))
     const color: Color = s.color === 'random' ? (Math.random() < 0.5 ? 'white' : 'black') : s.color
-    const c: Current = { id: newId(), level: s.level, color, aids: s.aids, moves: [], practice: false }
+    const c: Current = { id: newId(), level: s.level, human: !!s.human, color, aids: s.aids, moves: [], practice: false }
     localStorage.setItem(CURRENT_KEY, JSON.stringify(c))
     setSaved(null)
     setCurrent(c)
@@ -62,7 +85,7 @@ export default function PlayPage({ level, onOpenGame }: { level: number; onOpenG
     localStorage.removeItem(CURRENT_KEY)
     // Una partida sin jugadas tuyas no se guarda (rendirse nada más empezar).
     if (!r.moves.length) return
-    const bot = botFor(c.level)
+    const bot = c.human && loadedMaia?.net && loadedMaia.level === c.level ? humanBot(c.level) : botFor(c.level)
     const game = ownGame({
       id: c.id,
       moves: r.moves,
@@ -81,14 +104,23 @@ export default function PlayPage({ level, onOpenGame }: { level: number; onOpenG
   }
 
   if (current) {
-    const bot = botFor(current.level)
+    if (current.human && maia === undefined) return <MaiaLoading level={current.level} />
+    const human = !!current.human && !!maia
+    const bot = human ? humanBot(current.level) : botFor(current.level)
     return (
       <div className="space-y-3">
+        {current.human && !maia && (
+          <CoachSays mood="explica" tone="bad">
+            <p>{t('No se pudo descargar el rival humano: juegas contra el entrenador.')}</p>
+          </CoachSays>
+        )}
         <BotGame
           key={current.id}
           startFen={START}
           color={current.color}
           bot={bot}
+          maia={human ? maia : null}
+          botSub={human ? t('Humano · {rating}', { rating: maiaRating(current.level) }) : undefined}
           aids={current.aids}
           initialMoves={current.moves}
           initialPractice={current.practice}
@@ -144,8 +176,29 @@ function Setup({ setup, userLevel, onChange, onStart }: { setup: Setup; userLeve
           ))}
         </div>
         <p className="text-center text-sm text-gray-300">
-          <b style={{ color: bot.color }}>{bot.name}</b> · {bot.trait}
+          <b style={{ color: bot.color }}>{bot.name}</b> · {setup.human ? t('Juega como una persona de {rating}', { rating: maiaRating(setup.level) }) : bot.trait}
         </p>
+      </section>
+
+      <section aria-labelledby="style-h" className="space-y-2">
+        <h2 id="style-h" className="text-sm font-bold uppercase tracking-wide text-gray-400">{t('Estilo')}</h2>
+        <div className="grid grid-cols-2 gap-2" role="radiogroup" aria-labelledby="style-h">
+          {([false, true] as const).map((h) => (
+            <button
+              key={String(h)}
+              role="radio"
+              aria-checked={!!setup.human === h}
+              className={`flex min-h-16 items-center justify-center gap-2.5 rounded-[14px] border-2 bg-gray-800 px-2 font-bold ${!!setup.human === h ? 'border-brand' : 'border-gray-700'}`}
+              onClick={() => onChange({ ...setup, human: h })}
+            >
+              <GlyphTile icon={h ? 'account' : 'target'} color={h ? 'var(--color-endgames)' : 'var(--color-brand)'} size={34} />
+              <span className="text-left leading-tight">
+                <span className="block text-sm">{h ? t('Humano') : t('Entrenador')}</span>
+                <span className="block text-xs font-semibold text-gray-400">{h ? t('Errores de persona') : t('Errores medidos')}</span>
+              </span>
+            </button>
+          ))}
+        </div>
       </section>
 
       <section aria-labelledby="color-h" className="space-y-2">
@@ -184,6 +237,20 @@ function Setup({ setup, userLevel, onChange, onStart }: { setup: Setup; userLeve
       <button className="btn btn-primary min-h-14 w-full rounded-full text-lg" onClick={() => onStart(setup)}>
         <Icon name="play" size={22} /> {t('¡A jugar!')}
       </button>
+    </div>
+  )
+}
+
+/** Mientras se descarga (la primera vez, ≈1,3 MB) o se lee la red del rival humano. */
+function MaiaLoading({ level }: { level: number }) {
+  const look = botLook(level)
+  return (
+    <div className="mx-auto flex max-w-sm flex-col items-center gap-3 py-10 text-center" role="status">
+      <div className="animate-pulse">
+        <GlyphTile icon="account" color={look.color} size={72} />
+      </div>
+      <p className="font-display text-lg font-bold">{t('{name} se sienta a jugar…', { name: look.name })}</p>
+      <p className="text-sm text-gray-400">{t('Humano · {rating}', { rating: maiaRating(level) })}</p>
     </div>
   )
 }

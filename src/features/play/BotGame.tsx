@@ -4,7 +4,9 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Chess } from 'chess.js'
 import Board from '../board/Board'
 import { drawText, gameStatus, playUci, type Color } from '../../lib/chess'
-import { botAcceptsDraw, lineScore, pickBotMove, type BotProfile, type GameOutcome } from '../../lib/bot'
+import { botAcceptsDraw, chooseBotMove, lineScore, type BotProfile, type GameOutcome } from '../../lib/bot'
+import { moveProbs, pickMaiaMove } from '../../lib/maia/net'
+import type { MaiaWeights } from '../../lib/maia/weights'
 import { explainWrong } from '../../lib/whyWrong'
 import { getEngine } from '../engine/engine'
 import { CoachSays, GlyphTile } from '../../ui/kit'
@@ -41,6 +43,8 @@ interface Props {
   startFen: string
   color: Color
   bot: BotProfile
+  /** NEW-014: red de Maia del rival «humano» (sin ella, juega el rival «entrenador»). */
+  maia?: MaiaWeights | null
   aids: Aids
   /** Jugadas ya hechas (SAN) para retomar una partida a medias. */
   initialMoves?: string[]
@@ -89,7 +93,7 @@ function replay(startFen: string, sans: string[]): Ply[] {
 const sideOf = (fen: string): Color => (fen.split(' ')[1] === 'w' ? 'white' : 'black')
 
 /** Partida contra un rival del entrenador desde `startFen`, con ayudas opcionales. */
-export default function BotGame({ startFen, color, bot, aids, initialMoves, initialPractice, onProgress, onEnd, endActions, judge, renderEnd, drawOffer = true, botSub, before, after }: Props) {
+export default function BotGame({ startFen, color, bot, maia, aids, initialMoves, initialPractice, onProgress, onEnd, endActions, judge, renderEnd, drawOffer = true, botSub, before, after }: Props) {
   const [plies, setPlies] = useState<Ply[]>(() => replay(startFen, initialMoves ?? []))
   const [practice, setPractice] = useState(!!initialPractice)
   const [warning, setWarning] = useState<{ uci: string; text: string; square?: string } | null>(null)
@@ -139,7 +143,16 @@ export default function BotGame({ startFen, color, bot, aids, initialMoves, init
     void (async () => {
       const ev = await getEngine().lines(pos, bot.depth, bot.multipv, bot.movetime)
       if (!alive.current || my !== gen.current) return
-      const uci = pickBotMove(ev.lines, bot)
+      // NEW-014: el rival «humano» elige con Maia; el motor solo aporta la evaluación (tablas, análisis).
+      let human: string | null = null
+      if (maia) {
+        try {
+          human = pickMaiaMove(moveProbs(maia, fens))
+        } catch {
+          human = null
+        }
+      }
+      const uci = chooseBotMove(human, ev.lines, bot)
       botEval.current = ev.lines.length ? Math.max(...ev.lines.map(lineScore)) : null
       const at = plies.length - 1
       const score = botEval.current

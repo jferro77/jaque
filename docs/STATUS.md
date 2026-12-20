@@ -1568,3 +1568,7 @@ NEW-010 «Adivina la jugada del maestro»: 10 partidas clásicas (N3–N5) en Le
 ## 2026-12-20 — Mejora continua I11
 NEW-013 «Retos semanales temáticos»: tema de la semana (punto débil o rotación por pilares) con 4 misiones como
 anillos dentro de la tarjeta del plan y medalla de temporada en Logros; sin castigo ni efecto en la racha. Siguiente: I12.
+
+## 2026-12-20 — Mejora continua I12
+NEW-014 «Rival humano»: Maia-1 (GPL-3, 1,3 MB por nivel) con inferencia propia en TypeScript; opción «Estilo:
+Humano» en Jugar, descarga bajo demanda y en «Descargar todo», y vuelta al rival actual si falla. Siguiente: I13.

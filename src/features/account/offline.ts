@@ -1,5 +1,6 @@
 import { isNative } from '../../lib/native'
 import { t } from '../../i18n'
+import { MAIA_RATINGS } from '../../lib/bot'
 
 /**
  * «Descargar todo para usar sin conexión»: el precache del service worker solo lleva el armazón de la app;
@@ -13,18 +14,20 @@ export const offlineDownloadAvailable = () => typeof navigator !== 'undefined' &
 const ENGINE = ['stockfish-19-lite-single.js', 'stockfish-19-lite-single.wasm']
 /** Datos pequeños de juegos que no dependen de tu rating (NEW-006 «¿Cuál no pierde?», 29 KB). */
 const DATA = ['data/safe-moves.json']
+/** NEW-014: redes del rival «humano» (Maia-1, ≈1,3 MB cada una). */
+const MAIA = MAIA_RATINGS.map((r) => `maia/maia-${r}.bin`)
 const DONE_KEY = 'jaque:offline-at'
 
 export const offlineDownloadedAt = (): number | null => Number(localStorage.getItem(DONE_KEY)) || null
 
-/** Descarga lecciones, repertorios, motor y datos pequeños; `onProgress(hechos, total)`. Lanza si algo falla. */
+/** Descarga lecciones, repertorios, motor, rival humano y datos pequeños; `onProgress(hechos, total)`. Lanza si algo falla. */
 export async function downloadAll(onProgress: (done: number, total: number) => void): Promise<void> {
   if (!navigator.serviceWorker.controller) throw new Error(t('Recarga la página y vuelve a intentarlo: el modo sin conexión aún no está activo.'))
   const { loaders } = await import('../../content/lessonLoaders')
   const tasks: (() => Promise<unknown>)[] = [
     ...Object.values(loaders),
     () => import('../../content/repertoireData'),
-    ...[...ENGINE.map((f) => `engine/${f}`), ...DATA].map((f) => async () => {
+    ...[...ENGINE.map((f) => `engine/${f}`), ...DATA, ...MAIA].map((f) => async () => {
       const r = await fetch(`${import.meta.env.BASE_URL}${f}`)
       if (!r.ok) throw new Error(`HTTP ${r.status}`)
       await r.arrayBuffer()

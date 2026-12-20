@@ -82,6 +82,24 @@ function pickWithin(scored: { uci: string; score: number }[], bot: BotProfile, r
 }
 
 /**
+ * NEW-014 Rival «humano»: modelos de Maia-1 que usamos (rating de Lichess) para cada nivel de la app.
+ * Maia-1 solo cubre 1100–1900: el nivel 1 juega como un 1100 (algo más fuerte que el rival «entrenador»).
+ */
+export const MAIA_RATINGS = [1100, 1300, 1500, 1700, 1900] as const
+export const maiaRating = (level: number): number => MAIA_RATINGS[Math.min(5, Math.max(1, Math.round(level))) - 1]
+
+/** Perfil del rival humano: el mismo nivel, con el rating del modelo (se guarda en la partida). */
+export const humanBot = (level: number): BotProfile => ({ ...botFor(level), rating: maiaRating(level) })
+
+/**
+ * Jugada del rival: la de Maia (siempre legal: sale de las jugadas legales) si la hay; si no (modelo sin
+ * descargar, con error o rival «entrenador»), la elección por MultiPV de siempre.
+ */
+export function chooseBotMove(maiaUci: string | null, lines: readonly EngineLine[], bot: BotProfile, rnd: () => number = Math.random): string | null {
+  return maiaUci ?? pickBotMove(lines, bot, rnd)
+}
+
+/**
  * ¿Acepta el rival unas tablas? Solo si su evaluación (desde su lado, cp) no es claramente favorable y la
  * partida ya ha durado algo.
  */

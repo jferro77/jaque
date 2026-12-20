@@ -84,6 +84,7 @@ export default defineConfig({
         globIgnores: [
           'data/**',
           'engine/**',
+          'maia/**',
           // Un trozo por lección: N1-TAC-03-<hash>.js
           'assets/N[0-9]-*.js',
           'assets/repertoireData-*.js',
@@ -116,6 +117,23 @@ export default defineConfig({
               cacheName: 'jaque-engine',
               expiration: { maxEntries: 4 },
               cacheableResponse: { statuses: [200] },
+            },
+          },
+          {
+            // NEW-014: redes del rival «humano» (Maia-1, ≈1,3 MB cada una): se guardan al usarlas o con «Descargar todo».
+            urlPattern: ({ url, sameOrigin }) => sameOrigin && url.pathname.includes('/maia/'),
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'jaque-maia',
+              expiration: { maxEntries: 6 },
+              cacheableResponse: { statuses: [200] },
+              // Nunca la página HTML de un fichero que no existe: se quedaría guardada en lugar de la red.
+              plugins: [
+                {
+                  cacheWillUpdate: async ({ response }) =>
+                    /html/i.test(response.headers.get('content-type') ?? '') ? null : response,
+                },
+              ],
             },
           },
           {

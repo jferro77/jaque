@@ -1584,3 +1584,10 @@ Auditoría de I8–I13: 6 fallos corregidos (contraste de las barras humanas y d
 motor, recuento de huecos tras borrar/restaurar, una sola red de Maia en memoria, licencias en «Acerca de») y e2e
 nuevo `e2e/improve.spec.ts`. NEW-009…015 «Verificada»: **plan I1–I13 completo**. Pendiente del usuario: Maia y voz
 en Android real. Detalle en `docs/jaque-improvement/MODIFIED_SCOPE_AUDIT.md`.
+
+## Análisis de partidas — Fase 0: planificación ✅ (2026-12-20)
+- Plan y diagnóstico en `docs/plan-analisis.md` (fases 1–5: investigación, banco de pruebas, nuevo motor de
+  clasificación, presentación, calibración).
+- Causas localizadas en `src/lib/review.ts`: `hangingValue` cuenta atacantes clavados (brillantes falsos);
+  «Inevitable» = mate en contra en vez de «una sola jugada legal»; detección de sacrificio demasiado estrecha.
+- Siguiente: Fase 1 (investigación a fondo de Chess.com y demás apps).

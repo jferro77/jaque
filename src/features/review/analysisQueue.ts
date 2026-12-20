@@ -7,6 +7,7 @@ import { db, getSetting, gradeCard } from '../../lib/db'
 import { refreshGameStats } from '../../lib/gameStatsCache'
 import { fetchJson } from '../../lib/fetchJson'
 import { findDeviation } from '../../lib/deviations'
+import { recordReplies } from '../openings/replyStore'
 import { mistakePuzzles } from '../../lib/insights'
 import { openingCardId } from '../../lib/openings'
 import { bookPositions, REVIEW_VERSION, type GameReview } from '../../lib/review'
@@ -345,4 +346,6 @@ async function saveReview(gameId: string, review: GameReview) {
   } catch {
     /* partida con jugadas raras: se ignora */
   }
+  // Lo que te jugó el rival y no tienes (NEW-009).
+  await recordReplies([g]).catch(() => {})
 }

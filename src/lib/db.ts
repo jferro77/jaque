@@ -9,8 +9,9 @@ import type { StoredMove, TryJudge } from './variationTree'
 import { chesscomOpeningName } from './external'
 import { changeTracker } from './syncSpecs'
 import type { SquareStat } from './vision'
+import type { ReplyRecord } from './deviations'
 
-export type { ImportedGame, MistakePuzzle, RunRecord, XpEvent }
+export type { ImportedGame, MistakePuzzle, RunRecord, XpEvent, ReplyRecord }
 import { newSrsCard, Rating, reviewCard, type Grade, type SrsCard } from './srs'
 import { allowedDue, bumpDone, CAPPED_KINDS, DEFAULT_REVIEW_CAP, doneToday, localDay, REVIEW_CAP_KEY, REVIEWS_DONE_KEY, type ReviewsDone } from './reviewCap'
 
@@ -107,6 +108,8 @@ export class JaqueDB extends Dexie {
   achievements!: EntityTable<UnlockedAchievement, 'id'>
   variations!: EntityTable<GameVariations, 'gameId'>
   visionStats!: EntityTable<SquareStat, 'square'>
+  /** NEW-009: lo que te juega el rival dentro de tu repertorio, por posición (solo en el dispositivo: sale de las partidas). */
+  repReplies!: EntityTable<ReplyRecord, 'id'>
 
   constructor(name = 'jaque') {
     super(name)
@@ -164,6 +167,8 @@ export class JaqueDB extends Dexie {
     this.version(6).stores({ variations: 'gameId' })
     // NEW-004: aciertos, fallos y tiempo por casilla de «Visión del tablero» (solo en el dispositivo).
     this.version(7).stores({ visionStats: 'square' })
+    // NEW-009: huecos del repertorio (jugadas del rival por posición).
+    this.version(8).stores({ repReplies: 'id, color' })
   }
 }
 

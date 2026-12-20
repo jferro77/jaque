@@ -12,7 +12,6 @@ import { openingXp } from '../../lib/xp'
 import { award } from '../gamification/store'
 import {
   formatLine,
-  lineId,
   lineSteps,
   openingCardId,
   localSan,
@@ -31,6 +30,10 @@ import WhyWrong, { type WrongMove } from '../engine/WhyWrong'
 import { t } from '../../i18n'
 import { CoachSays, GlyphTile, HeroCard } from '../../ui/kit'
 import { pillarSoft as soft } from '../lessons/look'
+import { coverage, repertoireGaps, repLimit, replyStatus, type ReplyRecord, type ReplyStatus } from '../../lib/deviations'
+import { currentLevel } from '../plan/level'
+import { addRepertoireLine, backfillReplies } from './replyStore'
+import { CoverageRing, GapAnswer, GapList } from './RepGaps'
 
 const OPENINGS = 'var(--color-openings)'
 
@@ -67,9 +70,15 @@ export default function OpeningTrainer({ onChooseRepertoire, onLesson }: { onCho
   const [session, setSession] = useState<{ line: RepertoireLine; learn: boolean } | null>(null)
   /** Libro de aperturas, para el ECO de cada línea de repertorio (las guardadas antes llevan el de la opción). */
   const [book, setBook] = useState<Opening[]>([])
+  /** NEW-009: lo que te juegan (por posición), tu nivel (tope de crecimiento) y el hueco que estás respondiendo. */
+  const [replies, setReplies] = useState<ReplyRecord[]>([])
+  const [level, setLevel] = useState(1)
+  const [answering, setAnswering] = useState<ReplyStatus | null>(null)
+  const [added, setAdded] = useState<string | null>(null)
 
   async function reload() {
     const all = await db.repertoire.orderBy('id').toArray()
+    setReplies(await db.repReplies.toArray())
     const cards = await db.cards.where('kind').equals('opening').toArray()
     // MEJ-006: solo las que caben hoy en el tope de repasos; el resto sale otro día.
     const dueIds = new Set((await dueCards('opening')).map((c) => c.id))
@@ -91,6 +100,10 @@ export default function OpeningTrainer({ onChooseRepertoire, onLesson }: { onCho
   useEffect(() => {
     void Promise.resolve().then(reload)
     loadOpenings().then(setBook, () => {}) // sin libro se muestra el ECO guardado
+    void backfillReplies()
+      .then(() => db.repReplies.toArray())
+      .then(setReplies, () => {})
+    currentLevel().then((l) => setLevel(l.level.id), () => {})
   }, [])
 
   if (session)
@@ -106,7 +119,26 @@ export default function OpeningTrainer({ onChooseRepertoire, onLesson }: { onCho
       />
     )
 
+  if (answering)
+    return (
+      <GapAnswer
+        gap={answering}
+        parent={lines.find((l) => l.id === answering.lineId)}
+        book={book}
+        onCancel={() => setAnswering(null)}
+        onDone={(id) => {
+          setAnswering(null)
+          setAdded(id)
+          reload()
+        }}
+      />
+    )
+
   const due = lines.reduce((a, l) => a + l.due, 0)
+  const limit = repLimit(level)
+  const status = replyStatus(replies, lines)
+  const gaps = repertoireGaps(status, limit.ply).slice(0, 8)
+  const justAdded = added ? lines.find((l) => l.id === added) : undefined
   // En el orden en que salen en pantalla (por opción de repertorio).
   const toLearn = groupLines(lines).flatMap(([, g]) => g).filter((l) => !l.learned)
   return (
@@ -155,6 +187,20 @@ export default function OpeningTrainer({ onChooseRepertoire, onLesson }: { onCho
           </div>
         </HeroCard>
       )}
+      {justAdded && (
+        <CoachSays mood="celebra" tone="ok" title={t('¡Hueco cubierto!')}>
+          <p className="font-semibold">{justAdded.name}</p>
+          <div className="mt-2 flex items-center gap-2">
+            <button className="btn btn-primary" onClick={() => setSession({ line: justAdded, learn: true })}>
+              <Icon name="play" size={16} /> {t('Aprender')}
+            </button>
+            <button className="btn btn-ghost" aria-label={t('Cerrar')} onClick={() => setAdded(null)}>
+              <Icon name="close" size={16} />
+            </button>
+          </div>
+        </CoachSays>
+      )}
+      {gaps.length > 0 && <GapList gaps={gaps} locked={lines.length >= limit.lines} limit={limit.lines} onAnswer={setAnswering} />}
       <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <section aria-labelledby="rep-title">
           <h2 id="rep-title" className="mb-3 text-xl">
@@ -174,6 +220,7 @@ export default function OpeningTrainer({ onChooseRepertoire, onLesson }: { onCho
           <div className="space-y-3">
             {groupLines(lines).map(([title, group], gi) => {
               const gDue = group.reduce((a, l) => a + l.due, 0)
+              const cov = coverage(status, new Set(group.map((l) => l.id)))
               return (
                 <details key={gi} open={lines.length <= 12} className="card group/det p-0 sm:p-0">
                   <summary className="flex list-none items-center gap-3 p-4 [&::-webkit-details-marker]:hidden">
@@ -183,6 +230,7 @@ export default function OpeningTrainer({ onChooseRepertoire, onLesson }: { onCho
                         {group.length} {group.length === 1 ? t('línea') : t('líneas')}
                       </span>
                     </span>
+                    {cov.total > 0 && <CoverageRing covered={cov.covered} total={cov.total} />}
                     {gDue > 0 && <span className="rounded-full bg-coral px-2.5 py-0.5 text-sm font-bold text-gray-900">{gDue}</span>}
                     <span className="text-gray-400 transition-transform group-open/det:rotate-90">
                       <Icon name="arrow" size={18} />
@@ -324,14 +372,7 @@ function AddLine({ onAdded }: { onAdded: () => void }) {
             <button
               className="w-full rounded-[10px] p-2.5 text-left hover:bg-gray-700"
               onClick={async () => {
-                await db.repertoire.put({
-                  id: lineId(side, o.uci),
-                  name: openingName(o.name),
-                  eco: o.eco,
-                  color: side,
-                  uci: o.uci,
-                  addedAt: Date.now(),
-                })
+                await addRepertoireLine({ name: openingName(o.name), eco: o.eco, color: side, uci: o.uci })
                 setQ('')
                 onAdded()
               }}

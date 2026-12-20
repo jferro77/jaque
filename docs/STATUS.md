@@ -1551,3 +1551,8 @@ Las mediciones de rendimiento de la app (`jaque:perf`) se quedan con las de la p
   «Borrar datos» quita la partida a medias, «Descargar todo» guarda `safe-moves.json`, errores de Dexie capturados en
   variantes y contraste/tamaño corregidos en 5 sitios. Todo «Verificada». Detalle en
   `docs/jaque-improvement/MODIFIED_SCOPE_AUDIT.md`. Siguiente: I8.
+
+## Mejora continua · I8: Huecos del repertorio (2026-12-20)
+- Aperturas enseña lo que te juegan y no tienes (contado al analizar partidas, tabla `repReplies` en la copia de
+  seguridad) con «Añadir respuesta» (mejor jugada del motor + nombre del libro), anillo de cobertura por repertorio y
+  tope de crecimiento por nivel. Detalle en `docs/jaque-improvement/IMPLEMENTATION_LOG.md`. Siguiente: I9.

@@ -225,3 +225,24 @@ en el paso 4, ayuda `?`, ajustes, puzzle con confirmar/cancelar, P/S/Enter, fras
 Análisis, resumen del plan) y a 375 px (resumen, Compartir en Análisis y en una partida con PGN válido, Jugar con
 confirmación y U, Inicio).
 
+
+## I8 · NEW-009 Huecos del repertorio (2026-12-20)
+- `lib/deviations.ts` (+tests): `rivalReplies` recoge las jugadas del rival mientras la partida sigue tu repertorio
+  (solo donde tu línea continúa; para en el primer hueco o si te sales tú); `countReplies` lleva el contador por
+  posición (una vez por partida); `replyStatus` / `repertoireGaps` / `coverage` lo comparan con el repertorio de
+  hoy (añadir o borrar líneas cambia el estado sin recalcular); `REP_LIMITS` por nivel (líneas 20/40/60/90/130 y
+  profundidad 10/14/18/24/30 medias jugadas).
+- Datos: tabla Dexie `repReplies` (versión 8), solo local (sale de las partidas, que tampoco se sincronizan: no va en
+  `syncSpecs`); incluida en la copia de seguridad (`backup.ts`). Se graba al analizar cada partida
+  (`analysisQueue.saveReview` → `features/openings/replyStore.ts`) y una vez por dispositivo se cuentan las partidas
+  ya analizadas (`jaque:rep-replies-v1`).
+- Aperturas: tarjetas «Te juegan y no lo tienes» (miniatura, «N×», jugada) con «Añadir respuesta» → tablero con la
+  mejor del motor en flecha (puedes jugar otra), nombre de `openings.json` si describe esa posición (si no, «Contra
+  2.c3») y «Añadir a mi repertorio» con el mismo guardado que «Añadir una línea» (`addRepertoireLine`); la línea
+  hereda la opción de repertorio de su línea madre. Después, «¡Hueco cubierto!» con «Aprender». Anillo de cobertura
+  «8/11» en cada grupo del repertorio. Con el tope de líneas de tu nivel, candado y botones desactivados; los huecos
+  más profundos que el tope de tu nivel no salen. «Añadir una línea» manual no tiene tope (no se pidió).
+
+Pruebas: `npm test` (433), `npm run lint` y `npm run build` pasan. Vista previa con partidas sembradas: lista de
+huecos, cobertura, añadir respuesta (motor → 2…Cf6 «Variante Alapin», elegir otra y volver a la del motor), Aprender
+la línea nueva y tope de nivel, a 375 px y en escritorio.

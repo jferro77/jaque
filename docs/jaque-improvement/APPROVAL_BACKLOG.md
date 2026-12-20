@@ -14,7 +14,7 @@ Implementada · Verificada. **Solo el usuario cambia una propuesta a «Aprobada�
 | NEW-006 | ¿Cuál no pierde? | B | Baja-Media | Medio | Verificada | 2026-12-15 | «aprobamos todas menos new 8» · I6 (2026-12-20) · A1 (2026-12-20) |
 | NEW-007 | Tácticas a ciegas | B | Baja-Media | Medio | Verificada | 2026-12-15 | Con el diseño ampliado (FEATURE_IDEAS §10); desde N3. I5 (2026-12-20) · A1 (2026-12-20) |
 | NEW-008 | Ciclos de puzzles | B | Baja | Bajo-Medio | Rechazada | 2026-12-15 | «porque choca» con el repaso FSRS |
-| NEW-009 | Huecos del repertorio | B | Media | Medio | Aprobada | 2026-12-15 | «aprobamos todas menos new 8» |
+| NEW-009 | Huecos del repertorio | B | Media | Medio | Implementada | 2026-12-15 | «aprobamos todas menos new 8». I8 (2026-12-20) |
 | NEW-010 | Adivina la jugada del maestro | B | Media | Medio | Aprobada | 2026-12-15 | «aprobamos todas menos new 8» |
 | NEW-011 | Glosario enlazado | B | Baja-Media | Medio | Aprobada | 2026-12-15 | «aprobamos todas menos new 8» |
 | NEW-012 | Voz del entrenador | C | Baja-Media | Bajo-Medio | Aprobada | 2026-12-15 | «aprobamos todas menos new 8» |

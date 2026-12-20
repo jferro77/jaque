@@ -1652,3 +1652,21 @@ Decisiones:
 
 Pendiente:
 - **El usuario elige A, B, C o una mezcla.** Hasta entonces no empieza la Fase 3.
+
+## Análisis de partidas — Fase 1: investigación ✅ (2026-12-20)
+Hecho:
+- `docs/investigacion-analisis.md`: cómo clasifican y presentan las jugadas Chess.com (Classification V2 por puntos
+  esperados, clases especiales, coach, Retry, momentos clave), Lichess, WintrChess, Chesskit, En Croissant, Chessigma,
+  Duolingo, Aimchess, DecodeChess, Fritz y otras; opiniones de usuarios; **especificación de las 12 clases** (umbrales,
+  orden de evaluación, casos especiales: atacantes clavados, capturas ilegales, recapturas, calidad, peón, coronación,
+  ya ganando, mate) y 18 mejoras de presentación priorizadas. Hecho con deep-research (notas fuera del repo).
+- Contraste con Stockfish (profundidad 16, MultiPV 3) de las 923 jugadas de `scripts/fixtures/chesscom-reviews.json`
+  (§9 del informe).
+
+Decisiones (para la Fase 3):
+- La clase nueva «Complicado» es «Tricky» (!?): Buena o Imprecisión que amenaza algo y deja al rival una sola respuesta buena.
+- Forzada = una sola jugada legal (Teoría va antes); «Inevitable» deja de ser «mate en contra».
+- Sacrificio por SEE legal estático tras la jugada (chess.js `moves()` → excluye clavadas); no por material en la PV.
+- Error grave exige EP después < 0,50; Miss = (regalo ≥ 0,10 o EP antes ≥ 0,97) y EP después ≥ 0,40.
+- Pendiente de calibrar: curva por rating (a ~1500, k ≥ 1,0) y Genial (la clase menos reproducible).
+- Siguiente: Fase 2 (banco de pruebas con las 923 jugadas + casos oro).

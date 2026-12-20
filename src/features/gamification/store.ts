@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { readGameStats, type GameStats } from '../../lib/gameStatsCache'
-import { newlyUnlocked, type Achievement, type GamiStats } from '../../lib/achievements'
+import { newlyUnlocked, seasonAchievement, type Achievement, type GamiStats } from '../../lib/achievements'
 import { db, getProfile, getSetting, setSetting, type Profile } from '../../lib/db'
 import { bestScores, type RunMode, type RunRecord, type RunState } from '../../lib/rush'
 import { computeStreak, type StreakState } from '../../lib/streak'
@@ -164,6 +164,22 @@ export function announceAchievements(): Promise<void> {
     if (!fresh.length) return
     const detail: XpAward = { amount: 0, source: 'review', goalReached: false, achievements: fresh, data }
     window.dispatchEvent(new CustomEvent(XP_EVENT, { detail }))
+  })
+}
+
+/**
+ * NEW-013: guarda la medalla de temporada de un reto semanal (una vez) y la anuncia como un logro: aviso con la
+ * medalla y vibración (`Toasts`). Devuelve false si ya estaba.
+ */
+export function awardSeason(id: string): Promise<boolean> {
+  return serial(async () => {
+    const a = seasonAchievement(id)
+    if (!a || (await db.achievements.get(id))) return false
+    await db.achievements.put({ id, at: Date.now() })
+    const data = derive(await readRaw(), new Date())
+    const detail: XpAward = { amount: 0, source: 'review', goalReached: false, achievements: [a], data }
+    window.dispatchEvent(new CustomEvent(XP_EVENT, { detail }))
+    return true
   })
 }
 

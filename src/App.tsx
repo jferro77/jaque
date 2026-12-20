@@ -395,6 +395,13 @@ export default function App() {
                     onPractice: practice,
                     onPlacement: () => go({ name: 'placement' }),
                     onRepertoire: () => go({ name: 'repertoire' }),
+                    onWeekly: (m, theme) => {
+                      if (m.kind === 'lesson') return m.lessonId ? openLesson(m.lessonId) : go({ name: 'lessons' })
+                      if (m.kind === 'puzzles') return practice(theme)
+                      if (m.kind === 'game') return go({ name: 'match' })
+                      if (m.practiceId) return go({ name: 'lessons', tab: 'practices', practice: m.practiceId })
+                      return go(m.convert ? { name: 'convert' } : { name: 'lessons', tab: 'practices' })
+                    },
                   }}
                 />
                 <TodayCard

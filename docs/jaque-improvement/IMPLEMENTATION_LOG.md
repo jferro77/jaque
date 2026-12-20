@@ -283,3 +283,20 @@ lección, inglés: «Passed pawn» marcado y altavoz oculto al no haber voz ingl
   Puntos: 10 la del maestro; si no, 8/5/2/0 según la pérdida frente al motor; estrellas, récord en `settings`
   (`masters:best`) y XP (fuente `masters`). Al fallar (o acertar) un momento clave, idea del entrenador con glosario.
 - Probado en vista previa a 375 px y escritorio. Más partidas (hasta ~30): sesiones de contenido aparte.
+
+## I11 — NEW-013 Retos semanales temáticos (2026-12-20)
+- Lógica pura: `src/lib/weekly.ts` (+ tests). Semana de lunes a domingo (clave = día del lunes). Tema elegido de forma
+  determinista: el primer tema del catálogo (`WEEKLY_THEMES`, 18 temas con puzzles y lecciones) en tus debilidades de
+  Insights; si no, el de peor acierto de `themeMastery().learning`; si no, rotación TAC→CAL→FIN→MED→EST. Nunca repite
+  el de la semana anterior. Misiones: lección del tema (la sugerida o cualquiera del tema), 15 puzzles del tema, una
+  práctica jugable (tarjeta repasada) o un «Remata tu ventaja» acertado, y una partida contra el entrenador; solo
+  cuenta lo hecho desde el lunes.
+- Datos: el reto va en ajustes (`weekChallenge`, se sincroniza); el progreso se deriva de lecciones, intentos de
+  puzzles, tarjetas, XP y partidas (ya en sync/copia). Medalla: fila `season:<lunes>:<tema>` en `achievements`
+  (sincronizada), familia nueva en `achievements.ts` (`seasonAchievement`), metal oro y glifo del tema (`medalLook.ts`).
+- Interfaz: `features/plan/WeeklyCard.tsx` dentro de la tarjeta del plan (glifo del tema + 4 anillos que abren cada
+  actividad) y la siguiente misión como tarea sugerida (borde discontinuo) al final del plan; no cuenta para
+  terminarlo ni para la racha. Al completar: aviso «¡Medalla de temporada!» con vibración (`awardSeason` en
+  `gamification/store.ts`) y sección «Temporada» en Logros. Cargador: `features/plan/weekly.ts`.
+- Pruebas: `npm test` (463), lint y build pasan. Vista previa a 375 px y escritorio: anillos con progreso parcial,
+  las 4 completas (medalla, aviso, Logros) y navegación de la tarea sugerida a Jugar.

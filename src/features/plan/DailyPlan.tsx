@@ -12,6 +12,11 @@ import { SYNCED_EVENT } from '../account/syncStore'
 import { XP_EVENT } from '../gamification/store'
 import { REVIEWS_EVENT } from '../review/analysisQueue'
 import { available, celebrateIfPlanDone, loadTodayPlan, type TodayPlan } from './todayPlan'
+import { loadWeekly, type WeeklyView } from './weekly'
+import WeeklyCard, { MissionRing } from './WeeklyCard'
+import { missionTitle } from './weeklyLook'
+import { nextMission, type Mission } from '../../lib/weekly'
+import { themeLook } from '../gamification/medalLook'
 import { t } from '../../i18n'
 
 export interface PlanNav {
@@ -20,6 +25,8 @@ export interface PlanNav {
   onPractice: (theme: string) => void
   onPlacement: () => void
   onRepertoire: () => void
+  /** NEW-013: abrir la actividad de una misión del reto semanal. */
+  onWeekly: (m: Mission, theme: string) => void
 }
 
 /** Glifo y color de cada tarea: las lecciones toman el de su pilar (id `N1-TAC-01`). */
@@ -45,6 +52,7 @@ function taskLook(task: PlanTask) {
 /** Inicio: plan fijo del día (con ✓ en lo hecho) y curso adaptados al nivel, a los ajustes y a tus partidas. */
 export default function DailyPlan({ nav, onLevelChange }: { nav: PlanNav; onLevelChange?: () => void }) {
   const [data, setData] = useState<TodayPlan | null>(null)
+  const [weekly, setWeekly] = useState<WeeklyView | null>(null)
   const [showSettings, setShowSettings] = useState(false)
   const [version, setVersion] = useState(0)
 
@@ -53,6 +61,8 @@ export default function DailyPlan({ nav, onLevelChange }: { nav: PlanNav; onLeve
     const show = (d: TodayPlan) => {
       if (!alive) return
       setData(d)
+      // NEW-013: el reto semanal se lee tras el plan (usa su nivel y tus debilidades); si falla, el plan sigue igual.
+      loadWeekly(d).then((w) => alive && setWeekly(w), () => {})
       // Tareas que no dan XP (elegir repertorio, p. ej.) también cierran el plan: se celebra al verlo (una vez al día).
       if (d.complete) void celebrateIfPlanDone().catch(() => {})
     }
@@ -125,6 +135,7 @@ export default function DailyPlan({ nav, onLevelChange }: { nav: PlanNav; onLeve
               return <span key={i} className={`h-2 flex-1 rounded-full transition-colors duration-500 ${ok ? 'bg-ok' : 'bg-gray-700'}`} />
             })}
         </div>
+        {weekly && <WeeklyCard w={weekly} onMission={(m) => nav.onWeekly(m, weekly.state.theme)} />}
       </div>
 
       {showSettings && (
@@ -242,6 +253,8 @@ export default function DailyPlan({ nav, onLevelChange }: { nav: PlanNav; onLeve
         })}
       </ol>
 
+      {weekly && <WeeklySuggestion w={weekly} onMission={(m) => nav.onWeekly(m, weekly.state.theme)} />}
+
       <section className="card">
         <h2 className="mb-2 text-xl">{t('Tu curso, adaptado')}</h2>
         <ul>
@@ -268,5 +281,27 @@ export default function DailyPlan({ nav, onLevelChange }: { nav: PlanNav; onLeve
         </ul>
       </section>
     </div>
+  )
+}
+
+/** NEW-013: la siguiente misión del reto, como tarea sugerida al final del plan (no cuenta para terminarlo). */
+function WeeklySuggestion({ w, onMission }: { w: WeeklyView; onMission: (m: Mission) => void }) {
+  const m = nextMission(w.missions)
+  if (!m) return null
+  const look = themeLook(w.state.theme)
+  return (
+    <button
+      className="card group flex w-full items-center gap-4 border-2 border-dashed text-left transition-colors hover:bg-gray-700"
+      style={{ borderColor: pillarSoft(look.color, 45) }}
+      onClick={() => onMission(m)}
+      data-testid="weekly-suggested"
+    >
+      <MissionRing m={m} color={look.color} size={44} />
+      <span className="min-w-0 flex-1">
+        <span className="block text-xs font-bold uppercase tracking-wide text-gray-400">{t('Reto semanal')}</span>
+        <span className="block font-semibold">{missionTitle(m, w.state.theme)}</span>
+      </span>
+      <span className="text-gray-500 transition-transform group-hover:translate-x-0.5"><Icon name="arrow" size={20} /></span>
+    </button>
   )
 }

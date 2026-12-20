@@ -52,6 +52,8 @@ export interface TodayPlan {
   chosen: number | null
   /** Partidas analizadas en las que se basa el foco (M-02: «orientativo» con pocas). */
   reviewedGames: number
+  /** Ventajas de tus partidas pendientes de rematar (NEW-003; el reto semanal las propone). */
+  convertDue: number
 }
 
 /** Clave del plan guardado. Va en ajustes: se sincroniza, así el plan es el mismo en todos tus dispositivos. */
@@ -136,6 +138,7 @@ async function build(force: boolean): Promise<TodayPlan> {
     settings: merged,
     chosen,
     reviewedGames: reviewed.length,
+    convertDue,
   }
 }
 

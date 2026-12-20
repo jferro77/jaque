@@ -1,4 +1,6 @@
-import { t, tk } from '../i18n/index.ts'
+import { locale, t, tk } from '../i18n/index.ts'
+import { themeName } from './puzzles.ts'
+import { parseSeasonId } from './weekly.ts'
 /** Logros: se desbloquean a partir de estadísticas derivadas del progreso (lógica pura). */
 
 export interface GamiStats {
@@ -135,4 +137,17 @@ export function newlyUnlocked(stats: GamiStats, saved: Iterable<string>): Achiev
 
 export function progress(a: Achievement, stats: GamiStats): number {
   return Math.min(1, stats[a.stat] / a.goal)
+}
+
+/**
+ * NEW-013: medallas de temporada (una por reto semanal completado). No salen de estadísticas: se guardan al completar
+ * el reto con id `season:<lunes>:<tema>` (ver `lib/weekly.ts`) en la misma tabla de logros, que se sincroniza.
+ */
+export const SEASON_FAMILY = 'season'
+export function seasonAchievement(id: string): Achievement | null {
+  const s = parseSeasonId(id)
+  if (!s) return null
+  const date = new Date(`${s.week}T12:00:00`).toLocaleDateString(locale(), { day: 'numeric', month: 'short', year: 'numeric' })
+  // `stat`/`goal` no se usan (no está en ACHIEVEMENTS); se rellenan para cumplir el tipo.
+  return { id, icon: '🏅', name: themeName(s.theme), description: t('Reto semanal del {date}', { date }), stat: 'totalXp', goal: 0 }
 }

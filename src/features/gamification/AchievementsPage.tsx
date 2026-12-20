@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ACHIEVEMENTS, progress, type Achievement } from '../../lib/achievements'
+import { ACHIEVEMENTS, progress, seasonAchievement, type Achievement } from '../../lib/achievements'
 import { useGamiState } from './store'
 import Notice from '../../ui/Notice'
 import Icon from '../../ui/Icon'
@@ -25,6 +25,7 @@ const FAMILY: Record<string, string> = {
   accuracy: t('Precisión'),
   brilliant: t('Brillantes'),
   upset: t('Gigantes'),
+  season: t('Temporada'),
 }
 
 /** Familias que salen de tus partidas importadas. */
@@ -51,6 +52,10 @@ export default function AchievementsPage() {
     .sort((x, y) => y.p - x.p)
     .slice(0, 3)
   const shown = sel ?? next[0]?.a ?? recent[0]
+  // NEW-013: medallas de temporada (retos semanales), de la más reciente a la más antigua.
+  const seasons = [...g.unlocked.keys()]
+    .flatMap((id) => seasonAchievement(id) ?? [])
+    .sort((a, b) => (g.unlocked.get(b.id) ?? 0) - (g.unlocked.get(a.id) ?? 0))
 
   return (
     <div className="space-y-6">
@@ -97,6 +102,33 @@ export default function AchievementsPage() {
             </p>
           </div>
         </div>
+      )}
+
+      {seasons.length > 0 && (
+        <section className="card" data-testid="season-medals">
+          <div className="mb-3 flex items-center gap-2.5">
+            <span className="grid h-8 w-8 place-items-center rounded-[30%]" style={{ color: FAMILY_LOOK.season.color, background: `color-mix(in oklab, ${FAMILY_LOOK.season.color} 18%, transparent)` }} aria-hidden="true">
+              <Icon name={FAMILY_LOOK.season.icon} size={18} />
+            </span>
+            <h2 className="flex-1 text-base">{FAMILY.season}</h2>
+            <span className="text-sm text-gray-400 tabular-nums">{seasons.length}</span>
+          </div>
+          <div className="flex flex-wrap items-start gap-3">
+            {seasons.map((a) => (
+              <button
+                key={a.id}
+                className={`rounded-[16px] p-0.5 transition-transform active:scale-95 ${shown?.id === a.id ? 'ring-2 ring-brand' : ''}`}
+                onClick={() => {
+                  setSel(a)
+                  window.scrollTo({ top: 0, behavior: 'smooth' })
+                }}
+                aria-label={a.name}
+              >
+                <Medal a={a} at={g.unlocked.get(a.id)} size={56} />
+              </button>
+            ))}
+          </div>
+        </section>
       )}
 
       <section className="grid gap-3 sm:grid-cols-2">

@@ -1600,3 +1600,28 @@ en Android real. Detalle en `docs/jaque-improvement/MODIFIED_SCOPE_AUDIT.md`.
   la falta de un camino visible, de un momento de recompensa al terminar y de sonido, y un repaso sin gancho.
 - El icono queda fuera: lo aportará el usuario.
 - Siguiente: Fase 1 (investigación de incentivos con deep-research).
+
+## Diversión y motivación — Fase 1: investigación de incentivos ✅ (2026-12-20)
+Hecho:
+- `docs/investigacion-motivacion.md`: literatura (autodeterminación, sobrejustificación, recompensa variable, rachas,
+  metaanálisis, «juice», patrones oscuros), catálogo de 41 mecánicas por bucle (corto, medio, largo, repaso, social y
+  retorno), cada una con fuentes y recomendación Sí / No / Adaptado, impacto, coste y fase; tabla priorizada;
+  13 puntos muertos de Jaque y preguntas abiertas. Hecho con deep-research (notas fuera del repo); no repite
+  `docs/jaque-improvement/COMPETITIVE_RESEARCH.md`.
+- Recorrido de usuario nuevo a 375 px (origen limpio): puntos muertos principales: onboarding sin primera jugada,
+  aciertos sin XP ni combo, fin de lección plano con «Repasar lo fallado» como botón principal, bloque «4 puzzles»
+  sin contador ni final, objetivo diario y primer día de racha sin celebración (solo un aviso pequeño), +XP de
+  puzzles invisible y −rating de «Ver solución» más visible que el premio, Lecciones como lista.
+
+Decisiones (propuestas para las fases siguientes):
+- Prioridad alta y coste bajo: feedback ligado al acierto, combo por precisión (no por velocidad), estrellas a la
+  primera, celebración a pantalla completa de hitos, bloques finitos con contador, tope diario de repaso y racha
+  indulgente con protectores ganados.
+- «No»: vidas/energía, tienda de gemas, ruleta/cofres aleatorios opacos, potenciadores de XP, ligas con rivales
+  simulados, apuesta de racha, reinicios a cero, avisos de culpa y premiar la velocidad.
+- XP como información de progreso, no como pago; cofres con contenido visible o fijo.
+
+Pendiente (decide el usuario, ver «Preguntas abiertas» del informe): competición en la Fase 7 (se recomienda el
+fantasma de uno mismo), cofres con contenido visible, pausa automática de racha, saltar unidades con prueba, qué
+oculta un «modo tranquilo» y si «Ver solución» debe seguir restando rating.
+- Siguiente: Fase 2 (dirección visual; la sesión se detiene a esperar la elección del usuario).

@@ -56,7 +56,7 @@ Lo que hacen las apps de referencia (búsqueda rápida; se amplía en la Fase 1)
 ### Fase 0 — Planificación ✅
 Diagnóstico, principios, fases y lista de lo que hace falta (este documento).
 
-### Fase 1 — Investigación de incentivos (deep-research)
+### Fase 1 — Investigación de incentivos (deep-research) ✅
 - Apps: Duolingo (camino, cofres, misiones, ligas, gemas, lecciones «agrietadas» que piden repaso, rachas y su
   recuperación), Duolingo Chess, Chess.com (Learn Path, Puzzle Rush/Battle, rachas, Coach, celebraciones),
   Chessigma (Coach Froggy, Brain, congeladores), Chessable (XP, tablas, MoveTrainer, repaso diario), ChessKid

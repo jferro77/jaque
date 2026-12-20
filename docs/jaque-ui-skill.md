@@ -52,6 +52,16 @@ Detalle de tokens: `docs/jaque-improvement/DESIGN_SYSTEM.md`.
 - **Camino de lecciones** (F4): nodos `.g-node` (`is-current|done|todo`, `is-boss`, `is-chest`, `is-cracked`; color con
   `--c`), rastro `.g-trail`, burbuja `.g-node-start`, etiqueta `.g-node-tag`, globo `.g-pop` y cabecera `.g-unit-head`.
   Lógica pura en `lib/lessonPath.ts`; pantalla en `features/lessons/LessonPath.tsx` (muestra viva: Lecciones › Curso).
+- **Pantalla de fin** (F5): `SessionEnd` (`features/gamification/SessionEnd.tsx`) es **la** pantalla al terminar
+  lección, bloque de puzzles, repaso o práctica: estrellas, XP que cuenta, precisión, mejor combo, racha, barra del
+  objetivo, misiones de hoy y cofre de sesión perfecta. Úsala para toda actividad nueva que termine: pásale un
+  `SessionResult` (`lib/session.ts`: `kind`, `total`, `firstTry`, `bestCombo`, `xp` ya dado, `id` de `newSessionId()`),
+  `primary` (botón de juego) y `actions`/`children` propios. El cierre (combo, marcas, misiones, cofre) lo hace
+  `finishSession` (`sessionStore.ts`); no des esos premios a mano.
+- **Combo** (F5): lleva el combo con `nextCombo(combo, aLaPrimera)` y muéstralo con `ComboBadge`; suena con
+  `juice(c >= 2 ? 'combo' : 'correct', { combo: c })`. Solo cuenta acertar a la primera (nunca la velocidad).
+- **Misiones** (F5): `DailyRing` / `MissionStrip` (mismo fichero) con `DAILY_LOOK` y `dailyTitle` (`missionLook.ts`);
+  lógica en `lib/missions.ts`, progreso y cobro en `syncMissions()`. El reto semanal va debajo en el mismo bloque.
 - `Coach mood size` (`src/ui/Coach.tsx`): el entrenador va dentro del marco del tema (B aro de neón; C disco de
   papel con tinta); el aro y el piloto se tiñen según el gesto. `CoachSays` (kit.tsx) = entrenador + bocadillo.
 

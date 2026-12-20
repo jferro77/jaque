@@ -267,13 +267,13 @@ export default function App() {
       case 'learnLine':
         return go({ name: 'openings' })
       case 'review':
-        return go({ name: 'puzzles', review: true })
+        return go({ name: 'puzzles', review: true, count: t.count })
       case 'lesson':
         return t.lessonId ? openLesson(t.lessonId) : go({ name: 'lessons' })
       case 'lessonReview':
         return go({ name: 'lessonReview' })
       case 'puzzles':
-        return practice(t.theme ?? '')
+        return go({ name: 'puzzles', theme: t.theme || undefined, count: t.count })
       case 'analyze':
         return go({ name: 'review' })
       case 'repertoire':
@@ -404,6 +404,13 @@ export default function App() {
                       if (m.practiceId) return go({ name: 'lessons', tab: 'practices', practice: m.practiceId })
                       return go(m.convert ? { name: 'convert' } : { name: 'lessons', tab: 'practices' })
                     },
+                    onDaily: (kind) => {
+                      if (kind === 'lesson') return go({ name: 'lessons' })
+                      if (kind === 'practice') return go({ name: 'lessons', tab: 'practices' })
+                      if (kind === 'review') return go({ name: 'lessonReview' })
+                      if (kind === 'openings') return go({ name: 'openings' })
+                      return go({ name: 'puzzles' })
+                    },
                   }}
                 />
                 <TodayCard
@@ -443,7 +450,7 @@ export default function App() {
         {view.name === 'progress' && <ProgressPage onAchievements={() => go({ name: 'achievements' })} pathNav={pathNav} />}
         {view.name === 'achievements' && <AchievementsPage />}
         {view.name === 'puzzles' && (
-          <PuzzleTrainer key={`${view.theme ?? ''}:${view.review ? 'r' : ''}`} initialTheme={view.theme} initialMode={view.review ? 'review' : 'rated'} onLesson={openLesson} />
+          <PuzzleTrainer key={`${view.theme ?? ''}:${view.review ? 'r' : ''}`} initialTheme={view.theme} initialMode={view.review ? 'review' : 'rated'} count={view.count} onLesson={openLesson} />
         )}
         {view.name === 'review' &&
           (view.gameId ? (

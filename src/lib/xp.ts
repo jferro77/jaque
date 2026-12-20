@@ -17,6 +17,10 @@ export type XpSource =
   /** Diversión F4: cofre y jefe de unidad del camino de lecciones. */
   | 'chest'
   | 'boss'
+  /** Diversión F5: práctica jugable suelta, misión diaria y bonificación de combo. */
+  | 'practice'
+  | 'mission'
+  | 'combo'
 
 /** Evento de XP: registro de solo añadir (se sincroniza sin conflictos entre dispositivos). */
 export interface XpEvent {
@@ -45,6 +49,8 @@ export const XP = {
   mistakeFailed: 2,
   daily: 20,
   placement: 30,
+  /** Práctica jugable suelta superada (a la primera; con fallos, la mitad). */
+  practice: 10,
 } as const
 
 /** Un fallo más rápido que esto se considera jugada al azar: no da XP (ni mantiene la racha). */

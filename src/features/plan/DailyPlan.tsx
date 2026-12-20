@@ -18,6 +18,10 @@ import { missionTitle } from './weeklyLook'
 import { nextMission, type Mission } from '../../lib/weekly'
 import { themeLook } from '../gamification/medalLook'
 import { t } from '../../i18n'
+import type { DailyMissionKind } from '../../lib/missions'
+import { syncMissions, type MissionsView } from '../gamification/sessionStore'
+import { DailyRing } from '../gamification/SessionEnd'
+import RichIcon from '../../ui/RichIcon'
 
 export interface PlanNav {
   onTask: (t: PlanTask) => void
@@ -27,6 +31,8 @@ export interface PlanNav {
   onRepertoire: () => void
   /** NEW-013: abrir la actividad de una misión del reto semanal. */
   onWeekly: (m: Mission, theme: string) => void
+  /** Diversión F5: abrir la actividad de una misión diaria. */
+  onDaily: (kind: DailyMissionKind) => void
 }
 
 /** Glifo y color de cada tarea: las lecciones toman el de su pilar (id `N1-TAC-01`). */
@@ -53,6 +59,7 @@ function taskLook(task: PlanTask) {
 export default function DailyPlan({ nav, onLevelChange }: { nav: PlanNav; onLevelChange?: () => void }) {
   const [data, setData] = useState<TodayPlan | null>(null)
   const [weekly, setWeekly] = useState<WeeklyView | null>(null)
+  const [daily, setDaily] = useState<MissionsView | null>(null)
   const [showSettings, setShowSettings] = useState(false)
   const [version, setVersion] = useState(0)
 
@@ -63,6 +70,8 @@ export default function DailyPlan({ nav, onLevelChange }: { nav: PlanNav; onLeve
       setData(d)
       // NEW-013: el reto semanal se lee tras el plan (usa su nivel y tus debilidades); si falla, el plan sigue igual.
       loadWeekly(d).then((w) => alive && setWeekly(w), () => {})
+      // Diversión F5: misiones de hoy (cobra las cumplidas que falten, p. ej. el objetivo diario).
+      syncMissions().then((m) => alive && setDaily(m), () => {})
       // Tareas que no dan XP (elegir repertorio, p. ej.) también cierran el plan: se celebra al verlo (una vez al día).
       if (d.complete) void celebrateIfPlanDone().catch(() => {})
     }
@@ -135,7 +144,28 @@ export default function DailyPlan({ nav, onLevelChange }: { nav: PlanNav; onLeve
               return <span key={i} className={`h-2 flex-1 rounded-full transition-colors duration-500 ${ok ? 'bg-ok' : 'bg-gray-700'}`} />
             })}
         </div>
-        {weekly && <WeeklyCard w={weekly} onMission={(m) => nav.onWeekly(m, weekly.state.theme)} />}
+        {(daily || weekly) && (
+          // Diversión F5: misiones de hoy y reto semanal en el mismo bloque, con los mismos anillos.
+          <section className="space-y-3" data-testid="missions" aria-label={t('Misiones')}>
+            {daily && daily.missions.length > 0 && (
+              <div className="rounded-[var(--radius-card)] bg-gray-800 p-3" data-testid="daily-missions">
+                <p className="mb-1 flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-gray-400">
+                  <RichIcon name="target" color="var(--color-flame)" size={20} />
+                  {t('Misiones de hoy')}
+                  <span className="figure ml-auto rounded-full bg-gray-900/40 px-2.5 py-0.5 text-sm tabular-nums text-gray-100">
+                    {daily.missions.filter((m) => m.complete).length}/{daily.missions.length}
+                  </span>
+                </p>
+                <div className="grid grid-cols-3 gap-1">
+                  {daily.missions.map((m) => (
+                    <DailyRing key={m.kind} m={m} onClick={() => nav.onDaily(m.kind)} />
+                  ))}
+                </div>
+              </div>
+            )}
+            {weekly && <WeeklyCard w={weekly} onMission={(m) => nav.onWeekly(m, weekly.state.theme)} />}
+          </section>
+        )}
       </div>
 
       {showSettings && (

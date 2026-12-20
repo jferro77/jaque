@@ -9,6 +9,7 @@ import { addDays } from './xp.ts'
  * - Cada 7 días seguidos de racha se gana un congelador (máximo `MAX_FREEZES` guardados).
  * - Si se falta un día y hay congelador, se gasta solo y la racha se conserva (no suma).
  * - Hoy aún no cuenta como fallo: si no hay actividad, la racha está "en riesgo".
+ * - Diversión F5: un cofre de sesión puede dar un congelador extra (`bonusDays`: día en que se ganó; mismo tope).
  */
 
 export const MAX_FREEZES = 2
@@ -27,8 +28,11 @@ export interface StreakState {
   brokenDays: string[]
 }
 
-export function computeStreak(activeDays: Iterable<string>, today: string): StreakState {
+export function computeStreak(activeDays: Iterable<string>, today: string, bonusDays: Iterable<string> = []): StreakState {
   const days = new Set(activeDays)
+  const bonus = new Map<string, number>()
+  for (const d of bonusDays) bonus.set(d, (bonus.get(d) ?? 0) + 1)
+  const gift = (d: string, f: number) => Math.min(MAX_FREEZES, f + (bonus.get(d) ?? 0))
   const sorted = [...days].filter((d) => d <= today).sort()
   const empty: StreakState = { current: 0, longest: 0, freezes: 0, activeToday: false, atRisk: false, frozenDays: [], brokenDays: [] }
   if (!sorted.length) return empty
@@ -42,6 +46,7 @@ export function computeStreak(activeDays: Iterable<string>, today: string): Stre
     if (days.has(d)) {
       current++
       if (current % FREEZE_EVERY === 0 && freezes < MAX_FREEZES) freezes++
+      freezes = gift(d, freezes)
     } else if (current > 0) {
       if (freezes > 0) {
         freezes--
@@ -57,6 +62,7 @@ export function computeStreak(activeDays: Iterable<string>, today: string): Stre
   if (activeToday) {
     current++
     if (current % FREEZE_EVERY === 0 && freezes < MAX_FREEZES) freezes++
+    freezes = gift(today, freezes)
     longest = Math.max(longest, current)
   }
   return { current, longest, freezes, activeToday, atRisk: !activeToday && current > 0, frozenDays, brokenDays }

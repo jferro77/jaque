@@ -10,7 +10,7 @@ export type ReviewTab = 'games' | 'report' | 'tree' | 'scout'
 
 export type View =
   | { name: 'home' }
-  | { name: 'puzzles'; theme?: string; review?: boolean }
+  | { name: 'puzzles'; theme?: string; review?: boolean; /** Diversión F5: puzzles del bloque (tarea del plan). */ count?: number }
   | { name: 'openings' }
   | { name: 'lessons'; lessonId?: string; tab?: 'practices' | 'masters'; practice?: string; master?: string; boss?: string; list?: boolean }
   /** `lessonId`: solo los ejercicios de esa lección (una lección «agrietada» del mapa). */
@@ -47,6 +47,7 @@ export function viewToSearch(v: View): string {
     case 'puzzles':
       if (v.theme) p.set('tema', v.theme)
       if (v.review) p.set('repaso', '1')
+      if (v.count) p.set('n', String(v.count))
       break
     case 'lessons':
       if (v.lessonId) p.set('id', v.lessonId)
@@ -93,7 +94,7 @@ export function viewFromSearch(search: string): View {
   if ((SIMPLE as readonly string[]).includes(name)) return { name } as View
   switch (name) {
     case 'puzzles':
-      return { name, theme: opt('tema'), review: p.get('repaso') === '1' || undefined }
+      return { name, theme: opt('tema'), review: p.get('repaso') === '1' || undefined, count: Number(p.get('n')) || undefined }
     case 'lessons':
       return {
         name,

@@ -7,6 +7,10 @@ import type { GuessStep, Lesson, PlayStep } from '../../content/schema'
 import Notice from '../../ui/Notice'
 import { award } from '../gamification/store'
 import Guess from './steps/GuessStep'
+import SessionEnd from '../gamification/SessionEnd'
+import { ComboBadge } from '../../ui/game'
+import { juice } from '../../ui/juice'
+import { newSessionId, nextCombo, type SessionResult } from '../../lib/session'
 import Play from './steps/PlayStep'
 import { t } from '../../i18n'
 
@@ -49,6 +53,12 @@ export default function LessonReview({ onExit, onLesson, only }: { onExit: () =>
   const [k, setK] = useState(0)
   const [done, setDone] = useState(false)
   const [ok, setOk] = useState(0)
+  /** Diversión F5: combo (aciertos seguidos a la primera), XP de la tanda e id de la sesión para la pantalla de fin. */
+  const [combo, setCombo] = useState(0)
+  const [best, setBest] = useState(0)
+  const [xp, setXp] = useState(0)
+  const [sessionId] = useState(() => newSessionId())
+  const [result, setResult] = useState<SessionResult | null>(null)
 
   useEffect(() => {
     loadDue(only).then(setItems, () => setError(true))
@@ -57,25 +67,35 @@ export default function LessonReview({ onExit, onLesson, only }: { onExit: () =>
   if (error)
     return <Notice title={t('No se pudo cargar el repaso')} actions={[{ label: t('Volver'), primary: true, onClick: onExit }]}>{t('Comprueba la conexión e inténtalo de nuevo.')}</Notice>
   if (!items) return <p className="text-gray-400">{t('Preparando tu repaso…')}</p>
-  if (k >= items.length)
+  if (k >= items.length) {
+    if (!items.length)
+      return (
+        <div className="card animate-pop mx-auto max-w-md space-y-4 text-center">
+          <p className="text-5xl" aria-hidden="true">🧠</p>
+          <h1 className="page-title">{t('Nada que repasar hoy')}</h1>
+          <p className="text-gray-300">{t('Los ejercicios de tus lecciones volverán aquí cuando toque repasarlos.')}</p>
+          <button className="btn btn-primary min-h-12 w-full rounded-full" onClick={onExit}>
+            {t('Volver')}
+          </button>
+        </div>
+      )
+    const r = result ?? { kind: 'review' as const, total: items.length, firstTry: ok, bestCombo: best, xp, id: sessionId }
     return (
-      <div className="card animate-pop mx-auto max-w-md space-y-4 text-center">
-        <p className="text-5xl" aria-hidden="true">🧠</p>
-        <h1 className="page-title">{items.length ? t('¡Repaso hecho!') : t('Nada que repasar hoy')}</h1>
-        <p className="text-gray-300">
-          {items.length
-            ? t('{ok} de {total} a la primera. Lo que fallaste volverá pronto; lo demás, más adelante.', { ok, total: items.length })
-            : t('Los ejercicios de tus lecciones volverán aquí cuando toque repasarlos.')}
-        </p>
-        <button className="btn btn-primary min-h-12 w-full rounded-full" onClick={onExit}>
-          {t('Volver')}
-        </button>
-      </div>
+      <SessionEnd result={r} primary={{ label: t('Volver'), onClick: onExit }}>
+        <p className="text-sm text-gray-300">{t('Lo que fallaste volverá pronto; lo demás, más adelante.')}</p>
+      </SessionEnd>
     )
+  }
 
   const it = items[k]
   const onResult = (first: boolean) => {
     if (first) setOk((n) => n + 1)
+    const c = nextCombo(combo, first)
+    setCombo(c)
+    setBest((b) => Math.max(b, c))
+    setXp((x) => x + (first ? XP.review : XP.puzzleFailed))
+    // El ejercicio ya avisó de sus fallos; aquí solo suena el acierto (con el tono del combo).
+    if (first) juice(c >= 2 ? 'combo' : 'correct', { combo: c })
     void gradeCard('lesson', lessonCardId(it.lesson.id, it.step), it.lesson.id, first ? Rating.Good : Rating.Again)
     award('review', first ? XP.review : XP.puzzleFailed, lessonCardId(it.lesson.id, it.step))
   }
@@ -86,6 +106,7 @@ export default function LessonReview({ onExit, onLesson, only }: { onExit: () =>
           <p className="text-sm text-gray-400">
             {t('Repaso de lecciones')} · {t('{done} de {total}', { done: k + 1, total: items.length })}
           </p>
+          <ComboBadge combo={combo} />
           <h1 className="text-2xl">
             <button className="text-left hover:underline" onClick={() => onLesson(it.lesson.id)} title={t('Abrir la lección')}>
               {it.lesson.title}
@@ -112,6 +133,7 @@ export default function LessonReview({ onExit, onLesson, only }: { onExit: () =>
             disabled={!done}
             onClick={() => {
               setDone(false)
+              if (k + 1 >= items.length) setResult({ kind: 'review', total: items.length, firstTry: ok, bestCombo: best, xp, id: sessionId })
               setK(k + 1)
             }}
           >

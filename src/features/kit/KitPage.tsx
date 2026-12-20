@@ -8,6 +8,7 @@ import ThemePicker from '../../ui/ThemePicker'
 import { confetti, flyXp, juice, type JuiceEvent } from '../../ui/juice'
 import Board from '../board/Board'
 import { t } from '../../i18n'
+import { MissionStrip } from '../gamification/SessionEnd'
 
 const MOODS: CoachMood[] = ['explica', 'piensa', 'acierto', 'corrige', 'pista', 'celebra', 'anima']
 const PILLARS = ['var(--color-tactics)', 'var(--color-endgames)', 'var(--color-strategy)', 'var(--color-calc)', 'var(--color-middlegame)', 'var(--color-openings)', 'var(--color-flame)', 'var(--color-gold)']
@@ -143,6 +144,18 @@ export default function KitPage() {
             </button>
           </div>
         </div>
+      </Block>
+
+      <Block title={t('Misiones de hoy')}>
+        {/* Diversión F5: anillos de misión (en la pantalla de fin y en Inicio). La pantalla de fin se ve al acabar un bloque de puzzles. */}
+        <MissionStrip
+          fresh={['combo']}
+          missions={[
+            { kind: 'puzzles', total: 5, done: 3, complete: false, claimed: false },
+            { kind: 'combo', total: 5, done: 5, complete: true, claimed: true },
+            { kind: 'goal', total: 1, done: 0, complete: false, claimed: false },
+          ]}
+        />
       </Block>
 
       <Block title={t('Combo y feedback')}>

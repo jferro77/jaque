@@ -6,6 +6,7 @@ import { bestScores, type RunMode, type RunRecord, type RunState } from '../../l
 import { computeStreak, type StreakState } from '../../lib/streak'
 import { backfillEvents, dayKey, DEFAULT_GOAL, makeXpEvent, XP, xpSummary, type XpEvent, type XpSource, type XpSummary } from '../../lib/xp'
 import { SYNCED_EVENT } from '../account/syncStore'
+import { bonusFreezeDays } from '../../lib/session'
 
 /** Se emite al ganar XP (detalle: `XpAward`). */
 export const XP_EVENT = 'jaque:xp'
@@ -95,6 +96,7 @@ function derive({ events, runs, ach, goal, profile, solved, lessons, games }: Ga
   const streak = computeStreak(
     events.map((e) => e.day),
     today,
+    bonusFreezeDays(events),
   )
   const best = bestScores(runs)
   const count = (s: XpSource) => events.filter((e) => e.source === s).length
@@ -143,6 +145,9 @@ function serial<T>(fn: () => Promise<T>): Promise<T> {
   chain = run.catch(() => undefined)
   return run
 }
+
+/** Espera a que terminen los premios en cola (Diversión F5: la pantalla de fin lee el estado ya con ellos). */
+export const settled = () => serial(async () => {})
 
 /** Guarda los logros recién conseguidos y devuelve el estado ya con ellos. */
 async function unlockNew(raw: GamiRaw, now: Date): Promise<{ data: GamiData; fresh: Achievement[] }> {

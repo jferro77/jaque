@@ -25,6 +25,25 @@ import { t } from '../../i18n'
 import { coachLine } from '../../lib/coachLines'
 import { useHotkeys } from '../../ui/hotkeys'
 import { useConfirmMove } from '../../ui/movePrefs'
+import { ComboBadge } from '../../ui/game'
+import { juice } from '../../ui/juice'
+import { newSessionId, nextCombo, type SessionResult } from '../../lib/session'
+import SessionEnd from '../gamification/SessionEnd'
+
+/** Diversión F5: puzzles por bloque (con contador y pantalla de fin); el plan puede pedir otro número. */
+const PUZZLE_BLOCK = 5
+const blockSize = (n?: number) => Math.min(10, Math.max(3, Math.round(n ?? PUZZLE_BLOCK)))
+
+/** Bloque en curso: resultados a la primera, combo y XP. */
+interface Block {
+  id: string
+  size: number
+  results: boolean[]
+  combo: number
+  best: number
+  xp: number
+}
+const newBlock = (size: number): Block => ({ id: newSessionId(), size, results: [], combo: 0, best: 0, xp: 0 })
 
 type Status = 'loading' | 'play' | 'solved' | 'failed' | 'empty' | 'error' | 'pick'
 /** `history` (MEJ-001): los últimos puzzles; «Repetir» carga uno sin tocar el rating. */
@@ -92,9 +111,12 @@ export default function PuzzleTrainer({
   initialTheme = '',
   initialMode = 'rated',
   onLesson,
+  count,
 }: {
   initialTheme?: string
   initialMode?: 'rated' | 'review'
+  /** Puzzles del bloque (tarea del plan); por defecto `PUZZLE_BLOCK`. */
+  count?: number
   /** MEJ-005: abre la lección que enseña el tema del puzzle. */
   onLesson?: (lessonId: string) => void
 }) {
@@ -124,6 +146,27 @@ export default function PuzzleTrainer({
   /** Resuelto con pista en «Con rating»: cuenta como fallo, así que el mensaje no sale en verde. */
   const [hintCost, setHintCost] = useState(false)
   const timers = useRef<number[]>([])
+  const [block, setBlock] = useState<Block>(() => newBlock(blockSize(count)))
+  /** Bloque terminado: se enseña la pantalla de fin. */
+  const [ended, setEnded] = useState<SessionResult | null>(null)
+  const blockDone = block.results.length >= block.size
+
+  /** Apunta el resultado de un puzzle en el bloque (una vez por puzzle). */
+  function track(firstTry: boolean, xp: number) {
+    setBlock((b) => {
+      const combo = nextCombo(b.combo, firstTry)
+      return { ...b, results: [...b.results, firstTry], combo, best: Math.max(b.best, combo), xp: b.xp + xp }
+    })
+  }
+  function endBlock() {
+    clearTimers()
+    setEnded({ kind: mode === 'review' ? 'review' : 'puzzles', total: block.results.length, firstTry: block.results.filter(Boolean).length, bestCombo: block.best, xp: block.xp, id: block.id })
+  }
+  function newBlockAndNext() {
+    setEnded(null)
+    setBlock(newBlock(blockSize(count)))
+    next()
+  }
 
   const clearTimers = () => {
     timers.current.forEach(clearTimeout)
@@ -165,6 +208,7 @@ export default function PuzzleTrainer({
   function changeMode(m: Mode) {
     if (m === mode && !replay) return
     resetRound()
+    if (m !== mode) setBlock(newBlock(blockSize(count)))
     setReplay(null)
     setMode(m)
   }
@@ -239,14 +283,23 @@ export default function PuzzleTrainer({
     const failAmount = failXp(XP.puzzleFailed, Date.now() - startedAt.current)
     // Repetir desde el historial es práctica libre: ni rating, ni repaso, ni XP.
     if (mode === 'history') return
+    // Diversión F5: cuenta para el bloque (a la primera = sin fallo ni pista), con combo y sonido.
+    const firstTry = solved && !usedHint.current
+    if (firstTry) {
+      const c = nextCombo(block.combo, true)
+      juice(c >= 2 ? 'combo' : 'correct', { combo: c })
+    } else if (!gaveUp) juice('wrong')
     if (mode === 'rated') {
       // Con pista no cuenta como acierto (como en Lichess): baja el rating y el puzzle va al repaso.
       const counts = solved && !usedHint.current
       const before = rating?.rating ?? 0
+      const amount = xp ?? (counts ? XP.puzzleSolved : failAmount)
+      track(firstTry, amount)
       const p = await recordPuzzleAttempt(run.puzzle, counts)
       setDelta(Math.round(p.puzzle.rating - before))
-      award('puzzle', xp ?? (counts ? XP.puzzleSolved : failAmount), run.puzzle.id)
+      award('puzzle', amount, run.puzzle.id)
     } else {
+      track(firstTry, xp ?? (solved ? XP.review : failAmount))
       const grade = solved
         ? gradeFromResult({ correct: true, hinted: usedHint.current, ms: Date.now() - startedAt.current })
         : Rating.Again
@@ -326,11 +379,16 @@ export default function PuzzleTrainer({
   useHotkeys({
     p: status === 'play' && !hint && askHint,
     s: status === 'play' && showSolution,
-    enter: finished && (mode === 'history' ? () => changeMode('history') : next),
+    enter: finished && (mode === 'history' ? () => changeMode('history') : blockDone ? endBlock : next),
   })
 
   const mood = !run || status === 'loading' ? 'piensa' : status === 'solved' ? (hintCost ? 'corrige' : 'acierto') : status === 'failed' ? 'corrige' : hint ? 'pista' : wrongMove ? 'corrige' : 'piensa'
   const tone = status === 'solved' && !hintCost ? 'ok' : failed || hintCost ? 'bad' : undefined
+
+  if (ended)
+    return (
+      <SessionEnd result={ended} primary={{ label: t('Otro bloque'), onClick: newBlockAndNext, testId: 'puzzle-new-block' }} />
+    )
 
   return (
     <div className="grid gap-4 md:grid-cols-[minmax(0,560px)_1fr]">
@@ -386,6 +444,22 @@ export default function PuzzleTrainer({
           <p role="status" className="rounded-[14px] bg-coral-soft p-3 text-sm font-semibold text-gray-100">
             {t('No hay ningún tema «{theme}». Te enseñamos puzzles de', { theme: unknownTheme })} <strong>{t('Mezcla')}</strong>{t('; elige otro tema abajo.')}
           </p>
+        )}
+        {mode !== 'history' && (
+          <div className="flex items-center gap-2" data-testid="puzzle-block">
+            <div className="flex flex-1 gap-1" role="progressbar" aria-label={t('Bloque de puzzles')} aria-valuemin={0} aria-valuemax={block.size} aria-valuenow={block.results.length}>
+              {Array.from({ length: block.size }, (_, k) => (
+                <span
+                  key={k}
+                  className={`h-2.5 flex-1 rounded-full transition-colors duration-500 ${k < block.results.length ? (block.results[k] ? 'bg-ok' : 'bg-coral') : k === block.results.length ? 'bg-brand' : 'bg-gray-700'}`}
+                />
+              ))}
+            </div>
+            <span className="figure text-sm tabular-nums text-gray-300">
+              {Math.min(block.results.length + (failed || finished ? 0 : 1), block.size)}/{block.size}
+            </span>
+            <ComboBadge combo={block.combo} />
+          </div>
         )}
         {run && (
           <CoachSays
@@ -472,8 +546,8 @@ export default function PuzzleTrainer({
                   {t('Últimos puzzles')}
                 </button>
               ) : (
-                <button className="btn btn-primary min-h-12 flex-1 text-base sm:flex-none sm:px-8" onClick={next}>
-                  {t('Siguiente')}
+                <button className="btn btn-primary min-h-12 flex-1 text-base sm:flex-none sm:px-8" onClick={blockDone ? endBlock : next} data-testid="puzzle-next">
+                  {blockDone ? t('Ver resultado') : t('Siguiente')}
                   <Icon name="arrow" size={18} />
                 </button>
               )}

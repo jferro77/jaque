@@ -20,7 +20,10 @@ import { nextPlanTask } from '../plan/todayPlan'
 import { t } from '../../i18n'
 import { useHotkeys } from '../../ui/hotkeys'
 import { lessonStars } from '../../lib/lessonPath'
-import { StarBadge } from '../../ui/game'
+import { ComboBadge } from '../../ui/game'
+import { juice } from '../../ui/juice'
+import SessionEnd, { type SessionEndAction } from '../gamification/SessionEnd'
+import { bestComboOf, newSessionId, nextCombo } from '../../lib/session'
 
 interface ViewerProps {
   onExit: () => void
@@ -90,6 +93,12 @@ function LessonPlayer({ lesson, onExit, onPractice, onTask, onPlay, onLesson }: 
   // Al repetir la lección o repasar lo fallado, el nuevo resultado sustituye al anterior (solo para los objetivos).
   const [redo, setRedo] = useState<Record<number, boolean>>({})
   const replaySeen = useRef<Set<number> | null>(null)
+  /** Diversión F5: combo en directo, vueltas (repetir / repasar lo fallado) y si la lección ya estaba hecha (sin XP). */
+  const [combo, setCombo] = useState(0)
+  const [rounds, setRounds] = useState(0)
+  const [prevDone, setPrevDone] = useState<boolean | null>(null)
+  const [mountId] = useState(() => newSessionId())
+  const [saved, setSaved] = useState(false)
   const outcome = lessonOutcome(lesson, { ...first, ...redo })
   const quizIdx = lesson.steps.flatMap((s, k) => (s.type === 'quiz' ? [k] : []))
   // Los quiz anteriores a una lección retomada a medias cuentan como acertados.
@@ -123,6 +132,7 @@ function LessonPlayer({ lesson, onExit, onPractice, onTask, onPlay, onLesson }: 
   useEffect(() => {
     if (!lesson) return
     db.lessons.get(lesson.id).then((p) => {
+      setPrevDone(!!p?.completedAt)
       if (p && !p.completedAt && p.step < lesson.steps.length) setI(p.step)
       if (p && !p.completedAt && p.step > 0) setStarted(true)
     })
@@ -141,8 +151,10 @@ function LessonPlayer({ lesson, onExit, onPractice, onTask, onPlay, onLesson }: 
       // XP solo la primera vez que se completa.
       if (finished && !p?.completedAt && !awarded.current.has(lesson.id)) {
         awarded.current.add(lesson.id)
-        award('lesson', earned, lesson.id)
+        await award('lesson', earned, lesson.id).catch(() => undefined)
       }
+      // La pantalla de fin espera a que la lección esté guardada y su XP dado (lee el objetivo y las misiones).
+      if (finished) setSaved(true)
     })
   }, [i, finished, lesson, earned, stars])
 
@@ -159,6 +171,12 @@ function LessonPlayer({ lesson, onExit, onPractice, onTask, onPlay, onLesson }: 
       void gradeCard('lesson', lessonCardId(lesson.id, cur), lesson.id, ok ? Rating.Good : Rating.Again).catch(() => {})
     // NEW-002: una práctica jugable entra en el repaso cuando se supera (con reintentos o pista, «difícil»).
     if (step?.type === 'play') void gradeCard('lesson', lessonCardId(lesson.id, cur), lesson.id, ok ? Rating.Good : Rating.Hard).catch(() => {})
+    const counts = seen ? !seen.has(cur) : !(cur in first)
+    if (counts) {
+      const c = nextCombo(combo, ok)
+      setCombo(c)
+      if (ok) juice(c >= 2 ? 'combo' : 'correct', { combo: c })
+    }
     if (!seen) setFirst((q) => (cur in q ? q : { ...q, [cur]: ok }))
     else if (!seen.has(cur)) {
       seen.add(cur)
@@ -172,7 +190,26 @@ function LessonPlayer({ lesson, onExit, onPractice, onTask, onPlay, onLesson }: 
     setI(steps ? lesson.steps.length : 0)
     setStepDone(false)
     setStarted(true)
+    setCombo(0)
+    setSaved(false)
+    setRounds((r) => r + 1)
   }
+  const merged = { ...first, ...redo }
+  const sessionResult = {
+    kind: 'lesson' as const,
+    total: outcome.played,
+    firstTry: outcome.firstTry,
+    bestCombo: bestComboOf(Object.keys(merged).map(Number).sort((a, b) => a - b).map((k) => merged[k])),
+    // El XP de la lección solo se da la primera vez que se termina (ver el efecto que llama a `award`).
+    xp: rounds === 0 && prevDone === false ? earned : 0,
+    id: `${mountId}-${rounds}`,
+  }
+  const failedAction: SessionEndAction[] = outcome.failed.length ? [{ label: t('Repasar lo fallado ({n})', { n: outcome.failed.length }), onClick: () => replay(outcome.failed) }] : []
+  const nextAction: SessionEndAction | null =
+    next && onTask ? { label: t('Siguiente: {title}', { title: next.title.replace(t('Lección: {title}', { title: '' }), '') }), onClick: () => onTask(next), testId: 'lesson-next-task' } : null
+  const practiceAction: SessionEndAction[] = lesson.puzzleThemes?.[0]
+    ? [{ label: t('Practicar: {theme}', { theme: themeName(lesson.puzzleThemes[0]) }), onClick: () => onPractice(lesson.puzzleThemes![0]) }]
+    : []
 
   return (
     <div className="space-y-4">
@@ -191,7 +228,8 @@ function LessonPlayer({ lesson, onExit, onPractice, onTask, onPlay, onLesson }: 
           <h1 className="text-2xl sm:text-[28px]">{lesson.title}</h1>
         </div>
         {started && !finished && (
-          <span className="mt-1 whitespace-nowrap text-sm font-semibold text-gray-400 tabular-nums">
+          <span className="mt-1 flex items-center gap-2 whitespace-nowrap text-sm font-semibold text-gray-400 tabular-nums">
+            <ComboBadge combo={combo} />
             {pos + 1}/{total}
           </span>
         )}
@@ -243,53 +281,20 @@ function LessonPlayer({ lesson, onExit, onPractice, onTask, onPlay, onLesson }: 
           </ul>
         </div>
       ) : finished ? (
-        <div className="card animate-pop space-y-5 text-center">
-          <div className="relative mx-auto grid w-fit place-items-center pt-2" data-testid="lesson-stars" data-stars={stars}>
-            <span className="success-burst !top-2" aria-hidden="true" />
-            <StarBadge stars={stars} size={44} />
-          </div>
-          <div>
-            <p className="font-display text-3xl font-extrabold">{t('¡Lección completada!')}</p>
-            <p className="mt-1 inline-block rounded-full bg-[#ffd25c]/20 px-3 py-1 font-bold text-[#ffd25c]">+{earned} XP</p>
-          </div>
-          {outcome.played > 0 && (
-            <p className="font-semibold text-gray-300" data-testid="lesson-first-try">
-              🎯 {outcome.firstTry}/{outcome.played} {t('a la primera')}
-            </p>
-          )}
-          <ul className="mx-auto grid max-w-md gap-2 text-left">
-            {lesson.objectives.map((o, k) => (
-              <ObjectiveItem key={o} text={o} state={outcome.states[k]} delay={300 + k * 120} />
-            ))}
-          </ul>
-          <div className="flex flex-col items-center gap-2">
-            {outcome.failed.length > 0 && (
-              <button className="btn btn-primary min-h-12 w-full max-w-md rounded-full text-base" onClick={() => replay(outcome.failed)}>
-                Repasar lo fallado ({outcome.failed.length})
-              </button>
-            )}
-            {next && onTask && (
-              <button
-                className={`btn min-h-12 w-full max-w-md gap-1.5 rounded-full text-base ${outcome.failed.length ? '' : 'btn-primary'}`}
-                onClick={() => onTask(next)}
-                data-testid="lesson-next-task"
-              >
-                {t('Siguiente: {title}', { title: next.title.replace(t('Lección: {title}', { title: '' }), '') })} <Icon name="arrow" size={18} />
-              </button>
-            )}
-            {lesson.puzzleThemes?.[0] && (
-              <button
-                className={`btn min-h-12 w-full max-w-md rounded-full text-base ${outcome.failed.length || next ? '' : 'btn-primary'}`}
-                onClick={() => onPractice(lesson.puzzleThemes![0])}
-              >
-                {t('Practicar: {theme}', { theme: themeName(lesson.puzzleThemes[0]) })}
-              </button>
-            )}
-            <button className="btn btn-ghost" onClick={() => replay(null)}>
-              {t('Repetir la lección')}
-            </button>
-          </div>
-        </div>
+        // Diversión F5: pantalla de fin común (estrellas, XP, combo, racha, objetivo, misiones y cofre).
+        prevDone === null || !saved ? null : (
+          <SessionEnd
+            result={sessionResult}
+            primary={nextAction ?? { label: t('Volver a Lecciones'), onClick: onExit }}
+            actions={[...failedAction, ...practiceAction, { label: t('Repetir la lección'), onClick: () => replay(null) }]}
+          >
+            <ul className="grid gap-2 text-left">
+              {lesson.objectives.map((o, k) => (
+                <ObjectiveItem key={o} text={o} state={outcome.states[k]} delay={300 + k * 120} />
+              ))}
+            </ul>
+          </SessionEnd>
+        )
       ) : (
         <GlossaryScope key={`${queue ? 'r' : 'n'}${cur}`} onLesson={onLesson} currentLesson={lesson.id}>
           <StepView

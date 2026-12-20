@@ -1,6 +1,7 @@
 import type { DBCore, DBCoreMutateRequest, DBCoreTable, Middleware, Table } from 'dexie'
 import { reviveCard, type SrsCard } from './srs'
 import { mergePath, type PathSave } from './lessonPath'
+import { mergeMarks, type DayMarks } from './missions'
 
 /**
  * Qué tablas se sincronizan y cómo (ver `sync.ts`), y el registro de cambios pendientes.
@@ -106,6 +107,20 @@ export function mergeSetting(a: Rec, b: Rec): Rec | null {
     const vb = b.value as PathSave | null
     if (!va || !vb || !Array.isArray(va.chests) || !Array.isArray(vb.chests)) return null
     return { key: 'path', value: mergePath(va, vb), updatedAt: Math.max(num(a.updatedAt), num(b.updatedAt)) }
+  }
+  // Diversión F5: marcas del día (máximo de cada una) y misiones del día (del mismo día, las elegidas primero).
+  if (a.key === 'dayMarks' && b.key === 'dayMarks') {
+    const va = a.value as DayMarks | null
+    const vb = b.value as DayMarks | null
+    if (!va || !vb || typeof va.day !== 'string' || typeof vb.day !== 'string') return null
+    return { key: 'dayMarks', value: mergeMarks(va, vb), updatedAt: Math.max(num(a.updatedAt), num(b.updatedAt)) }
+  }
+  if (a.key === 'dailyMissions' && b.key === 'dailyMissions') {
+    const va = a.value as { day?: unknown; at?: unknown } | null
+    const vb = b.value as { day?: unknown; at?: unknown } | null
+    if (!va || !vb || typeof va.day !== 'string' || typeof vb.day !== 'string') return null
+    if (va.day !== vb.day) return va.day > vb.day ? a : b
+    return num(va.at) <= num(vb.at) ? a : b
   }
   if (a.key !== 'dayPlan' || b.key !== 'dayPlan') return null
   const va = a.value as DayPlanValue | null

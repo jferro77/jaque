@@ -1670,3 +1670,44 @@ Decisiones (para la Fase 3):
 - Error grave exige EP después < 0,50; Miss = (regalo ≥ 0,10 o EP antes ≥ 0,97) y EP después ≥ 0,40.
 - Pendiente de calibrar: curva por rating (a ~1500, k ≥ 1,0) y Genial (la clase menos reproducible).
 - Siguiente: Fase 2 (banco de pruebas con las 923 jugadas + casos oro).
+
+## Análisis de partidas — Fase 2: banco de pruebas ✅ (2026-12-20)
+Hecho:
+- `src/lib/review.gold.test.ts`: 22 casos «oro» con líneas de motor inventadas (no necesita Stockfish): 12.Axb5
+  (Brillante real), atacante clavado, captura ilegal del rey, sacrificio de calidad, canje, ya ganado, coronación,
+  única jugada legal, mate en contra con varias jugadas, Teoría antes que Forzada, Genial (hueco 0,25 y 0,12 a 1000),
+  recaptura, 18...Cd4 (Complicado), Error frente a Error grave, Miss (con EP ≥ 0,97, tras mate regalado, con EP 0,47).
+  **11 son `it.fails` marcados «[Fase 3]»**: fallan hoy a propósito; al arreglarlos Vitest avisa y se pasan a `it`.
+- `npm run eval:review` (`scripts/eval-review.ts`): analiza las 13 partidas de `scripts/fixtures/chesscom-reviews.json`
+  con Stockfish lite (prof. 12, repaso 16, MultiPV 3) usando `analyzeGame` como la app y compara con Chess.com:
+  exacto y ±1 por clase, cuántas pone Jaque y su precisión, matriz de confusión y lista de fallos en Brillante,
+  Complicado y Forzada. Opciones `--depth= --deep= --games=id,… --json=salida.json`. Las evaluaciones se guardan en
+  `.cache/eval-review/` (no versionado): la primera pasada tarda ~2 min; las siguientes, segundos.
+
+Línea base (lógica actual, `REVIEW_VERSION` 1): **exacto 54 % (494/923) · ±1 clase 88 % (808/923)**.
+
+| Clase (Chess.com) | n | Exacto | ±1 | Jaque la pone | Precisión |
+|---|---|---|---|---|---|
+| Brillante | 1 | 0 % | 100 % | 1 | 0 % |
+| Genial | 19 | 37 % | 89 % | 18 | 39 % |
+| Complicado | 1 | 0 % | 100 % | 0 | — |
+| Teoría | 87 | 99 % | 99 % | 105 | 82 % |
+| Forzada | 24 | 46 % | 46 % | 15 | 73 % |
+| Mejor | 340 | 66 % | 90 % | 316 | 71 % |
+| Excelente | 230 | 36 % | 89 % | 178 | 46 % |
+| Buena | 63 | 37 % | 81 % | 134 | 17 % |
+| Imprecisión | 41 | 34 % | 78 % | 64 | 22 % |
+| Error | 74 | 27 % | 76 % | 36 | 56 % |
+| Miss | 23 | 52 % | 100 % | 19 | 63 % |
+| Error grave | 20 | 80 % | 100 % | 37 | 43 % |
+
+- Forzada: 13 de 24 con una sola jugada legal salen «Mejor», y 4 «Inevitable» se ponen con 2–4 jugadas legales.
+- Brillante: 12.Axb5 sale Genial y hay un Brillante falso (189276983694 14...Dxg3+).
+- Error grave de más (37 frente a 20): 16 «Error» de Chess.com salen Error grave.
+
+Decisiones:
+- «±1 clase» usa la escala Brillante > Genial > Mejor > Excelente > Buena > (Complicado) > Imprecisión > Error = Miss
+  > Error grave; Teoría y Forzada solo cuentan si aciertan exacto.
+- MultiPV 3 en el banco (la app usa 2) para tener ya la 3.ª línea de «Complicado»; las dos primeras significan lo mismo.
+
+- Siguiente: Fase 3 (nuevo motor de clasificación); medir con `npm run eval:review` y pasar los `it.fails` a `it`.

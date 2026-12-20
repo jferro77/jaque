@@ -21,6 +21,7 @@
     "check:chesscom": "vitest run src/lib/external.live.test.ts",
     "data:curriculum": "node scripts/build-curriculum.ts",
     "analyze:user": "node scripts/analyze-user.ts",
+    "eval:review": "node scripts/eval-review.ts",
     "e2e": "playwright test"
   },
   "dependencies": {

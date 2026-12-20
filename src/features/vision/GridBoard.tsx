@@ -100,8 +100,8 @@ export default function GridBoard({
                   {labels[sq]}
                 </span>
               )}
-              {coords && edgeFile && <span className="absolute bottom-0 right-0.5 text-[clamp(8px,2.3cqw,12px)] font-extrabold leading-none text-[#14121f]/60">{sq[0]}</span>}
-              {coords && edgeRank && <span className="absolute left-0.5 top-0 text-[clamp(8px,2.3cqw,12px)] font-extrabold leading-none text-[#14121f]/60">{sq[1]}</span>}
+              {coords && edgeFile && <span className="absolute bottom-0 right-0.5 text-[clamp(10px,2.3cqw,12px)] font-extrabold leading-none text-[#14121f]">{sq[0]}</span>}
+              {coords && edgeRank && <span className="absolute left-0.5 top-0 text-[clamp(10px,2.3cqw,12px)] font-extrabold leading-none text-[#14121f]">{sq[1]}</span>}
             </button>
           )
         })}

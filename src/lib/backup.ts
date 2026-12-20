@@ -8,7 +8,7 @@ type Rec = Record<string, unknown>
 
 /** Exportar / importar / borrar todo el progreso (portabilidad de datos, RGPD). */
 
-const TABLES = ['profile', 'puzzleAttempts', 'cards', 'repertoire', 'lessons', 'links', 'settings', 'games', 'mistakes', 'reviews', 'xp', 'runs', 'achievements', 'variations'] as const
+const TABLES = ['profile', 'puzzleAttempts', 'cards', 'repertoire', 'lessons', 'links', 'settings', 'games', 'mistakes', 'reviews', 'xp', 'runs', 'achievements', 'variations', 'visionStats'] as const
 
 export interface Backup {
   app: 'jaque'
@@ -79,4 +79,10 @@ export async function clearLocalData(d: JaqueDB = defaultDb): Promise<void> {
     for (const t of d.tables) if (t.name !== 'syncMeta') await t.clear()
     await d.syncMeta.clear()
   })
+  // La partida a medias contra el entrenador (NEW-001) vive en localStorage: también es progreso de este dispositivo.
+  try {
+    localStorage.removeItem('jaque:play-current')
+  } catch {
+    /* sin localStorage (tests, modo privado) */
+  }
 }

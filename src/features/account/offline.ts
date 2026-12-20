@@ -11,19 +11,21 @@ import { t } from '../../i18n'
 export const offlineDownloadAvailable = () => typeof navigator !== 'undefined' && 'serviceWorker' in navigator && !isNative()
 
 const ENGINE = ['stockfish-19-lite-single.js', 'stockfish-19-lite-single.wasm']
+/** Datos pequeños de juegos que no dependen de tu rating (NEW-006 «¿Cuál no pierde?», 29 KB). */
+const DATA = ['data/safe-moves.json']
 const DONE_KEY = 'jaque:offline-at'
 
 export const offlineDownloadedAt = (): number | null => Number(localStorage.getItem(DONE_KEY)) || null
 
-/** Descarga lecciones, repertorios y motor; `onProgress(hechos, total)`. Lanza si algo falla. */
+/** Descarga lecciones, repertorios, motor y datos pequeños; `onProgress(hechos, total)`. Lanza si algo falla. */
 export async function downloadAll(onProgress: (done: number, total: number) => void): Promise<void> {
   if (!navigator.serviceWorker.controller) throw new Error(t('Recarga la página y vuelve a intentarlo: el modo sin conexión aún no está activo.'))
   const { loaders } = await import('../../content/lessonLoaders')
   const tasks: (() => Promise<unknown>)[] = [
     ...Object.values(loaders),
     () => import('../../content/repertoireData'),
-    ...ENGINE.map((f) => async () => {
-      const r = await fetch(`${import.meta.env.BASE_URL}engine/${f}`)
+    ...[...ENGINE.map((f) => `engine/${f}`), ...DATA].map((f) => async () => {
+      const r = await fetch(`${import.meta.env.BASE_URL}${f}`)
       if (!r.ok) throw new Error(`HTTP ${r.status}`)
       await r.arrayBuffer()
     }),

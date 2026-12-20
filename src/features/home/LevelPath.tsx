@@ -125,7 +125,7 @@ export default function LevelPath({ nav }: { nav: LevelPathNav }) {
                 <span className="figure text-[13px] leading-none tabular-nums">
                   {r.id === 'puzzles' ? (r.provisional ? '?' : r.value) : `${Math.min(r.value, r.goal)}/${r.goal}`}
                 </span>
-                <span className="text-[11px] leading-none text-gray-400">{look.label}</span>
+                <span className="text-xs leading-none text-gray-400">{look.label}</span>
               </button>
             </li>
           )

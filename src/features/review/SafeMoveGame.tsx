@@ -223,13 +223,13 @@ export default function SafeMoveGame({ onOpenGame }: { onOpenGame: (gameId: stri
             return (
               <button
                 key={uci}
-                className={`flex min-h-20 flex-col items-center justify-center gap-0.5 rounded-[18px] font-display text-gray-900 transition-transform active:translate-y-[3px] active:scale-[0.98] disabled:active:translate-y-0 ${picked === uci ? 'animate-pop' : ''} ${picked && picked !== uci && !isSafe ? 'opacity-60' : ''}`}
+                className={`flex min-h-20 flex-col items-center justify-center gap-0.5 rounded-[18px] font-display text-[#14121f] transition-transform active:translate-y-[3px] active:scale-[0.98] disabled:active:translate-y-0 ${picked === uci ? 'animate-pop' : ''} ${picked && picked !== uci && !isSafe ? 'opacity-60' : ''}`}
                 style={{ background: bg, boxShadow: `0 4px 0 ${soft(bg, 55)}` }}
                 disabled={!!picked}
                 onClick={() => choose(uci)}
                 aria-label={`${AB[k].label}: ${san(round.fen, uci)}`}
               >
-                <span className="flex items-center gap-1 text-xs font-bold opacity-75">
+                <span className="flex items-center gap-1 rounded-full bg-[#14121f] px-2 text-sm font-black text-white">
                   {AB[k].label}
                   {state !== 'idle' && <Icon name={isSafe ? 'check' : 'close'} size={14} />}
                 </span>

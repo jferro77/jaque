@@ -6,13 +6,13 @@ Implementada · Verificada. **Solo el usuario cambia una propuesta a «Aprobada�
 
 | ID | Nombre | Grupo | Complejidad | Impacto | Estado | Fecha | Notas del usuario |
 |---|---|---|---|---|---|---|---|
-| NEW-001 | Jugar contra el entrenador | A | Media | Muy alto | Implementada | 2026-12-15 | I1 (2026-12-15) |
-| NEW-002 | Prácticas jugables (finales y posiciones clave) | A | Media | Alto | Implementada | 2026-12-15 | I3 (2026-12-15): paso `play`, validador, «Prácticas» y N1–N2; I4 (2026-12-15): prácticas N3 |
-| NEW-003 | Remata tu ventaja | A | Baja-Media | Alto | Implementada | 2026-12-15 | I4 (2026-12-15) |
-| NEW-004 | Visión del tablero | A | Baja | Medio-Alto | Implementada | 2026-12-15 | I5 (2026-12-20) |
-| NEW-005 | Ruta del nivel con requisitos | A | Baja | Alto | Implementada | 2026-12-15 | I4 (2026-12-15) |
-| NEW-006 | ¿Cuál no pierde? | B | Baja-Media | Medio | Implementada | 2026-12-15 | «aprobamos todas menos new 8» · I6 (2026-12-20) |
-| NEW-007 | Tácticas a ciegas | B | Baja-Media | Medio | Implementada | 2026-12-15 | Con el diseño ampliado (FEATURE_IDEAS §10); desde N3. I5 (2026-12-20) |
+| NEW-001 | Jugar contra el entrenador | A | Media | Muy alto | Verificada | 2026-12-15 | I1 (2026-12-15) · A1 (2026-12-20) |
+| NEW-002 | Prácticas jugables (finales y posiciones clave) | A | Media | Alto | Verificada | 2026-12-15 | I3 (2026-12-15): paso `play`, validador, «Prácticas» y N1–N2; I4 (2026-12-15): prácticas N3 · A1 (2026-12-20) |
+| NEW-003 | Remata tu ventaja | A | Baja-Media | Alto | Verificada | 2026-12-15 | I4 (2026-12-15) · A1 (2026-12-20) |
+| NEW-004 | Visión del tablero | A | Baja | Medio-Alto | Verificada | 2026-12-15 | I5 (2026-12-20) · A1 (2026-12-20) |
+| NEW-005 | Ruta del nivel con requisitos | A | Baja | Alto | Verificada | 2026-12-15 | I4 (2026-12-15) · A1 (2026-12-20) |
+| NEW-006 | ¿Cuál no pierde? | B | Baja-Media | Medio | Verificada | 2026-12-15 | «aprobamos todas menos new 8» · I6 (2026-12-20) · A1 (2026-12-20) |
+| NEW-007 | Tácticas a ciegas | B | Baja-Media | Medio | Verificada | 2026-12-15 | Con el diseño ampliado (FEATURE_IDEAS §10); desde N3. I5 (2026-12-20) · A1 (2026-12-20) |
 | NEW-008 | Ciclos de puzzles | B | Baja | Bajo-Medio | Rechazada | 2026-12-15 | «porque choca» con el repaso FSRS |
 | NEW-009 | Huecos del repertorio | B | Media | Medio | Aprobada | 2026-12-15 | «aprobamos todas menos new 8» |
 | NEW-010 | Adivina la jugada del maestro | B | Media | Medio | Aprobada | 2026-12-15 | «aprobamos todas menos new 8» |
@@ -25,19 +25,19 @@ Implementada · Verificada. **Solo el usuario cambia una propuesta a «Aprobada�
 | NEW-017 | Ligas y juego online | D | — | — | Pendiente de revisión (se recomienda rechazar) | 2026-12-15 | Sin decisión explícita: no se implementa; confirmar si «todas» las incluía |
 | NEW-018 | Tablebases online | D | — | — | Pendiente de revisión (se recomienda rechazar) | 2026-12-15 | Sin decisión explícita: no se implementa; confirmar si «todas» las incluía |
 | NEW-019 | Cursos/vídeos de terceros | D | — | — | Pendiente de revisión (se recomienda rechazar) | 2026-12-15 | Sin decisión explícita: no se implementa; confirmar si «todas» las incluía |
-| NEW-020 | ¿Y si…? Explorar variantes en tus partidas | A (propuesta) | Media | Alto | Implementada | 2026-12-15 | I2 (2026-12-15), con las modificaciones aprobadas (FEATURE_IDEAS §10) |
-| MEJ-001 | Historial de puzzles | Pequeña | Baja | Medio | Implementada | 2026-12-15 | I6 (2026-12-20) |
-| MEJ-002 | Entrenar mi tema más flojo | Pequeña | Baja | Medio | Implementada | 2026-12-15 | I6 (2026-12-20) |
-| MEJ-003 | «Juega esta posición» en lecciones y Análisis | Pequeña | Baja | Medio | Implementada | 2026-12-15 | I1 (2026-12-15) |
-| MEJ-004 | Copiar FEN/PGN y compartir | Pequeña | Baja | Medio | Implementada | 2026-12-15 | I7 (2026-12-20) |
-| MEJ-005 | Tema del puzzle con enlace a su lección | Pequeña | Baja | Medio | Implementada | 2026-12-15 | I6 (2026-12-20) |
-| MEJ-006 | Tope de repasos por día | Pequeña | Baja | Medio | Implementada | 2026-12-15 | I7 (2026-12-20) |
-| MEJ-007 | Resumen al terminar el plan | Pequeña | Baja | Bajo-Medio | Implementada | 2026-12-15 | I7 (2026-12-20) |
-| MEJ-008 | Atajos de teclado documentados | Pequeña | Baja | Bajo | Implementada | 2026-12-15 | I7 (2026-12-20) |
-| MEJ-009 | Confirmar jugada (opción) | Pequeña | Baja | Bajo-Medio | Implementada | 2026-12-15 | I7 (2026-12-20) |
-| MEJ-010 | Buscar lección | Pequeña | Baja | Medio | Implementada | 2026-12-15 | I6 (2026-12-20) |
-| MEJ-011 | Mensajes del entrenador menos repetitivos | Pequeña | Baja | Bajo | Implementada | 2026-12-15 | I7 (2026-12-20) |
-| MEJ-012 | Retomar donde lo dejaste | Pequeña | Baja | Medio | Implementada | 2026-12-15 | I7 (2026-12-20) |
+| NEW-020 | ¿Y si…? Explorar variantes en tus partidas | A (propuesta) | Media | Alto | Verificada | 2026-12-15 | I2 (2026-12-15), con las modificaciones aprobadas (FEATURE_IDEAS §10) · A1 (2026-12-20) |
+| MEJ-001 | Historial de puzzles | Pequeña | Baja | Medio | Verificada | 2026-12-15 | I6 (2026-12-20) · A1 (2026-12-20) |
+| MEJ-002 | Entrenar mi tema más flojo | Pequeña | Baja | Medio | Verificada | 2026-12-15 | I6 (2026-12-20) · A1 (2026-12-20) |
+| MEJ-003 | «Juega esta posición» en lecciones y Análisis | Pequeña | Baja | Medio | Verificada | 2026-12-15 | I1 (2026-12-15) · A1 (2026-12-20) |
+| MEJ-004 | Copiar FEN/PGN y compartir | Pequeña | Baja | Medio | Verificada | 2026-12-15 | I7 (2026-12-20) · A1 (2026-12-20) |
+| MEJ-005 | Tema del puzzle con enlace a su lección | Pequeña | Baja | Medio | Verificada | 2026-12-15 | I6 (2026-12-20) · A1 (2026-12-20) |
+| MEJ-006 | Tope de repasos por día | Pequeña | Baja | Medio | Verificada | 2026-12-15 | I7 (2026-12-20) · A1 (2026-12-20) |
+| MEJ-007 | Resumen al terminar el plan | Pequeña | Baja | Bajo-Medio | Verificada | 2026-12-15 | I7 (2026-12-20) · A1 (2026-12-20) |
+| MEJ-008 | Atajos de teclado documentados | Pequeña | Baja | Bajo | Verificada | 2026-12-15 | I7 (2026-12-20) · A1 (2026-12-20) |
+| MEJ-009 | Confirmar jugada (opción) | Pequeña | Baja | Bajo-Medio | Verificada | 2026-12-15 | I7 (2026-12-20) · A1 (2026-12-20) |
+| MEJ-010 | Buscar lección | Pequeña | Baja | Medio | Verificada | 2026-12-15 | I6 (2026-12-20) · A1 (2026-12-20) |
+| MEJ-011 | Mensajes del entrenador menos repetitivos | Pequeña | Baja | Bajo | Verificada | 2026-12-15 | I7 (2026-12-20) · A1 (2026-12-20) |
+| MEJ-012 | Retomar donde lo dejaste | Pequeña | Baja | Medio | Verificada | 2026-12-15 | I7 (2026-12-20) · A1 (2026-12-20) |
 
 ## Historial de decisiones
 - 2026-12-15 — Usuario: «el grupo A lo apruebo entero. Apruebo las mejoras pequeñas también» → NEW-001…005 y
@@ -50,3 +50,5 @@ Implementada · Verificada. **Solo el usuario cambia una propuesta a «Aprobada�
   también puedas mover las piezas del oponente […] ¿cuál sería el mejor movimiento?» y «siempre que el movimiento sea
   de bueno para abajo, salga el mejor movimiento que tenías. Con una flecha». Grupo D (016–019): se interpreta que
   «todas» se refería a las que se estaban comentando; no se implementan salvo confirmación expresa.
+- 2026-12-20 — Auditoría A1 de I1–I7 (`MODIFIED_SCOPE_AUDIT.md`): 6 fallos encontrados y corregidos, ninguno pendiente
+  en estas propuestas → NEW-001…007, NEW-020 y MEJ-001…012 pasan a **Verificada**.

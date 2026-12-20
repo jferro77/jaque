@@ -1,12 +1,12 @@
 # Siguiente sesión
 
 ## Etapa «Mejora continua» — estado (2026-12-20)
-**I1–I7 hechas**: NEW-001 «Jugar» + MEJ-003, NEW-020 «¿Y si…?», NEW-002 (paso `play` + prácticas N1–N3), NEW-003
-«Remata tu ventaja», NEW-005 «Ruta del nivel», NEW-004 «Visión del tablero», NEW-007 «Tácticas a ciegas», NEW-006
-«¿Cuál no pierde?» y MEJ-001…012 (ver `IMPLEMENTATION_LOG.md`). **Siguiente: sesión A1**, auditoría selectiva de
-I1–I7 en `MODIFIED_SCOPE_AUDIT.md` (solo el código que tocaron esas sesiones; corregir lo que se encuentre). Después,
-I8 (NEW-009). Pistas: `ui/hotkeys.ts` (`useHotkeys`) y `ui/ShortcutsHelp.tsx` para atajos nuevos; `Board` admite
-`confirm`; `dueCards` ya aplica el tope de repasos (MEJ-006); `lib/share.ts` (`toPgn`).
+**I1–I7 y A1 hechas**: todo lo implementado está «Verificada» (auditoría en `MODIFIED_SCOPE_AUDIT.md`, 6 fallos
+corregidos). **Siguiente: sesión I8**, NEW-009 «Huecos del repertorio» (ficha en `FEATURE_IDEAS.md`). Después, I9–I13
+y la auditoría A2. Pistas: `ui/hotkeys.ts` (`useHotkeys`) y `ui/ShortcutsHelp.tsx` para atajos nuevos; `Board` admite
+`confirm`; `dueCards` ya aplica el tope de repasos (MEJ-006); `lib/share.ts` (`toPgn`). Al añadir una vista nueva,
+añadirla a `e2e/views.spec.ts`; al añadir datos en `public/data/` que deban ir sin conexión, a `account/offline.ts`;
+al añadir una tabla Dexie solo local, a `lib/backup.ts`.
 
 **Etapa 1 terminada. Aprobadas** NEW-001…007, NEW-009…015, NEW-020 (con modificaciones, `FEATURE_IDEAS.md` §10
 al final) y MEJ-001…012; **rechazada** NEW-008; grupo D sin decisión (no implementar). Plan por sesiones en

@@ -195,7 +195,7 @@ export default function Play({
               <div className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-gray-900 text-center leading-none" aria-label={t('Te quedan {n} jugadas', { n: left })}>
                 <span>
                   <span className={`figure block text-2xl tabular-nums ${left <= 2 ? 'text-coral' : ''}`}>{left}</span>
-                  <span className="text-[10px] font-bold uppercase text-gray-400">{t('jug.')}</span>
+                  <span className="text-xs font-bold uppercase text-gray-400">{t('jug.')}</span>
                 </span>
               </div>
             )}

@@ -25,6 +25,14 @@ const VIEWS = [
   '/?v=daily',
   '/?v=run',
   '/?v=privacy',
+  // Etapa «Mejora continua» (I1–I7)
+  '/?v=match',
+  '/?v=lessons&pestana=practicas',
+  `/?v=lessons&pestana=practicas&practica=${encodeURIComponent('lesson:N1-FIN-01#6')}`,
+  '/?v=mistakes&modo=nopierde',
+  '/?v=convert',
+  '/?v=vision',
+  '/?v=blind',
 ]
 
 test.describe('vistas', () => {
@@ -63,7 +71,8 @@ test.describe('URLs inválidas: mensaje y forma de volver', () => {
   test.beforeEach(({ page }) => skipOnboarding(page))
 
   const CASES: [string, RegExp, string][] = [
-    ['/?v=play&fen=basura&color=white', /posición no es válida/i, 'Ir a Partidas'],
+    // Desde I1 (MEJ-003) «Juega esta posición» vuelve a donde se abrió: Análisis, lección o partida.
+    ['/?v=play&fen=basura&color=white', /posición no es válida/i, 'Volver'],
     ['/?v=review&partida=no-existe', /ya no está en este dispositivo/i, 'Ir a Partidas'],
     ['/?v=lessons&id=N9-XXX-99', /Lección no encontrada/i, 'Volver a Lecciones'],
     ['/?v=puzzles&tema=noexiste', /No hay ningún tema/i, 'Entrenar'],

@@ -1546,3 +1546,8 @@ Las mediciones de rendimiento de la app (`jaque:perf`) se quedan con las de la p
   plan, atajos de teclado con ayuda `?`, confirmar jugada (opción), frases del entrenador variadas y «Continuar: paso
   X de Y» en Inicio. Detalle en `docs/jaque-improvement/IMPLEMENTATION_LOG.md`. Siguiente: A1 (auditoría de I1–I7).
 
+## Mejora continua · A1: auditoría de I1–I7 (2026-12-20)
+- Auditoría selectiva del código de I1–I7: e2e actualizados (+7 vistas nuevas), copia de seguridad con `visionStats`,
+  «Borrar datos» quita la partida a medias, «Descargar todo» guarda `safe-moves.json`, errores de Dexie capturados en
+  variantes y contraste/tamaño corregidos en 5 sitios. Todo «Verificada». Detalle en
+  `docs/jaque-improvement/MODIFIED_SCOPE_AUDIT.md`. Siguiente: I8.

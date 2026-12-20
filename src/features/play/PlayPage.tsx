@@ -199,7 +199,7 @@ function BotCard({ bot, on, mine, onPick }: { bot: BotProfile; on: boolean; mine
       style={on ? { borderColor: look.color, boxShadow: `0 3px 0 ${look.color}` } : undefined}
       onClick={onPick}
     >
-      {mine && <span className="absolute -top-2 whitespace-nowrap rounded-full bg-brand px-1.5 text-[9px] sm:px-2 sm:text-[10px] font-black uppercase text-on-brand">{t('Tu nivel')}</span>}
+      {mine && <span className="absolute -top-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-brand px-1.5 text-xs leading-4 sm:px-2 font-black uppercase text-on-brand">{t('Tu nivel')}</span>}
       <GlyphTile icon={look.icon} color={look.color} size={40} />
       <span className="max-w-full truncate font-display text-sm font-bold leading-none sm:text-base">{look.name}</span>
       <span className="text-xs font-semibold text-gray-400">N{bot.level}</span>

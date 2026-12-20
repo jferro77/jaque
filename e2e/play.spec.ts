@@ -40,7 +40,8 @@ test('un puzzle se resuelve solo con el teclado', async ({ page }) => {
   await expect(input).toBeFocused()
   await page.keyboard.type('txf8')
   await page.keyboard.press('Enter')
-  await expect(page.getByText('¡Correcto!')).toBeVisible()
+  // MEJ-011: el acierto se dice con frases variadas.
+  await expect(page.getByRole('status').getByText(/^¡(Correcto|Eso es|Muy bien visto|Exacto|Clavado|Perfecto)!$/)).toBeVisible()
   await expect(board).toHaveAttribute('aria-label', /Jaque mate: ganan las blancas/)
   errors.check()
 })

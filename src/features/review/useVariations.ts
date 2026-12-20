@@ -46,11 +46,18 @@ export function useVariations(gameId: string, moves: string[] | undefined) {
   useEffect(() => {
     loaded.current = false
     let live = true
-    db.variations.get(gameId).then((rec) => {
-      if (!live) return
-      setTree(rec ? importBranches(base, rec.moves) : base)
-      loaded.current = true
-    })
+    db.variations.get(gameId).then(
+      (rec) => {
+        if (!live) return
+        setTree(rec ? importBranches(base, rec.moves) : base)
+        loaded.current = true
+      },
+      (e) => {
+        // Sin las ramas guardadas se puede seguir: la partida está, y lo nuevo se guardará encima.
+        console.warn('[jaque] variantes', e)
+        if (live) loaded.current = true
+      },
+    )
     return () => {
       live = false
     }
@@ -59,8 +66,8 @@ export function useVariations(gameId: string, moves: string[] | undefined) {
   useEffect(() => {
     if (!loaded.current) return
     const stored = exportBranches(tree)
-    if (stored.length) db.variations.put({ gameId, moves: stored, updatedAt: Date.now() })
-    else db.variations.delete(gameId)
+    const save: Promise<unknown> = stored.length ? db.variations.put({ gameId, moves: stored, updatedAt: Date.now() }) : db.variations.delete(gameId)
+    save.catch((e: unknown) => console.warn('[jaque] guardar variantes', e))
   }, [tree, gameId])
 
   const main = useMemo(() => mainLine(tree), [tree])

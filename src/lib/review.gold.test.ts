@@ -51,7 +51,7 @@ describe('banco oro · Brillante', () => {
   // 12.Axb5 de 189062577488 (Chess.com: Brillante). El alfil come un peón y se queda colgado de la dama;
   // si ...Dxb5, Cxc7+ gana la dama. La 2.ª línea (Ab3) da +1,18.
   const FEN_BXB5 = 'r1b1k1nr/p1pq1p1p/6p1/1p1Np3/2B1P3/8/PPP2PPP/R2QK2R w KQkq - 0 12'
-  it.fails('[Fase 3] sacrificio real: 12.Axb5 (el alfil ya estaba atacado antes, pero la jugada lo entrega a la dama)', () => {
+  it('sacrificio real: 12.Axb5 (el alfil ya estaba atacado antes, pero la jugada lo entrega a la dama)', () => {
     const m = one(
       FEN_BXB5,
       'Bxb5',
@@ -66,7 +66,7 @@ describe('banco oro · Brillante', () => {
 
   // Atacante clavado: tras 4.Cxe5 el caballo «cuelga» del Cc6, pero ese caballo está clavado por el Ab5
   // contra el rey y no puede comer. No hay sacrificio.
-  it.fails('[Fase 3] atacante clavado: 4.Cxe5 con el Cc6 clavado no es Brillante', () => {
+  it('atacante clavado: 4.Cxe5 con el Cc6 clavado no es Brillante', () => {
     const fen = 'r1bqkbnr/ppp2ppp/2n5/1B1pp3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4'
     const m = one(
       fen,
@@ -121,7 +121,7 @@ describe('banco oro · Brillante', () => {
     expect(m.cls).not.toBe('brilliant')
   })
 
-  it.fails('[Fase 3] ya ganado: con la 2.ª línea en +8 el sacrificio no es Brillante', () => {
+  it('ya ganado: con la 2.ª línea en +8 el sacrificio no es Brillante', () => {
     const m = one(
       '4k3/4p3/3n4/8/8/8/8/3RK3 w - - 0 1',
       'Rxd6',
@@ -134,7 +134,7 @@ describe('banco oro · Brillante', () => {
     expect(m.cls).not.toBe('brilliant')
   })
 
-  it.fails('[Fase 3] coronación: e8=D aunque la dama quede colgada no es Brillante', () => {
+  it('coronación: e8=D aunque la dama quede colgada no es Brillante', () => {
     const m = one(
       '3r3k/4P3/8/8/8/8/8/4K3 w - - 0 1',
       'e8=Q+',
@@ -152,7 +152,7 @@ describe('banco oro · Forzada', () => {
   const ONE_MOVE = 'R6k/8/5K2/8/8/8/8/8 b - - 0 1'
   it('la posición tiene una sola jugada legal', () => expect(legal(ONE_MOVE)).toBe(1))
 
-  it.fails('[Fase 3] única jugada legal = Forzada aunque no haya mate en contra', () => {
+  it('única jugada legal = Forzada aunque no haya mate en contra', () => {
     const m = one(ONE_MOVE, 'Kh7', [{ cp: -900, pv: ['h8h7'] }], [{ cp: 900, pv: ['a8a1'] }])
     expect(m.cls).toBe('forced')
   })
@@ -162,7 +162,7 @@ describe('banco oro · Forzada', () => {
     expect(m.cls).toBe('forced')
   })
 
-  it.fails('[Fase 3] mate en contra con varias jugadas legales no es Forzada: la mejor defensa es Mejor', () => {
+  it('mate en contra con varias jugadas legales no es Forzada: la mejor defensa es Mejor', () => {
     const fen = '6k1/5ppp/8/8/8/8/5PPP/3R2K1 b - - 0 1'
     expect(legal(fen)).toBeGreaterThan(1)
     const m = one(
@@ -200,7 +200,7 @@ describe('banco oro · Genial', () => {
     expect(m.cls).toBe('great')
   })
 
-  it.fails('[Fase 3] hueco de 0,12 (≥ 0,10 por debajo de 1200): Genial', () => {
+  it('hueco de 0,12 (≥ 0,10 por debajo de 1200): Genial', () => {
     const m = one(
       FEN,
       'Nc6',
@@ -228,7 +228,7 @@ describe('banco oro · Genial', () => {
 describe('banco oro · Complicado', () => {
   // 18...Cd4 de 190125331682 (Chess.com: Complicado). Pierde un poco frente a 18...Ce5, pero amenaza ...Cxe2 y
   // las blancas solo tienen una respuesta buena (19.Te7).
-  it.fails('[Fase 3] 18...Cd4: Imprecisión que deja al rival una sola respuesta = Complicado', () => {
+  it('18...Cd4: Imprecisión que deja al rival una sola respuesta = Complicado', () => {
     const m = one(
       'r1r4k/ppp2Bpp/1bnp4/2q5/8/6Q1/PB2RPPP/5RK1 b - - 4 18',
       'Nd4',
@@ -242,14 +242,14 @@ describe('banco oro · Complicado', () => {
         { cp: -77, pv: ['e2e1'] },
       ],
     )
-    expect(m.cls as string).toBe('tricky')
+    expect(m.cls).toBe('tricky')
   })
 })
 
 describe('banco oro · Error, Error grave y Miss', () => {
   const FEN = '6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1'
 
-  it.fails('[Fase 3] pierde > 0,20 pero sigue mejor (+8 → +1): Error, no Error grave', () => {
+  it('pierde > 0,20 pero sigue mejor (+8 → +1): Error, no Error grave', () => {
     const m = one(
       FEN,
       'h3',
@@ -267,7 +267,7 @@ describe('banco oro · Error, Error grave y Miss', () => {
     expect(m.cls).toBe('blunder')
   })
 
-  it.fails('[Fase 3] Miss desde una posición ganada (EP ≥ 0,97) sin regalo previo', () => {
+  it('Miss desde una posición ganada (EP ≥ 0,97) sin regalo previo', () => {
     const m = one(
       FEN,
       'h3',
@@ -291,7 +291,7 @@ describe('banco oro · Error, Error grave y Miss', () => {
     expect(ms[6].cls).toBe('miss')
   })
 
-  it.fails('[Fase 3] Miss si tras no aprovecharlo queda con EP ≥ 0,40 aunque algo peor (−0,30)', () => {
+  it('Miss si tras no aprovecharlo queda con EP ≥ 0,40 aunque algo peor (−0,30)', () => {
     const ms = seq(['e4', 'e5', 'Qh5', 'Nc6', 'Bc4', 'Nf6', 'Nc3'], {
       5: [{ cp: -50, pv: ['g7g6'] }],
       6: [{ mate: 1, pv: ['h5f7'] }],

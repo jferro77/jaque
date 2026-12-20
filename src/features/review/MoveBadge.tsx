@@ -12,6 +12,7 @@ const mark = (t: string) => (
 const GLYPH: Record<MoveClass, ReactNode> = {
   brilliant: mark('!!'),
   great: mark('!'),
+  tricky: mark('!?'),
   inaccuracy: mark('?!'),
   mistake: mark('?'),
   blunder: mark('??'),

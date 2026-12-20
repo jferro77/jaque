@@ -1711,3 +1711,58 @@ Decisiones:
 - MultiPV 3 en el banco (la app usa 2) para tener ya la 3.ª línea de «Complicado»; las dos primeras significan lo mismo.
 
 - Siguiente: Fase 3 (nuevo motor de clasificación); medir con `npm run eval:review` y pasar los `it.fails` a `it`.
+
+## Análisis de partidas — Fase 3: nuevo motor de clasificación ✅ (2026-12-20)
+Hecho (`src/lib/review.ts`, `REVIEW_VERSION` 2: las partidas guardadas se reanalizan):
+- **Puntos esperados por rating** (`expectedPoints`, `ratingFactor`): cp limitado a ±1000 y pendiente ×0,7 a 400,
+  ×1 a 1000 y ×1,25 desde 1500 (rating desconocido = 1000). El gráfico sigue con la curva neutra.
+- **SEE legal** (`seeGain`): intercambio en una casilla solo con capturas legales (las piezas clavadas y el rey
+  que entraría en jaque no capturan). `findSacrifice`: pieza propia (≥ caballo) que el rival gana (SEE ≥ 2), que
+  vale más que lo capturado, sin canje torre-por-menor, sin piezas que ya estaban igual de colgadas (salvo la
+  movida), sin desperado y sin contraamenaza estática inmediata. Se guarda en `MoveReview.sacrifice`.
+- **Brillante**: sacrificio + pérdida ≤ 0,02 (≤ 0,03 bajo 1000) + EP después ≥ 0,5 + 2.ª línea < +7 y sin mate,
+  sin jaque previo ni coronación, y sin trampa obvia (tomar permite mate en 1; torre/dama solo bajo 1200).
+- **Forzada** = una sola jugada legal (Teoría va antes); no cuenta para la precisión. Con mate en contra se juzga
+  por jugadas de mate (alargarlo al máximo = Mejor; acortarlo en 3+ = Imprecisión) y cuenta para la precisión.
+  Con mate a favor, alargarlo 1–2 = Excelente, 3–6 = Buena.
+- **Mejor** = 1.ª línea o pérdida ≤ 0,002. **Genial**: 1.ª línea, hueco ≥ 0,10 (≥ 0,12 desde 1200), 2.ª < +7,
+  EP ≥ 0,3, sin recaptura, sin comer una pieza colgada, sin coronar a dama ni dar mate.
+- **Error grave** solo si además queda peor (EP < 0,5); si no, Error. **Miss**: Error/Error grave tras un regalo
+  real del rival (≥ 0,10) o desde posición ganada (mate o ≥ +9,5), quedando con EP ≥ 0,4.
+- **Complicado** (`tricky`, «!?», morado, «Tricky»): Buena o Imprecisión con amenaza (sacrificio, horquilla, mate
+  en 1 o ataque a pieza mayor), el rival con una sola respuesta buena (hueco ≥ 0,10 en su MultiPV 2) y la mejor
+  jugada sin la misma amenaza; sin retiradas, recapturas, jaque previo ni coronación. Basta MultiPV 2 (la app ya lo usa).
+- UI mínima: nombre/símbolo/color en `CLASS_INFO`, icono «!?» en `MoveBadge`, «Inevitable» pasa a «Forzada»
+  (textos con `t()` + inglés). La presentación completa es la Fase 4.
+- Repaso profundo (`deepCandidates`): las candidatas a Brillante (brillantes o sacrificios con pérdida ≤ 0,05) van
+  primero y tienen hasta 3 repasos extra además del tope; umbral de «casi Genial» 0,07.
+- Los 11 `it.fails` [Fase 3] del banco oro pasan y son `it`; el test antiguo de «Inevitable» se cambió a la regla nueva.
+
+Medición (`npm run eval:review`, prof. 12, repaso 16): **exacto 60 % (552/923) · ±1 clase 90 % (832/923)**
+(línea base 54 % / 88 %).
+
+| Clase (Chess.com) | n | Exacto | ±1 | Jaque la pone | Precisión |
+|---|---|---|---|---|---|
+| Brillante | 1 | 100 % | 100 % | 1 | 100 % |
+| Genial | 19 | 63 % | 89 % | 19 | 63 % |
+| Complicado | 1 | 0 % | 100 % | 2 | 0 % |
+| Teoría | 87 | 99 % | 99 % | 104 | 83 % |
+| Forzada | 24 | 100 % | 100 % | 24 | 100 % |
+| Mejor | 340 | 72 % | 92 % | 334 | 74 % |
+| Excelente | 230 | 39 % | 91 % | 168 | 53 % |
+| Buena | 63 | 33 % | 76 % | 110 | 19 % |
+| Imprecisión | 41 | 41 % | 85 % | 63 | 27 % |
+| Error | 74 | 36 % | 77 % | 47 | 57 % |
+| Miss | 23 | 61 % | 96 % | 17 | 82 % |
+| Error grave | 20 | 75 % | 100 % | 34 | 44 % |
+
+- Sin Brillantes falsos (14...Dxg3+ de 189276983694 ya no lo es); 12.Axb5 sí.
+- Pendiente para la Fase 5: 18...Cd4 sale Buena porque a prof. 12 nuestro motor ve a Cd4 como 2.ª línea y al rival
+  con dos respuestas (hueco 0,05); los 2 «Complicado» que pone Jaque son capturas (Cxg6, exf6) que Chess.com no marca.
+  Error grave sigue de más (14 «Error» de Chess.com salen Error grave). Buena sigue sobrando (110 frente a 63).
+- No implementado (opcional en la especificación): dos peones como sacrificio bajo 1000, filtro «no obvio» y amenaza
+  de mate en 2.
+
+Decisiones:
+- `ratingFactor` = clamp(0,5 + R/2000, 0,6, 1,25): con ×1 a 1500 (fórmula de la especificación) daba 58 % exacto.
+- Siguiente: Fase 4 (presentación tipo juego).

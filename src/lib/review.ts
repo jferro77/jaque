@@ -14,7 +14,7 @@ import { t } from '../i18n/index.ts'
  */
 
 /** Cambia al subir umbrales o fórmulas: las revisiones guardadas con otra versión se rehacen. */
-export const REVIEW_VERSION = 1
+export const REVIEW_VERSION = 2
 
 export type MoveClass =
   | 'brilliant'
@@ -23,8 +23,10 @@ export type MoveClass =
   | 'excellent'
   | 'good'
   | 'book'
-  /** Recibía mate hiciera lo que hiciera: la jugada no se juzga. */
+  /** Solo había una jugada legal: no se juzga ni cuenta para la precisión. */
   | 'forced'
+  /** «Complicado» (!?): Buena o Imprecisión que plantea al rival un problema con una sola respuesta buena. */
+  | 'tricky'
   | 'inaccuracy'
   | 'mistake'
   | 'miss'
@@ -36,6 +38,7 @@ export const CLASS_ORDER: MoveClass[] = [
   'best',
   'excellent',
   'good',
+  'tricky',
   'book',
   'forced',
   'inaccuracy',
@@ -51,7 +54,8 @@ export const CLASS_INFO: Record<MoveClass, { name: string; symbol: string; color
   excellent: { name: t('Excelente'), symbol: '👍', color: '#8bc34a' },
   good: { name: t('Buena'), symbol: '✓', color: '#9aa88a' },
   book: { name: t('Teoría'), symbol: '📖', color: '#b08d57' },
-  forced: { name: t('Inevitable'), symbol: '—', color: '#7d8590' },
+  tricky: { name: t('Complicado'), symbol: '!?', color: '#a46ad8' },
+  forced: { name: t('Forzada'), symbol: '—', color: '#7d8590' },
   inaccuracy: { name: t('Imprecisión'), symbol: '?!', color: '#e6c229' },
   mistake: { name: t('Error'), symbol: '?', color: '#f08a24' },
   miss: { name: t('Oportunidad perdida'), symbol: '✕', color: '#e2557b' },
@@ -88,6 +92,28 @@ export function winProb(s: Score): number {
   return 1 / (1 + Math.exp(-0.00368208 * cp))
 }
 
+/** Rating que se supone cuando no se conoce el del jugador. */
+export const DEFAULT_RATING = 1000
+
+/**
+ * Pendiente de la curva de puntos esperados según el rating de quien mueve: a nivel bajo una ventaja vale menos
+ * (curva más plana): ×0,7 a 400, ×1 a 1000 y ×1,25 desde 1500. Calibrado con las 13 partidas de referencia
+ * de Chess.com (~1500): ×1,25 acierta más que ×1 (60 % frente a 58 % exacto).
+ */
+export function ratingFactor(rating = DEFAULT_RATING): number {
+  return Math.max(0.6, Math.min(1.25, 0.5 + rating / 2000))
+}
+
+/**
+ * Puntos esperados (0..1) del bando que mueve para la clasificación: como `winProb`, pero con cp limitado a ±1000
+ * y la pendiente ajustada al rating del jugador (docs/investigacion-analisis.md §7.0).
+ */
+export function expectedPoints(s: Score, rating?: number): number {
+  if (s.mate !== undefined) return s.mate > 0 ? 1 : 0
+  const cp = Math.max(-1000, Math.min(1000, s.cp ?? 0))
+  return 1 / (1 + Math.exp(-0.00368208 * ratingFactor(rating) * cp))
+}
+
 /** Precisión de una jugada (0..100) a partir de la pérdida de probabilidad (0..1). */
 export function moveAccuracy(loss: number): number {
   const l = Math.max(0, loss) * 100
@@ -96,10 +122,11 @@ export function moveAccuracy(loss: number): number {
 
 /** Clasificación por pérdida (sin teoría, brillantes ni oportunidades perdidas). */
 export function classByLoss(loss: number): MoveClass {
-  if (loss < 0.02) return 'excellent'
-  if (loss < 0.05) return 'good'
-  if (loss < 0.1) return 'inaccuracy'
-  if (loss < 0.2) return 'mistake'
+  if (loss <= 0.002) return 'best'
+  if (loss <= 0.02) return 'excellent'
+  if (loss <= 0.05) return 'good'
+  if (loss <= 0.1) return 'inaccuracy'
+  if (loss <= 0.2) return 'mistake'
   return 'blunder'
 }
 
@@ -170,6 +197,154 @@ function forkTargets(chess: Chess, sq: Square): number {
     }
   }
   return n
+}
+
+// ---------- Intercambio estático legal (SEE) ----------
+
+/** Capturas legales sobre `sq` del bando al que le toca (sin coronar a menos de dama). */
+function capturesOn(chess: Chess, sq: Square): Move[] {
+  return chess.moves({ verbose: true }).filter((m) => m.to === sq && m.captured && (!m.promotion || m.promotion === 'q') && !m.isEnPassant())
+}
+
+const pieceValue = (t: PieceSymbol) => (t === 'k' ? 100 : VALUE[t])
+
+/**
+ * Material que gana el bando al que le toca si inicia el intercambio en `sq` (≥ 0). Solo usa capturas legales
+ * (una pieza clavada al rey o un rey que entraría en jaque no capturan) y en cada paso la pieza más barata;
+ * cada bando puede dejar de capturar.
+ */
+export function seeGain(chess: Chess, sq: Square): number {
+  const target = chess.get(sq)
+  if (!target) return 0
+  const caps = capturesOn(chess, sq)
+  if (!caps.length) return 0
+  const m = caps.reduce((a, b) => (pieceValue(b.piece) < pieceValue(a.piece) ? b : a))
+  chess.move(m)
+  const back = seeGain(chess, sq)
+  chess.undo()
+  return Math.max(0, pieceValue(target.type) - back)
+}
+
+/** La misma posición con el turno cambiado (jugada nula); null si no es válida (p. ej. el que mueve da jaque). */
+function nullMove(fen: string): Chess | null {
+  const f = fen.split(' ')
+  f[1] = f[1] === 'w' ? 'b' : 'w'
+  f[3] = '-'
+  try {
+    const c = new Chess(f.join(' '))
+    return c.isCheck() ? null : c
+  } catch {
+    return null
+  }
+}
+
+/** Piezas de `color` (sin el rey) que el rival puede ganar si le toca: casilla, pieza y ganancia SEE. */
+function enPrise(chess: Chess, color: 'w' | 'b'): { sq: Square; type: PieceSymbol; gain: number }[] {
+  const enemy = color === 'w' ? 'b' : 'w'
+  const pos = chess.turn() === enemy ? chess : nullMove(chess.fen())
+  if (!pos) return []
+  const out: { sq: Square; type: PieceSymbol; gain: number }[] = []
+  for (const row of pos.board())
+    for (const p of row) {
+      if (!p || p.color !== color || p.type === 'k' || !pos.attackers(p.square, enemy).length) continue
+      const gain = seeGain(pos, p.square)
+      if (gain > 0) out.push({ sq: p.square, type: p.type, gain })
+    }
+  return out
+}
+
+/** ¿Tiene el bando al que le toca un mate en 1? */
+function hasMateIn1(chess: Chess): boolean {
+  for (const m of chess.moves({ verbose: true })) {
+    chess.move(m)
+    const mate = chess.isCheckmate()
+    chess.undo()
+    if (mate) return true
+  }
+  return false
+}
+
+export interface Sacrifice {
+  /** Casilla y pieza que se entrega. */
+  square: Square
+  piece: PieceSymbol
+  /** Material que gana el rival si la toma (SEE). */
+  gain: number
+}
+
+/**
+ * Sacrificio real de la jugada `move` (de `before` a `after`, le toca al rival) según §7.2: una pieza propia (no
+ * rey) que el rival gana con capturas legales (SEE ≥ `minGain`), que vale más que lo capturado y que no es un
+ * simple canje. Se descartan las piezas que ya estaban igual de colgadas antes (salvo la movida), la pieza movida
+ * que estaba atrapada (desperado) y las que el rival no puede tomar sin dejar otra igual de valiosa en prise.
+ */
+export function findSacrifice(before: Chess, move: Move, after: Chess, minGain = 2): Sacrifice | null {
+  if (after.isCheckmate() || move.promotion) return null
+  const me = move.color
+  const captured = move.captured ? VALUE[move.captured] : 0
+  const prevGain = new Map(enPrise(before, me).map((p) => [p.sq, p.gain]))
+  let best: Sacrifice | null = null
+  for (const p of enPrise(after, me)) {
+    if (p.gain < minGain || VALUE[p.type] <= captured) continue
+    const moved = p.sq === move.to
+    if (!moved && (prevGain.get(p.sq) ?? 0) >= p.gain) continue
+    // Canje: la torre come una menor, la ataca una sola menor y está defendida.
+    if (moved && p.type === 'r' && captured === 3 && p.gain <= 2) continue
+    if (!best || p.gain > best.gain) best = { square: p.sq, piece: p.type, gain: p.gain }
+  }
+  if (!best) return null
+  // Desperado: la pieza movida estaba colgada y todas sus casillas eran malas.
+  if (best.square === move.to && prevGain.has(move.from)) {
+    const escapes = before.moves({ square: move.from, verbose: true }).filter((m) => {
+      before.move(m)
+      const hang = enPrise(before, me).find((x) => x.sq === m.to)
+      before.undo()
+      return !hang || hang.gain < 2
+    })
+    if (!escapes.length) return null
+  }
+  // Contraamenaza inmediata: tomar la pieza deja al rival con otra igual de valiosa en prise.
+  const caps = capturesOn(after, best.square)
+  const them = me === 'w' ? 'b' : 'w'
+  const countered = caps.every((c) => {
+    after.move(c)
+    const hang = enPrise(after, them).filter((x) => x.sq !== best.square)
+    after.undo()
+    return hang.some((x) => x.gain >= VALUE[best.piece])
+  })
+  if (caps.length && countered) return null
+  return best
+}
+
+/** ¿Tomar la pieza entregada permite mate en 1? (trampa obvia, §7.2) */
+function captureAllowsMate(after: Chess, sq: Square): boolean {
+  const caps = capturesOn(after, sq)
+  if (!caps.length) return false
+  const cheapest = caps.reduce((a, b) => (pieceValue(b.piece) < pieceValue(a.piece) ? b : a))
+  after.move(cheapest)
+  const mate = hasMateIn1(after)
+  after.undo()
+  return mate
+}
+
+type Threat = 'sacrifice' | 'fork' | 'mate' | 'attack'
+
+/** Amenazas tácticas que crea una jugada (para «Complicado», §7.4). `after`: le toca al rival. */
+function threatsOf(before: Chess, move: Move, after: Chess): Set<Threat> {
+  const out = new Set<Threat>()
+  if (findSacrifice(before, move, after, 1)) out.add('sacrifice')
+  if (forkTargets(after, move.to) >= 2) out.add('fork')
+  const pass = nullMove(after.fen())
+  if (pass) {
+    if (hasMateIn1(pass)) out.add('mate')
+    // La pieza movida ataca otra de más valor que ganaría si el rival no hace nada.
+    const mover = VALUE[move.promotion ?? move.piece]
+    for (const c of pass.moves({ verbose: true })) {
+      if (c.from !== move.to || !c.captured || VALUE[c.captured] <= mover) continue
+      if (seeGain(pass, c.to) >= 2) out.add('attack')
+    }
+  }
+  return out
 }
 
 export interface Motifs {
@@ -271,6 +446,8 @@ export interface MoveReview {
   replyPv: string[]
   /** Diferencia de probabilidad entre la mejor y la segunda mejor jugada (jugada única si es grande). */
   gap?: number
+  /** Pieza que la jugada entrega (sacrificio con intercambio legal), si la hay: base de «Brillante». */
+  sacrifice?: Sacrifice
   phase: Phase
   /** Segundos que le quedaban al jugador al hacer la jugada. */
   clock?: number
@@ -418,7 +595,11 @@ export function explain(m: MoveReview, opening?: string, mine = true): string {
     case 'best':
       return t('No había nada mejor.')
     case 'forced':
-      return t('El mate ya no se podía evitar: cualquier jugada perdía.')
+      return t('Era la única jugada legal.')
+    case 'tricky':
+      return mine
+        ? t('Jugada con trampa: le pones un problema al rival, que solo tiene una respuesta buena.')
+        : t('Jugada con trampa: el rival te pone un problema y solo tienes una respuesta buena.')
     case 'excellent':
       return best ? t('Casi perfecta. Un pelín mejor era {move}.', { move: best }) : t('Casi perfecta.')
     case 'good':
@@ -561,15 +742,6 @@ function stdev(xs: number[]): number {
   return Math.sqrt(xs.reduce((a, x) => a + (x - m) ** 2, 0) / xs.length)
 }
 
-function isSacrifice(before: Chess, move: Move, after: Chess): boolean {
-  if (after.isCheckmate()) return false
-  const me = move.color
-  const captured = move.captured ? VALUE[move.captured] : 0
-  const h = hangingValue(after, me)
-  const hBefore = hangingValue(before, me)
-  return h.value - captured >= 2 && h.value > hBefore.value
-}
-
 /** Construye la revisión completa de una partida a partir de las evaluaciones. */
 export function buildReview(input: ReviewInput, depth = 0, now = Date.now()): GameReview {
   const chess = new Chess(input.startFen ?? START)
@@ -581,10 +753,15 @@ export function buildReview(input: ReviewInput, depth = 0, now = Date.now()): Ga
     wpWhiteSeries.push(chess.turn() === 'w' ? p : 1 - p)
   }
   let theoryRun = true
+  /** Evaluación antes de cada jugada, desde quien mueve (para «Oportunidad perdida»). */
+  const scoresBefore: Score[] = []
   for (let i = 0; i < input.moves.length; i++) {
     const fenBefore = chess.fen()
     const before = new Chess(fenBefore)
     const color = chess.turn()
+    const rating = (color === 'w' ? input.whiteRating : input.blackRating) ?? DEFAULT_RATING
+    const oppRating = (color === 'w' ? input.blackRating : input.whiteRating) ?? DEFAULT_RATING
+    const ep = (s: Score) => expectedPoints(s, rating)
     const evBefore = input.evals[i]
     const legalCount = before.moves().length
     let move: Move
@@ -594,54 +771,106 @@ export function buildReview(input: ReviewInput, depth = 0, now = Date.now()): Ga
       break
     }
     const uci = move.from + move.to + (move.promotion ?? '')
+    const mated = chess.isCheckmate()
     const evAfter = input.evals[i + 1]
     const sBefore = sideScore(evBefore, before)
+    scoresBefore.push(sBefore)
     const sAfterOpp = sideScore(evAfter, chess)
-    const wpBefore = winProb(sBefore)
     const lines = evBefore?.lines ?? []
     const idx = lines.findIndex((l) => l.pv[0] === uci)
     // Si la jugada está entre las líneas del motor, se usa esa evaluación (misma búsqueda, menos ruido).
-    let wpAfter = idx >= 0 ? winProb(lines[idx]) : 1 - winProb(sAfterOpp)
-    if (idx === 0) wpAfter = wpBefore
-    if (chess.isCheckmate()) wpAfter = 1
-    const loss = Math.max(0, wpBefore - wpAfter)
+    const sAfter: Score = idx >= 0 ? lines[idx] : neg(sAfterOpp)
+    const wpBefore = ep(sBefore)
+    let wpAfter = idx === 0 ? wpBefore : ep(sAfter)
+    if (mated) wpAfter = 1
+    let loss = Math.max(0, wpBefore - wpAfter)
+    // Con mate en el tablero la pérdida se mide en jugadas de mate (§7.5, §7.6, §7.12).
+    if (!mated && sBefore.mate !== undefined && sBefore.mate < 0) {
+      // Se recibe mate: la mejor defensa lo alarga al máximo; acortarlo en 3 o más es una imprecisión.
+      const k = sAfter.mate !== undefined && sAfter.mate < 0 ? -sAfter.mate : undefined
+      const d = k === undefined ? 0 : -sBefore.mate - k
+      loss = d <= 0 ? 0 : d <= 2 ? 0.01 : 0.07
+    } else if (!mated && sBefore.mate !== undefined && sBefore.mate > 0 && sAfter.mate !== undefined && sAfter.mate > 0) {
+      // Se da mate: conservarlo igual o más corto es lo mejor; alargarlo poco, excelente o bueno.
+      const d = sAfter.mate - (sBefore.mate - 1)
+      loss = d <= 0 ? 0 : d <= 2 ? 0.01 : d <= 6 ? 0.03 : 0.07
+    }
     const bestUci = lines[0]?.pv[0] ?? null
-    const gap = lines.length > 1 ? winProb(lines[0]) - winProb(lines[1]) : undefined
+    const gap = lines.length > 1 ? ep(lines[0]) - ep(lines[1]) : undefined
     const evalAfterWhite = color === 'w' ? neg(sAfterOpp) : sAfterOpp
-    const wpWhite = color === 'w' ? wpAfter : 1 - wpAfter
+    // El gráfico usa la curva sin ajustar por rating (los dos bandos en la misma escala).
+    const neutralAfter = mated ? 1 : idx === 0 ? winProb(sBefore) : winProb(sAfter)
+    const wpWhite = color === 'w' ? neutralAfter : 1 - neutralAfter
     wpWhiteSeries.push(wpWhite)
 
     let cls: MoveClass
     // El libro (Lichess, ~3 900 líneas) no tiene todos los órdenes de jugadas: si la partida empezó en teoría,
     // las primeras jugadas sólidas que siguen (sin perder nada según el motor) también cuentan como teoría.
-    if (i >= input.bookPlies && theoryRun && i < THEORY_EXTENSION_PLIES && input.bookPlies >= 2 && loss < 0.02 && !chess.isCheckmate()) {
+    if (i >= input.bookPlies && theoryRun && i < THEORY_EXTENSION_PLIES && input.bookPlies >= 2 && loss < 0.02 && !mated) {
       cls = 'book'
     } else if (i < input.bookPlies) cls = 'book'
-    // Con mate en contra (según el motor) todas las jugadas valen 0: no se puede llamar «Mejor» a ninguna.
-    else if (sBefore.mate !== undefined && sBefore.mate < 0 && !chess.isCheckmate()) cls = 'forced'
-    else if (idx === 0 || bestUci === null || chess.isCheckmate() || Math.round(moveAccuracy(loss)) >= 100) cls = 'best'
+    else if (legalCount === 1) cls = 'forced'
+    else if (mated || bestUci === null || idx === 0) cls = 'best'
     else cls = classByLoss(loss)
 
     if (cls !== 'book') theoryRun = false
 
+    const prev = out[i - 1]
+    const recapture = !!prev && prev.san.includes('x') && prev.uci.slice(2, 4) === move.to
+    // Error grave solo si además se queda peor; si no, Error (§7.12).
+    if (cls === 'blunder' && wpAfter >= 0.5) cls = 'mistake'
     const allowed: string[] = []
     const missed: string[] = []
-    if (ERROR_CLASSES.includes(cls) && cls !== 'inaccuracy') {
+    if (cls === 'mistake' || cls === 'blunder') {
       allowed.push(...lineMotifs(chess.fen(), evAfter?.lines[0]?.pv ?? [], evAfter?.lines[0]).themes)
       if (lines[0]) missed.push(...lineMotifs(fenBefore, lines[0].pv, lines[0]).themes)
-      // Oportunidad perdida: el rival acaba de fallar (o había mate) y no se castiga.
-      const prev = out[i - 1]
-      const prevGift = prev && (prev.cls === 'mistake' || prev.cls === 'blunder' || prev.cls === 'miss')
-      const myWpBeforeGift = prev ? 1 - prev.wpBefore : 0.5
-      const hadMate = sBefore.mate !== undefined && sBefore.mate > 0
-      if ((prevGift && wpAfter >= myWpBeforeGift - 0.05) || (hadMate && wpAfter >= 0.5)) cls = 'miss'
+      // Oportunidad perdida (§7.11): el rival acaba de regalar algo (o ya estaba ganado) y se devuelve la
+      // ventaja sin quedar claramente perdido.
+      const gift =
+        !!prev && (prev.cls === 'mistake' || prev.cls === 'blunder' || prev.cls === 'miss') && wpBefore - ep(neg(scoresBefore[i - 1])) >= 0.1
+      const won = (sBefore.mate !== undefined && sBefore.mate > 0) || winProb(sBefore) >= 0.97
+      if ((gift || won) && wpAfter >= 0.4) cls = 'miss'
     }
-    if ((cls === 'best' || cls === 'excellent') && i >= input.bookPlies && !chess.isCheckmate()) {
-      if (wpBefore < 0.97 && wpAfter >= 0.5 && isSacrifice(before, move, chess)) cls = 'brilliant'
-      else if (cls === 'best' && gap !== undefined && gap >= 0.15 && legalCount > 2 && wpBefore < 0.97 && wpBefore > 0.2) {
-        const prev = out[i - 1]
-        const recapture = prev && prev.san.includes('x') && prev.uci.slice(2, 4) === move.to
-        if (!recapture) cls = 'great'
+
+    // Especiales positivos (§7.2, §7.3). «Ya ganado»: la 2.ª línea da ≥ +7 o mate.
+    let sacrifice: Sacrifice | null = null
+    const second = lines[1]
+    const decided = second ? winProb(second) >= 0.93 || (second.mate ?? 0) > 0 : winProb(sBefore) >= 0.93
+    const sacMaxLoss = rating < 1000 ? 0.03 : 0.02
+    if (!mated && cls !== 'book' && cls !== 'forced' && !move.promotion && loss <= 0.1) {
+      sacrifice = findSacrifice(before, move, chess)
+      if (sacrifice && VALUE[sacrifice.piece] < 3) sacrifice = null
+    }
+    if (
+      sacrifice &&
+      (cls === 'best' || cls === 'excellent' || cls === 'good') &&
+      loss <= sacMaxLoss &&
+      wpAfter >= 0.5 &&
+      !decided &&
+      !before.isCheck() &&
+      !(captureAllowsMate(chess, sacrifice.square) && (VALUE[sacrifice.piece] < 5 || rating >= 1200))
+    ) {
+      cls = 'brilliant'
+    } else if (!mated && cls === 'best' && idx === 0 && gap !== undefined && gap >= (rating < 1200 ? 0.1 : 0.12) && !decided && wpAfter >= 0.3) {
+      const inCheckOk = !before.isCheck() || legalCount >= 3
+      // Comer una pieza que el rival dejó colgada no es Genial (los peones sí cuentan, §9.6).
+      const free = !!move.captured && VALUE[move.captured] >= 3 && seeGain(before, move.to) >= 1
+      if (inCheckOk && !recapture && !free && move.promotion !== 'q') cls = 'great'
+    }
+
+    // Complicado (§7.4): Buena o Imprecisión que plantea una amenaza y deja al rival una sola respuesta buena.
+    if ((cls === 'good' || cls === 'inaccuracy') && wpAfter >= 0.35 && winProb(sBefore) < 0.97 && !before.isCheck() && legalCount > 2) {
+      const reply = evAfter?.lines ?? []
+      const oppGap = reply.length > 1 ? expectedPoints(reply[0], oppRating) - expectedPoints(reply[1], oppRating) : 0
+      const retreat = enPrise(before, color).some((p) => p.sq === move.from) && !enPrise(chess, color).some((p) => p.sq === move.to)
+      if (oppGap >= 0.1 && !move.promotion && !recapture && !retreat) {
+        const threats = threatsOf(before, move, chess)
+        if (threats.size && bestUci) {
+          const alt = new Chess(fenBefore)
+          const bm = playUci(alt, bestUci)
+          const bestThreats = bm ? threatsOf(new Chess(fenBefore), bm, alt) : new Set<Threat>()
+          if (![...threats].some((x) => bestThreats.has(x))) cls = 'tricky'
+        }
       }
     }
 
@@ -664,6 +893,7 @@ export function buildReview(input: ReviewInput, depth = 0, now = Date.now()): Ga
       bestPv: lines[0]?.pv.slice(0, 8) ?? [],
       replyPv: evAfter?.lines[0]?.pv.slice(0, 6) ?? [],
       gap,
+      ...(sacrifice ? { sacrifice } : {}),
       phase: phaseOf(fenBefore, i),
       clock,
       timeTrouble: clock !== undefined ? clock < limit : undefined,
@@ -687,7 +917,7 @@ export function buildReview(input: ReviewInput, depth = 0, now = Date.now()): Ga
     const own = out.map((m, i) => ({ m, w: weights[i] })).filter((x) => x.m.color === c)
     const counts = emptyCounts()
     for (const x of own) counts[x.m.cls]++
-    // Las jugadas con mate inevitable no cuentan para la precisión (darían un 100 regalado).
+    // Las jugadas forzadas (una sola legal) no cuentan para la precisión (darían un 100 regalado).
     const judged = own.some((x) => x.m.cls !== 'forced') ? own.filter((x) => x.m.cls !== 'forced') : own
     const accuracy = gameAccuracy(
       judged.map((x) => x.m.accuracy),

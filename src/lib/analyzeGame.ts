@@ -22,8 +22,8 @@ export interface AnalyzeOptions {
 
 /** Máximo de jugadas que se repasan por partida (acota el coste: la prof. 16 es ~20 veces más cara que la 12). */
 export const MAX_DEEP_PLIES = 4
-/** Diferencia entre la 1.ª y la 2.ª línea a partir de la que una jugada «mejor» podría ser «Gran jugada» (umbral 0,15). */
-const NEAR_GREAT_GAP = 0.1
+/** Diferencia entre la 1.ª y la 2.ª línea a partir de la que una jugada «mejor» podría ser «Gran jugada» (umbral 0,10–0,12). */
+const NEAR_GREAT_GAP = 0.07
 
 export interface DeepLimits {
   maxPlies: number
@@ -31,24 +31,34 @@ export interface DeepLimits {
   nearGreat: boolean
 }
 
+/** Repasos extra por partida reservados a las candidatas a «Brillante» (además de `maxPlies`). */
+export const EXTRA_SACRIFICE_PLIES = 3
+
 /**
- * Jugadas que merece la pena repasar más hondo: las que salieron «Brillante» o «Gran jugada» (para quitar los
- * falsos positivos por ruido del motor) y las «mejores» que se quedaron cerca del umbral de «Gran jugada».
- * Primero las brillantes y grandes; como mucho `max`.
+ * Jugadas que merece la pena repasar más hondo: las que salieron «Brillante» o entregan material casi sin perder
+ * (candidatas a «Brillante», con `EXTRA_SACRIFICE_PLIES` repasos propios además del tope), luego las «Gran jugada»
+ * (para quitar los falsos positivos por ruido del motor) y las «mejores» que se quedaron cerca del umbral de
+ * «Gran jugada». Como mucho `max` + los extra.
  */
 export function deepCandidates(review: GameReview, max = MAX_DEEP_PLIES, nearGreat = true): number[] {
+  const sacrifice = (i: number) => {
+    const m = review.moves[i]
+    return m.cls === 'brilliant' || (!!m.sacrifice && m.wpBefore - m.wpAfter <= 0.05)
+  }
   const rank = (i: number): number => {
     const m = review.moves[i]
-    if (m.cls === 'brilliant') return 0
+    if (sacrifice(i)) return 0
     if (m.cls === 'great') return 1
     if (nearGreat && m.cls === 'best' && m.gap !== undefined && m.gap >= NEAR_GREAT_GAP) return 2
     return -1
   }
-  return review.moves
+  const ranked = review.moves
     .map((_, i) => i)
     .filter((i) => rank(i) >= 0)
     .sort((a, b) => rank(a) - rank(b) || a - b)
-    .slice(0, max)
+  const sacs = ranked.filter(sacrifice).length
+  return ranked
+    .slice(0, max + Math.min(EXTRA_SACRIFICE_PLIES, sacs))
     .sort((a, b) => a - b)
 }
 

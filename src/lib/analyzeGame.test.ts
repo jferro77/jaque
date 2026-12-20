@@ -62,9 +62,13 @@ describe('Profundidad adaptativa', () => {
       moves: [m('best', 0.12), m('great'), m('best', 0.05), m('brilliant'), m('good'), m('best', 0.1), m('great')],
     } as GameReview
     expect(deepCandidates(review, 9)).toEqual([0, 1, 3, 5, 6])
-    expect(deepCandidates(review)).toEqual([0, 1, 3, 6])
-    expect(deepCandidates(review, 2)).toEqual([1, 3])
+    // La brillante tiene repaso propio además del tope.
+    expect(deepCandidates(review)).toEqual([0, 1, 3, 5, 6])
+    expect(deepCandidates(review, 2)).toEqual([1, 3, 6])
     // Móvil: solo brillantes y grandes, como mucho 3.
     expect(deepCandidates(review, 3, false)).toEqual([1, 3, 6])
+    // Una «mejor» que entrega material casi sin perder también es candidata a «Brillante», antes que las grandes.
+    const sac = { ...review, moves: review.moves.map((m, i) => (i === 4 ? ({ ...m, wpBefore: 0.6, wpAfter: 0.58, sacrifice: { square: 'e4', piece: 'n', gain: 3 } } as MoveReview) : m)) }
+    expect(deepCandidates(sac, 1, false)).toEqual([3, 4, 1].sort((a, b) => a - b))
   })
 })

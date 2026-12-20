@@ -9,7 +9,6 @@ export default {
   "Es la mejor jugada de tu rival.": "That's your opponent's best move.",
   "¡Excelente! Casi tan buena como la mejor.": "Excellent! Almost as good as the best.",
   "Muy buena jugada de tu rival.": "A very good move by your opponent.",
-  "Con mate en contra ya no hay salvación.": "With mate against you, nothing saves it now.",
   "Buena, pero había algo mejor: {best}.": "Good, but there was something better: {best}.",
   "Buena, pero tu rival tenía algo mejor: {best}.": "Good, but your opponent had something better: {best}.",
   "Tu rival falla: era mejor {best}.": "Your opponent slips: {best} was better.",

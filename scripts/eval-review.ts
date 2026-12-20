@@ -38,7 +38,7 @@ interface RefGame {
 }
 const data: { codes: Record<string, string>; games: RefGame[] } = JSON.parse(readFileSync('scripts/fixtures/chesscom-reviews.json', 'utf8'))
 
-/** Clase de Chess.com → la nuestra. «Complicado» aún no existe en Jaque (Fase 3): se compara como 'tricky'. */
+/** Clase de Chess.com → la nuestra («Complicado» es `tricky`). */
 type RefClass = MoveClass | 'tricky'
 const CODE: Record<string, RefClass> = {
   W: 'brilliant',

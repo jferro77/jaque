@@ -21,7 +21,7 @@ function verdict(node: TreeMove<TryJudge>, parentFen: string, mine: boolean): st
     case 'excellent':
       return mine ? t('¡Excelente! Casi tan buena como la mejor.') : t('Muy buena jugada de tu rival.')
     case 'forced':
-      return t('Con mate en contra ya no hay salvación.')
+      return t('Era la única jugada legal.')
     case 'good':
       return mine ? t('Buena, pero había algo mejor: {best}.', { best }) : t('Buena, pero tu rival tenía algo mejor: {best}.', { best })
     default: {

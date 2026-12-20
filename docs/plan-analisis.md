@@ -54,6 +54,6 @@ Código: `src/lib/review.ts` (`buildReview`, `isSacrifice`, `hangingValue`) y `s
 - Iconos y colores por clase, flecha de la mejor jugada, explicación tipo «coach» corta, momentos clave,
   «Reintentar errores», celebración en brillantes (ver memoria de UI visual). Textos con `t()` + inglés.
 
-### Fase 5 — Calibración y auditoría
+### Fase 5 — Calibración y auditoría ✅ (2026-12-20)
 - Pasar el banco y partidas reales; ajustar umbrales; revisar rendimiento en móvil (tiempo de análisis);
   auditoría final y `docs/STATUS.md`.

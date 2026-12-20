@@ -9,12 +9,14 @@
  * Las evaluaciones se guardan en `.cache/eval-review/` (no versionado): la segunda vez solo se reclasifica, así
  * que medir antes/después de tocar `review.ts` tarda segundos.
  *
- * Uso: npm run eval:review -- [--depth=12] [--deep=16] [--games=id1,id2] [--json=salida.json]
+ * Uso: npm run eval:review -- [--depth=12] [--deep=16] [--games=id1,id2] [--json=salida.json] [--mobile]
+ * (`--mobile`: límites de repaso del móvil, `deepLimits` de `lib/device.ts`).
  */
 import { createRequire } from 'node:module'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { Chess } from 'chess.js'
 import { analyzeGame } from '../src/lib/analyzeGame.ts'
+import { deepLimits } from '../src/lib/device.ts'
 import { bookPositions, type EngineLine, type MoveClass, type PositionEval } from '../src/lib/review.ts'
 import type { ImportedGame } from '../src/lib/types.ts'
 import { parseInfo } from '../src/lib/uci.ts'
@@ -26,6 +28,7 @@ const DEEP = Number(arg('deep', '16'))
 const MULTIPV = 3
 const ONLY = arg('games', '').split(',').filter(Boolean)
 const JSON_OUT = arg('json', '')
+const MOBILE = process.argv.includes('--mobile')
 
 interface RefGame {
   id: string
@@ -146,6 +149,12 @@ interface Row {
   ref: RefClass
   ours: MoveClass
   fenBefore: string
+  /** Para diagnosticar umbrales: puntos esperados antes/después (escala del rating), evaluación y hueco. */
+  wpBefore: number
+  wpAfter: number
+  rating: number
+  evalAfter: { cp?: number; mate?: number }
+  gap?: number
 }
 const rows: Row[] = []
 const games = data.games.filter((g) => !ONLY.length || ONLY.includes(g.id))
@@ -165,11 +174,12 @@ for (const g of games) {
     result: result ?? '*',
     moves: g.moves,
   }
-  const review = await analyzeGame(game, analyse, { bookEpds, depth: DEPTH, deepDepth: DEEP, deepLimits: { maxPlies: 4, nearGreat: true } })
+  const review = await analyzeGame(game, analyse, { bookEpds, depth: DEPTH, deepDepth: DEEP, deepLimits: deepLimits({ mobile: MOBILE }) })
   review.moves.forEach((m, i) => {
     const ref = CODE[g.labels[i]]
     if (!ref) throw new Error(`Código desconocido «${g.labels[i]}» en ${g.id}, jugada ${i + 1}`)
-    rows.push({ game: g.id, ply: i + 1, san: m.san, ref, ours: m.cls, fenBefore: m.fenBefore })
+    const rating = m.color === 'w' ? g.white.rating : g.black.rating
+    rows.push({ game: g.id, ply: i + 1, san: m.san, ref, ours: m.cls, fenBefore: m.fenBefore, wpBefore: m.wpBefore, wpAfter: m.wpAfter, rating, evalAfter: m.evalAfter, gap: m.gap })
   })
   if (review.moves.length !== g.moves.length) console.error(`Aviso: ${g.id} tiene ${g.moves.length} jugadas y se revisaron ${review.moves.length}`)
   writeFileSync(CACHE_FILE, JSON.stringify(cache))
@@ -183,7 +193,7 @@ const pct = (a: number, b: number) => (b ? `${Math.round((100 * a) / b)} %` : '�
 const exact = rows.filter((r) => r.ref === r.ours).length
 const close = rows.filter((r) => near(r.ref, r.ours)).length
 const lines: string[] = []
-lines.push(`Revisión de Jaque frente a Chess.com — ${games.length} partidas, ${rows.length} jugadas, prof. ${DEPTH} (repaso ${DEEP}), MultiPV ${MULTIPV}`)
+lines.push(`Revisión de Jaque frente a Chess.com — ${games.length} partidas, ${rows.length} jugadas, prof. ${DEPTH} (repaso ${DEEP}${MOBILE ? ', límites del móvil' : ''}), MultiPV ${MULTIPV}`)
 lines.push('')
 lines.push(`**Total: exacto ${pct(exact, rows.length)} (${exact}/${rows.length}) · ±1 clase ${pct(close, rows.length)} (${close}/${rows.length})**`)
 lines.push('')

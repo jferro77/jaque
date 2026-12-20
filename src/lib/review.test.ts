@@ -28,6 +28,11 @@ describe('probabilidad de victoria', () => {
     expect(classByLoss(0.07)).toBe('inaccuracy')
     expect(classByLoss(0.15)).toBe('mistake')
     expect(classByLoss(0.4)).toBe('blunder')
+    // Calibración de la Fase 5: Excelente hasta 0,03 y Error grave desde 0,25.
+    expect(classByLoss(0.028)).toBe('excellent')
+    expect(classByLoss(0.04)).toBe('good')
+    expect(classByLoss(0.22)).toBe('mistake')
+    expect(classByLoss(0.26)).toBe('blunder')
     expect(moveAccuracy(0)).toBeCloseTo(100, 0)
     expect(moveAccuracy(0.3)).toBeLessThan(30)
   })

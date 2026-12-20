@@ -14,7 +14,7 @@ import { t } from '../i18n/index.ts'
  */
 
 /** Cambia al subir umbrales o fórmulas: las revisiones guardadas con otra versión se rehacen. */
-export const REVIEW_VERSION = 2
+export const REVIEW_VERSION = 3
 
 export type MoveClass =
   | 'brilliant'
@@ -120,13 +120,19 @@ export function moveAccuracy(loss: number): number {
   return Math.max(0, Math.min(100, 103.1668 * Math.exp(-0.04354 * l) - 3.1669))
 }
 
-/** Clasificación por pérdida (sin teoría, brillantes ni oportunidades perdidas). */
+/**
+ * Clasificación por pérdida (sin teoría, brillantes ni oportunidades perdidas). Umbrales de la especificación
+ * (§7.1) con dos ajustes de la Fase 5: Excelente llega a 0,03 (nuestro Stockfish lite a prof. 12 tiene más ruido
+ * que el de Chess.com y las pérdidas pequeñas salen infladas: en las 923 jugadas de referencia, sus «Excelente»
+ * llegan a 0,026 en el percentil 75) y Error grave empieza en 0,25 (con la pendiente ×1,25 de ~1500 una misma
+ * caída de centipeones pesa más; así salen menos errores graves de más). Ver `npm run eval:review`.
+ */
 export function classByLoss(loss: number): MoveClass {
   if (loss <= 0.002) return 'best'
-  if (loss <= 0.02) return 'excellent'
+  if (loss <= 0.03) return 'excellent'
   if (loss <= 0.05) return 'good'
   if (loss <= 0.1) return 'inaccuracy'
-  if (loss <= 0.2) return 'mistake'
+  if (loss <= 0.25) return 'mistake'
   return 'blunder'
 }
 
@@ -863,7 +869,10 @@ export function buildReview(input: ReviewInput, depth = 0, now = Date.now()): Ga
       const reply = evAfter?.lines ?? []
       const oppGap = reply.length > 1 ? expectedPoints(reply[0], oppRating) - expectedPoints(reply[1], oppRating) : 0
       const retreat = enPrise(before, color).some((p) => p.sq === move.from) && !enPrise(chess, color).some((p) => p.sq === move.to)
-      if (oppGap >= 0.1 && !move.promotion && !recapture && !retreat) {
+      // Si la única respuesta buena es comer la pieza que se acaba de mover (o recapturar), no hay trampa: es lo obvio.
+      const replyUci = reply[0]?.pv[0]
+      const obviousTake = !!replyUci && replyUci.slice(2, 4) === move.to && !!chess.get(move.to as Square)
+      if (oppGap >= 0.1 && !move.promotion && !recapture && !retreat && !obviousTake) {
         const threats = threatsOf(before, move, chess)
         if (threats.size && bestUci) {
           const alt = new Chess(fenBefore)

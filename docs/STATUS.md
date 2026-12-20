@@ -1792,3 +1792,58 @@ Hecho (`src/features/review/`):
 Pendiente / ideas siguientes (de `docs/investigacion-analisis.md` §8): enviar los reintentos a FSRS (#3), mini-puzle
 de la respuesta del rival en Complicado (#7), «para tu nivel» en Brillante (#8), modo simple de 4 clases (#18).
 - Siguiente: Fase 5 (calibración y auditoría).
+
+## Análisis de partidas — Fase 5: calibración y auditoría ✅ (2026-12-20)
+Hecho (`src/lib/review.ts`, `REVIEW_VERSION` 3: las partidas guardadas se reanalizan):
+- **Umbrales**: Excelente hasta 0,03 (antes 0,02) y Error grave desde 0,25 (antes 0,20). En las 923 jugadas de
+  referencia, las «Excelente» de Chess.com llegan a 0,026 de pérdida en el percentil 75 y las «Buena» tienen la
+  mediana en 0,032: nuestro Stockfish lite a prof. 12 infla las pérdidas pequeñas. Con la pendiente ×1,25 de ~1500,
+  la misma caída en centipeones pesa más, y por eso sobraban errores graves. Se barrieron la pendiente (×0,6–1,25) y
+  los cinco umbrales (script `sweep.py` en las notas de la sesión, fuera del repo): mover solo la pendiente empeora, y el resto de umbrales
+  apenas cambia (±2 jugadas), así que se dejan los de la especificación.
+- **Complicado**: no cuenta si la única respuesta buena del rival es comer la pieza que se acaba de mover (es lo
+  obvio). Quita el falso «Complicado» de 12.Cxg6 (189843023856).
+- `scripts/eval-review.ts`: opción `--mobile` (límites de repaso del móvil) y el `--json` guarda puntos esperados,
+  rating, evaluación y hueco de cada jugada (para diagnosticar umbrales). Test de los nuevos límites en `review.test.ts`.
+
+Medición final (`npm run eval:review`, prof. 12, repaso 16): **exacto 63 % (577/923) · ±1 clase 91 % (840/923)**
+(Fase 3: 60 % / 90 %; línea base: 54 % / 88 %).
+
+| Clase (Chess.com) | n | Exacto | ±1 | Jaque la pone | Precisión |
+|---|---|---|---|---|---|
+| Brillante | 1 | 100 % | 100 % | 1 | 100 % |
+| Genial | 19 | 63 % | 89 % | 19 | 63 % |
+| Complicado | 1 | 0 % | 100 % | 1 | 0 % |
+| Teoría | 87 | 99 % | 99 % | 104 | 83 % |
+| Forzada | 24 | 100 % | 100 % | 24 | 100 % |
+| Mejor | 340 | 72 % | 94 % | 334 | 74 % |
+| Excelente | 230 | 51 % | 91 % | 215 | 54 % |
+| Buena | 63 | 22 % | 76 % | 64 | 22 % |
+| Imprecisión | 41 | 41 % | 83 % | 63 | 27 % |
+| Error | 74 | 43 % | 77 % | 56 | 57 % |
+| Miss | 23 | 61 % | 96 % | 17 | 82 % |
+| Error grave | 20 | 70 % | 100 % | 25 | 56 % |
+
+- Buena ya sale en su número (64 frente a 63; antes 110) y Error grave baja de 34 a 25 (Chess.com: 20). Brillante,
+  Forzada y los tests oro siguen al 100 %.
+- Con los límites del móvil (`--mobile`: 3 repasos, sin «casi Genial»): 62 % / 91 %. A prof. 10 (gama baja): 59 % / 88 %.
+- **18...Cd4 sigue saliendo Buena**: ni a prof. 18 ve nuestro motor una sola respuesta buena (Te7 +0,31 y Td2 −0,08:
+  hueco ≈ 0,045). Si se baja el hueco a 0,04, Cd4 sale, pero aparecen 3 Complicado falsos, así que se mantiene el 0,10
+  de la especificación.
+- **Genial**: los fallos son de profundidad (Chess.com ve un hueco de 0,04–0,07 donde nosotros vemos 0,25 o al
+  revés); con umbrales no se arreglan sin romper otros casos. Queda igual.
+- **Ajuste por rating**: las 13 partidas son de ~1500 (solo un jugador de 551), así que la curva por debajo de 1200 no
+  se puede calibrar con este banco; se mantiene `ratingFactor` (×0,7 a 400, ×1 a 1000, ×1,25 desde 1500).
+- **Rendimiento en el móvil** (`lib/device.ts`, sin cambios): prof. 12 (10 en gama baja), repaso a 16 con tope de
+  1,5 s por posición, en el móvil como mucho 3 repasos y solo Brillante/Genial. Medido antes en un Poco F3: ≈ 6,8 s
+  por partida + repaso. En el navegador integrado (vista móvil, CPU de ordenador): 60 jugadas en 7,8 s, 3 repasos.
+- **Auditoría en `npm run dev`** (partida 190125331682 metida en IndexedDB y borrada después): analizar, abrir la
+  revisión, primer momento clave y «Siguiente momento», entrenador, flecha verde, «Reintentar» (acierto con Cd5) y
+  vista móvil. Sin errores en la consola. 507 tests, lint sin avisos y build OK.
+
+Pendiente / ideas siguientes:
+- En el móvil, «Primer momento clave» y «Siguiente momento» dejan el tablero medio fuera de la pantalla (se ve la ficha
+  del entrenador pero no la flecha): convendría desplazar al tablero.
+- Más partidas de referencia de otros ratings (sobre todo < 1200) para calibrar `ratingFactor` y Genial.
+- Las ideas de la Fase 4 (reintentos a FSRS, mini-puzle de Complicado, «para tu nivel», modo simple).
+- El plan de `docs/plan-analisis.md` está terminado.

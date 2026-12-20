@@ -20,6 +20,7 @@ import {
   type Opening,
 } from '../../lib/openings'
 import { gradeFromResult, Rating } from '../../lib/srs'
+import { cardHealth, healthTone } from '../../lib/memory'
 import { REPERTOIRES } from '../../content/repertoireData'
 import { moveNote } from '../../lib/repertoire'
 import { openingName } from '../../lib/openingNames'
@@ -65,10 +66,10 @@ function CoachTip({ text, mood = 'explica', testId }: { text: string; mood?: Coa
 }
 
 /** `learned`: tiene tarjetas (se estudió al menos una vez). Las nuevas salen «por aprender» (M-06). */
-type LineWithDue = RepertoireLine & { due: number; total: number; learned: boolean }
+type LineWithDue = RepertoireLine & { due: number; total: number; learned: boolean; /** Diversión F6: peor salud de sus jugadas (0–1). */ health: number }
 
 /** Entrenador de aperturas tipo MoveTrainer: aprender una línea y repasarla con FSRS. */
-export default function OpeningTrainer({ onChooseRepertoire, onLesson }: { onChooseRepertoire?: () => void; onLesson?: (id: string) => void } = {}) {
+export default function OpeningTrainer({ onChooseRepertoire, onLesson, onDefend }: { onChooseRepertoire?: () => void; onLesson?: (id: string) => void; /** Diversión F6: «defiende tu repertorio». */ onDefend?: () => void } = {}) {
   const [lines, setLines] = useState<LineWithDue[]>([])
   const [session, setSession] = useState<{ line: RepertoireLine; learn: boolean } | null>(null)
   /** Libro de aperturas, para el ECO de cada línea de repertorio (las guardadas antes llevan el de la opción). */
@@ -101,6 +102,7 @@ export default function OpeningTrainer({ onChooseRepertoire, onLesson }: { onCho
           // Las jugadas nunca estudiadas no cuentan como repaso: se aprenden primero.
           due: mine.filter((c) => dueIds.has(c.id)).length,
           learned: mine.length > 0,
+          health: mine.length ? Math.min(...mine.map((c) => cardHealth(c))) : 1,
         }
       }),
     )
@@ -190,9 +192,15 @@ export default function OpeningTrainer({ onChooseRepertoire, onLesson }: { onCho
                   <Icon name="play" size={18} /> {t('Aprender la siguiente')}
                 </button>
               )}
-              {due > 0 && (
+              {due > 0 && !onDefend && (
                 <button className="btn btn-primary min-h-12 rounded-full px-6 text-base" onClick={() => setSession({ line: lines.find((l) => l.due > 0)!, learn: false })}>
                   <Icon name="play" size={18} /> {t('Repasar ahora')}
+                </button>
+              )}
+              {onDefend && lines.some((l) => l.learned) && (
+                // Diversión F6: el repaso como partidas rápidas contra las desviaciones del rival.
+                <button className={`btn min-h-12 rounded-full px-6 text-base ${due > 0 ? 'btn-primary' : ''}`} onClick={onDefend} data-testid="defend-start">
+                  <Icon name="refresh" size={18} /> {t('Defiende tu repertorio')}
                 </button>
               )}
             </div>
@@ -251,8 +259,16 @@ export default function OpeningTrainer({ onChooseRepertoire, onLesson }: { onCho
                   <ul className="divide-y divide-gray-700 border-t border-gray-700">
                     {group.map((l) => (
                       <li key={l.id} className="flex gap-3 px-4 py-3">
-                        <button onClick={() => setSession({ line: l, learn: false })} aria-label={t('Repasar {name}', { name: l.name })} className="relative h-fit rounded-[8px]">
-                          <MiniBoard fen={endFen(l)} orientation={l.color} size={84} />
+                        <button
+                          onClick={() => setSession({ line: l, learn: false })}
+                          aria-label={t('Repasar {name}', { name: l.name })}
+                          className={`relative h-fit rounded-[8px] ${l.learned ? `g-health is-${healthTone(l.health)} !p-0 !bg-transparent !border-0 !shadow-none` : ''}`}
+                          style={{ ['--sat' as string]: String(0.25 + 0.75 * l.health) }}
+                          data-tone={l.learned ? healthTone(l.health) : undefined}
+                        >
+                          <span className="g-health-icon block">
+                            <MiniBoard fen={endFen(l)} orientation={l.color} size={84} />
+                          </span>
                           {!l.learned && (
                             <span className="absolute -right-1.5 -top-1.5 rounded-full bg-openings px-1.5 text-[11px] font-black text-gray-900 ring-2 ring-gray-800">
                               {t('Nueva')}

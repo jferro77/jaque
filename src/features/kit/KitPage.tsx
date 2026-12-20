@@ -1,5 +1,5 @@
 import { useRef, useState, type ReactNode } from 'react'
-import { ComboBadge, Chest, GameButton, GlowBar, StarBadge, XpCounter } from '../../ui/game'
+import { ComboBadge, Chest, GameButton, GlowBar, HealthBar, MemoryMeter, RescueTag, StarBadge, XpCounter } from '../../ui/game'
 import RichIcon, { type RichIconName } from '../../ui/RichIcon'
 import { RICH_PATHS } from '../../ui/richIconPaths'
 import Coach from '../../ui/Coach'
@@ -156,6 +156,21 @@ export default function KitPage() {
             { kind: 'goal', total: 1, done: 0, complete: false, claimed: false },
           ]}
         />
+      </Block>
+
+      <Block title={t('Memoria')}>
+        {/* Diversión F6: medidor de memoria (Inicio y mapa), salud por área y etiqueta de rescate. */}
+        <div className="flex flex-wrap items-center gap-4">
+          <MemoryMeter value={0.94} size={96} />
+          <MemoryMeter value={0.72} size={96} />
+          <MemoryMeter value={0.4} size={96} />
+          <RescueTag />
+        </div>
+        <div className="grid gap-2 sm:grid-cols-3">
+          <HealthBar value={0.95} color="var(--color-calc)" icon="map" label={t('Lecciones')} />
+          <HealthBar value={0.7} color="var(--color-openings)" icon="knight" label={t('Aperturas')} due={4} />
+          <HealthBar value={0.35} color="var(--color-tactics)" icon="target" label={t('Tus errores')} due={9} />
+        </div>
       </Block>
 
       <Block title={t('Combo y feedback')}>

@@ -47,7 +47,9 @@ const AchievementsPage = lazy(() => import('./features/gamification/Achievements
 const AccountPage = lazy(() => import('./features/account/AccountPage'))
 const LessonViewer = lazy(() => import('./features/lessons/LessonViewer'))
 const LessonList = lazy(() => import('./features/lessons/LessonList'))
-const LessonReview = lazy(() => import('./features/lessons/LessonReview'))
+const RecallRun = lazy(() => import('./features/recall/RecallRun'))
+const DefendRun = lazy(() => import('./features/openings/DefendRun'))
+const MemoryCard = lazy(() => import('./features/recall/MemoryCard'))
 const PracticeRunner = lazy(() => import('./features/lessons/PracticeRunner'))
 const UnitBoss = lazy(() => import('./features/lessons/UnitBoss'))
 const MasterGameView = lazy(() => import('./features/masters/MastersPage').then((m) => ({ default: m.MasterGameView })))
@@ -85,6 +87,8 @@ const SHEET_COLORS: Partial<Record<View['name'], string>> = {
 const OWN_TITLE: Partial<Record<View['name'], string>> = {
   placement: t('Prueba de nivel'),
   repertoire: t('Tu repertorio'),
+  recall: t('Tanda de repaso'),
+  defend: t('Defiende tu repertorio'),
 }
 
 function tabOf(v: View['name']): View['name'] {
@@ -92,6 +96,8 @@ function tabOf(v: View['name']): View['name'] {
   if (v === 'mistakes' || v === 'play' || v === 'convert') return 'review'
   if (v === 'repertoire') return 'home'
   if (v === 'lessonReview') return 'lessons'
+  if (v === 'recall') return 'home'
+  if (v === 'defend') return 'openings'
   if (v === 'privacy' || v === 'kit') return 'account'
   return v
 }
@@ -407,12 +413,13 @@ export default function App() {
                     onDaily: (kind) => {
                       if (kind === 'lesson') return go({ name: 'lessons' })
                       if (kind === 'practice') return go({ name: 'lessons', tab: 'practices' })
-                      if (kind === 'review') return go({ name: 'lessonReview' })
+                      if (kind === 'review') return go({ name: 'recall' })
                       if (kind === 'openings') return go({ name: 'openings' })
                       return go({ name: 'puzzles' })
                     },
                   }}
                 />
+                <MemoryCard nav={{ onRecall: () => go({ name: 'recall' }), onDefend: () => go({ name: 'defend' }), onMistakes: () => go({ name: 'mistakes' }) }} />
                 <TodayCard
                   nav={{
                     onDaily: () => go({ name: 'daily' }),
@@ -442,8 +449,10 @@ export default function App() {
         )}
         {view.name === 'daily' && <DailyPuzzle />}
         {view.name === 'lessonReview' && (
-          <LessonReview key={view.lessonId ?? ''} only={view.lessonId} onExit={() => go(view.lessonId ? { name: 'lessons' } : { name: 'home' })} onLesson={openLesson} />
+          <RecallRun key={view.lessonId ?? ''} only={view.lessonId} kinds={['lesson']} onExit={() => go(view.lessonId ? { name: 'lessons' } : { name: 'home' })} onLesson={openLesson} />
         )}
+        {view.name === 'recall' && <RecallRun onExit={() => (routeIdx() > 0 ? history.back() : go({ name: 'home' }, true))} onLesson={openLesson} />}
+        {view.name === 'defend' && <DefendRun onExit={() => go({ name: 'openings' })} onOpenings={() => go({ name: 'openings' })} />}
         {view.name === 'run' && <PuzzleRun key={view.mode ?? ''} initialMode={view.mode} level={level} onBlind={() => go({ name: 'blind' })} />}
         {view.name === 'vision' && <VisionPage />}
         {view.name === 'blind' && <BlindPage onBack={() => go({ name: 'run' })} />}
@@ -525,7 +534,7 @@ export default function App() {
           />
         )}
         {view.name === 'repertoire' && <RepertoireChooser level={level} onDone={() => go({ name: 'home' })} />}
-        {view.name === 'openings' && <OpeningTrainer onChooseRepertoire={() => go({ name: 'repertoire' })} onLesson={openLesson} />}
+        {view.name === 'openings' && <OpeningTrainer onChooseRepertoire={() => go({ name: 'repertoire' })} onLesson={openLesson} onDefend={() => go({ name: 'defend' })} />}
         {view.name === 'analysis' && <AnalysisPage onPlay={(fen, color) => go({ name: 'play', fen, color, back: { name: 'analysis' } })} />}
         {view.name === 'account' && <AccountPage onPrivacy={() => go({ name: 'privacy' })} />}
         {view.name === 'privacy' && <PrivacyPage onBack={() => go({ name: 'account' })} />}
@@ -568,6 +577,7 @@ export default function App() {
               onList={(list) => setView(list ? { name: 'lessons', list: true } : { name: 'lessons' }, true)}
               onBoss={(boss) => go({ name: 'lessons', boss })}
               onRepair={(lessonId) => go({ name: 'lessonReview', lessonId })}
+              onReview={() => go({ name: 'recall' })}
             />
           ))}
           </Suspense>

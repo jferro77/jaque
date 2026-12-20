@@ -21,6 +21,7 @@ const TITLES: Record<SessionKind, () => string> = {
   puzzles: () => t('¡Bloque terminado!'),
   review: () => t('¡Repaso hecho!'),
   practice: () => t('¡Práctica superada!'),
+  defend: () => t('¡Repertorio defendido!'),
 }
 
 export interface SessionEndAction {
@@ -61,7 +62,7 @@ export default function SessionEnd({
         // El XP y la barra del objetivo suben un instante después de aparecer.
         window.setTimeout(() => {
           if (!alive) return
-          setShown({ xp: out.result.xp + out.comboXp, today: out.todayAfter })
+          setShown({ xp: out.result.xp + out.comboXp + out.rescueXp, today: out.todayAfter })
           juice('xp', { el: root.current?.querySelector('.g-xp') as HTMLElement | null })
           if (out.todayBefore < out.goal && out.todayAfter >= out.goal) window.setTimeout(() => juice('level'), 700)
         }, 450)
@@ -101,6 +102,18 @@ export default function SessionEnd({
         <Stat icon="bolt" color="var(--color-gold)" label={t('Mejor combo')} value={result.bestCombo >= 2 ? `×${result.bestCombo}` : '—'} extra={o && o.comboXp > 0 ? `+${o.comboXp} XP` : undefined} />
         <Stat icon="flame" color="var(--color-flame)" label={t('Racha')} value={o ? String(o.streak) : '…'} extra={o?.streakUp ? '+1' : undefined} />
       </dl>
+
+      {o && o.rescueXp > 0 && (
+        // Diversión F6: bonus por repasar lo que estaba a punto de olvidarse.
+        <div className="g-rescue animate-pop" data-testid="session-rescue">
+          <RichIcon name="buoy" color="var(--color-ok)" size={30} />
+          <span className="min-w-0 flex-1 text-left">
+            <span className="block font-display text-lg font-extrabold leading-tight">{t('¡Rescate! ×{n}', { n: result.rescues ?? 0 })}</span>
+            <span className="text-xs font-semibold text-gray-400">{t('Lo salvaste justo antes de olvidarlo')}</span>
+          </span>
+          <span className="figure text-lg text-gold">+{o.rescueXp} XP</span>
+        </div>
+      )}
 
       {o && (
         <div className="space-y-1.5 text-left" data-testid="session-goal">

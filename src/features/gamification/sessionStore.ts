@@ -12,6 +12,7 @@ import {
 } from '../../lib/missions'
 import { chestRef, comboBonus, comboRef, isSessionChest, sessionAccuracy, sessionChest, sessionStars, type ChestLoot, type SessionResult } from '../../lib/session'
 import { dayKey } from '../../lib/xp'
+import { rescueBonus, rescueRef } from '../../lib/memory'
 import { LESSONS } from '../../content/lessons'
 import { PRACTICES } from '../lessons/practices'
 import { award, loadGami, settled, type GamiData } from './store'
@@ -103,6 +104,8 @@ export interface SessionOutcome {
   accuracy: number
   /** XP extra por el mejor combo (ya dado). */
   comboXp: number
+  /** Diversión F6: XP del bonus de rescate (ya dado). */
+  rescueXp: number
   /** Cofre ganado (se da al abrirlo, con `openSessionChest`). */
   chest: ChestLoot | null
   /** XP de hoy antes de esta sesión y después de lo ya dado (sin el cofre). */
@@ -137,6 +140,12 @@ export async function finishSession(result: SessionResult): Promise<SessionOutco
     const a = await award('combo', comboXp, comboRef(result.id))
     g = a.data ?? (await loadGami())
   }
+  // Diversión F6: bonus de rescate (también una vez por sesión).
+  const rescueXp = rescueBonus(result.rescues ?? 0)
+  if (rescueXp > 0 && !g.events.some((e) => e.source === 'rescue' && e.ref === rescueRef(result.id))) {
+    const a = await award('rescue', rescueXp, rescueRef(result.id))
+    g = a.data ?? (await loadGami())
+  }
   const { missions, claimedNow } = await syncMissions(g)
   g = await loadGami()
   const todayEvents = g.events.filter((e) => e.day === g.today)
@@ -148,7 +157,7 @@ export async function finishSession(result: SessionResult): Promise<SessionOutco
     streak: g.streak.current,
     seed: result.id,
   })
-  const sessionXp = result.xp + comboXp
+  const sessionXp = result.xp + comboXp + rescueXp
   const missionXp = todayEvents.filter((e) => e.source === 'mission' && claimedNow.some((k) => e.ref?.endsWith(`:${k}`))).reduce((s, e) => s + e.amount, 0)
   const todayAfter = g.xp.today
   const todayBefore = Math.max(0, todayAfter - sessionXp - missionXp)
@@ -159,6 +168,7 @@ export async function finishSession(result: SessionResult): Promise<SessionOutco
     stars,
     accuracy: sessionAccuracy(result),
     comboXp,
+    rescueXp,
     chest,
     todayBefore,
     todayAfter,

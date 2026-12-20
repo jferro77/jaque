@@ -17,6 +17,7 @@ import { t } from '../../i18n'
 import { GlossaryList } from '../glossary/Glossary'
 import { MastersList } from '../masters/MastersPage'
 import LessonPath from './LessonPath'
+import { MemoryStrip } from '../recall/MemoryCard'
 import RichIcon from '../../ui/RichIcon'
 
 type LessonTab = 'course' | 'practices' | 'masters'
@@ -33,6 +34,7 @@ export default function LessonList({
   onList,
   onBoss,
   onRepair,
+  onReview,
 }: {
   onOpen: (id: string) => void
   level: number
@@ -41,6 +43,8 @@ export default function LessonList({
   onList?: (list: boolean) => void
   onBoss?: (unitId: string) => void
   onRepair?: (lessonId: string) => void
+  /** Diversión F6: tanda de repaso (franja de memoria sobre el mapa). */
+  onReview?: () => void
   tab?: LessonTab
   onTab?: (tab: LessonTab) => void
   onOpenPractice?: (id: string) => void
@@ -77,7 +81,7 @@ export default function LessonList({
         <MastersList onOpen={onOpenMaster} />
       </div>
     )
-  return <CourseList onOpen={onOpen} level={level} tabs={tabs} list={list || !onBoss} onList={onBoss && onList} onBoss={onBoss} onRepair={onRepair} />
+  return <CourseList onOpen={onOpen} level={level} tabs={tabs} list={list || !onBoss} onList={onBoss && onList} onBoss={onBoss} onRepair={onRepair} onReview={onReview} />
 }
 
 /**
@@ -92,6 +96,7 @@ function CourseList({
   onList,
   onBoss,
   onRepair,
+  onReview,
 }: {
   onOpen: (id: string) => void
   level: number
@@ -100,6 +105,8 @@ function CourseList({
   onList?: (list: boolean) => void
   onBoss?: (unitId: string) => void
   onRepair?: (lessonId: string) => void
+  /** Diversión F6: tanda de repaso (franja de memoria sobre el mapa). */
+  onReview?: () => void
 }) {
   const [done, setDone] = useState<Set<string>>(new Set())
   const [lv, setLv] = useState(level)
@@ -207,7 +214,10 @@ function CourseList({
         ))}
       </div>
       {!list && onBoss && onRepair ? (
-        <LessonPath key={lv} level={lv} onOpen={onOpen} onBoss={onBoss} onRepair={onRepair} />
+        <>
+          {onReview && <MemoryStrip onRecall={onReview} />}
+          <LessonPath key={lv} level={lv} onOpen={onOpen} onBoss={onBoss} onRepair={onRepair} />
+        </>
       ) : (
         <>
       <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0" role="group" aria-label={t('Pilar')}>

@@ -21,6 +21,8 @@ export type XpSource =
   | 'practice'
   | 'mission'
   | 'combo'
+  /** Diversión F6: bonus de rescate al terminar una tanda de repaso. */
+  | 'rescue'
 
 /** Evento de XP: registro de solo añadir (se sincroniza sin conflictos entre dispositivos). */
 export interface XpEvent {

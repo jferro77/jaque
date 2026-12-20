@@ -1799,6 +1799,56 @@ Pendiente:
 - Probar sonido, vibración y confeti de la pantalla de fin en un Android real (Fase 9).
 - Siguiente: Fase 6 (repaso que engancha).
 
+## Diversión y motivación — Fase 6: repaso que engancha ✅ (2026-12-20)
+Hecho:
+- **Lógica pura** `src/lib/memory.ts` y `src/lib/defend.ts` (+ 7 tests en `memory.test.ts`):
+  - Recuerdo de cada tarjeta con la curva de olvido de FSRS-6 (`retrievability`) y **salud** 0–1 (`cardHealth`: 1 al
+    día, baja de R 0,9 a 0 en R 0,7). Informe por áreas (`memoryReport`): lecciones, aperturas y «tus errores»
+    (puzzles fallados, errores de partidas y ventajas por rematar), con tono `fresh | fading | cracked`.
+  - **Rescate**: vencida y con R < 0,85 (≈ el doble de su intervalo). +5 XP por rescate acertado a la primera, tope 30
+    (`rescueBonus`, fuente de XP nueva `rescue`, ref `rescue:<sesión>`, una vez).
+  - Tandas de 5–10 (`tandaSize`, 8 por defecto) ordenadas por lo que antes se olvida (`recallOrder`).
+  - «Defiende tu repertorio»: líneas vivas, jugadas esperadas y `rivalMove` (en cada bifurcación el rival elige la
+    desviación hacia tu línea más débil; las ya jugadas en la tanda bajan al final).
+- **Medidor de memoria en Inicio** (`features/recall/MemoryCard.tsx`, datos en `memoryData.ts`): anillo con el % de
+  memoria, «N por repasar», «K a punto de olvidarse» y botón Repasar (o Defender repertorio); debajo, una barra por
+  área que pierde color al olvidar (grieta por debajo del 60 %) y abre su repaso. En el **mapa de lecciones**, franja
+  `MemoryStrip` encima de las unidades con la memoria de tus lecciones y el repaso pendiente.
+- **Repaso como mini-juego** `features/recall/RecallRun.tsx` (`?v=recall`): tanda mixta de lecciones y puzzles
+  fallados, combo, etiqueta «¡Rescate!» en los ejercicios a punto de olvidarse, reloj opcional (ajuste local
+  `jaque:recallClock`, solo informa) y fin en `SessionEnd` con la tarjeta «¡Rescate! ×N +XP» y «Otra tanda (N más)».
+  Sustituye a `LessonReview` (borrado): «Reparar» del mapa y la tarea del plan usan `RecallRun` solo con lecciones;
+  la misión diaria «repasos» abre la tanda mixta.
+- **Defiende tu repertorio** `features/openings/DefendRun.tsx` (`?v=defend`; botón en el resumen de Aperturas y en el
+  medidor): hasta 5 rondas desde la posición inicial; el rival elige la desviación; fallo → flecha roja y hay que
+  jugar la buena; al acabar «Era: <línea>», calificación FSRS de esa línea y su XP; ronda limpia = combo; fin común
+  (`kind: 'defend'`, «¡Repertorio defendido!») con rescate. En la lista de Aperturas los tableros de cada línea pierden
+  color y se agrietan según su salud.
+- Kit: `MemoryMeter`, `HealthBar`, `RescueTag` en `src/ui/game.tsx`, CSS `.g-memory`, `.g-health`, `.g-rescue*` por tema,
+  icono `buoy` (salvavidas) en `RichIcon`; muestra en `/?v=kit` (bloque «Memoria»). Skill `jaque-ui` y
+  `docs/jaque-ui-skill.md` actualizados. Textos en `src/i18n/en/diversion6.ts`.
+- Recorrido en el navegador a 375 px (Arcade; kit en Cuaderno): Inicio con medidor 53 % (13 por repasar, 8 a punto de
+  olvidarse); tanda de 6 ejercicios de lecciones (uno fallado, reloj encendido) → fin con 2 estrellas, ×3, «¡Rescate!
+  ×5 +25 XP», tiempo 0:59; mapa con «3 por repasar»; defensa de 3 líneas (el rival jugó primero 1…e6 hacia la Francesa,
+  la más olvidada; fallo con flecha y «Era: Francesa») → «¡Repertorio defendido!». Sin errores en consola.
+  556 tests, lint sin avisos y build OK.
+
+Decisiones:
+- La salud no es R a secas: la curva de FSRS-6 es tan plana que R apenas baja de 0,8 en semanas; se reescala 0,9→0,7
+  para que el medidor se mueva. Una tarjeta recién fallada (vence en minutos) cuenta como «al día» hasta que vence.
+- El reloj nunca da XP ni estrellas (regla: nada premia la velocidad).
+- La tanda mixta solo junta lecciones y puzzles (mismo tipo de ejercicio de tablero); errores de partidas y ventajas
+  siguen en su entrenador (el área «Tus errores» abre la tanda, o los errores de partidas si solo quedan esos).
+- «Defiende» solo usa líneas ya aprendidas; el rival elige entre tus propias líneas (no inventa jugadas fuera del
+  repertorio, que no tendrían respuesta guardada). Cada ronda usa el color de la línea más urgente sin jugar.
+- El repaso clásico por línea (Repasar/Aprender) sigue en Aperturas; el resumen ofrece «Defiende tu repertorio».
+
+Pendiente:
+- Errores de partidas, «Remata tu ventaja», contrarreloj y puzzle del día siguen con su final propio (Fase 8).
+- La franja del mapa cuenta lo pendiente de lecciones y puzzles (la tanda mixta), no solo lecciones.
+- Probar sonido/vibración del rescate en Android real (Fase 9).
+- Siguiente: Fase 7 (progresión a largo plazo y colección).
+
 ## Análisis de partidas — Fase 1: investigación ✅ (2026-12-20)
 Hecho:
 - `docs/investigacion-analisis.md`: cómo clasifican y presentan las jugadas Chess.com (Classification V2 por puntos

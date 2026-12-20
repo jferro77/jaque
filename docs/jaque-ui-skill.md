@@ -47,7 +47,7 @@ Detalle de tokens: `docs/jaque-improvement/DESIGN_SYSTEM.md`.
 - `Chest open contents onOpen`: cofre con **contenido visible** (nunca botín opaco).
 - `ComboBadge combo`: ×N desde 2 aciertos seguidos; sube de color a ×4 y ×6.
 - `RichIcon name color size` (`src/ui/RichIcon.tsx`): iconos detallados (flame, star, bolt, crown, chest, home, map,
-  puzzle, trophy, user, castle, lock, check, book, repeat, bulb, target, crack, knight, gift). Para protagonistas
+  puzzle, trophy, user, castle, lock, check, book, repeat, bulb, target, crack, knight, gift, buoy). Para protagonistas
   (≥ 24 px). Los glifos pequeños de interfaz siguen con `Icon` (trazo).
 - **Camino de lecciones** (F4): nodos `.g-node` (`is-current|done|todo`, `is-boss`, `is-chest`, `is-cracked`; color con
   `--c`), rastro `.g-trail`, burbuja `.g-node-start`, etiqueta `.g-node-tag`, globo `.g-pop` y cabecera `.g-unit-head`.
@@ -62,6 +62,14 @@ Detalle de tokens: `docs/jaque-improvement/DESIGN_SYSTEM.md`.
   `juice(c >= 2 ? 'combo' : 'correct', { combo: c })`. Solo cuenta acertar a la primera (nunca la velocidad).
 - **Misiones** (F5): `DailyRing` / `MissionStrip` (mismo fichero) con `DAILY_LOOK` y `dailyTitle` (`missionLook.ts`);
   lógica en `lib/missions.ts`, progreso y cobro en `syncMissions()`. El reto semanal va debajo en el mismo bloque.
+- **Salud de lo aprendido** (F6): `MemoryMeter value(0–1|null) size` (anillo de memoria; verde → dorado → grieta),
+  `HealthBar value color icon label due onClick` (área que pierde color: `--sat`; grieta < 60 %) y `RescueTag`
+  («¡Rescate!» en un ejercicio a punto de olvidarse). Lógica en `lib/memory.ts` (`memoryReport`, `cardHealth`,
+  `isRescue`, `rescueBonus`, `tandaSize`, `recallOrder`); datos con `useMemory()` (`features/recall/memoryData.ts`).
+  Para que algo «pierda color» usa la clase `g-health is-<tono>` con `--sat` (ver la lista de aperturas).
+- **Repaso** (F6): toda tanda de repaso usa `RecallRun` (`features/recall/`, tandas 5–10, lo que antes se olvida
+  primero, combo, reloj opcional que no da XP) o sigue su patrón; pasa `rescues` en el `SessionResult` y
+  `finishSession` da el bonus (fuente `rescue`, una vez). «Defiende tu repertorio»: `DefendRun` + `lib/defend.ts`.
 - `Coach mood size` (`src/ui/Coach.tsx`): el entrenador va dentro del marco del tema (B aro de neón; C disco de
   papel con tinta); el aro y el piloto se tiñen según el gesto. `CoachSays` (kit.tsx) = entrenador + bocadillo.
 

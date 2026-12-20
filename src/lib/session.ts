@@ -9,7 +9,7 @@ import { MAX_FREEZES } from './streak.ts'
  * cofre sale por una sesión perfecta (no al azar), su contenido se ve antes de abrirlo y hay un tope diario.
  */
 
-export type SessionKind = 'lesson' | 'puzzles' | 'review' | 'practice'
+export type SessionKind = 'lesson' | 'puzzles' | 'review' | 'practice' | 'defend'
 
 export interface SessionResult {
   kind: SessionKind
@@ -23,6 +23,8 @@ export interface SessionResult {
   xp: number
   /** Id único de la sesión (semilla del cofre y referencia de su XP). */
   id: string
+  /** Diversión F6: ejercicios «a punto de olvidarse» acertados a la primera (bonus de rescate al terminar). */
+  rescues?: number
 }
 
 /** Precisión 0–1 (sin ejercicios cuenta como 1). */

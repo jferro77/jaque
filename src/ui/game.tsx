@@ -3,6 +3,7 @@ import RichIcon, { type RichIconName } from './RichIcon'
 import { juice, prefersReducedMotion } from './juice'
 import { t } from '../i18n'
 import { tweenValue } from './tween'
+import { healthPct, healthTone, type HealthTone } from '../lib/memory'
 
 /*
  * Kit de piezas de juego (Diversión, Fase 3). Cada pieza se pinta según el tema (Arcade / Cuaderno) con las clases
@@ -134,6 +135,101 @@ export function ComboBadge({ combo }: { combo: number }) {
   return (
     <span key={combo} className={`g-combo g-combo-${tier} figure`} role="status" aria-label={t('Combo ×{n}', { n: combo })}>
       {tier === 'hot' && <RichIcon name="flame" color="var(--color-flame)" size={18} />}×{combo}
+    </span>
+  )
+}
+
+// ── Diversión F6 · Salud de lo aprendido ───────────────────────────────────────────────────────────────────────
+
+const TONE_COLOR: Record<HealthTone, string> = { fresh: 'var(--color-ok)', fading: 'var(--color-gold)', cracked: 'var(--color-flame)' }
+
+/**
+ * Medidor de memoria: anillo con el % de lo que recuerdas. Al bajar pierde color (dorado) y se agrieta (llama).
+ * `value` 0–1 o `null` (sin nada que recordar aún).
+ */
+export function MemoryMeter({ value, size = 112, label = t('Memoria') }: { value: number | null; size?: number; label?: string }) {
+  const h = value ?? 1
+  const tone = healthTone(h)
+  const pct = healthPct(h)
+  const r = 40
+  const c = 2 * Math.PI * r
+  return (
+    <div
+      className={`g-memory is-${tone}`}
+      style={{ width: size, height: size, ['--sat' as string]: String(0.3 + 0.7 * h) }}
+      role="meter"
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-valuenow={value === null ? undefined : pct}
+      aria-label={label}
+      data-testid="memory-meter"
+      data-tone={tone}
+    >
+      <svg viewBox="0 0 100 100" className="absolute inset-0 -rotate-90" aria-hidden="true">
+        <circle cx="50" cy="50" r={r} className="g-memory-track" fill="none" strokeWidth="10" />
+        <circle
+          cx="50"
+          cy="50"
+          r={r}
+          fill="none"
+          stroke={TONE_COLOR[tone]}
+          strokeWidth="10"
+          strokeLinecap="round"
+          strokeDasharray={c}
+          strokeDashoffset={c * (1 - h)}
+          className="g-memory-arc"
+        />
+      </svg>
+      <span className="relative grid place-items-center leading-none">
+        <RichIcon name={tone === 'cracked' ? 'crack' : 'bulb'} color={TONE_COLOR[tone]} size={Math.round(size * 0.24)} />
+        <span className="figure mt-0.5" style={{ fontSize: Math.round(size * 0.22) }}>
+          {value === null ? '—' : `${pct}%`}
+        </span>
+      </span>
+    </div>
+  )
+}
+
+/**
+ * Salud de un área (lecciones, aperturas, errores): icono y barra que pierden color al olvidar; por debajo del 60 %
+ * el icono se agrieta. `due` = pendientes (insignia).
+ */
+export function HealthBar({ value, color, icon, label, due = 0, onClick }: { value: number; color: string; icon: RichIconName; label: string; due?: number; onClick?: () => void }) {
+  const tone = healthTone(value)
+  const body = (
+    <>
+      <span className="g-health-icon relative">
+        <RichIcon name={icon} color={color} size={30} />
+        {due > 0 && <span className="g-health-due figure">{due}</span>}
+      </span>
+      <span className="min-w-0 flex-1 space-y-1 text-left">
+        <span className="flex items-center justify-between gap-2 text-sm font-bold">
+          <span className="truncate">{label}</span>
+          <span className="figure tabular-nums text-gray-300">{healthPct(value)}%</span>
+        </span>
+        <GlowBar value={value} color={color} label={label} />
+      </span>
+    </>
+  )
+  const cls = `g-health is-${tone}`
+  const style = { ['--sat' as string]: String(0.25 + 0.75 * value) }
+  return onClick ? (
+    <button className={`${cls} w-full transition-transform active:scale-[0.98]`} style={style} onClick={onClick} data-tone={tone}>
+      {body}
+    </button>
+  ) : (
+    <div className={cls} style={style} data-tone={tone}>
+      {body}
+    </div>
+  )
+}
+
+/** Etiqueta «¡Rescate!» de un ejercicio a punto de olvidarse (vale más XP si sale a la primera). */
+export function RescueTag() {
+  return (
+    <span className="g-rescue-tag" data-testid="rescue-tag">
+      <RichIcon name="buoy" color="var(--color-ok)" size={18} />
+      {t('¡Rescate!')}
     </span>
   )
 }

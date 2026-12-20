@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { ImportedGame } from './types'
 import type { GameReview, MoveReview, Score } from './review'
-import { CONVERT_MIN, convertCardId, findConversions, pendingSpots, scoreFor, spotStatus } from './convert'
+import { CONVERT_MIN, HOLD_MOVES, convertCardId, holdRating, holdThreshold, keepsAdvantage, findConversions, pendingSpots, scoreFor, spotStatus } from './convert'
 
 /** Partida de `evals.length` medias jugadas; `evals[i]` es la evaluación (desde las blancas) tras la jugada i. */
 function game(id: string, userColor: 'white' | 'black', result: ImportedGame['result'], evals: Score[], playedAt = 1): { game: ImportedGame; review: GameReview } {
@@ -72,5 +72,25 @@ describe('Remata tu ventaja (NEW-003)', () => {
     expect(spotStatus({ id: 'convert:a#1' }, cards, 100)).toBe('due')
     expect(spotStatus({ id: 'convert:b#1' }, cards, 100)).toBe('done')
     expect(pendingSpots([{ id: 'convert:z#1' }, { id: 'convert:a#1' }, { id: 'convert:b#1' }], cards, 100).map((s) => s.id)).toEqual(['convert:z#1', 'convert:a#1'])
+  })
+})
+
+describe('Mantén la ventaja (reto corto)', () => {
+  it('el margen es de 2,5 peones, con suelo en +2 y tope en +10', () => {
+    expect(holdThreshold(300)).toBe(200)
+    expect(holdThreshold(600)).toBe(350)
+    expect(holdThreshold(99_997)).toBe(750)
+  })
+  it('keepsAdvantage lee la evaluación desde el rival', () => {
+    expect(keepsAdvantage({ cp: -400 }, 600)).toBe(true)
+    expect(keepsAdvantage({ cp: -300 }, 600)).toBe(false)
+    expect(keepsAdvantage({ mate: -2 }, 300)).toBe(true)
+    expect(keepsAdvantage({ mate: 0 }, 300)).toBe(true)
+    expect(keepsAdvantage({ mate: 3 }, 300)).toBe(false)
+  })
+  it('holdRating', () => {
+    expect(holdRating(HOLD_MOVES, 0)).toBe('good')
+    expect(holdRating(1, 0)).toBe('hard')
+    expect(holdRating(2, 1)).toBe('again')
   })
 })

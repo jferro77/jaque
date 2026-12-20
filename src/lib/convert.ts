@@ -5,7 +5,8 @@ import type { SrsCard } from './srs.ts'
 
 /**
  * «Remata tu ventaja» (NEW-003): posiciones de tus partidas en las que ibas claramente ganando y no ganaste.
- * Se juegan otra vez contra el motor con el objetivo «gana» (paso `play`) y vuelven con FSRS. Todo puro.
+ * Reto corto: mantener la ventaja `HOLD_MOVES` jugadas (cada una con los intentos y pistas de «Reintentar»), no una
+ * partida entera contra el motor. Vuelven con FSRS. Todo puro.
  */
 
 /** Ventaja mínima (cp, desde el usuario) para considerar que la partida estaba ganada. */
@@ -29,6 +30,32 @@ export interface ConvertSpot {
   playedAt: number
   opponent: string
   result: 'draw' | 'loss'
+}
+
+/** Jugadas tuyas que hay que mantener la ventaja. */
+export const HOLD_MOVES = 3
+/** Intentos por jugada antes de enseñar la buena (pistas: pieza → casillas), como «Reintentar». */
+export const HOLD_TRIES = 3
+
+/**
+ * Ventaja (cp, desde el usuario) que debe quedar tras tu jugada para que cuente como «mantenida»: margen de 2,5
+ * peones sobre la inicial (con tope en +10), y nunca por debajo de +2. Con mate a favor basta seguir en ≥ +7,5.
+ */
+export function holdThreshold(start: number): number {
+  return Math.max(200, Math.min(start, 1000) - 250)
+}
+
+/** ¿La jugada mantiene la ventaja? `after` = evaluación tras tu jugada desde el rival (el que mueve). */
+export function keepsAdvantage(after: Score, start: number): boolean {
+  if (after.mate === 0) return true
+  const mine = after.mate !== undefined ? (after.mate < 0 ? 100_000 + after.mate : -100_000 + after.mate) : after.cp === undefined ? null : -after.cp
+  return mine !== null && mine >= holdThreshold(start)
+}
+
+/** Nota FSRS del reto: todo a la primera → bien; sin perder ninguna jugada → difícil; si no, otra vez. */
+export function holdRating(firstTry: number, failed: number): 'good' | 'hard' | 'again' {
+  if (failed > 0) return 'again'
+  return firstTry >= HOLD_MOVES ? 'good' : 'hard'
 }
 
 export const convertCardId = (gameId: string, ply: number) => `convert:${gameId}#${ply}`

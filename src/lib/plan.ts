@@ -163,15 +163,15 @@ export function dailyPlan(input: PlanInput): DailyPlan {
     const n = Math.min(input.due.mistake, Math.max(2, Math.round(M * 0.3)))
     take({ kind: 'mistakes', title: n === 1 ? t('Repasa 1 error de tus partidas') : t('Repasa {n} errores de tus partidas', { n }), reason: t('Posiciones reales donde fallaste: lo que más rinde.'), minutes: n, count: n })
   }
-  // NEW-003: posiciones ganadas de tus partidas que se escaparon (se juegan hasta ganar; cada una lleva su tiempo).
+  // NEW-003: posiciones ganadas de tus partidas que se escaparon (mantener la ventaja 3 jugadas: un minuto cada una).
   const dc = input.due.convert ?? 0
   if (dc > 0) {
     const n = Math.min(dc, M >= 20 ? 2 : 1)
     take({
       kind: 'convert',
       title: n === 1 ? t('Remata 1 ventaja de tus partidas') : t('Remata {n} ventajas de tus partidas', { n }),
-      reason: t('Ibas ganando y se escapó: juégala otra vez hasta ganar.'),
-      minutes: 3 * n,
+      reason: t('Ibas ganando y se escapó: mantén la ventaja 3 jugadas.'),
+      minutes: n,
       count: n,
     })
   }

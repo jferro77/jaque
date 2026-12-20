@@ -1993,3 +1993,14 @@ Pendiente / ideas siguientes:
 - Más partidas de referencia de otros ratings (sobre todo < 1200) para calibrar `ratingFactor` y Genial.
 - Las ideas de la Fase 4 (reintentos a FSRS, mini-puzle de Complicado, «para tu nivel», modo simple).
 - El plan de `docs/plan-analisis.md` está terminado.
+
+## Revisión · «Remata tu ventaja» corto (2026-12-20)
+- Antes: había que ganar la posición entera contra Stockfish (paso `play` con `goal: 'win'`), pesado.
+- Ahora «Mantén la ventaja»: `HOLD_MOVES` = 3 jugadas tuyas; en cada una 3 intentos con las pistas de «Reintentar»
+  (pieza → casillas) y, si fallas los 3, se enseña la buena con flecha, se juega y sigues. Cuenta como mantenida si
+  tras tu jugada sigues ≥ `holdThreshold(inicial)` (margen de 2,5 peones, suelo +2, tope +10), o es la mejor o
+  una alternativa aceptable (`acceptableAlternative`). El rival responde con la mejor del motor (prof. 12).
+- UI: 3 casillas de progreso (✓ verde a la primera, amarillo con ayuda, ✗ coral perdida), combo, entrenador con una
+  frase y `SessionEnd` al terminar (kind `practice`, total 3). FSRS: `holdRating` (todo a la primera → Good; sin
+  perder ninguna → Hard; si no, Again). Lógica pura en `lib/convert.ts` (+ tests); pantalla en `ConvertPage.tsx`.
+- El plan diario cuenta 1 min por posición (antes 3).

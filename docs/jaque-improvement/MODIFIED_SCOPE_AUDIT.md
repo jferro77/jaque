@@ -44,3 +44,42 @@ Encontrado y corregido:
 
 Pendiente (fuera del alcance, no tocado): el contador «1» de `lessons/visual.tsx` (opacidad 75 %, 3,9:1 en claro)
 es anterior a I1–I7. Sigue lo de `NEXT_SESSION.md` que necesita al usuario (Android real, sync entre dispositivos).
+
+## A2 · Auditoría de I8–I13 (2026-12-20)
+**Alcance**: `git diff 55b0838..HEAD --stat` (97 ficheros: código, `glossary.json`, `masters.json`, datos del
+explorador y redes de Maia) e `IMPLEMENTATION_LOG.md` I8–I13 (NEW-009…015); funciones afectadas: Aperturas y
+repertorio, CoachText/lecciones (glosario), voz, Lecciones → Maestros y validador, plan diario y Logros (retos
+semanales), Jugar con Maia, datos de aperturas, Dexie/copia/«Borrar datos»/sync/«Descargar todo»/PWA y Android.
+
+Comprobado:
+- **Regresión**: `npm test` (485), `npm run lint`, `npm run build` y `npm run e2e` (41 → 45: nuevo
+  `e2e/improve.spec.ts` con hueco del repertorio cubierto con una respuesta humana, hoja del glosario, rival humano
+  que contesta con la red descargada y caída al entrenador con la red ausente; la vista Maestros ya estaba en
+  `views.spec.ts`). `validate:content` pasa en Maestros (`--masters`, 62 momentos) y en el glosario (96 términos).
+- **Diseño**: `scripts/a11y-audit.js` con Playwright y datos sembrados en 12 pantallas (inicio con reto semanal,
+  Aperturas con huecos y cobertura, «Añadir respuesta», entrenador con barra humana, lista y hoja del glosario,
+  Maestros y una partida, Jugar «Humano» y partida, Logros con medalla de temporada, Cuenta), oscuro y claro, 375 y
+  1280 px: sin desbordamiento ni errores de consola.
+- **Rendimiento**: las redes de Maia (5 × 1,3 MB) solo se piden al jugar con «Humano» o con «Descargar todo»
+  (fuera del precache, caché `jaque-maia` sin respuestas HTML); los datos del explorador (92–270 KB, 22–58 KB gzip)
+  solo al abrir Aperturas; glosario en el trozo de lecciones y Maestros en su propio trozo perezoso.
+- **Seguridad y licencias**: todo se sirve del mismo origen (CSP sin cambios; `DecompressionStream` no pide
+  permisos); Maia-1 GPL-3 y partidas de Lichess CC0 acreditadas en «Acerca de»; sin tablas nuevas en Supabase.
+- **Datos**: Dexie v8 (`repReplies`, solo local) en copia y «Borrar datos»; `weekChallenge` y medallas
+  `season:` sincronizados con las tablas existentes; recuento de huecos idempotente (por id de partida).
+
+Encontrado y corregido:
+1. Barras de victorias/tablas/derrotas (`HumanStats.WdlBar`, I13): cifras a 10 px y `text-gray-900` sobre colores
+   fijos (1,6–2,8:1 en claro) → 12 px, texto oscuro fijo `#14121f` y gris de tablas fijo.
+2. Maestros: «/130» del marcador a 4,2:1 → `text-gray-300`.
+3. Maestros: si el motor no cargaba (sin conexión, fallo de WASM) la jugada se quedaba «pensando» para siempre con
+   una promesa rechazada sin capturar → cuenta 0 y la partida sigue; premio final con error capturado.
+4. Huecos del repertorio: el recuento inicial de partidas ya analizadas (`jaque:rep-replies-v1`) no se repetía tras
+   «Borrar datos» ni al restaurar una copia anterior a `repReplies` → la marca se borra en ambos casos.
+5. Rival humano: cada nivel usado se quedaba en memoria toda la sesión (hasta 5 redes) → solo la última.
+6. «Acerca de» decía que solo Stockfish y Chessground son GPL v3 → incluye las redes de Maia.
+
+Pendiente (fuera del alcance, no tocado): «por aprender» del héroe de Aperturas (`text-gray-900` sobre verde fijo,
+1,6:1 en claro) y la etiqueta «Nueva» a 11 px son anteriores a I8; el contador «1» de `lessons/visual.tsx` (ya
+anotado en A1). Necesita al usuario: velocidad de Maia y memoria en Android real (≈50 ms por jugada en escritorio;
+la inferencia va en el hilo principal) y la voz, que la WebView de Android no ofrece (haría falta un plugin de TTS).

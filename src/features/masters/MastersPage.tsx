@@ -208,7 +208,7 @@ function Play({ game, onExit, onNext, onRestart }: { game: MasterGame; onExit: (
       const xp = mastersXp(total)
       await award('masters', xp, `masters:${game.id}`)
       if (live.current) setRecord({ prev, xp })
-    })()
+    })().catch(() => {})
     if (masterStars(total, max) >= 2) void buzz('success')
     // Solo al terminar.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -228,7 +228,8 @@ function Play({ game, onExit, onNext, onRestart }: { game: MasterGame; onExit: (
       return
     }
     setPhase('thinking')
-    const points = await lossPoints(p.fen, uci)
+    // Sin motor (no carga o falla): la jugada no se puede medir y cuenta 0, pero la partida sigue.
+    const points = await lossPoints(p.fen, uci).catch(() => 0)
     if (!live.current) return
     setResults((r) => [...r, { ply, points, uci }])
     setPhase('feedback')
@@ -252,7 +253,7 @@ function Play({ game, onExit, onNext, onRestart }: { game: MasterGame; onExit: (
       >
         <Icon name="star" size={20} />
         {score}
-        <span className="text-sm text-gray-400">/{max}</span>
+        <span className="text-sm text-gray-300">/{max}</span>
       </span>
       <span className="ml-auto flex flex-wrap justify-end gap-1" aria-label={t('{done} de {total}', { done: results.length, total: guesses.length })}>
         {guesses.map((g, k) => {

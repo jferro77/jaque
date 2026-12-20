@@ -7,16 +7,17 @@ const wdlText = (s: Wdl) => t('ganas {w} %, tablas {d} %, pierdes {l} %', { w: s
 
 /** Barra compacta de victorias (verde), tablas (gris) y derrotas (rosa), vista por quien estudia la línea. */
 export function WdlBar({ stat, className = '' }: { stat: Wdl; className?: string }) {
-  const seg = (v: number, cls: string, dark = true) =>
+  // Colores fijos (no invierten en el tema claro) con texto oscuro fijo: ≥ 4,5:1 en ambos temas.
+  const seg = (v: number, cls: string) =>
     v > 0 && (
-      <span className={`grid place-items-center ${cls} ${dark ? 'text-gray-900' : 'text-white'}`} style={{ width: `${v}%` }}>
-        {v >= 17 && <span className="figure text-[10px] font-black leading-none">{v}</span>}
+      <span className={`grid place-items-center text-[#14121f] ${cls}`} style={{ width: `${v}%` }}>
+        {v >= 22 && <span className="figure text-xs font-black leading-none">{v}</span>}
       </span>
     )
   return (
-    <span className={`flex h-4 min-w-20 flex-1 overflow-hidden rounded-full bg-gray-700 ${className}`} aria-hidden>
+    <span className={`flex h-[18px] min-w-20 flex-1 overflow-hidden rounded-full bg-gray-700 ${className}`} aria-hidden>
       {seg(stat.win, 'bg-[#4ade80]')}
-      {seg(stat.draw, 'bg-gray-400')}
+      {seg(stat.draw, 'bg-[#a39cc0]')}
       {seg(stat.loss, 'bg-[#ff4d94]')}
     </span>
   )

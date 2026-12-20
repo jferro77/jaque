@@ -83,7 +83,7 @@ NEW-001…019 y mejoras MEJ-001…012), `APPROVAL_BACKLOG.md` (estado de cada ID
 |---|---|---|
 | 1 | Investigar y proponer (sin tocar código) | ✅ 2026-12-15 |
 | 2 | Implementar las propuestas aprobadas (una o un grupo relacionado por sesión) | ✅ I1 … I13 ✅, A1 ✅ |
-| 3 | Auditar y corregir solo el código modificado | ⏳ A1 ✅ (2026-12-20); siguiente: A2 (I8–I13) |
+| 3 | Auditar y corregir solo el código modificado | ✅ A1 y A2 (2026-12-20) |
 
 Reglas: ninguna propuesta se implementa sin «Aprobada» explícita del usuario en el chat; si una idea necesita cambios
 sustanciales al implementarla, se consulta antes; dependencias entre propuestas en `FEATURE_IDEAS.md` § 8.

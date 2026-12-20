@@ -10,11 +10,13 @@ export const maiaUrl = (rating: number) => `${import.meta.env.BASE_URL}maia/maia
 
 const loaded = new Map<number, Promise<MaiaWeights>>()
 
-/** Red del nivel (1–5), descargada y leída una sola vez por sesión. Lanza si no se puede. */
+/** Red del nivel (1–5), descargada y leída una vez (se guarda la última usada). Lanza si no se puede. */
 export function loadMaia(level: number): Promise<MaiaWeights> {
   const rating = maiaRating(level)
   let p = loaded.get(rating)
   if (!p) {
+    // Solo una red en memoria (≈4 MB ya leída): al cambiar de nivel se suelta la anterior (móviles con poca RAM).
+    loaded.clear()
     p = (async () => {
       const r = await fetch(maiaUrl(rating))
       if (!r.ok) throw new Error(`HTTP ${r.status}`)

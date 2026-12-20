@@ -56,7 +56,7 @@ export default function AboutSection({ onPrivacy }: { onPrivacy: () => void }) {
         </button>
       </div>
       <p className="text-sm text-gray-300">
-        {t('Jaque usa software libre y datos abiertos. Stockfish y Chessground se distribuyen bajo la licencia GNU GPL v3, que te da derecho a obtener, estudiar y modificar su código.')}
+        {t('Jaque usa software libre y datos abiertos. Stockfish, Chessground y las redes de Maia se distribuyen bajo la licencia GNU GPL v3, que te da derecho a obtener, estudiar y modificar su código.')}
         {SOURCE_URL ? (
           <>
             {' '}

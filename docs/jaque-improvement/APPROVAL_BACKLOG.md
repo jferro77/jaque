@@ -14,13 +14,13 @@ Implementada · Verificada. **Solo el usuario cambia una propuesta a «Aprobada�
 | NEW-006 | ¿Cuál no pierde? | B | Baja-Media | Medio | Verificada | 2026-12-15 | «aprobamos todas menos new 8» · I6 (2026-12-20) · A1 (2026-12-20) |
 | NEW-007 | Tácticas a ciegas | B | Baja-Media | Medio | Verificada | 2026-12-15 | Con el diseño ampliado (FEATURE_IDEAS §10); desde N3. I5 (2026-12-20) · A1 (2026-12-20) |
 | NEW-008 | Ciclos de puzzles | B | Baja | Bajo-Medio | Rechazada | 2026-12-15 | «porque choca» con el repaso FSRS |
-| NEW-009 | Huecos del repertorio | B | Media | Medio | Implementada | 2026-12-15 | «aprobamos todas menos new 8». I8 (2026-12-20) |
-| NEW-010 | Adivina la jugada del maestro | B | Media | Medio | Implementada (I10) | 2026-12-15 | «aprobamos todas menos new 8» |
-| NEW-011 | Glosario enlazado | B | Baja-Media | Medio | Implementada | 2026-12-15 | «aprobamos todas menos new 8». I9 (2026-12-20) |
-| NEW-012 | Voz del entrenador | C | Baja-Media | Bajo-Medio | Implementada | 2026-12-15 | «aprobamos todas menos new 8». I9 (2026-12-20) |
-| NEW-013 | Retos semanales temáticos | C | Baja-Media | Incierto | Implementada (I11) | 2026-12-15 | Con el diseño ampliado (misiones dentro del plan, FEATURE_IDEAS §10) |
-| NEW-014 | Rival «humano» con red neuronal | C | Alta | Alto si funciona | Implementada (I12) | 2026-12-15 | «aprobamos todas menos new 8». Viabilidad comprobada en I12 (Maia-1, GPL-3, 1,3 MB por nivel; `COMPETITIVE_RESEARCH.md` §17) |
-| NEW-015 | Estadísticas de apertura precalculadas | C | Alta | Medio | Implementada (I13) | 2026-12-15 | «aprobamos todas menos new 8». Base abierta de Lichess (CC0; la API pide sesión), `docs/explorer-data.md` |
+| NEW-009 | Huecos del repertorio | B | Media | Medio | Verificada | 2026-12-15 | «aprobamos todas menos new 8». I8 (2026-12-20) · A2 (2026-12-20) |
+| NEW-010 | Adivina la jugada del maestro | B | Media | Medio | Verificada | 2026-12-15 | «aprobamos todas menos new 8» · A2 (2026-12-20) |
+| NEW-011 | Glosario enlazado | B | Baja-Media | Medio | Verificada | 2026-12-15 | «aprobamos todas menos new 8». I9 (2026-12-20) · A2 (2026-12-20) |
+| NEW-012 | Voz del entrenador | C | Baja-Media | Bajo-Medio | Verificada | 2026-12-15 | «aprobamos todas menos new 8». I9 (2026-12-20) · A2 (2026-12-20) |
+| NEW-013 | Retos semanales temáticos | C | Baja-Media | Incierto | Verificada | 2026-12-15 | Con el diseño ampliado (misiones dentro del plan, FEATURE_IDEAS §10) · A2 (2026-12-20) |
+| NEW-014 | Rival «humano» con red neuronal | C | Alta | Alto si funciona | Verificada | 2026-12-15 | «aprobamos todas menos new 8». Viabilidad comprobada en I12 (Maia-1, GPL-3, 1,3 MB por nivel; `COMPETITIVE_RESEARCH.md` §17) · A2 (2026-12-20) |
+| NEW-015 | Estadísticas de apertura precalculadas | C | Alta | Medio | Verificada | 2026-12-15 | «aprobamos todas menos new 8». Base abierta de Lichess (CC0; la API pide sesión), `docs/explorer-data.md` · A2 (2026-12-20) |
 | NEW-016 | Explicaciones con LLM | D | — | — | Pendiente de revisión (se recomienda rechazar) | 2026-12-15 | Sin decisión explícita: no se implementa; confirmar si «todas» las incluía |
 | NEW-017 | Ligas y juego online | D | — | — | Pendiente de revisión (se recomienda rechazar) | 2026-12-15 | Sin decisión explícita: no se implementa; confirmar si «todas» las incluía |
 | NEW-018 | Tablebases online | D | — | — | Pendiente de revisión (se recomienda rechazar) | 2026-12-15 | Sin decisión explícita: no se implementa; confirmar si «todas» las incluía |
@@ -52,3 +52,6 @@ Implementada · Verificada. **Solo el usuario cambia una propuesta a «Aprobada�
   «todas» se refería a las que se estaban comentando; no se implementan salvo confirmación expresa.
 - 2026-12-20 — Auditoría A1 de I1–I7 (`MODIFIED_SCOPE_AUDIT.md`): 6 fallos encontrados y corregidos, ninguno pendiente
   en estas propuestas → NEW-001…007, NEW-020 y MEJ-001…012 pasan a **Verificada**.
+- 2026-12-20 — Auditoría A2 de I8–I13 (`MODIFIED_SCOPE_AUDIT.md`): 6 fallos encontrados y corregidos, ninguno
+  pendiente en estas propuestas → NEW-009…015 pasan a **Verificada**. Queda probar en Android real la velocidad de
+  Maia y la voz (la WebView no la ofrece).

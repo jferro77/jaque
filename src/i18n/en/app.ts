@@ -69,7 +69,7 @@ export default {
   "base de puzzles": "puzzle database",
   "nombres de aperturas": "opening names",
   "Acerca de y licencias": "About and licenses",
-  "Jaque usa software libre y datos abiertos. Stockfish y Chessground se distribuyen bajo la licencia GNU GPL v3, que te da derecho a obtener, estudiar y modificar su código.": "Jaque uses free software and open data. Stockfish and Chessground are distributed under the GNU GPL v3 license, which gives you the right to obtain, study and modify their code.",
+  "Jaque usa software libre y datos abiertos. Stockfish, Chessground y las redes de Maia se distribuyen bajo la licencia GNU GPL v3, que te da derecho a obtener, estudiar y modificar su código.": "Jaque uses free software and open data. Stockfish, Chessground and the Maia networks are distributed under the GNU GPL v3 license, which gives you the right to obtain, study and modify their code.",
   "Código fuente de Jaque": "Jaque source code",
   "Puedes pedirnos el código fuente completo de Jaque escribiendo al correo de contacto que aparece en la ficha de la app en la tienda.": "You can request Jaque's full source code by writing to the contact email shown on the app's store listing.",
   "compilada el {date}": "built on {date}",

@@ -1578,3 +1578,9 @@ NEW-015 «Estadísticas de apertura»: barras victorias/tablas/derrotas y jugada
 el entrenador de aperturas y en los huecos del repertorio. Datos precalculados (`npm run data:explorer`) de 3,8 M
 partidas de la base abierta de Lichess (CC0; la API del explorador pide sesión), 5 JSON por nivel (22–58 KB
 comprimidos), sin conexión. Fuente en `docs/explorer-data.md`. Siguiente: auditoría A2 (I8–I13).
+
+## 2026-12-20 — Mejora continua A2
+Auditoría de I8–I13: 6 fallos corregidos (contraste de las barras humanas y del marcador de Maestros, Maestros sin
+motor, recuento de huecos tras borrar/restaurar, una sola red de Maia en memoria, licencias en «Acerca de») y e2e
+nuevo `e2e/improve.spec.ts`. NEW-009…015 «Verificada»: **plan I1–I13 completo**. Pendiente del usuario: Maia y voz
+en Android real. Detalle en `docs/jaque-improvement/MODIFIED_SCOPE_AUDIT.md`.

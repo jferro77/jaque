@@ -70,6 +70,18 @@ export async function importData(data: unknown, d: JaqueDB = defaultDb): Promise
     }
   })
   await refreshGameStats(d)
+  // NEW-009: una copia anterior a `repReplies` trae partidas analizadas sin sus huecos: que se vuelvan a contar
+  // (el recuento no repite partidas, así que repetirlo con una copia nueva no cambia nada).
+  forgetRepRepliesBackfill()
+}
+
+const REP_BACKFILL_KEY = 'jaque:rep-replies-v1'
+function forgetRepRepliesBackfill() {
+  try {
+    localStorage.removeItem(REP_BACKFILL_KEY)
+  } catch {
+    /* sin localStorage (tests, modo privado) */
+  }
 }
 
 /** Borra todo lo guardado en este dispositivo (incluido el estado de sincronización). */
@@ -85,4 +97,5 @@ export async function clearLocalData(d: JaqueDB = defaultDb): Promise<void> {
   } catch {
     /* sin localStorage (tests, modo privado) */
   }
+  forgetRepRepliesBackfill()
 }

@@ -1,15 +1,22 @@
 # Siguiente sesión
 
 ## Etapa «Mejora continua» — estado (2026-12-20)
-**I1–I13 y A1 hechas** (I13: NEW-015 «Implementada», datos `public/data/explorer/n1…n5.json` con `npm run data:explorer`, fuente en `docs/explorer-data.md`; UI en `features/openings/HumanStats.tsx`) (I12: NEW-014 «Implementada», Maia-1 en `lib/maia/` + «Estilo: Humano» en Jugar; modelos en `public/maia/`) (I11: NEW-013 «Implementada», `lib/weekly.ts` + `features/plan/WeeklyCard.tsx`) (I10: NEW-010 «Implementada», partidas en `content/masters.json`) (I8–I9: NEW-009, NEW-011 y NEW-012 «Implementada»; I1–I7 «Verificada» por A1).
-**Siguiente: sesión A2**, auditoría selectiva de I8–I13 (NEW-009…015) en `MODIFIED_SCOPE_AUDIT.md`, como A1. Glosario: `content/glossary.json` + `i18n/en/glossary.ts` (validados por
-`validate:content`), `GlossText`/`GlossaryScope` en `features/glossary/`. Voz: `ui/speech.ts` y `ui/SpeakButton.tsx`
-(ya en `CoachSays` y `CoachText`). Huecos del repertorio: `lib/deviations.ts` y tabla `repReplies` (I13 puede
-usarlos). Pistas: `ui/hotkeys.ts` (`useHotkeys`) y `ui/ShortcutsHelp.tsx` para atajos nuevos; `Board` admite
-`confirm`; `dueCards` ya aplica el tope de repasos (MEJ-006); `lib/share.ts` (`toPgn`). Al añadir una vista nueva,
-añadirla a `e2e/views.spec.ts`; al añadir datos en `public/data/` que deban ir sin conexión, a `account/offline.ts`;
-al añadir una tabla Dexie solo local, a `lib/backup.ts`. Para dos servidores de desarrollo a la vez: `npx vite --port
-5188 --strictPort --bypass-lock`.
+**Plan I1–I13 completo y auditado** (A1: I1–I7; A2: I8–I13, `MODIFIED_SCOPE_AUDIT.md`). Todas las propuestas
+aprobadas (NEW-001…007, NEW-009…015, NEW-020, MEJ-001…012) están «Verificada». No queda nada aprobado sin
+implementar: la siguiente sesión solo hace algo si el usuario aprueba algo nuevo o pide contenido (p. ej. más
+partidas de Maestros, hasta ~30; más datos del explorador con `npm run data:explorer -- --mb=…`).
+
+Pistas para cambios futuros: vista nueva → `e2e/views.spec.ts`; datos en `public/data/` sin conexión →
+`account/offline.ts`; tabla Dexie solo local → `lib/backup.ts`; flujos de I8–I13 en `e2e/improve.spec.ts`. Dos
+servidores de desarrollo a la vez: `npx vite --port 5188 --strictPort --bypass-lock`.
+
+### Pendiente del usuario (etapa «Mejora continua»)
+- Android real (Poco F3): velocidad y memoria del rival «Humano» (Maia corre en el hilo principal; ≈50 ms por jugada
+  en escritorio, sin medir en móvil) y que las redes (+6,4 MB en la APK) cargan sin conexión.
+- Voz (NEW-012): la WebView de Android no tiene `speechSynthesis`, así que en la APK no hay altavoz. Decidir si se
+  añade un plugin nativo de TTS (p. ej. `@capacitor-community/text-to-speech`); en la web, probar con la voz del móvil.
+- Contraste anterior a I8 sin tocar: «por aprender» del héroe de Aperturas (1,6:1 en claro), «Nueva» a 11 px y el
+  contador «1» de `lessons/visual.tsx`.
 
 **Etapa 1 terminada. Aprobadas** NEW-001…007, NEW-009…015, NEW-020 (con modificaciones, `FEATURE_IDEAS.md` §10
 al final) y MEJ-001…012; **rechazada** NEW-008; grupo D sin decisión (no implementar). Plan por sesiones en

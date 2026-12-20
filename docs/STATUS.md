@@ -1625,3 +1625,7 @@ Pendiente (decide el usuario, ver «Preguntas abiertas» del informe): competici
 fantasma de uno mismo), cofres con contenido visible, pausa automática de racha, saltar unidades con prueba, qué
 oculta un «modo tranquilo» y si «Ver solución» debe seguir restando rating.
 - Siguiente: Fase 2 (dirección visual; la sesión se detiene a esperar la elección del usuario).
+- Referencia de Chess.com: `scripts/fixtures/chesscom-reviews.json` — 13 partidas propias revisadas (923 jugadas) con la
+  clase y la evaluación de Chess.com por jugada, leídas de la interfaz (plan gratuito: 12 revisiones no se abren).
+  Hallazgos: la clase nueva es «Complicado»; «Forzado» = única jugada legal (24/24); 19 «Genial», 1 «Brillante».
+  `chesscom-games-2026-12.json` es el archivo de la API pública (PGN). Base del banco de pruebas de la Fase 2.

@@ -4,18 +4,22 @@ import { t } from '../../i18n'
 
 /**
  * Gráfico de la probabilidad de victoria de las blancas a lo largo de la partida.
- * Clic en el gráfico para ir a esa jugada; se marcan errores graves, oportunidades perdidas y brillantes.
+ * Clic en el gráfico para ir a esa jugada; se marcan errores, oportunidades perdidas, brillantes, complicadas
+ * y los momentos clave (raya vertical).
  */
 export default function EvalGraph({
   moves,
   current,
   onSelect,
   height = 90,
+  keyMoments = [],
 }: {
   moves: MoveReview[]
   current: number
   onSelect: (ply: number) => void
   height?: number
+  /** Momentos clave: raya vertical y marca más grande. */
+  keyMoments?: number[]
 }) {
   const W = 600
   const n = Math.max(1, moves.length)
@@ -23,7 +27,7 @@ export default function EvalGraph({
   const y = (p: number) => (1 - p) * height
   const pts = [`0,${y(0.5)}`, ...moves.map((m, i) => `${x(i)},${y(m.wpWhite)}`)]
   const area = `M0,${height} L${pts.join(' L')} L${W},${height} Z`
-  const marks = moves.filter((m) => ['blunder', 'miss', 'mistake', 'brilliant', 'great'].includes(m.cls))
+  const marks = moves.filter((m) => ['blunder', 'miss', 'mistake', 'brilliant', 'great', 'tricky'].includes(m.cls))
   return (
     <svg
       viewBox={`0 0 ${W} ${height}`}
@@ -39,9 +43,22 @@ export default function EvalGraph({
     >
       <path d={area} fill="#e5e7eb" />
       <line x1="0" x2={W} y1={height / 2} y2={height / 2} stroke="#9ca3af" strokeWidth="1" strokeDasharray="4 4" />
+      {keyMoments.map((k) => (
+        <line key={`k${k}`} x1={x(k)} x2={x(k)} y1="0" y2={height} stroke="#ffd25c" strokeOpacity="0.55" strokeWidth="2" vectorEffect="non-scaling-stroke" />
+      ))}
       {current >= 0 && <line x1={x(current)} x2={x(current)} y1="0" y2={height} stroke="#60a5fa" strokeWidth="2" />}
       {marks.map((m) => (
-        <circle key={m.ply} cx={x(m.ply)} cy={y(m.wpWhite)} r="4" fill={CLASS_INFO[m.cls].color} stroke="#111827" strokeWidth="1" />
+        <ellipse
+          key={m.ply}
+          cx={x(m.ply)}
+          cy={y(m.wpWhite)}
+          rx={keyMoments.includes(m.ply) ? 7 : 5}
+          ry={keyMoments.includes(m.ply) ? 7 : 5}
+          fill={CLASS_INFO[m.cls].color}
+          stroke="#fff"
+          strokeWidth="1.5"
+          vectorEffect="non-scaling-stroke"
+        />
       ))}
     </svg>
   )

@@ -1766,3 +1766,29 @@ Medición (`npm run eval:review`, prof. 12, repaso 16): **exacto 60 % (552/923) 
 Decisiones:
 - `ratingFactor` = clamp(0,5 + R/2000, 0,6, 1,25): con ×1 a 1500 (fórmula de la especificación) daba 58 % exacto.
 - Siguiente: Fase 4 (presentación tipo juego).
+
+## Análisis de partidas — Fase 4: presentación tipo juego ✅ (2026-12-20)
+Hecho (`src/features/review/`):
+- **Entrenador en la ficha** (`ReviewCoach.tsx` › `CoachBubble`, frases en `coachShout.ts`): cara según la clase y
+  si la jugada es tuya o del rival, frase corta en el color de la clase («¡La mejor!», «Ups, un error.», «Error grave.
+  ¡A todos nos pasa!», «¡Le pones una trampa!»…) y debajo la explicación de `explain()`. En columnas estrechas
+  (< 17rem, `@container`) se oculta la cara. El icono de la clase salta (`animate-pop`) al cambiar de jugada.
+- **Flecha verde de la mejor** en el tablero en todas las jugadas que no fueron la mejor (antes solo en errores),
+  salvo Teoría y Forzada.
+- **«Reintentar»** en tus Imprecisiones, Errores, Oportunidades perdidas y Errores graves: el tablero (con borde
+  amarillo) vuelve a la posición y mueves tú; 3 intentos con pistas (1.º: «mueve la dama» + casilla de la pieza;
+  2.º: casillas de origen y destino); vale la mejor o una alternativa casi igual (`acceptableAlternative`, motor a
+  prof. 12, como `MistakeTrainer`). Acierto: estrella grande que salta y vibración; tras 3 fallos, flecha verde de la
+  buena y roja de la tuya. Botones «Otra vez», «Siguiente momento», «Volver a la partida». Barra de intentos.
+- **Momentos clave**: botón «Siguiente momento» (momentos clave + brillantes, grandes, errores, oportunidades
+  perdidas y errores graves de los dos bandos) en la ficha y «Primer momento clave» antes de empezar; en el gráfico,
+  raya amarilla en cada momento clave, marcas más grandes con borde blanco (también Complicado).
+- **Celebración de Brillante** (`BoardCelebration`): al llegar a un brillante tuyo, insignia «!!» grande y 14 chispas
+  sobre el tablero (`.review-cheer`, `.review-spark` en `index.css`) y vibración de éxito.
+- «Reintentar errores (n)» ya pasa por `t()`. Textos nuevos traducidos en `src/i18n/en/review4.ts`.
+- Probado en el navegador con la «partida de la Ópera»: ficha con entrenador, flecha, Reintentar (pista «mueve la
+  dama», acierto con Dc7) y celebración de 10.Cxb5!!. 507 tests, lint sin avisos, build OK.
+
+Pendiente / ideas siguientes (de `docs/investigacion-analisis.md` §8): enviar los reintentos a FSRS (#3), mini-puzle
+de la respuesta del rival en Complicado (#7), «para tu nivel» en Brillante (#8), modo simple de 4 clases (#18).
+- Siguiente: Fase 5 (calibración y auditoría).

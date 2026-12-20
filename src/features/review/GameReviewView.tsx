@@ -6,7 +6,11 @@ import { db, type ImportedGame } from '../../lib/db'
 import { localSan } from '../../lib/openings'
 import { openingName } from '../../lib/openingNames'
 import { themeName, THEME_NAMES } from '../../lib/puzzles'
-import { CLASS_INFO, CLASS_ORDER, ERROR_CLASSES, evalFor, explain, numberedLine, promoteExact, type GameReview } from '../../lib/review'
+import { acceptableAlternative, CLASS_INFO, CLASS_ORDER, ERROR_CLASSES, evalFor, explain, numberedLine, promoteExact, THE_PIECE, type GameReview, type Score } from '../../lib/review'
+import { playUci } from '../../lib/chess'
+import { getEngine } from '../engine/engine'
+import { BoardCelebration, CoachBubble } from './ReviewCoach'
+import { coachMood, coachShout } from './coachShout'
 import { percent, speedName } from '../../lib/format'
 import { outcomeOf } from '../../lib/highlights'
 import { RESULT } from './result'
@@ -38,6 +42,22 @@ export interface ReviewNav {
 /** Al reproducir, se para en estas jugadas (además de en los momentos clave de la partida). */
 const STOP_AT: MoveClass[] = ['brilliant', 'great', 'mistake', 'miss', 'blunder']
 const STEP_MS = 700
+/** Sin flecha de la mejor en estas clases (no hay nada que enseñar). */
+const NO_ARROW: MoveClass[] = ['book', 'forced']
+/** Intentos de «Reintentar» antes de enseñar la solución (pistas: pieza → casilla). */
+const RETRY_TRIES = 3
+
+const neg = (s: Score): Score => ({ cp: s.cp !== undefined ? -s.cp : undefined, mate: s.mate !== undefined ? -s.mate : undefined })
+
+/** «Reintentar» una jugada tuya: intentos, estado y la jugada probada (si se enseña). */
+interface Retry {
+  ply: number
+  tries: number
+  state: 'play' | 'checking' | 'ok' | 'fail'
+  fen?: string
+  uci?: string
+  san?: string
+}
 
 const pad = (n: number) => String(Math.floor(n)).padStart(2, '0')
 const fmtClock = (s: number) =>
@@ -54,6 +74,7 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
   const [playing, setPlaying] = useState(false)
   /** Jugada en la que se paró la reproducción por ser importante (para avisarlo en la ficha). */
   const [stoppedAt, setStoppedAt] = useState<number | null>(null)
+  const [retry, setRetry] = useState<Retry | null>(null)
   const queue = useQueue()
   const v = useVariations(gameId, game?.moves)
 
@@ -135,6 +156,7 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
   const go = (p: number) => {
     setShowBest(false)
     setPlaying(false)
+    setRetry(null)
     v.setCur(null)
     setPly(Math.max(-1, Math.min(total - 1, p)))
   }
@@ -179,6 +201,49 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
       .filter((j) => j < total)
       .flatMap((j) => branchesAt(v.tree, mainId(j)))
   const practiceTheme = m && [...m.missed, ...m.allowed].find((t) => THEME_NAMES[t] && t !== 'material')
+
+  const mine = !!m && (m.color === 'w') === userIsWhite
+  const canRetry = !!m && mine && !!best && ERROR_CLASSES.includes(m.cls)
+  /** Paradas de «Siguiente momento»: momentos clave y jugadas importantes de los dos bandos. */
+  const stops = review ? [...new Set([...review.keyMoments, ...review.moves.filter((x) => STOP_AT.includes(x.cls)).map((x) => x.ply)])].sort((a, b) => a - b) : []
+  const nextStop = stops.find((p) => p > ply)
+  const r = retry && m && retry.ply === ply ? retry : null
+  const startRetry = () => {
+    setShowBest(false)
+    setPlaying(false)
+    setStoppedAt(null)
+    setRetry({ ply, tries: 0, state: 'play' })
+  }
+  const onRetryMove = async (uci: string) => {
+    if (!r || !m || r.state !== 'play') return
+    const c = new Chess(m.fenBefore)
+    const mv = playUci(c, uci)
+    if (!mv) return
+    const tried = { fen: c.fen(), uci, san: localSan(mv.san) }
+    const at = r.ply
+    const same = (a: string, b: string) => a.slice(0, 4) === b.slice(0, 4) && (a[4] ?? 'q') === (b[4] ?? 'q')
+    let ok = same(uci, m.bestUci!)
+    if (!ok && !same(uci, m.uci)) {
+      setRetry({ ...r, state: 'checking', ...tried })
+      try {
+        const e = getEngine()
+        const b = await e.lines(m.fenBefore, 12, 1)
+        const a = await e.lines(tried.fen, 12, 1)
+        ok = !!b.lines[0] && !!a.lines[0] && acceptableAlternative(b.lines[0], neg(a.lines[0]))
+      } catch {
+        ok = false
+      }
+    }
+    const tries = r.tries + 1
+    setRetry((cur) =>
+      cur?.ply !== at ? cur : ok ? { ply: at, tries, state: 'ok', ...tried } : tries >= RETRY_TRIES ? { ply: at, tries, state: 'fail', ...tried } : { ply: at, tries, state: 'play' },
+    )
+    if (!ok) buzz()
+  }
+  const bestFrom = m?.bestUci?.slice(0, 2)
+  const retryHints = r?.state === 'play' && m?.bestUci ? (r.tries >= 2 ? [m.bestUci.slice(0, 2), m.bestUci.slice(2, 4)] : r.tries === 1 ? [m.bestUci.slice(0, 2)] : undefined) : undefined
+  const hintPiece = m && bestFrom ? new Chess(m.fenBefore).get(bestFrom as never) : undefined
+  const bestSan = m?.bestUci ? numberedLine(m.fenBefore, [m.bestUci], 1) : ''
 
   const pairs: number[] = []
   for (let i = 0; i < total; i += 2) pairs.push(i)
@@ -230,8 +295,20 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
           ) : (
             <PlayerLine name={rival} rating={userIsWhite ? game.blackRating : game.whiteRating} />
           )}
-          <div className={`rounded-[4px] ${vNode ? 'ring-4 ring-calc' : ''}`}>
-            {vNode ? (
+          <div className={`relative rounded-[4px] ${vNode ? 'ring-4 ring-calc' : r ? 'ring-4 ring-[#ffd25c]' : ''}`}>
+            {r && m ? (
+              <Board
+                key={`retry-${r.tries}-${r.state}`}
+                fen={r.state === 'ok' || r.state === 'checking' ? r.fen! : m.fenBefore}
+                orientation={game.userColor}
+                movable={r.state === 'play' ? game.userColor : 'none'}
+                onMove={onRetryMove}
+                lastMove={r.state === 'ok' || r.state === 'checking' ? r.uci : undefined}
+                highlights={retryHints}
+                arrows={r.state === 'fail' && m.bestUci ? [m.bestUci] : undefined}
+                redArrows={r.state === 'fail' && r.uci ? [r.uci] : undefined}
+              />
+            ) : vNode ? (
               <Board
                 fen={vNode.fen}
                 orientation={game.userColor}
@@ -249,10 +326,12 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
                 movable="both"
                 onMove={onTry}
                 lastMove={lastMove}
-                arrows={best && (showBest || ERROR_CLASSES.includes(m!.cls)) ? [best] : undefined}
+                arrows={best && (showBest || !NO_ARROW.includes(m!.cls)) ? [best] : undefined}
                 badge={m && !showBest ? { square: m.uci.slice(2, 4), node: <MoveBadge cls={m.cls} size="fill" /> } : undefined}
               />
             )}
+            {r?.state === 'ok' && <BoardCelebration key="retry-ok" cls="best" />}
+            {!r && !vNode && !showBest && m?.cls === 'brilliant' && mine && <BoardCelebration key={`b${ply}`} cls="brilliant" />}
           </div>
           <PlayerLine name={userIsWhite ? game.white : game.black} rating={userIsWhite ? game.whiteRating : game.blackRating} />
           <div className="flex gap-2">
@@ -263,6 +342,7 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
                 className={`btn flex-[1.8] px-2 ${playing ? '' : 'btn-primary'}`}
                 onClick={() => {
                   v.setCur(null)
+                  setRetry(null)
                   if (!playing && ply >= total - 1) setPly(-1)
                   setShowBest(false)
                   setStoppedAt(null)
@@ -316,7 +396,48 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
 
           {review && !vNode && (
             <div className="card min-h-24 p-3 sm:p-4" aria-live="polite">
-              {m && verdict ? (
+              {r && m ? (
+                <>
+                  <CoachBubble
+                    mood={r.state === 'ok' ? 'celebra' : r.state === 'fail' ? 'anima' : r.state === 'checking' ? 'piensa' : r.tries ? 'corrige' : 'pista'}
+                    shout={
+                      r.state === 'ok'
+                        ? t('¡Eso es! {move}', { move: r.san! })
+                        : r.state === 'fail'
+                          ? t('La buena era {move}. ¡La próxima!', { move: bestSan })
+                          : r.state === 'checking'
+                            ? t('Comprobando…')
+                            : r.tries === 0
+                              ? t('¿Encuentras algo mejor?')
+                              : r.tries === 1 && hintPiece
+                                ? t('No es esa. Pista: mueve {piece}.', { piece: THE_PIECE[hintPiece.type] })
+                                : t('¡Casi! Mira las casillas marcadas.')
+                    }
+                    color={r.state === 'ok' ? CLASS_INFO.best.color : undefined}
+                  >
+                    <span className="inline-flex gap-1" aria-label={t('Intentos')}>
+                      {Array.from({ length: RETRY_TRIES }, (_, i) => (
+                        <span key={i} className={`h-2.5 w-6 rounded-full ${i < r.tries ? (r.state === 'ok' && i === r.tries - 1 ? 'bg-ok' : 'bg-coral') : 'bg-gray-700'}`} />
+                      ))}
+                    </span>
+                  </CoachBubble>
+                  <div className="mt-2.5 flex flex-wrap gap-2">
+                    {(r.state === 'ok' || r.state === 'fail') && (
+                      <button className="btn min-h-10" onClick={startRetry}>
+                        <Icon name="refresh" size={16} /> {t('Otra vez')}
+                      </button>
+                    )}
+                    {nextStop !== undefined && (r.state === 'ok' || r.state === 'fail') && (
+                      <button className="btn btn-primary min-h-10" onClick={() => go(nextStop)}>
+                        <Icon name="target" size={16} /> {t('Siguiente momento')}
+                      </button>
+                    )}
+                    <button className="btn min-h-10" onClick={() => setRetry(null)}>
+                      {t('Volver a la partida')}
+                    </button>
+                  </div>
+                </>
+              ) : m && verdict ? (
                 <>
                   {stoppedAt === ply && !playing && (
                     <p className="mb-2 flex animate-pop items-center gap-2 rounded-[10px] bg-[#ffd25c]/15 px-3 py-1.5 text-sm font-bold text-gray-100">
@@ -324,7 +445,9 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
                     </p>
                   )}
                   <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-                    <MoveBadge cls={m.cls} size={30} />
+                    <span key={ply} className="animate-pop">
+                      <MoveBadge cls={m.cls} size={30} />
+                    </span>
                     <p className="min-w-0 flex-1 text-[17px] font-extrabold leading-tight" style={{ color: CLASS_INFO[m.cls].color }}>
                       <span className="text-gray-100">
                         {Math.floor(m.ply / 2) + 1}
@@ -339,20 +462,34 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
                       {verdict.text}
                     </span>
                   </div>
-                  <p className="mt-2 leading-snug text-gray-200">{explain(m, game.opening, (m.color === 'w') === userIsWhite)}</p>
-                  <p className="mt-1 text-xs text-gray-400">
+                  <div className="mt-2.5">
+                    <CoachBubble mood={coachMood(m.cls, mine)} shout={coachShout(m.cls, mine)} color={CLASS_INFO[m.cls].color}>
+                      {explain(m, game.opening, mine)}
+                    </CoachBubble>
+                  </div>
+                  <p className="mt-1.5 text-xs text-gray-400">
                     {t('Precisión')} {percent(m.accuracy, 0)}{m.clock !== undefined && ` · ${t('reloj')} ${fmtClock(m.clock)}${m.timeTrouble ? ` (${t('apuros')})` : ''}`}
                   </p>
                   <div className="mt-2.5 flex flex-wrap gap-2">
+                    {canRetry && (
+                      <button className="btn btn-primary min-h-10" onClick={startRetry}>
+                        <Icon name="refresh" size={16} /> {t('Reintentar')}
+                      </button>
+                    )}
                     {best && (
-                      <button className={`btn min-h-10 ${showBest ? '' : 'btn-primary'}`} onClick={() => setShowBest(!showBest)}>
+                      <button className={`btn min-h-10 ${showBest || canRetry ? '' : 'btn-primary'}`} onClick={() => setShowBest(!showBest)}>
                         {showBest ? t('Volver a la partida') : t('Ver la mejor')}
+                      </button>
+                    )}
+                    {nextStop !== undefined && (
+                      <button className="btn min-h-10" onClick={() => go(nextStop)}>
+                        <Icon name="target" size={16} /> {t('Siguiente momento')}
                       </button>
                     )}
                     <button
                       className="btn min-h-10"
                       // Siempre con tu color: si la jugada es del rival, se practica desde la posición resultante.
-                      onClick={() => nav.onPlay((m.color === 'w') === userIsWhite ? m.fenBefore : fens[ply + 1], game.userColor, ply)}
+                      onClick={() => nav.onPlay(mine ? m.fenBefore : fens[ply + 1], game.userColor, ply)}
                     >
                       {t('Practicar desde aquí')}
                     </button>
@@ -365,9 +502,16 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
                   {showBest && bestLine && <p className="mt-2 font-mono text-sm font-bold text-ok">{bestLine}</p>}
                 </>
               ) : (
-                <p className="text-gray-300">
-                  {t('Dale a')} <b>{t('Play')}</b>{t(': la partida avanza sola y se para en los momentos importantes. O ve jugada a jugada con las flechas.')}
-                </p>
+                <div className="space-y-2.5">
+                  <p className="text-gray-300">
+                    {t('Dale a')} <b>{t('Play')}</b>{t(': la partida avanza sola y se para en los momentos importantes. O ve jugada a jugada con las flechas.')}
+                  </p>
+                  {nextStop !== undefined && (
+                    <button className="btn btn-primary min-h-10" onClick={() => go(nextStop)}>
+                      <Icon name="target" size={16} /> {t('Primer momento clave')}
+                    </button>
+                  )}
+                </div>
               )}
             </div>
           )}
@@ -403,7 +547,7 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
               <div className="flex flex-wrap gap-2">
                 {mistakes > 0 && (
                   <button className="btn btn-primary" onClick={() => nav.onRetry(gameId)}>
-                    Reintentar errores ({mistakes})
+                    {t('Reintentar errores ({n})', { n: mistakes })}
                   </button>
                 )}
                 {review.keyMoments.map((i) => (
@@ -417,7 +561,7 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
                   </button>
                 ))}
               </div>
-              <EvalGraph moves={review.moves} current={ply} onSelect={go} />
+              <EvalGraph moves={review.moves} current={ply} onSelect={go} keyMoments={review.keyMoments} />
               <CoachCard summary={summarizeGame(game, review, localSan)} current={ply} onGo={go} />
               <Summary review={review} game={game} />
             </>

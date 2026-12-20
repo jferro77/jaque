@@ -19,6 +19,7 @@ import improve10 from './improve10.ts'
 import improve11 from './improve11.ts'
 import improve12 from './improve12.ts'
 import improve13 from './improve13.ts'
+import review4 from './review4.ts'
 
-const en: Record<string, string> = { ...app, ...review, ...gamification, ...plan, ...screens, ...analysis, ...look, ...play, ...variations, ...practices, ...convert, ...levelPath, ...vision, ...improve6, ...improve7, ...improve8, ...improve9, ...improve10, ...improve11, ...improve12, ...improve13 }
+const en: Record<string, string> = { ...app, ...review, ...gamification, ...plan, ...screens, ...analysis, ...look, ...play, ...variations, ...practices, ...convert, ...levelPath, ...vision, ...improve6, ...improve7, ...improve8, ...improve9, ...improve10, ...improve11, ...improve12, ...improve13, ...review4 }
 export default en

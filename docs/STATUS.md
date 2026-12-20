@@ -1848,11 +1848,11 @@ Medición final (`npm run eval:review`, prof. 12, repaso 16): **exacto 63 % (577
   por partida + repaso. En el navegador integrado (vista móvil, CPU de ordenador): 60 jugadas en 7,8 s, 3 repasos.
 - **Auditoría en `npm run dev`** (partida 190125331682 metida en IndexedDB y borrada después): analizar, abrir la
   revisión, primer momento clave y «Siguiente momento», entrenador, flecha verde, «Reintentar» (acierto con Cd5) y
-  vista móvil. Sin errores en la consola. 507 tests, lint sin avisos y build OK.
+  vista móvil. Arreglado: en el móvil, «Primer momento clave», «Siguiente momento» y «Reintentar» dejaban el tablero
+  medio fuera de la pantalla; ahora suben hasta verlo entero (`GameReviewView`, `showBoard`). Sin errores en la
+  consola. 507 tests, lint sin avisos y build OK.
 
 Pendiente / ideas siguientes:
-- En el móvil, «Primer momento clave» y «Siguiente momento» dejan el tablero medio fuera de la pantalla (se ve la ficha
-  del entrenador pero no la flecha): convendría desplazar al tablero.
 - Más partidas de referencia de otros ratings (sobre todo < 1200) para calibrar `ratingFactor` y Genial.
 - Las ideas de la Fase 4 (reintentos a FSRS, mini-puzle de Complicado, «para tu nivel», modo simple).
 - El plan de `docs/plan-analisis.md` está terminado.

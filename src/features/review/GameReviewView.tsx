@@ -124,6 +124,7 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
   }, [playing, ply, review, total])
 
   const stepRef = useRef<(d: number) => void>(() => {})
+  const boardRef = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const d = navArrow(e)
@@ -159,6 +160,20 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
     setRetry(null)
     v.setCur(null)
     setPly(Math.max(-1, Math.min(total - 1, p)))
+  }
+  /** En el móvil la ficha queda bajo el tablero: al saltar a un momento o reintentar, se sube hasta ver el tablero entero. */
+  const showBoard = () =>
+    requestAnimationFrame(() => {
+      const el = boardRef.current
+      if (!el) return
+      const r = el.getBoundingClientRect()
+      if (r.top >= 0 && r.bottom <= window.innerHeight) return
+      const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      el.scrollIntoView({ block: 'start', behavior: smooth ? 'smooth' : 'auto' })
+    })
+  const goMoment = (p: number) => {
+    go(p)
+    showBoard()
   }
   // Variante «¿Y si…?» (NEW-020): nodo actual de la rama, o null si se está en la partida.
   const vNode = v.cur ? v.tree.nodes[v.cur] : undefined
@@ -213,6 +228,7 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
     setPlaying(false)
     setStoppedAt(null)
     setRetry({ ply, tries: 0, state: 'play' })
+    showBoard()
   }
   const onRetryMove = async (uci: string) => {
     if (!r || !m || r.state !== 'play') return
@@ -295,7 +311,7 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
           ) : (
             <PlayerLine name={rival} rating={userIsWhite ? game.blackRating : game.whiteRating} />
           )}
-          <div className={`relative rounded-[4px] ${vNode ? 'ring-4 ring-calc' : r ? 'ring-4 ring-[#ffd25c]' : ''}`}>
+          <div ref={boardRef} className={`relative scroll-mt-16 rounded-[4px] ${vNode ? 'ring-4 ring-calc' : r ? 'ring-4 ring-[#ffd25c]' : ''}`}>
             {r && m ? (
               <Board
                 key={`retry-${r.tries}-${r.state}`}
@@ -428,7 +444,7 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
                       </button>
                     )}
                     {nextStop !== undefined && (r.state === 'ok' || r.state === 'fail') && (
-                      <button className="btn btn-primary min-h-10" onClick={() => go(nextStop)}>
+                      <button className="btn btn-primary min-h-10" onClick={() => goMoment(nextStop)}>
                         <Icon name="target" size={16} /> {t('Siguiente momento')}
                       </button>
                     )}
@@ -482,7 +498,7 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
                       </button>
                     )}
                     {nextStop !== undefined && (
-                      <button className="btn min-h-10" onClick={() => go(nextStop)}>
+                      <button className="btn min-h-10" onClick={() => goMoment(nextStop)}>
                         <Icon name="target" size={16} /> {t('Siguiente momento')}
                       </button>
                     )}
@@ -507,7 +523,7 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
                     {t('Dale a')} <b>{t('Play')}</b>{t(': la partida avanza sola y se para en los momentos importantes. O ve jugada a jugada con las flechas.')}
                   </p>
                   {nextStop !== undefined && (
-                    <button className="btn btn-primary min-h-10" onClick={() => go(nextStop)}>
+                    <button className="btn btn-primary min-h-10" onClick={() => goMoment(nextStop)}>
                       <Icon name="target" size={16} /> {t('Primer momento clave')}
                     </button>
                   )}

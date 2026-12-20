@@ -97,7 +97,6 @@
         { "move": "12.h4", "idea": "Los peones persiguen a la dama: cada jugada con amenaza gana un tiempo para el desarrollo." },
         { "move": "13.h5", "idea": "La dama negra sigue sin casillas tranquilas. Las blancas avanzan sin pausa." },
         { "move": "14.Qf3", "idea": "Prepara la captura en f4 con ataque a la dama, que se queda sin casillas. El caballo negro vuelve a g8 para dejarle f6." },
-        { "move": "15.Bxf4", "idea": "Recupera el peón y desarrolla el alfil con ataque a la dama." },
         { "move": "21.Nxg7+", "idea": "Con dos torres menos, el caballo abre fuego: el rey tiene que huir a d8." },
         { "move": "22.Qf6+", "idea": "La dama se entrega para desviar al caballo de g8. Queda libre la casilla e7." },
         { "move": "23.Be7#", "idea": "Mate con tres piezas menores. Lo importante no era el material, sino la actividad." }
@@ -120,8 +119,7 @@
         { "move": "17...Qxf3", "idea": "¡La dama por el alfil! El enroque blanco se queda sin defensores y las torres entran." },
         { "move": "18...Rg6+", "idea": "Torre a la columna g, recién abierta: el rey blanco queda en la esquina." },
         { "move": "19...Bh3", "idea": "Amenaza un jaque en g2 que teje una red de mate. El rey blanco ya no tiene aire." },
-        { "move": "20...Bg2+", "idea": "Los jaques del alfil van ganando peones sin dar tiempo a defenderse." },
-        { "move": "24...Bxf2", "idea": "El otro alfil se suma con amenaza de mate: la dama blanca tiene que volver a defender." }
+        { "move": "20...Bg2+", "idea": "Los jaques del alfil van ganando peones sin dar tiempo a defenderse." }
       ]
     },
     {
@@ -137,11 +135,9 @@
       "start": 23,
       "keys": [
         { "move": "15...Ne5", "idea": "El caballo deja libre la gran diagonal del alfil de b7 y se cambia por el de f3, un defensor del rey blanco." },
-        { "move": "19...Bb6+", "idea": "El alfil se coloca en la diagonal del rey blanco con jaque: ahí se quedará." },
         { "move": "20...Ng4", "idea": "El caballo salta hacia h2. Cada vez más piezas negras apuntan al rey." },
         { "move": "21...Qh4", "idea": "Amenaza mate en h2. Las blancas tienen que debilitar su enroque con g3." },
-        { "move": "22...Rxc3", "idea": "¡Deja la dama atacada! La torre elimina el caballo que defendía el alfil de e4." },
-        { "move": "23...Rd2", "idea": "La otra torre desvía a la dama blanca. Los dos alfiles apuntan juntos al rey." }
+        { "move": "22...Rxc3", "idea": "¡Deja la dama atacada! La torre elimina el caballo que defendía el alfil de e4." }
       ]
     },
     {

@@ -235,8 +235,9 @@ async function validateMasters() {
       const plies = masterPlies(g)
       for (const i of keyIdeas(g, plies).keys()) {
         const p = plies[i]
-        const best = (await analyse(p.fen))[0]
-        const m = await scoreMove(p.fen, p.san)
+        // Profundidad 18 como mínimo: a 14 el motor no es determinista y estas posiciones son tácticas.
+        const best = (await analyse(p.fen, [], Math.max(DEPTH, 18)))[0]
+        const m = await scoreMove(p.fen, p.san, Math.max(DEPTH, 18))
         const loss = (best?.score ?? 0) - m.played
         if (loss > TOLERANCE) errs.push(`${g.id}: ${p.label} pierde ${loss} cp frente a ${best?.uci} (${p.fen})`)
       }

@@ -61,7 +61,6 @@ const masters: MasterTranslation = {
       '12.h4': 'The pawns chase the queen: every move with a threat gains time for development.',
       '13.h5': 'The black queen still has no quiet square. White keeps pushing.',
       '14.Qf3': 'It prepares the capture on f4 hitting the queen, which is running out of squares. The black knight retreats to g8 to free f6.',
-      '15.Bxf4': 'Wins the pawn back and develops the bishop with an attack on the queen.',
       '21.Nxg7+': 'Two rooks down, the knight opens fire: the king has to run to d8.',
       '22.Qf6+': 'The queen is given to deflect the g8 knight. The e7 square is now free.',
       '23.Be7#': 'Mate with three minor pieces. Activity mattered, not material.',
@@ -77,18 +76,15 @@ const masters: MasterTranslation = {
       '18...Rg6+': 'The rook takes the newly opened g-file: the white king is stuck in the corner.',
       '19...Bh3': 'It threatens a check on g2 that weaves a mating net. The white king has no air.',
       '20...Bg2+': 'The bishop’s checks pick up pawns without giving White time to defend.',
-      '24...Bxf2': 'The other bishop joins with a mating threat: the white queen has to come back to defend.',
     },
   },
   'rotlewi-rubinstein-1907': {
     name: 'Rubinstein’s Immortal',
     keys: {
       '15...Ne5': 'The knight clears the long diagonal for the b7 bishop and trades itself for the f3 knight, a defender of the white king.',
-      '19...Bb6+': 'The bishop settles on the white king’s diagonal with check: it will stay there.',
       '20...Ng4': 'The knight jumps towards h2. More and more black pieces aim at the king.',
       '21...Qh4': 'Threatens mate on h2. White must weaken the castled position with g3.',
       '22...Rxc3': 'Leaves the queen hanging! The rook removes the knight that defended the e4 bishop.',
-      '23...Rd2': 'The other rook deflects the white queen. Both bishops now aim at the king together.',
     },
   },
   'bernstein-capablanca-1914': {

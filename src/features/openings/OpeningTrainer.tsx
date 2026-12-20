@@ -7,7 +7,7 @@ import { Chess } from 'chess.js'
 import Board from '../board/Board'
 import MiniBoard from '../board/MiniBoard'
 import { playUci, sanLineToUci, type Color } from '../../lib/chess'
-import { db, gradeCard, type RepertoireLine } from '../../lib/db'
+import { db, dueCards, gradeCard, type RepertoireLine } from '../../lib/db'
 import { openingXp } from '../../lib/xp'
 import { award } from '../gamification/store'
 import {
@@ -69,9 +69,10 @@ export default function OpeningTrainer({ onChooseRepertoire, onLesson }: { onCho
   const [book, setBook] = useState<Opening[]>([])
 
   async function reload() {
-    const now = Date.now()
     const all = await db.repertoire.orderBy('id').toArray()
     const cards = await db.cards.where('kind').equals('opening').toArray()
+    // MEJ-006: solo las que caben hoy en el tope de repasos; el resto sale otro día.
+    const dueIds = new Set((await dueCards('opening')).map((c) => c.id))
     setLines(
       all.map((l) => {
         const mine = cards.filter((c) => c.ref === l.id)
@@ -80,7 +81,7 @@ export default function OpeningTrainer({ onChooseRepertoire, onLesson }: { onCho
           ...l,
           total: userMoves,
           // Las jugadas nunca estudiadas no cuentan como repaso: se aprenden primero.
-          due: mine.filter((c) => c.due <= now).length,
+          due: mine.filter((c) => dueIds.has(c.id)).length,
           learned: mine.length > 0,
         }
       }),

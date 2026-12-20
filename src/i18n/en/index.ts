@@ -12,6 +12,7 @@ import convert from './convert.ts'
 import levelPath from './levelPath.ts'
 import vision from './vision.ts'
 import improve6 from './improve6.ts'
+import improve7 from './improve7.ts'
 
-const en: Record<string, string> = { ...app, ...review, ...gamification, ...plan, ...screens, ...analysis, ...look, ...play, ...variations, ...practices, ...convert, ...levelPath, ...vision, ...improve6 }
+const en: Record<string, string> = { ...app, ...review, ...gamification, ...plan, ...screens, ...analysis, ...look, ...play, ...variations, ...practices, ...convert, ...levelPath, ...vision, ...improve6, ...improve7 }
 export default en

@@ -1,3 +1,4 @@
+import { resumeOf, type Resume } from './resume'
 import { useEffect, useState } from 'react'
 import { db } from '../../lib/db'
 import { LESSONS } from '../../content/lessons'
@@ -278,6 +279,11 @@ function SearchResults({ query, done, onOpen }: { query: string; done: Set<strin
 /** Tarjeta héroe «Tu siguiente lección»: noche índigo con el brillo y el glifo del pilar. */
 function NextUp({ lesson, onOpen }: { lesson: (typeof LESSONS)[number]; onOpen: () => void }) {
   const look = PILLAR_LOOK[lesson.pillar] ?? PILLAR_LOOK.TAC
+  // MEJ-012: si ya la empezaste, «Continuar: paso 4 de 9».
+  const [resume, setResume] = useState<Resume | null>(null)
+  useEffect(() => {
+    void resumeOf(lesson.id).then(setResume, () => {})
+  }, [lesson.id])
   return (
     <button
       className="relative flex w-full items-center gap-4 overflow-hidden rounded-[var(--radius-lg)] bg-brand-field p-5 text-left text-white shadow-[var(--shadow-card)] transition-transform animate-rise active:scale-[0.99]"
@@ -289,7 +295,9 @@ function NextUp({ lesson, onOpen }: { lesson: (typeof LESSONS)[number]; onOpen: 
       </span>
       <Coach mood="explica" size={60} className="relative hidden min-[360px]:block" />
       <span className="relative min-w-0 flex-1">
-        <span className="eyebrow block !text-white/75">{t('Tu siguiente lección')}</span>
+        <span className="eyebrow block !text-white/75">
+          {resume ? t('Continuar: paso {step} de {total}', { step: resume.step, total: resume.total }) : t('Tu siguiente lección')}
+        </span>
         <span className="mt-0.5 block font-display text-2xl font-bold leading-tight">{lesson.title}</span>
         <span className="mt-2 flex flex-wrap items-center gap-2 text-sm font-semibold">
           <span className="rounded-full px-2.5 py-0.5 text-gray-900" style={{ background: look.color }}>

@@ -22,6 +22,9 @@ import { award } from '../gamification/store'
 import { failXp, XP } from '../../lib/xp'
 import { seedPuzzleRatingIfNew } from '../plan/level'
 import { t } from '../../i18n'
+import { coachLine } from '../../lib/coachLines'
+import { useHotkeys } from '../../ui/hotkeys'
+import { useConfirmMove } from '../../ui/movePrefs'
 
 type Status = 'loading' | 'play' | 'solved' | 'failed' | 'empty' | 'error' | 'pick'
 /** `history` (MEJ-001): los últimos puzzles; «Repetir» carga uno sin tocar el rating. */
@@ -257,7 +260,7 @@ export default function PuzzleTrainer({
     if (!run || status !== 'play') return
     const verdict = checkPuzzleMove(run.puzzle, run.ply, uci, run.fen)
     if (verdict === 'wrong') {
-      setMessage(t('No es la jugada. Inténtalo otra vez.'))
+      setMessage(coachLine('wrong'))
       setWrongMove({ fen: run.fen, wrong: uci, correct: run.puzzle.moves.slice(run.ply) })
       if (!failed) {
         setFailed(true)
@@ -280,12 +283,12 @@ export default function PuzzleTrainer({
             : t('Resuelto, pero con un error: irá a tu repaso.')
           : usedHint.current && mode === 'rated'
             ? t('Resuelto con pista: cuenta como fallo e irá a tu repaso.')
-            : t('¡Correcto!'),
+            : coachLine('correct'),
       )
       if (!failed) finish(true)
       return
     }
-    setMessage(t('¡Bien! Sigue…'))
+    setMessage(coachLine('goOn'))
     setWrongMove(null)
     setRun(afterUser)
     const reply = run.puzzle.moves[run.ply + 1]
@@ -313,6 +316,18 @@ export default function PuzzleTrainer({
 
   const expected = run && status === 'play' ? run.puzzle.moves[run.ply] : undefined
   const finished = status === 'solved' || status === 'failed'
+  const confirmMove = useConfirmMove()
+  function askHint() {
+    usedHint.current = true
+    setHint(true)
+    if (mode === 'rated') setHintCost(true)
+  }
+  // MEJ-008: P pista, S solución, Enter siguiente.
+  useHotkeys({
+    p: status === 'play' && !hint && askHint,
+    s: status === 'play' && showSolution,
+    enter: finished && (mode === 'history' ? () => changeMode('history') : next),
+  })
 
   const mood = !run || status === 'loading' ? 'piensa' : status === 'solved' ? (hintCost ? 'corrige' : 'acierto') : status === 'failed' ? 'corrige' : hint ? 'pista' : wrongMove ? 'corrige' : 'piensa'
   const tone = status === 'solved' && !hintCost ? 'ok' : failed || hintCost ? 'bad' : undefined
@@ -328,6 +343,7 @@ export default function PuzzleTrainer({
             lastMove={run.lastMove}
             highlights={hint && expected ? [expected.slice(0, 2)] : undefined}
             onMove={onMove}
+            confirm={confirmMove && mode === 'rated'}
           />
         ) : status === 'error' ? (
           <div className="flex aspect-square w-full items-center justify-center rounded-[var(--radius-card)] bg-gray-800">
@@ -436,16 +452,13 @@ export default function PuzzleTrainer({
               <button
                 className="btn"
                 disabled={hint}
-                onClick={() => {
-                  usedHint.current = true
-                  setHint(true)
-                  if (mode === 'rated') setHintCost(true)
-                }}
+                onClick={askHint}
+                aria-keyshortcuts="P"
               >
                 <Icon name="bulb" size={18} />
                 {t('Pista')}
               </button>
-              <button className="btn" onClick={showSolution}>
+              <button className="btn" onClick={showSolution} aria-keyshortcuts="S">
                 <Icon name="eye" size={18} />
                 {t('Ver solución')}
               </button>

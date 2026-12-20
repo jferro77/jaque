@@ -186,3 +186,42 @@ Decisiones:
 
 Pruebas: `npm test` (409), `npm run lint` y `npm run build` pasan. Vista previa a 375 px (Últimos, Repetir sin
 nuevo intento, enlace a la lección, tema más flojo, buscador, tanda completa con récord y XP) y a 1024 px.
+
+## I7 · MEJ-004, MEJ-006, MEJ-007, MEJ-008, MEJ-009, MEJ-011, MEJ-012 (2026-12-20)
+Archivos: `lib/share.ts` (+ test), `ui/ShareMenu.tsx`, `lib/reviewCap.ts` (+ test), `lib/db.ts` (`dueCards` con tope,
+contador en `gradeCard`, + test), `lib/daySummary.ts` (+ test), `features/plan/todayPlan.ts` (`summaryLine`),
+`ui/hotkeys.ts`, `ui/ShortcutsHelp.tsx`, `ui/movePrefs.ts`, `features/board/Board.tsx` (prop `confirm`),
+`lib/coachLines.ts` (+ test), `features/lessons/resume.ts`, `features/home/ContinueLesson.tsx`,
+`features/account/sections/StudySection.tsx`, `ui/Icon.tsx` (`share`, `copy`), `i18n/en/improve7.ts`; retoques en
+PuzzleTrainer, PuzzleSolver, MistakeTrainer, SafeMoveGame, BotGame, AnalysisPage, GameReviewView, LessonViewer,
+LessonList, GuessStep, OpeningTrainer y App.
+
+Decisiones:
+- MEJ-004: botón «Compartir» en Análisis (línea hasta la posición + su continuación) y en cada partida (PGN con
+  cabeceras y `[FEN]` si no empieza en la inicial). Menú de fichas: Copiar FEN, Copiar PGN y, si existe
+  `navigator.share`, Compartir. No se instala `@capacitor/share`: en Android el WebView cae a copiar.
+- MEJ-006: ajuste «Repasos máximos al día» (15/30/50/100/∞, por defecto 50) en Cuenta → Entrenamiento, en
+  `settings.reviewCap` (se sincroniza). `dueCards` devuelve solo las vencidas que caben hoy, las más antiguas
+  primero, contando puzzles, aperturas, errores y lecciones juntos; `gradeCard` suma al contador del día
+  (`settings.reviewsDone`) cuando repasa una tarjeta vencida. Lo que sobra sigue vencido y sale después. «Remata tu
+  ventaja» queda fuera del tope. Lo respetan el plan, los avisos, Puzzles → Repaso, Tus errores, Repaso de lecciones
+  y Aperturas.
+- MEJ-007: al terminar el plan, el subtítulo dice «Hoy: +14 de rating, 3 errores corregidos, 1 línea nueva» (solo lo
+  que haya, máx. 3) y las cifras van también en la tabla de la celebración.
+- MEJ-008: `?` abre la ayuda en cualquier pantalla (y botón en Ajustes, solo con ratón). Puzzles y Tus errores:
+  P / S / Enter; Análisis: ←/→, Inicio/Fin, F; Partidas: ←/→, Inicio/Fin; Jugar: P pista, U deshacer; lecciones:
+  Enter continuar; ¿Cuál no pierde?: A / B / Enter; confirmar jugada: Enter / Esc. No actúan escribiendo ni con un
+  diálogo abierto; Enter no actúa con el foco en un botón.
+- MEJ-009: casilla «Confirmar cada jugada» (por dispositivo, `jaque:confirm-move`). Puzzles con rating y partidas
+  (Jugar y Juega esta posición): el tablero enseña la jugada hecha con «Cancelar» / «Confirmar». Las jugadas
+  escritas no piden confirmación. Visión y A ciegas no usan tablero de jugadas, así que no aplica.
+- MEJ-011: 4–6 variantes para acierto, fallo, «sigue» y racha, al azar sin repetir la anterior (Puzzles, puzzle del
+  día/Retos, Tus errores, lecciones y racha de ¿Cuál no pierde?).
+- MEJ-012: tarjeta «Continuar: paso 4 de 9» con barra en Inicio (la última lección a medias) y el mismo texto en la
+  tarjeta «Tu siguiente lección» de Lecciones si ya está empezada.
+
+Pruebas: `npm test` (422), `npm run lint` y `npm run build` pasan. Vista previa en escritorio (Continuar → lección
+en el paso 4, ayuda `?`, ajustes, puzzle con confirmar/cancelar, P/S/Enter, frase variada, Compartir y F/Inicio en
+Análisis, resumen del plan) y a 375 px (resumen, Compartir en Análisis y en una partida con PGN válido, Jugar con
+confirmación y U, Inicio).
+

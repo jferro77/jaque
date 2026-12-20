@@ -1540,3 +1540,9 @@ Las mediciones de rendimiento de la app (`jaque:perf`) se quedan con las de la p
 - Puzzles: «Últimos» (50 intentos con «Repetir»), «Entrena tu tema más flojo» y temas con enlace a su lección.
   Buscador en Lecciones. «¿Cuál no pierde?» en Tus errores (tus errores + 315 posiciones de puzzles precalculadas,
   rachas). Detalle en `docs/jaque-improvement/IMPLEMENTATION_LOG.md`. Siguiente: I7.
+
+## Mejora continua · I7: mejoras pequeñas MEJ-004…012 (2026-12-20)
+- Compartir FEN/PGN (Análisis y partidas), tope de repasos al día (Cuenta → Entrenamiento), resumen al terminar el
+  plan, atajos de teclado con ayuda `?`, confirmar jugada (opción), frases del entrenador variadas y «Continuar: paso
+  X de Y» en Inicio. Detalle en `docs/jaque-improvement/IMPLEMENTATION_LOG.md`. Siguiente: A1 (auditoría de I1–I7).
+

@@ -29,15 +29,15 @@ Implementada · Verificada. **Solo el usuario cambia una propuesta a «Aprobada�
 | MEJ-001 | Historial de puzzles | Pequeña | Baja | Medio | Implementada | 2026-12-15 | I6 (2026-12-20) |
 | MEJ-002 | Entrenar mi tema más flojo | Pequeña | Baja | Medio | Implementada | 2026-12-15 | I6 (2026-12-20) |
 | MEJ-003 | «Juega esta posición» en lecciones y Análisis | Pequeña | Baja | Medio | Implementada | 2026-12-15 | I1 (2026-12-15) |
-| MEJ-004 | Copiar FEN/PGN y compartir | Pequeña | Baja | Medio | Aprobada | 2026-12-15 | |
+| MEJ-004 | Copiar FEN/PGN y compartir | Pequeña | Baja | Medio | Implementada | 2026-12-15 | I7 (2026-12-20) |
 | MEJ-005 | Tema del puzzle con enlace a su lección | Pequeña | Baja | Medio | Implementada | 2026-12-15 | I6 (2026-12-20) |
-| MEJ-006 | Tope de repasos por día | Pequeña | Baja | Medio | Aprobada | 2026-12-15 | |
-| MEJ-007 | Resumen al terminar el plan | Pequeña | Baja | Bajo-Medio | Aprobada | 2026-12-15 | |
-| MEJ-008 | Atajos de teclado documentados | Pequeña | Baja | Bajo | Aprobada | 2026-12-15 | |
-| MEJ-009 | Confirmar jugada (opción) | Pequeña | Baja | Bajo-Medio | Aprobada | 2026-12-15 | |
+| MEJ-006 | Tope de repasos por día | Pequeña | Baja | Medio | Implementada | 2026-12-15 | I7 (2026-12-20) |
+| MEJ-007 | Resumen al terminar el plan | Pequeña | Baja | Bajo-Medio | Implementada | 2026-12-15 | I7 (2026-12-20) |
+| MEJ-008 | Atajos de teclado documentados | Pequeña | Baja | Bajo | Implementada | 2026-12-15 | I7 (2026-12-20) |
+| MEJ-009 | Confirmar jugada (opción) | Pequeña | Baja | Bajo-Medio | Implementada | 2026-12-15 | I7 (2026-12-20) |
 | MEJ-010 | Buscar lección | Pequeña | Baja | Medio | Implementada | 2026-12-15 | I6 (2026-12-20) |
-| MEJ-011 | Mensajes del entrenador menos repetitivos | Pequeña | Baja | Bajo | Aprobada | 2026-12-15 | |
-| MEJ-012 | Retomar donde lo dejaste | Pequeña | Baja | Medio | Aprobada | 2026-12-15 | |
+| MEJ-011 | Mensajes del entrenador menos repetitivos | Pequeña | Baja | Bajo | Implementada | 2026-12-15 | I7 (2026-12-20) |
+| MEJ-012 | Retomar donde lo dejaste | Pequeña | Baja | Medio | Implementada | 2026-12-15 | I7 (2026-12-20) |
 
 ## Historial de decisiones
 - 2026-12-15 — Usuario: «el grupo A lo apruebo entero. Apruebo las mejoras pequeñas también» → NEW-001…005 y

@@ -12,6 +12,8 @@ import { failXp, XP } from '../../lib/xp'
 import { award } from '../gamification/store'
 import Notice from '../../ui/Notice'
 import { t } from '../../i18n'
+import { useHotkeys } from '../../ui/hotkeys'
+import { coachLine } from '../../lib/coachLines'
 
 type Status = 'loading' | 'play' | 'checking' | 'solved' | 'failed' | 'empty' | 'missing' | 'error'
 
@@ -113,7 +115,7 @@ export default function MistakeTrainer({
     setLastMove(uci)
     if (ok) {
       setStatus('solved')
-      setMsg(uci === p.best ? t('¡Correcto! Esa es la mejor jugada.') : t('¡Bien! Es tan buena como la del motor.'))
+      setMsg(uci === p.best ? `${coachLine('correct')} ${t('Esa es la mejor jugada.')}` : t('¡Bien! Es tan buena como la del motor.'))
       finish(true)
     } else {
       setStatus('failed')
@@ -128,6 +130,17 @@ export default function MistakeTrainer({
     setQueue(rest)
     start(rest[0])
   }
+  function giveUp() {
+    setStatus('failed')
+    setMsg(t('Esta era la solución:'))
+    finish(false, true)
+  }
+  // MEJ-008: P pista, S solución, Enter siguiente.
+  useHotkeys({
+    p: status === 'play' && !hint && (() => setHint(true)),
+    s: status === 'play' && giveUp,
+    enter: (status === 'solved' || status === 'failed') && next,
+  })
 
   if (status === 'missing')
     return (
@@ -187,15 +200,8 @@ export default function MistakeTrainer({
         <div className="flex flex-wrap gap-2">
           {status === 'play' && (
             <>
-              <button className="btn" onClick={() => setHint(true)}>{t('Pista')}</button>
-              <button
-                className="btn"
-                onClick={() => {
-                  setStatus('failed')
-                  setMsg(t('Esta era la solución:'))
-                  finish(false, true)
-                }}
-              >
+              <button className="btn" onClick={() => setHint(true)} aria-keyshortcuts="P">{t('Pista')}</button>
+              <button className="btn" onClick={giveUp} aria-keyshortcuts="S">
                 {t('Ver solución')}
               </button>
             </>

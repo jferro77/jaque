@@ -8,6 +8,7 @@ import { CoachText, Feedback } from '../visual'
 import { buzz } from '../../../lib/haptics'
 import Layout from './Layout'
 import { t } from '../../../i18n'
+import { coachLine } from '../../../lib/coachLines'
 
 const sideOf = (fen: string): Color => (fen.split(' ')[1] === 'w' ? 'white' : 'black')
 
@@ -105,7 +106,7 @@ export default function Guess({
       buzz()
       onResult(wrong === 0 && !hint)
       onDone()
-    } else setMsg({ ok: true, text: t('¡Bien! Sigue.') })
+    } else setMsg({ ok: true, text: coachLine('goOn') })
   }
 
   const expectedUci = !solved ? moveToUci(new Chess(fen).move(step.solution[ply])) : undefined

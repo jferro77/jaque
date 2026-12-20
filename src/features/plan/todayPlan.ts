@@ -26,6 +26,7 @@ import { celebrate } from '../../ui/celebrate'
 import { currentLevel, type LevelSource } from './level'
 import { findConversions, pendingSpots } from '../../lib/convert'
 import { t } from '../../i18n'
+import { daySummary, type DaySummary } from '../../lib/daySummary'
 
 export const available = new Set(LESSONS.map((l) => l.id))
 const lessonTitle = new Map(LESSONS.map((l) => [l.id, l.title]))
@@ -158,12 +159,38 @@ async function checkPlanDone(): Promise<void> {
   const today = dayKey()
   if ((await getSetting<string | null>(DONE_KEY, null)) === today) return
   await setSetting(DONE_KEY, today)
+  const start = new Date()
+  start.setHours(0, 0, 0, 0)
+  const [attempts, events, openingCards] = await Promise.all([
+    db.puzzleAttempts.toArray(),
+    db.xp.where('day').equals(today).toArray(),
+    db.cards.where('kind').equals('opening').toArray(),
+  ])
+  const sum = daySummary(attempts, events, openingCards, start.getTime())
+  const line = summaryLine(sum)
   celebrate({
     title: t('¡Plan de hoy terminado!'),
-    subtitle: t('Mañana, uno nuevo.'),
+    subtitle: line ? `${line}. ${t('Mañana, uno nuevo.')}` : t('Mañana, uno nuevo.'),
     icon: 'trophy',
-    details: [{ label: t('Tareas'), value: `${t('{done} de {total}', { done: today_.plan.tasks.filter((x) => x.kind !== 'analyze').length, total: today_.plan.tasks.filter((x) => x.kind !== 'analyze').length })} ✓` }],
+    details: [
+      { label: t('Tareas'), value: `${t('{done} de {total}', { done: today_.plan.tasks.filter((x) => x.kind !== 'analyze').length, total: today_.plan.tasks.filter((x) => x.kind !== 'analyze').length })} ✓` },
+      ...(sum.rating ? [{ label: t('Rating de puzzles'), value: sum.rating > 0 ? `+${sum.rating}` : String(sum.rating) }] : []),
+      ...(sum.mistakes ? [{ label: t('Errores corregidos'), value: String(sum.mistakes) }] : []),
+      ...(sum.lines ? [{ label: t('Líneas nuevas'), value: String(sum.lines) }] : []),
+    ],
   })
+}
+
+/** MEJ-007: «Hoy: +14 de rating, 3 errores corregidos, 1 línea nueva» (solo lo que haya). */
+export function summaryLine(s: DaySummary): string {
+  const parts = [
+    s.rating ? t('{n} de rating', { n: s.rating > 0 ? `+${s.rating}` : s.rating }) : '',
+    s.mistakes ? (s.mistakes === 1 ? t('1 error corregido') : t('{n} errores corregidos', { n: s.mistakes })) : '',
+    s.lines ? (s.lines === 1 ? t('1 línea nueva') : t('{n} líneas nuevas', { n: s.lines })) : '',
+    s.lessons ? (s.lessons === 1 ? t('1 lección') : t('{n} lecciones', { n: s.lessons })) : '',
+    !s.rating && s.puzzles ? (s.puzzles === 1 ? t('1 puzzle') : t('{n} puzzles', { n: s.puzzles })) : '',
+  ].filter(Boolean)
+  return parts.length ? t('Hoy: {list}', { list: parts.slice(0, 3).join(', ') }) : ''
 }
 
 const SOURCE_WHY: Record<LevelSource, string> = {

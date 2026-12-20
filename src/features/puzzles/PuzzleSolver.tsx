@@ -7,6 +7,7 @@ import { localSan } from '../../lib/openings'
 import { checkPuzzleMove, puzzleStart, type Puzzle } from '../../lib/puzzles'
 import type { WrongMove } from '../engine/WhyWrong'
 import { t } from '../../i18n'
+import { coachLine } from '../../lib/coachLines'
 
 /**
  * Resuelve un único puzzle de Lichess y avisa del resultado (sin rating ni repaso: lo decide el padre).
@@ -44,6 +45,7 @@ function Solver({
   const [announce, setAnnounce] = useState('')
   /** B-06: «¡Bien, sigue!» visible (no solo para el lector de pantalla) en puzzles de varias jugadas. */
   const [goOn, setGoOn] = useState(0)
+  const [goOnText, setGoOnText] = useState('')
   const done = useRef(false)
   const onReadyRef = useRef(onReady)
   useEffect(() => {
@@ -88,6 +90,7 @@ function Solver({
       return
     }
     setAnnounce('Bien, sigue.')
+    setGoOnText(coachLine('goOn'))
     setGoOn((n) => n + 1)
     const reply = puzzle.moves[ply + 1]
     window.setTimeout(() => {
@@ -114,7 +117,7 @@ function Solver({
           data-testid="puzzle-go-on"
         >
           <Icon name="check" size={18} className="-mt-0.5 mr-1 inline" />
-          {t('¡Bien, sigue!')}
+          {goOnText}
         </span>
       )}
       <Board

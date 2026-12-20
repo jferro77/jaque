@@ -23,6 +23,8 @@ import ErrorBoundary from './ui/ErrorBoundary'
 import { focusables, trapFocus } from './ui/focus'
 import AnalyzedToast from './features/review/AnalyzedToast'
 import UpdateToast from './ui/UpdateToast'
+import ShortcutsHelp from './ui/ShortcutsHelp'
+import ContinueLesson from './features/home/ContinueLesson'
 import { historyStep, isOnboarded } from './features/onboarding/state'
 import { t } from './i18n'
 
@@ -383,6 +385,7 @@ export default function App() {
             {/* M-13: el plan de hoy va primero (en móvil, sin tener que bajar); el nivel, al lado o al final. */}
             <div className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start">
               <div className="min-w-0 space-y-5">
+                <ContinueLesson onOpen={openLesson} />
                 <DailyPlan
                   onLevelChange={() => setLevelVersion((v) => v + 1)}
                   nav={{
@@ -588,6 +591,7 @@ export default function App() {
       <SuccessDialog onNavigate={(v) => go(v)} />
       <UpdateToast />
       <AnalyzedToast onOpen={(gameId) => go(gameId ? { name: 'review', gameId } : { name: 'review' })} />
+      <ShortcutsHelp />
     </div>
   )
 }

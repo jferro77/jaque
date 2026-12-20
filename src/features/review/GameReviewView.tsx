@@ -17,9 +17,11 @@ import EvalGraph from './EvalGraph'
 import MoveBadge from './MoveBadge'
 import { REVIEWS_EVENT, runAnalysis, useQueue } from './analysisQueue'
 import { buzz } from '../../lib/haptics'
-import { navArrow } from '../../lib/keys'
+import { isEditableTarget, navArrow } from '../../lib/keys'
 import type { MoveClass } from '../../lib/review'
 import { t } from '../../i18n'
+import ShareMenu from '../../ui/ShareMenu'
+import { pgnDate, toPgn } from '../../lib/share'
 import { useVariations } from './useVariations'
 import VariationCard from './VariationCard'
 import { moveLabel, variationArrows } from './variationLook'
@@ -105,6 +107,11 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
     const onKey = (e: KeyboardEvent) => {
       const d = navArrow(e)
       if (d) stepRef.current(d)
+      // MEJ-008: Inicio y Fin de la partida.
+      else if (!e.ctrlKey && !e.altKey && !e.metaKey && !isEditableTarget(e.target) && (e.key === 'Home' || e.key === 'End')) {
+        e.preventDefault()
+        stepRef.current(e.key === 'Home' ? -Infinity : Infinity)
+      }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
@@ -145,6 +152,7 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
     }
   }
   const step = (d: number) => {
+    if (!Number.isFinite(d)) return go(d < 0 ? -1 : total - 1)
     if (!vNode) return go(ply + d)
     if (d < 0) goNode(vNode.parent!)
     else if (vNode.children[0]) goNode(vNode.children[0])
@@ -186,6 +194,19 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
             {t('Estudiar a {name}', { name: rival })}
           </button>
         )}
+        <ShareMenu
+          fen={vNode ? vNode.fen : fen}
+          title={`${game.white} – ${game.black}`}
+          pgn={() =>
+            toPgn(fens[0], game.moves, {
+              white: game.white,
+              black: game.black,
+              result: game.result,
+              date: pgnDate(game.playedAt),
+              site: game.source === 'lichess' ? 'lichess.org' : game.source === 'chesscom' ? 'chess.com' : 'Jaque',
+            })
+          }
+        />
         <span className="min-w-0 text-sm text-gray-400">
           <b className={RESULT[outcomeOf(game)].text}>{RESULT[outcomeOf(game)].label}</b> · {speedName(game.speed)} ·{' '}
           {new Date(game.playedAt).toLocaleDateString('es', { day: 'numeric', month: 'short', year: 'numeric' })}

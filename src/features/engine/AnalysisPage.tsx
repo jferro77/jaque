@@ -9,8 +9,11 @@ import { navArrow } from '../../lib/keys'
 import { localSan } from '../../lib/openings'
 import { winProb, type Score } from '../../lib/review'
 import { t } from '../../i18n'
+import { useHotkeys } from '../../ui/hotkeys'
 import { GlyphTile } from '../../ui/kit'
-import { addMove, branchesAt, continuation, fromLine, newTree, type VariationTree } from '../../lib/variationTree'
+import { addMove, branchesAt, continuation, fromLine, newTree, pathTo, type VariationTree } from '../../lib/variationTree'
+import ShareMenu from '../../ui/ShareMenu'
+import { pgnDate, toPgn } from '../../lib/share'
 
 const START = new Chess().fen()
 
@@ -76,6 +79,9 @@ export default function AnalysisPage({ onPlay }: { onPlay?: (fen: string, color:
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [tree])
+
+  // MEJ-008: Inicio/Fin, F girar (las flechas, arriba).
+  useHotkeys({ home: () => setAt(tree.root), end: () => setAt(continuation(tree, at).at(-1) ?? at), f: () => setFlip((f) => !f) })
 
   function onMove(uci: string) {
     if (!playUci(new Chess(cur.fen), uci)) return
@@ -166,6 +172,12 @@ export default function AnalysisPage({ onPlay }: { onPlay?: (fen: string, color:
             <button className="btn" aria-pressed={engineOn} onClick={() => setEngineOn(!engineOn)}>
               {engineOn ? t('Apagar motor') : t('Encender motor')}
             </button>
+            <ShareMenu
+              fen={cur.fen}
+              title={t('Análisis')}
+              // La línea hasta la posición actual y lo que sigue en ella.
+              pgn={() => toPgn(tree.nodes[tree.root].fen, [...pathTo(tree, at), ...continuation(tree, at)].map((id) => tree.nodes[id].uci), { event: t('Análisis'), date: pgnDate(Date.now()) })}
+            />
             {onPlay && !gameStatus(cur.fen).over && (
               <button className="btn btn-primary" onClick={() => onPlay(cur.fen, turnColor(new Chess(cur.fen)))}>
                 <Icon name="play" size={18} /> {t('Juega esta posición')}

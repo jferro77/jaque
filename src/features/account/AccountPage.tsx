@@ -1,5 +1,6 @@
 import SessionSection from './sections/SessionSection'
 import AppearanceSection from './sections/AppearanceSection'
+import StudySection from './sections/StudySection'
 import LinksSection from './sections/LinksSection'
 import DataSection from './sections/DataSection'
 import AboutSection from './sections/AboutSection'
@@ -15,6 +16,7 @@ export default function AccountPage({ onPrivacy }: { onPrivacy: () => void }) {
         <h1 className="page-title">{t('Cuenta y ajustes')}</h1>
       </div>
       <SessionSection onPrivacy={onPrivacy} />
+      <StudySection />
       <AppearanceSection />
       <LinksSection />
       <DataSection />

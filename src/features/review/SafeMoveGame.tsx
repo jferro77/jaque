@@ -16,6 +16,8 @@ import { buildRounds, nextStreak, optionsOf, roundsFromMistakes, roundsFromPuzzl
 import { award } from '../gamification/store'
 import { pillarSoft as soft } from '../lessons/look'
 import { t } from '../../i18n'
+import { coachLine } from '../../lib/coachLines'
+import { useHotkeys } from '../../ui/hotkeys'
 
 const SIZE = 10
 const BEST_KEY = 'safe:best'
@@ -58,6 +60,8 @@ export default function SafeMoveGame({ onOpenGame }: { onOpenGame: (gameId: stri
   const [streak, setStreak] = useState({ streak: 0, best: 0 })
   const [record, setRecord] = useState(0)
   const [results, setResults] = useState<boolean[]>([])
+  /** MEJ-011: la racha se celebra con frases distintas. */
+  const [streakLine, setStreakLine] = useState('')
   const [batch, setBatch] = useState(0)
   const [, setTick] = useState(0)
 
@@ -87,6 +91,7 @@ export default function SafeMoveGame({ onOpenGame }: { onOpenGame: (gameId: stri
       setResults((r) => [...r, ok])
       const s = nextStreak(streak, ok)
       setStreak({ streak: s.streak, best: s.best })
+      if (ok && s.streak >= 3) setStreakLine(coachLine('streak', { n: s.streak }))
       if (s.xp) void award('mistake', s.xp, `safe:${s.streak}`)
       if (s.best > record) {
         setRecord(s.best)
@@ -122,6 +127,11 @@ export default function SafeMoveGame({ onOpenGame }: { onOpenGame: (gameId: stri
     setStreak({ streak: 0, best: 0 })
     setBatch((b) => b + 1)
   }
+
+  // MEJ-008: A / B eligen, Enter pasa a la siguiente.
+  const ab = round ? optionsOf(round) : []
+
+  useHotkeys({ a: !!round && !picked && (() => choose(ab[0])), b: !!round && !picked && (() => choose(ab[1])), enter: !!picked && next })
 
   if (error)
     return (
@@ -239,7 +249,7 @@ export default function SafeMoveGame({ onOpenGame }: { onOpenGame: (gameId: stri
                 {t('¿Cuál no pierde?')}
               </span>
             ) : ok ? (
-              t('¡Esa no pierde!')
+              streak.streak >= 3 ? streakLine : t('¡Esa no pierde!')
             ) : (
               t('¡Esa pierde!')
             )

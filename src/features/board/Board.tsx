@@ -6,6 +6,8 @@ import type { DrawShape } from 'chessground/draw'
 import type { Key } from 'chessground/types'
 import { describeBoard, isPromotion, legalDests, parseMoveInput, sanOf, spokenMove, turnColor, type Color } from '../../lib/chess'
 import { moveSound } from '../../ui/sound'
+import Icon from '../../ui/Icon'
+import { useHotkeys } from '../../ui/hotkeys'
 import { t } from '../../i18n'
 
 export interface BoardProps {
@@ -28,6 +30,19 @@ export interface BoardProps {
   badge?: { square: string; node: React.ReactNode }
   /** Texto para lectores de pantalla (p. ej. «Correcto», «Incorrecto»); se anuncia cuando cambia. */
   announce?: string
+  /** MEJ-009: la jugada hecha en el tablero espera a «Confirmar» (Enter) o «Cancelar» (Esc) antes de enviarse. */
+  confirm?: boolean
+}
+
+/** Posición tras una jugada UCI, o null si no es legal. */
+function fenAfter(fen: string, uci: string): string | null {
+  try {
+    const c = new Chess(fen)
+    c.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] })
+    return c.fen()
+  } catch {
+    return null
+  }
 }
 
 const PROMO = [
@@ -47,13 +62,23 @@ export default function Board(props: BoardProps) {
   const ownMove = useRef<string | null>(null)
   const [live, setLive] = useState('')
   const [lastSan, setLastSan] = useState<{ uci: string; san: string } | null>(null)
-  const userMove = (uci: string) => {
+  const send = (uci: string) => {
     ownMove.current = uci
     onMoveRef.current?.(uci)
   }
+  /** Jugada a la espera de confirmar, en la posición en que se hizo (si la posición cambia, se olvida). */
+  const [pending, setPending] = useState<{ fen: string; uci: string } | null>(null)
+  const confirmRef = useRef(props.confirm)
+  const userMove = (uci: string) => {
+    if (confirmRef.current) setPending({ fen: fenRef.current, uci })
+    else send(uci)
+  }
 
+  const fenRef = useRef(props.fen)
   useEffect(() => {
     onMoveRef.current = props.onMove
+    confirmRef.current = props.confirm
+    fenRef.current = props.fen
   })
 
   useEffect(() => {
@@ -67,7 +92,19 @@ export default function Board(props: BoardProps) {
     return () => api.current?.destroy()
   }, [])
 
-  const { fen, orientation = 'white', movable = 'none', lastMove, arrows, highlights, redArrows, blueArrows, brushArrows } = props
+  const { fen: propFen, orientation = 'white', movable: propMovable = 'none', lastMove: propLast, arrows, highlights, redArrows, blueArrows, brushArrows } = props
+  const waiting = pending && pending.fen === propFen ? pending : null
+  const after = waiting ? fenAfter(propFen, waiting.uci) : null
+  // Con una jugada por confirmar, el tablero la enseña hecha y no deja mover más.
+  const fen = after ?? propFen
+  const movable = after ? 'none' : propMovable
+  const lastMove = after ? waiting!.uci : propLast
+  const decide = (ok: boolean) => {
+    if (!waiting) return
+    setPending(null)
+    if (ok) send(waiting.uci)
+  }
+  useHotkeys({ enter: !!waiting && (() => decide(true)), escape: !!waiting && (() => decide(false)) })
   // Se re-sincroniza en cada render: si el padre rechaza una jugada, la pieza vuelve atrás.
   useEffect(() => {
     const chess = new Chess(fen)
@@ -103,23 +140,23 @@ export default function Board(props: BoardProps) {
   })
 
   // Suena cada jugada nueva (no al abrir la posición) y se anuncia la del rival.
-  const previous = useRef(fen)
+  const previous = useRef(propFen)
   useEffect(() => {
     const before = previous.current
-    previous.current = fen
+    previous.current = propFen
     const pieces = (f: string) => f.split(' ')[0].replace(/[^a-z]/gi, '').length
-    if (before === fen || !lastMove) return
-    moveSound(pieces(fen) < pieces(before))
-    const san = sanOf(before, lastMove)
-    if (san) setLastSan({ uci: lastMove, san })
-    const mine = ownMove.current === lastMove
+    if (before === propFen || !propLast) return
+    moveSound(pieces(propFen) < pieces(before))
+    const san = sanOf(before, propLast)
+    if (san) setLastSan({ uci: propLast, san })
+    const mine = ownMove.current === propLast
     ownMove.current = null
-    const chess = new Chess(fen)
+    const chess = new Chess(propFen)
     const parts: string[] = []
     if (san && !mine) parts.push(`${chess.turn() === 'w' ? t('Negras') : t('Blancas')}: ${spokenMove(san)}.`)
     else if (chess.isCheckmate()) parts.push(t('Jaque mate.'))
     if (parts.length) setLive((l) => parts.join(' ') + (l.endsWith('\u00a0') ? '' : '\u00a0'))
-  }, [fen, lastMove])
+  }, [propFen, propLast])
 
 
   const color = fen.split(' ')[1] === 'w' ? 'w' : 'b'
@@ -158,7 +195,18 @@ export default function Board(props: BoardProps) {
       <p className="sr-only" aria-live="polite" aria-atomic="true">
         {props.announce ? `${props.announce} ${live}` : live}
       </p>
-      {movable !== 'none' && props.onMove && <MoveInput fen={fen} myTurn={canMove} onMove={userMove} />}
+      {waiting ? (
+        <div className="mt-2 grid grid-cols-2 gap-2 animate-pop" role="group" aria-label={t('¿Confirmas la jugada?')}>
+          <button className="btn min-h-12 rounded-full text-base" onClick={() => decide(false)}>
+            <Icon name="close" size={20} /> {t('Cancelar')}
+          </button>
+          <button className="btn btn-primary min-h-12 rounded-full text-base" onClick={() => decide(true)}>
+            <Icon name="check" size={20} /> {t('Confirmar')}
+          </button>
+        </div>
+      ) : (
+        movable !== 'none' && props.onMove && <MoveInput fen={fen} myTurn={canMove} onMove={send} />
+      )}
     </div>
   )
 }

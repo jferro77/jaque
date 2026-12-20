@@ -12,6 +12,7 @@ import type { SquareStat } from './vision'
 
 export type { ImportedGame, MistakePuzzle, RunRecord, XpEvent }
 import { newSrsCard, Rating, reviewCard, type Grade, type SrsCard } from './srs'
+import { allowedDue, bumpDone, CAPPED_KINDS, DEFAULT_REVIEW_CAP, doneToday, localDay, REVIEW_CAP_KEY, REVIEWS_DONE_KEY, type ReviewsDone } from './reviewCap'
 
 /** Progreso local (IndexedDB). Se sincroniza con Supabase mediante `sync.ts` cuando hay cuenta. */
 
@@ -211,11 +212,21 @@ export async function seenPuzzleIds(d: JaqueDB = db): Promise<Set<string>> {
   return new Set(keys as string[])
 }
 
+/**
+ * Tarjetas vencidas de un tipo que tocan hoy: respeta el tope de repasos por día (MEJ-006). Las que pasan del tope
+ * siguen vencidas y salen otro día.
+ */
 export async function dueCards(kind: SrsCard['kind'], now = new Date(), d: JaqueDB = db) {
-  return d.cards.where('due').belowOrEqual(now.getTime()).filter((c) => c.kind === kind).toArray()
+  const [due, cap, done] = await Promise.all([
+    d.cards.where('due').belowOrEqual(now.getTime()).toArray(),
+    getSetting<number>(REVIEW_CAP_KEY, DEFAULT_REVIEW_CAP, d),
+    getSetting<ReviewsDone | null>(REVIEWS_DONE_KEY, null, d),
+  ])
+  const ok = allowedDue(due, cap, doneToday(done, localDay(now)))
+  return due.filter((c) => c.kind === kind && ok.has(c.id))
 }
 
-/** Aplica una nota FSRS a una tarjeta (creándola si no existe). */
+/** Aplica una nota FSRS a una tarjeta (creándola si no existe). Un repaso de una tarjeta vencida suma al tope. */
 export async function gradeCard(
   kind: SrsCard['kind'],
   id: string,
@@ -224,9 +235,14 @@ export async function gradeCard(
   d: JaqueDB = db,
   now = new Date(),
 ) {
-  const card = (await d.cards.get(id)) ?? newSrsCard(kind, id, ref, now)
+  const old = await d.cards.get(id)
+  const card = old ?? newSrsCard(kind, id, ref, now)
   const next = reviewCard(card, grade, now)
   await d.cards.put(next)
+  if (old && old.due <= now.getTime() && CAPPED_KINDS.has(kind)) {
+    const day = localDay(now)
+    await setSetting(REVIEWS_DONE_KEY, bumpDone(await getSetting<ReviewsDone | null>(REVIEWS_DONE_KEY, null, d), day), d, now.getTime())
+  }
   return next
 }
 

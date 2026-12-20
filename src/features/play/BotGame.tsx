@@ -1,3 +1,5 @@
+import { useConfirmMove } from '../../ui/movePrefs'
+import { useHotkeys } from '../../ui/hotkeys'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Chess } from 'chess.js'
 import Board from '../board/Board'
@@ -219,6 +221,9 @@ export default function BotGame({ startFen, color, bot, aids, initialMoves, init
   const thinking = !result && sideOf(pos) !== color
   const myTurn = !result && sideOf(pos) === color
   const canUndo = aids.undo && !result && plies.some((_, i) => i > 0 && sideOf(plies[i - 1].fen) === color)
+  const confirmMove = useConfirmMove()
+  // MEJ-008: P pista, U deshacer.
+  useHotkeys({ p: aids.hint && myTurn && !hintBusy && !warning && (() => void askHint()), u: canUndo && !warning && undo })
   const last = plies[plies.length - 1].uci
 
   const mood = !result ? undefined : result.outcome === 'win' ? 'celebra' : result.outcome === 'loss' ? 'corrige' : 'explica'
@@ -256,6 +261,7 @@ export default function BotGame({ startFen, color, bot, aids, initialMoves, init
           movable={myTurn && !warning ? color : 'none'}
           lastMove={last}
           onMove={onMove}
+          confirm={confirmMove}
           highlights={[...(hint ? [hint] : []), ...(warning?.square ? [warning.square] : [])]}
         />
         <PlayerBar icon="account" color="var(--color-brand)" name={t('Tú')} sub={practice ? t('Práctica') : ''} active={myTurn} activeText={t('Tu turno')} />

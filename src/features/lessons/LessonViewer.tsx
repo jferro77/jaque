@@ -17,6 +17,7 @@ import { PILLAR_NAMES } from './look'
 import type { PlanTask } from '../../lib/plan'
 import { nextPlanTask } from '../plan/todayPlan'
 import { t } from '../../i18n'
+import { useHotkeys } from '../../ui/hotkeys'
 
 interface ViewerProps {
   onExit: () => void
@@ -137,6 +138,8 @@ function LessonPlayer({ lesson, onExit, onPractice, onTask, onPlay }: ViewerProp
     })
   }, [i, finished, lesson, earned])
 
+  // MEJ-008: Enter = Continuar.
+  useHotkeys({ enter: stepDone && !finished && (() => (queue ? setQi(qi + 1) : setI(i + 1), setStepDone(false))) })
   if (!lesson) return <p>{t('Lección no encontrada.')}</p>
   const step = lesson.steps[cur]
   const pos = queue ? qi : i

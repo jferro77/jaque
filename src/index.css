@@ -1136,3 +1136,295 @@ cg-board square.current-premove {
 [data-theme='cuaderno'] .g-combo-hot {
   background: #c74b7b;
 }
+
+/* ——— Camino de lecciones (Diversión F4): nodos, rastro, burbuja «Empezar» y cabecera de unidad ——— */
+.g-path {
+  position: relative;
+  margin-inline: auto;
+  width: 100%;
+  max-width: 340px;
+}
+.g-trail {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.g-node {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.g-node {
+  --node-ink: #fff;
+}
+.g-node-body {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  transition: transform 150ms var(--ease-juice);
+}
+.g-node:active .g-node-body {
+  transform: scale(0.92);
+}
+.g-node.is-current .g-node-body {
+  width: 74px;
+  height: 74px;
+}
+.g-node.is-boss .g-node-body {
+  width: 82px;
+  height: 82px;
+}
+.g-node.is-chest .g-node-body {
+  width: 64px;
+  height: 64px;
+}
+.g-node-stars {
+  position: absolute;
+  bottom: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.g-node-stars .g-stars {
+  gap: 0;
+}
+.g-node-tag {
+  position: absolute;
+  top: 50%;
+  white-space: nowrap;
+  transform: translateY(-50%);
+  padding: 3px 8px;
+  font: 800 12px var(--font-display);
+  pointer-events: none;
+}
+.g-node-start {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: 6px 12px;
+  font: 800 13px var(--font-display);
+  pointer-events: none;
+}
+.g-node-start::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  width: 12px;
+  height: 12px;
+  transform: translateX(-50%) rotate(45deg);
+  background: inherit;
+}
+.g-pop {
+  position: absolute;
+  z-index: 20;
+  left: 50%;
+  width: min(300px, calc(100vw - 32px));
+  transform: translateX(-50%);
+}
+.g-unit-head {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Arcade: hexágonos de neón */
+[data-theme='arcade'] .g-trail path {
+  stroke: #a77bff;
+  stroke-width: 2;
+  fill: none;
+  filter: drop-shadow(0 0 6px #a77bff);
+}
+[data-theme='arcade'] .g-trail path.is-lit {
+  stroke: var(--c, #ff3d9a);
+  stroke-width: 3;
+  filter: drop-shadow(0 0 8px var(--c, #ff3d9a));
+}
+[data-theme='arcade'] .g-node-body {
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  background: var(--c);
+  height: 66px;
+}
+[data-theme='arcade'] .g-node {
+  --node-ink: color-mix(in oklab, var(--c) 65%, #fff);
+  filter: drop-shadow(0 0 10px var(--c));
+}
+[data-theme='arcade'] .g-node-face {
+  position: absolute;
+  inset: 3px;
+  display: grid;
+  place-items: center;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  background: linear-gradient(160deg, #1b1733, #0b0a16);
+}
+[data-theme='arcade'] .g-node.is-done .g-node-face {
+  background: linear-gradient(160deg, color-mix(in oklab, var(--c) 40%, #1b1733), #0b0a16);
+}
+[data-theme='arcade'] .g-node.is-todo {
+  filter: none;
+}
+[data-theme='arcade'] .g-node.is-todo .g-node-body {
+  background: #2f2a52;
+}
+[data-theme='arcade'] .g-node.is-current .g-node-body {
+  height: 82px;
+}
+[data-theme='arcade'] .g-node.is-current {
+  animation: g-node-glow 1.2s ease-in-out infinite;
+}
+[data-theme='arcade'] .g-node.is-boss .g-node-body {
+  height: 92px;
+}
+[data-theme='arcade'] .g-node.is-cracked {
+  animation: g-node-flicker 2.4s steps(1) infinite;
+}
+[data-theme='arcade'] .g-node-start {
+  background: #c6f432;
+  color: #0b0a14;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  animation: g-start-blink 1.2s steps(2) infinite;
+}
+[data-theme='arcade'] .g-node-tag {
+  color: var(--c);
+  border: 1px solid color-mix(in oklab, var(--c) 45%, transparent);
+  border-radius: 6px;
+  background: #0b0a16;
+}
+[data-theme='arcade'] .g-unit-head {
+  border: 1px solid color-mix(in oklab, var(--c) 55%, transparent);
+  box-shadow: 0 0 18px color-mix(in oklab, var(--c) 30%, transparent), inset 0 0 24px color-mix(in oklab, var(--c) 12%, transparent);
+}
+[data-theme='arcade'] .g-unit-head .g-unit-kicker {
+  color: var(--c);
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* Cuaderno: pegatinas de tinta sobre papel */
+[data-theme='cuaderno'] .g-trail path {
+  stroke: #3b2a1f;
+  stroke-width: 3;
+  stroke-dasharray: 9 8;
+  stroke-linecap: round;
+  fill: none;
+}
+[data-theme='cuaderno'] .g-trail path.is-lit {
+  stroke: var(--c, #c4481e);
+  stroke-dasharray: none;
+  stroke-width: 4;
+}
+[data-theme='cuaderno'] .g-node-body {
+  border-radius: 50%;
+  background: var(--c);
+  border: 3px solid #3b2a1f;
+  box-shadow: 3px 4px 0 #3b2a1f, inset 0 -5px 0 #0002, inset 0 4px 0 #fff5;
+}
+[data-theme='cuaderno'] .g-node-face {
+  display: grid;
+  place-items: center;
+}
+[data-theme='cuaderno'] .g-node.is-todo .g-node-body {
+  background: #e7d6b6;
+  border-style: dashed;
+  box-shadow: none;
+}
+[data-theme='cuaderno'] .g-node.is-current .g-node-body {
+  animation: g-node-sway 2.6s ease-in-out infinite;
+}
+[data-theme='cuaderno'] .g-node.is-boss .g-node-body {
+  border-radius: 22px;
+}
+[data-theme='cuaderno'] .g-node.is-chest .g-node-body {
+  border-radius: 18px;
+}
+[data-theme='cuaderno'] .g-node.is-cracked .g-node-body::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cpath d='M8 10l14 14-4 8 12 6-2 14' stroke='%233b2a1f' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/cover;
+}
+[data-theme='cuaderno'] .g-node-start {
+  background: #fffaf0;
+  color: #3b2a1f;
+  border: 2.5px solid #3b2a1f;
+  border-radius: 10px;
+  transform: translateX(-50%) rotate(-3deg);
+}
+[data-theme='cuaderno'] .g-node-start::after {
+  border-right: 2.5px solid #3b2a1f;
+  border-bottom: 2.5px solid #3b2a1f;
+}
+[data-theme='cuaderno'] .g-node-tag {
+  color: #3b2a1f;
+  background: #fffaf0;
+  border: 2px solid #3b2a1f;
+  border-radius: 8px;
+  transform: translateY(-50%) rotate(-2deg);
+}
+[data-theme='cuaderno'] .g-unit-head {
+  border-left: 12px solid var(--c);
+  transform: rotate(-0.6deg);
+}
+[data-theme='cuaderno'] .g-unit-head .g-unit-kicker {
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+@keyframes g-start-blink {
+  50% {
+    opacity: 0.55;
+  }
+}
+@keyframes g-node-glow {
+  50% {
+    filter: drop-shadow(0 0 22px var(--c));
+  }
+}
+@keyframes g-node-flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  8% {
+    opacity: 0.45;
+  }
+  12% {
+    opacity: 1;
+  }
+  60% {
+    opacity: 0.7;
+  }
+}
+@keyframes g-node-sway {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg) translateY(-3px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .g-node,
+  .g-node-body,
+  .g-node-start {
+    animation: none !important;
+  }
+}

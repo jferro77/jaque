@@ -14,6 +14,9 @@ export type XpSource =
   | 'vision'
   | 'blind'
   | 'masters'
+  /** Diversión F4: cofre y jefe de unidad del camino de lecciones. */
+  | 'chest'
+  | 'boss'
 
 /** Evento de XP: registro de solo añadir (se sincroniza sin conflictos entre dispositivos). */
 export interface XpEvent {

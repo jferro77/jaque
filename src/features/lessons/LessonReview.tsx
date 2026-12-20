@@ -21,8 +21,11 @@ interface Item {
 }
 
 /** Ejercicios de lección que tocan hoy (FSRS), los más atrasados primero. */
-async function loadDue(): Promise<Item[]> {
-  const cards = (await dueCards('lesson')).sort((a, b) => a.due - b.due).slice(0, LESSON_REVIEW_MAX)
+async function loadDue(only?: string): Promise<Item[]> {
+  const cards = (await dueCards('lesson'))
+    .filter((c) => !only || c.ref === only)
+    .sort((a, b) => a.due - b.due)
+    .slice(0, LESSON_REVIEW_MAX)
   const out: Item[] = []
   const cache = new Map<string, Lesson | null>()
   for (const c of cards) {
@@ -40,7 +43,7 @@ async function loadDue(): Promise<Item[]> {
  * Repaso de lecciones (M-05): los ejercicios de tablero de lecciones ya hechas vuelven con repetición espaciada,
  * fuera de su lección. Fallo → vuelve pronto; a la primera → se espacia.
  */
-export default function LessonReview({ onExit, onLesson }: { onExit: () => void; onLesson: (id: string) => void }) {
+export default function LessonReview({ onExit, onLesson, only }: { onExit: () => void; onLesson: (id: string) => void; /** Solo esta lección (reparar una lección agrietada del mapa). */ only?: string }) {
   const [items, setItems] = useState<Item[] | null>(null)
   const [error, setError] = useState(false)
   const [k, setK] = useState(0)
@@ -48,8 +51,8 @@ export default function LessonReview({ onExit, onLesson }: { onExit: () => void;
   const [ok, setOk] = useState(0)
 
   useEffect(() => {
-    loadDue().then(setItems, () => setError(true))
-  }, [])
+    loadDue(only).then(setItems, () => setError(true))
+  }, [only])
 
   if (error)
     return <Notice title={t('No se pudo cargar el repaso')} actions={[{ label: t('Volver'), primary: true, onClick: onExit }]}>{t('Comprueba la conexión e inténtalo de nuevo.')}</Notice>

@@ -1703,6 +1703,52 @@ Pendiente:
 - Probar sonido y vibración en un Android real (Fase 9).
 - Siguiente: Fase 4 (mapa de lecciones), usando el kit y la skill.
 
+## Diversión y motivación — Fase 4: mapa de lecciones (camino) ✅ (2026-12-20)
+Hecho:
+- **Lógica pura** `src/lib/lessonPath.ts` (+ 16 tests): unidades por nivel (un pilar, ≤ 6 lecciones; 9 → 5 + 4) en
+  orden alterno (parte 1 de cada pilar y luego las segundas), cofre tras la mitad de cada unidad y jefe al final;
+  estrellas de lección (3 = todo a la primera, 2 desde el 60 %, si no 1; sin ejercicios 3) y de jefe (0 por debajo de
+  la mitad, 1, 2 desde el 80 %, 3); estado de los nodos (`done | current | todo`, un solo `current` por nivel), unidad
+  dominada (todas hechas + jefe + sin grietas), lecciones agrietadas (tarjeta FSRS vencida y sin practicar en 12 h),
+  rating, temas y ronda final del jefe. Nivel 1: 8 unidades de 3–6 lecciones.
+- **Mapa** `features/lessons/LessonPath.tsx` (datos en `pathData.ts`): sustituye a la lista en Lecciones › Curso.
+  Cabecera de unidad (número, pilar, barra, estrellas x/15, corona o grietas), nodos en zigzag con rastro (iluminado
+  hasta el último hecho), nodo actual grande con «Empezar» y el entrenador al lado, etiquetas «+15 XP», «Jefe» y
+  «¡Se agrieta!». Al tocar un nodo sale un globo: lección (título, estrellas, Empezar / A por 3 estrellas / Reparar),
+  cofre (`Chest` del kit con contenido visible) o jefe (5 puzzles + 1 práctica, +40 XP). Estilos `.g-node`/`.g-path`
+  por tema en `src/index.css` (Arcade: hexágonos de neón; Cuaderno: pegatinas de tinta y rastro discontinuo).
+  Sin muros: todo nodo se puede abrir. El buscador y el glosario siguen; la lista por pilares pasa a vista secundaria
+  (botón junto al buscador, `?v=lessons&vista=lista`).
+- **Jefe de unidad** `features/lessons/UnitBoss.tsx` (`?v=lessons&jefe=1-TAC-1`): 5 puzzles de los temas de la unidad
+  (≤ 8 jugadas, rating propio dentro de la franja del nivel) y una ronda final: la práctica jugable de la unidad, o
+  una de una lección del nivel ya hecha, o un puzzle 150 puntos más difícil. Combo ×N, `juice` en cada acierto/fallo,
+  resultado con estrellas, confeti y +40 XP la primera vez; si no sale, «Otra vez» sin coste. No toca el rating.
+- **Estrellas por lección**: `LessonProgress.stars` (mejor resultado; se sincroniza con el máximo en `mergeLesson`);
+  la pantalla final de la lección muestra `StarBadge` en lugar del trofeo.
+- **Cofres y jefes** guardados en el ajuste sincronizado `path` (`{ chests, bosses }`; `mergeSetting` une cofres y se
+  queda con las mejores estrellas). XP con fuentes nuevas `chest` (+15) y `boss` (+40), una vez cada una.
+- **Lección agrietada → Reparar**: abre el repaso solo de esa lección (`?v=lessonReview&id=…`, `LessonReview only`);
+  al terminarlo la grieta desaparece y la corona vuelve.
+- Recorrido en el navegador a 375 px (Cuaderno, y Arcade revisado): unidad 1 del nivel 1 entera: N1-TAC-04 jugada de
+  verdad (3/4 a la primera → 2 estrellas guardadas; las otras 4 marcadas en IndexedDB), cofre abierto (+15 XP y
+  confeti), jefe (5/5 puzzles, final fallado → 2 estrellas, +40 XP), corona de unidad dominada, grieta forzada y
+  reparada. Sin errores en consola. Textos traducidos (`src/i18n/en/diversion4.ts`). 532 tests, lint y build OK.
+
+Decisiones:
+- Unidades por pilar y no por tema del temario: el temario no tiene unidades y los pilares ya dan color e icono.
+- El jefe se puede jugar antes de acabar la unidad (sin muros), pero solo es «lo actual» al terminar sus lecciones.
+- La grieta espera 12 h tras el último repaso para no agrietar una lección recién terminada con fallos.
+- Cofre con XP fijo y visible antes de abrirlo (nada de botín aleatorio); los desbloqueables (tableros, piezas) son de
+  la Fase 7.
+- Las lecciones terminadas antes de las estrellas cuentan como 1 estrella hasta que se repitan.
+
+Pendiente:
+- El nodo actual se desplaza a la vista al entrar solo si queda por debajo del 75 % de la pantalla.
+- La pantalla final de la lección solo cambia el trofeo por estrellas; la pantalla de recompensa completa es la Fase 5.
+- `.claude/skills/jaque-ui/SKILL.md` sigue sin crear (ver Fase 3); el borrador `docs/jaque-ui-skill.md` ya incluye las
+  piezas del camino.
+- Siguiente: Fase 5 (bucle de sesión: recompensas al terminar y combos).
+
 ## Análisis de partidas — Fase 1: investigación ✅ (2026-12-20)
 Hecho:
 - `docs/investigacion-analisis.md`: cómo clasifican y presentan las jugadas Chess.com (Classification V2 por puntos

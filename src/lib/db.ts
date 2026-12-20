@@ -51,6 +51,8 @@ export interface RepertoireLine {
 export interface LessonProgress {
   lessonId: string
   completedAt?: number
+  /** Mejores estrellas (1–3) por ejercicios a la primera (Diversión F4); falta en las terminadas antes. */
+  stars?: number
   /** Último paso visto. */
   step: number
   updatedAt: number

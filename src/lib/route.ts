@@ -12,8 +12,9 @@ export type View =
   | { name: 'home' }
   | { name: 'puzzles'; theme?: string; review?: boolean }
   | { name: 'openings' }
-  | { name: 'lessons'; lessonId?: string; tab?: 'practices' | 'masters'; practice?: string; master?: string }
-  | { name: 'lessonReview' }
+  | { name: 'lessons'; lessonId?: string; tab?: 'practices' | 'masters'; practice?: string; master?: string; boss?: string; list?: boolean }
+  /** `lessonId`: solo los ejercicios de esa lección (una lección «agrietada» del mapa). */
+  | { name: 'lessonReview'; lessonId?: string }
   | { name: 'analysis' }
   | { name: 'account' }
   | { name: 'review'; tab?: ReviewTab; gameId?: string; ply?: number; rival?: string; site?: 'lichess' | 'chesscom' }
@@ -33,7 +34,7 @@ export type View =
   /** Muestra interna del kit de juego (sin enlace en la navegación). */
   | { name: 'kit' }
 
-const SIMPLE = ['home', 'match', 'lessonReview', 'openings', 'analysis', 'account', 'placement', 'repertoire', 'progress', 'achievements', 'daily', 'privacy', 'vision', 'blind', 'kit'] as const
+const SIMPLE = ['home', 'match', 'openings', 'analysis', 'account', 'placement', 'repertoire', 'progress', 'achievements', 'daily', 'privacy', 'vision', 'blind', 'kit'] as const
 const TABS: ReviewTab[] = ['games', 'report', 'tree', 'scout']
 const RUN_MODES: RunMode[] = ['rush3', 'rush5', 'survival', 'streak']
 
@@ -52,6 +53,11 @@ export function viewToSearch(v: View): string {
       if (v.tab) p.set('pestana', v.tab === 'masters' ? 'maestros' : 'practicas')
       if (v.practice) p.set('practica', v.practice)
       if (v.master) p.set('maestro', v.master)
+      if (v.boss) p.set('jefe', v.boss)
+      if (v.list) p.set('vista', 'lista')
+      break
+    case 'lessonReview':
+      if (v.lessonId) p.set('id', v.lessonId)
       break
     case 'review':
       if (v.gameId) p.set('partida', v.gameId)
@@ -96,7 +102,11 @@ export function viewFromSearch(search: string): View {
         ...(p.get('pestana') === 'maestros' && { tab: 'masters' as const }),
         ...(opt('practica') && { practice: opt('practica') }),
         ...(opt('maestro') && { master: opt('maestro') }),
+        ...(opt('jefe') && { boss: opt('jefe') }),
+        ...(p.get('vista') === 'lista' && { list: true }),
       }
+    case 'lessonReview':
+      return { name, ...(opt('id') && { lessonId: opt('id') }) }
     case 'review': {
       const ply = Number(p.get('jugada'))
       const tab = p.get('pestana') as ReviewTab | null

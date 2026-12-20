@@ -19,6 +19,8 @@ import type { PlanTask } from '../../lib/plan'
 import { nextPlanTask } from '../plan/todayPlan'
 import { t } from '../../i18n'
 import { useHotkeys } from '../../ui/hotkeys'
+import { lessonStars } from '../../lib/lessonPath'
+import { StarBadge } from '../../ui/game'
 
 interface ViewerProps {
   onExit: () => void
@@ -93,6 +95,8 @@ function LessonPlayer({ lesson, onExit, onPractice, onTask, onPlay, onLesson }: 
   // Los quiz anteriores a una lección retomada a medias cuentan como acertados.
   const earned = lessonXp(quizIdx.map((k) => first[k] ?? true))
   const maxXp = lessonXp(quizIdx.map(() => true))
+  // Diversión F4: 1–3 estrellas por los ejercicios a la primera (en el mapa se guarda la mejor).
+  const stars = lessonStars(outcome.firstTry, outcome.played)
 
   // M-13: cada paso empieza arriba, con el tablero entero a la vista (no a media página bajo la cabecera).
   const firstStep = useRef(true)
@@ -131,6 +135,7 @@ function LessonPlayer({ lesson, onExit, onPractice, onTask, onPlay, onLesson }: 
         lessonId: lesson.id,
         step: Math.min(i, lesson.steps.length - 1),
         completedAt: p?.completedAt ?? (finished ? Date.now() : undefined),
+        stars: finished ? Math.max(p?.stars ?? 0, stars) : p?.stars,
         updatedAt: Date.now(),
       })
       // XP solo la primera vez que se completa.
@@ -139,7 +144,7 @@ function LessonPlayer({ lesson, onExit, onPractice, onTask, onPlay, onLesson }: 
         award('lesson', earned, lesson.id)
       }
     })
-  }, [i, finished, lesson, earned])
+  }, [i, finished, lesson, earned, stars])
 
   // MEJ-008: Enter = Continuar.
   useHotkeys({ enter: stepDone && !finished && (() => (queue ? setQi(qi + 1) : setI(i + 1), setStepDone(false))) })
@@ -239,9 +244,9 @@ function LessonPlayer({ lesson, onExit, onPractice, onTask, onPlay, onLesson }: 
         </div>
       ) : finished ? (
         <div className="card animate-pop space-y-5 text-center">
-          <div className="relative mx-auto grid h-24 w-24 place-items-center">
+          <div className="relative mx-auto grid w-fit place-items-center pt-2" data-testid="lesson-stars" data-stars={stars}>
             <span className="success-burst !top-2" aria-hidden="true" />
-            <span className="success-check grid h-24 w-24 place-items-center rounded-full bg-gradient-to-br from-[#ffe17a] to-[#d99a12] text-5xl shadow-lg">🏆</span>
+            <StarBadge stars={stars} size={44} />
           </div>
           <div>
             <p className="font-display text-3xl font-extrabold">{t('¡Lección completada!')}</p>

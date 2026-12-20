@@ -16,6 +16,8 @@ import { themeName } from '../../lib/puzzles'
 import { t } from '../../i18n'
 import { GlossaryList } from '../glossary/Glossary'
 import { MastersList } from '../masters/MastersPage'
+import LessonPath from './LessonPath'
+import RichIcon from '../../ui/RichIcon'
 
 type LessonTab = 'course' | 'practices' | 'masters'
 
@@ -27,9 +29,18 @@ export default function LessonList({
   onTab,
   onOpenPractice,
   onOpenMaster,
+  list = false,
+  onList,
+  onBoss,
+  onRepair,
 }: {
   onOpen: (id: string) => void
   level: number
+  /** Vista secundaria: lista por pilares en vez del camino (Diversión F4). */
+  list?: boolean
+  onList?: (list: boolean) => void
+  onBoss?: (unitId: string) => void
+  onRepair?: (lessonId: string) => void
   tab?: LessonTab
   onTab?: (tab: LessonTab) => void
   onOpenPractice?: (id: string) => void
@@ -66,11 +77,30 @@ export default function LessonList({
         <MastersList onOpen={onOpenMaster} />
       </div>
     )
-  return <CourseList onOpen={onOpen} level={level} tabs={tabs} />
+  return <CourseList onOpen={onOpen} level={level} tabs={tabs} list={list || !onBoss} onList={onBoss && onList} onBoss={onBoss} onRepair={onRepair} />
 }
 
-/** Lista de lecciones por nivel y pilar, con la siguiente destacada. */
-function CourseList({ onOpen, level, tabs }: { onOpen: (id: string) => void; level: number; tabs: React.ReactNode }) {
+/**
+ * El curso de un nivel: el camino por unidades (Diversión F4) o, como vista secundaria, la lista por pilares con la
+ * siguiente destacada. El buscador y el glosario valen para las dos.
+ */
+function CourseList({
+  onOpen,
+  level,
+  tabs,
+  list,
+  onList,
+  onBoss,
+  onRepair,
+}: {
+  onOpen: (id: string) => void
+  level: number
+  tabs: React.ReactNode
+  list: boolean
+  onList?: (list: boolean) => void
+  onBoss?: (unitId: string) => void
+  onRepair?: (lessonId: string) => void
+}) {
   const [done, setDone] = useState<Set<string>>(new Set())
   const [lv, setLv] = useState(level)
   const [pillar, setPillar] = useState<string | null>(null)
@@ -128,6 +158,17 @@ function CourseList({ onOpen, level, tabs }: { onOpen: (id: string) => void; lev
         <div className="min-w-0 flex-1">
           <SearchBox value={query} onChange={setQuery} placeholder={gloss ? t('Buscar en el glosario') : undefined} />
         </div>
+        {onList && (
+          <button
+            className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-gray-800 shadow-[var(--shadow-card)] transition-[background-color,transform] hover:bg-gray-700 active:scale-90"
+            aria-label={list ? t('Ver el camino') : t('Ver como lista')}
+            title={list ? t('Ver el camino') : t('Ver como lista')}
+            data-testid="course-view-toggle"
+            onClick={() => onList(!list)}
+          >
+            {list ? <RichIcon name="map" color="var(--color-brand)" size={26} /> : <Icon name="lessons" size={24} />}
+          </button>
+        )}
         <button
           className={`grid h-12 w-12 shrink-0 place-items-center rounded-full shadow-[var(--shadow-card)] transition-[background-color,transform] active:scale-90 ${gloss ? 'bg-calc text-gray-900' : 'bg-gray-800 text-calc hover:bg-gray-700'}`}
           aria-pressed={gloss}
@@ -165,6 +206,10 @@ function CourseList({ onOpen, level, tabs }: { onOpen: (id: string) => void; lev
           </button>
         ))}
       </div>
+      {!list && onBoss && onRepair ? (
+        <LessonPath key={lv} level={lv} onOpen={onOpen} onBoss={onBoss} onRepair={onRepair} />
+      ) : (
+        <>
       <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0" role="group" aria-label={t('Pilar')}>
         <button className="chip shrink-0" aria-pressed={pillar === null} onClick={() => setPillar(null)}>
           {t('Todos')} <span className="opacity-80">{ofLevel.length}</span>
@@ -241,6 +286,8 @@ function CourseList({ onOpen, level, tabs }: { onOpen: (id: string) => void; lev
             </section>
           )
         })}
+        </>
+      )}
         </>
       )}
     </div>

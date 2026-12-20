@@ -1,5 +1,6 @@
 import type { DBCore, DBCoreMutateRequest, DBCoreTable, Middleware, Table } from 'dexie'
 import { reviveCard, type SrsCard } from './srs'
+import { mergePath, type PathSave } from './lessonPath'
 
 /**
  * Qué tablas se sincronizan y cómo (ver `sync.ts`), y el registro de cambios pendientes.
@@ -41,6 +42,10 @@ export function mergeLesson(a: Rec, b: Rec): Rec {
   const out: Rec = { ...a, ...b, step: Math.max(num(a.step), num(b.step)), updatedAt: Math.max(num(a.updatedAt), num(b.updatedAt)) }
   if (done.length) out.completedAt = Math.min(...done)
   else delete out.completedAt
+  // Diversión F4: mejores estrellas de la lección.
+  const stars = Math.max(num(a.stars), num(b.stars))
+  if (stars > 0) out.stars = stars
+  else delete out.stars
   return out
 }
 
@@ -95,6 +100,13 @@ interface DayPlanValue {
  * distintos, el más reciente. Si cambian el nivel o los minutos (cambio de ajustes) o es otro ajuste: regla general.
  */
 export function mergeSetting(a: Rec, b: Rec): Rec | null {
+  // Diversión F4: el camino de lecciones junta cofres y estrellas de jefes de los dos lados.
+  if (a.key === 'path' && b.key === 'path') {
+    const va = a.value as PathSave | null
+    const vb = b.value as PathSave | null
+    if (!va || !vb || !Array.isArray(va.chests) || !Array.isArray(vb.chests)) return null
+    return { key: 'path', value: mergePath(va, vb), updatedAt: Math.max(num(a.updatedAt), num(b.updatedAt)) }
+  }
   if (a.key !== 'dayPlan' || b.key !== 'dayPlan') return null
   const va = a.value as DayPlanValue | null
   const vb = b.value as DayPlanValue | null

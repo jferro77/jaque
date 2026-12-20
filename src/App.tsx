@@ -49,6 +49,7 @@ const LessonViewer = lazy(() => import('./features/lessons/LessonViewer'))
 const LessonList = lazy(() => import('./features/lessons/LessonList'))
 const LessonReview = lazy(() => import('./features/lessons/LessonReview'))
 const PracticeRunner = lazy(() => import('./features/lessons/PracticeRunner'))
+const UnitBoss = lazy(() => import('./features/lessons/UnitBoss'))
 const MasterGameView = lazy(() => import('./features/masters/MastersPage').then((m) => ({ default: m.MasterGameView })))
 const PuzzleRun = lazy(() => import('./features/gamification/PuzzleRun'))
 const Onboarding = lazy(() => import('./features/onboarding/Onboarding'))
@@ -433,7 +434,9 @@ export default function App() {
           </div>
         )}
         {view.name === 'daily' && <DailyPuzzle />}
-        {view.name === 'lessonReview' && <LessonReview onExit={() => go({ name: 'home' })} onLesson={openLesson} />}
+        {view.name === 'lessonReview' && (
+          <LessonReview key={view.lessonId ?? ''} only={view.lessonId} onExit={() => go(view.lessonId ? { name: 'lessons' } : { name: 'home' })} onLesson={openLesson} />
+        )}
         {view.name === 'run' && <PuzzleRun key={view.mode ?? ''} initialMode={view.mode} level={level} onBlind={() => go({ name: 'blind' })} />}
         {view.name === 'vision' && <VisionPage />}
         {view.name === 'blind' && <BlindPage onBack={() => go({ name: 'run' })} />}
@@ -534,6 +537,8 @@ export default function App() {
               onOpen={(practice) => go({ name: 'lessons', tab: 'practices', practice }, true)}
               onLesson={(lessonId) => go({ name: 'lessons', lessonId })}
             />
+          ) : view.boss ? (
+            <UnitBoss key={view.boss} unitId={view.boss} onExit={() => go({ name: 'lessons' })} />
           ) : view.lessonId ? (
             <LessonViewer
               lessonId={view.lessonId}
@@ -552,6 +557,10 @@ export default function App() {
               onOpen={(lessonId) => setView({ name: 'lessons', lessonId })}
               onOpenPractice={(practice) => go({ name: 'lessons', tab: 'practices', practice })}
               onOpenMaster={(master) => go({ name: 'lessons', tab: 'masters', master })}
+              list={view.list}
+              onList={(list) => setView(list ? { name: 'lessons', list: true } : { name: 'lessons' }, true)}
+              onBoss={(boss) => go({ name: 'lessons', boss })}
+              onRepair={(lessonId) => go({ name: 'lessonReview', lessonId })}
             />
           ))}
           </Suspense>

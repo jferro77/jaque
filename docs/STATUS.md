@@ -1650,8 +1650,17 @@ Decisiones:
   con @fontsource, como hoy.
 - Iconos y entrenadora en SVG hechos a mano; en C haría falta más ilustración (SVG o imágenes del usuario).
 
+Ronda 2 (2026-12-20, tras la primera opinión del usuario):
+- Finalistas **B y C**; A descartada (sigue en la página, al final). Pidió iconos y botones menos simples y planos.
+- Iconos detallados (`richIcon` en la maqueta): base + sombra interna + brillo + detalles propios (gemas en la
+  corona, herrajes y cerradura en el cofre, núcleo en la llama, páginas en el libro…). B: degradado, filo claro y
+  halo; C: contorno de tinta y sombra desplazada tipo pegatina.
+- Botones: B con base 3D del mismo corte, filo de luz, rayado y destello que barre, y chapa con icono; C tipo
+  pegatina con costura, barniz, sombra interior y sombra de tinta. Nodos del mapa con relieve (B: hexágono con aro
+  de neón y cara oscura; C: brillo y aro interior).
+
 Pendiente:
-- **El usuario elige A, B, C o una mezcla.** Hasta entonces no empieza la Fase 3.
+- **El usuario elige B, C o una mezcla de las dos.** Hasta entonces no empieza la Fase 3.
 
 ## Análisis de partidas — Fase 1: investigación ✅ (2026-12-20)
 Hecho:

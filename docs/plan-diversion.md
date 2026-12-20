@@ -144,6 +144,13 @@ Diagnóstico, principios, fases y lista de lo que hace falta (este documento).
 ### Fase 8 — Resto de pantallas, retorno y primera experiencia
 - Rediseño con el sistema nuevo de Inicio (un único botón grande «Continuar» y menos tarjetas), Puzzles,
   Aperturas, Partidas, Progreso y Cuenta. Simplificar la navegación.
+- **Barra de ventaja junto al tablero, como en Chess.com** (pedida por el usuario el 2026-12-20): hoy solo existe
+  en Análisis (`EvalBar` en `features/engine/AnalysisPage.tsx`, y solo con el motor encendido). Hay que sacarla
+  a un componente común con el estilo de cada tema, con la cifra (+1,3 / M3), una transición animada al
+  cambiar y el lado que corresponda al girar el tablero. Debe aparecer en la revisión de partidas (siguiendo la
+  jugada seleccionada), en Análisis, en «¿Y si…?» y al jugar contra el entrenador. Contra el entrenador será un
+  ajuste (encendido por defecto; se puede ocultar para jugar «a ciegas»). En puzzles y lecciones no, porque
+  revelaría la solución.
 - Onboarding con **primera victoria en menos de 1 minuto** (puzzle fácil, recompensa y elección de entrenador).
 - Avisos con la personalidad del entrenador (racha en peligro, cofre esperando, repaso que caduca) y
   recuperación de racha. Resumen semanal compartible.

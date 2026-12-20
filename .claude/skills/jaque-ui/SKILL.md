@@ -47,6 +47,9 @@ Detalle de tokens: `docs/jaque-improvement/DESIGN_SYSTEM.md`.
 - `RichIcon name color size` (`src/ui/RichIcon.tsx`): iconos detallados (flame, star, bolt, crown, chest, home, map,
   puzzle, trophy, user, castle, lock, check, book, repeat, bulb, target, crack, knight, gift). Para protagonistas
   (≥ 24 px). Los glifos pequeños de interfaz siguen con `Icon` (trazo).
+- **Camino de lecciones** (F4): nodos `.g-node` (`is-current|done|todo`, `is-boss`, `is-chest`, `is-cracked`; color con
+  `--c`), rastro `.g-trail`, burbuja `.g-node-start`, etiqueta `.g-node-tag`, globo `.g-pop` y cabecera `.g-unit-head`.
+  Lógica pura en `lib/lessonPath.ts`; pantalla en `features/lessons/LessonPath.tsx` (muestra viva: Lecciones › Curso).
 - `Coach mood size` (`src/ui/Coach.tsx`): el entrenador va dentro del marco del tema (B aro de neón; C disco de
   papel con tinta); el aro y el piloto se tiñen según el gesto. `CoachSays` (kit.tsx) = entrenador + bocadillo.
 

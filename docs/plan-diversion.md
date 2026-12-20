@@ -71,16 +71,25 @@ Diagnóstico, principios, fases y lista de lo que hace falta (este documento).
   la lista de los puntos muertos de Jaque. No repetir búsquedas de `docs/jaque-improvement/COMPETITIVE_RESEARCH.md`.
 - **Hecho cuando**: el catálogo tiene fuentes por mecánica y una recomendación «sí / no / adaptado» para cada una.
 
-### Fase 2 — Dirección visual (propuestas, elige el usuario)
+### Fase 2 — Dirección visual (propuestas, elige el usuario) ✅
 - 3 direcciones visuales distintas y **mucho más vivas** que «Nocturno», por ejemplo: claro y saturado tipo
   juego móvil, oscuro con neón y colores de pilar fuertes, ilustrado y cálido. Cada una con maquetas de Inicio,
   mapa de lecciones, fin de lección y puzzle, en un artifact o HTML en `docs/propuestas-visuales/`.
 - Incluye tipografía, iconos rellenos (no de línea), ilustraciones, forma de los botones y estilo de las
   animaciones.
 - **Hecho cuando**: el usuario elige una (o una mezcla). **La sesión se detiene a esperar esa elección.**
+- **Elección (2026-12-20): dos temas, B · Arcade neón y C · Cuaderno**, elegibles en la bienvenida y cambiables en
+  Ajustes. Referencia: `docs/propuestas-visuales/index.html` (iconos detallados, botones, nodos y marco del
+  entrenador de cada tema). A descartada.
 
 ### Fase 3 — Sistema de diseño nuevo y «jugosidad»
-- Tokens nuevos en `src/index.css` y actualización de `docs/jaque-improvement/DESIGN_SYSTEM.md`.
+- **Dos temas, B (Arcade neón, oscuro) y C (Cuaderno, papel claro)**, que sustituyen a «Nocturno»: tokens por tema
+  en `src/index.css` (`data-theme`), tipografías con @fontsource (Chakra Petch + Inter; Fraunces + Nunito) y
+  actualización de `docs/jaque-improvement/DESIGN_SYSTEM.md`.
+- Selector de tema en la bienvenida (primer arranque, con vista previa de cada uno) y en Ajustes; migrar a quien ya
+  tenga «Nocturno» al tema B sin preguntar.
+- Iconos detallados (base, sombra, brillo y detalles; variante por tema), botones de cada tema y marco del entrenador
+  (`src/ui/Coach.tsx` dentro del marco B o C), como en la maqueta.
 - Kit de piezas de juego en `src/ui/`: botón grande, barra de progreso con brillo, contador animado de XP,
   insignia de estrellas, cofre, confeti, «+XP» que vuela a la cabecera, combo ×N.
 - **Motor de feedback** (`ui/juice.ts`): un único punto para sonido, vibración y animación por evento (acierto,

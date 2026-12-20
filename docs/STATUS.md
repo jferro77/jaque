@@ -1630,7 +1630,7 @@ oculta un «modo tranquilo» y si «Ver solución» debe seguir restando rating.
   Hallazgos: la clase nueva es «Complicado»; «Forzado» = única jugada legal (24/24); 19 «Genial», 1 «Brillante».
   `chesscom-games-2026-12.json` es el archivo de la API pública (PGN). Base del banco de pruebas de la Fase 2.
 
-## Diversión y motivación — Fase 2: dirección visual ⏸️ (2026-12-20, esperando elección)
+## Diversión y motivación — Fase 2: dirección visual ✅ (2026-12-20)
 Hecho:
 - `docs/propuestas-visuales/index.html` (HTML autónomo; abrir en el navegador): 3 direcciones, cada una con
   sistema (paleta por pilar, tipografía, iconos rellenos, botones, estilo de animación con «Reproducir animaciones»)

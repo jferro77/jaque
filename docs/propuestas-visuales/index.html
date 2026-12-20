@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jaque · Fase 2 · Tres direcciones visuales</title>
+<title>Jaque · Fase 2 · Dirección visual</title>
 <!-- Solo para la maqueta: en la app las fuentes irían empaquetadas con @fontsource (sin conexión). -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -244,7 +244,7 @@ body{font-family:Inter,system-ui,sans-serif;background:#e9e9ee;color:#1b1b22;lin
 <body>
 
 <header class="page-head">
-  <h1>Jaque · Fase 2 — Dirección visual (ronda 2: B y C)</h1>
+  <h1>Jaque · Fase 2 — Dirección visual: B y C, a elegir en la app</h1>
   <p style="background:#1b1b22;color:#fff;border-radius:12px;padding:10px 14px;max-width:860px;margin:10px 0 4px"><b style="color:#c6f432">Ronda 2.</b> Finalistas: B y C. A queda descartada. Cambios: iconos con volumen (degradado, brillo, sombra interna y detalles propios: gemas en la corona, herrajes en el cofre, núcleo en la llama…), botones con más acabado (B: base 3D, filo de luz, destello que barre; C: pegatina con costura, barniz y sombra de tinta) y nodos del mapa con relieve.</p>
   <p>Tres formas muy distintas de que Jaque parezca un juego. Cada una trae su sistema (color, tipografía, iconos rellenos,
   botones y animaciones) y cuatro pantallas: <b>Inicio</b>, <b>mapa de lecciones</b>, <b>fin de lección</b> y <b>puzzle</b>.
@@ -276,8 +276,7 @@ body{font-family:Inter,system-ui,sans-serif;background:#e9e9ee;color:#1b1b22;lin
     <tr><td><b>Riesgo</b></td><td>Parecerse demasiado a Duolingo; algo infantil</td><td>Cansa la vista en sesiones largas; contraste del neón en textos</td><td>Más trabajo de ilustración (SVG a mano o imágenes tuyas)</td></tr>
     <tr><td><b>Coste en Fase 3</b></td><td>Bajo</td><td>Bajo–medio (brillos con buen rendimiento en Android)</td><td>Medio–alto (fondos del mapa, texturas)</td></tr>
   </table>
-  <div class="ask">Dime <b>B, C o una mezcla de las dos</b> (qué tomar de cada una). Esa elección guía las Fases 3–8:
-  sistema de diseño, mapa, pantallas de recompensa, repaso y el resto de la app.</div>
+  <div class="ask"><b>Decidido:</b> la app tendrá los dos temas, <b>B · Arcade neón</b> y <b>C · Cuaderno</b>. Se elige uno en la bienvenida y se cambia en Ajustes. A queda descartada.</div>
 </section>
 
 <script>
@@ -368,7 +367,8 @@ function board(fen,hl=[],dots=[]){
 const PUZ='r1bqk2r/pppp1ppp/2n2n2/2b1p1N1/2B1P3/8/PPPP1PPP/RNBQK2R w';
 
 /* ───────── Entrenadora (Vera, simplificada) en tres estilos ───────── */
-function coach(t,size=56){
+function coach(t,size=56,mood='explica'){
+  if(t==='b'||t==='c') return coachB(mood,size,'vera',t);
   const s={a:{bg:'#2bb8ff',skin:'#ffcfa8',hair:'#3a2140',cloth:'#5fc40b',stroke:'none',sw:0},
            b:{bg:'#1a1035',skin:'#ffcfa8',hair:'#2a1838',cloth:'#22e0ff',stroke:'#22e0ff',sw:2},
            c:{bg:'#4f9fc2',skin:'#f3c49c',hair:'#3b2a1f',cloth:'#3f8a5f',stroke:'#3b2a1f',sw:2.5}}[t];
@@ -386,6 +386,99 @@ function coach(t,size=56){
     <path d="M27 39.5q5 4 10 0" stroke="#a63a4a" stroke-width="2" fill="none" stroke-linecap="round"/>
     <circle cx="23.5" cy="38" r="2.2" fill="#ff8a9a" opacity=".5"/><circle cx="40.5" cy="38" r="2.2" fill="#ff8a9a" opacity=".5"/>
    </g></svg>`;
+}
+
+/* ───────── Entrenadores en estilo B: el retrato de la app (src/ui/Coach.tsx) dentro de un marco arcade ───────── */
+const PERS={
+ vera:{skin:'#f0c3a0',shade:'#d99c78',hair:'#2b1e2f',hairHi:'#5a4061',brow:'#2b1e2f',iris:'#3f6f63',lip:'#b4505c',cloth:'#0f766e',clothDark:'#0b5952',shirt:'#f4f1ea',bg:'#22d3ee',
+  glasses:{kind:'round',frame:'#3b2a3f'},
+  hairBack:'M29 46C26 26 35 14 48 14C61 14 70 25 67 46L66 64C62 66 58 66 56 64L40 64C37 66 33 66 30 64Z',
+  hairFront:'M33 41C32 26 39 17.5 49 17.5C57.5 17.5 63.5 23.5 63.5 34C57 32.5 50.5 28.5 46 23.5C43.5 30 39 36 33 41Z',hairLine:'M47 21C51 26 56 29.5 61 31'},
+ marco:{skin:'#d6a07a',shade:'#b77e5a',hair:'#8e94a3',hairHi:'#c3c8d3',brow:'#5d6372',iris:'#4a3a2c',lip:'#9c4f4a',cloth:'#3730a3',clothDark:'#29247c',shirt:'#e8ecf5',bg:'#a78bfa',
+  hairFront:'M33 37C32 24 39 16.5 48 16.5C57.5 16.5 64 23 63 37C61.5 30 58 26 53 25.5C47 25.5 41 26 37 29.5C35 31.5 34 34 33 37Z',hairLine:'M38 24C43 21 52 20.5 58 23.5',
+  beard:'M34 47C34.5 57 40.5 63.5 48 63.5C55.5 63.5 61.5 57 62 47C60 52 57 54.5 53.5 54C51 52.6 45 52.6 42.5 54C39 54.5 36 52 34 47ZM42.5 53.6C45 51.8 51 51.8 53.5 53.6C51.5 52.9 44.5 52.9 42.5 53.6Z'},
+ alex:{skin:'#a8714f',shade:'#8a5a3d',hair:'#1d1a22',hairHi:'#3c3645',brow:'#1d1a22',iris:'#2e2118',lip:'#7d3b37',cloth:'#ea580c',clothDark:'#b84408',shirt:'#1f1b2e',bg:'#ffb020',
+  glasses:{kind:'rect',frame:'#15131b'},
+  curls:[[34,33,4.5],[33.5,26,5],[37.5,20,5.5],[43.5,16,6],[50.5,15.5,6],[57,18.5,5.5],[61.5,24,5],[62.5,31,4.5],[41,22,5],[48,20,5.5],[55,22,5]]}
+};
+const FACE={explica:{brow:[0,0,0,0],mouth:'smile'},piensa:{brow:[.5,4,-1.5,-6],mouth:'side',look:1.1},acierto:{brow:[-1.2,-4,-1.2,4],mouth:'grin',blush:1},
+ corrige:{brow:[.3,9,.3,-9],mouth:'flat'},pista:{brow:[-1.5,-5,0,0],mouth:'smile',look:.9},celebra:{brow:[-2,-4,-2,4],mouth:'open',blush:1},anima:{brow:[.4,6,.4,-6],mouth:'firm'}};
+const MOOD_LBL={explica:'Explica',piensa:'Piensa',acierto:'Acierto',corrige:'Corrige',pista:'Pista',celebra:'Celebra',anima:'Anima'};
+function mouthSvg(k,lip){const L=`stroke="${lip}" stroke-width="1.9" stroke-linecap="round" fill="none"`;
+ if(k==='grin')return `<path d="M42.5 54Q48 60 53.5 54Q48 55.6 42.5 54Z" fill="#5b2330"/><path d="M43.6 54.4Q48 55.9 52.4 54.4L52 55.4Q48 56.6 44 55.4Z" fill="#fff"/><path d="M42.5 54Q48 60 53.5 54" stroke="${lip}" stroke-width="1.2" fill="none" stroke-linecap="round"/>`;
+ if(k==='open')return `<path d="M42 53.5Q48 63 54 53.5Q48 55 42 53.5Z" fill="#5b2330"/><path d="M43.2 54Q48 55.5 52.8 54L52.3 55.2Q48 56.5 43.7 55.2Z" fill="#fff"/><path d="M45 59.4Q48 58 51 59.4Q48 60.6 45 59.4Z" fill="#d9707c"/>`;
+ if(k==='flat')return `<path d="M44 56.2Q48 55.4 52 56.2" ${L}/>`;
+ if(k==='side')return `<path d="M44.5 56.3Q48 56.9 51.5 55" ${L}/>`;
+ if(k==='firm')return `<path d="M43.5 55.3Q48 57.8 52.5 55.3" ${L.replace('1.9','2.2')}/>`;
+ return `<path d="M43 55Q48 58.2 53 55" ${L}/>`;}
+function handSvg(m,p){
+ const s=`fill="${p.skin}" stroke="${p.shade}" stroke-width="1.1" stroke-linejoin="round"`;
+ const kn=(x,y)=>`<path d="M${x+3} ${y+4}v3M${x+6.5} ${y+4}v3M${x+10} ${y+4}v3" stroke="${p.shade}" stroke-width="1" stroke-linecap="round"/>`;
+ const sl=(x,y)=>`<path d="M${x-2} ${y+11}h18l2 20h-22Z" fill="${p.cloth}" stroke="${p.clothDark}" stroke-width="1"/>`;
+ switch(m){
+  case 'piensa':return sl(55,70)+`<rect x="54" y="66" width="15" height="13" rx="5.5" ${s}/><rect x="51" y="57" width="5.2" height="13" rx="2.6" transform="rotate(-25 53.6 63.5)" ${s}/>`+kn(54,66);
+  case 'pista':return sl(70,70)+`<rect x="73.5" y="52" width="5.6" height="18" rx="2.8" ${s}/><rect x="70" y="64" width="15" height="13" rx="5.5" ${s}/>`+kn(70,64);
+  case 'acierto':return sl(70,72)+`<rect x="70.5" y="55" width="6" height="15" rx="3" ${s}/><rect x="70" y="65" width="15" height="13" rx="5.5" ${s}/>`+kn(70,65);
+  case 'celebra':return `<path d="M71 62l14 0l5 36h-22Z" fill="${p.cloth}" stroke="${p.clothDark}" stroke-width="1"/><rect x="71" y="49" width="15" height="14" rx="5.5" ${s}/>`+kn(71,49);
+  case 'anima':return sl(58,76)+`<rect x="57" y="74" width="15" height="13" rx="5.5" ${s}/>`+kn(57,74);
+  case 'explica':return sl(70,74)+[0,1,2,3].map(i=>`<rect x="${71+i*3.6}" y="${60+(i===0||i===3?2:0)}" width="3.4" height="11" rx="1.7" ${s}/>`).join('')+`<rect x="69.5" y="67" width="16" height="13" rx="5.5" ${s}/><rect x="64" y="70" width="9" height="4.6" rx="2.3" transform="rotate(-20 68.5 72.3)" ${s}/>`;
+ }return '';}
+let CBID=0;
+/** Retrato de la app + marco B: fondo oscuro con rejilla y halo del color del entrenador, luz de contorno cian/magenta,
+    aro de neón con segmentos tipo HUD y piloto de estado. */
+function coachB(mood='explica',size=56,who='vera',st='b'){
+ const C=st==='c';
+ const p=PERS[who],f=FACE[mood],id='cb'+(++CBID),lx=f.look||0,[ldy,lrot,rdy,rrot]=f.brow;
+ const eye=cx=>`<ellipse cx="${cx}" cy="43" rx="3.4" ry="2.4" fill="#fff"/><circle cx="${cx+lx}" cy="${43-Math.abs(lx)*.4}" r="1.9" fill="${p.iris}"/><circle cx="${cx+lx}" cy="${43-Math.abs(lx)*.4}" r=".95" fill="#120f16"/><circle cx="${cx+lx+.7}" cy="42.2" r=".5" fill="#fff"/><path d="M${cx-3.6} 42.6Q${cx} 39.6 ${cx+3.6} 42.6" stroke="#2a2030" stroke-width="1.1" fill="none" stroke-linecap="round"/>`;
+ const face='M33 38C33 26 40 20 48 20C56 20 63 26 63 38C63 48 60.5 56 54.5 60.5C51.5 62.5 44.5 62.5 41.5 60.5C35.5 56 33 48 33 38Z';
+ const ring=mood==='corrige'?'#ff3d9a':mood==='acierto'||mood==='celebra'?'#c6f432':p.bg;
+ return `<svg class="coach coachb" width="${size}" height="${size}" viewBox="-4 -4 104 104" style="overflow:visible;width:${size}px;height:${size}px">
+ <defs>
+  <clipPath id="${id}c"><circle cx="48" cy="48" r="44"/></clipPath>
+  <radialGradient id="${id}b" cx=".5" cy=".42" r=".65">${C?`<stop offset="0" stop-color="${p.bg}" stop-opacity=".45"/><stop offset="1" stop-color="${p.bg}" stop-opacity=".75"/>`:`<stop offset="0" stop-color="${p.bg}" stop-opacity=".55"/><stop offset=".55" stop-color="#1a1035"/><stop offset="1" stop-color="#07060f"/>`}</radialGradient>
+  <pattern id="${id}g" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M8 0H0V8" fill="none" stroke="#ffffff" stroke-opacity=".07" stroke-width=".6"/></pattern>
+  <linearGradient id="${id}r" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22e0ff"/><stop offset=".45" stop-color="#22e0ff" stop-opacity="0"/><stop offset=".55" stop-color="#ff3d9a" stop-opacity="0"/><stop offset="1" stop-color="#ff3d9a"/></linearGradient>
+  <filter id="${id}f" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ </defs>
+ ${C?`<circle cx="50.5" cy="51" r="46.5" fill="#3b2a1f"/><circle cx="48" cy="48" r="46" fill="#fffaf0"/>`:''}<circle cx="48" cy="48" r="44" fill="url(#${id}b)"/>${C?'':`<circle cx="48" cy="48" r="44" fill="url(#${id}g)"/>`}
+ <g clip-path="url(#${id}c)">
+  ${p.hairBack?`<path d="${p.hairBack}" fill="${p.hair}"/>`:''}
+  <path d="M42 56L42 70C45 73 51 73 54 70L54 56Z" fill="${p.skin}"/><path d="M42 60C45 64 51 64 54 60L54 65C51 67.5 45 67.5 42 65Z" fill="${p.shade}" opacity=".7"/>
+  <path d="M6 100C8 80 24 72 40 68.5L48 80L56 68.5C72 72 88 80 90 100Z" fill="${p.cloth}"/>
+  <path d="M40 68.5L48 80L56 68.5L54 66.5C51 70 45 70 42 66.5Z" fill="${p.shirt}"/>
+  <path d="M40 68.5L44.5 88L48 80ZM56 68.5L51.5 88L48 80Z" fill="${p.clothDark}"/>
+  <path d="M6 100C8 80 24 72 40 68.5M56 68.5C72 72 88 80 90 100" stroke="${C?'#3b2a1f':`url(#${id}r)`}" stroke-width="1.6" fill="none" opacity=".9"/>
+  ${C?'':`<circle cx="30" cy="84" r="2.6" fill="#0b0a14" stroke="#c6f432" stroke-width="1"/><path d="M28.8 84.6l1-2 1 1.2 .8-1.4" stroke="#c6f432" stroke-width=".7" fill="none"/>`}
+  <ellipse cx="33.5" cy="44" rx="3.2" ry="5" fill="${p.shade}"/><ellipse cx="62.5" cy="44" rx="3.2" ry="5" fill="${p.shade}"/>
+  <path d="${face}" fill="${p.skin}"/>
+  <path d="M58 30C62 36 62.5 46 59.5 53C57.5 57.5 55 60 52 61.5C56.5 57 60 48 58 30Z" fill="${p.shade}" opacity=".45"/>
+  <path d="${face}" fill="none" stroke="${C?'#3b2a1f':`url(#${id}r)`}" stroke-width="1.5" opacity=".75"/>
+  ${p.beard?`<path d="${p.beard}" fill="${p.hair}" fill-rule="evenodd"/>`:''}
+  ${p.curls?`<path d="M33.5 38C33 33 33.5 30 35 28M62.5 38C63 33 62.5 30 61 28" stroke="${p.hair}" stroke-width="2.4" fill="none"/>`+p.curls.map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${p.hair}"/>`).join('')+`<path d="M41 17.5Q44 15 47 16.5M52 16Q55.5 15.5 57.5 18" stroke="${p.hairHi}" stroke-width="1.4" fill="none" stroke-linecap="round"/>`:''}
+  ${p.hairFront?`<path d="${p.hairFront}" fill="${p.hair}"/>`:''}
+  ${p.hairLine?`<path d="${p.hairLine}" stroke="${p.hairHi}" stroke-width="1.5" fill="none" stroke-linecap="round"/>`:''}
+  <path d="M38 22Q44 17 52 18.5" stroke="${C?p.hairHi:'#22e0ff'}" stroke-opacity=".55" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+  <g class="coach-eyes">${eye(42)}${eye(54)}</g>
+  ${p.glasses?.kind==='round'?`<g stroke="${p.glasses.frame}" stroke-width="1.4"><circle cx="42" cy="43" r="5.4" fill="#22e0ff" fill-opacity=".14"/><circle cx="54" cy="43" r="5.4" fill="#22e0ff" fill-opacity=".14"/><path d="M47.4 42.6Q48 41.8 48.6 42.6M36.6 42.5L33.8 41.5M59.4 42.5L62.2 41.5" fill="none"/></g><path d="M39 40.5l2-1.5M51 40.5l2-1.5" stroke="#fff" stroke-opacity=".8" stroke-width=".9" stroke-linecap="round"/>`:''}
+  ${p.glasses?.kind==='rect'?`<g stroke="${p.glasses.frame}" stroke-width="1.9"><rect x="35.5" y="39" width="12" height="8" rx="2.2" fill="#ff3d9a" fill-opacity=".14"/><rect x="48.5" y="39" width="12" height="8" rx="2.2" fill="#ff3d9a" fill-opacity=".14"/><path d="M47.5 41.6h1M35.5 41.5L33.5 41M60.5 41.5L62.5 41" fill="none"/></g><path d="M37.5 41l2.5-1M50.5 41l2.5-1" stroke="#fff" stroke-opacity=".8" stroke-width=".9" stroke-linecap="round"/>`:''}
+  <path d="M37.5 36.6Q41.5 34.3 46 35.6" stroke="${p.brow}" stroke-width="2.3" stroke-linecap="round" fill="none" transform="translate(0 ${ldy}) rotate(${lrot} 42 35.5)"/>
+  <path d="M50 35.6Q54.5 34.3 58.5 36.6" stroke="${p.brow}" stroke-width="2.3" stroke-linecap="round" fill="none" transform="translate(0 ${rdy}) rotate(${rrot} 54 35.5)"/>
+  <path d="M48.6 44.5Q47.2 49.5 46 50.6Q48 52 50.6 50.8" stroke="${p.shade}" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  ${f.blush?`<g fill="#ff7a8a" opacity=".35"><ellipse cx="38.5" cy="50" rx="3.4" ry="2"/><ellipse cx="57.5" cy="50" rx="3.4" ry="2"/></g>`:''}
+  ${mouthSvg(f.mouth,p.lip)}${handSvg(mood,p)}
+  ${mood==='celebra'?`<g filter="url(#${id}f)"><rect x="16" y="20" width="4" height="4" rx="1" fill="#c6f432" transform="rotate(25 18 22)"/><circle cx="78" cy="22" r="2.4" fill="#ff3d9a"/><rect x="12" y="38" width="3.6" height="3.6" rx="1" fill="#22e0ff" transform="rotate(-15 14 40)"/><circle cx="24" cy="12" r="1.8" fill="#ffb31a"/></g>`:''}
+  ${mood==='pista'?`<g filter="url(#${id}f)"><path d="M84 40l1.2 2.8 2.8 1.2-2.8 1.2L84 48l-1.2-2.8-2.8-1.2 2.8-1.2z" fill="#ffb31a"/></g>`:''}
+  ${mood==='corrige'?`<rect x="4" y="4" width="88" height="88" fill="#ff3d9a" opacity=".1"/>`:''}
+ </g>
+${C?`<circle cx="48" cy="48" r="44.5" stroke="#3b2a1f" stroke-width="3" fill="none"/><circle cx="48" cy="48" r="40.5" stroke="#fffaf0" stroke-opacity=".5" stroke-width="1.2" stroke-dasharray="3 3" fill="none"/><circle cx="83" cy="83" r="7" fill="${mood==='corrige'?'#c74b7b':mood==='acierto'||mood==='celebra'?'#3f8a5f':'#f2b234'}" stroke="#3b2a1f" stroke-width="2.2"/><circle cx="81" cy="81" r="1.8" fill="#fff" opacity=".7"/>`:` <g filter="url(#${id}f)" fill="none">
+  <circle cx="48" cy="48" r="45.5" stroke="${ring}" stroke-width="2.2"/>
+  <path d="M48 -0.5A48.5 48.5 0 0 1 82.3 13.7" stroke="${ring}" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M13.7 82.3A48.5 48.5 0 0 1 -0.5 48" stroke="${ring}" stroke-width="2.4" stroke-linecap="round"/>
+ </g>
+ <circle cx="48" cy="48" r="45.5" stroke="#fff" stroke-opacity=".5" stroke-width=".6" fill="none"/>
+ <circle cx="84" cy="84" r="6" fill="#0b0a14" stroke="${ring}" stroke-width="1.6"/><circle cx="84" cy="84" r="2.6" fill="${ring}" filter="url(#${id}f)"/>
+ `}
+ </svg>`;
 }
 
 /* ───────── Datos de cada dirección ───────── */
@@ -450,7 +543,7 @@ function inicio(t){
       <span class="chip" style="color:${t==='a'?'#d69500':t==='b'?'#ffb31a':'#3b2a1f'};${t==='a'?'background:#fff6d6':''}">${I(t,'bolt',t==='c'?'#f2b234':'currentColor')}<span class="${t==='b'?'num':''}">1 240</span></span>
       <span class="chip" style="color:${t==='a'?'#6a2fd6':t==='b'?'#a77bff':'#3b2a1f'};${t==='a'?'background:#f1e8ff':''}">${I(t,'crown',t==='c'?'#8a55a8':'currentColor')}<span>Nv 7</span></span>
     </div>
-    <div class="row" style="gap:10px;align-items:flex-start;position:relative">${coach(t,54)}<div class="bubble" style="flex:1">¡Hoy toca <b>clavadas</b>! Tres jugadas y cierras la unidad.</div></div>
+    <div class="row" style="gap:10px;align-items:flex-start;position:relative">${coach(t,54,'explica')}<div class="bubble" style="flex:1">¡Hoy toca <b>clavadas</b>! Tres jugadas y cierras la unidad.</div></div>
     ${hero}
     <div class="row" style="gap:12px;position:relative">
       <div class="card" style="flex:1;padding:10px 12px;display:flex;align-items:center;gap:10px">
@@ -523,7 +616,7 @@ function mapa(t){
     : `<div style="position:absolute;left:28px;right:28px;top:10px;z-index:2;text-align:center">
         <div class="card" style="display:inline-block;padding:8px 22px;background:#c74b7b;color:#fff;transform:rotate(-1.5deg)">
         <div style="font-size:11px;font-weight:900;opacity:.9">UNIDAD 2 · TÁCTICAS</div><div class="row" style="gap:10px"><span class="disp" style="font-size:22px">Clavadas</span><span class="chip" style="color:#3b2a1f;font-size:13px">${iconC('star','#f2b234')} 8/24</span></div></div></div>`;
-  const side = `<div style="position:absolute;right:${t==='b'?14:16}px;top:${y0+4*step+24}px;z-index:3">${coach(t,46)}</div>`;
+  const side = `<div style="position:absolute;right:${t==='b'?14:16}px;top:${y0+4*step+24}px;z-index:3">${coach(t,48,'pista')}</div>`;
   return `<div class="status" style="position:relative;z-index:3"><span>9:41</span><span>●●● ▮</span></div>
    <div class="body"><div class="map">${scenery}<svg class="trail" viewBox="0 0 340 664" preserveAspectRatio="xMinYMin">${trail}</svg>${head}${nodeHtml}${side}</div></div>${nav(t,1)}`;
 }
@@ -582,7 +675,7 @@ function puzzle(t){
       <span class="chip" style="color:${combo};${t==='a'?'background:#ffe3ef':''}${t==='b'?'text-shadow:0 0 8px '+combo:''}">${I(t,'bolt',t==='c'?combo:'currentColor')} Combo ×3</span>
       <span class="chip" style="color:${t==='c'?'var(--ink)':p.fin};${t==='a'?'background:#e1f5ff':''}">${I(t,'puzzle',t==='c'?p.fin:'currentColor')} <span class="${t==='b'?'num':''}">1 180</span></span>
     </div>
-    <div class="row" style="gap:10px;align-items:flex-start;position:relative">${coach(t,48)}
+    <div class="row" style="gap:10px;align-items:flex-start;position:relative">${coach(t,48,'piensa')}
       <div class="bubble" style="flex:1"><b>Juegan blancas.</b> Un caballo puede atacar dos piezas a la vez.</div></div>
     <div style="position:relative">${board(PUZ,['g5'],['f7'])}
       <div class="float-xp disp" style="right:6px;top:-30px;font-size:22px;color:${t==='b'?'#c6f432':t==='c'?'#3f8a5f':'#5fc40b'};${t==='b'?'text-shadow:0 0 10px #c6f432':''}">+10</div></div>
@@ -612,6 +705,13 @@ function dirHtml(t){
        <div><h4>Animación</h4><div style="font-size:14px">${d.anim}</div><button class="replay" data-replay="${t}">▶ Reproducir animaciones</button></div>
      </div>
    </div>
+   ${t!=='a'?`<div class="spec" style="margin:-8px 0 28px;display:block">
+     <h4>${t==='b'?'Entrenadores (los tres de la app, con marco arcade: aro de neón que cambia de color con el ánimo, luz de contorno cian/magenta, rejilla y piloto)':'Entrenadores (los tres de la app, con marco de pegatina: contorno de tinta, sombra desplazada, costura y chapa del color del ánimo)'}</h4>
+     <div style="display:flex;gap:26px;flex-wrap:wrap;align-items:flex-end;margin-top:12px">
+      ${['vera','marco','alex'].map(w=>`<div style="text-align:center">${coachB('explica',96,w,t)}<div class="disp" style="font-size:14px;margin-top:6px">${w[0].toUpperCase()+w.slice(1)}</div></div>`).join('')}
+      <div style="width:1px;align-self:stretch;background:currentColor;opacity:.2"></div>
+      ${Object.keys(FACE).map(m=>`<div style="text-align:center">${coachB(m,72,'vera',t)}<div style="font-size:11px;opacity:.7;margin-top:4px">${MOOD_LBL[m]}</div></div>`).join('')}
+     </div></div>`:''}
    <div class="phones">
      ${[['Inicio',inicio],['Mapa de lecciones',mapa],['Fin de lección',fin],['Puzzle (bloque 2/4)',puzzle]].map(([l,f])=>`<div class="phone-wrap"><h3>${l}</h3><div class="phone"><div class="screen">${f(t)}</div></div></div>`).join('')}
    </div></div></section>`;

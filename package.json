@@ -13,6 +13,7 @@
     "data:puzzles": "node scripts/fetch-puzzles.ts",
     "data:openings": "node scripts/fetch-openings.ts",
     "data:safe-moves": "node scripts/build-safe-moves.ts",
+    "data:explorer": "node scripts/build-explorer.ts",
     "predev": "node scripts/copy-engine.ts",
     "prebuild": "node scripts/copy-engine.ts",
     "validate:content": "node scripts/validate-content.ts",

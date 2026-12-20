@@ -1,6 +1,7 @@
 import { isNative } from '../../lib/native'
 import { t } from '../../i18n'
 import { MAIA_RATINGS } from '../../lib/bot'
+import { EXPLORER_FILES } from '../../lib/explorer'
 
 /**
  * «Descargar todo para usar sin conexión»: el precache del service worker solo lleva el armazón de la app;
@@ -12,8 +13,8 @@ import { MAIA_RATINGS } from '../../lib/bot'
 export const offlineDownloadAvailable = () => typeof navigator !== 'undefined' && 'serviceWorker' in navigator && !isNative()
 
 const ENGINE = ['stockfish-19-lite-single.js', 'stockfish-19-lite-single.wasm']
-/** Datos pequeños de juegos que no dependen de tu rating (NEW-006 «¿Cuál no pierde?», 29 KB). */
-const DATA = ['data/safe-moves.json']
+/** Datos pequeños que no dependen de tu rating: NEW-006 «¿Cuál no pierde?» (29 KB) y NEW-015 estadísticas de apertura. */
+const DATA = ['data/safe-moves.json', ...EXPLORER_FILES]
 /** NEW-014: redes del rival «humano» (Maia-1, ≈1,3 MB cada una). */
 const MAIA = MAIA_RATINGS.map((r) => `maia/maia-${r}.bin`)
 const DONE_KEY = 'jaque:offline-at'

@@ -317,3 +317,24 @@ lección, inglés: «Passed pawn» marcado y altavoz oculto al no haber voz ingl
 - Pruebas: `npm test`, lint y build pasan. Vista previa a 375 px y escritorio: selector, partida contra «Humano · 1100»
   (1.e4 e5) y «Humano · 1700» con negras (abre 1.e4), y caída al entrenador con el modelo ausente. ≈50 ms por jugada
   en el navegador de escritorio; sin medir en un móvil real.
+
+## I13 — NEW-015 Estadísticas de apertura precalculadas (2026-12-20)
+- Fuente: la API del explorador de Lichess responde **401** sin sesión (el script la prueba con una petición y no
+  usa tokens) → base abierta de partidas de Lichess (CC0): primeros 1200 MB de 2026-11 en `.cache/`, 3,85 M partidas
+  leídas en ~1 min con `zlib.createZstdDecompress`. Detalle, franjas y límites en `docs/explorer-data.md`.
+- `scripts/build-explorer.ts` (`npm run data:explorer`) + `scripts/lib/explorer.ts` (tests): árbol por nivel con las
+  posiciones de los 30 repertorios y un paso más (datos de los huecos); blitz/rápidas/clásicas por media de rating
+  (N1 600–1300 … N5 1900–2600); hasta 6 jugadas por posición (≥ 1 %, siempre la del repertorio); ≥ 20 partidas.
+  Salida `public/data/explorer/n1…n5.json`: 92–270 KB (22–58 KB con gzip), 670–2 130 posiciones cada uno.
+  Cobertura de las jugadas de repertorio: N1 98 %, N2–N3 ≈ 78 %, N4–N5 ≈ 74 % (las líneas profundas tienen pocas
+  partidas en la muestra; se puede ampliar con `--mb`).
+- Cliente: `lib/explorer.ts` (`moveStat`, `topMoves`, `wdl`; tests), `features/openings/explorerData.ts` (carga por
+  nivel; nivel del repertorio de la línea o el tuyo), `HumanStats.tsx` (`WdlBar`, `HumanStat`).
+- Interfaz: entrenador de líneas → barra de la última jugada vista por tu color + corona «Favorita» o la más jugada;
+  «Te juegan y no lo tienes» → barra de cómo te va contra esa respuesta + corona con la contestación más jugada;
+  «Añadir respuesta» → las 3 contestaciones humanas con barra (se tocan para elegirlas). Crédito en Acerca de.
+- Sin conexión: caché `jaque-data` (StaleWhileRevalidate) y «Descargar todo» (`account/offline.ts`). Textos en
+  `i18n/en/improve13.ts`.
+- Pruebas: `npm test` (485), lint y build pasan. Vista previa a 375 px y escritorio con repertorio y huecos sembrados:
+  barras y coronas en la lista de huecos, elegir 2.Ac4 / 2.d4 desde las barras humanas y barra en el entrenador
+  (2…Cc6 «Favorita», 3…Ac5 con 3…Cf6 como la más jugada). Sin errores nuevos en consola.

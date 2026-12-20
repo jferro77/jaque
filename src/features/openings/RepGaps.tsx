@@ -10,6 +10,10 @@ import { openingName } from '../../lib/openingNames'
 import { getEngine } from '../engine/engine'
 import { t } from '../../i18n'
 import { CoachSays, GlyphTile, SectionHead } from '../../ui/kit'
+import { Chess } from 'chess.js'
+import { moveStat, topMoves, type ExplorerData } from '../../lib/explorer'
+import { plyLabel, useExplorer } from './explorerData'
+import { WdlBar } from './HumanStats'
 
 const OPENINGS = 'var(--color-openings)'
 
@@ -40,7 +44,20 @@ export function CoverageRing({ covered, total, size = 44 }: { covered: number; t
 }
 
 /** Lista «te juegan y no lo tienes» (NEW-009). */
-export function GapList({ gaps, locked, limit, onAnswer }: { gaps: ReplyStatus[]; locked: boolean; limit: number; onAnswer: (g: ReplyStatus) => void }) {
+export function GapList({
+  gaps,
+  locked,
+  limit,
+  onAnswer,
+  dataFor,
+}: {
+  gaps: ReplyStatus[]
+  locked: boolean
+  limit: number
+  onAnswer: (g: ReplyStatus) => void
+  /** NEW-015: estadísticas humanas de la franja del hueco, si ya están cargadas. */
+  dataFor?: (g: ReplyStatus) => ExplorerData | undefined
+}) {
   return (
     <section className="space-y-3" data-testid="rep-gaps">
       <div className="flex flex-wrap items-center gap-2">
@@ -65,6 +82,7 @@ export function GapList({ gaps, locked, limit, onAnswer }: { gaps: ReplyStatus[]
                 </span>
               </div>
               <p className="figure text-xl leading-none">{move}</p>
+              <GapHuman gap={g} data={dataFor?.(g)} />
               <p className="sr-only">{t('Te han jugado {move} {n} veces y no lo tienes', { move, n: g.count })}</p>
               <button className="btn btn-primary w-full gap-1 whitespace-nowrap px-1.5 text-[13px]" disabled={locked} onClick={() => onAnswer(g)}>
                 <Icon name={locked ? 'lock' : 'play'} size={14} /> {t('Añadir respuesta')}
@@ -77,17 +95,48 @@ export function GapList({ gaps, locked, limit, onAnswer }: { gaps: ReplyStatus[]
   )
 }
 
+/** NEW-015: cómo te va contra esa respuesta y la contestación que más juegan las personas de tu franja. */
+function GapHuman({ gap, data }: { gap: ReplyStatus; data?: ExplorerData }) {
+  const stat = moveStat(data, gap.uci, gap.color)
+  const best = topMoves(data, gap.uci, gap.color, 1)[0]
+  if (!stat || !data) return null
+  const label = plyLabel(gap.uci.length - 1, stat.san)
+  const answer = best ? plyLabel(gap.uci.length, best.san) : null
+  const text = t('Contra {move}, las personas de {lo}–{hi} con tu color ganan {w} %, hacen tablas {d} % y pierden {l} % ({n} partidas).', {
+    move: label,
+    lo: data.band[0],
+    hi: data.band[1],
+    w: stat.win,
+    d: stat.draw,
+    l: stat.loss,
+    n: stat.n,
+  })
+  return (
+    <div className="flex w-full flex-col items-center gap-1.5" role="img" aria-label={answer ? `${text} ${t('La respuesta más jugada: {move}.', { move: answer })}` : text} title={text} data-testid="gap-human">
+      <WdlBar stat={stat} className="w-full" />
+      {answer && (
+        <span className="inline-flex items-center gap-1 rounded-full bg-gray-800 px-2 py-0.5 text-xs font-bold text-gray-200">
+          <Icon name="crown" size={12} /> {answer}
+        </span>
+      )}
+    </div>
+  )
+}
+
 /** Elegir la respuesta a un hueco: el motor propone la mejor; puedes jugar otra en el tablero. */
 export function GapAnswer({
   gap,
   parent,
   book,
+  dataLevel,
   onDone,
   onCancel,
 }: {
   gap: ReplyStatus
   parent?: RepertoireLine
   book: Opening[]
+  /** NEW-015: nivel (franja de rating) de las estadísticas humanas. */
+  dataLevel: number
   onDone: (lineId: string) => void
   onCancel: () => void
 }) {
@@ -96,6 +145,8 @@ export function GapAnswer({
   const [mine, setMine] = useState<string | null>(null)
   const [thinking, setThinking] = useState(true)
   const choice = mine ?? best
+  const human = useExplorer([dataLevel]).get(dataLevel)
+  const humanTop = topMoves(human, gap.uci, gap.color, 3)
 
   useEffect(() => {
     let live = true
@@ -159,6 +210,29 @@ export function GapAnswer({
             <p className="font-semibold">{t('Juega tu respuesta en el tablero.')}</p>
           )}
         </CoachSays>
+        {humanTop.length > 0 && human && (
+          <div className="space-y-1.5" data-testid="gap-human-top">
+            <p className="flex items-center gap-1.5 text-xs font-bold text-gray-400">
+              <Icon name="swords" size={14} /> {t('Lo que juegan las personas de {lo}–{hi}', { lo: human.band[0], hi: human.band[1] })}
+            </p>
+            {humanTop.map((m, i) => {
+              const uci = sanToUci(fen, m.san)
+              const label = plyLabel(gap.uci.length, m.san)
+              return (
+                <button
+                  key={m.san}
+                  className={`flex w-full items-center gap-2 rounded-[12px] px-2 py-1.5 text-left hover:bg-gray-800 ${uci && uci === choice ? 'bg-gray-800 ring-2 ring-openings' : ''}`}
+                  onClick={() => uci && setMine(uci)}
+                  aria-label={t('{move}: ganas {w} %, tablas {d} %, pierdes {l} % ({n} partidas)', { move: label, w: m.win, d: m.draw, l: m.loss, n: m.n })}
+                >
+                  <span className="figure w-16 shrink-0 font-bold">{label}</span>
+                  <WdlBar stat={m} />
+                  <span className="w-4 shrink-0 text-[#c6f432]">{i === 0 && <Icon name="crown" size={14} />}</span>
+                </button>
+              )
+            })}
+          </div>
+        )}
         <div className="flex flex-wrap gap-2">
           <button className="btn btn-primary min-h-12 rounded-full px-6" disabled={!full} onClick={add}>
             <Icon name="check" size={18} /> {t('Añadir a mi repertorio')}
@@ -175,4 +249,14 @@ export function GapAnswer({
       </div>
     </div>
   )
+}
+
+/** UCI de una jugada SAN en `fen` (null si no es legal). */
+function sanToUci(fen: string, san: string): string | null {
+  try {
+    const m = new Chess(fen).move(san)
+    return m.from + m.to + (m.promotion ?? '')
+  } catch {
+    return null
+  }
 }

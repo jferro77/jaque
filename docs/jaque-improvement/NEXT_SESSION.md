@@ -1,9 +1,8 @@
 # Siguiente sesión
 
 ## Etapa «Mejora continua» — estado (2026-12-20)
-**I1–I12 y A1 hechas** (I12: NEW-014 «Implementada», Maia-1 en `lib/maia/` + «Estilo: Humano» en Jugar; modelos en `public/maia/`) (I11: NEW-013 «Implementada», `lib/weekly.ts` + `features/plan/WeeklyCard.tsx`) (I10: NEW-010 «Implementada», partidas en `content/masters.json`) (I8–I9: NEW-009, NEW-011 y NEW-012 «Implementada»; I1–I7 «Verificada» por A1).
-**Siguiente: sesión I13**, NEW-015 Estadísticas de apertura precalculadas (ficha en `FEATURE_IDEAS.md`). Después, la
-auditoría A2 (I8–I13). Glosario: `content/glossary.json` + `i18n/en/glossary.ts` (validados por
+**I1–I13 y A1 hechas** (I13: NEW-015 «Implementada», datos `public/data/explorer/n1…n5.json` con `npm run data:explorer`, fuente en `docs/explorer-data.md`; UI en `features/openings/HumanStats.tsx`) (I12: NEW-014 «Implementada», Maia-1 en `lib/maia/` + «Estilo: Humano» en Jugar; modelos en `public/maia/`) (I11: NEW-013 «Implementada», `lib/weekly.ts` + `features/plan/WeeklyCard.tsx`) (I10: NEW-010 «Implementada», partidas en `content/masters.json`) (I8–I9: NEW-009, NEW-011 y NEW-012 «Implementada»; I1–I7 «Verificada» por A1).
+**Siguiente: sesión A2**, auditoría selectiva de I8–I13 (NEW-009…015) en `MODIFIED_SCOPE_AUDIT.md`, como A1. Glosario: `content/glossary.json` + `i18n/en/glossary.ts` (validados por
 `validate:content`), `GlossText`/`GlossaryScope` en `features/glossary/`. Voz: `ui/speech.ts` y `ui/SpeakButton.tsx`
 (ya en `CoachSays` y `CoachText`). Huecos del repertorio: `lib/deviations.ts` y tabla `repReplies` (I13 puede
 usarlos). Pistas: `ui/hotkeys.ts` (`useHotkeys`) y `ui/ShortcutsHelp.tsx` para atajos nuevos; `Board` admite

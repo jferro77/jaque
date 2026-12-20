@@ -34,6 +34,9 @@ import { coverage, repertoireGaps, repLimit, replyStatus, type ReplyRecord, type
 import { currentLevel } from '../plan/level'
 import { addRepertoireLine, backfillReplies } from './replyStore'
 import { CoverageRing, GapAnswer, GapList } from './RepGaps'
+import { lineLevel, plyLabel, useExplorer } from './explorerData'
+import { moveStat } from '../../lib/explorer'
+import { HumanStat } from './HumanStats'
 
 const OPENINGS = 'var(--color-openings)'
 
@@ -75,6 +78,12 @@ export default function OpeningTrainer({ onChooseRepertoire, onLesson }: { onCho
   const [level, setLevel] = useState(1)
   const [answering, setAnswering] = useState<ReplyStatus | null>(null)
   const [added, setAdded] = useState<string | null>(null)
+  /** NEW-015: estadísticas humanas de los niveles de los huecos que se ven. */
+  const explorer = useExplorer(
+    repertoireGaps(replyStatus(replies, lines), repLimit(level).ply)
+      .slice(0, 8)
+      .map((g) => lineLevel(lines.find((l) => l.id === g.lineId), level)),
+  )
 
   async function reload() {
     const all = await db.repertoire.orderBy('id').toArray()
@@ -111,6 +120,7 @@ export default function OpeningTrainer({ onChooseRepertoire, onLesson }: { onCho
       <TrainSession
         line={session.line}
         learn={session.learn}
+        dataLevel={lineLevel(session.line, level)}
         onLesson={onLesson}
         onExit={() => {
           setSession(null)
@@ -125,6 +135,7 @@ export default function OpeningTrainer({ onChooseRepertoire, onLesson }: { onCho
         gap={answering}
         parent={lines.find((l) => l.id === answering.lineId)}
         book={book}
+        dataLevel={lineLevel(lines.find((l) => l.id === answering.lineId), level)}
         onCancel={() => setAnswering(null)}
         onDone={(id) => {
           setAnswering(null)
@@ -138,6 +149,7 @@ export default function OpeningTrainer({ onChooseRepertoire, onLesson }: { onCho
   const limit = repLimit(level)
   const status = replyStatus(replies, lines)
   const gaps = repertoireGaps(status, limit.ply).slice(0, 8)
+  const gapLevel = (g: ReplyStatus) => lineLevel(lines.find((l) => l.id === g.lineId), level)
   const justAdded = added ? lines.find((l) => l.id === added) : undefined
   // En el orden en que salen en pantalla (por opción de repertorio).
   const toLearn = groupLines(lines).flatMap(([, g]) => g).filter((l) => !l.learned)
@@ -200,7 +212,7 @@ export default function OpeningTrainer({ onChooseRepertoire, onLesson }: { onCho
           </div>
         </CoachSays>
       )}
-      {gaps.length > 0 && <GapList gaps={gaps} locked={lines.length >= limit.lines} limit={limit.lines} onAnswer={setAnswering} />}
+      {gaps.length > 0 && <GapList gaps={gaps} dataFor={(g) => explorer.get(gapLevel(g))} locked={lines.length >= limit.lines} limit={limit.lines} onAnswer={setAnswering} />}
       <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <section aria-labelledby="rep-title">
           <h2 id="rep-title" className="mb-3 text-xl">
@@ -390,7 +402,20 @@ function AddLine({ onAdded }: { onAdded: () => void }) {
   )
 }
 
-function TrainSession({ line, learn, onExit, onLesson }: { line: RepertoireLine; learn: boolean; onExit: () => void; onLesson?: (id: string) => void }) {
+function TrainSession({
+  line,
+  learn,
+  dataLevel,
+  onExit,
+  onLesson,
+}: {
+  line: RepertoireLine
+  learn: boolean
+  dataLevel: number
+  onExit: () => void
+  onLesson?: (id: string) => void
+}) {
+  const human = useExplorer([dataLevel]).get(dataLevel)
   const [steps] = useState<LineStep[]>(() => lineSteps(line.uci, line.color))
   const [note] = useState(() => lineNote(line))
   const [lesson] = useState(() => lineLesson(line))
@@ -493,6 +518,12 @@ function TrainSession({ line, learn, onExit, onLesson }: { line: RepertoireLine;
           <div className="h-full rounded-full bg-openings transition-[width] duration-300" style={{ width: `${(Math.min(ply, steps.length) / Math.max(1, steps.length)) * 100}%` }} />
         </div>
         <p className="font-mono text-sm text-gray-300">{formatLine(steps, ply) || '—'}</p>
+        {(() => {
+          // NEW-015: cómo les va a las personas con la última jugada y cuál juegan más ahí.
+          const i = Math.min(ply, steps.length) - 1
+          const stat = i >= 0 ? moveStat(human, line.uci.slice(0, i + 1), line.color) : undefined
+          return stat && human ? <HumanStat stat={stat} label={plyLabel(i, steps[i].san)} topLabel={plyLabel(i, stat.top)} band={human.band} /> : null
+        })()}
         {learn && !done && current?.byUser &&
           (keyNote(ply) ? (
             <CoachTip mood="pista" testId="move-note" text={`${t('Juega')} ${localSan(current.san)}: ${keyNote(ply)}`} />

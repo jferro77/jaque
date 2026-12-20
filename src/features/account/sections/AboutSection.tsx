@@ -41,6 +41,7 @@ const CREDITS: { name: string; what: string; license: string; url: string }[] = 
   { name: 'Inter', what: t('tipografía'), license: 'OFL-1.1', url: 'https://github.com/rsms/inter' },
   { name: t('Puzzles de Lichess'), what: t('base de puzzles'), license: 'CC0', url: 'https://database.lichess.org/#puzzles' },
   { name: 'lichess-org/chess-openings', what: t('nombres de aperturas'), license: 'CC0', url: 'https://github.com/lichess-org/chess-openings' },
+  { name: t('Partidas de Lichess'), what: t('estadísticas de apertura'), license: 'CC0', url: 'https://database.lichess.org/' },
 ]
 
 /** Acerca de: licencias, código fuente y enlace a Privacidad. */

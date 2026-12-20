@@ -1572,3 +1572,9 @@ anillos dentro de la tarjeta del plan y medalla de temporada en Logros; sin cast
 ## 2026-12-20 — Mejora continua I12
 NEW-014 «Rival humano»: Maia-1 (GPL-3, 1,3 MB por nivel) con inferencia propia en TypeScript; opción «Estilo:
 Humano» en Jugar, descarga bajo demanda y en «Descargar todo», y vuelta al rival actual si falla. Siguiente: I13.
+
+## 2026-12-20 — Mejora continua I13
+NEW-015 «Estadísticas de apertura»: barras victorias/tablas/derrotas y jugada favorita de personas de tu franja en
+el entrenador de aperturas y en los huecos del repertorio. Datos precalculados (`npm run data:explorer`) de 3,8 M
+partidas de la base abierta de Lichess (CC0; la API del explorador pide sesión), 5 JSON por nivel (22–58 KB
+comprimidos), sin conexión. Fuente en `docs/explorer-data.md`. Siguiente: auditoría A2 (I8–I13).

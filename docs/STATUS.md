@@ -1749,6 +1749,56 @@ Pendiente:
   piezas del camino.
 - Siguiente: Fase 5 (bucle de sesión: recompensas al terminar y combos).
 
+## Diversión y motivación — Fase 5: bucle de sesión (fin común, combos y misiones) ✅ (2026-12-20)
+Hecho:
+- **Lógica pura** `src/lib/session.ts` y `src/lib/missions.ts` (+ 14 tests en `session.test.ts`):
+  - Resultado común (`SessionResult`: tipo, ejercicios, a la primera, mejor combo, XP, id), precisión y estrellas
+    (mismas reglas que el mapa). Combo `nextCombo` (solo aciertos a la primera) y bonificación al terminar
+    `comboBonus` (×3 → 3 XP, +3 por cada ×, tope 15).
+  - **Cofre de sesión**: solo con 3 estrellas, ≥ 3 ejercicios y como mucho 3 al día; contenido determinista por el id
+    de la sesión y visible antes de abrir: 10/15/20 XP o un **congelador** (+5 XP) si cabe y hay racha.
+    El congelador sale de un evento de XP (`chest`, ref `session:<id>:freeze`) que `computeStreak` lee como
+    congelador extra (mismo tope de 2): sincronizado y sin estado nuevo.
+  - **Misiones diarias**: 3 al día, una por grupo («haz»: 5 puzzles / lección / práctica; «hazlo bien»: combo ×5 /
+    sesión de 3 estrellas; «constancia»: 5 repasos / 3 jugadas de repertorio / objetivo diario), deterministas por el
+    día y solo entre las posibles hoy. Progreso con los eventos de XP del día y las marcas `dayMarks` (mejor combo y
+    sesiones perfectas). +10 XP por misión y +15 por las tres, una vez (ref `mission:<día>:<tipo>`).
+- **Pantalla de fin** `features/gamification/SessionEnd.tsx` (cierre en `sessionStore.ts`: `finishSession`,
+  `syncMissions`, `openSessionChest`): entrenador, estrellas, XP que cuenta, precisión, mejor combo (+XP), racha (+1 si
+  la encendió), barra del objetivo diario que sube (celebra al cruzarlo), misiones de hoy (las recién cumplidas saltan
+  con «+10 XP») y cofre. La usan las **4 actividades**:
+  - **Lección** (`LessonViewer`): sustituye a la tarjeta final; objetivos dentro, «Siguiente: …» como botón de juego,
+    «Repasar lo fallado», «Practicar» y «Repetir» como secundarios. Combo en directo en la cabecera y sonido por acierto.
+  - **Bloque de puzzles** (`PuzzleTrainer`): bloques de 5 (o los de la tarea del plan, ruta `&n=`, 3–10) con
+    contador N/5 en barra (verde/rojo por puzzle), `ComboBadge`, sonido de acierto/fallo y «Ver resultado» al final;
+    «Otro bloque» empieza otro. También en el modo Repaso (fin como «repaso»).
+  - **Repaso de lecciones** (`LessonReview`): combo y sonido; fin común.
+  - **Práctica suelta** (`PracticeRunner`): da XP por fin (`practice`, 10 o 5; una vez al día por práctica) y acaba en
+    la pantalla común con «Siguiente práctica», «Volver» y «Otra vez».
+- **Misiones de hoy en Inicio** (`DailyPlan`): tarjeta con 3 anillos (`DailyRing`) encima del reto semanal, en el
+  mismo bloque «Misiones»; tocar un anillo abre su actividad. Al cargar se cobran las cumplidas que falten.
+- Sincronización: `dayMarks` se fusiona con el máximo del día y `dailyMissions` se queda con las elegidas primero
+  (`syncSpecs.ts`). Fuentes de XP nuevas: `practice`, `mission`, `combo`.
+- Muestra en `/?v=kit` (bloque «Misiones de hoy»); skill `jaque-ui` y borrador `docs/jaque-ui-skill.md` actualizados.
+- Recorrido en el navegador a 375 px: bloque de 3 puzzles resuelto (3 estrellas, ×3, +3 XP de combo, cofre con 15 XP
+  abierto y misiones) en Arcade; lección N1-APE-02 (3 estrellas, objetivo cumplido y misión «objetivo» cobrada),
+  repaso de lecciones (tarjeta forzada a vencida) y práctica (fin disparado desde sus props) en Cuaderno; Inicio con
+  misiones y reto semanal. Sin errores en consola. Textos traducidos (`src/i18n/en/diversion5.ts`).
+  546 tests, lint sin avisos y build OK.
+
+Decisiones:
+- El cofre no es aleatorio: sale por una sesión perfecta y su contenido se ve antes de abrirlo («Dentro: 15 XP»).
+  Si se sale sin abrirlo, se pierde (solo ese). Los desbloqueables del cofre quedan para la Fase 7.
+- Las lecciones solo dan XP la primera vez (como antes): al repetirlas, la pantalla muestra 0 XP pero sí estrellas,
+  combo y misiones. Sin cofre en lecciones/prácticas con menos de 3 ejercicios.
+- La misión «objetivo diario» no cuenta el XP de las propias misiones.
+- El jefe de unidad (F4) mantiene su propio resultado; no es una de las 4 actividades del criterio.
+
+Pendiente:
+- Contrarreloj, Sin fallos, puzzle del día, errores de partidas y aperturas siguen con su final propio (Fases 6 y 8).
+- Probar sonido, vibración y confeti de la pantalla de fin en un Android real (Fase 9).
+- Siguiente: Fase 6 (repaso que engancha).
+
 ## Análisis de partidas — Fase 1: investigación ✅ (2026-12-20)
 Hecho:
 - `docs/investigacion-analisis.md`: cómo clasifican y presentan las jugadas Chess.com (Classification V2 por puntos

@@ -2460,5 +2460,7 @@ El usuario quiere que la revisión salga «igualita que Chess.com». Con la cach
 - **Google:** la pantalla de consentimiento (proyecto `jaque-517318`) pasó de «Prueba» a «En producción»; antes solo
   podía entrar la cuenta del dueño. Página principal y privacidad rellenas; sin logotipo, porque subirlo obliga a
   pasar la verificación de Google.
-- **Enlace por correo:** pendiente. Supabase no tiene SMTP propio (2 correos por hora, solo a miembros del proyecto).
-  Plan: una cuenta de Gmail para Jaque con contraseña de aplicación (Brevo y Resend piden dominio propio).
+- **Enlace por correo:** SMTP propio activado en Supabase con Gmail (`smtp.gmail.com`, 465, contraseña de aplicación
+  guardada solo en Supabase); 30 correos por hora. Envío de prueba aceptado (HTTP 200); falta que el usuario confirme
+  que llegó y en qué bandeja. Brevo y Resend piden dominio propio: opción si algún día se compra uno.
+- Las plantillas de los correos se quedan en inglés por decisión del usuario.

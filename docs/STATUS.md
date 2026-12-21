@@ -1895,9 +1895,9 @@ Decisiones:
 - Amigos sin solicitudes: compartir tu código ya es el consentimiento. Sin correos ni nombres reales.
 
 Pendiente:
-- **Aplicar `supabase/migrations/0008_friends.sql` en el SQL Editor** (`docs/supabase.md` §10). Hasta entonces «Con
-  tus amigos» avisa de que el servidor no está preparado. El flujo con dos cuentas reales no se ha probado (no se tocó
-  producción).
+- `0008_friends.sql` **aplicada en producción** (2026-12-21, `npx supabase db query --remote=<ref> --yes --file …`).
+  Comprobado: 2 tablas con RLS, 5 políticas y las 3 funciones solo para `authenticated`. Falta probar el flujo con dos
+  cuentas reales (compartir, añadir por código, clasificación).
 - La vitrina entre dos dispositivos está probada con la fusión (tests) y la marca de subida, no con dos móviles reales.
 - Siguiente: Fase 8 (resto de pantallas, retorno y primera experiencia).
 

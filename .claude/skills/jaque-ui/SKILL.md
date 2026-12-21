@@ -81,7 +81,7 @@ Detalle de tokens: `docs/jaque-improvement/DESIGN_SYSTEM.md`.
 - **Competición** (F7): solo contra uno mismo (`GhostCard`, `lib/ghost.ts`: esta semana frente a la pasada a estas
   alturas) y con amigos reales por código (`FriendsCard`, `lib/friends.ts`, Supabase `0008_friends.sql`). Nunca
   rivales simulados.
-- `Coach mood size` (`src/ui/Coach.tsx`): el entrenador va dentro del marco del tema (B aro de neón; C disco de
+- `Coach mood size acc?` (`src/ui/Coach.tsx`; `acc` = atuendo, por defecto el equipado): el entrenador va dentro del marco del tema (B aro de neón; C disco de
   papel con tinta); el aro y el piloto se tiñen según el gesto. `CoachSays` (kit.tsx) = entrenador + bocadillo.
 
 ## Motor de feedback (`src/ui/juice.ts`) — un único punto

@@ -1951,9 +1951,6 @@ Decisiones:
 - Las misiones de 3 estrellas siguen contando sesiones de 1 ejercicio (puzzle del día); revisarlo en la Fase 9.
 
 Pendiente:
-- **`.claude/skills/jaque-ui/SKILL.md`**: el modo automático bloqueó escribir ahí; las líneas nuevas de la F8 están en
-  `docs/jaque-ui-skill.md` (sección del kit: barra de ventaja, cabeceras y navegación, Inicio, fin común) y hay que
-  copiarlas.
 - Los avisos push del servidor (`supabase/functions/send-reminders`) siguen con el texto antiguo (hay que desplegar la
   función para cambiarlo).
 - Listas internas (partidas, líneas de aperturas, secciones de Cuenta) mantienen su maquetación: solo cambian cabecera,

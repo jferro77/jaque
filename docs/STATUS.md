@@ -2434,7 +2434,7 @@ El usuario quiere que la revisión salga «igualita que Chess.com». Con la cach
 **Pruebas.** `e2e/analysis.spec.ts` nuevo; `e2e/views.spec.ts` cubre además jefe, memoria, defiende, vitrina y kit.
 602 tests, 53 e2e, lint y build OK.
 
-**No probado:** en un móvil real (tiempo, memoria y calor con 2–3 motores). Sin desplegar ni regenerar el APK.
+**En el móvil:** ver las medidas en la sección siguiente. Sin desplegar.
 
 ### Icono nuevo: rey de neón (2026-12-21)
 - Imagen del usuario en `assets/logo/original-rey-neon.jpg`; `scripts/build-logo.ts` rellena las esquinas y saca las
@@ -2443,4 +2443,15 @@ El usuario quiere que la revisión salga «igualita que Chess.com». Con la cach
   seguro. Los logos anteriores están en `assets/logo/original-lima/` y `original-naranja/`.
 - **Probar en el móvil sin tocar los datos del usuario:** `gradlew assembleDebug -Ppruebas` genera `app.jaque.pruebas`,
   que convive con `app.jaque` y tiene sus datos aparte. Compilar antes la web con `VITE_SUPABASE_*` vacías.
-- **Pendiente:** instalar en el móvil (Xiaomi pide confirmarlo en pantalla) y medir allí el análisis con varios motores.
+- **Medido en el Poco F3** (copia de pruebas, 1 partida de 60 posiciones a prof. 14, una vez por caso):
+
+| Motores | Tiempo | Memoria del proceso de la WebView |
+|---|---|---|
+| 1 | 51 s | 306 MB |
+| 2 (lo que usa por defecto) | 28 s | 419 MB |
+| 3 | 21,5 s | 432 MB |
+
+  Batería de 30,7 a 31,5 °C (pruebas cortas: el análisis seguido con 2 motores no está medido).
+- 18 pantallas recorridas en la copia: sin errores ni desbordes. Icono visto en los ajustes de Android; la pantalla de
+  carga no se llegó a capturar. Copia desinstalada.
+- `app.jaque` actualizada con `adb install -r` (conserva los datos); no se ha abierto. Web sin desplegar.

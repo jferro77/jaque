@@ -26,18 +26,24 @@ export function deviceTier(d: DeviceInfo): DeviceTier {
 
 /**
  * Medido en un ordenador de 16 núcleos (33 posiciones, MultiPV 2): prof. 10 ≈ 15 ms/posición, 12 ≈ 32, 14 ≈ 146
- * y 16 ≈ 646 (con picos de 12 s). Subir a 14 cuesta ×4,5 y la profundidad adaptativa ya afina las jugadas
- * clave, así que ni un ordenador potente pasa de 12 por defecto; la gama baja baja a 10.
+ * y 16 ≈ 646 (con picos de 12 s).
+ *
+ * Acierto frente a Chess.com (49 partidas, 3.655 jugadas; arreglo del análisis, 2026-12-21): prof. 12 → 59 %,
+ * 14 → 61 %, 16 → 62,4 %, 18 → 63 %, y el Stockfish completo (red grande) a 16 → 63 %. Lo que queda es la
+ * fuerza del motor, no las reglas: ningún umbral mejora a prof. 16. Por eso el ordenador analiza a 16
+ * (≈ 50 s por partida larga), el móvil a 14 (≈ ×4,5 de la 12, unos 30 s en un Poco F3) y la gama baja sigue en 10.
  */
-const DEPTH_BY_TIER: Record<DeviceTier, number> = { low: 10, mid: 12, high: 12 }
-
-/** Profundidad por defecto del análisis de partidas: 10 en gama baja, 12 en el resto. */
 export function defaultDepth(d: DeviceInfo): number {
-  return DEPTH_BY_TIER[deviceTier(d)]
+  const tier = deviceTier(d)
+  if (tier === 'low') return 10
+  return d.mobile ? 14 : 16
 }
 
 /** Profundidad con la que se repasan las jugadas candidatas a «Gran jugada»/«Brillante». */
 export const DEEP_DEPTH = 16
+
+/** Tope de tiempo por posición del análisis base a prof. ≥ 14 (los picos de la 16 llegan a 12 s). */
+export const BASE_MOVETIME_MS = 4000
 
 /** Tope de tiempo por posición del repaso (la prof. 16 tiene picos de segundos; en el móvil, más). */
 export const DEEP_MOVETIME_MS = 1500
@@ -47,9 +53,11 @@ export const DEEP_MOVETIME_MS = 1500
  * posición (6,8 s por partida) y el repaso ≈ 1,1 s por posición. Con 4 candidatas y las «casi Gran jugada» el
  * repaso añadía un 53 % (3,2 candidatas por partida; 26 de 49 llegaban al tope). En el móvil solo se repasan las
  * «Brillante»/«Gran jugada» (lo que importa: quitar falsos positivos), como mucho 3.
+ * Desde la v4 de la revisión los sacrificios repasan también la posición de después (hasta 12 posiciones por
+ * partida en el banco): en el móvil se limita a 6 en total (≈ 7 s), las candidatas a «Brillante» primero.
  */
-export function deepLimits(d: DeviceInfo): { maxPlies: number; nearGreat: boolean } {
-  return d.mobile ? { maxPlies: 3, nearGreat: false } : { maxPlies: 4, nearGreat: true }
+export function deepLimits(d: DeviceInfo): { maxPlies: number; nearGreat: boolean; maxPositions?: number } {
+  return d.mobile ? { maxPlies: 3, nearGreat: false, maxPositions: 6 } : { maxPlies: 4, nearGreat: true }
 }
 
 /** Profundidad del repaso de las candidatas, o undefined si la base ya llega (no hace falta repasar). */

@@ -71,7 +71,7 @@ export default function VariationCard({ tree, id, userColor, thinking, onGo, onB
             <span className="h-3 w-3 animate-ping rounded-full bg-calc" />
           </span>
         )}
-        <p className="min-w-0 flex-1 text-[17px] font-extrabold leading-tight" style={d ? { color: CLASS_INFO[d.cls].color } : undefined}>
+        <p className="min-w-0 flex-1 text-[17px] font-extrabold leading-tight" style={d ? { color: CLASS_INFO[d.cls].ink } : undefined}>
           <span className="text-gray-100">{moveLabel(node)}</span> {d ? CLASS_INFO[d.cls].name.toLowerCase() : ''}
         </p>
         {ev && (

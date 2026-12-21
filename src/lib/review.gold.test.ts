@@ -47,6 +47,19 @@ function seq(moves: string[], lines: Record<number, EngineLine[]> = {}, o: Opts 
 
 const legal = (fen: string) => new Chess(fen).moves().length
 
+/** Revisa varias jugadas desde `fen`: `lines[i]` son las líneas de la posición anterior a la jugada i (y la final). */
+function run(fen: string, moves: string[], lines: EngineLine[][], o: Opts = {}): MoveReview[] {
+  return buildReview({
+    gameId: 'oro',
+    startFen: fen,
+    moves,
+    evals: lines.map((l) => ({ depth: 20, lines: l })),
+    bookPlies: 0,
+    whiteRating: o.rating ?? 1500,
+    blackRating: o.rating ?? 1500,
+  }).moves
+}
+
 describe('banco oro · Brillante', () => {
   // 12.Axb5 de 189062577488 (Chess.com: Brillante). El alfil come un peón y se queda colgado de la dama;
   // si ...Dxb5, Cxc7+ gana la dama. La 2.ª línea (Ab3) da +1,18.
@@ -145,6 +158,71 @@ describe('banco oro · Brillante', () => {
       [{ cp: -300, pv: ['d8e8'] }],
     )
     expect(m.cls).not.toBe('brilliant')
+  })
+})
+
+describe('banco oro · Brillante (arreglo, datos de Chess.com)', () => {
+  // 16...h4!! de 190174996786 (Chess.com: Brillante, 2515). 16.Af3 ataca la torre de e4 y las negras no la salvan:
+  // si 17.Axe4 Dxe4, el ataque por la columna h decide. Ignorar una amenaza nueva, pudiendo huir, es sacrificar.
+  const BEFORE_BF3 = '2k4r/ppp2pp1/2nb4/5q1p/3Pr3/1N2B1Pb/PPP1B2P/R2QR1K1 w - - 0 16'
+  it('ignorar la amenaza: 16...h4 deja la torre atacada por el alfil y es Brillante', () => {
+    const ms = run(BEFORE_BF3, ['Bf3', 'h4'], [
+      [{ cp: -300, pv: ['e2f3'] }],
+      [
+        { cp: 365, pv: ['h5h4', 'f3e4', 'f5e4'] },
+        { cp: 258, pv: ['e4e8'] },
+      ],
+      [{ cp: -365, pv: ['f3e4'] }],
+    ])
+    expect(ms[1].sacrifice?.piece).toBe('r')
+    expect(ms[1].cls).toBe('brilliant')
+  })
+
+  it('dejar en prise una pieza que no tenía escapatoria ni era amenaza nueva no es sacrificio', () => {
+    // Misma jugada, pero la torre ya estaba atacada antes de la jugada del rival (no hay amenaza nueva).
+    const ms = run('2k4r/ppp2pp1/2nb4/5q1p/3Pr3/1N2BBPb/PPP4P/R2QR1K1 w - - 0 16', ['Kh1', 'h4'], [
+      [{ cp: -300, pv: ['g1h1'] }],
+      [
+        { cp: 365, pv: ['h5h4'] },
+        { cp: 258, pv: ['e4e8'] },
+      ],
+      [{ cp: -365, pv: ['f3e4'] }],
+    ])
+    expect(ms[1].cls).not.toBe('brilliant')
+  })
+
+  // 12.Axb5!! y 13.Df3 de 189062577488: el alfil sigue en b5 colgado, pero ya se había entregado la jugada anterior
+  // (Chess.com: Brillante y Buena). Dejarlo ahí no es un sacrificio nuevo.
+  it('la pieza sacrificada la jugada anterior que sigue en prise no vuelve a ser Brillante', () => {
+    const ms = run('r1b1k1nr/p1pq1p1p/6p1/1p1Np3/2B1P3/8/PPP2PPP/R2QK2R w KQkq - 0 12', ['Bxb5', 'c6', 'Qf3'], [
+      [
+        { cp: 377, pv: ['c4b5', 'd7b5', 'd5c7'] },
+        { cp: 118, pv: ['c4b3'] },
+      ],
+      [{ cp: -377, pv: ['c7c6'] }],
+      [
+        { cp: 302, pv: ['d1f3'] },
+        { cp: 290, pv: ['d5c7'] },
+      ],
+      [{ cp: -302, pv: ['c6b5'] }],
+    ])
+    expect(ms[0].cls).toBe('brilliant')
+    expect(ms[2].cls).not.toBe('brilliant')
+  })
+
+  // 16.Db8+!! de la partida de la Ópera (Morphy, 1858): sacrificio de dama que da mate (…Cxb8 17.Td8#). Antes se
+  // descartaba como «trampa obvia» desde 1200; ahora esa regla solo vale para piezas menores.
+  it('sacrificio de dama con mate tras la captura: 16.Db8+ es Brillante', () => {
+    const m = one(
+      '4kb1r/p2n1ppp/4q3/4p1B1/4P3/1Q6/PPP2PPP/2KR4 w k - 0 16',
+      'Qb8+',
+      [
+        { mate: 2, pv: ['b3b8', 'd7b8', 'd1d8'] },
+        { cp: 452, pv: ['b3b5'] },
+      ],
+      [{ mate: -1, pv: ['d7b8', 'd1d8'] }],
+    )
+    expect(m.cls).toBe('brilliant')
   })
 })
 

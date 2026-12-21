@@ -14,7 +14,7 @@ import { t } from '../i18n/index.ts'
  */
 
 /** Cambia al subir umbrales o fórmulas: las revisiones guardadas con otra versión se rehacen. */
-export const REVIEW_VERSION = 3
+export const REVIEW_VERSION = 4
 
 export type MoveClass =
   | 'brilliant'
@@ -47,19 +47,25 @@ export const CLASS_ORDER: MoveClass[] = [
   'blunder',
 ]
 
-export const CLASS_INFO: Record<MoveClass, { name: string; symbol: string; color: string }> = {
-  brilliant: { name: t('Brillante'), symbol: '!!', color: '#22c3c9' },
-  great: { name: t('Gran jugada'), symbol: '!', color: '#5b8def' },
-  best: { name: t('Mejor'), symbol: '★', color: '#4caf50' },
-  excellent: { name: t('Excelente'), symbol: '👍', color: '#8bc34a' },
-  good: { name: t('Buena'), symbol: '✓', color: '#9aa88a' },
-  book: { name: t('Teoría'), symbol: '📖', color: '#b08d57' },
-  tricky: { name: t('Complicado'), symbol: '!?', color: '#a46ad8' },
-  forced: { name: t('Forzada'), symbol: '—', color: '#7d8590' },
-  inaccuracy: { name: t('Imprecisión'), symbol: '?!', color: '#e6c229' },
-  mistake: { name: t('Error'), symbol: '?', color: '#f08a24' },
-  miss: { name: t('Oportunidad perdida'), symbol: '✕', color: '#e2557b' },
-  blunder: { name: t('Error grave'), symbol: '??', color: '#e53935' },
+/**
+ * Nombre, signo y color de cada clase. `color` es el relleno del icono (`MoveBadge`, gráfico); `ink` es el color para
+ * TEXTO: `light-dark(tinta oscura, tinta clara)`, que el navegador resuelve con el `color-scheme` del modo (claro u
+ * oscuro, ver `ui/theme.ts`). Las dos tintas llegan a 4,5:1 sobre el papel de Cuaderno, el blanco de Arcade claro y
+ * los fondos oscuros de los dos temas (los colores de relleno se quedaban en 1,7–4 sobre los fondos claros).
+ */
+export const CLASS_INFO: Record<MoveClass, { name: string; symbol: string; color: string; ink: string }> = {
+  brilliant: { name: t('Brillante'), symbol: '!!', color: '#22c3c9', ink: 'light-dark(#0a7377, #22c3c9)' },
+  great: { name: t('Gran jugada'), symbol: '!', color: '#5b8def', ink: 'light-dark(#2f5fc4, #6f9cf5)' },
+  best: { name: t('Mejor'), symbol: '★', color: '#4caf50', ink: 'light-dark(#2b762f, #4caf50)' },
+  excellent: { name: t('Excelente'), symbol: '👍', color: '#8bc34a', ink: 'light-dark(#47751b, #8bc34a)' },
+  good: { name: t('Buena'), symbol: '✓', color: '#9aa88a', ink: 'light-dark(#5a6a4a, #9aa88a)' },
+  book: { name: t('Teoría'), symbol: '📖', color: '#b08d57', ink: 'light-dark(#7a5a2b, #c9a46b)' },
+  tricky: { name: t('Complicado'), symbol: '!?', color: '#a46ad8', ink: 'light-dark(#7b3fb0, #bf8ff0)' },
+  forced: { name: t('Forzada'), symbol: '—', color: '#7d8590', ink: 'light-dark(#555b64, #9aa1ab)' },
+  inaccuracy: { name: t('Imprecisión'), symbol: '?!', color: '#e6c229', ink: 'light-dark(#836500, #e6c229)' },
+  mistake: { name: t('Error'), symbol: '?', color: '#f08a24', ink: 'light-dark(#ac4c00, #f08a24)' },
+  miss: { name: t('Oportunidad perdida'), symbol: '✕', color: '#e2557b', ink: 'light-dark(#b8285a, #f07a9a)' },
+  blunder: { name: t('Error grave'), symbol: '??', color: '#e53935', ink: 'light-dark(#c62828, #ff6b66)' },
 }
 
 /** Clases que cuentan como fallo del jugador. */
@@ -92,16 +98,61 @@ export function winProb(s: Score): number {
   return 1 / (1 + Math.exp(-0.00368208 * cp))
 }
 
+/**
+ * Umbrales de la clasificación en un solo sitio (los scripts de calibración los cambian para barrerlos; la app no).
+ * Ver «Análisis de partidas — arreglo» en docs/STATUS.md y `npm run eval:review`.
+ */
+export const TUNING = {
+  /** Pendiente de la curva de puntos esperados por rating: clamp(base + R·slope, min, max). */
+  rfBase: 1.5,
+  rfSlope: 0,
+  rfMin: 1.5,
+  rfMax: 1.5,
+  /** Centipeones máximos (±) para los puntos esperados de la clasificación. */
+  cpClamp: 1000,
+  /** Pérdida máxima de cada clase (Mejor, Excelente, Buena, Imprecisión, Error; más = Error grave). */
+  best: 0.002,
+  excellent: 0.03,
+  good: 0.05,
+  inaccuracy: 0.08,
+  mistake: 0.25,
+  /** Error grave solo si quedas por debajo de esto (si no, Error). */
+  blunderBelow: 0.5,
+  /** Oportunidad perdida: regalo mínimo del rival, «ya ganado» (winProb) y EP mínimo tras la jugada. */
+  missGift: 0.1,
+  missWon: 0.97,
+  missAfter: 0.4,
+  /** Pérdida mínima para que una Imprecisión pueda ser Oportunidad perdida (0,1 = solo Error y Error grave). */
+  missMinLoss: 0.06,
+  /** Brillante: pérdida máxima (y bajo 1000), EP mínimo después, «ya ganado» (winProb de la 2.ª línea). */
+  brilliantLoss: 0.02,
+  brilliantLossLow: 0.03,
+  brilliantAfter: 0.5,
+  brilliantDecided: 0.93,
+  /** ¿Cuenta como sacrificio dejar en prise una pieza que ya estaba atacada (y se podía salvar)? */
+  keepHanging: true,
+  /** ¿Se descarta el Brillante si tomar la pieza permite mate en 1 (trampa obvia)? */
+  mateTrap: false,
+  /** Gran jugada: hueco mínimo con la 2.ª línea (desde 1200 y por debajo) y EP mínimo después. */
+  greatGap: 0.09,
+  greatGapLow: 0.08,
+  greatAfter: 0.3,
+  greatDecided: 0.93,
+  /** «Complicado» admite también un Error si pierde menos que esto. */
+  trickyLoss: 0.1,
+}
+
 /** Rating que se supone cuando no se conoce el del jugador. */
 export const DEFAULT_RATING = 1000
 
 /**
- * Pendiente de la curva de puntos esperados según el rating de quien mueve: a nivel bajo una ventaja vale menos
- * (curva más plana): ×0,7 a 400, ×1 a 1000 y ×1,25 desde 1500. Calibrado con las 13 partidas de referencia
- * de Chess.com (~1500): ×1,25 acierta más que ×1 (60 % frente a 58 % exacto).
+ * Pendiente de la curva de puntos esperados según el rating de quien mueve (`TUNING`). Hasta la v3 era más plana a
+ * nivel bajo (×0,7 a 400, ×1 a 1000, ×1,25 desde 1500), pero con 3 655 jugadas de Chess.com de 500 a 3400 eso
+ * escondía errores de los principiantes (bajo 1000 marcábamos 62 errores donde Chess.com marca 111). Ahora es ×1,5
+ * para todos: es la que más acierta (×1 55,8 %, ×1,25 58,1 %, ×1,5 58,8 %; más empinada sobran errores graves).
  */
 export function ratingFactor(rating = DEFAULT_RATING): number {
-  return Math.max(0.6, Math.min(1.25, 0.5 + rating / 2000))
+  return Math.max(TUNING.rfMin, Math.min(TUNING.rfMax, TUNING.rfBase + rating * TUNING.rfSlope))
 }
 
 /**
@@ -110,7 +161,7 @@ export function ratingFactor(rating = DEFAULT_RATING): number {
  */
 export function expectedPoints(s: Score, rating?: number): number {
   if (s.mate !== undefined) return s.mate > 0 ? 1 : 0
-  const cp = Math.max(-1000, Math.min(1000, s.cp ?? 0))
+  const cp = Math.max(-TUNING.cpClamp, Math.min(TUNING.cpClamp, s.cp ?? 0))
   return 1 / (1 + Math.exp(-0.00368208 * ratingFactor(rating) * cp))
 }
 
@@ -121,18 +172,17 @@ export function moveAccuracy(loss: number): number {
 }
 
 /**
- * Clasificación por pérdida (sin teoría, brillantes ni oportunidades perdidas). Umbrales de la especificación
- * (§7.1) con dos ajustes de la Fase 5: Excelente llega a 0,03 (nuestro Stockfish lite a prof. 12 tiene más ruido
- * que el de Chess.com y las pérdidas pequeñas salen infladas: en las 923 jugadas de referencia, sus «Excelente»
- * llegan a 0,026 en el percentil 75) y Error grave empieza en 0,25 (con la pendiente ×1,25 de ~1500 una misma
- * caída de centipeones pesa más; así salen menos errores graves de más). Ver `npm run eval:review`.
+ * Clasificación por pérdida (sin teoría, brillantes ni oportunidades perdidas), con los umbrales de `TUNING`:
+ * Excelente hasta 0,03 (Fase 5: nuestro Stockfish lite a prof. 12 infla las pérdidas pequeñas), Imprecisión hasta
+ * 0,08 (arreglo: los «Error» de Chess.com tienen la mediana en 0,099 y con 0,10 salían como Imprecisión) y Error
+ * grave desde 0,25. Ver `npm run eval:review`.
  */
 export function classByLoss(loss: number): MoveClass {
-  if (loss <= 0.002) return 'best'
-  if (loss <= 0.03) return 'excellent'
-  if (loss <= 0.05) return 'good'
-  if (loss <= 0.1) return 'inaccuracy'
-  if (loss <= 0.25) return 'mistake'
+  if (loss <= TUNING.best) return 'best'
+  if (loss <= TUNING.excellent) return 'excellent'
+  if (loss <= TUNING.good) return 'good'
+  if (loss <= TUNING.inaccuracy) return 'inaccuracy'
+  if (loss <= TUNING.mistake) return 'mistake'
   return 'blunder'
 }
 
@@ -284,16 +334,25 @@ export interface Sacrifice {
  * simple canje. Se descartan las piezas que ya estaban igual de colgadas antes (salvo la movida), la pieza movida
  * que estaba atrapada (desperado) y las que el rival no puede tomar sin dejar otra igual de valiosa en prise.
  */
-export function findSacrifice(before: Chess, move: Move, after: Chess, minGain = 2): Sacrifice | null {
+export function findSacrifice(before: Chess, move: Move, after: Chess, minGain = 2, prevFen?: string): Sacrifice | null {
   if (after.isCheckmate() || move.promotion) return null
   const me = move.color
   const captured = move.captured ? VALUE[move.captured] : 0
   const prevGain = new Map(enPrise(before, me).map((p) => [p.sq, p.gain]))
+  // Piezas que ya estaban en prise antes de la jugada anterior del rival: dejarlas no es un sacrificio nuevo.
+  const prev = prevFen ? new Chess(prevFen) : null
+  const olderGain = new Map(prev ? enPrise(prev, me).map((p) => [p.sq, p.gain]) : [])
+  const calm = ![...olderGain.values()].some((g) => g >= 2)
   let best: Sacrifice | null = null
   for (const p of enPrise(after, me)) {
     if (p.gain < minGain || VALUE[p.type] <= captured) continue
     const moved = p.sq === move.to
-    if (!moved && (prevGain.get(p.sq) ?? 0) >= p.gain) continue
+    // Una pieza que ya estaba en prise solo cuenta si se podía salvar (dejarla es ignorar la amenaza a propósito).
+    // Ignorar la amenaza (dejar en prise una pieza que el rival acaba de atacar, pudiendo salvarla) sí cuenta, como
+    // 16...h4!! de 190174996786 en Chess.com.
+    // Solo si no había ya otra pieza propia en prise (si no, es la continuación de un sacrificio anterior).
+    const ignored = TUNING.keepHanging && !!prev && calm && (olderGain.get(p.sq) ?? 0) < p.gain && savable(before, p.sq, me)
+    if (!moved && (prevGain.get(p.sq) ?? 0) >= p.gain && !ignored) continue
     // Canje: la torre come una menor, la ataca una sola menor y está defendida.
     if (moved && p.type === 'r' && captured === 3 && p.gain <= 2) continue
     if (!best || p.gain > best.gain) best = { square: p.sq, piece: p.type, gain: p.gain }
@@ -320,6 +379,16 @@ export function findSacrifice(before: Chess, move: Move, after: Chess, minGain =
   })
   if (caps.length && countered) return null
   return best
+}
+
+/** ¿Tenía la pieza de `sq` alguna casilla donde dejaba de estar en prise (podía huir)? `before`: le toca a `me`. */
+function savable(before: Chess, sq: Square, me: 'w' | 'b'): boolean {
+  return before.moves({ square: sq, verbose: true }).some((m) => {
+    before.move(m)
+    const hang = enPrise(before, me).find((x) => x.sq === m.to)
+    before.undo()
+    return !hang || hang.gain < 2
+  })
 }
 
 /** ¿Tomar la pieza entregada permite mate en 1? (trampa obvia, §7.2) */
@@ -824,48 +893,53 @@ export function buildReview(input: ReviewInput, depth = 0, now = Date.now()): Ga
     const prev = out[i - 1]
     const recapture = !!prev && prev.san.includes('x') && prev.uci.slice(2, 4) === move.to
     // Error grave solo si además se queda peor; si no, Error (§7.12).
-    if (cls === 'blunder' && wpAfter >= 0.5) cls = 'mistake'
+    if (cls === 'blunder' && wpAfter >= TUNING.blunderBelow) cls = 'mistake'
     const allowed: string[] = []
     const missed: string[] = []
-    if (cls === 'mistake' || cls === 'blunder') {
+    // Oportunidad perdida (§7.11): el rival acaba de regalar algo (o ya estaba ganado) y se devuelve buena parte
+    // de la ventaja sin quedar claramente perdido. Con datos de Chess.com también vale una pérdida de Imprecisión
+    // alta (≥ `missMinLoss`): sus «Miss» empiezan en ~0,07.
+    if (cls === 'mistake' || cls === 'blunder' || (cls === 'inaccuracy' && loss >= TUNING.missMinLoss)) {
+      const gift =
+        !!prev && (prev.cls === 'mistake' || prev.cls === 'blunder' || prev.cls === 'miss') && wpBefore - ep(neg(scoresBefore[i - 1])) >= TUNING.missGift
+      const won = (sBefore.mate !== undefined && sBefore.mate > 0) || winProb(sBefore) >= TUNING.missWon
+      if ((gift || won) && wpAfter >= TUNING.missAfter) cls = 'miss'
+    }
+    if (cls === 'mistake' || cls === 'blunder' || cls === 'miss') {
       allowed.push(...lineMotifs(chess.fen(), evAfter?.lines[0]?.pv ?? [], evAfter?.lines[0]).themes)
       if (lines[0]) missed.push(...lineMotifs(fenBefore, lines[0].pv, lines[0]).themes)
-      // Oportunidad perdida (§7.11): el rival acaba de regalar algo (o ya estaba ganado) y se devuelve la
-      // ventaja sin quedar claramente perdido.
-      const gift =
-        !!prev && (prev.cls === 'mistake' || prev.cls === 'blunder' || prev.cls === 'miss') && wpBefore - ep(neg(scoresBefore[i - 1])) >= 0.1
-      const won = (sBefore.mate !== undefined && sBefore.mate > 0) || winProb(sBefore) >= 0.97
-      if ((gift || won) && wpAfter >= 0.4) cls = 'miss'
     }
 
     // Especiales positivos (§7.2, §7.3). «Ya ganado»: la 2.ª línea da ≥ +7 o mate.
     let sacrifice: Sacrifice | null = null
     const second = lines[1]
-    const decided = second ? winProb(second) >= 0.93 || (second.mate ?? 0) > 0 : winProb(sBefore) >= 0.93
-    const sacMaxLoss = rating < 1000 ? 0.03 : 0.02
+    const decidedAt = (x: number) => (second ? winProb(second) >= x || (second.mate ?? 0) > 0 : winProb(sBefore) >= x)
+    const decided = decidedAt(TUNING.brilliantDecided)
+    const sacMaxLoss = rating < 1000 ? TUNING.brilliantLossLow : TUNING.brilliantLoss
     if (!mated && cls !== 'book' && cls !== 'forced' && !move.promotion && loss <= 0.1) {
-      sacrifice = findSacrifice(before, move, chess)
+      sacrifice = findSacrifice(before, move, chess, 2, out[i - 1]?.fenBefore)
       if (sacrifice && VALUE[sacrifice.piece] < 3) sacrifice = null
     }
     if (
       sacrifice &&
       (cls === 'best' || cls === 'excellent' || cls === 'good') &&
       loss <= sacMaxLoss &&
-      wpAfter >= 0.5 &&
+      wpAfter >= TUNING.brilliantAfter &&
       !decided &&
       !before.isCheck() &&
-      !(captureAllowsMate(chess, sacrifice.square) && (VALUE[sacrifice.piece] < 5 || rating >= 1200))
+      !(captureAllowsMate(chess, sacrifice.square) && (VALUE[sacrifice.piece] < 5 || (TUNING.mateTrap && rating >= 1200)))
     ) {
       cls = 'brilliant'
-    } else if (!mated && cls === 'best' && idx === 0 && gap !== undefined && gap >= (rating < 1200 ? 0.1 : 0.12) && !decided && wpAfter >= 0.3) {
+    } else if (!mated && cls === 'best' && idx === 0 && gap !== undefined && gap >= (rating < 1200 ? TUNING.greatGapLow : TUNING.greatGap) && !decidedAt(TUNING.greatDecided) && wpAfter >= TUNING.greatAfter) {
       const inCheckOk = !before.isCheck() || legalCount >= 3
       // Comer una pieza que el rival dejó colgada no es Genial (los peones sí cuentan, §9.6).
       const free = !!move.captured && VALUE[move.captured] >= 3 && seeGain(before, move.to) >= 1
       if (inCheckOk && !recapture && !free && move.promotion !== 'q') cls = 'great'
     }
 
-    // Complicado (§7.4): Buena o Imprecisión que plantea una amenaza y deja al rival una sola respuesta buena.
-    if ((cls === 'good' || cls === 'inaccuracy') && wpAfter >= 0.35 && winProb(sBefore) < 0.97 && !before.isCheck() && legalCount > 2) {
+    // Complicado (§7.4): Buena o Imprecisión que plantea una amenaza y deja al rival una sola respuesta buena. Con la
+    // curva de la v4 (más inclinada) parte de lo que Chess.com llama Imprecisión sale Error: se admite hasta `trickyLoss`.
+    if ((cls === 'good' || cls === 'inaccuracy' || (cls === 'mistake' && loss < TUNING.trickyLoss)) && wpAfter >= 0.35 && winProb(sBefore) < 0.97 && !before.isCheck() && legalCount > 2) {
       const reply = evAfter?.lines ?? []
       const oppGap = reply.length > 1 ? expectedPoints(reply[0], oppRating) - expectedPoints(reply[1], oppRating) : 0
       const retreat = enPrise(before, color).some((p) => p.sq === move.from) && !enPrise(chess, color).some((p) => p.sq === move.to)

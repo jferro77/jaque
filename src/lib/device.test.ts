@@ -13,13 +13,14 @@ describe('Profundidad según el dispositivo', () => {
     expect(deviceTier({ cores: 6, memoryGB: 8, mobile: false })).toBe('mid')
     expect(deviceTier({ mobile: false })).toBe('mid') // sin datos
   })
-  it('elige 10 en gama baja y 12 en el resto (14 cuesta ×4,5)', () => {
+  it('elige 10 en gama baja, 14 en el móvil y 16 en el ordenador (más cerca de Chess.com)', () => {
     expect(defaultDepth({ cores: 4, mobile: true })).toBe(10)
-    expect(defaultDepth({ cores: 8, memoryGB: 4, mobile: true })).toBe(12)
-    expect(defaultDepth({ cores: 16, memoryGB: 8, mobile: false })).toBe(12)
+    expect(defaultDepth({ cores: 8, memoryGB: 4, mobile: true })).toBe(14)
+    expect(defaultDepth({ cores: 6, mobile: false })).toBe(16)
+    expect(defaultDepth({ cores: 16, memoryGB: 8, mobile: false })).toBe(16)
   })
   it('repasa menos en el móvil', () => {
-    expect(deepLimits({ cores: 8, memoryGB: 4, mobile: true })).toEqual({ maxPlies: 3, nearGreat: false })
+    expect(deepLimits({ cores: 8, memoryGB: 4, mobile: true })).toEqual({ maxPlies: 3, nearGreat: false, maxPositions: 6 })
     expect(deepLimits({ cores: 8, mobile: false })).toEqual({ maxPlies: 4, nearGreat: true })
   })
   it('repasa a 16 solo si la base no llega', () => {

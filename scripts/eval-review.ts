@@ -9,26 +9,29 @@
  * Las evaluaciones se guardan en `.cache/eval-review/` (no versionado): la segunda vez solo se reclasifica, así
  * que medir antes/después de tocar `review.ts` tarda segundos.
  *
- * Uso: npm run eval:review -- [--depth=12] [--deep=16] [--games=id1,id2] [--json=salida.json] [--mobile]
+ * Uso: npm run eval:review -- [--set=ref,extra] [--depth=16] [--deep=16] [--games=id1,id2] [--json=salida.json] [--mobile] [--engine=full]
+ * [--save-before] (guarda las clases actuales como «antes» para comparar tras cambiar la lógica)
  * (`--mobile`: límites de repaso del móvil, `deepLimits` de `lib/device.ts`).
  */
-import { createRequire } from 'node:module'
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { Chess } from 'chess.js'
 import { analyzeGame } from '../src/lib/analyzeGame.ts'
 import { deepLimits } from '../src/lib/device.ts'
-import { bookPositions, type EngineLine, type MoveClass, type PositionEval } from '../src/lib/review.ts'
+import { bookPositions, type MoveClass } from '../src/lib/review.ts'
 import type { ImportedGame } from '../src/lib/types.ts'
-import { parseInfo } from '../src/lib/uci.ts'
+import { cachedEngine } from './lib/engine.ts'
 
 const arg = (name: string, def: string) => process.argv.find((a) => a.startsWith(`--${name}=`))?.split('=')[1] ?? def
-const DEPTH = Number(arg('depth', '12'))
+/** Por defecto, la del ordenador (`defaultDepth`); `--depth=14 --mobile` para el móvil. */
+const DEPTH = Number(arg('depth', '16'))
 const DEEP = Number(arg('deep', '16'))
 /** MultiPV 3: la app usa 2, pero la 3.ª línea hará falta para «Complicado»; las dos primeras no cambian de sentido. */
 const MULTIPV = 3
 const ONLY = arg('games', '').split(',').filter(Boolean)
 const JSON_OUT = arg('json', '')
 const MOBILE = process.argv.includes('--mobile')
+/** `--engine=full`: Stockfish completo en vez del lite de la app (para medir cuánto pesa el motor). */
+const FULL = arg('engine', 'lite') === 'full'
 
 interface RefGame {
   id: string
@@ -38,8 +41,18 @@ interface RefGame {
   pgn: string
   moves: string[]
   labels: string[]
+  /** Precisión de partida de Chess.com (API pública), si se conoce. */
+  accuracy?: { white: number; black: number }
 }
-const data: { codes: Record<string, string>; games: RefGame[] } = JSON.parse(readFileSync('scripts/fixtures/chesscom-reviews.json', 'utf8'))
+/**
+ * Bancos de referencia: `ref` = 13 partidas propias del usuario (~1500, Fase 2); `extra` = 36 partidas públicas ya
+ * revisadas en Chess.com (streamers y titulados y sus rivales, de ~500 a ~3400; arreglo de 2026-12-21, 8 Brillantes).
+ */
+const BANKS: Record<string, string> = { ref: 'scripts/fixtures/chesscom-reviews.json', extra: 'scripts/fixtures/chesscom-reviews-2.json' }
+const SETS = arg('set', 'ref,extra').split(',')
+const data: { games: (RefGame & { bank: string })[] } = {
+  games: SETS.flatMap((b) => (JSON.parse(readFileSync(BANKS[b], 'utf8')).games as RefGame[]).map((g) => ({ ...g, bank: b }))),
+}
 
 /** Clase de Chess.com → la nuestra («Complicado» es `tricky`). */
 type RefClass = MoveClass | 'tricky'
@@ -92,48 +105,8 @@ const near = (a: RefClass, b: RefClass) => a === b || (RANK[a] !== undefined && 
 
 // ---------- Motor (Stockfish lite, el mismo paquete que la app) con caché en disco ----------
 
-const CACHE_DIR = '.cache/eval-review'
-const CACHE_FILE = `${CACHE_DIR}/evals-mpv${MULTIPV}.json`
-mkdirSync(CACHE_DIR, { recursive: true })
-const cache: Record<string, PositionEval> = existsSync(CACHE_FILE) ? JSON.parse(readFileSync(CACHE_FILE, 'utf8')) : {}
-let computed = 0
-
-type Engine = { processCommand(c: string): void; terminate(): void }
-let engine: Engine | undefined
-let listener: (line: string) => void = () => {}
-function getEngine(): Engine {
-  if (!engine) {
-    const require = createRequire(import.meta.url)
-    engine = require('stockfish')('lite-single', (line: string) => listener(line)) as Engine
-    engine.processCommand('uci')
-    engine.processCommand(`setoption name MultiPV value ${MULTIPV}`)
-    engine.processCommand('setoption name Hash value 64')
-  }
-  return engine
-}
-
-async function analyse(fen: string, depth: number): Promise<PositionEval> {
-  const key = `${depth}|${fen}`
-  if (cache[key]) return cache[key]
-  const eng = getEngine()
-  const result = await new Promise<PositionEval>((resolve) => {
-    const lines: EngineLine[] = []
-    let reached = 0
-    listener = (l) => {
-      const info = parseInfo(l)
-      if (info && info.pv.length) {
-        lines[info.multipv - 1] = { cp: info.cp, mate: info.mate, pv: info.pv }
-        reached = info.depth
-      } else if (l.startsWith('bestmove')) resolve({ lines: lines.filter(Boolean), depth: reached })
-    }
-    eng.processCommand('ucinewgame')
-    eng.processCommand(`position fen ${fen}`)
-    eng.processCommand(`go depth ${depth}`)
-  })
-  cache[key] = result
-  computed++
-  return result
-}
+const eng = cachedEngine(`.cache/eval-review/evals-mpv${MULTIPV}${FULL ? '-full' : ''}.json`, MULTIPV, FULL ? 'single' : 'lite-single')
+const analyse = eng.analyse
 
 // ---------- Clasificación y comparación ----------
 
@@ -143,6 +116,7 @@ const bookEpds = bookPositions(openings.map((o) => o[3].split(' ')))
 const header = (pgn: string, tag: string) => pgn.match(new RegExp(`\\[${tag} "([^"]*)"\\]`))?.[1]
 
 interface Row {
+  bank: string
   game: string
   ply: number
   san: string
@@ -155,12 +129,16 @@ interface Row {
   rating: number
   evalAfter: { cp?: number; mate?: number }
   gap?: number
+  /** ¿Es la 1.ª línea del motor? */
+  top: boolean
 }
 const rows: Row[] = []
+/** Precisión de partida: la nuestra frente a la de Chess.com (CAPS2), por jugador. */
+const accs: { bank: string; ours: number; theirs: number }[] = []
 const games = data.games.filter((g) => !ONLY.length || ONLY.includes(g.id))
 const t0 = Date.now()
 for (const g of games) {
-  const result = header(g.pgn, 'Result') as ImportedGame['result'] | undefined
+  const result = header(g.pgn ?? '', 'Result') as ImportedGame['result'] | undefined
   const game: ImportedGame = {
     id: `chesscom:${g.id}`,
     source: 'chesscom',
@@ -179,36 +157,73 @@ for (const g of games) {
     const ref = CODE[g.labels[i]]
     if (!ref) throw new Error(`Código desconocido «${g.labels[i]}» en ${g.id}, jugada ${i + 1}`)
     const rating = m.color === 'w' ? g.white.rating : g.black.rating
-    rows.push({ game: g.id, ply: i + 1, san: m.san, ref, ours: m.cls, fenBefore: m.fenBefore, wpBefore: m.wpBefore, wpAfter: m.wpAfter, rating, evalAfter: m.evalAfter, gap: m.gap })
+    rows.push({ bank: g.bank, game: g.id, ply: i + 1, san: m.san, ref, ours: m.cls, fenBefore: m.fenBefore, wpBefore: m.wpBefore, wpAfter: m.wpAfter, rating, evalAfter: m.evalAfter, gap: m.gap, top: m.uci === m.bestUci })
   })
+  if (g.accuracy) {
+    accs.push({ bank: g.bank, ours: review.white.accuracy, theirs: g.accuracy.white })
+    accs.push({ bank: g.bank, ours: review.black.accuracy, theirs: g.accuracy.black })
+  }
   if (review.moves.length !== g.moves.length) console.error(`Aviso: ${g.id} tiene ${g.moves.length} jugadas y se revisaron ${review.moves.length}`)
-  writeFileSync(CACHE_FILE, JSON.stringify(cache))
-  process.stderr.write(`· ${g.id} (${review.moves.length} jugadas; ${computed} posiciones nuevas)\n`)
+  eng.save()
+  process.stderr.write(`· ${g.id} (${review.moves.length} jugadas; ${eng.computed} posiciones nuevas)\n`)
 }
-engine?.terminate()
+eng.close()
 
 // ---------- Informe ----------
 
+/**
+ * «Antes»: la clase que daba la lógica anterior a cada jugada, guardada en `scripts/fixtures/eval-review-before.json`
+ * (`--save-before` la reescribe con la lógica actual). Así el informe enseña antes → ahora por clase.
+ */
+const BEFORE_FILE = 'scripts/fixtures/eval-review-before.json'
+const key = (r: Row) => `${r.game}:${r.ply}`
+const before: Record<string, MoveClass> = existsSync(BEFORE_FILE) && !process.argv.includes('--save-before') ? JSON.parse(readFileSync(BEFORE_FILE, 'utf8')).classes : {}
+const hasBefore = rows.some((r) => before[key(r)])
+
 const pct = (a: number, b: number) => (b ? `${Math.round((100 * a) / b)} %` : '—')
-const exact = rows.filter((r) => r.ref === r.ours).length
-const close = rows.filter((r) => near(r.ref, r.ours)).length
 const lines: string[] = []
-lines.push(`Revisión de Jaque frente a Chess.com — ${games.length} partidas, ${rows.length} jugadas, prof. ${DEPTH} (repaso ${DEEP}${MOBILE ? ', límites del móvil' : ''}), MultiPV ${MULTIPV}`)
-lines.push('')
-lines.push(`**Total: exacto ${pct(exact, rows.length)} (${exact}/${rows.length}) · ±1 clase ${pct(close, rows.length)} (${close}/${rows.length})**`)
-lines.push('')
-lines.push('| Clase (Chess.com) | n | Exacto | ±1 | Jaque la pone | Precisión |')
-lines.push('|---|---|---|---|---|---|')
-for (const c of ROWS) {
-  const ref = rows.filter((r) => r.ref === c)
-  const ours = rows.filter((r) => r.ours === c)
-  const ex = ref.filter((r) => r.ours === c).length
-  const nr = ref.filter((r) => near(r.ref, r.ours)).length
-  const prec = ours.filter((r) => r.ref === c).length
-  lines.push(`| ${SHORT[c]} | ${ref.length} | ${pct(ex, ref.length)} (${ex}) | ${pct(nr, ref.length)} | ${ours.length} | ${pct(prec, ours.length)} |`)
+lines.push(`Revisión de Jaque frente a Chess.com — ${games.length} partidas, ${rows.length} jugadas, prof. ${DEPTH} (repaso ${DEEP}${MOBILE ? ', límites del móvil' : ''}), MultiPV ${MULTIPV}${FULL ? ', Stockfish completo' : ''}`)
+
+function report(title: string, rs: Row[]) {
+  const was = (r: Row): Row => ({ ...r, ours: before[key(r)] ?? r.ours })
+  const old = rs.map(was)
+  const exact = (xs: Row[]) => xs.filter((r) => r.ref === r.ours).length
+  const close = (xs: Row[]) => xs.filter((r) => near(r.ref, r.ours)).length
+  lines.push('')
+  lines.push(`### ${title}`)
+  lines.push('')
+  const tot = `exacto ${pct(exact(rs), rs.length)} (${exact(rs)}/${rs.length}) · ±1 clase ${pct(close(rs), rs.length)}`
+  lines.push(hasBefore ? `**Antes: exacto ${pct(exact(old), rs.length)} · ±1 ${pct(close(old), rs.length)} → ahora: ${tot}**` : `**Total: ${tot}**`)
+  lines.push('')
+  lines.push(`| Clase (Chess.com) | n | Exacto${hasBefore ? ' (antes → ahora)' : ''} | ±1 | Jaque la pone${hasBefore ? ' (antes → ahora)' : ''} | Precisión${hasBefore ? ' (antes → ahora)' : ''} |`)
+  lines.push('|---|---|---|---|---|---|')
+  for (const c of ROWS) {
+    const stats = (xs: Row[]) => {
+      const ref = xs.filter((r) => r.ref === c)
+      const ours = xs.filter((r) => r.ours === c)
+      return { n: ref.length, ex: ref.filter((r) => r.ours === c).length, nr: ref.filter((r) => near(r.ref, r.ours)).length, put: ours.length, ok: ours.filter((r) => r.ref === c).length }
+    }
+    const a = stats(old)
+    const b = stats(rs)
+    if (!b.n && !b.put && !a.put) continue
+    const arrow = (x: string, y: string) => (hasBefore && x !== y ? `${x} → ${y}` : y)
+    lines.push(
+      `| ${SHORT[c]} | ${b.n} | ${arrow(`${pct(a.ex, a.n)} (${a.ex})`, `${pct(b.ex, b.n)} (${b.ex})`)} | ${pct(b.nr, b.n)} | ${arrow(String(a.put), String(b.put))} | ${arrow(pct(a.ok, a.put), pct(b.ok, b.put))} |`,
+    )
+  }
+}
+if (SETS.length > 1) report(`Todos (${SETS.join(' + ')})`, rows)
+for (const b of SETS) report(b === 'ref' ? 'ref — 13 partidas propias (~1500)' : 'extra — 36 partidas públicas (500–3400)', rows.filter((r) => r.bank === b))
+
+if (accs.length) {
+  const mae = accs.reduce((a, x) => a + Math.abs(x.ours - x.theirs), 0) / accs.length
+  const bias = accs.reduce((a, x) => a + (x.ours - x.theirs), 0) / accs.length
+  const close5 = accs.filter((x) => Math.abs(x.ours - x.theirs) <= 5).length
+  lines.push('')
+  lines.push(`Precisión de partida frente a Chess.com (${accs.length} jugadores): error medio ${mae.toFixed(1)} puntos, sesgo ${bias >= 0 ? '+' : ''}${bias.toFixed(1)}, a ±5 puntos ${pct(close5, accs.length)}`)
 }
 lines.push('')
-lines.push('Matriz de confusión (filas: Chess.com; columnas: Jaque)')
+lines.push('Matriz de confusión, todos los bancos (filas: Chess.com; columnas: Jaque)')
 lines.push('')
 lines.push(`| | ${ROWS.map((c) => SHORT[c]).join(' | ')} |`)
 lines.push(`|---|${ROWS.map(() => '---').join('|')}|`)
@@ -224,10 +239,12 @@ if (special.length) {
   lines.push('Fallos en clases especiales (Brillante, Complicado, Forzada):')
   for (const r of special) {
     const legal = new Chess(r.fenBefore).moves().length
-    lines.push(`- ${r.game} ${Math.ceil(r.ply / 2)}${r.ply % 2 ? '.' : '...'}${r.san}: Chess.com ${SHORT[r.ref]}, Jaque ${SHORT[r.ours]} (${legal} jugadas legales)`)
+    lines.push(`- ${r.game} ${Math.ceil(r.ply / 2)}${r.ply % 2 ? '.' : '...'}${r.san} (${r.rating}): Chess.com ${SHORT[r.ref]}, Jaque ${SHORT[r.ours]} (${legal} jugadas legales)`)
   }
 }
 lines.push('')
-lines.push(`(${computed} posiciones analizadas ahora, ${Math.round((Date.now() - t0) / 1000)} s)`)
+lines.push(`(${eng.computed} posiciones analizadas ahora, ${Math.round((Date.now() - t0) / 1000)} s)`)
 console.log(lines.join('\n'))
 if (JSON_OUT) writeFileSync(JSON_OUT, JSON.stringify(rows, null, 1))
+if (process.argv.includes('--save-before'))
+  writeFileSync(BEFORE_FILE, JSON.stringify({ note: `Clases de la lógica anterior (REVIEW_VERSION en el momento de guardar), prof. ${DEPTH}/${DEEP}`, classes: Object.fromEntries(rows.map((r) => [key(r), r.ours])) }))

@@ -14,7 +14,7 @@ import { bookPositions, REVIEW_VERSION, type GameReview } from '../../lib/review
 import { newSrsCard, Rating } from '../../lib/srs'
 import { batteryPause, batteryPauseMessage, parseBatteryPause, type BatteryInfo, type BatteryPause } from '../../lib/analyzeAll'
 import { createEngine, type Engine } from '../engine/engine'
-import { currentDevice, DEEP_MOVETIME_MS, deepDepthFor, deepLimits, defaultDepth } from '../../lib/device'
+import { BASE_MOVETIME_MS, currentDevice, DEEP_MOVETIME_MS, deepDepthFor, deepLimits, defaultDepth } from '../../lib/device'
 import { addGameTiming, heapMB, readPerf, writePerf } from '../../lib/perf'
 import type { ImportedGame } from '../../lib/db'
 import { t } from '../../i18n'
@@ -33,12 +33,17 @@ export interface AnalysisSettings {
   /** Máximo de partidas (las más recientes) que se analizan. */
   limit: number
   depth: number
+  /** El usuario eligió la profundidad a mano; si no, se usa la recomendada (que subió en el arreglo de 2026-12-21). */
+  depthChosen?: boolean
 }
 /** Ajustes por defecto: la profundidad depende del dispositivo (10 en gama baja, 12 en el resto). */
 export function defaultAnalysis(): AnalysisSettings {
   return { limit: 20, depth: defaultDepth(currentDevice()) }
 }
-export const analysisSettings = () => getSetting<AnalysisSettings>('analysis', defaultAnalysis())
+export async function analysisSettings(): Promise<AnalysisSettings> {
+  const s = await getSetting<AnalysisSettings>('analysis', defaultAnalysis())
+  return s.depthChosen ? s : { ...s, depth: defaultAnalysis().depth }
+}
 
 /**
  * Analiza una partida con profundidad adaptativa (las candidatas a «Gran jugada»/«Brillante» se repasan a 16, con tope de tiempo)
@@ -55,7 +60,7 @@ async function analyzeOne(eng: Engine, g: ImportedGame, depth: number, bookEpds:
     g,
     async (fen, d) => {
       const t = performance.now()
-      const r = await eng.lines(fen, d, 2, d === depth ? undefined : DEEP_MOVETIME_MS)
+      const r = await eng.lines(fen, d, 2, d === depth ? (depth >= 14 ? BASE_MOVETIME_MS : undefined) : DEEP_MOVETIME_MS)
       if (d === depth) positions++
       else {
         deepPositions++

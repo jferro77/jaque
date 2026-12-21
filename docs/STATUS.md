@@ -2242,3 +2242,92 @@ Pendiente / ideas siguientes:
   del calendario de racha en gris tenue (intencionado, desactivados).
 - 587 tests, lint y build OK.
 - Skill `jaque-ui` actualizada (`.claude/skills/jaque-ui/SKILL.md` y su borrador `docs/jaque-ui-skill.md`).
+
+## Análisis de partidas — arreglo ✅ (2026-12-21)
+
+Queja: «ya casi no marca brillantes y la clasificación no es fiable». `REVIEW_VERSION` 3 → 4: las partidas ya
+analizadas se vuelven a revisar.
+
+**Datos.**
+- Banco nuevo `scripts/fixtures/chesscom-reviews-2.json`: 36 partidas públicas revisadas por Chess.com
+  (500–3400 de Elo, 2.732 jugadas), leídas de su Game Review con Claude en Chrome. Sumado al banco anterior
+  (13 partidas, 923 jugadas) son 3.655 jugadas con su clase de Chess.com y la precisión de cada jugador.
+- Límites de esta forma de sacar datos:
+  - con una cuenta gratuita solo se abren las revisiones de streamers y titulados; las de jugadores normales dan
+    «authorization failed»;
+  - las revisiones nuevas topan con el límite diario.
+- `scripts/fixtures/brilliant-bank.json` contiene 9 partidas famosas con sacrificios: Ópera, Inmortal, Siempreviva,
+  Byrne–Fischer, Kasparov–Topalov, Réti–Tartakower, Lasker–Thomas, Rotlewi–Rubinstein y Levitsky–Marshall.
+  `scripts/diag-brilliant.ts` las analiza como la app y compara cada sacrificio con profundidad 22.
+- `npm run eval:review`:
+  - usa una caché de evaluaciones (`scripts/lib/engine.ts`);
+  - permite elegir banco con `--set=ref,extra`;
+  - saca las tablas «antes → ahora» por clase frente a `scripts/fixtures/eval-review-before.json` (v3);
+  - compara la precisión de partida con la de Chess.com.
+
+**Diagnóstico (v3).**
+- Partidas famosas: la mayoría de sacrificios de manual ya salían Brillante. Fallaban 3:
+  - Ópera 16.Db8+: lo quitaba la regla de «la captura permite mate».
+  - Inmortal 22.Df6+: la 2.ª línea también es mate, así que la posición ya estaba «decidida».
+  - Kasparov 24.Txd4: probabilidad de ganar 0,45, por debajo de 0,5.
+- Chess.com: 4 de 9 brillantes detectados. Las causas:
+  - Se descartaba el sacrificio de una pieza que ya estaba atacada aunque el jugador ignorara la amenaza
+    (16...h4 ignorando el ataque a la torre).
+  - La curva de puntos esperados era demasiado plana (factor 0,6–1,25), así que salían pocos errores: por debajo
+    de 1000 de Elo, 62 frente a los 111 de Chess.com.
+  - Las «Oportunidades perdidas» empiezan en pérdidas menores (≈ 0,07).
+
+**Cambios** (`src/lib/review.ts`, umbrales juntos en `TUNING`, elegidos con barridos sobre los 2 bancos):
+- Curva: factor fijo ×1,5 (antes 0,5 + Elo/2000, entre 0,6 y 1,25). Imprecisión desde 0,08 (antes 0,10).
+- Brillante:
+  - Cuenta como sacrificio una pieza ya atacada si el jugador ignora la amenaza teniendo dónde salvarla, salvo
+    que ya hubiera material colgando antes de la jugada.
+  - Sacrificar dama o torre dejando mate tras la captura vuelve a contar (Ópera).
+- Gran jugada: hueco con la 2.ª línea 0,09 (0,08 por debajo de 1200), antes 0,12/0,10.
+- Oportunidad perdida: también una Imprecisión con pérdida ≥ 0,06 si se regala ventaja o se deja escapar una
+  partida ganada.
+- Complicado: admite un Error que pierda menos de 0,1, porque con la nueva curva algunas Imprecisiones de Chess.com
+  salen Error.
+- Repaso profundo (`analyzeGame.ts`):
+  - Las candidatas a sacrificio son las de pérdida ≤ 0,1 (antes 0,05).
+  - Además de la posición de antes, se repasa la de después a profundidad 16.
+  - En el móvil hay un tope de 6 posiciones por partida (`deepLimits().maxPositions`), con los sacrificios primero.
+    Media de 3,4 posiciones y máximo de 6; sin el tope llegaba a 12.
+
+**Antes → ahora** (3.655 jugadas): exacto 57 % → 59 %, ±1 clase 88 %.
+
+| Clase | Chess.com | Acierta (v3 → v4) | Jaque la pone (v3 → v4) |
+|---|---|---|---|
+| Brillante | 9 | 4 → 5 | 5 → 7 |
+| Gran jugada | 109 | 53 → 62 | 79 → 103 |
+| Error | 326 | 130 → 175 | 243 → 336 |
+| Oportunidad perdida | 123 | 44 → 59 | 72 → 108 |
+| Error grave | 75 | 38 → 45 | 66 → 88 |
+| Forzada | 37 | 37 → 37 | 37 |
+| Teoría | 444 | 393 → 387 | 433 → 418 |
+| Imprecisión | 229 | 77 → 57 | 332 → 207 |
+
+- Brillantes de Chess.com que no se alcanzan sin dar brillantes falsos:
+  - 21.Df5, 20.Cxc6 y 18...Axg5: ruido del motor, o posiciones ya ganadas que Chess.com premia igual;
+  - 26...Thd8: pierde 0,14.
+- Brillantes falsos que quedan:
+  - 33...Dc6 y 48...hxg5, que Chess.com da como Excelente;
+  - en la v3 había 1.
+- Teoría baja un poco (−6) porque la curva más inclinada corta antes la extensión del libro.
+- Precisión de partida: la fórmula actual sigue siendo la mejor de las probadas: error medio 6,8 puntos frente a
+  Chess.com y sesgo +2,5. Escalar la pérdida ×1,1 quita el sesgo pero sube el error, así que no se cambia.
+
+**Presentación.**
+- Los textos de clase (cabecera, burbuja del entrenador, «Remata tu ventaja») usan `CLASS_INFO[c].ink`:
+  `light-dark()` con un tono oscuro para el modo claro y uno vivo para el oscuro, con contraste ≥ 4,5:1 en las 4
+  combinaciones, incluida la burbuja crema de Cuaderno.
+- Insignias y gráfica siguen con `color`.
+- Comprobado en el navegador con la Ópera: 16.Db8+ sale Brillante.
+
+**Banco oro:** 4 tests nuevos de Brillante sacados de los datos de Chess.com:
+- 16...h4 ignorando la amenaza;
+- el mismo h4 sin amenaza ignorada (negativo);
+- 12.Axb5 frente a 13.Df3 (negativo);
+- Ópera 16.Db8+.
+
+591 tests, lint y build OK.

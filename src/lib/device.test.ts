@@ -19,7 +19,7 @@ describe('Profundidad según el dispositivo', () => {
     expect(defaultDepth({ cores: 16, memoryGB: 8, mobile: false })).toBe(12)
   })
   it('repasa menos en el móvil', () => {
-    expect(deepLimits({ cores: 8, memoryGB: 4, mobile: true })).toEqual({ maxPlies: 3, nearGreat: false })
+    expect(deepLimits({ cores: 8, memoryGB: 4, mobile: true })).toEqual({ maxPlies: 3, nearGreat: false, maxPositions: 6 })
     expect(deepLimits({ cores: 8, mobile: false })).toEqual({ maxPlies: 4, nearGreat: true })
   })
   it('repasa a 16 solo si la base no llega', () => {

@@ -130,7 +130,7 @@ describe('judgeTry', () => {
 
   it('una pérdida pequeña es «Buena»', () => {
     const before = { lines: [{ cp: -30, pv: ['g8f6'] }], depth: 12 }
-    const after = { lines: [{ cp: 70, pv: ['d2d3'] }], depth: 12 }
+    const after = { lines: [{ cp: 60, pv: ['d2d3'] }], depth: 12 }
     expect(judgeTry(FEN, 'f8c5', before, after)!.cls).toBe('good')
   })
 

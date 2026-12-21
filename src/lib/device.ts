@@ -47,9 +47,11 @@ export const DEEP_MOVETIME_MS = 1500
  * posición (6,8 s por partida) y el repaso ≈ 1,1 s por posición. Con 4 candidatas y las «casi Gran jugada» el
  * repaso añadía un 53 % (3,2 candidatas por partida; 26 de 49 llegaban al tope). En el móvil solo se repasan las
  * «Brillante»/«Gran jugada» (lo que importa: quitar falsos positivos), como mucho 3.
+ * Desde la v4 de la revisión los sacrificios repasan también la posición de después (hasta 12 posiciones por
+ * partida en el banco): en el móvil se limita a 6 en total (≈ 7 s), las candidatas a «Brillante» primero.
  */
-export function deepLimits(d: DeviceInfo): { maxPlies: number; nearGreat: boolean } {
-  return d.mobile ? { maxPlies: 3, nearGreat: false } : { maxPlies: 4, nearGreat: true }
+export function deepLimits(d: DeviceInfo): { maxPlies: number; nearGreat: boolean; maxPositions?: number } {
+  return d.mobile ? { maxPlies: 3, nearGreat: false, maxPositions: 6 } : { maxPlies: 4, nearGreat: true }
 }
 
 /** Profundidad del repaso de las candidatas, o undefined si la base ya llega (no hace falta repasar). */

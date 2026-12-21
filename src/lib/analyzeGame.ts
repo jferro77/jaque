@@ -29,10 +29,24 @@ export interface DeepLimits {
   maxPlies: number
   /** ¿Repasar también las «mejores» cerca del umbral? (en el móvil, no: son la mayoría y doblan el coste) */
   nearGreat: boolean
+  /** Tope de posiciones repasadas (contando las de después de los sacrificios); sin tope si falta. */
+  maxPositions?: number
 }
 
 /** Repasos extra por partida reservados a las candidatas a «Brillante» (además de `maxPlies`). */
 export const EXTRA_SACRIFICE_PLIES = 3
+/**
+ * Pérdida máxima (a la profundidad base) de un sacrificio para repasarlo. A prof. 12 el motor infravalora muchos
+ * sacrificios buenos (los ve 0,03–0,10 peores que la mejor y a prof. 16–22 son la mejor o casi): con 0,05 se
+ * perdían Brillantes reales de Chess.com (arreglo de 2026-12-21).
+ */
+export const SACRIFICE_DEEP_LOSS = 0.1
+
+/** ¿Es la jugada `i` candidata a «Brillante»? (lo es, o entrega material perdiendo poco a la profundidad base) */
+export function isSacrificeCandidate(review: GameReview, i: number): boolean {
+  const m = review.moves[i]
+  return m.cls === 'brilliant' || (!!m.sacrifice && m.wpBefore - m.wpAfter <= SACRIFICE_DEEP_LOSS)
+}
 
 /**
  * Jugadas que merece la pena repasar más hondo: las que salieron «Brillante» o entregan material casi sin perder
@@ -41,10 +55,7 @@ export const EXTRA_SACRIFICE_PLIES = 3
  * «Gran jugada». Como mucho `max` + los extra.
  */
 export function deepCandidates(review: GameReview, max = MAX_DEEP_PLIES, nearGreat = true): number[] {
-  const sacrifice = (i: number) => {
-    const m = review.moves[i]
-    return m.cls === 'brilliant' || (!!m.sacrifice && m.wpBefore - m.wpAfter <= 0.05)
-  }
+  const sacrifice = (i: number) => isSacrificeCandidate(review, i)
   const rank = (i: number): number => {
     const m = review.moves[i]
     if (sacrifice(i)) return 0
@@ -109,9 +120,19 @@ export async function analyzeGame(game: ImportedGame, analyse: Analyser, opts: A
   const first = build()
   if (!deep) return first
   const plies = deepCandidates(first, opts.deepLimits?.maxPlies ?? MAX_DEEP_PLIES, opts.deepLimits?.nearGreat ?? true)
-  // Solo la posición de antes: la diferencia entre sus dos líneas decide «Gran jugada» y, como la jugada es la
-  // mejor, su línea da también la evaluación de después. Repasar la de después doblaría el coste sin cambiar la clase.
-  const positions = plies.filter((i) => !over[i])
+  // La posición de antes: la diferencia entre sus dos líneas decide «Gran jugada» y, si la jugada es la mejor, su línea
+  // da también la evaluación de después. En los sacrificios se repasa además la de después: si el motor no pone el
+  // sacrificio entre sus líneas, su evaluación sale de ahí, y a la profundidad base suele estar infravalorado.
+  // Con tope, los sacrificios van primero y se quedan con sus dos posiciones.
+  const cap = opts.deepLimits?.maxPositions ?? Infinity
+  const sac = (i: number) => (isSacrificeCandidate(first, i) ? 0 : 1)
+  const wanted = new Set<number>()
+  for (const i of [...plies].sort((a, b) => sac(a) - sac(b) || a - b)) {
+    if (wanted.size >= cap) break
+    wanted.add(i)
+    if (wanted.size < cap && isSacrificeCandidate(first, i)) wanted.add(i + 1)
+  }
+  const positions = [...wanted].filter((i) => i < fens.length && !over[i]).sort((a, b) => a - b)
   // Con tope de tiempo puede no llegar a `deep`: se anota la menor profundidad alcanzada.
   let reached = deep
   for (let k = 0; k < positions.length; k++) {

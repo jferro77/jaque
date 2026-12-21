@@ -345,7 +345,7 @@ function HoldRunner({ spot, next, nav, onGraded }: { spot: ConvertSpot; next?: C
         />
         {phase === 'ok' && <BoardCelebration key={`ok${step}`} cls="best" />}
       </div>
-      <CoachBubble mood={mood} shout={shout} color={phase === 'ok' ? CLASS_INFO.best.color : undefined}>
+      <CoachBubble mood={mood} shout={shout} color={phase === 'ok' ? CLASS_INFO.best.ink : undefined}>
         <span className="inline-flex gap-1" aria-label={t('Intentos')}>
           {Array.from({ length: HOLD_TRIES }, (_, i) => (
             <span key={i} className={`h-2.5 w-6 rounded-full ${i < tries ? 'bg-coral' : 'bg-gray-700'}`} />

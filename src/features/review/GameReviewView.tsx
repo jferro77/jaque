@@ -447,7 +447,7 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
                                 ? t('No es esa. Pista: mueve {piece}.', { piece: THE_PIECE[hintPiece.type] })
                                 : t('¡Casi! Mira las casillas marcadas.')
                     }
-                    color={r.state === 'ok' ? CLASS_INFO.best.color : undefined}
+                    color={r.state === 'ok' ? CLASS_INFO.best.ink : undefined}
                   >
                     <span className="inline-flex gap-1" aria-label={t('Intentos')}>
                       {Array.from({ length: RETRY_TRIES }, (_, i) => (
@@ -482,7 +482,7 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
                     <span key={ply} className="animate-pop">
                       <MoveBadge cls={m.cls} size={30} />
                     </span>
-                    <p className="min-w-0 flex-1 text-[17px] font-extrabold leading-tight" style={{ color: CLASS_INFO[m.cls].color }}>
+                    <p className="min-w-0 flex-1 text-[17px] font-extrabold leading-tight" style={{ color: CLASS_INFO[m.cls].ink }}>
                       <span className="text-gray-100">
                         {Math.floor(m.ply / 2) + 1}
                         {m.color === 'w' ? '.' : '…'} {localSan(m.san)}
@@ -497,7 +497,7 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
                     </span>
                   </div>
                   <div className="mt-2.5">
-                    <CoachBubble mood={coachMood(m.cls, mine)} shout={coachShout(m.cls, mine)} color={CLASS_INFO[m.cls].color}>
+                    <CoachBubble mood={coachMood(m.cls, mine)} shout={coachShout(m.cls, mine)} color={CLASS_INFO[m.cls].ink}>
                       {explain(m, game.opening, mine)}
                     </CoachBubble>
                   </div>

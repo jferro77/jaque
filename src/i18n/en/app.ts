@@ -146,7 +146,7 @@ export default {
   "Modo local": "Local mode",
   "Tu progreso se guarda solo en este dispositivo. La cuenta y la sincronización entre dispositivos se activan cuando la app se configura con Supabase (ver": "Your progress is saved only on this device. Accounts and sync across devices turn on when the app is configured with Supabase (see",
   "No se pudo enviar el enlace. Inténtalo de nuevo.": "Couldn't send the link. Try again.",
-  "Te hemos enviado un enlace. Ábrelo en este dispositivo para entrar.": "We've sent you a link. Open it on this device to sign in.",
+  "Te hemos enviado un enlace. Ábrelo en este dispositivo para entrar. Si no lo ves, mira en la carpeta de spam.": "We've sent you a link. Open it on this device to sign in. If you can't see it, check your spam folder.",
   "Entra para guardar tu progreso en la nube": "Sign in to save your progress in the cloud",
   "Con una cuenta, tu progreso se sincroniza entre el móvil y el ordenador. Lo que ya has hecho en este dispositivo se añade a tu cuenta.": "With an account, your progress syncs between your phone and your computer. What you've already done on this device is added to your account.",
   "Tu correo electrónico": "Your email",

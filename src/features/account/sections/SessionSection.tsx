@@ -57,7 +57,7 @@ export default function SessionSection({ onPrivacy }: { onPrivacy: () => void })
         email,
         options: { emailRedirectTo: authReturnUrl() },
       })
-      setMsg(error ? friendlyError(error, { fallback: t('No se pudo enviar el enlace. Inténtalo de nuevo.') }) : t('Te hemos enviado un enlace. Ábrelo en este dispositivo para entrar.'))
+      setMsg(error ? friendlyError(error, { fallback: t('No se pudo enviar el enlace. Inténtalo de nuevo.') }) : t('Te hemos enviado un enlace. Ábrelo en este dispositivo para entrar. Si no lo ves, mira en la carpeta de spam.'))
     }
     return (
       <section className={box}>

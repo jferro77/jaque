@@ -2461,6 +2461,6 @@ El usuario quiere que la revisión salga «igualita que Chess.com». Con la cach
   podía entrar la cuenta del dueño. Página principal y privacidad rellenas; sin logotipo, porque subirlo obliga a
   pasar la verificación de Google.
 - **Enlace por correo:** SMTP propio activado en Supabase con Gmail (`smtp.gmail.com`, 465, contraseña de aplicación
-  guardada solo en Supabase); 30 correos por hora. Envío de prueba aceptado (HTTP 200); falta que el usuario confirme
-  que llegó y en qué bandeja. Brevo y Resend piden dominio propio: opción si algún día se compra uno.
+  guardada solo en Supabase); 30 correos por hora. Envío de prueba aceptado (HTTP 200); llegó, pero a spam: la app ya avisa
+  de que se mire ahí. Brevo y Resend piden dominio propio: opción si algún día se compra uno.
 - Las plantillas de los correos se quedan en inglés por decisión del usuario.

@@ -34,10 +34,12 @@ export type View =
   /** Diversión F6: tanda de repaso (lecciones y puzzles) y «defiende tu repertorio». */
   | { name: 'recall' }
   | { name: 'defend' }
+  /** Diversión F7: vitrina de desbloqueables. */
+  | { name: 'collection' }
   /** Muestra interna del kit de juego (sin enlace en la navegación). */
   | { name: 'kit' }
 
-const SIMPLE = ['home', 'match', 'openings', 'analysis', 'account', 'placement', 'repertoire', 'progress', 'achievements', 'daily', 'privacy', 'vision', 'blind', 'kit', 'recall', 'defend'] as const
+const SIMPLE = ['home', 'match', 'openings', 'analysis', 'account', 'placement', 'repertoire', 'progress', 'achievements', 'daily', 'privacy', 'vision', 'blind', 'kit', 'recall', 'defend', 'collection'] as const
 const TABS: ReviewTab[] = ['games', 'report', 'tree', 'scout']
 const RUN_MODES: RunMode[] = ['rush3', 'rush5', 'survival', 'streak']
 

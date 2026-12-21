@@ -24,10 +24,13 @@ import LevelPath, { type LevelPathNav } from '../home/LevelPath'
 import { CoachSays, GlyphTile, HeroCard } from '../../ui/kit'
 import { Medal } from './medals'
 import { t } from '../../i18n'
+import PlayerCard from '../collection/PlayerCard'
+import GhostCard from '../friends/GhostCard'
+import FriendsCard from '../friends/FriendsCard'
 
 
 /** Progreso: racha y calendario, XP y objetivo, récords, logros (resumen) y recordatorios. */
-export default function ProgressPage({ onAchievements, pathNav }: { onAchievements: () => void; pathNav: LevelPathNav }) {
+export default function ProgressPage({ onAchievements, onCollection, onAccount, pathNav }: { onAchievements: () => void; onCollection: () => void; onAccount: () => void; pathNav: LevelPathNav }) {
   const { data: g, error, retry } = useGamiState()
   if (!g && error) return <Notice title={t('No se pudo cargar tu progreso')} actions={[{ label: t('Reintentar'), onClick: retry, primary: true }]} />
   if (!g) return <p className="text-gray-400">{t('Cargando…')}</p>
@@ -41,6 +44,12 @@ export default function ProgressPage({ onAchievements, pathNav }: { onAchievemen
   return (
     <div className="space-y-6">
       <h1 className="page-title">{t('Tu progreso')}</h1>
+      <PlayerCard onCollection={onCollection} onAchievements={onAchievements} />
+      {/* Diversión F7 · Competición: contra tu semana pasada y con tus amigos (personas reales). */}
+      <section className="grid gap-4 md:grid-cols-2">
+        <GhostCard />
+        <FriendsCard onAccount={onAccount} />
+      </section>
       <section className="grid gap-4 md:grid-cols-2">
         <div className="space-y-4">
         <HeroCard color="var(--color-flame)" icon="flame">

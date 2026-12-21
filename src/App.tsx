@@ -6,6 +6,10 @@ import DailyPlan from './features/plan/DailyPlan'
 import { currentLevel } from './features/plan/level'
 import { GO_EVENT, startReminders } from './features/gamification/notify'
 import Toasts from './features/gamification/Toasts'
+import LevelUp from './features/collection/LevelUp'
+import PlayerCard from './features/collection/PlayerCard'
+import { startCollectionSync } from './features/collection/collectionStore'
+import { startFriendsRefresh } from './features/friends/friendsStore'
 import TodayCard, { HeaderBadge } from './features/gamification/TodayCard'
 import { XP_EVENT } from './features/gamification/store'
 import { celebrateIfPlanDone } from './features/plan/todayPlan'
@@ -59,6 +63,7 @@ const VisionPage = lazy(() => import('./features/vision/VisionPage'))
 const BlindPage = lazy(() => import('./features/vision/BlindPage'))
 const PrivacyPage = lazy(() => import('./features/account/PrivacyPage'))
 const KitPage = lazy(() => import('./features/kit/KitPage'))
+const CollectionPage = lazy(() => import('./features/collection/CollectionPage'))
 
 const TABS: { name: View['name']; label: string; icon: IconName; primary?: boolean; hint: string }[] = [
   { name: 'home', label: t('Inicio'), icon: 'home', primary: true, hint: t('Tu día y tus partidas') },
@@ -70,6 +75,7 @@ const TABS: { name: View['name']; label: string; icon: IconName; primary?: boole
   { name: 'analysis', label: t('Análisis'), icon: 'analysis', hint: t('Tablero con Stockfish') },
   { name: 'progress', label: t('Progreso'), icon: 'progress', hint: t('Racha, calendario y XP') },
   { name: 'achievements', label: t('Logros'), icon: 'trophy', hint: t('Tu colección de medallas') },
+  { name: 'collection', label: t('Vitrina'), icon: 'diamond', hint: t('Tableros, piezas y marcos ganados') },
   { name: 'account', label: t('Cuenta'), icon: 'account', hint: t('Sesión, cuentas y ajustes') },
 ]
 
@@ -79,6 +85,7 @@ const SHEET_COLORS: Partial<Record<View['name'], string>> = {
   analysis: 'bg-[#7b4fd6]',
   progress: 'bg-[#f2691d]',
   achievements: 'bg-[#d99a06]',
+  collection: 'bg-[#c43b8a]',
   account: 'bg-[#2f7fd6]',
 }
 
@@ -105,12 +112,15 @@ function tabOf(v: View['name']): View['name'] {
 startSync()
 startReminders()
 startGamesRefresh()
+startCollectionSync()
+startFriendsRefresh(XP_EVENT)
 
 /** Pantalla pedida al abrir desde una notificación (`?go=`). */
 function viewFor(go: string | null): View | null {
   if (go === 'daily') return { name: 'daily' }
   if (go === 'review') return { name: 'puzzles', review: true }
   if (go === 'home') return { name: 'home' }
+  if (go === 'collection') return { name: 'collection' }
   if (go === 'games') return { name: 'review' }
   if (go?.startsWith('game:')) return { name: 'review', gameId: go.slice(5) }
   return null
@@ -314,6 +324,7 @@ export default function App() {
           </Suspense>
         </ErrorBoundary>
         <Toasts />
+        <LevelUp />
         <SuccessDialog />
         <UpdateToast />
       </>
@@ -419,6 +430,7 @@ export default function App() {
                     },
                   }}
                 />
+                <PlayerCard onCollection={() => go({ name: 'collection' })} onAchievements={() => go({ name: 'achievements' })} />
                 <MemoryCard nav={{ onRecall: () => go({ name: 'recall' }), onDefend: () => go({ name: 'defend' }), onMistakes: () => go({ name: 'mistakes' }) }} />
                 <TodayCard
                   nav={{
@@ -456,8 +468,9 @@ export default function App() {
         {view.name === 'run' && <PuzzleRun key={view.mode ?? ''} initialMode={view.mode} level={level} onBlind={() => go({ name: 'blind' })} />}
         {view.name === 'vision' && <VisionPage />}
         {view.name === 'blind' && <BlindPage onBack={() => go({ name: 'run' })} />}
-        {view.name === 'progress' && <ProgressPage onAchievements={() => go({ name: 'achievements' })} pathNav={pathNav} />}
+        {view.name === 'progress' && <ProgressPage onAchievements={() => go({ name: 'achievements' })} onCollection={() => go({ name: 'collection' })} onAccount={() => go({ name: 'account' })} pathNav={pathNav} />}
         {view.name === 'achievements' && <AchievementsPage />}
+        {view.name === 'collection' && <CollectionPage />}
         {view.name === 'puzzles' && (
           <PuzzleTrainer key={`${view.theme ?? ''}:${view.review ? 'r' : ''}`} initialTheme={view.theme} initialMode={view.review ? 'review' : 'rated'} count={view.count} onLesson={openLesson} />
         )}
@@ -632,6 +645,7 @@ export default function App() {
         </div>
       )}
       <Toasts />
+      <LevelUp />
       <SuccessDialog onNavigate={(v) => go(v)} />
       <UpdateToast />
       <AnalyzedToast onOpen={(gameId) => go(gameId ? { name: 'review', gameId } : { name: 'review' })} />

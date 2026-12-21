@@ -140,6 +140,17 @@ export function progress(a: Achievement, stats: GamiStats): number {
 }
 
 /**
+ * Diversión F7 · «Casi lo tienes»: los logros sin conseguir más avanzados (al menos `min`), de más a menos.
+ * Solo cuenta lo que se ha empezado de verdad (progreso > 0).
+ */
+export function almostThere(stats: GamiStats, saved: Iterable<string>, min = 0.5): Achievement[] {
+  const have = new Set(saved)
+  return ACHIEVEMENTS.filter((a) => !have.has(a.id) && progress(a, stats) >= min && progress(a, stats) < 1).sort(
+    (a, b) => progress(b, stats) - progress(a, stats),
+  )
+}
+
+/**
  * NEW-013: medallas de temporada (una por reto semanal completado). No salen de estadísticas: se guardan al completar
  * el reto con id `season:<lunes>:<tema>` (ver `lib/weekly.ts`) en la misma tabla de logros, que se sincroniza.
  */

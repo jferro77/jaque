@@ -4,6 +4,8 @@ import { Medal } from './medals'
 import { XP_EVENT, type XpAward } from './store'
 import { buzz } from '../../lib/haptics'
 import { t } from '../../i18n'
+import { ItemArt } from '../collection/look'
+import { itemTitle } from '../collection/labels'
 
 interface Toast {
   id: number
@@ -12,6 +14,8 @@ interface Toast {
   icon?: ReactNode
   /** NEW-013: medalla de temporada (reto semanal). */
   season?: boolean
+  /** Diversión F7: desbloqueable de la vitrina. */
+  item?: boolean
 }
 
 /** Cuánto se queda cada aviso (ms). */
@@ -36,9 +40,11 @@ export default function Toasts() {
       if (d.amount > 0) add.push({ id: nextId++, text: `+${d.amount} XP`, tone: 'xp' })
       // La racha no lleva aviso: se enciende la llama de la cabecera y el móvil vibra.
       const season = d.achievements.some((a) => a.id.startsWith('season:'))
-      if (d.streak || d.goalReached || d.achievements.length) buzz(d.streak || season ? 'success' : 'light')
+      if (d.streak || d.goalReached || d.achievements.length || d.items?.length) buzz(d.streak || season ? 'success' : 'light')
       if (d.goalReached) add.push({ id: nextId++, text: t('¡Objetivo diario cumplido!'), tone: 'goal', icon: <Icon name="target" size={24} /> })
       for (const a of d.achievements) add.push({ id: nextId++, text: a.name, tone: 'achievement', icon: <Medal a={a} at={1} size={44} />, season: a.id.startsWith('season:') })
+      // Diversión F7: si además se sube de nivel, los desbloqueables salen en la celebración (`LevelUp`).
+      if (!d.levels?.length) for (const i of d.items ?? []) add.push({ id: nextId++, text: itemTitle(i), tone: 'achievement', icon: <ItemArt item={i} size={40} />, item: true })
       if (add.length) setQueue((q) => [...q, ...add])
     }
     window.addEventListener(XP_EVENT, on)
@@ -69,7 +75,7 @@ export default function Toasts() {
               {head.icon}
             </span>
             <span className="min-w-0 flex-1">
-              {head.tone === 'achievement' && <span className="block text-xs font-bold text-brand">{head.season ? t('¡Medalla de temporada!') : t('¡Logro desbloqueado!')}</span>}
+              {head.tone === 'achievement' && <span className="block text-xs font-bold text-brand">{head.item ? t('¡Desbloqueado!') : head.season ? t('¡Medalla de temporada!') : t('¡Logro desbloqueado!')}</span>}
               <span className="block text-base font-black text-gray-100">{head.text}</span>
             </span>
             {queue.length > 1 && <span className="shrink-0 rounded-full bg-gray-700 px-2 py-0.5 text-xs font-bold text-gray-200">+{queue.length - 1}</span>}

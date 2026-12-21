@@ -1,6 +1,7 @@
 import { useId } from 'react'
 import { useCoach, type CoachId, type CoachMood } from './coachPrefs'
 import { useTheme, type ThemeId } from './theme'
+import { useEquipped } from './cosmetics'
 
 type Persona = {
   skin: string
@@ -199,7 +200,71 @@ function ringColor(mood: CoachMood, paper: boolean, own: string) {
  * Va dentro del marco del tema: Arcade (fondo con rejilla, aro de neón con arcos y piloto) o Cuaderno (disco de papel
  * con contorno de tinta, costura y sombra desplazada). El aro y el piloto cambian de color con el gesto.
  */
-export default function Coach({ mood = 'explica', size = 48, who, frame, className = '' }: { mood?: CoachMood; size?: number; who?: CoachId; /** Fuerza el marco de un tema (vista previa). */ frame?: ThemeId; className?: string }) {
+/** Diversión F7: atuendos del entrenador (desbloqueables de tipo `coach`), dibujados sobre la cara. */
+function Accessory({ acc }: { acc: string }) {
+  const ink = '#2a1d18'
+  if (acc === 'bow')
+    return (
+      <g stroke={ink} strokeWidth="0.9" strokeLinejoin="round">
+        <path d="M48 71.5L40 66.8V76.2ZM48 71.5L56 66.8V76.2Z" fill="#e5364f" />
+        <circle cx="48" cy="71.5" r="2.3" fill="#b81f37" />
+      </g>
+    )
+  if (acc === 'party')
+    return (
+      <g stroke={ink} strokeWidth="0.9" strokeLinejoin="round">
+        <path d="M38.5 20.5L51 6.5L58 19Q48 24 38.5 20.5Z" fill="#22b8e0" />
+        <path d="M43.5 14.7L54.4 12.6M40.8 18.1L56.6 16.4" stroke="#ffd23f" strokeWidth="2.2" />
+        <circle cx="51" cy="6.5" r="3.2" fill="#ff4d94" />
+      </g>
+    )
+  if (acc === 'grad')
+    return (
+      <g stroke={ink} strokeWidth="0.9" strokeLinejoin="round">
+        <path d="M38 15.5V22Q48 26.5 58 22V15.5Z" fill="#2d2840" />
+        <path d="M29 14.5L48 7L67 14.5L48 22Z" fill="#3b3456" />
+        <path d="M48 14.5L63 16.5V25" stroke="#ffd23f" strokeWidth="1.4" fill="none" />
+        <circle cx="63" cy="26" r="1.8" fill="#ffd23f" />
+      </g>
+    )
+  if (acc === 'medal')
+    return (
+      <g stroke={ink} strokeWidth="0.8" strokeLinejoin="round">
+        <path d="M60.5 73L64 81L67.5 73Z" fill="#2f7fd6" />
+        <circle cx="64" cy="84.5" r="4.8" fill="#f2c230" />
+        <path d="M64 81.8l.9 1.9 2 .2-1.5 1.3.5 2-1.9-1.1-1.9 1.1.5-2-1.5-1.3 2-.2Z" fill="#fff6c8" strokeWidth="0.5" />
+      </g>
+    )
+  if (acc === 'crown')
+    return (
+      <g stroke="#8a5a08" strokeWidth="1" strokeLinejoin="round">
+        <path d="M36.5 21.5L37 9.5L42.5 15.5L48 6.5L53.5 15.5L59 9.5L59.5 21.5Q48 24 36.5 21.5Z" fill="#f2c230" />
+        <circle cx="48" cy="17.5" r="1.9" fill="#e5364f" />
+        <circle cx="41.5" cy="18.6" r="1.3" fill="#2f7fd6" />
+        <circle cx="54.5" cy="18.6" r="1.3" fill="#1f9d63" />
+      </g>
+    )
+  return null
+}
+
+export default function Coach({
+  mood = 'explica',
+  size = 48,
+  who,
+  frame,
+  acc,
+  className = '',
+}: {
+  mood?: CoachMood
+  size?: number
+  who?: CoachId
+  /** Fuerza el marco de un tema (vista previa). */
+  frame?: ThemeId
+  /** Atuendo (vista previa); por defecto, el equipado en la vitrina. */
+  acc?: string
+  className?: string
+}) {
+  const worn = useEquipped('coach')
   const chosen = useCoach()
   const theme = useTheme()
   const paper = (frame ?? theme) === 'cuaderno'
@@ -332,6 +397,7 @@ export default function Coach({ mood = 'explica', size = 48, who, frame, classNa
         )}
         <Mouth kind={f.mouth} lip={p.lip} />
         <Hand mood={mood} p={p} />
+        <Accessory acc={acc ?? worn} />
         {mood === 'celebra' && (
           <g>
             <rect x="16" y="20" width="4" height="4" rx="1" fill="#c6f432" transform="rotate(25 18 22)" />

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { itemById } from '../lib/collection'
 
 /**
  * Temas de Jaque (Fase 3 de diversión): **B · Arcade neón** (oscuro) y **C · Cuaderno** (papel claro).
@@ -44,7 +45,27 @@ export function initTheme() {
   const stored = localStorage.getItem(KEY)
   if (!isTheme(stored)) localStorage.setItem(KEY, migrateTheme(stored))
   applyTheme()
-  document.documentElement.dataset.board = getBoardTheme()
+  applyBoard()
+  applyPieces()
+}
+
+// ---------- Piezas (Diversión F7) ----------
+
+const PIECES_KEY = 'jaque:pieces'
+
+export function getPieces(): string {
+  const v = localStorage.getItem(PIECES_KEY)
+  return v && itemById(`pieces:${v}`) ? v : 'classic'
+}
+
+/** Acabado de las piezas: `data-pieces` en el documento (filtros por variable en `index.css`). */
+export function applyPieces(p = getPieces()) {
+  document.documentElement.dataset.pieces = p
+}
+
+export function setPieces(p: string) {
+  localStorage.setItem(PIECES_KEY, p)
+  applyPieces(p)
 }
 
 export function useTheme(): ThemeId {
@@ -59,16 +80,33 @@ export function useTheme(): ThemeId {
 
 // ---------- Colores del tablero ----------
 
-/** `night` (nombre antiguo) es ahora «del tema»: los colores del tablero de Arcade o de Cuaderno. */
-export type BoardTheme = 'night' | 'slate' | 'wood' | 'sea'
+/**
+ * Id del tablero (`value` de un desbloqueable de tipo `board`, ver `lib/collection.ts`). `night` (nombre antiguo) es
+ * «del tema»: los colores del tablero de Arcade o de Cuaderno. Los demás ponen sus colores en `:root` en línea.
+ */
+export type BoardTheme = string
 const BOARD_KEY = 'jaque:board'
 
 export function getBoardTheme(): BoardTheme {
   const v = localStorage.getItem(BOARD_KEY)
-  return v === 'slate' || v === 'wood' || v === 'sea' ? v : 'night'
+  return v && itemById(`board:${v}`) ? v : 'night'
 }
 
-export function setBoardTheme(t: BoardTheme) {
-  localStorage.setItem(BOARD_KEY, t)
-  document.documentElement.dataset.board = t
+/** Pone los colores del tablero en el documento. */
+export function applyBoard(b: BoardTheme = getBoardTheme()) {
+  const el = document.documentElement
+  el.dataset.board = b
+  const it = itemById(`board:${b}`)
+  if (it?.light && it.dark) {
+    el.style.setProperty('--board-light', it.light)
+    el.style.setProperty('--board-dark', it.dark)
+  } else {
+    el.style.removeProperty('--board-light')
+    el.style.removeProperty('--board-dark')
+  }
+}
+
+export function setBoardTheme(b: BoardTheme) {
+  localStorage.setItem(BOARD_KEY, b)
+  applyBoard(b)
 }

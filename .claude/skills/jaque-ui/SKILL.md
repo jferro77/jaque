@@ -68,6 +68,19 @@ Detalle de tokens: `docs/jaque-improvement/DESIGN_SYSTEM.md`.
 - **Repaso** (F6): toda tanda de repaso usa `RecallRun` (`features/recall/`, tandas 5–10, lo que antes se olvida
   primero, combo, reloj opcional que no da XP) o sigue su patrón; pasa `rescues` en el `SessionResult` y
   `finishSession` da el bonus (fuente `rescue`, una vez). «Defiende tu repertorio»: `DefendRun` + `lib/defend.ts`.
+- **Nivel y colección** (F7): `LevelBadge level glyph color frame size` (emblema del nivel de jugador: pieza del
+  tramo, número y marco; B hexágono, C sello) y `CollectTile name locked on fresh need progress onClick` (ficha de la
+  vitrina: bloqueada se ve apagada con candado y su barra, nunca a ciegas). Niveles en `lib/playerLevel.ts`
+  (`levelFor`, `tierOf`, `levelsGained`); desbloqueables en `lib/collection.ts` (`ITEMS`, `owns`, `newlyEarned`,
+  `nextItems`); dibujo `ItemArt` (`features/collection/look.tsx`) y nombres en `labels.ts`. Equipar siempre con
+  `equip(kind, value)` (`collectionStore.ts`, guarda en el ajuste sincronizado `collection`); lo puesto se lee con
+  `useEquipped(kind)` (`ui/cosmetics.ts`). Premios nuevos: añádelos a `ITEMS` con su `need` (hito, nunca tiempo ni
+  pago); `award` los detecta y avisa (`XpAward.items`, `levels`). La subida de nivel la celebra `LevelUp` (global).
+  Piezas con otro acabado: variables `--piece-w/--piece-b` por `[data-pieces]` en `index.css`. CSS `.g-level*`,
+  `.g-tile*`, `.g-levelup*`.
+- **Competición** (F7): solo contra uno mismo (`GhostCard`, `lib/ghost.ts`: esta semana frente a la pasada a estas
+  alturas) y con amigos reales por código (`FriendsCard`, `lib/friends.ts`, Supabase `0008_friends.sql`). Nunca
+  rivales simulados.
 - `Coach mood size` (`src/ui/Coach.tsx`): el entrenador va dentro del marco del tema (B aro de neón; C disco de
   papel con tinta); el aro y el piloto se tiñen según el gesto. `CoachSays` (kit.tsx) = entrenador + bocadillo.
 

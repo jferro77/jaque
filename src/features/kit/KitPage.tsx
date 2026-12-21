@@ -1,5 +1,8 @@
 import { useRef, useState, type ReactNode } from 'react'
-import { ComboBadge, Chest, GameButton, GlowBar, HealthBar, MemoryMeter, RescueTag, StarBadge, XpCounter } from '../../ui/game'
+import { CollectTile, ComboBadge, Chest, GameButton, GlowBar, HealthBar, LevelBadge, MemoryMeter, RescueTag, StarBadge, XpCounter } from '../../ui/game'
+import { itemById, itemsOf } from '../../lib/collection'
+import { TIERS } from '../../lib/playerLevel'
+import { ItemArt } from '../collection/look'
 import RichIcon, { type RichIconName } from '../../ui/RichIcon'
 import { RICH_PATHS } from '../../ui/richIconPaths'
 import Coach from '../../ui/Coach'
@@ -170,6 +173,29 @@ export default function KitPage() {
           <HealthBar value={0.95} color="var(--color-calc)" icon="map" label={t('Lecciones')} />
           <HealthBar value={0.7} color="var(--color-openings)" icon="knight" label={t('Aperturas')} due={4} />
           <HealthBar value={0.35} color="var(--color-tactics)" icon="target" label={t('Tus errores')} due={9} />
+        </div>
+      </Block>
+
+      <Block title={t('Nivel y vitrina')}>
+        {/* Diversión F7: emblema por tramo, marcos desbloqueables y fichas de la vitrina. */}
+        <div className="flex flex-wrap items-end gap-4">
+          {TIERS.map((tr, i) => (
+            <LevelBadge key={tr.id} level={tr.from} glyph={tr.glyph} color={tr.color} frame={itemsOf('frame')[i % 6].value} size={64} />
+          ))}
+        </div>
+        <div className="grid grid-cols-3 gap-3 sm:grid-cols-4">
+          <CollectTile name={t('Mármol')} locked={false} on>
+            <ItemArt item={itemById('board:marble')!} />
+          </CollectTile>
+          <CollectTile name={t('Neón')} locked={false} fresh>
+            <ItemArt item={itemById('pieces:neon')!} />
+          </CollectTile>
+          <CollectTile name={t('Corona')} locked need={t('Nivel {n}', { n: 12 })} progress={0.6}>
+            <ItemArt item={itemById('coach:crown')!} />
+          </CollectTile>
+          <CollectTile name={t('Diamante')} locked={false}>
+            <ItemArt item={itemById('frame:diamond')!} level={14} />
+          </CollectTile>
         </div>
       </Block>
 

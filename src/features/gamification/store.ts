@@ -7,6 +7,11 @@ import { computeStreak, type StreakState } from '../../lib/streak'
 import { backfillEvents, dayKey, DEFAULT_GOAL, makeXpEvent, XP, xpSummary, type XpEvent, type XpSource, type XpSummary } from '../../lib/xp'
 import { SYNCED_EVENT } from '../account/syncStore'
 import { bonusFreezeDays } from '../../lib/session'
+import { levelFor, levelsGained, type LevelInfo } from '../../lib/playerLevel'
+import { emptyCollection, newlyEarned, reviveCollection, type CollectionSave, type CollectStats, type Item } from '../../lib/collection'
+
+/** Diversión F7: ajuste sincronizado con la vitrina (desbloqueados y equipado). */
+export const COLLECTION_KEY = 'collection'
 
 /** Se emite al ganar XP (detalle: `XpAward`). */
 export const XP_EVENT = 'jaque:xp'
@@ -18,6 +23,10 @@ export interface XpAward {
   /** Primera actividad del día: nueva longitud de la racha. */
   streak?: number
   achievements: Achievement[]
+  /** Diversión F7: niveles de jugador subidos con este premio (vacío si ninguno). */
+  levels?: number[]
+  /** Diversión F7: desbloqueables recién ganados. */
+  items?: Item[]
   /** Estado tras el premio, para no volver a leerlo (no está si el aviso viene de otro sitio). */
   data?: GamiData
 }
@@ -33,6 +42,10 @@ export interface GamiData {
   stats: GamiStats
   dailyDone: boolean
   today: string
+  /** Diversión F7: nivel de jugador, vitrina y lo que piden los desbloqueables. */
+  level: LevelInfo
+  collection: CollectionSave
+  collect: CollectStats
 }
 
 export async function getGoal(): Promise<number> {
@@ -72,11 +85,13 @@ interface GamiRaw {
   solved: number
   lessons: number
   games: GameStats
+  /** null = aún no se había creado la vitrina en este dispositivo. */
+  collection: CollectionSave | null
 }
 
 async function readRaw(): Promise<GamiRaw> {
   await ensureBackfill()
-  const [events, runs, ach, goal, profile, solved, lessons, games] = await Promise.all([
+  const [events, runs, ach, goal, profile, solved, lessons, games, col] = await Promise.all([
     db.xp.toArray(),
     db.runs.toArray(),
     db.achievements.toArray(),
@@ -86,11 +101,12 @@ async function readRaw(): Promise<GamiRaw> {
     db.lessons.filter((l) => !!l.completedAt).count(),
     // Resumen guardado: recorrer partidas y análisis en cada XP era lo más caro (ver gameStatsCache.ts).
     readGameStats(),
+    db.settings.get(COLLECTION_KEY),
   ])
-  return { events, runs, ach, goal, profile, solved, lessons, games }
+  return { events, runs, ach, goal, profile, solved, lessons, games, collection: col ? reviveCollection(col.value) : null }
 }
 
-function derive({ events, runs, ach, goal, profile, solved, lessons, games }: GamiRaw, now: Date): GamiData {
+function derive({ events, runs, ach, goal, profile, solved, lessons, games, collection }: GamiRaw, now: Date): GamiData {
   const today = dayKey(now)
   const xp = xpSummary(events, goal, today)
   const streak = computeStreak(
@@ -117,7 +133,21 @@ function derive({ events, runs, ach, goal, profile, solved, lessons, games }: Ga
     freezesUsed: streak.frozenDays.length,
     ...games,
   }
+  const level = levelFor(xp.total)
+  const collect: CollectStats = {
+    level: level.level,
+    lessonsCompleted: stats.lessonsCompleted,
+    longestStreak: stats.longestStreak,
+    puzzlesSolved: stats.puzzlesSolved,
+    goalDays: stats.goalDays,
+    achievements: ach.length,
+    freezesUsed: stats.freezesUsed,
+    openingLines: stats.openingLines,
+  }
   return {
+    level,
+    collection: collection ?? emptyCollection(),
+    collect,
     events,
     xp,
     streak,
@@ -149,25 +179,56 @@ function serial<T>(fn: () => Promise<T>): Promise<T> {
 /** Espera a que terminen los premios en cola (Diversión F5: la pantalla de fin lee el estado ya con ellos). */
 export const settled = () => serial(async () => {})
 
-/** Guarda los logros recién conseguidos y devuelve el estado ya con ellos. */
-async function unlockNew(raw: GamiRaw, now: Date): Promise<{ data: GamiData; fresh: Achievement[] }> {
+/**
+ * Guarda los logros y desbloqueables recién conseguidos y devuelve el estado ya con ellos.
+ * La primera vez que se crea la vitrina en un dispositivo, lo ya cumplido se guarda sin anunciarlo (si no, quien
+ * ya llevaba tiempo jugando recibía una ristra de avisos); se ve como «Nuevo» en la vitrina.
+ */
+async function unlockNew(raw: GamiRaw, now: Date): Promise<{ data: GamiData; fresh: Achievement[]; items: Item[] }> {
   let data = derive(raw, now)
   const fresh = newlyUnlocked(data.stats, data.unlocked.keys())
   if (fresh.length) {
     const at = Date.now()
     const rows = fresh.map((a) => ({ id: a.id, at }))
     await db.achievements.bulkPut(rows)
-    data = derive({ ...raw, ach: [...raw.ach, ...rows] }, now)
+    raw = { ...raw, ach: [...raw.ach, ...rows] }
+    data = derive(raw, now)
   }
-  return { data, fresh }
+  const first = !raw.collection
+  const items = newlyEarned(data.collection, data.collect)
+  if (items.length || first) {
+    const at = Date.now()
+    // Se relee dentro de la escritura: la sincronización puede haber traído otra versión entretanto.
+    const saved = await db.transaction('rw', db.settings, async () => {
+      const cur = await db.settings.get(COLLECTION_KEY)
+      const col = cur ? reviveCollection(cur.value) : emptyCollection()
+      for (const i of items) if (!(i.id in col.unlocked)) col.unlocked[i.id] = at
+      await db.settings.put({ key: COLLECTION_KEY, value: col, updatedAt: at })
+      return col
+    })
+    raw = { ...raw, collection: saved }
+    data = derive(raw, now)
+  }
+  return { data, fresh, items: first ? [] : items }
+}
+
+/**
+ * Diversión F7: crea la vitrina de este dispositivo al arrancar (con lo ya conseguido, sin avisos), para que el
+ * primer premio no la cree y se trague en silencio lo que desbloquea.
+ */
+export function initCollection(): Promise<void> {
+  return serial(async () => {
+    if (await db.settings.get(COLLECTION_KEY)) return
+    await unlockNew(await readRaw(), new Date())
+  })
 }
 
 /** Comprueba logros sin dar XP (p. ej. tras analizar partidas) y avisa si hay alguno nuevo. */
 export function announceAchievements(): Promise<void> {
   return serial(async () => {
-    const { data, fresh } = await unlockNew(await readRaw(), new Date())
-    if (!fresh.length) return
-    const detail: XpAward = { amount: 0, source: 'review', goalReached: false, achievements: fresh, data }
+    const { data, fresh, items } = await unlockNew(await readRaw(), new Date())
+    if (!fresh.length && !items.length) return
+    const detail: XpAward = { amount: 0, source: 'review', goalReached: false, achievements: fresh, items, data }
     window.dispatchEvent(new CustomEvent(XP_EVENT, { detail }))
   })
 }
@@ -203,10 +264,11 @@ export function award(source: XpSource, amount: number, ref?: string): Promise<X
       await db.xp.put(ev)
       events = [...events, ev]
     }
-    const { data, fresh } = await unlockNew({ ...raw, events }, now)
+    const { data, fresh, items } = await unlockNew({ ...raw, events }, now)
     const goalReached = !before.xp.goalMet && before.xp.today + amount >= before.goal
     const streak = amount > 0 && !before.streak.activeToday ? data.streak.current : undefined
-    const detail: XpAward = { amount, source, goalReached, streak, achievements: fresh, data }
+    const levels = levelsGained(before.xp.total, data.xp.total)
+    const detail: XpAward = { amount, source, goalReached, streak, achievements: fresh, levels, items, data }
     window.dispatchEvent(new CustomEvent(XP_EVENT, { detail }))
     return detail
   })

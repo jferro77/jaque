@@ -2,6 +2,7 @@ import type { DBCore, DBCoreMutateRequest, DBCoreTable, Middleware, Table } from
 import { reviveCard, type SrsCard } from './srs'
 import { mergePath, type PathSave } from './lessonPath'
 import { mergeMarks, type DayMarks } from './missions'
+import { mergeCollection, reviveCollection } from './collection'
 
 /**
  * Qué tablas se sincronizan y cómo (ver `sync.ts`), y el registro de cambios pendientes.
@@ -114,6 +115,11 @@ export function mergeSetting(a: Rec, b: Rec): Rec | null {
     const vb = b.value as DayMarks | null
     if (!va || !vb || typeof va.day !== 'string' || typeof vb.day !== 'string') return null
     return { key: 'dayMarks', value: mergeMarks(va, vb), updatedAt: Math.max(num(a.updatedAt), num(b.updatedAt)) }
+  }
+  // Diversión F7: vitrina (desbloqueados juntos, equipado el más reciente).
+  if (a.key === 'collection' && b.key === 'collection') {
+    if (!a.value || !b.value) return null
+    return { key: 'collection', value: mergeCollection(reviveCollection(a.value), reviveCollection(b.value)), updatedAt: Math.max(num(a.updatedAt), num(b.updatedAt)) }
   }
   if (a.key === 'dailyMissions' && b.key === 'dailyMissions') {
     const va = a.value as { day?: unknown; at?: unknown } | null

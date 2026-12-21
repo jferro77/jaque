@@ -1849,6 +1849,58 @@ Pendiente:
 - Probar sonido/vibración del rescate en Android real (Fase 9).
 - Siguiente: Fase 7 (progresión a largo plazo y colección).
 
+## Diversión y motivación — Fase 7: progresión a largo plazo y colección ✅ (2026-12-21)
+Hecho:
+- **Niveles de jugador** (`src/lib/playerLevel.ts`): por XP total (nunca baja); del nivel n al n+1 hacen falta
+  100 + 25·(n−1) XP (nivel 10 a 1 800 XP, nivel 30 a 13 050). Tramos de 5 niveles con nombre y emblema: Peón,
+  Caballo, Alfil, Torre, Dama, Rey y Leyenda (31+). `award` devuelve `levels` (subidos) e `items` (desbloqueados).
+- **Celebración** `features/collection/LevelUp.tsx` (global): pantalla completa con rayos, emblema nuevo, «Nuevo
+  rango» al cambiar de tramo, lo desbloqueado con «Ponérmelo», la siguiente meta (nivel y próximo premio por nivel),
+  confeti y `juice('level')`. Los desbloqueables sin subida de nivel salen como aviso (`Toasts`).
+- **Desbloqueables** (`src/lib/collection.ts`, 30): 12 tableros, 6 acabados de piezas (filtros por variable
+  `--piece-w/b` con `[data-pieces]`, sin ficheros nuevos), 6 atuendos del entrenador (dibujados en `Coach.tsx`) y 6
+  marcos del emblema. Cada uno pide un hito visible desde el principio (nivel, lecciones, racha, puzzles, días de
+  objetivo, logros, congelador, repasos de aperturas); nada se compra ni sale al azar. Los 4 tableros de antes siguen
+  de serie.
+- **Vitrina** `?v=collection` (Más › Vitrina): emblema, nivel y «N/30 conseguidos»; fichas por tipo (`CollectTile`):
+  lo bloqueado se ve apagado con candado, lo que pide y su barra; «Nuevo» en lo ganado desde la última visita; un
+  toque equipa. Ajustes › Apariencia muestra los tableros conseguidos y enlaza a la vitrina.
+- **Sincronización**: ajuste `collection` (desbloqueados con su primera fecha, equipado y `equippedAt`) con fusión
+  conmutativa en `syncSpecs.ts` (`mergeCollection`: une lo desbloqueado y gana lo equipado más reciente). Lo equipado
+  se aplica en local al instante (`ui/cosmetics.ts`) y, al sincronizar, se adopta si es más reciente
+  (`applySyncedEquipped`). La vitrina se crea al arrancar con lo ya cumplido, sin avisos (`initCollection`).
+- **Logros más visibles**: `PlayerCard` en Inicio y Progreso (nivel, barra, próximo premio y «¡Casi lo tienes!» con el
+  logro sin conseguir más avanzado, desde el 50 %, `almostThere`), con acceso a logros y vitrina.
+- **Competición (el usuario eligió las dos)**:
+  - (a) **Fantasma de tu semana pasada** (`lib/ghost.ts`, `features/friends/GhostCard.tsx`, en Progreso): esta semana
+    (lunes→hoy) frente a la pasada a estas alturas, en XP, días, puzzles y lecciones; el fantasma es tu emblema de
+    entonces, apagado.
+  - (b) **Amigos con Supabase** (`supabase/migrations/0008_friends.sql`, `lib/friends.ts`,
+    `features/friends/friendsStore.ts` y `FriendsCard.tsx`, en Progreso): con alias y solo si se activa; código de 6
+    caracteres (amistad en los dos sentidos, tope 50); clasificación de la semana y **meta común** (300 XP por
+    persona); quitar amigo y «Dejar de compartir». Solo se publica alias, nivel, marco y cifras de la semana; la
+    tarjeta se actualiza al abrir Progreso y al ganar XP (cada 10 min como mucho).
+- Kit: `LevelBadge` y `CollectTile` en `src/ui/game.tsx`; CSS `.g-level*`, `.g-tile*`, `.g-levelup*`; bloque «Nivel y
+  vitrina» en `/?v=kit`. Skill `jaque-ui`, `docs/jaque-ui-skill.md` y `docs/supabase.md` (§10) actualizados. Textos en
+  `src/i18n/en/diversion7.ts`.
+- 20 tests nuevos (`collection.test.ts`, `ghost.test.ts`, `gamification.test.ts`): 573 tests, lint sin avisos y build OK.
+- Navegador a 375 px (Cuaderno y Arcade): +8 XP → celebración «Nivel 2», tablero Menta desbloqueado y equipado en la
+  vitrina → se ve en un puzzle y queda en `collection` con su marca de cambio pendiente de subir; +125 XP → «Nivel 3»
+  con «Piezas · Neón» y «Ponérmelo» (persisten al recargar); fantasma con datos sembrados; Inicio con la tarjeta.
+
+Decisiones:
+- Sin moneda intermedia (investigación M20): cada premio va directo por su hito.
+- Lo bloqueado se ve (color apagado), para que se sepa qué se gana.
+- El fantasma compara «a estas alturas» de la semana; su semana entera es la meta final.
+- Amigos sin solicitudes: compartir tu código ya es el consentimiento. Sin correos ni nombres reales.
+
+Pendiente:
+- **Aplicar `supabase/migrations/0008_friends.sql` en el SQL Editor** (`docs/supabase.md` §10). Hasta entonces «Con
+  tus amigos» avisa de que el servidor no está preparado. El flujo con dos cuentas reales no se ha probado (no se tocó
+  producción).
+- La vitrina entre dos dispositivos está probada con la fusión (tests) y la marca de subida, no con dos móviles reales.
+- Siguiente: Fase 8 (resto de pantallas, retorno y primera experiencia).
+
 ## Análisis de partidas — Fase 1: investigación ✅ (2026-12-20)
 Hecho:
 - `docs/investigacion-analisis.md`: cómo clasifican y presentan las jugadas Chess.com (Classification V2 por puntos

@@ -233,3 +233,88 @@ export function RescueTag() {
     </span>
   )
 }
+
+// ── Diversión F7 · Nivel de jugador y vitrina ──────────────────────────────────────────────────────────────────
+
+/**
+ * Emblema del nivel de jugador: la pieza del tramo (`tierOf`), el número y el marco desbloqueable (`frame`:
+ * none | silver | laurel | gold | flame | diamond). B: hexágono con brillo; C: sello de papel con tinta.
+ */
+export function LevelBadge({ level, glyph, color, frame = 'none', size = 64 }: { level: number; glyph: string; color: string; frame?: string; size?: number }) {
+  return (
+    <span
+      className={`g-level is-frame-${frame}`}
+      style={{ ['--s' as string]: `${size}px`, ['--c' as string]: color }}
+      role="img"
+      aria-label={t('Nivel {n}', { n: level })}
+      data-testid="level-badge"
+    >
+      <span className="g-level-ring" aria-hidden="true" />
+      <span className="g-level-face" aria-hidden="true">
+        <span className="g-level-glyph">{glyph}</span>
+      </span>
+      <span className="g-level-num figure" aria-hidden="true">
+        {level}
+      </span>
+    </span>
+  )
+}
+
+/**
+ * Ficha de la vitrina: dibujo del desbloqueable (`children`), nombre y estado. Bloqueada: apagada, con candado,
+ * lo que pide (`need`) y su barra (`progress`). Equipada (`on`): borde de marca y ✓. `fresh`: etiqueta «Nuevo».
+ */
+export function CollectTile({
+  name,
+  locked,
+  on,
+  fresh,
+  need,
+  progress = 0,
+  onClick,
+  children,
+}: {
+  name: string
+  locked: boolean
+  on?: boolean
+  fresh?: boolean
+  need?: string
+  progress?: number
+  onClick?: (el: HTMLButtonElement) => void
+  children: ReactNode
+}) {
+  return (
+    <button
+      className={`g-tile ${locked ? 'is-locked' : on ? 'is-on' : 'is-owned'}`}
+      onClick={(e) => onClick?.(e.currentTarget)}
+      aria-pressed={locked ? undefined : !!on}
+      aria-label={locked ? `${name}. ${t('Bloqueado')}: ${need ?? ''}` : name}
+      data-testid="collect-tile"
+    >
+      <span className="g-tile-art">
+        {children}
+        {locked && (
+          <span className="g-tile-lock" aria-hidden="true">
+            <RichIcon name="lock" color="var(--color-gray-300)" size={24} />
+          </span>
+        )}
+      </span>
+      <span className="g-tile-name">{name}</span>
+      {locked ? (
+        <span className="w-full space-y-1">
+          <span className="g-tile-need justify-center">{need}</span>
+          <GlowBar value={progress} color="var(--color-gold)" label={need} />
+        </span>
+      ) : (
+        on && (
+          <span className="g-tile-check" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M5 12.5 10 17 19 7" />
+            </svg>
+          </span>
+        )
+      )}
+      {fresh && !locked && <span className="g-tile-new">{t('Nuevo')}</span>}
+    </button>
+  )
+}

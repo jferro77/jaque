@@ -98,7 +98,9 @@
   --shadow-card: 0 0 0 1px rgb(167 123 255 / 0.06), 0 10px 24px -14px rgb(0 0 0 / 0.9);
   --card-bg: linear-gradient(160deg, #16132b, #0d0b1a);
   --board-light: #9a90d6;
+  --theme-board-light: #9a90d6;
   --board-dark: #5e549e;
+  --theme-board-dark: #5e549e;
   --board-hl: rgb(34 224 255 / 0.38);
   --board-sel: rgb(198 244 50 / 0.55);
   --board-frame: 0 0 0 1px #3d3766, 0 0 30px -6px rgb(167 123 255 / 0.55);
@@ -115,25 +117,48 @@
   --shadow-card: 4px 4px 0 #3b2a1f;
   --card-bg: #fffaf0;
   --board-light: #f8e7c5;
+  --theme-board-light: #f8e7c5;
   --board-dark: #c79a62;
+  --theme-board-dark: #c79a62;
   --board-hl: rgb(242 178 52 / 0.7);
   --board-sel: rgb(229 100 58 / 0.5);
   --board-frame: 0 0 0 3px #3b2a1f, 5px 5px 0 3px #3b2a1f;
   --ease-juice: cubic-bezier(0.3, 1.4, 0.5, 1);
 }
 
-/* Otros colores de tablero (Ajustes › Apariencia). */
-:root[data-board='slate'] {
-  --board-light: #e9eaf1;
-  --board-dark: #8796c4;
+/* Colores de tablero: los pone `applyBoard` (ui/theme.ts) en línea desde el catálogo (lib/collection.ts). */
+
+/* Diversión F7 · Acabado de las piezas (desbloqueables): filtros por variable, así una vista previa con su propio
+   `data-pieces` gana a la del documento (la variable más cercana manda). */
+.cg-wrap piece.white {
+  filter: var(--piece-w, none);
 }
-:root[data-board='wood'] {
-  --board-light: #edd6b0;
-  --board-dark: #a97a52;
+.cg-wrap piece.black {
+  filter: var(--piece-b, none);
 }
-:root[data-board='sea'] {
-  --board-light: #e3f0ee;
-  --board-dark: #5f9ea0;
+[data-pieces='classic'] {
+  --piece-w: none;
+  --piece-b: none;
+}
+[data-pieces='neon'] {
+  --piece-w: drop-shadow(0 0 1.5px #22e0ff) drop-shadow(0 0 4px rgb(34 224 255 / 0.7));
+  --piece-b: drop-shadow(0 0 1.5px #ff3d9a) drop-shadow(0 0 4px rgb(255 61 154 / 0.7));
+}
+[data-pieces='ink'] {
+  --piece-w: sepia(0.85) saturate(1.3) contrast(1.15);
+  --piece-b: invert(0.18) sepia(1) saturate(2.2) hue-rotate(-15deg) brightness(0.75);
+}
+[data-pieces='ocean'] {
+  --piece-w: sepia(1) saturate(2.4) hue-rotate(150deg) brightness(1.05);
+  --piece-b: invert(0.3) sepia(1) saturate(4) hue-rotate(170deg) brightness(0.6);
+}
+[data-pieces='rose'] {
+  --piece-w: sepia(0.6) saturate(2.2) hue-rotate(-40deg) brightness(1.04);
+  --piece-b: invert(0.3) sepia(1) saturate(5) hue-rotate(-50deg) brightness(0.62);
+}
+[data-pieces='gold'] {
+  --piece-w: sepia(1) saturate(3.2) hue-rotate(-8deg) brightness(1.02) drop-shadow(0 0 2px rgb(242 194 48 / 0.6));
+  --piece-b: invert(0.35) sepia(1) saturate(3) hue-rotate(-25deg) brightness(0.55);
 }
 
 @layer base {
@@ -1563,6 +1588,292 @@ cg-board square.current-premove {
 @media (prefers-reduced-motion: reduce) {
   .g-memory,
   .g-rescue-tag {
+    animation: none !important;
+  }
+}
+
+/* ═══════════ Diversión F7 · Nivel de jugador, marcos, vitrina y subida de nivel ═══════════ */
+
+/* ——— Emblema de nivel (`LevelBadge`): pieza del tramo, número y marco desbloqueable ——— */
+.g-level {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: var(--s);
+  height: var(--s);
+}
+.g-level-ring,
+.g-level-face {
+  position: absolute;
+  border-radius: 50%;
+}
+.g-level-ring {
+  inset: 0;
+  background: var(--ring);
+}
+.g-level-face {
+  inset: 9%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--c) 30%, var(--card-bg)), var(--card-bg) 75%);
+}
+.g-level-glyph {
+  font-size: calc(var(--s) * 0.48);
+  line-height: 1;
+  color: var(--c);
+  transform: translateY(-4%);
+}
+.g-level-num {
+  position: absolute;
+  bottom: -7%;
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: calc(var(--s) * 0.4);
+  padding: 0 0.4em;
+  font-size: max(11px, calc(var(--s) * 0.2));
+  line-height: 1.45;
+  text-align: center;
+  border-radius: 999px;
+  background: var(--card-bg);
+  color: var(--color-gray-100);
+  border: 2px solid var(--c);
+}
+.g-level.is-frame-none {
+  --ring: color-mix(in srgb, var(--c) 55%, transparent);
+}
+.g-level.is-frame-silver {
+  --ring: conic-gradient(#f4f6fb, #8e97a9, #e6e9f0, #6f7788, #f4f6fb);
+}
+.g-level.is-frame-gold {
+  --ring: conic-gradient(#fff3b0, #d9a520, #fff0a0, #a8740c, #fff3b0);
+}
+.g-level.is-frame-laurel {
+  --ring: repeating-conic-gradient(#2f8a3e 0 9deg, #8fd07a 9deg 18deg);
+}
+.g-level.is-frame-flame {
+  --ring: conic-gradient(#ffd23f, #ff7a2e, #ff3d3d, #ff7a2e, #ffd23f);
+}
+.g-level.is-frame-flame .g-level-ring {
+  box-shadow: 0 0 calc(var(--s) * 0.12) rgb(255 122 46 / 0.6);
+  animation: g-flicker 1.6s ease-in-out infinite;
+}
+.g-level.is-frame-diamond {
+  --ring: conic-gradient(#a5f3fc, #e9d5ff, #ffffff, #93c5fd, #f5d0fe, #a5f3fc);
+}
+.g-level.is-frame-diamond .g-level-ring {
+  animation: g-spin 6s linear infinite;
+  box-shadow: 0 0 calc(var(--s) * 0.1) rgb(165 243 252 / 0.55);
+}
+@keyframes g-flicker {
+  50% {
+    filter: brightness(1.2) saturate(1.2);
+  }
+}
+@keyframes g-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+[data-theme='arcade'] .g-level-ring,
+[data-theme='arcade'] .g-level-face {
+  border-radius: 0;
+  clip-path: polygon(50% 0, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);
+}
+[data-theme='arcade'] .g-level-face {
+  background: radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--c) 35%, #16132b), #0d0b1a 75%);
+}
+[data-theme='arcade'] .g-level-glyph {
+  text-shadow: 0 0 10px var(--c);
+}
+[data-theme='arcade'] .g-level.is-frame-diamond .g-level-ring {
+  animation: none;
+}
+[data-theme='arcade'] .g-level-num {
+  font-family: var(--font-display);
+  border-radius: 4px;
+}
+[data-theme='cuaderno'] .g-level-ring {
+  border: 2.5px solid #3b2a1f;
+  box-shadow: 3px 3px 0 #3b2a1f;
+}
+[data-theme='cuaderno'] .g-level-face {
+  border: 2px solid #3b2a1f;
+  background: #fffaf0;
+}
+[data-theme='cuaderno'] .g-level-num {
+  border-color: #3b2a1f;
+  box-shadow: 2px 2px 0 #3b2a1f;
+}
+
+/* ——— Ficha de la vitrina (`CollectTile`) ——— */
+.g-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.6rem 0.5rem 0.55rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-gray-900);
+  border: 2px solid var(--color-gray-700);
+  text-align: center;
+  transition: transform 0.15s var(--ease-juice);
+}
+.g-tile:active {
+  transform: scale(0.96);
+}
+.g-tile-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 76px;
+}
+.g-tile-name {
+  font-size: 0.8rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+.g-tile-need {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--color-gray-400);
+}
+.g-tile.is-locked .g-tile-art {
+  /* Se ve lo que se gana (nada de premios a ciegas), solo algo apagado. */
+  filter: saturate(0.6) brightness(0.85);
+  opacity: 0.8;
+}
+.g-tile-lock {
+  position: absolute;
+  right: -0.4rem;
+  bottom: -0.3rem;
+  display: grid;
+  place-items: center;
+}
+.g-tile.is-on {
+  border-color: var(--color-brand);
+  background: var(--color-brand-soft);
+}
+.g-tile-check {
+  position: absolute;
+  top: 0.3rem;
+  right: 0.3rem;
+  display: grid;
+  place-items: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 50%;
+  background: var(--color-brand);
+  color: var(--color-gray-900);
+}
+.g-tile-new {
+  position: absolute;
+  top: -0.45rem;
+  left: 50%;
+  transform: translateX(-50%) rotate(-3deg);
+  padding: 0 0.45rem;
+  border-radius: 999px;
+  font-size: 0.66rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  background: var(--color-gold);
+  color: #2a1d05;
+  animation: pop 0.4s var(--ease-juice) both;
+}
+[data-theme='arcade'] .g-tile {
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+  border-width: 1px;
+  background: linear-gradient(#16132b, #0d0b1a);
+  border-color: #2a2645;
+}
+[data-theme='arcade'] .g-tile.is-on {
+  border-color: #c6f432;
+  box-shadow: inset 0 0 18px rgb(198 244 50 / 0.18);
+}
+[data-theme='arcade'] .g-tile-new {
+  border-radius: 3px;
+  box-shadow: 0 0 10px rgb(255 200 60 / 0.6);
+}
+[data-theme='cuaderno'] .g-tile {
+  background: #fffaf0;
+  border: 2px solid #3b2a1f;
+  box-shadow: 3px 3px 0 #3b2a1f;
+}
+[data-theme='cuaderno'] .g-tile.is-locked {
+  border-style: dashed;
+  box-shadow: none;
+}
+[data-theme='cuaderno'] .g-tile.is-on {
+  background: #fde3cf;
+}
+[data-theme='cuaderno'] .g-tile-new {
+  border: 2px solid #3b2a1f;
+}
+
+/* ——— Subida de nivel (`LevelUp`): pantalla completa con rayos ——— */
+.g-levelup {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  background: rgb(7 6 15 / 0.82);
+  backdrop-filter: blur(3px);
+  animation: fade-in 0.25s ease both;
+}
+.g-levelup-card {
+  position: relative;
+  width: min(100%, 24rem);
+  max-height: calc(100dvh - 2.5rem);
+  overflow: auto;
+  padding: 1.5rem 1.25rem 1.25rem;
+  text-align: center;
+  border-radius: var(--radius-lg);
+  background: var(--card-bg);
+  animation: pop 0.45s var(--ease-juice) both;
+}
+.g-levelup-rays {
+  position: absolute;
+  left: 50%;
+  top: 5.5rem;
+  width: 22rem;
+  height: 22rem;
+  margin: -11rem 0 0 -11rem;
+  border-radius: 50%;
+  background: repeating-conic-gradient(color-mix(in srgb, var(--c) 30%, transparent) 0 10deg, transparent 10deg 24deg);
+  mask: radial-gradient(circle, #000 20%, transparent 68%);
+  animation: g-spin 14s linear infinite;
+  pointer-events: none;
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+[data-theme='arcade'] .g-levelup-card {
+  background: linear-gradient(#16132b, #0d0b1a);
+  border: 1px solid #3d3766;
+  box-shadow: 0 0 40px -8px rgb(167 123 255 / 0.6);
+  clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
+}
+[data-theme='cuaderno'] .g-levelup {
+  background: rgb(59 42 31 / 0.55);
+}
+[data-theme='cuaderno'] .g-levelup-card {
+  border: 2.5px solid #3b2a1f;
+  box-shadow: 6px 6px 0 #3b2a1f;
+}
+@media (prefers-reduced-motion: reduce) {
+  .g-level-ring,
+  .g-levelup-rays,
+  .g-levelup,
+  .g-levelup-card,
+  .g-tile-new {
     animation: none !important;
   }
 }

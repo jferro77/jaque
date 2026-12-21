@@ -147,6 +147,14 @@ SQL Editor → pega `supabase/migrations/0007_harden_functions.sql` → **Run**.
 comprueba EXECUTE al crear el trigger). Comprobar en Advisors → Security que no queda el aviso «security definer
 function executable by anon». **Aplicada en producción el 2026-12-15** (sin EXECUTE para anon/authenticated en las 5 funciones; `send-reminders` redesplegada, sin secreto → 401).
 
+## 10. Amigos (Diversión, Fase 7)
+SQL Editor → pega `supabase/migrations/0008_friends.sql` → **Run** (va en una transacción). Crea `friend_cards`
+(alias, código y cifras de la semana de quien decide compartir) y `friendships`, con RLS: cada uno ve solo su
+tarjeta y las de sus amigos. Las amistades se crean y borran con las RPC `add_friend(code)`, `remove_friend(id)` y
+`leave_friends()` (solo `authenticated`). Hasta aplicarla, Progreso › «Con tus amigos» dice que el servidor aún no
+está preparado; el resto de la app no cambia. Comprobar: en la app, comparte tu semana, copia el código y añádelo
+desde otra cuenta; los dos os veis en la clasificación.
+
 ## Lichess y Chess.com
 No hace falta registrar nada:
 - **Lichess** usa OAuth con PKCE sin secreto ni registro previo (el `client_id` es libre: `jaque-app`). Solo se

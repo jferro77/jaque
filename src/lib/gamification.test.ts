@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { ACHIEVEMENTS, newlyUnlocked, progress, unlocked, type GamiStats } from './achievements.ts'
+import { ACHIEVEMENTS, almostThere, newlyUnlocked, progress, unlocked, type GamiStats } from './achievements.ts'
 import { dailyPuzzlePick, tierForLevel } from './dailyPuzzle.ts'
 import { DEFAULT_REMINDERS, planReminders } from './reminders.ts'
 import { answer, bestScores, currentIndex, end, isOver, skip, startRating, startRun, targetRating, timeLeft } from './rush.ts'
@@ -174,6 +174,12 @@ describe('logros', () => {
     expect([...unlocked(s)].sort()).toEqual(['puzzles-1', 'streak-1', 'streak-2'])
     expect(newlyUnlocked(s, ['streak-1']).map((a) => a.id)).toEqual(['streak-2', 'puzzles-1'])
     expect(progress(ACHIEVEMENTS.find((a) => a.id === 'streak-3')!, s)).toBeCloseTo(7 / 30)
+  })
+  it('«casi lo tienes»: lo más avanzado sin conseguir, desde la mitad', () => {
+    const s = { ...zero, longestStreak: 6, totalXp: 60 }
+    expect(almostThere(s, []).map((a) => a.id)).toEqual(['streak-2', 'xp-1'])
+    expect(almostThere(s, ['streak-2']).map((a) => a.id)).toEqual(['xp-1'])
+    expect(almostThere(zero, [])).toEqual([])
   })
 })
 

@@ -2241,5 +2241,4 @@ Pendiente / ideas siguientes:
   Quedan sin tocar (ya pasaba en Cuaderno claro): nombre del entrenador en color de pilar (4,0:1) y los días futuros
   del calendario de racha en gris tenue (intencionado, desactivados).
 - 587 tests, lint y build OK.
-- Pendiente: copiar el borrador `docs/jaque-ui-skill.md` a `.claude/skills/jaque-ui/SKILL.md` (el modo automático
-  bloquea escribir en `.claude/skills/`).
+- Skill `jaque-ui` actualizada (`.claude/skills/jaque-ui/SKILL.md` y su borrador `docs/jaque-ui-skill.md`).

@@ -2000,9 +2000,8 @@ Decisiones:
 - Marca de Cuaderno algo más oscura en vez de tocar cada texto: arregla todos los `text-brand` sobre papel de una vez.
 
 Pendiente:
-- **Desplegar** (bloqueado: el modo automático no dejó hacer `git push`). `main` va 53 commits por delante de
-  `origin/main` (fases 1–9 del plan de diversión y anteriores). Cada push a `main` despliega la web (`docs/deploy.md`):
-  `git push origin main`. Después, abrir la web y recargar dos veces para que la PWA se actualice.
+- Desplegado: `git push origin main` (6c31cd9..87350cc) con el visto bueno del usuario; Cloudflare/Vercel compilan
+  desde `main`. Abrir la web y recargar dos veces para que la PWA se actualice.
 
 Lo tiene que hacer el usuario en el móvil (el APK nuevo ya está instalado):
 1. **Sonidos**: con el móvil sin silencio, resuelve un bloque de 5 puzzles: acierto, fallo (suave), combo que sube de

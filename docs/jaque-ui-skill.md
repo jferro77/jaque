@@ -83,6 +83,19 @@ Detalle de tokens: `docs/jaque-improvement/DESIGN_SYSTEM.md`.
 - **Competición** (F7): solo contra uno mismo (`GhostCard`, `lib/ghost.ts`: esta semana frente a la pasada a estas
   alturas) y con amigos reales por código (`FriendsCard`, `lib/friends.ts`, Supabase `0008_friends.sql`). Nunca
   rivales simulados.
+- **Barra de ventaja** (F8): `EvalBar score orientation` (`src/ui/EvalBar.tsx`, CSS `.g-evalbar`; cifra «+1,3»/«M3»
+  con `lib/evalBar.ts`). `score` desde las blancas (null = calculando: se queda donde estaba, atenuada). Va al lado del
+  tablero con la prop `side` de `Board` (misma altura que las casillas). Sí en Análisis, revisión de partidas
+  (jugada, «¿Y si…?», reintento) y contra el entrenador (`BotGame evalBar`, ajuste `jaque:bot-evalbar`); **nunca** en
+  puzzles ni lecciones (revelaría la solución).
+- **Cabeceras y navegación** (F8): `ScreenTitle icon color title` (dibujo en hexágono B / pegatina C) arriba de cada
+  pantalla; `HeroCard` e `IconTabs` ya llevan el estilo del tema (`.g-herocard`, `.g-tab`). Barra inferior `.g-nav-tab`
+  con `RichIcon`: 4 pestañas (Inicio, Lecciones, Puzzles, Jugar con «Tus partidas») + Más.
+- **Inicio** (F8): `HomeHero` (entrenador con **un** aviso de `lib/coachNudge.ts`, cifras `.g-stat` y **un** botón
+  «Continuar») y `QuickPlay` (fichas `.g-quick`). Avisos nuevos del entrenador: añádelos a `coachNudge` (prioridad y
+  acción), nunca como tarjeta suelta. Recuperar racha: `repairOffer` (`lib/streak.ts`).
+- Toda actividad que termina usa `SessionEnd` (también puzzle del día `daily`, retos `rush` y errores `mistakes`);
+  sin ejercicios respondidos no hay pantalla de fin ni estrellas.
 - `Coach mood size acc?` (`src/ui/Coach.tsx`; `acc` = atuendo, por defecto el equipado): el entrenador va dentro del marco del tema (B aro de neón; C disco de
   papel con tinta); el aro y el piloto se tiñen según el gesto. `CoachSays` (kit.tsx) = entrenador + bocadillo.
 

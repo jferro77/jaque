@@ -1901,6 +1901,65 @@ Pendiente:
 - La vitrina entre dos dispositivos está probada con la fusión (tests) y la marca de subida, no con dos móviles reales.
 - Siguiente: Fase 8 (resto de pantallas, retorno y primera experiencia).
 
+## Diversión y motivación — Fase 8: resto de pantallas, retorno y primera experiencia ✅ (2026-12-21)
+Hecho (5 commits, «Fase 8 (1)…(5)»):
+- **Barra de ventaja común** (`src/ui/EvalBar.tsx`, `lib/evalBar.ts` + tests, CSS `.g-evalbar`): como en Chess.com, con la
+  cifra en el extremo del bando que va mejor («+1,3», «M3»), transición animada (sin ella con movimiento reducido), lado
+  según el giro del tablero y estilo de cada tema (Arcade: neón con esquinas cortadas; Cuaderno: tinta y papel). Mientras
+  se calcula se queda donde estaba, atenuada. `Board` tiene la prop `side` para ponerla a la altura exacta de las casillas.
+  Está en **Análisis** (sustituye a la anterior), **revisión de partidas** (sigue la jugada; en «¿Y si…?» la evaluación de
+  la variante; en «Reintentar» y «ver la mejor», la de la posición de antes) y **contra el entrenador** (`BotGame evalBar`
+  en Jugar y «Juega esta posición»; usa la evaluación que ya calcula el rival, sin trabajo extra del motor). Ajuste en
+  Cuenta › Estudio «Barra de ventaja al jugar contra el entrenador» (encendido por defecto, `jaque:bot-evalbar`). No sale
+  en puzzles ni lecciones (las prácticas de lección usan `BotGame` sin `evalBar`). Muestra en `/?v=kit`.
+- **Inicio** rediseñado: `HomeHero` (entrenador con **un** aviso, racha · nivel · XP de hoy y **un** botón grande
+  «Continuar» → lección a medias, siguiente tarea del plan o el camino), misiones y plan (más compacto; «Tu curso,
+  adaptado» pasa dentro de «Ajustar plan»), `QuickPlay` (puzzle del día, Contrarreloj, Sin fallos y Jugar, con dibujo) y
+  memoria. Fuera de Inicio: tarjeta «Hoy», partidas recientes, tarjeta de jugador, nivel y gráfico (estos dos, a
+  Progreso). Borrados `CoachGreeting`, `ContinueLesson` y `RecentGames`.
+- **Navegación simplificada**: 4 pestañas con `RichIcon` (Inicio, Lecciones, Puzzles y Jugar, que incluye «Tus partidas»
+  con un selector arriba) + Más (Aperturas, Análisis, Progreso —con Logros y Vitrina dentro— y Cuenta). En PC, la misma
+  lista de 8. Antes: 5 + Más con 6.
+- **Avisos con la personalidad del entrenador** (`lib/coachNudge.ts` + tests): en Inicio, el más urgente con su gesto y su
+  acción: recuperar racha, racha en peligro (desde las 18 h), rescate de lo que se olvida, cofre del mapa esperando,
+  regreso tras 3+ días, objetivo cumplido… Las notificaciones llevan su nombre y su voz («Vera: ¡tu racha de 5 días está
+  en peligro!») y la de repasos abre la tanda de repaso (`?go=recall`).
+- **Recuperar la racha** (`repairOffer` en `lib/streak.ts`, fuente de XP `repair`): si se perdió **ayer** una racha de 3+
+  días, cumpliendo hoy el objetivo diario se recupera (+5 XP), una vez cada 30 días. `computeStreak` acepta días
+  recuperados (cuentan como congelados).
+- **Resumen semanal compartible**: «Compartir mi semana» en la tarjeta del fantasma (Progreso): XP, días, puzzles,
+  lecciones, racha y nivel, por `navigator.share` o copiado (`weekShareText` en `lib/ghost.ts`).
+- **Onboarding con primera victoria** (`features/onboarding/FirstWin.tsx`): tras «Empezar», un mate en 1 (mate del
+  pasillo) con pistas sin castigo (casilla y luego flecha); al acertar, estrellas, XP real (+8, una vez), confeti y elegir
+  entrenador. Después nivel, cuentas y objetivo como antes (4 pasos).
+- **Fin común también en** puzzle del día (`daily`), Contrarreloj / Supervivencia / Sin fallos (`rush`, con el récord
+  dentro) y errores de partidas (`mistakes`, ahora con combo y sonido). Arreglado de paso: una sesión sin ejercicios daba
+  3 estrellas (y la misión «sesión de 3 estrellas»); ahora 0, salvo una lección solo de teoría. Un reto terminado sin
+  responder ningún puzzle no muestra fin.
+- **Sistema nuevo en el resto**: `ScreenTitle` (kit) en Aperturas, Partidas, Jugar, Análisis, Progreso, Vitrina y Cuenta;
+  `HeroCard` e `IconTabs` con el estilo de cada tema (`.g-herocard`, `.g-tab`): afecta a Puzzles, Aperturas, Logros,
+  Progreso, Retos y Partidas.
+- Textos en `src/i18n/en/diversion8.ts`. `docs/jaque-ui-skill.md` actualizado.
+- Navegador a 375 px (Arcade y Cuaderno): Análisis con barra (girada y sin girar), kit, Inicio, Más, Jugar, Progreso,
+  Logros, Puzzles, primera victoria (fallo + pista + mate → 2 estrellas, +8 XP, entrenadores) y fin de Contrarreloj.
+  578 tests, lint sin avisos, build OK y e2e 45/45 (`npm run e2e`).
+
+Decisiones:
+- «Partidas» deja de ser pestaña: va dentro de Jugar (jugar y revisar es el mismo bucle).
+- La barra contra el entrenador se actualiza cuando piensa el rival (no hay motor extra corriendo en tu turno).
+- La recuperación pide cumplir el objetivo: perdona, pero no regala.
+- Las misiones de 3 estrellas siguen contando sesiones de 1 ejercicio (puzzle del día); revisarlo en la Fase 9.
+
+Pendiente:
+- **`.claude/skills/jaque-ui/SKILL.md`**: el modo automático bloqueó escribir ahí; las líneas nuevas de la F8 están en
+  `docs/jaque-ui-skill.md` (sección del kit: barra de ventaja, cabeceras y navegación, Inicio, fin común) y hay que
+  copiarlas.
+- Los avisos push del servidor (`supabase/functions/send-reminders`) siguen con el texto antiguo (hay que desplegar la
+  función para cambiarlo).
+- Listas internas (partidas, líneas de aperturas, secciones de Cuenta) mantienen su maquetación: solo cambian cabecera,
+  tarjetas y pestañas.
+- Siguiente: Fase 9 (auditoría y pruebas en móvil).
+
 ## Análisis de partidas — Fase 1: investigación ✅ (2026-12-20)
 Hecho:
 - `docs/investigacion-analisis.md`: cómo clasifican y presentan las jugadas Chess.com (Classification V2 por puntos

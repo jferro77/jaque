@@ -40,6 +40,7 @@ function Game({ fen, color, level, onBack }: Props) {
       <BotGame
         key={round}
         startFen={fen}
+        evalBar
         color={color}
         bot={botFor(level)}
         aids={{ warn: true, hint: true, undo: true }}

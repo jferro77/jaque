@@ -117,6 +117,7 @@ export default function PlayPage({ level, onOpenGame }: { level: number; onOpenG
         <BotGame
           key={current.id}
           startFen={START}
+          evalBar
           color={current.color}
           bot={bot}
           maia={human ? maia : null}

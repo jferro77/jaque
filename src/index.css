@@ -1877,3 +1877,101 @@ cg-board square.current-premove {
     animation: none !important;
   }
 }
+
+/* ---------- Barra de ventaja junto al tablero (F8, `ui/EvalBar.tsx`) ---------- */
+.g-evalbar {
+  position: relative;
+  display: flex;
+  flex-direction: column-reverse;
+  width: 1.6rem;
+  flex-shrink: 0;
+  align-self: stretch;
+  overflow: hidden;
+  background: var(--eb-black);
+}
+.g-evalbar.is-flip {
+  flex-direction: column;
+}
+.g-evalbar-white {
+  background: var(--eb-white);
+  transition: height 700ms var(--ease-juice);
+}
+.g-evalbar-mid {
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  height: 2px;
+  margin-top: -1px;
+  background: var(--eb-mid);
+  pointer-events: none;
+}
+.g-evalbar-num {
+  position: absolute;
+  inset-inline: 0;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  transition: color 300ms;
+}
+.g-evalbar-num.is-bottom {
+  bottom: 5px;
+}
+.g-evalbar-num.is-top {
+  top: 5px;
+}
+.g-evalbar-num.on-white {
+  color: var(--eb-black);
+}
+.g-evalbar-num.on-black {
+  color: var(--eb-white);
+}
+.g-evalbar.is-wait .g-evalbar-num {
+  opacity: 0.6;
+}
+@media (min-width: 640px) {
+  .g-evalbar {
+    width: 1.85rem;
+  }
+  .g-evalbar-num {
+    font-size: 11px;
+  }
+}
+[data-theme='arcade'] .g-evalbar {
+  --eb-white: linear-gradient(90deg, #e9e6ff, #ffffff);
+  --eb-black: #16132b;
+  --eb-mid: rgb(198 244 50 / 0.55);
+  border: 1px solid #3d3766;
+  box-shadow: 0 0 18px -6px rgb(167 123 255 / 0.55);
+  clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+  font-family: 'Chakra Petch', var(--font-sans);
+}
+[data-theme='arcade'] .g-evalbar-white {
+  box-shadow: 0 0 12px rgb(255 255 255 / 0.45);
+}
+[data-theme='arcade'] .g-evalbar-num.on-white {
+  color: #0b0a14;
+}
+[data-theme='arcade'] .g-evalbar-num.on-black {
+  color: #c6f432;
+  text-shadow: 0 0 6px rgb(198 244 50 / 0.6);
+}
+[data-theme='cuaderno'] .g-evalbar {
+  --eb-white: #fffaf0;
+  --eb-black: #3b2a1f;
+  --eb-mid: #c4481e;
+  border: 2.5px solid #3b2a1f;
+  border-radius: 8px;
+  box-shadow: 3px 3px 0 #3b2a1f;
+  font-family: 'Fraunces', serif;
+}
+[data-theme='cuaderno'] .g-evalbar-num.on-black {
+  color: #fffaf0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .g-evalbar-white {
+    transition: none;
+  }
+}

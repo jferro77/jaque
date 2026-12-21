@@ -28,6 +28,7 @@ import ShareMenu from '../../ui/ShareMenu'
 import { pgnDate, toPgn } from '../../lib/share'
 import { useVariations } from './useVariations'
 import VariationCard from './VariationCard'
+import EvalBar from '../../ui/EvalBar'
 import { moveLabel, variationArrows } from './variationLook'
 import { branchPoint, branchesAt, continuation, pathTo } from '../../lib/variationTree'
 
@@ -57,6 +58,14 @@ interface Retry {
   fen?: string
   uci?: string
   san?: string
+}
+
+/** Evaluación (desde las blancas) de la posición inicial, sacada de la probabilidad antes de la primera jugada. */
+function startScore(review: GameReview): Score | null {
+  const first = review.moves[0]
+  if (!first) return null
+  const p = Math.min(0.999, Math.max(0.001, first.color === 'w' ? first.wpBefore : 1 - first.wpBefore))
+  return { cp: Math.round(Math.log(p / (1 - p)) / 0.00368208) }
 }
 
 const pad = (n: number) => String(Math.floor(n)).padStart(2, '0')
@@ -261,6 +270,12 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
   const hintPiece = m && bestFrom ? new Chess(m.fenBefore).get(bestFrom as never) : undefined
   const bestSan = m?.bestUci ? numberedLine(m.fenBefore, [m.bestUci], 1) : ''
 
+  // Barra de ventaja (F8): sigue la posición que se ve en el tablero (jugada, variante, mejor jugada o reintento).
+  const scoreAt = (p: number) => (!review ? null : p >= 0 ? review.moves[p]?.evalAfter ?? null : startScore(review))
+  const barScore = vNode ? vNode.data?.evalAfter ?? null : r || showBest ? scoreAt(ply - 1) : scoreAt(ply)
+
+  const bar = review ? <EvalBar score={barScore} orientation={game.userColor} /> : undefined
+
   const pairs: number[] = []
   for (let i = 0; i < total; i += 2) pairs.push(i)
   const rival = userIsWhite ? game.black : game.white
@@ -317,6 +332,7 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
                 key={`retry-${r.tries}-${r.state}`}
                 fen={r.state === 'ok' || r.state === 'checking' ? r.fen! : m.fenBefore}
                 orientation={game.userColor}
+                side={bar}
                 movable={r.state === 'play' ? game.userColor : 'none'}
                 onMove={onRetryMove}
                 lastMove={r.state === 'ok' || r.state === 'checking' ? r.uci : undefined}
@@ -328,6 +344,7 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
               <Board
                 fen={vNode.fen}
                 orientation={game.userColor}
+                side={bar}
                 movable="both"
                 onMove={onTry}
                 lastMove={vNode.uci}
@@ -339,6 +356,7 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
               <Board
                 fen={fen}
                 orientation={game.userColor}
+                side={bar}
                 movable="both"
                 onMove={onTry}
                 lastMove={lastMove}

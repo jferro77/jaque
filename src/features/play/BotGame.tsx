@@ -1,4 +1,4 @@
-import { useConfirmMove } from '../../ui/movePrefs'
+import { useBotEvalBar, useConfirmMove } from '../../ui/movePrefs'
 import { useHotkeys } from '../../ui/hotkeys'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Chess } from 'chess.js'
@@ -9,6 +9,9 @@ import { moveProbs, pickMaiaMove } from '../../lib/maia/net'
 import type { MaiaWeights } from '../../lib/maia/weights'
 import { explainWrong } from '../../lib/whyWrong'
 import { getEngine } from '../engine/engine'
+import EvalBar from '../../ui/EvalBar'
+import { whitePov } from '../../lib/uci'
+import type { Score } from '../../lib/review'
 import { CoachSays, GlyphTile } from '../../ui/kit'
 import Icon, { type IconName } from '../../ui/Icon'
 import { localSan } from '../../lib/openings'
@@ -63,6 +66,8 @@ interface Props {
   renderEnd?: (r: GameResult) => ReactNode
   /** Botón de ofrecer tablas (por defecto, sí). */
   drawOffer?: boolean
+  /** Barra de ventaja junto al tablero (partidas contra el entrenador; nunca en lecciones). Respeta el ajuste. */
+  evalBar?: boolean
   /** Texto bajo el nombre del rival (por defecto, su nivel). */
   botSub?: string
   /** Encima y debajo de la columna de la partida (enunciado, pie de la lección…). */
@@ -93,7 +98,7 @@ function replay(startFen: string, sans: string[]): Ply[] {
 const sideOf = (fen: string): Color => (fen.split(' ')[1] === 'w' ? 'white' : 'black')
 
 /** Partida contra un rival del entrenador desde `startFen`, con ayudas opcionales. */
-export default function BotGame({ startFen, color, bot, maia, aids, initialMoves, initialPractice, onProgress, onEnd, endActions, judge, renderEnd, drawOffer = true, botSub, before, after }: Props) {
+export default function BotGame({ startFen, color, bot, maia, aids, initialMoves, initialPractice, onProgress, onEnd, endActions, judge, renderEnd, drawOffer = true, evalBar = false, botSub, before, after }: Props) {
   const [plies, setPlies] = useState<Ply[]>(() => replay(startFen, initialMoves ?? []))
   const [practice, setPractice] = useState(!!initialPractice)
   const [warning, setWarning] = useState<{ uci: string; text: string; square?: string } | null>(null)
@@ -104,6 +109,9 @@ export default function BotGame({ startFen, color, bot, maia, aids, initialMoves
   const [confirmResign, setConfirmResign] = useState(false)
   const [evals, setEvals] = useState<Record<number, number>>({})
   const botEval = useRef<number | null>(null)
+  /** Barra de ventaja (F8): evaluación desde las blancas por índice de posición, de lo que ya calcula el rival. */
+  const [bar, setBar] = useState<Record<number, Score>>({})
+  const showBar = useBotEvalBar() && evalBar
   /** Sube con cada deshacer/reinicio: una respuesta del motor ya pedida se descarta. */
   const gen = useRef(0)
   const alive = useRef(true)
@@ -157,6 +165,8 @@ export default function BotGame({ startFen, color, bot, maia, aids, initialMoves
       const at = plies.length - 1
       const score = botEval.current
       if (score !== null) setEvals((e) => ({ ...e, [at]: score }))
+      const top = ev.lines.reduce<(typeof ev.lines)[number] | undefined>((b, l) => (!b || lineScore(l) > lineScore(b) ? l : b), undefined)
+      if (top) setBar((b) => ({ ...b, [at]: whitePov(top, pos.split(' ')[1] as 'w' | 'b') }))
       const c = new Chess(pos)
       const m = uci ? playUci(c, uci) : null
       if (m && uci) setPlies((p) => [...p, { fen: c.fen(), san: m.san, uci }])
@@ -238,6 +248,9 @@ export default function BotGame({ startFen, color, bot, maia, aids, initialMoves
   // MEJ-008: P pista, U deshacer.
   useHotkeys({ p: aids.hint && myTurn && !hintBusy && !warning && (() => void askHint()), u: canUndo && !warning && undo })
   const last = plies[plies.length - 1].uci
+  // La última evaluación conocida hasta la posición actual (tras deshacer, la de entonces).
+  const barAt = Object.keys(bar).map(Number).filter((i) => i <= plies.length - 1).sort((a, b) => b - a)[0]
+  const barScore = barAt === undefined ? null : bar[barAt]
 
   const mood = !result ? undefined : result.outcome === 'win' ? 'celebra' : result.outcome === 'loss' ? 'corrige' : 'explica'
   const title = !result
@@ -276,6 +289,7 @@ export default function BotGame({ startFen, color, bot, maia, aids, initialMoves
           onMove={onMove}
           confirm={confirmMove}
           highlights={[...(hint ? [hint] : []), ...(warning?.square ? [warning.square] : [])]}
+          side={showBar ? <EvalBar score={barScore} orientation={color} /> : undefined}
         />
         <PlayerBar icon="account" color="var(--color-brand)" name={t('Tú')} sub={practice ? t('Práctica') : ''} active={myTurn} activeText={t('Tu turno')} />
       </div>

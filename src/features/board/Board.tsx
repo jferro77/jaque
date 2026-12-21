@@ -33,6 +33,8 @@ export interface BoardProps {
   announce?: string
   /** MEJ-009: la jugada hecha en el tablero espera a «Confirmar» (Enter) o «Cancelar» (Esc) antes de enviarse. */
   confirm?: boolean
+  /** F8: algo a la izquierda del tablero y de su misma altura (la barra de ventaja, `ui/EvalBar`). */
+  side?: React.ReactNode
 }
 
 /** Posición tras una jugada UCI, o null si no es legal. */
@@ -168,7 +170,9 @@ export default function Board(props: BoardProps) {
   const label = describeBoard(fen, lastSan && lastSan.uci === lastMove ? lastSan.san : undefined)
   return (
     <div className="w-full">
-    <div className="relative w-full aspect-square">
+    <div className={props.side ? 'flex gap-1.5 sm:gap-2' : undefined}>
+    {props.side}
+    <div className={`relative aspect-square ${props.side ? 'min-w-0 flex-1' : 'w-full'}`}>
       <div role="img" aria-label={label} className="absolute inset-0">
         <div ref={el} className="cg-wrap w-full h-full" />
       </div>
@@ -194,6 +198,7 @@ export default function Board(props: BoardProps) {
           </div>
         </div>
       )}
+    </div>
     </div>
       <p className="sr-only" aria-live="polite" aria-atomic="true">
         {props.announce ? `${props.announce} ${live}` : live}

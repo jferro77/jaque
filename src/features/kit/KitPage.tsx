@@ -10,6 +10,8 @@ import { COACHES, type CoachMood } from '../../ui/coachPrefs'
 import ThemePicker from '../../ui/ThemePicker'
 import { confetti, flyXp, juice, type JuiceEvent } from '../../ui/juice'
 import Board from '../board/Board'
+import EvalBar from '../../ui/EvalBar'
+import type { Score } from '../../lib/review'
 import { t } from '../../i18n'
 import { MissionStrip } from '../gamification/SessionEnd'
 
@@ -239,6 +241,31 @@ export default function KitPage() {
           ))}
         </div>
       </Block>
+
+      <EvalBlock />
     </div>
+  )
+}
+
+const EVALS: Score[] = [{ cp: 30 }, { cp: 180 }, { cp: -260 }, { mate: 3 }, { mate: -2 }, { cp: 0 }]
+
+/** Barra de ventaja junto al tablero (F8): cambia de evaluación y de lado para ver la transición. */
+function EvalBlock() {
+  const [i, setI] = useState(0)
+  const [flip, setFlip] = useState(false)
+  return (
+    <Block title={t('Barra de ventaja')}>
+      <div className="max-w-[260px]">
+        <Board fen="r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3" orientation={flip ? 'black' : 'white'} side={<EvalBar score={EVALS[i]} orientation={flip ? 'black' : 'white'} />} />
+      </div>
+      <div className="flex flex-wrap gap-2">
+        <button className="btn" onClick={() => setI((i + 1) % EVALS.length)}>
+          {t('Otra evaluación')}
+        </button>
+        <button className="btn" onClick={() => setFlip(!flip)}>
+          {t('Girar el tablero')}
+        </button>
+      </div>
+    </Block>
   )
 }

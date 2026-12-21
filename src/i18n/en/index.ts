@@ -25,6 +25,7 @@ import diversion4 from './diversion4.ts'
 import diversion5 from './diversion5.ts'
 import diversion6 from './diversion6.ts'
 import diversion7 from './diversion7.ts'
+import diversion8 from './diversion8.ts'
 
-const en: Record<string, string> = { ...app, ...review, ...gamification, ...plan, ...screens, ...analysis, ...look, ...play, ...variations, ...practices, ...convert, ...levelPath, ...vision, ...improve6, ...improve7, ...improve8, ...improve9, ...improve10, ...improve11, ...improve12, ...improve13, ...review4, ...diversion3, ...diversion4, ...diversion5, ...diversion6, ...diversion7 }
+const en: Record<string, string> = { ...app, ...review, ...gamification, ...plan, ...screens, ...analysis, ...look, ...play, ...variations, ...practices, ...convert, ...levelPath, ...vision, ...improve6, ...improve7, ...improve8, ...improve9, ...improve10, ...improve11, ...improve12, ...improve13, ...review4, ...diversion3, ...diversion4, ...diversion5, ...diversion6, ...diversion7, ...diversion8 }
 export default en

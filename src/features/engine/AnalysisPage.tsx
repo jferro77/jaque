@@ -4,10 +4,10 @@ import Board from '../board/Board'
 import EvalPanel from './EvalPanel'
 import Icon from '../../ui/Icon'
 import { gameStatus, moveToUci, playUci, turnColor, type Color } from '../../lib/chess'
-import { decimal } from '../../lib/format'
 import { navArrow } from '../../lib/keys'
 import { localSan } from '../../lib/openings'
-import { winProb, type Score } from '../../lib/review'
+import type { Score } from '../../lib/review'
+import EvalBar from '../../ui/EvalBar'
 import { t } from '../../i18n'
 import { useHotkeys } from '../../ui/hotkeys'
 import { GlyphTile } from '../../ui/kit'
@@ -35,25 +35,6 @@ function parsePosition(text: string): VariationTree | null {
   } catch {
     return null
   }
-}
-
-/** Barra vertical: cuánto del tablero es de las blancas según el motor. */
-function EvalBar({ score, flip }: { score: Score | null; flip: boolean }) {
-  const white = score ? (score.mate === 0 ? 0.5 : winProb(score)) : 0.5
-  const text = !score ? '…' : score.mate !== undefined ? `M${Math.abs(score.mate)}` : decimal(Math.abs((score.cp ?? 0) / 100))
-  const whiteAhead = white >= 0.5
-  return (
-    <div
-      className={`relative flex w-7 shrink-0 overflow-hidden rounded-lg bg-[#2b2e3b] ring-1 ring-gray-600 ${flip ? 'flex-col' : 'flex-col-reverse'}`}
-      role="img"
-      aria-label={score ? (whiteAhead ? t('Ventaja de las blancas: {score}', { score: text }) : t('Ventaja de las negras: {score}', { score: text })) : t('Sin evaluación')}
-    >
-      <div className="bg-[#f5f6fa] transition-[height] duration-500" style={{ height: `${white * 100}%` }} />
-      <span className={`absolute inset-x-0 text-center text-xs font-bold tabular-nums ${whiteAhead !== flip ? 'bottom-1' : 'top-1'} ${whiteAhead ? 'text-[#161927]' : 'text-[#f5f6fa]'}`}>
-        {text}
-      </span>
-    </div>
-  )
 }
 
 /** Tablero libre con jugadas legales, análisis de Stockfish, lista de jugadas y carga de FEN o PGN. */
@@ -142,12 +123,14 @@ export default function AnalysisPage({ onPlay }: { onPlay?: (fen: string, color:
       </div>
       <div className="grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-[auto_minmax(0,1fr)] md:items-start">
         <div className="space-y-2 md:w-[clamp(300px,calc(100dvh-245px),min(560px,55vw))]">
-          <div className="flex gap-2">
-            {engineOn && <EvalBar score={score} flip={flip} />}
-            <div className="min-w-0 flex-1">
-              <Board fen={cur.fen} orientation={flip ? 'black' : 'white'} movable="both" lastMove={cur.uci || undefined} onMove={onMove} />
-            </div>
-          </div>
+          <Board
+            fen={cur.fen}
+            orientation={flip ? 'black' : 'white'}
+            movable="both"
+            lastMove={cur.uci || undefined}
+            onMove={onMove}
+            side={engineOn ? <EvalBar score={score} orientation={flip ? 'black' : 'white'} /> : undefined}
+          />
           <div className="flex gap-2">
             <button className="btn flex-1 px-1" onClick={() => setAt(tree.root)} disabled={atStart} aria-label={t('Primera posición')}><Icon name="first" size={20} /></button>
             <button className="btn flex-1 px-1" onClick={() => step(-1)} disabled={atStart} aria-label={t('Jugada anterior')}><Icon name="prev" size={20} /></button>

@@ -20,3 +20,23 @@ export function useConfirmMove(): boolean {
   }, [])
   return on
 }
+
+/** F8: barra de ventaja al jugar contra el entrenador. Encendida por defecto; se apaga para jugar «a ciegas». */
+const BAR_KEY = 'jaque:bot-evalbar'
+
+export const getBotEvalBar = (): boolean => localStorage.getItem(BAR_KEY) !== '0'
+
+export function setBotEvalBar(on: boolean) {
+  localStorage.setItem(BAR_KEY, on ? '1' : '0')
+  window.dispatchEvent(new CustomEvent(EVENT))
+}
+
+export function useBotEvalBar(): boolean {
+  const [on, setOn] = useState(getBotEvalBar)
+  useEffect(() => {
+    const f = () => setOn(getBotEvalBar())
+    window.addEventListener(EVENT, f)
+    return () => window.removeEventListener(EVENT, f)
+  }, [])
+  return on
+}

@@ -1,3 +1,4 @@
+import { t } from '../i18n/index.ts'
 import { addDays, type XpEvent } from './xp.ts'
 
 /**
@@ -75,4 +76,16 @@ export function ghostRace(events: XpEvent[], today: string): GhostRace {
     beatWeek: ghostWeek.xp > 0 && you.xp > ghostWeek.xp,
     noGhost: ghostWeek.xp === 0,
   }
+}
+
+/** Diversión F8 · Resumen de tu semana para compartir (texto plano, sin datos personales). */
+export function weekShareText(you: WeekTally, streak: number, level: number): string {
+  const parts = [
+    `⚡ ${t('{n} XP', { n: you.xp })}`,
+    `📅 ${you.days === 1 ? t('1 día entrenando') : t('{n} días entrenando', { n: you.days })}`,
+    `🧩 ${you.puzzles === 1 ? t('1 puzzle') : t('{n} puzzles', { n: you.puzzles })}`,
+    `📘 ${you.lessons === 1 ? t('1 lección') : t('{n} lecciones', { n: you.lessons })}`,
+  ]
+  if (streak > 0) parts.push(`🔥 ${streak === 1 ? t('racha de 1 día') : t('racha de {n} días', { n: streak })}`)
+  return `${t('Mi semana en Jaque · nivel {n}', { n: level })}\n${parts.join('\n')}`
 }

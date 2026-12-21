@@ -5,6 +5,7 @@ import { DEFAULT_REMINDERS, planReminders, type Reminder, type ReminderSettings 
 import { getSupabase, supabaseConfigured } from '../../lib/supabase'
 import { SYNCED_EVENT } from '../account/syncStore'
 import { loadGami, XP_EVENT, type GamiData, type XpAward } from './store'
+import { getCoach } from '../../ui/coachPrefs'
 
 /**
  * Recordatorios en cada plataforma:
@@ -73,6 +74,7 @@ export async function currentPlan(now = new Date(), gami?: GamiData): Promise<{ 
     streak: g.streak.current,
     freezes: g.streak.freezes,
     due: dp.length + dop.length + dm.length + dl.length,
+    coach: getCoach(),
   })
   return { settings, plan }
 }

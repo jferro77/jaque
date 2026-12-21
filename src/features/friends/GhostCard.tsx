@@ -1,5 +1,8 @@
 import { t } from '../../i18n'
-import { ghostRace, weekStart } from '../../lib/ghost'
+import { useState } from 'react'
+import { ghostRace, weekShareText, weekStart } from '../../lib/ghost'
+import { shareText } from '../../lib/share'
+import Icon from '../../ui/Icon'
 import { levelFor } from '../../lib/playerLevel'
 import { GlowBar, LevelBadge } from '../../ui/game'
 import { useEquipped } from '../../ui/cosmetics'
@@ -12,6 +15,7 @@ import { useGami } from '../gamification/store'
 export default function GhostCard() {
   const g = useGami()
   const frame = useEquipped('frame')
+  const [shared, setShared] = useState<string | null>(null)
   if (!g) return null
   const r = ghostRace(g.events, g.today)
   const top = Math.max(r.ghostWeek.xp, r.you.xp, 1)
@@ -76,7 +80,25 @@ export default function GhostCard() {
           </div>
         ))}
       </div>
-      {!r.noGhost && r.daysLeft > 0 && <p className="text-xs font-semibold text-gray-400">{r.daysLeft === 1 ? t('Queda 1 día de semana') : t('Quedan {n} días de semana', { n: r.daysLeft })}</p>}
+      <div className="flex flex-wrap items-center gap-2">
+        {!r.noGhost && r.daysLeft > 0 && <p className="mr-auto text-xs font-semibold text-gray-400">{r.daysLeft === 1 ? t('Queda 1 día de semana') : t('Quedan {n} días de semana', { n: r.daysLeft })}</p>}
+        {/* Diversión F8: resumen semanal compartible (solo tus cifras; sin nombres). */}
+        <button
+          className="btn ml-auto min-h-9 px-3 text-sm"
+          data-testid="share-week"
+          onClick={async () => {
+            const res = await shareText(weekShareText(r.you, g.streak.current, lvl.level), t('Mi semana en Jaque'))
+            setShared(res === 'copied' ? t('Copiado') : res === 'failed' ? t('No se pudo compartir') : null)
+          }}
+        >
+          <Icon name="share" size={16} /> {t('Compartir mi semana')}
+        </button>
+        {shared && (
+          <span className="text-xs font-bold text-gray-400" role="status">
+            {shared}
+          </span>
+        )}
+      </div>
     </section>
   )
 }

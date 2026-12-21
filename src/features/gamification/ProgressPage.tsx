@@ -21,6 +21,7 @@ import { setGoal, useGamiState } from './store'
 import Notice from '../../ui/Notice'
 import LearningProgress from './LearningProgress'
 import LevelPath, { type LevelPathNav } from '../home/LevelPath'
+import LevelCard from '../home/LevelCard'
 import { CoachSays, GlyphTile, HeroCard } from '../../ui/kit'
 import { Medal } from './medals'
 import { t } from '../../i18n'
@@ -30,7 +31,7 @@ import FriendsCard from '../friends/FriendsCard'
 
 
 /** Progreso: racha y calendario, XP y objetivo, récords, logros (resumen) y recordatorios. */
-export default function ProgressPage({ onAchievements, onCollection, onAccount, pathNav }: { onAchievements: () => void; onCollection: () => void; onAccount: () => void; pathNav: LevelPathNav }) {
+export default function ProgressPage({ onAchievements, onCollection, onAccount, onPlacement, pathNav }: { onAchievements: () => void; onCollection: () => void; onAccount: () => void; onPlacement: () => void; pathNav: LevelPathNav }) {
   const { data: g, error, retry } = useGamiState()
   if (!g && error) return <Notice title={t('No se pudo cargar tu progreso')} actions={[{ label: t('Reintentar'), onClick: retry, primary: true }]} />
   if (!g) return <p className="text-gray-400">{t('Cargando…')}</p>
@@ -146,7 +147,11 @@ export default function ProgressPage({ onAchievements, onCollection, onAccount, 
         </div>
       </section>
 
-      <LevelPath nav={pathNav} />
+      {/* Diversión F8: el nivel y su gráfico salen de Inicio y viven aquí. */}
+      <section className="grid gap-4 lg:grid-cols-2 lg:items-start">
+        <LevelPath nav={pathNav} />
+        <LevelCard onPlacement={onPlacement} />
+      </section>
       <LearningProgress />
 
       <ReminderPanel />

@@ -7,28 +7,26 @@ import { currentLevel } from './features/plan/level'
 import { GO_EVENT, startReminders } from './features/gamification/notify'
 import Toasts from './features/gamification/Toasts'
 import LevelUp from './features/collection/LevelUp'
-import PlayerCard from './features/collection/PlayerCard'
 import { startCollectionSync } from './features/collection/collectionStore'
 import { startFriendsRefresh } from './features/friends/friendsStore'
-import TodayCard, { HeaderBadge } from './features/gamification/TodayCard'
+import { HeaderBadge } from './features/gamification/TodayCard'
 import { XP_EVENT } from './features/gamification/store'
 import { celebrateIfPlanDone } from './features/plan/todayPlan'
 import type { PlanTask } from './lib/plan'
 import { isRouteState, replaceRoute, urlFor, viewFromSearch, viewToSearch, type RouteState, type View } from './lib/route'
 import { exitApp, onBackButton } from './lib/native'
 import Icon, { type IconName } from './ui/Icon'
+import RichIcon, { type RichIconName } from './ui/RichIcon'
 import Logo from './ui/Logo'
-import LevelCard from './features/home/LevelCard'
-import LevelPath, { type LevelPathNav } from './features/home/LevelPath'
-import RecentGames from './features/home/RecentGames'
-import CoachGreeting from './features/home/CoachGreeting'
+import type { LevelPathNav } from './features/home/LevelPath'
+import HomeHero from './features/home/HomeHero'
+import QuickPlay from './features/home/QuickPlay'
 import SuccessDialog from './ui/SuccessDialog'
 import ErrorBoundary from './ui/ErrorBoundary'
 import { focusables, trapFocus } from './ui/focus'
 import AnalyzedToast from './features/review/AnalyzedToast'
 import UpdateToast from './ui/UpdateToast'
 import ShortcutsHelp from './ui/ShortcutsHelp'
-import ContinueLesson from './features/home/ContinueLesson'
 import { historyStep, isOnboarded } from './features/onboarding/state'
 import { t } from './i18n'
 
@@ -65,29 +63,20 @@ const PrivacyPage = lazy(() => import('./features/account/PrivacyPage'))
 const KitPage = lazy(() => import('./features/kit/KitPage'))
 const CollectionPage = lazy(() => import('./features/collection/CollectionPage'))
 
-const TABS: { name: View['name']; label: string; icon: IconName; primary?: boolean; hint: string }[] = [
-  { name: 'home', label: t('Inicio'), icon: 'home', primary: true, hint: t('Tu día y tus partidas') },
-  { name: 'match', label: t('Jugar'), icon: 'play', primary: true, hint: t('Partida contra el entrenador') },
-  { name: 'review', label: t('Partidas'), icon: 'games', primary: true, hint: t('Tus partidas analizadas') },
-  { name: 'puzzles', label: t('Puzzles'), icon: 'puzzles', primary: true, hint: t('Táctica a tu nivel') },
-  { name: 'lessons', label: t('Lecciones'), icon: 'lessons', primary: true, hint: t('El curso por niveles') },
-  { name: 'openings', label: t('Aperturas'), icon: 'openings', hint: t('Tu repertorio') },
-  { name: 'analysis', label: t('Análisis'), icon: 'analysis', hint: t('Tablero con Stockfish') },
-  { name: 'progress', label: t('Progreso'), icon: 'progress', hint: t('Racha, calendario y XP') },
-  { name: 'achievements', label: t('Logros'), icon: 'trophy', hint: t('Tu colección de medallas') },
-  { name: 'collection', label: t('Vitrina'), icon: 'diamond', hint: t('Tableros, piezas y marcos ganados') },
-  { name: 'account', label: t('Cuenta'), icon: 'account', hint: t('Sesión, cuentas y ajustes') },
+/**
+ * Navegación (Diversión F8, simplificada): cuatro pestañas principales con dibujo (Inicio, Lecciones, Puzzles y
+ * Jugar, que incluye tus partidas) y el resto en «Más». Logros y Vitrina viven dentro de Progreso.
+ */
+const TABS: { name: View['name']; label: string; icon: IconName; rich?: RichIconName; color?: string; primary?: boolean; hint: string }[] = [
+  { name: 'home', label: t('Inicio'), icon: 'home', rich: 'home', color: 'var(--color-brand)', primary: true, hint: t('Tu día y tus partidas') },
+  { name: 'lessons', label: t('Lecciones'), icon: 'lessons', rich: 'map', color: 'var(--color-strategy)', primary: true, hint: t('El curso por niveles') },
+  { name: 'puzzles', label: t('Puzzles'), icon: 'puzzles', rich: 'puzzle', color: 'var(--color-tactics)', primary: true, hint: t('Táctica a tu nivel') },
+  { name: 'match', label: t('Jugar'), icon: 'play', rich: 'knight', color: 'var(--color-gold)', primary: true, hint: t('Partida contra el entrenador') },
+  { name: 'openings', label: t('Aperturas'), icon: 'openings', rich: 'book', color: 'var(--color-openings)', hint: t('Tu repertorio') },
+  { name: 'analysis', label: t('Análisis'), icon: 'analysis', rich: 'target', color: 'var(--color-analysis)', hint: t('Tablero con Stockfish') },
+  { name: 'progress', label: t('Progreso'), icon: 'progress', rich: 'trophy', color: 'var(--color-gold)', hint: t('Racha, nivel, logros y vitrina') },
+  { name: 'account', label: t('Cuenta'), icon: 'account', rich: 'user', color: 'var(--color-sky)', hint: t('Sesión, cuentas y ajustes') },
 ]
-
-/** Color de la ficha de cada sección en el menú «Más» del móvil. */
-const SHEET_COLORS: Partial<Record<View['name'], string>> = {
-  openings: 'bg-[#1f9d63]',
-  analysis: 'bg-[#7b4fd6]',
-  progress: 'bg-[#f2691d]',
-  achievements: 'bg-[#d99a06]',
-  collection: 'bg-[#c43b8a]',
-  account: 'bg-[#2f7fd6]',
-}
 
 /** Pestaña a la que pertenece cada vista (para marcarla como actual). */
 /** Pantallas sin pestaña propia (o que no son la de su pestaña) con título de pestaña del navegador propio (JQ-019). */
@@ -96,11 +85,16 @@ const OWN_TITLE: Partial<Record<View['name'], string>> = {
   repertoire: t('Tu repertorio'),
   recall: t('Tanda de repaso'),
   defend: t('Defiende tu repertorio'),
+  review: t('Partidas'),
+  mistakes: t('Partidas'),
+  achievements: t('Logros'),
+  collection: t('Vitrina'),
 }
 
 function tabOf(v: View['name']): View['name'] {
   if (v === 'daily' || v === 'run' || v === 'vision' || v === 'blind') return 'puzzles'
-  if (v === 'mistakes' || v === 'play' || v === 'convert') return 'review'
+  if (v === 'review' || v === 'mistakes' || v === 'play' || v === 'convert') return 'match'
+  if (v === 'achievements' || v === 'collection') return 'progress'
   if (v === 'repertoire') return 'home'
   if (v === 'lessonReview') return 'lessons'
   if (v === 'recall') return 'home'
@@ -119,6 +113,7 @@ startFriendsRefresh(XP_EVENT)
 function viewFor(go: string | null): View | null {
   if (go === 'daily') return { name: 'daily' }
   if (go === 'review') return { name: 'puzzles', review: true }
+  if (go === 'recall') return { name: 'recall' }
   if (go === 'home') return { name: 'home' }
   if (go === 'collection') return { name: 'collection' }
   if (go === 'games') return { name: 'review' }
@@ -149,6 +144,11 @@ const PUZZLE_MODES: TabItem<'puzzles' | 'daily' | 'run' | 'vision'>[] = [
   { id: 'daily', label: t('Del día'), icon: 'calendar' },
   { id: 'run', label: t('Retos'), icon: 'bolt' },
   { id: 'vision', label: t('Visión'), icon: 'eye' },
+]
+
+const PLAY_MODES: TabItem<'match' | 'review'>[] = [
+  { id: 'match', label: t('Jugar'), icon: 'play' },
+  { id: 'review', label: t('Tus partidas'), icon: 'games' },
 ]
 
 const MISTAKE_MODES: TabItem<'retry' | 'safe'>[] = [
@@ -335,22 +335,18 @@ export default function App() {
     const active = current === t.name && !(variant === 'bottom' && moreOpen)
     const cls =
       variant === 'side'
-        ? `flex w-full items-center gap-3 rounded-[10px] px-3 py-2.5 text-[15px] font-medium transition-colors ${active ? 'bg-brand-soft text-brand-strong' : 'text-gray-300 hover:bg-gray-700 hover:text-gray-100'}`
+        ? `g-nav-side ${active ? 'is-active' : ''}`
         : variant === 'bottom'
-          ? `flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 text-xs font-semibold ${active ? 'text-brand' : 'text-gray-400'}`
-          : `flex items-center gap-3 rounded-[14px] border-2 bg-gray-900 p-3 text-left font-extrabold ${active ? 'border-brand' : 'border-gray-700'}`
+          ? `g-nav-tab ${active ? 'is-active' : ''}`
+          : `g-nav-sheet ${active ? 'is-active' : ''}`
     return (
-      <button key={t.name} className={cls} aria-current={active ? 'page' : undefined} onClick={() => go({ name: t.name } as View)}>
-        <span
-          className={
-            variant === 'bottom'
-              ? `px-4 py-1 ${active ? 'rounded-full bg-brand-soft' : ''}`
-              : variant === 'sheet'
-                ? `grid h-11 w-11 shrink-0 place-items-center rounded-[12px] text-white ${SHEET_COLORS[t.name]}`
-                : ''
-          }
-        >
-          <Icon name={t.icon} size={variant === 'side' ? 20 : variant === 'sheet' ? 24 : 22} />
+      <button key={t.name} className={cls} style={{ ['--c' as string]: t.color }} aria-current={active ? 'page' : undefined} onClick={() => go({ name: t.name } as View)}>
+        <span className={variant === 'bottom' ? 'g-nav-icon' : variant === 'sheet' ? 'g-nav-tile' : 'grid w-6 place-items-center'} aria-hidden="true">
+          {t.rich ? (
+            <RichIcon name={t.rich} color={active || variant === 'sheet' ? t.color! : 'currentColor'} size={variant === 'side' ? 22 : variant === 'sheet' ? 28 : 26} />
+          ) : (
+            <Icon name={t.icon} size={22} />
+          )}
         </span>
         {variant === 'sheet' ? (
           <span>
@@ -401,11 +397,21 @@ export default function App() {
         {view.name === 'home' && (
           <div className="space-y-5">
             <h1 className="sr-only">{t('Inicio')}</h1>
-            <CoachGreeting />
-            {/* M-13: el plan de hoy va primero (en móvil, sin tener que bajar); el nivel, al lado o al final. */}
-            <div className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start">
+            {/* Diversión F8: un único «Continuar» grande arriba y menos tarjetas; nivel y gráfico, en Progreso. */}
+            <div className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start">
               <div className="min-w-0 space-y-5">
-                <ContinueLesson onOpen={openLesson} />
+                <HomeHero
+                  level={level}
+                  nav={{
+                    onLesson: openLesson,
+                    onTask,
+                    onLessons: () => go({ name: 'lessons' }),
+                    onDaily: () => go({ name: 'daily' }),
+                    onRecall: () => go({ name: 'recall' }),
+                    onProgress: () => go({ name: 'progress' }),
+                    onCollection: () => go({ name: 'collection' }),
+                  }}
+                />
                 <DailyPlan
                   onLevelChange={() => setLevelVersion((v) => v + 1)}
                   nav={{
@@ -430,22 +436,30 @@ export default function App() {
                     },
                   }}
                 />
-                <PlayerCard onCollection={() => go({ name: 'collection' })} onAchievements={() => go({ name: 'achievements' })} />
-                <MemoryCard nav={{ onRecall: () => go({ name: 'recall' }), onDefend: () => go({ name: 'defend' }), onMistakes: () => go({ name: 'mistakes' }) }} />
-                <TodayCard
+              </div>
+              <div className="space-y-5 lg:sticky lg:top-8">
+                <QuickPlay
                   nav={{
                     onDaily: () => go({ name: 'daily' }),
                     onRun: (mode) => go({ name: 'run', mode }),
-                    onProgress: () => go({ name: 'progress' }),
+                    onPlay: () => go({ name: 'match' }),
+                    onGames: () => go({ name: 'review' }),
                   }}
                 />
-                <RecentGames onOpen={(id) => openGame(id)} onAll={() => go({ name: 'review' })} />
-              </div>
-              <div className="space-y-5 lg:sticky lg:top-8">
-                <LevelPath nav={pathNav} />
-                <LevelCard onPlacement={() => go({ name: 'placement' })} />
+                <MemoryCard nav={{ onRecall: () => go({ name: 'recall' }), onDefend: () => go({ name: 'defend' }), onMistakes: () => go({ name: 'mistakes' }) }} />
               </div>
             </div>
+          </div>
+        )}
+        {(view.name === 'match' || (view.name === 'review' && !view.gameId)) && (
+          <div className="mb-4">
+            <IconTabs
+              items={PLAY_MODES}
+              active={view.name}
+              onPick={(name) => go(name === 'review' ? { name: 'review' } : { name: 'match' })}
+              color="var(--color-gold)"
+              label={t('Jugar y tus partidas')}
+            />
           </div>
         )}
         {puzzleArea && (
@@ -468,7 +482,7 @@ export default function App() {
         {view.name === 'run' && <PuzzleRun key={view.mode ?? ''} initialMode={view.mode} level={level} onBlind={() => go({ name: 'blind' })} />}
         {view.name === 'vision' && <VisionPage />}
         {view.name === 'blind' && <BlindPage onBack={() => go({ name: 'run' })} />}
-        {view.name === 'progress' && <ProgressPage onAchievements={() => go({ name: 'achievements' })} onCollection={() => go({ name: 'collection' })} onAccount={() => go({ name: 'account' })} pathNav={pathNav} />}
+        {view.name === 'progress' && <ProgressPage onAchievements={() => go({ name: 'achievements' })} onCollection={() => go({ name: 'collection' })} onAccount={() => go({ name: 'account' })} onPlacement={() => go({ name: 'placement' })} pathNav={pathNav} />}
         {view.name === 'achievements' && <AchievementsPage />}
         {view.name === 'collection' && <CollectionPage />}
         {view.name === 'puzzles' && (
@@ -601,18 +615,19 @@ export default function App() {
 
       <nav
         aria-label={t('Principal')}
-        className="fixed inset-x-0 bottom-0 z-30 flex border-t border-gray-700 bg-gray-800/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
+        className="g-navbar fixed inset-x-0 bottom-0 z-30 flex pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
       >
         {TABS.filter((t) => t.primary).map((t) => navButton(t, 'bottom'))}
         <button
           ref={moreBtnRef}
-          className={`flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 text-xs font-semibold ${moreActive ? 'text-brand' : 'text-gray-400'}`}
+          className={`g-nav-tab ${moreActive ? 'is-active' : ''}`}
+          style={{ ['--c' as string]: 'var(--color-brand)' }}
           aria-expanded={moreOpen}
           aria-controls="more-sheet"
           onClick={() => setMoreOpen(!moreOpen)}
         >
-          <span className={`px-4 py-1 ${moreActive ? 'rounded-full bg-brand-soft' : ''}`}>
-            <Icon name="more" size={22} />
+          <span className="g-nav-icon" aria-hidden="true">
+            <Icon name="more" size={24} />
           </span>
           {t('Más')}
         </button>

@@ -195,7 +195,7 @@ describe('recordatorios', () => {
     const r = planReminders(new Date(2026, 0, 1, 10), on, state, 1)
     expect(r.map((x) => x.kind)).toEqual(['reviews', 'streak'])
     expect(r[1].title).toContain('4 días')
-    expect(r[0].body).toContain('3 tarjetas')
+    expect(r[0].body).toContain('3 repasos')
     const done = planReminders(new Date(2026, 0, 1, 8), on, { ...state, activeToday: true, dailyDoneToday: true, due: 0 }, 1)
     expect(done).toEqual([])
   })

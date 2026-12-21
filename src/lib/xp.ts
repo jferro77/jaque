@@ -23,6 +23,8 @@ export type XpSource =
   | 'combo'
   /** Diversión F6: bonus de rescate al terminar una tanda de repaso. */
   | 'rescue'
+  /** Diversión F8: racha recuperada (ref `repair:<día perdido>`). */
+  | 'repair'
 
 /** Evento de XP: registro de solo añadir (se sincroniza sin conflictos entre dispositivos). */
 export interface XpEvent {

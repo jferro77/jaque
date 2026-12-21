@@ -252,7 +252,7 @@ export default function DailyPlan({ nav, onLevelChange }: { nav: PlanNav; onLeve
           return (
             <li key={i} className="animate-rise" style={{ animationDelay: `${i * 40}ms` }}>
               <button
-                className={`card group flex w-full items-center gap-4 text-left transition-colors hover:bg-gray-700 ${ok ? 'opacity-75' : ''}`}
+                className={`card group flex w-full items-center gap-3 !py-3 text-left transition-colors hover:bg-gray-700 ${ok ? 'opacity-75' : ''}`}
                 onClick={() => nav.onTask(task)}
                 aria-label={`${task.title}${ok ? '. ' + t('Hecha') : ''}`}
               >
@@ -285,7 +285,8 @@ export default function DailyPlan({ nav, onLevelChange }: { nav: PlanNav; onLeve
 
       {weekly && <WeeklySuggestion w={weekly} onMission={(m) => nav.onWeekly(m, weekly.state.theme)} />}
 
-      <section className="card">
+      {/* Diversión F8: menos tarjetas en Inicio; el curso adaptado se ve al ajustar el plan (y en el mapa de Lecciones). */}
+      {showSettings && <section className="card">
         <h2 className="mb-2 text-xl">{t('Tu curso, adaptado')}</h2>
         <ul>
           {course.map((c) => (
@@ -309,7 +310,7 @@ export default function DailyPlan({ nav, onLevelChange }: { nav: PlanNav; onLeve
             </li>
           ))}
         </ul>
-      </section>
+      </section>}
     </div>
   )
 }

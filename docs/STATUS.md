@@ -1999,7 +1999,12 @@ Decisiones:
 - Fallar despacio un ejercicio nuevo sigue dando 2 XP (fallar es parte de aprender y la solución se ve); repetirlo no.
 - Marca de Cuaderno algo más oscura en vez de tocar cada texto: arregla todos los `text-brand` sobre papel de una vez.
 
-Pendiente (lo tiene que hacer el usuario en el móvil; el APK nuevo ya está instalado):
+Pendiente:
+- **Desplegar** (bloqueado: el modo automático no dejó hacer `git push`). `main` va 53 commits por delante de
+  `origin/main` (fases 1–9 del plan de diversión y anteriores). Cada push a `main` despliega la web (`docs/deploy.md`):
+  `git push origin main`. Después, abrir la web y recargar dos veces para que la PWA se actualice.
+
+Lo tiene que hacer el usuario en el móvil (el APK nuevo ya está instalado):
 1. **Sonidos**: con el móvil sin silencio, resuelve un bloque de 5 puzzles: acierto, fallo (suave), combo que sube de
    tono desde ×2, estrellas y XP al final, y abre un cofre si sale. Cambia a Cuaderno y repite (timbre distinto).
 2. **Vibración**: lo mismo con «Vibración» encendida en Cuenta; apágala y comprueba que deja de vibrar (y «Sonidos»).

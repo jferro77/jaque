@@ -4,16 +4,20 @@ import { t } from '../i18n/index.ts'
  * Lógica pura; la cola vive en features/review/analysisQueue.ts.
  */
 
-/** Segundos por partida según la profundidad (medido en un portátil; en el móvil puede ser el doble). */
-const SECONDS_BY_DEPTH: Record<number, number> = { 10: 3, 12: 5, 14: 9, 16: 16 }
+/** Segundos por partida con UN motor según la profundidad (medido en un ordenador; en el móvil puede ser el doble). */
+const SECONDS_BY_DEPTH: Record<number, number> = { 10: 3, 12: 5, 14: 17, 16: 37 }
 
-export function secondsPerGame(depth: number): number {
-  return SECONDS_BY_DEPTH[depth] ?? 5 * 1.6 ** ((depth - 12) / 2)
+/** Con varios motores a la vez (`workers`) se reparte, pero cada uno va algo más lento que solo. */
+export function secondsPerGame(depth: number, workers = 1): number {
+  const one = SECONDS_BY_DEPTH[depth] ?? 5 * 3 ** ((depth - 12) / 2)
+  return Math.max(1, Math.round(one / (1 + (Math.max(1, workers) - 1) * EXTRA_WORKER)))
 }
+/** Lo que aporta cada motor añadido, frente al primero. */
+const EXTRA_WORKER = 0.7
 
 /** Tiempo estimado para `remaining` partidas; con `measured` (s/partida de esta sesión) se usa lo medido. */
-export function estimateSeconds(remaining: number, depth: number, measured?: number): number {
-  const per = measured && measured > 0 ? measured : secondsPerGame(depth)
+export function estimateSeconds(remaining: number, depth: number, measured?: number, workers = 1): number {
+  const per = measured && measured > 0 ? measured : secondsPerGame(depth, workers)
   return Math.round(Math.max(0, remaining) * per)
 }
 

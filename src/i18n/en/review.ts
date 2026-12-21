@@ -1,5 +1,7 @@
 // Traducciones al inglés: clave = texto original en español.
 export default {
+  "No se pudo cargar el motor de análisis. Comprueba la conexión e inténtalo de nuevo.": "The analysis engine couldn't be loaded. Check your connection and try again.",
+  "El motor de análisis se ha cerrado.": "The analysis engine was closed.",
   "Partida analizada: vs {name}": "Game analyzed: vs {name}",
   "{n} partidas analizadas": "{n} games analyzed",
   "Tu precisión": "Your accuracy",

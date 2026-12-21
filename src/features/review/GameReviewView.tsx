@@ -89,7 +89,10 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
 
   useEffect(() => {
     const load = async () => {
-      setGame((await db.games.get(gameId)) ?? null)
+      const g = (await db.games.get(gameId)) ?? null
+      // Al terminar de analizarse otra partida se vuelve a pasar por aquí: con el mismo objeto, la variante que se
+      // esté mirando («¿Y si…?») no se reinicia.
+      setGame((old) => (old && g && old.id === g.id && old.moves.length === g.moves.length ? old : g))
       const stored = await db.reviews.get(gameId)
       setReview(stored ? promoteExact(stored) : null)
       setMistakes(await db.mistakes.where('gameId').equals(gameId).count())
@@ -407,6 +410,11 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
                 <button className="btn btn-primary mt-2" disabled={queue.running} onClick={() => runAnalysis([gameId])}>
                   {queue.running ? t('Hay otro análisis en marcha…') : t('Analizar ahora')}
                 </button>
+              )}
+              {queue.error && !queue.running && (
+                <p role="alert" className="mt-2 text-sm text-coral">
+                  {queue.error}
+                </p>
               )}
             </div>
           )}

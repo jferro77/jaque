@@ -42,6 +42,19 @@ export function defaultDepth(d: DeviceInfo): number {
 /** Profundidad con la que se repasan las jugadas candidatas a «Gran jugada»/«Brillante». */
 export const DEEP_DEPTH = 16
 
+/**
+ * Cuántos Stockfish analizan a la vez una partida. Cada uno busca posiciones enteras, así que el resultado es el
+ * mismo que con uno y solo cambia el tiempo. Cada motor ocupa ~160 MB: manda la memoria en el móvil y, en el
+ * ordenador, se usa la mitad de los núcleos lógicos (los físicos) para que la app siga fluida.
+ */
+export function analysisWorkers(d: DeviceInfo): number {
+  const cores = d.cores ?? 1
+  const mem = d.memoryGB
+  if (cores <= 2 || (mem !== undefined && mem <= 2)) return 1
+  if (d.mobile) return cores >= 8 && mem !== undefined && mem >= 8 ? 3 : 2
+  return Math.min(mem !== undefined && mem <= 4 ? 3 : 6, Math.max(2, Math.floor(cores / 2)))
+}
+
 /** Tope de tiempo por posición del análisis base a prof. ≥ 14 (los picos de la 16 llegan a 12 s). */
 export const BASE_MOVETIME_MS = 4000
 

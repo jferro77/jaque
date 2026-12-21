@@ -13,14 +13,14 @@ import { openingCardId } from '../../lib/openings'
 import { bookPositions, REVIEW_VERSION, type GameReview } from '../../lib/review'
 import { newSrsCard, Rating } from '../../lib/srs'
 import { batteryPause, batteryPauseMessage, parseBatteryPause, type BatteryInfo, type BatteryPause } from '../../lib/analyzeAll'
-import { createEngine, type Engine } from '../engine/engine'
-import { BASE_MOVETIME_MS, currentDevice, DEEP_MOVETIME_MS, deepDepthFor, deepLimits, defaultDepth } from '../../lib/device'
+import { EnginePool } from '../engine/enginePool'
+import { analysisWorkers, BASE_MOVETIME_MS, currentDevice, DEEP_MOVETIME_MS, deepDepthFor, deepLimits, defaultDepth } from '../../lib/device'
 import { addGameTiming, heapMB, readPerf, writePerf } from '../../lib/perf'
 import type { ImportedGame } from '../../lib/db'
 import { t } from '../../i18n'
 
 /**
- * Análisis por lotes: una instancia propia de Stockfish (Web Worker) recorre las partidas pendientes,
+ * Análisis por lotes: varios Stockfish propios a la vez (Web Workers, `EnginePool`) recorren las partidas pendientes,
  * guarda cada revisión (no se reanaliza), crea los puzzles de tus errores y marca para repaso las
  * desviaciones de tu repertorio.
  */
@@ -36,7 +36,7 @@ export interface AnalysisSettings {
   /** El usuario eligió la profundidad a mano; si no, se usa la recomendada (que subió en el arreglo de 2026-12-21). */
   depthChosen?: boolean
 }
-/** Ajustes por defecto: la profundidad depende del dispositivo (10 en gama baja, 12 en el resto). */
+/** Ajustes por defecto: la profundidad depende del dispositivo (10 en gama baja, 14 en el móvil y 16 en el ordenador). */
 export function defaultAnalysis(): AnalysisSettings {
   return { limit: 20, depth: defaultDepth(currentDevice()) }
 }
@@ -49,7 +49,7 @@ export async function analysisSettings(): Promise<AnalysisSettings> {
  * Analiza una partida con profundidad adaptativa (las candidatas a «Gran jugada»/«Brillante» se repasan a 16, con tope de tiempo)
  * y guarda cuánto tardó en las mediciones de este dispositivo (Cuenta → Acerca de → Rendimiento).
  */
-async function analyzeOne(eng: Engine, g: ImportedGame, depth: number, bookEpds: Set<string>, signal: AbortSignal) {
+async function analyzeOne(eng: EnginePool, g: ImportedGame, depth: number, bookEpds: Set<string>, signal: AbortSignal) {
   const deepDepth = deepDepthFor(depth)
   const t0 = performance.now()
   let positions = 0
@@ -58,9 +58,9 @@ async function analyzeOne(eng: Engine, g: ImportedGame, depth: number, bookEpds:
   let heapPeak = readPerf().heapPeakMB ?? 0
   const review = await analyzeGame(
     g,
-    async (fen, d) => {
+    async (fen, d, lane) => {
       const t = performance.now()
-      const r = await eng.lines(fen, d, 2, d === depth ? (depth >= 14 ? BASE_MOVETIME_MS : undefined) : DEEP_MOVETIME_MS)
+      const r = await eng.lines(fen, d, 2, d === depth ? (depth >= 14 ? BASE_MOVETIME_MS : undefined) : DEEP_MOVETIME_MS, lane)
       if (d === depth) positions++
       else {
         deepPositions++
@@ -68,7 +68,7 @@ async function analyzeOne(eng: Engine, g: ImportedGame, depth: number, bookEpds:
       }
       return r
     },
-    { bookEpds, depth, deepDepth, deepLimits: deepLimits(currentDevice()), signal, onProgress: (d, t) => set({ partial: d / t }) },
+    { bookEpds, depth, deepDepth, lanes: workers(), deepLimits: deepLimits(currentDevice()), signal, onProgress: (d, t) => set({ partial: d / t }) },
   )
   const seconds = (performance.now() - t0) / 1000
   heapPeak = Math.max(heapPeak, heapMB() ?? 0)
@@ -76,6 +76,8 @@ async function analyzeOne(eng: Engine, g: ImportedGame, depth: number, bookEpds:
   writePerf({ ...stats, heapPeakMB: heapPeak || undefined })
   return { review, seconds }
 }
+
+export const workers = () => analysisWorkers(currentDevice())
 
 export interface QueueState {
   running: boolean
@@ -131,10 +133,12 @@ export async function pendingGames(limit: number) {
 }
 
 let abort: AbortController | null = null
-let engine: Engine | null = null
+let engine: EnginePool | null = null
+/** Hay un análisis en marcha o arrancando (`state.running` tarda en ponerse: lee antes los ajustes). */
+let busy = false
 
 /**
- * Cierra el motor del análisis por lotes al terminar: cada worker de Stockfish ocupa ~160 MB (medido; el Hash no
+ * Cierra los motores del análisis por lotes al terminar: cada worker de Stockfish ocupa ~160 MB (medido; el Hash no
  * influye) y volver a crearlo cuesta ~150 ms. Así no se queda ocupando memoria del móvil cuando no se usa.
  */
 function releaseEngine() {
@@ -142,8 +146,10 @@ function releaseEngine() {
   engine = null
 }
 
+/** Para ya: los motores se cierran sin esperar a que acaben la posición (a prof. 16, hasta 4 s). */
 export function cancelAnalysis() {
   abort?.abort()
+  if (abort) engine?.terminate()
 }
 
 // ---------- «Analizar todas» ----------
@@ -243,13 +249,33 @@ async function pendingIds(): Promise<{ ids: string[]; total: number }> {
 }
 
 async function runAll() {
-  if (state.running) return // al terminar el lote en marcha se retoma (ver `finally` de runAnalysis)
+  if (busy) return // al terminar el lote en marcha se retoma (ver `release`)
+  busy = true
+  try {
+    await runAllNow()
+  } catch (e) {
+    // Fallo antes de empezar (base de datos): en pausa, para no reintentarlo sin fin.
+    console.warn('[jaque] analizar todas', e)
+    setAll('paused')
+  } finally {
+    release()
+  }
+}
+
+/** Fin de un análisis: si mientras tanto se pidió «Analizar todas» (o se reanudó), empieza ahora. */
+function release() {
+  busy = false
+  if (allStatus() === 'running') void runAll()
+}
+
+async function runAllNow() {
   void watchBattery()
   const settings = await analysisSettings()
   let { ids, total } = await pendingIds()
   abort = new AbortController()
+  const { signal } = abort
   set({ running: true, mode: 'all', total, done: total - ids.length, partial: 0, error: undefined, notice: undefined })
-  engine ??= createEngine()
+  engine = new EnginePool(workers())
   const eng = engine
   const times: number[] = []
   try {
@@ -273,7 +299,7 @@ async function runAll() {
       const g = await db.games.get(ids.shift()!)
       if (!g) continue
       set({ current: g.id, partial: 0 })
-      const { review, seconds } = await analyzeOne(eng, g, settings.depth, bookEpds, abort.signal)
+      const { review, seconds } = await analyzeOne(eng, g, settings.depth, bookEpds, signal)
       await saveReview(g.id, review)
       times.push(seconds)
       const recent = times.slice(-10)
@@ -282,13 +308,13 @@ async function runAll() {
       window.dispatchEvent(new Event(REVIEWS_EVENT))
     }
   } catch (e) {
-    if ((e as Error).name !== 'AbortError') {
+    if (!signal.aborted) {
       setAll('paused')
       set({ error: friendlyError(e, { fallback: t('El análisis se detuvo por un error. Vuelve a intentarlo.') }) })
     }
-    eng.stop()
   } finally {
     releaseEngine()
+    await flushStats()
     set({ running: false, mode: undefined, current: undefined, partial: 0 })
     abort = null
     window.dispatchEvent(new Event(REVIEWS_EVENT))
@@ -297,37 +323,59 @@ async function runAll() {
 
 /** Analiza las partidas indicadas (o las pendientes según los ajustes). */
 export async function runAnalysis(ids?: string[]) {
-  if (state.running) return
+  if (busy) return
+  busy = true
+  try {
+    await runBatch(ids)
+  } finally {
+    release()
+  }
+}
+
+async function runBatch(ids?: string[]) {
   const settings = await analysisSettings()
   const games = ids
     ? ((await db.games.bulkGet(ids)).filter(Boolean) as Awaited<ReturnType<typeof pendingGames>>)
     : await pendingGames(settings.limit)
   if (!games.length) return
   abort = new AbortController()
+  const { signal } = abort
   set({ running: true, mode: 'batch', total: games.length, done: 0, partial: 0, error: undefined })
-  engine ??= createEngine()
+  engine = new EnginePool(workers())
   const eng = engine
   try {
     const bookEpds = await loadBookEpds()
     for (const g of games) {
       set({ current: g.id, partial: 0 })
-      const { review } = await analyzeOne(eng, g, settings.depth, bookEpds, abort.signal)
+      const { review } = await analyzeOne(eng, g, settings.depth, bookEpds, signal)
       await saveReview(g.id, review)
       set({ done: state.done + 1 })
       window.dispatchEvent(new CustomEvent<string>(ANALYZED_EVENT, { detail: g.id }))
       window.dispatchEvent(new Event(REVIEWS_EVENT))
     }
   } catch (e) {
-    if ((e as Error).name !== 'AbortError') set({ error: friendlyError(e, { fallback: t('El análisis se detuvo por un error. Vuelve a intentarlo.') }) })
-    eng.stop()
+    if (!signal.aborted) set({ error: friendlyError(e, { fallback: t('El análisis se detuvo por un error. Vuelve a intentarlo.') }) })
   } finally {
     releaseEngine()
+    await flushStats()
     set({ running: false, mode: undefined, current: undefined, partial: 0 })
     abort = null
     window.dispatchEvent(new Event(REVIEWS_EVENT))
-    // «Analizar todas» pedido mientras iba un lote: empieza ahora.
-    if (allStatus() === 'running') void runAll()
   }
+}
+
+/**
+ * El resumen para los logros relee todas las partidas y análisis: con cientos de partidas, hacerlo tras cada una
+ * costaba más que guardarla. Durante un lote se rehace como mucho cada `STATS_MS`, y siempre al terminar.
+ */
+const STATS_MS = 30_000
+let statsAt = 0
+let statsDirty = false
+async function flushStats() {
+  if (!statsDirty) return
+  statsDirty = false
+  statsAt = Date.now()
+  await refreshGameStats().catch((e: unknown) => console.warn('[jaque] resumen de partidas', e))
 }
 
 async function saveReview(gameId: string, review: GameReview) {
@@ -335,7 +383,8 @@ async function saveReview(gameId: string, review: GameReview) {
   if (!g) return
   const now = new Date()
   await db.reviews.put(review)
-  await refreshGameStats()
+  statsDirty = true
+  if (Date.now() - statsAt > STATS_MS) await flushStats()
   // Puzzles de tus errores (si ya existían se conservan con su tarjeta).
   for (const p of mistakePuzzles(g, review, now.getTime())) {
     if (await db.mistakes.get(p.id)) continue

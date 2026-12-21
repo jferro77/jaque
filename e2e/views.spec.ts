@@ -36,6 +36,12 @@ const VIEWS = [
   // I10: Adivina la jugada del maestro
   '/?v=lessons&pestana=maestros',
   '/?v=lessons&pestana=maestros&maestro=morphy-opera-1858',
+  // Diversión: jefe de unidad, memoria, defiende, vitrina y kit
+  '/?v=lessons&jefe=1-TAC-1',
+  '/?v=recall',
+  '/?v=defend',
+  '/?v=collection',
+  '/?v=kit',
 ]
 
 test.describe('vistas', () => {

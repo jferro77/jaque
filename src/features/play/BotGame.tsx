@@ -14,6 +14,7 @@ import { whitePov } from '../../lib/uci'
 import type { Score } from '../../lib/review'
 import { CoachSays, GlyphTile } from '../../ui/kit'
 import Icon, { type IconName } from '../../ui/Icon'
+import Notice from '../../ui/Notice'
 import { localSan } from '../../lib/openings'
 import { botLook } from './botLook'
 import { t } from '../../i18n'
@@ -106,6 +107,9 @@ export default function BotGame({ startFen, color, bot, maia, aids, initialMoves
   const [hintBusy, setHintBusy] = useState(false)
   const [manualEnd, setManualEnd] = useState<{ outcome: GameOutcome; termination: string } | null>(null)
   const [drawRefused, setDrawRefused] = useState(false)
+  /** El motor no arrancó (sin conexión la primera vez…): aviso con «Reintentar» en vez de «Pensando…» sin fin. */
+  const [engineError, setEngineError] = useState(false)
+  const [attempt, setAttempt] = useState(0)
   const [confirmResign, setConfirmResign] = useState(false)
   const [evals, setEvals] = useState<Record<number, number>>({})
   const botEval = useRef<number | null>(null)
@@ -149,8 +153,13 @@ export default function BotGame({ startFen, color, bot, maia, aids, initialMoves
     if (result || sideOf(pos) === color) return
     const my = ++gen.current
     void (async () => {
-      const ev = await getEngine().lines(pos, bot.depth, bot.multipv, bot.movetime)
+      const ev = await getEngine()
+        .lines(pos, bot.depth, bot.multipv, bot.movetime)
+        .catch(() => null)
       if (!alive.current || my !== gen.current) return
+      // El rival «humano» puede seguir sin motor (elige con su propia red).
+      if (!ev && !maia) return setEngineError(true)
+      const lines = ev?.lines ?? []
       // NEW-014: el rival «humano» elige con Maia; el motor solo aporta la evaluación (tablas, análisis).
       let human: string | null = null
       if (maia) {
@@ -160,19 +169,20 @@ export default function BotGame({ startFen, color, bot, maia, aids, initialMoves
           human = null
         }
       }
-      const uci = chooseBotMove(human, ev.lines, bot)
-      botEval.current = ev.lines.length ? Math.max(...ev.lines.map(lineScore)) : null
+      const uci = chooseBotMove(human, lines, bot)
+      botEval.current = lines.length ? Math.max(...lines.map(lineScore)) : null
       const at = plies.length - 1
       const score = botEval.current
       if (score !== null) setEvals((e) => ({ ...e, [at]: score }))
-      const top = ev.lines.reduce<(typeof ev.lines)[number] | undefined>((b, l) => (!b || lineScore(l) > lineScore(b) ? l : b), undefined)
+      const top = lines.reduce<(typeof lines)[number] | undefined>((b, l) => (!b || lineScore(l) > lineScore(b) ? l : b), undefined)
       if (top) setBar((b) => ({ ...b, [at]: whitePov(top, pos.split(' ')[1] as 'w' | 'b') }))
       const c = new Chess(pos)
       const m = uci ? playUci(c, uci) : null
       if (m && uci) setPlies((p) => [...p, { fen: c.fen(), san: m.san, uci }])
+      else setEngineError(true)
     })()
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pos])
+  }, [pos, attempt])
 
   useEffect(() => {
     onProgress?.(sans(plies), practice)
@@ -213,9 +223,9 @@ export default function BotGame({ startFen, color, bot, maia, aids, initialMoves
     setHintBusy(true)
     setPractice(true)
     const my = gen.current
-    const ev = await getEngine().lines(pos, 12, 1, 800)
+    const ev = await getEngine().lines(pos, 12, 1, 800).catch(() => null)
     setHintBusy(false)
-    if (!alive.current || my !== gen.current) return
+    if (!ev || !alive.current || my !== gen.current) return
     const best = ev.lines[0]?.pv[0]
     if (best) setHint(best.slice(0, 2))
   }
@@ -226,6 +236,7 @@ export default function BotGame({ startFen, color, bot, maia, aids, initialMoves
     setPractice(true)
     setWarning(null)
     setHint(null)
+    setEngineError(false)
     setPlies((p) => {
       // Vuelve a tu última posición con el turno: quita la jugada del rival y la tuya.
       let n = p.length - 1
@@ -241,7 +252,7 @@ export default function BotGame({ startFen, color, bot, maia, aids, initialMoves
   }
 
   // El rival piensa siempre que le toca (el efecto de arriba ya le ha pedido la jugada al motor).
-  const thinking = !result && sideOf(pos) !== color
+  const thinking = !result && !engineError && sideOf(pos) !== color
   const myTurn = !result && sideOf(pos) === color
   const canUndo = aids.undo && !result && plies.some((_, i) => i > 0 && sideOf(plies[i - 1].fen) === color)
   const confirmMove = useConfirmMove()
@@ -321,6 +332,13 @@ export default function BotGame({ startFen, color, bot, maia, aids, initialMoves
           </div>
         ) : (
           <>
+            {engineError && (
+              <Notice
+                compact
+                title={t('No se pudo cargar el motor de análisis. Comprueba la conexión e inténtalo de nuevo.')}
+                actions={[{ label: t('Reintentar'), primary: true, onClick: () => (setEngineError(false), setAttempt((n) => n + 1)) }]}
+              />
+            )}
             {hint && (
               <CoachSays mood="pista" tone="brand">
                 <p>{t('Mueve la pieza marcada.')}</p>
@@ -341,7 +359,7 @@ export default function BotGame({ startFen, color, bot, maia, aids, initialMoves
                     setConfirmResign(false)
                     gen.current++
                     getEngine().stop()
-                                  setManualEnd({ outcome: 'loss', termination: 'resign' })
+                    setManualEnd({ outcome: 'loss', termination: 'resign' })
                   }}
                 >
                   {t('Sí, me rindo')}

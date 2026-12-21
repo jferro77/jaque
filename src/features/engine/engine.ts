@@ -1,32 +1,65 @@
 import type { EngineLine, PositionEval } from '../../lib/review'
 import { parseBestMove, parseInfo, type EngineInfo } from '../../lib/uci'
 import { writePerf } from '../../lib/perf'
+import { t } from '../../i18n'
+
+/** Si el motor no contesta en este tiempo (sin conexión y sin guardar, o el WASM no carga), se da por fallido. */
+export const ENGINE_START_MS = 60_000
+/** Si a estas alturas no ha arrancado, se mira si el WASM se puede descargar (el worker no avisa cuando no puede). */
+export const ENGINE_PROBE_MS = 4000
+const ENGINE_URL = `${import.meta.env.BASE_URL}engine/stockfish-19-lite-single`
 
 /**
  * Stockfish 19 lite single-thread en un Web Worker (no necesita COOP/COEP).
  * Los ficheros los copia scripts/copy-engine.ts a public/engine/.
- * Un único análisis a la vez: pedir otro detiene el anterior.
+ * Un único análisis a la vez: pedir otro detiene el anterior (que acaba con lo que llevara, marcado `stopped`).
+ * Si el worker falla, las promesas se rechazan (antes se quedaban esperando para siempre) y el motor queda `dead`.
  */
 export class Engine {
   private worker: Worker
   private ready: Promise<void>
   private onLine: (line: string) => void = () => {}
-  private current: Promise<string | null> = Promise.resolve(null)
+  /** Cola de búsquedas: cada una espera a que acabe la anterior. */
+  private tail: Promise<unknown> = Promise.resolve()
   private searching = false
+  /** Búsquedas pedidas y sin terminar (la que corre y las que esperan). */
+  private waiting = 0
+  /** Sube con cada búsqueda o `stop()`: la que no tenga el último número debe parar. */
+  private seq = 0
+  private rejectAll: (e: Error) => void = () => {}
+  /** Se rechaza cuando el worker falla o se cierra. */
+  private failed: Promise<never>
+  dead = false
 
   /** Si está buscando (o esperando el arranque) no se puede cerrar por inactividad. */
   get busy(): boolean {
-    return this.searching
+    return this.waiting > 0
   }
 
   constructor() {
     const t0 = performance.now()
-    this.worker = new Worker(`${import.meta.env.BASE_URL}engine/stockfish-19-lite-single.js`)
+    this.worker = new Worker(`${ENGINE_URL}.js`)
     this.worker.onmessage = (e) => this.onLine(String(e.data))
-    this.ready = new Promise((resolve) => {
+    this.failed = new Promise<never>((_, reject) => (this.rejectAll = reject))
+    this.failed.catch(() => {}) // quien esté esperando recibe el error por su lado
+    this.worker.onerror = (e) => {
+      e.preventDefault?.()
+      this.fail()
+    }
+    const timer = setTimeout(() => this.fail(), ENGINE_START_MS)
+    const probe = setTimeout(() => {
+      // Por el mismo camino que el worker: si está guardado para usar sin conexión, responde la caché.
+      fetch(`${ENGINE_URL}.wasm`).then(
+        (r) => void (r.ok ? r.body?.cancel() : this.fail()),
+        () => this.fail(),
+      )
+    }, ENGINE_PROBE_MS)
+    const started = new Promise<void>((resolve) => {
       this.onLine = (l) => {
         if (l === 'readyok') {
           // Medición (Cuenta → Acerca de → Rendimiento): descarga + compilación del WASM + arranque.
+          clearTimeout(timer)
+          clearTimeout(probe)
           writePerf({ engineReadyMs: Math.round(performance.now() - t0) })
           resolve()
         }
@@ -35,6 +68,24 @@ export class Engine {
       this.send('setoption name Hash value 32')
       this.send('isready')
     })
+    this.failed.catch(() => {
+      clearTimeout(timer)
+      clearTimeout(probe)
+    })
+    this.ready = Promise.race([started, this.failed])
+    this.ready.catch(() => {})
+  }
+
+  private fail(message = t('No se pudo cargar el motor de análisis. Comprueba la conexión e inténtalo de nuevo.')) {
+    if (this.dead) return
+    this.dead = true
+    this.worker.terminate()
+    this.rejectAll(new Error(message))
+  }
+
+  /** Resuelve cuando el motor está listo; se rechaza si no arranca. */
+  start(): Promise<void> {
+    return this.ready
   }
 
   private send(cmd: string) {
@@ -42,43 +93,51 @@ export class Engine {
   }
 
   stop() {
+    this.seq++
     if (this.searching) this.send('stop')
   }
 
   terminate() {
-    this.worker.terminate()
+    this.fail(t('El motor de análisis se ha cerrado.'))
   }
 
   /** Mejores líneas de la posición (desde el bando que mueve) a la profundidad pedida (con `movetime`, como mucho ese tiempo). */
-  async lines(fen: string, depth: number, multipv = 2, movetime?: number): Promise<PositionEval> {
+  async lines(fen: string, depth: number, multipv = 2, movetime?: number): Promise<PositionEval & { stopped?: boolean }> {
     const lines: EngineLine[] = []
     let reached = 0
+    const mine = this.seq + 1
     await this.analyse(fen, { depth, multipv, movetime }, (i) => {
       lines[i.multipv - 1] = { cp: i.cp, mate: i.mate, pv: i.pv }
       reached = i.depth
     })
-    return { lines: lines.filter(Boolean), depth: reached }
-  }
-
-  /** Jugada del motor con fuerza limitada (0–20) para practicar posiciones. */
-  async play(fen: string, skill: number, movetime = 400): Promise<string | null> {
-    await this.ready
-    this.send(`setoption name Skill Level value ${Math.max(0, Math.min(20, Math.round(skill)))}`)
-    const m = await this.analyse(fen, { movetime })
-    this.send('setoption name Skill Level value 20')
-    return m
+    return { lines: lines.filter(Boolean), depth: reached, ...(this.seq !== mine && { stopped: true }) }
   }
 
   /** Analiza `fen`; llama a onInfo con cada línea "info" y resuelve con la mejor jugada. */
-  async analyse(
+  analyse(
     fen: string,
     opts: { depth?: number; multipv?: number; movetime?: number } = {},
     onInfo?: (info: EngineInfo) => void,
   ): Promise<string | null> {
-    await this.ready
+    // Detiene la que esté en marcha y se pone a la cola. Dos peticiones a la vez no se pisan: antes, las dos
+    // empezaban al acabar la anterior y la primera no terminaba nunca.
     this.stop()
-    await this.current
-    this.current = new Promise((resolve) => {
+    const mine = this.seq
+    this.waiting++
+    const run = this.tail
+      .then(() => Promise.race([this.ready.then(() => this.search(fen, opts, mine, onInfo)), this.failed]))
+      .finally(() => this.waiting--)
+    this.tail = run.catch(() => {})
+    return run
+  }
+
+  private search(
+    fen: string,
+    opts: { depth?: number; multipv?: number; movetime?: number },
+    mine: number,
+    onInfo?: (info: EngineInfo) => void,
+  ): Promise<string | null> {
+    return new Promise((resolve) => {
       this.searching = true
       this.onLine = (l) => {
         const info = parseInfo(l)
@@ -92,9 +151,9 @@ export class Engine {
       this.send(`position fen ${fen}`)
       // Con los dos límites, Stockfish para en el primero que alcance.
       const limits = [opts.depth && `depth ${opts.depth}`, opts.movetime && `movetime ${opts.movetime}`].filter(Boolean)
-      this.send(`go ${limits.length ? limits.join(' ') : 'depth 18'}`)
+      // Si mientras esperaba se pidió otra (o se paró), lo mínimo para tener una jugada y dejar paso.
+      this.send(`go ${this.seq !== mine ? 'depth 1' : limits.length ? limits.join(' ') : 'depth 18'}`)
     })
-    return this.current
   }
 }
 
@@ -124,7 +183,8 @@ function scheduleIdleClose() {
 }
 
 export function getEngine(): Engine {
-  instance ??= new Engine()
+  // Uno que falló (p. ej. sin conexión la primera vez) no se reutiliza: la siguiente petición lo intenta de nuevo.
+  if (!instance || instance.dead) instance = new Engine()
   lastUse = Date.now()
   scheduleIdleClose()
   return instance

@@ -77,7 +77,8 @@ export function useVariations(gameId: string, moves: string[] | undefined) {
     if (hit) return hit
     used.current = true
     const ev = new Chess(fen).isGameOver() ? { lines: [], depth: 0 } : await getEngine().lines(fen, DEPTH, 1, MOVETIME)
-    cache.current.set(fen, ev)
+    // Una búsqueda cortada (moviste otra vez) no vale para la próxima: valoraría mal la jugada.
+    if (!('stopped' in ev)) cache.current.set(fen, ev)
     return ev
   }
 
@@ -97,7 +98,7 @@ export function useVariations(gameId: string, moves: string[] | undefined) {
       if (!live) return
       const j = judgeTry(parentFen, nodeUci, before, after)
       if (j) setTree((t) => (t.nodes[cur] ? setData(t, cur, j) : t))
-    })()
+    })().catch((e: unknown) => console.warn('[jaque] valorar variante', e)) // sin motor, la jugada se queda sin valorar
     return () => {
       live = false
     }
@@ -124,9 +125,9 @@ export function useVariations(gameId: string, moves: string[] | undefined) {
     const at = cur
     const my = ++token.current
     setReplying(true)
-    const ev = await evaluate(latest.current.nodes[at].fen)
+    const ev = await evaluate(latest.current.nodes[at].fen).catch(() => null)
     setReplying(false)
-    if (my !== token.current) return
+    if (!ev || my !== token.current) return
     const uci = ev.lines[0]?.pv[0]
     if (!uci) return
     const r = addMove(latest.current, at, uci)

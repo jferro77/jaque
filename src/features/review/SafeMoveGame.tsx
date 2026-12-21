@@ -107,8 +107,8 @@ export default function SafeMoveGame({ onOpenGame }: { onOpenGame: (gameId: stri
     if (!playUci(after, round.blunder)) return
     setWhy({ fen: after.fen(), refute: round.refute })
     if (!round.refute) {
-      const ev = await getEngine().lines(after.fen(), 10, 1)
-      const refute = ev.lines[0]?.pv[0]
+      const ev = await getEngine().lines(after.fen(), 10, 1).catch(() => null)
+      const refute = ev?.lines[0]?.pv[0]
       if (refute) setWhy((w) => w && { ...w, refute })
     }
   }

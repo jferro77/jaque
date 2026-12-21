@@ -2347,6 +2347,10 @@ cg-board square.current-premove {
   border-radius: 4px;
   clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
 }
+/* Arcade claro: --a-s2 es casi blanco y el texto de la tarjeta es blanco: se usa el índigo de marca. */
+[data-theme='arcade'][data-mode='light'] .g-herocard {
+  background-color: var(--color-brand-field);
+}
 [data-theme='cuaderno'] .g-herocard {
   border: 2.5px solid var(--c-line);
   box-shadow: 5px 5px 0 var(--c-shade);

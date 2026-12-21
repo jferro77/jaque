@@ -1,5 +1,5 @@
 import { db, getProfile, getSetting } from '../../lib/db'
-import { mySide } from '../../lib/highlights'
+import { loadGameDigest } from '../../lib/gameDigest'
 import { LEVELS, levelForPuzzleRating } from '../../lib/levels'
 import { PUZZLE_OFFSET } from '../../lib/placement'
 import { estimateStrength, seedPuzzleRating, type GamePerformance, type Strength } from '../../lib/strength'
@@ -15,13 +15,7 @@ export type LevelSource = 'elegido' | 'partidas' | 'test' | 'puzzles'
 
 /** Rendimiento de cada partida analizada (tus jugadas), para el nivel y su evolución. */
 export async function loadGamePerformances(): Promise<GamePerformance[]> {
-  const [games, reviews] = await Promise.all([db.games.toArray(), db.reviews.toArray()])
-  const byId = new Map(games.map((g) => [g.id, g]))
-  return reviews.flatMap((r) => {
-    const g = byId.get(r.gameId)
-    // Las partidas contra el entrenador con ayudas no dicen cuánto juegas (NEW-001).
-    return g && !g.practice ? [{ performance: mySide(g, r).performance, playedAt: g.playedAt }] : []
-  })
+  return (await loadGameDigest()).performances
 }
 
 /** Fuerza estimada con todo lo que hay en el dispositivo: cuentas, partidas analizadas, puzzles y prueba de nivel. */

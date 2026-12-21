@@ -56,6 +56,38 @@ function lessonIndex(): Plugin {
   }
 }
 
+/**
+ * La app (App.tsx) se importa después de cargar el idioma, así que el navegador no la descubría hasta ejecutar el
+ * primer script: una vuelta más al servidor (se nota en el móvil). Esto la pide a la vez que el resto.
+ */
+function preloadApp(): Plugin {
+  return {
+    name: 'jaque-preload-app',
+    transformIndexHtml: {
+      order: 'post',
+      handler(_html, { bundle, chunk }) {
+        if (!bundle || !chunk) return
+        const app = Object.values(bundle).find((c) => c.type === 'chunk' && c.facadeModuleId?.replaceAll('\\', '/').endsWith('/src/App.tsx'))
+        if (!app) return this.error('jaque-preload-app: no se encuentra el trozo de App.tsx')
+        const files = new Set<string>()
+        const add = (file: string, to: Set<string>) => {
+          const c = bundle[file]
+          if (to.has(file) || c?.type !== 'chunk') return
+          to.add(file)
+          c.imports.forEach((f) => add(f, to))
+        }
+        // Lo que ya precarga Vite (el arranque) no se repite.
+        const entry = new Set<string>()
+        add(chunk.fileName, entry)
+        add(app.fileName, files)
+        return [...files]
+          .filter((f) => !entry.has(f))
+          .map((f) => ({ tag: 'link', attrs: { rel: 'modulepreload', crossorigin: true, href: `/${f}` }, injectTo: 'head' as const }))
+      },
+    },
+  }
+}
+
 const pkg = JSON.parse(readFileSync(join(import.meta.dirname, 'package.json'), 'utf8')) as { version: string }
 
 export default defineConfig({
@@ -66,6 +98,7 @@ export default defineConfig({
   plugins: [
     react(),
     lessonIndex(),
+    preloadApp(),
     tailwindcss(),
     VitePWA({
       // Con aviso («Hay una versión nueva»): con autoUpdate la página se recargaba sola en mitad de un reto (M-16).
@@ -77,7 +110,7 @@ export default defineConfig({
       workbox: {
         // La primera instalación controla ya la página (sin recargar); las actualizaciones esperan al «Actualizar».
         clientsClaim: true,
-        // Precache = solo el armazón (≈1 MB): HTML, CSS, fuente latina, JS de las vistas e iconos pequeños.
+        // Precache = solo el armazón (≈2 MB, ~0,8 comprimido): HTML, CSS, fuentes latinas, dibujos, JS de las vistas e iconos pequeños.
         // Lecciones, motor, repertorios, Supabase y las otras fuentes se guardan al usarlos (runtimeCaching)
         // o todos de golpe con «Descargar todo para usar sin conexión» (Cuenta).
         globPatterns: ['**/*.{js,css,html,svg,png,woff2,webmanifest}'],
@@ -89,9 +122,8 @@ export default defineConfig({
           'assets/N[0-9]-*.js',
           'assets/repertoireData-*.js',
           'assets/supabase-*.js',
-          // Solo la fuente latina: las demás las pide el navegador si hacen falta (unicode-range).
-          'assets/nunito-!(latin)-wght-*.woff2',
-          'assets/nunito-latin-ext-*.woff2',
+          // Solo las fuentes latinas: las demás las pide el navegador si hacen falta (unicode-range).
+          'assets/*-{latin-ext,cyrillic,cyrillic-ext,greek,greek-ext,vietnamese,thai}-*.woff2',
           // Iconos grandes del manifiesto: solo sirven para instalar.
           'pwa-512.png',
           'pwa-maskable-512.png',

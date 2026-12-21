@@ -227,7 +227,7 @@ export default function OpeningTrainer({ onChooseRepertoire, onLesson, onDefend 
           {lines.length === 0 && (
             <div className="card flex flex-wrap items-center gap-4">
               <Coach mood="explica" size={72} />
-              <p className="min-w-0 flex-1 font-semibold text-gray-200">{t('Aún no tienes líneas. Elige un repertorio para tu nivel o busca una apertura suelta.')}</p>
+              <p className="min-w-[60%] flex-1 font-semibold text-gray-200 sm:min-w-0">{t('Aún no tienes líneas. Elige un repertorio para tu nivel o busca una apertura suelta.')}</p>
               {onChooseRepertoire && (
                 <button className="btn btn-primary" onClick={onChooseRepertoire}>
                   {t('Elegir repertorio')}

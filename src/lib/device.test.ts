@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { deepDepthFor, deepLimits, defaultDepth, deviceTier } from './device'
+import { analysisWorkers, deepDepthFor, deepLimits, defaultDepth, deviceTier } from './device'
 import { addGameTiming, measuredSecondsPerGame, readPerf, summarize, writePerf, type GameTiming } from './perf'
 
 describe('Profundidad según el dispositivo', () => {
@@ -22,6 +22,17 @@ describe('Profundidad según el dispositivo', () => {
   it('repasa menos en el móvil', () => {
     expect(deepLimits({ cores: 8, memoryGB: 4, mobile: true })).toEqual({ maxPlies: 3, nearGreat: false, maxPositions: 6 })
     expect(deepLimits({ cores: 8, mobile: false })).toEqual({ maxPlies: 4, nearGreat: true })
+  })
+  it('usa varios motores sin pasarse de memoria ni de núcleos', () => {
+    expect(analysisWorkers({ cores: 16, memoryGB: 8, mobile: false })).toBe(6)
+    expect(analysisWorkers({ cores: 8, mobile: false })).toBe(4)
+    expect(analysisWorkers({ cores: 8, memoryGB: 4, mobile: false })).toBe(3)
+    expect(analysisWorkers({ cores: 8, memoryGB: 8, mobile: true })).toBe(3)
+    expect(analysisWorkers({ cores: 8, memoryGB: 4, mobile: true })).toBe(2)
+    expect(analysisWorkers({ cores: 6, mobile: true })).toBe(2) // iPhone: no dice la memoria
+    expect(analysisWorkers({ cores: 8, memoryGB: 2, mobile: true })).toBe(1)
+    expect(analysisWorkers({ cores: 2, memoryGB: 8, mobile: false })).toBe(1)
+    expect(analysisWorkers({ mobile: false })).toBe(1)
   })
   it('repasa a 16 solo si la base no llega', () => {
     expect(deepDepthFor(10)).toBe(16)

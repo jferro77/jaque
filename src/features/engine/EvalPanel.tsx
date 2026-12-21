@@ -13,6 +13,7 @@ export default function EvalPanel({ fen, depth = 18, onScore }: { fen: string; d
   const key = `${depth} ${fen}`
   const [result, setResult] = useState<{ key: string; info: EngineInfo | null; done: boolean }>({ key: '', info: null, done: false })
   const { info, done } = result.key === key ? result : { info: null, done: false }
+  const [failed, setFailed] = useState('')
 
   useEffect(() => {
     let alive = true
@@ -23,7 +24,10 @@ export default function EvalPanel({ fen, depth = 18, onScore }: { fen: string; d
       .analyse(fen, { depth }, (i) => {
         if (alive && i.multipv === 1) setResult({ key, info: i, done: false })
       })
-      .then(() => alive && setResult((r) => ({ key, info: r.key === key ? r.info : null, done: true })))
+      .then(
+        () => alive && setResult((r) => ({ key, info: r.key === key ? r.info : null, done: true })),
+        () => alive && setFailed(key),
+      )
     return () => {
       alive = false
       engine.stop()
@@ -40,6 +44,8 @@ export default function EvalPanel({ fen, depth = 18, onScore }: { fen: string; d
   const chess = new Chess(fen)
   if (chess.isCheckmate()) return <p className="text-sm text-gray-300">{t('Jaque mate.')}</p>
   if (chess.isDraw()) return <p className="text-sm text-gray-300">{t('Tablas.')}</p>
+
+  if (failed === key) return <p role="alert" className="card text-sm">{t('No se pudo cargar el motor de análisis. Comprueba la conexión e inténtalo de nuevo.')}</p>
 
   const side = fen.split(' ')[1] as 'w' | 'b'
   let line = ''

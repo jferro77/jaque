@@ -2398,3 +2398,40 @@ El usuario quiere que la revisión salga «igualita que Chess.com». Con la cach
 - **No probado** el tiempo real en un móvil a prof. 14.
 
 591 tests, lint y build OK.
+
+## Optimización web y móvil + revisión de fallos ✅ (2026-12-21)
+
+**Análisis de partidas más rápido, misma calidad.**
+- Varios Stockfish a la vez (`src/features/engine/enginePool.ts`), cada uno con posiciones enteras: 2–6 en el
+  ordenador, 2–3 en el móvil y 1 en equipos justos (`analysisWorkers` en `src/lib/device.ts`).
+- Cada motor recorre su tramo de atrás hacia delante (`runInLanes`): aprovecha mejor la tabla hash.
+- Tiempo medio por partida en el navegador (3 partidas, ordenador de 16 hilos; `BENCH=1 CORES=16|2 DEPTH=16`):
+
+| Profundidad | 1 motor | 6 motores |
+|---|---|---|
+| 16 | 37 s | 8,5 s |
+| 14 | 17 s | 6 s |
+
+- Acierto exacto frente a Chess.com (3 655 jugadas, prof. 16, 2 líneas, sin tope de tiempo):
+  - antes (1 motor, hacia delante): 62,6 %; ahora (6 tramos): 62,9 %; 1 motor hacia atrás: 63,2 %.
+  - ±1 clase 90,3 % → 90,1 %; Brillante 5 de 7 → 5 de 8; Gran jugada 73 de 123 → 69 de 122. Diferencias mínimas.
+  - prof. 14 con 1 motor: 61,3 % hacia delante, 62,8 % hacia atrás.
+- La estimación de «Analizar todas» cuenta los motores que trabajan a la vez.
+
+**Otras mejoras de velocidad.**
+- `src/lib/gameDigest.ts`: resumen en memoria de partidas y revisiones; antes se releía todo en cada navegación y
+  en cada puzzle.
+- Precache de la PWA: de 2 600 a 2 350 KiB (fuera las fuentes no latinas). La app se precarga desde `index.html`.
+
+**Fallos arreglados.**
+- Si el motor no se podía descargar o se caía, la pantalla se quedaba esperando: ahora avisa y deja reintentar
+  (análisis, partida contra el entrenador, errores, variantes).
+- Cancelar un análisis es inmediato; ya no se puede arrancar dos veces la cola.
+- Explorar una variante ya no se reinicia cuando termina de analizarse otra partida.
+- Visual: texto aplastado en Aperturas sin repertorio (móvil), tarjetas de Logros y Puzzle del día ilegibles en
+  Arcade claro, pestaña dorada de Jugar con poco contraste.
+
+**Pruebas.** `e2e/analysis.spec.ts` nuevo; `e2e/views.spec.ts` cubre además jefe, memoria, defiende, vitrina y kit.
+602 tests, 53 e2e, lint y build OK.
+
+**No probado:** en un móvil real (tiempo, memoria y calor con 2–3 motores). Sin desplegar ni regenerar el APK.

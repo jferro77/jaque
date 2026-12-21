@@ -2,7 +2,8 @@ import curriculum from '../../content/curriculum.json'
 import { LESSONS } from '../../content/lessons'
 import { loadRepertoires, type RepSlot } from '../../content/repertoires'
 import { db, dueCards, getSetting, setSetting } from '../../lib/db'
-import { buildReport, type Weakness } from '../../lib/insights'
+import { loadGameDigest } from '../../lib/gameDigest'
+import type { Weakness } from '../../lib/insights'
 import { LEVELS } from '../../lib/levels'
 import {
   carryOverPlan,
@@ -24,7 +25,7 @@ import {
 import { dayKey } from '../../lib/xp'
 import { celebrate } from '../../ui/celebrate'
 import { currentLevel, type LevelSource } from './level'
-import { findConversions, pendingSpots } from '../../lib/convert'
+import { pendingSpots } from '../../lib/convert'
 import { t } from '../../i18n'
 import { daySummary, type DaySummary } from '../../lib/daySummary'
 
@@ -73,12 +74,11 @@ export function loadTodayPlan(force = false): Promise<TodayPlan> {
 
 async function build(force: boolean): Promise<TodayPlan> {
   const today = dayKey()
-  const [{ level, source }, settings, chosen, games, reviews, dp, dop, dm, dl, lessons, repLines, openingCards, repChoice, saved, events, linkedAccounts] = await Promise.all([
+  const [{ level, source }, settings, chosen, digest, dp, dop, dm, dl, lessons, repLines, openingCards, repChoice, saved, events, linkedAccounts] = await Promise.all([
     currentLevel(),
     getSetting<PlanSettings>('plan', DEFAULT_PLAN_SETTINGS),
     getSetting<number | null>('level', null),
-    db.games.toArray(),
-    db.reviews.toArray(),
+    loadGameDigest(),
     dueCards('puzzle'),
     dueCards('opening'),
     dueCards('mistake'),
@@ -92,11 +92,9 @@ async function build(force: boolean): Promise<TodayPlan> {
     db.links.count(),
   ])
   void noticeLevelChange(level, source)
-  const byId = new Map(reviews.map((r) => [r.gameId, r]))
-  const reviewed = games.filter((g) => byId.has(g.id)).map((g) => ({ game: g, review: byId.get(g.id)! }))
-  const report = buildReport(reviewed)
+  const { report } = digest
   const convertCards = await db.cards.where('kind').equals('convert').toArray()
-  const convertDue = pendingSpots(findConversions(reviewed), new Map(convertCards.map((c) => [c.id, c]))).length
+  const convertDue = pendingSpots(digest.conversions, new Map(convertCards.map((c) => [c.id, c]))).length
   const done = new Set(lessons.filter((l) => l.completedAt).map((l) => l.lessonId))
   const learned = new Set(openingCards.map((c) => c.ref))
   const merged: PlanSettings = { ...DEFAULT_PLAN_SETTINGS, ...settings, weights: { ...DEFAULT_PLAN_SETTINGS.weights, ...settings.weights } }
@@ -112,12 +110,12 @@ async function build(force: boolean): Promise<TodayPlan> {
     unlearnedLines: repLines.filter((l) => !learned.has(l.id)).length,
     // M-10: quien entra en un nivel 2+ sin haberlo elegido a mano repasa antes la base del anterior.
     express: source === 'elegido' ? [] : expressPending(level.id, done, available).map((id) => ({ id, title: lessonTitle.get(id)! })),
-    reviewedGames: reviewed.length,
-    importedGames: games.length,
+    reviewedGames: digest.reviewed,
+    importedGames: digest.imported,
     linkedAccounts,
     openingLessons: await openingLessonsFor(repChoice),
   }
-  const activity = { events, done, hasRepertoire: input.hasRepertoire, reviewedGames: reviewed.length }
+  const activity = { events, done, hasRepertoire: input.hasRepertoire, reviewedGames: digest.reviewed }
   let plan: DailyPlan
   if (!force && samePlanDay(saved, today, level.id, merged.minutes)) plan = saved.plan
   else {
@@ -137,7 +135,7 @@ async function build(force: boolean): Promise<TodayPlan> {
     weaknesses: report.weaknesses,
     settings: merged,
     chosen,
-    reviewedGames: reviewed.length,
+    reviewedGames: digest.reviewed,
     convertDue,
   }
 }

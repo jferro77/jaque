@@ -126,10 +126,18 @@ export default function MistakeTrainer({
     if (!ok && uci !== p.played) {
       setStatus('checking')
       setMsg(t('Comprobando con el motor…'))
-      const engine = getEngine()
-      const best = await engine.lines(p.fen, 12, 1)
-      const alt = await engine.lines(after.fen(), 12, 1)
-      ok = !!best.lines[0] && !!alt.lines[0] && acceptableAlternative(best.lines[0], neg(alt.lines[0]))
+      try {
+        const engine = getEngine()
+        const best = await engine.lines(p.fen, 12, 1)
+        const alt = await engine.lines(after.fen(), 12, 1)
+        ok = !!best.lines[0] && !!alt.lines[0] && acceptableAlternative(best.lines[0], neg(alt.lines[0]))
+      } catch {
+        // Sin motor no se puede juzgar: ni acierto ni fallo, se deja probar otra vez (antes se quedaba «Comprobando…»).
+        setStatus('play')
+        setMsg(t('No se pudo cargar el motor de análisis. Comprueba la conexión e inténtalo de nuevo.'))
+        setTick((t) => t + 1)
+        return
+      }
     }
     setFen(after.fen())
     setLastMove(uci)

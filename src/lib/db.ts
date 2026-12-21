@@ -1,4 +1,4 @@
-import { Dexie, type EntityTable } from 'dexie'
+import { Dexie, type DBCore, type EntityTable, type Middleware } from 'dexie'
 import { DEFAULT_GLICKO, updateGlicko, type Glicko } from './glicko'
 import type { Color } from './chess'
 import type { GameReview } from './review'
@@ -93,7 +93,34 @@ export interface GameVariations {
   updatedAt: number
 }
 
+/** Avisa (antes de escribir) de cada cambio en las partidas o sus análisis: invalida lo calculado (gameDigest.ts). */
+function gamesWatcher(changed: () => void): Middleware<DBCore> {
+  return {
+    stack: 'dbcore',
+    name: 'jaque-games-version',
+    create: (down) => ({
+      ...down,
+      table(name) {
+        const t = down.table(name)
+        if (name !== 'games' && name !== 'reviews') return t
+        return {
+          ...t,
+          // Una lectura que empiece después de esto espera a que termine la escritura (IndexedDB las ordena).
+          mutate(req) {
+            changed()
+            return t.mutate(req)
+          },
+        }
+      },
+    }),
+  }
+}
+
 export class JaqueDB extends Dexie {
+  private gamesChanges = 0
+  /** Sube cada vez que cambia `games` o `reviews` (aquí o en otra pestaña). */
+  gamesVersion = () => this.gamesChanges
+
   profile!: EntityTable<Profile, 'id'>
   puzzleAttempts!: EntityTable<PuzzleAttempt, 'id'>
   cards!: EntityTable<SrsCard, 'id'>
@@ -117,6 +144,12 @@ export class JaqueDB extends Dexie {
     super(name)
     // Apunta en syncMeta cada cambio de las tablas sincronizadas (sync.ts sube solo esos).
     this.use(changeTracker())
+    this.use(gamesWatcher(() => this.gamesChanges++))
+    // Cambios confirmados, también los de otras pestañas.
+    const mine = [`idb://${name}/games/`, `idb://${name}/reviews/`]
+    Dexie.on('storagemutated', (parts) => {
+      if (Object.keys(parts).some((k) => mine.some((m) => k.startsWith(m)))) this.gamesChanges++
+    })
     this.version(1).stores({
       profile: 'id',
       puzzleAttempts: '++id, puzzleId, at',

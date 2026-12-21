@@ -2,8 +2,39 @@ import { Chess } from 'chess.js'
 import type { ImportedGame } from './types.ts'
 import { buildReview, countBookPlies, type GameReview, type PositionEval } from './review.ts'
 
-/** Evalúa una posición (FEN) a la profundidad pedida y devuelve sus mejores líneas desde el bando que mueve. */
-export type Analyser = (fen: string, depth: number) => Promise<PositionEval>
+/**
+ * Evalúa una posición (FEN) a la profundidad pedida y devuelve sus mejores líneas desde el bando que mueve.
+ * `lane` (0…`lanes`-1) dice qué motor usar cuando se analizan varias posiciones a la vez.
+ */
+export type Analyser = (fen: string, depth: number, lane: number) => Promise<PositionEval>
+
+/**
+ * Reparte `items` entre `lanes` carriles que trabajan a la vez. Cada carril recorre un tramo seguido de la partida
+ * de atrás hacia delante: su motor ya tiene en la tabla hash lo que viene después de cada jugada, y sale algo más
+ * exacto y más rápido que hacia delante (banco Chess.com, prof. 16: 63,2 % frente a 62,6 %). Al acabar, ayuda al que
+ * más tenga por el otro extremo de su tramo.
+ * Si uno falla, los demás paran en cuanto terminan lo que tenían.
+ */
+export async function runInLanes(items: number[], lanes: number, run: (item: number, lane: number) => Promise<void>): Promise<void> {
+  const n = Math.max(1, Math.min(lanes, items.length))
+  const queues = Array.from({ length: n }, (_, k) => items.slice(Math.floor((k * items.length) / n), Math.floor(((k + 1) * items.length) / n)))
+  let failed = false
+  await Promise.all(
+    queues.map(async (own, lane) => {
+      while (!failed) {
+        let item = own.pop()
+        if (item === undefined) item = queues.reduce((a, b) => (b.length > a.length ? b : a)).shift()
+        if (item === undefined) return
+        try {
+          await run(item, lane)
+        } catch (e) {
+          failed = true
+          throw e
+        }
+      }
+    }),
+  )
+}
 
 export interface AnalyzeOptions {
   bookEpds: Set<string>
@@ -16,6 +47,8 @@ export interface AnalyzeOptions {
   deepDepth?: number
   /** Límites del repaso (por defecto, los de ordenador: 4 jugadas, incluidas las cercanas al umbral). */
   deepLimits?: DeepLimits
+  /** Posiciones que se analizan a la vez (una por motor). Por defecto, 1. */
+  lanes?: number
   onProgress?: (done: number, total: number) => void
   signal?: AbortSignal
 }
@@ -94,12 +127,18 @@ export async function analyzeGame(game: ImportedGame, analyse: Analyser, opts: A
   const deep = opts.deepDepth !== undefined && opts.deepDepth > opts.depth ? opts.deepDepth : undefined
   // Con repaso, la primera pasada llega al 100 % menos un paso, que es el repaso.
   const total = fens.length + (deep ? 1 : 0)
-  const evals: PositionEval[] = []
-  for (let i = 0; i < fens.length; i++) {
-    checkAbort()
-    evals.push(over[i] ? { lines: [], depth: 0 } : await analyse(fens[i], opts.depth))
-    opts.onProgress?.(i + 1, total)
-  }
+  const lanes = opts.lanes ?? 1
+  const evals: PositionEval[] = fens.map(() => ({ lines: [], depth: 0 }))
+  let done = over.filter(Boolean).length
+  await runInLanes(
+    fens.map((_, i) => i).filter((i) => !over[i]),
+    lanes,
+    async (i, lane) => {
+      checkAbort()
+      evals[i] = await analyse(fens[i], opts.depth, lane)
+      opts.onProgress?.(++done, total)
+    },
+  )
   const bookPlies = countBookPlies(moves, opts.bookEpds)
   const build = () =>
     buildReview(
@@ -135,13 +174,14 @@ export async function analyzeGame(game: ImportedGame, analyse: Analyser, opts: A
   const positions = [...wanted].filter((i) => i < fens.length && !over[i]).sort((a, b) => a - b)
   // Con tope de tiempo puede no llegar a `deep`: se anota la menor profundidad alcanzada.
   let reached = deep
-  for (let k = 0; k < positions.length; k++) {
+  let again = 0
+  await runInLanes(positions, lanes, async (i, lane) => {
     checkAbort()
-    const e = await analyse(fens[positions[k]], deep)
-    evals[positions[k]] = e
+    const e = await analyse(fens[i], deep, lane)
+    evals[i] = e
     if (e.depth > 0) reached = Math.min(reached, e.depth)
-    opts.onProgress?.(fens.length + (k + 1) / positions.length, total)
-  }
+    opts.onProgress?.(fens.length + ++again / positions.length, total)
+  })
   if (!positions.length) opts.onProgress?.(total, total)
   const review = build()
   return positions.length ? { ...review, deepDepth: Math.max(reached, opts.depth), deepPlies: positions.length } : review

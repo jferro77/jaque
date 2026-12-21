@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { Chess } from 'chess.js'
-import { analyzeGame, deepCandidates, type Analyser } from './analyzeGame'
+import { analyzeGame, deepCandidates, runInLanes, type Analyser } from './analyzeGame'
 import type { ImportedGame } from './types'
 import type { GameReview, MoveReview } from './review'
 
@@ -48,6 +48,46 @@ describe('Profundidad adaptativa', () => {
     // El progreso nunca retrocede y acaba en el 100 %.
     expect(progress.every((p, i) => i === 0 || p >= progress[i - 1])).toBe(true)
     expect(progress.at(-1)).toBe(1)
+  })
+
+  it('con varios motores a la vez da la misma revisión, sin repetir posiciones', async () => {
+    const one = fakeEngine()
+    const many = fakeEngine()
+    const opts = { bookEpds: new Set<string>(), depth: 12, deepDepth: 16 }
+    const slow: Analyser = async (fen, depth, lane) => {
+      await new Promise((r) => setTimeout(r, lane === 0 ? 8 : 1))
+      return many.analyse(fen, depth, lane)
+    }
+    const a = await analyzeGame(game, one.analyse, opts)
+    const progress: number[] = []
+    const b = await analyzeGame(game, slow, { ...opts, lanes: 3, onProgress: (d, t) => progress.push(d / t) })
+    expect({ ...b, analyzedAt: 0 }).toEqual({ ...a, analyzedAt: 0 })
+    expect(many.calls).toHaveLength(one.calls.length)
+    expect(progress.every((p, i) => i === 0 || p >= progress[i - 1])).toBe(true)
+    expect(progress.at(-1)).toBe(1)
+  })
+
+  it('reparte cada posición una sola vez y, si un carril falla, los demás paran', async () => {
+    const seen: number[] = []
+    await runInLanes([0, 1, 2, 3, 4, 5, 6], 3, async (i, lane) => {
+      await new Promise((r) => setTimeout(r, lane * 4))
+      seen.push(i)
+    })
+    expect(seen.sort()).toEqual([0, 1, 2, 3, 4, 5, 6])
+    const order: number[] = []
+    await runInLanes([0, 1, 2, 3], 1, async (i) => void order.push(i))
+    expect(order).toEqual([3, 2, 1, 0]) // de atrás hacia delante: aprovecha la tabla hash
+    await runInLanes([], 3, async () => expect.unreachable())
+    let runs = 0
+    await expect(
+      runInLanes(Array.from({ length: 50 }, (_, i) => i), 2, async (i) => {
+        runs++
+        await new Promise((r) => setTimeout(r, 1))
+        if (i === 23) throw new Error('fallo')
+      }),
+    ).rejects.toThrow('fallo')
+    await new Promise((r) => setTimeout(r, 20))
+    expect(runs).toBeLessThan(8)
   })
 
   it('no repasa si la profundidad base ya es la del repaso', async () => {

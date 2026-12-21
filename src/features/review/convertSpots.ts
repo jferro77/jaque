@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { db } from '../../lib/db'
-import { findConversions, pendingSpots, type ConvertSpot } from '../../lib/convert'
+import { pendingSpots, type ConvertSpot } from '../../lib/convert'
+import { loadGameDigest } from '../../lib/gameDigest'
 import { REVIEWS_EVENT } from './analysisQueue'
 
 /** Color de la habilidad «Aprovechar ventaja»: el del medio juego (lima). */
@@ -16,9 +17,7 @@ export interface ConvertState {
 
 /** Posiciones de «Remata tu ventaja» (NEW-003) a partir de las partidas revisadas en este dispositivo. */
 export async function loadConvertSpots(now = Date.now()): Promise<ConvertState> {
-  const [games, reviews, cs] = await Promise.all([db.games.toArray(), db.reviews.toArray(), db.cards.where('kind').equals('convert').toArray()])
-  const byId = new Map(reviews.map((r) => [r.gameId, r]))
-  const spots = findConversions(games.filter((g) => byId.has(g.id)).map((g) => ({ game: g, review: byId.get(g.id)! })))
+  const [{ conversions: spots }, cs] = await Promise.all([loadGameDigest(), db.cards.where('kind').equals('convert').toArray()])
   const cards = new Map(cs.map((c) => [c.id, { due: c.due }]))
   return { spots, cards, pending: pendingSpots(spots, cards, now), now }
 }

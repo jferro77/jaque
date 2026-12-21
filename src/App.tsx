@@ -457,7 +457,7 @@ export default function App() {
               items={PLAY_MODES}
               active={view.name}
               onPick={(name) => go(name === 'review' ? { name: 'review' } : { name: 'match' })}
-              color="var(--color-gold)"
+              color="var(--color-gold-ink)"
               label={t('Jugar y tus partidas')}
             />
           </div>

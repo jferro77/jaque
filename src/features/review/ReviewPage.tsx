@@ -22,6 +22,7 @@ import {
   stopAll,
   useQueue,
   type AnalysisSettings,
+  workers,
 } from './analysisQueue'
 import { estimateSeconds, formatCount, formatDuration, secondsPerGame } from '../../lib/analyzeAll'
 import { measuredSecondsPerGame, readPerf } from '../../lib/perf'
@@ -93,8 +94,9 @@ export default function ReviewPage({
   const items = useMemo(() => games.map((game) => ({ game, review: reviews.get(game.id) })), [games, reviews])
 
   const report = useMemo(
-    () => buildReport(games.filter((g) => reviews.has(g.id)).map((g) => ({ game: g, review: reviews.get(g.id)! }))),
-    [games, reviews],
+    // Solo si se está viendo: con cientos de partidas cuesta, y la lista se recarga con cada una que se analiza.
+    () => (tab === 'report' ? buildReport(games.filter((g) => reviews.has(g.id)).map((g) => ({ game: g, review: reviews.get(g.id)! }))) : null),
+    [games, reviews, tab],
   )
 
   const save = async (s: AnalysisSettings) => {
@@ -154,7 +156,7 @@ export default function ReviewPage({
               </span>
               <span className="block text-gray-400">
                 {queue.running && queue.mode === 'all'
-                  ? t('Analizando todas, de la más reciente a la más antigua · quedan {time}', { time: formatDuration(estimateSeconds(queue.total - queue.done, settings.depth, queue.secPerGame)) })
+                  ? t('Analizando todas, de la más reciente a la más antigua · quedan {time}', { time: formatDuration(estimateSeconds(queue.total - queue.done, settings.depth, queue.secPerGame, workers())) })
                   : queue.running
                     ? t('Analizando con Stockfish en tu dispositivo…')
                     : all === 'paused' || all === 'battery'
@@ -246,7 +248,7 @@ export default function ReviewPage({
             <p className="text-xs text-gray-400">{t('Solo avanza con la app abierta y la pantalla encendida.')}</p>
           )}
           {queue.notice && !queue.running && <p className="text-sm text-amber-300">{queue.notice}</p>}
-          {queue.error && <p className="text-sm text-red-300">{queue.error}</p>}
+          {queue.error && <p role="alert" className="text-sm text-coral">{queue.error}</p>}
           <ConfirmDialog
             open={askAll}
             title={t('¿Analizar tus {n} partidas?', { n: formatCount(unanalyzed) })}
@@ -261,10 +263,10 @@ export default function ReviewPage({
           >
             <p>
               {t('Una a una, de la más reciente a la más antigua. Tiempo estimado:')}{' '}
-              <strong>{formatDuration(estimateSeconds(unanalyzed, settings.depth, measured))}</strong>{' '}
+              <strong>{formatDuration(estimateSeconds(unanalyzed, settings.depth, measured, workers()))}</strong>{' '}
               {measured
                 ? t('(unos {s} s por partida, medido en este dispositivo).', { s: Math.round(measured) })
-                : t('(unos {s} s por partida a profundidad {depth}; en el móvil puede tardar el doble).', { s: secondsPerGame(settings.depth), depth: settings.depth })}
+                : t('(unos {s} s por partida a profundidad {depth}; en el móvil puede tardar el doble).', { s: secondsPerGame(settings.depth, workers()), depth: settings.depth })}
             </p>
             <p className="mt-2">
               {t('Puedes pausar cuando quieras y seguir usando la app. Si la cierras, sigue donde iba al volver a abrirla.')}
@@ -287,7 +289,7 @@ export default function ReviewPage({
           </section>
         </>
       )}
-      {tab === 'report' && <InsightsView report={report} level={level} nav={nav} />}
+      {report && <InsightsView report={report} level={level} nav={nav} />}
       {tab === 'tree' && <OpeningTree games={games} />}
       {tab === 'scout' && <ScoutView rival={rival} site={site} onOpenGame={(id) => nav.onOpenGame(id)} />}
     </div>

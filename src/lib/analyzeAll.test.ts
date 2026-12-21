@@ -8,6 +8,12 @@ describe('Analizar todas', () => {
     expect(estimateSeconds(10, 12, 8)).toBe(80)
     expect(estimateSeconds(-3, 12)).toBe(0)
   })
+  it('con varios motores a la vez la estimación baja, pero nunca de 1 s', () => {
+    expect(secondsPerGame(16, 6)).toBeLessThan(secondsPerGame(16) / 3)
+    expect(secondsPerGame(16, 2)).toBeGreaterThan(secondsPerGame(16) / 2)
+    expect(secondsPerGame(10, 6)).toBeGreaterThanOrEqual(1)
+    expect(estimateSeconds(100, 16, undefined, 6)).toBe(100 * secondsPerGame(16, 6))
+  })
   it('formatea la duración en español', () => {
     expect(formatDuration(30)).toBe('menos de 1 min')
     expect(formatDuration(12 * 60)).toBe('~12 min')

@@ -215,7 +215,7 @@ export default function ReviewPage({
               </label>
               <label className="text-sm">
                 <span className="block text-gray-400">{t('Profundidad')}</span>
-                <select className="input" value={settings.depth} disabled={queue.running} onChange={(e) => save({ ...settings, depth: Number(e.target.value) })}>
+                <select className="input" value={settings.depth} disabled={queue.running} onChange={(e) => save({ ...settings, depth: Number(e.target.value), depthChosen: true })}>
                   {[
                     [10, t('Rápida ({n})', { n: 10 })],
                     [12, t('Normal ({n})', { n: 12 })],

@@ -10,7 +10,10 @@ import { parseInfo } from '../../src/lib/uci.ts'
 
 type Engine = { processCommand(c: string): void; terminate(): void }
 
-export function cachedEngine(file: string, multipv: number) {
+/** `lite-single`: el motor de la app (red pequeña). `single`: Stockfish completo (red grande, ~100 MB), para medir. */
+export type Flavor = 'lite-single' | 'single'
+
+export function cachedEngine(file: string, multipv: number, flavor: Flavor = 'lite-single') {
   mkdirSync(dirname(file), { recursive: true })
   const cache: Record<string, PositionEval> = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : {}
   let engine: Engine | undefined
@@ -19,7 +22,7 @@ export function cachedEngine(file: string, multipv: number) {
   const get = (): Engine => {
     if (!engine) {
       const require = createRequire(import.meta.url)
-      engine = require('stockfish')('lite-single', (line: string) => listener(line)) as Engine
+      engine = require('stockfish')(flavor, (line: string) => listener(line)) as Engine
       engine.processCommand('uci')
       engine.processCommand(`setoption name MultiPV value ${multipv}`)
       engine.processCommand('setoption name Hash value 64')

@@ -2331,3 +2331,44 @@ analizadas se vuelven a revisar.
 - Ópera 16.Db8+.
 
 591 tests, lint y build OK.
+
+### Más profundidad por defecto (2026-12-21, misma rama)
+
+El usuario quiere que la revisión salga «igualita que Chess.com». Con la caché rellenada en paralelo
+(`.cache/fill.ts`, 7 procesos) se midió el acierto exacto sobre los 2 bancos según el motor, sin tocar reglas:
+
+| Análisis | Exacto | Coste por posición (prof. 12 = 1) |
+|---|---|---|
+| prof. 12 (+ repaso 16 de candidatas) | 59 % | 1 |
+| prof. 14 | 61 % | ≈ 4,5 |
+| prof. 16 | 62,4 % | ≈ 20 |
+| prof. 18 | 63 % | ≈ 60 |
+| Stockfish completo (red grande, 99 MB), prof. 16 | 63 % | — |
+| prof. 12 + repaso a 16 solo de las dudosas | 62,5 % | repasa el 64 % de posiciones |
+
+- **Umbrales a prof. 16.** Se volvió a barrer factor de curva, Imprecisión, «Mejor», Excelente/Buena y Gran jugada.
+  Nada mejora el 62,4 %: las clases que se confunden (Mejor ↔ Excelente, 469 jugadas) tienen la misma pérdida
+  según nuestro motor.
+  - Lo que queda es el motor y la fórmula propia de Chess.com.
+  - El techo con lo disponible está en torno al 63–65 %. Copiar a Chess.com del todo no es posible sin su motor.
+- **Profundidad por defecto (`defaultDepth`).**
+  - Ordenador: 16, antes 12; unos 50 s por partida larga.
+  - Móvil de gama media: 14, antes 12; unas 4,5 veces más.
+  - Gama baja: sigue en 10.
+  - Las posiciones base a prof. ≥ 14 tienen un tope de 4 s (`BASE_MOVETIME_MS`).
+  - El ajuste guardado solo manda si el usuario eligió la profundidad a mano (`depthChosen`); si no, se usa la
+    recomendada nueva.
+- **`eval:review`.** Ahora va a prof. 16 por defecto (`--depth=14 --mobile` para el móvil) y admite
+  `--engine=full` para medir con el Stockfish completo.
+- **Resultado en el ordenador:** exacto 57 % → 62 %, ±1 clase 88 % → 90 %.
+  - Brillante: 5 de 9, con 2 falsos.
+  - Gran jugada: 53 → 72.
+  - Mejor: 885 → 955.
+  - Error: 130 → 182.
+  - Oportunidad perdida: 44 → 62.
+  - Error grave: 38 → 46.
+  - Móvil (prof. 14): 61 %.
+- **Precisión de partida a prof. 16:** error medio 7,6 puntos, sesgo +1,0.
+- **No probado** el tiempo real en un móvil a prof. 14.
+
+591 tests, lint y build OK.

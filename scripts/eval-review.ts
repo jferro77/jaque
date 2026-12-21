@@ -9,7 +9,7 @@
  * Las evaluaciones se guardan en `.cache/eval-review/` (no versionado): la segunda vez solo se reclasifica, así
  * que medir antes/después de tocar `review.ts` tarda segundos.
  *
- * Uso: npm run eval:review -- [--set=ref,extra] [--depth=12] [--deep=16] [--games=id1,id2] [--json=salida.json] [--mobile]
+ * Uso: npm run eval:review -- [--set=ref,extra] [--depth=16] [--deep=16] [--games=id1,id2] [--json=salida.json] [--mobile] [--engine=full]
  * [--save-before] (guarda las clases actuales como «antes» para comparar tras cambiar la lógica)
  * (`--mobile`: límites de repaso del móvil, `deepLimits` de `lib/device.ts`).
  */
@@ -22,13 +22,16 @@ import type { ImportedGame } from '../src/lib/types.ts'
 import { cachedEngine } from './lib/engine.ts'
 
 const arg = (name: string, def: string) => process.argv.find((a) => a.startsWith(`--${name}=`))?.split('=')[1] ?? def
-const DEPTH = Number(arg('depth', '12'))
+/** Por defecto, la del ordenador (`defaultDepth`); `--depth=14 --mobile` para el móvil. */
+const DEPTH = Number(arg('depth', '16'))
 const DEEP = Number(arg('deep', '16'))
 /** MultiPV 3: la app usa 2, pero la 3.ª línea hará falta para «Complicado»; las dos primeras no cambian de sentido. */
 const MULTIPV = 3
 const ONLY = arg('games', '').split(',').filter(Boolean)
 const JSON_OUT = arg('json', '')
 const MOBILE = process.argv.includes('--mobile')
+/** `--engine=full`: Stockfish completo en vez del lite de la app (para medir cuánto pesa el motor). */
+const FULL = arg('engine', 'lite') === 'full'
 
 interface RefGame {
   id: string
@@ -102,7 +105,7 @@ const near = (a: RefClass, b: RefClass) => a === b || (RANK[a] !== undefined && 
 
 // ---------- Motor (Stockfish lite, el mismo paquete que la app) con caché en disco ----------
 
-const eng = cachedEngine(`.cache/eval-review/evals-mpv${MULTIPV}.json`, MULTIPV)
+const eng = cachedEngine(`.cache/eval-review/evals-mpv${MULTIPV}${FULL ? '-full' : ''}.json`, MULTIPV, FULL ? 'single' : 'lite-single')
 const analyse = eng.analyse
 
 // ---------- Clasificación y comparación ----------
@@ -126,6 +129,8 @@ interface Row {
   rating: number
   evalAfter: { cp?: number; mate?: number }
   gap?: number
+  /** ¿Es la 1.ª línea del motor? */
+  top: boolean
 }
 const rows: Row[] = []
 /** Precisión de partida: la nuestra frente a la de Chess.com (CAPS2), por jugador. */
@@ -152,7 +157,7 @@ for (const g of games) {
     const ref = CODE[g.labels[i]]
     if (!ref) throw new Error(`Código desconocido «${g.labels[i]}» en ${g.id}, jugada ${i + 1}`)
     const rating = m.color === 'w' ? g.white.rating : g.black.rating
-    rows.push({ bank: g.bank, game: g.id, ply: i + 1, san: m.san, ref, ours: m.cls, fenBefore: m.fenBefore, wpBefore: m.wpBefore, wpAfter: m.wpAfter, rating, evalAfter: m.evalAfter, gap: m.gap })
+    rows.push({ bank: g.bank, game: g.id, ply: i + 1, san: m.san, ref, ours: m.cls, fenBefore: m.fenBefore, wpBefore: m.wpBefore, wpAfter: m.wpAfter, rating, evalAfter: m.evalAfter, gap: m.gap, top: m.uci === m.bestUci })
   })
   if (g.accuracy) {
     accs.push({ bank: g.bank, ours: review.white.accuracy, theirs: g.accuracy.white })
@@ -177,7 +182,7 @@ const hasBefore = rows.some((r) => before[key(r)])
 
 const pct = (a: number, b: number) => (b ? `${Math.round((100 * a) / b)} %` : '—')
 const lines: string[] = []
-lines.push(`Revisión de Jaque frente a Chess.com — ${games.length} partidas, ${rows.length} jugadas, prof. ${DEPTH} (repaso ${DEEP}${MOBILE ? ', límites del móvil' : ''}), MultiPV ${MULTIPV}`)
+lines.push(`Revisión de Jaque frente a Chess.com — ${games.length} partidas, ${rows.length} jugadas, prof. ${DEPTH} (repaso ${DEEP}${MOBILE ? ', límites del móvil' : ''}), MultiPV ${MULTIPV}${FULL ? ', Stockfish completo' : ''}`)
 
 function report(title: string, rs: Row[]) {
   const was = (r: Row): Row => ({ ...r, ours: before[key(r)] ?? r.ours })

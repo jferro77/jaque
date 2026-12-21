@@ -32,8 +32,8 @@ siguientes: skill `jaque-ui` (borrador en `docs/jaque-ui-skill.md`).
 - C: **Fraunces Variable** (titulares, cifras) + **Nunito Variable**. Space Grotesk se retiró.
 
 ## Iconos, entrenador y kit
-- `RichIcon` (`src/ui/RichIcon.tsx`): desde dic. 2026, Fluent Emoji (MIT) para objetos y game-icons.net (CC BY 3.0)
-  para piezas y cofres, con acabado por tema en `ui/art/art.css`. Ver docs/iconos/referencias.md. `Icon` (trazo) sigue
+- `RichIcon` (`src/ui/RichIcon.tsx`): desde dic. 2026, Fluent Emoji (MIT) para objetos y las piezas del tablero (cburnett)
+  para las piezas y game-icons.net (CC BY 3.0) para los cofres, con acabado por tema en `ui/art/art.css`. Ver docs/iconos/referencias.md. `Icon` (trazo) sigue
   para controles pequeños.
 - `Coach` dentro del marco del tema: B fondo con rejilla, contorno cian→magenta, aro de neón con arcos y piloto; C disco
   de papel con contorno de tinta, costura y sombra. Aro/piloto: lima/verde al acertar, magenta al corregir.

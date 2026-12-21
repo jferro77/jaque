@@ -47,10 +47,10 @@ Detalle de tokens: `docs/jaque-improvement/DESIGN_SYSTEM.md`.
 - `RichIcon name color size muted?` (`src/ui/RichIcon.tsx`): iconos de licencia libre (créditos en Acerca de). Objetos
   de **Fluent Emoji** (MIT; star, flame, bolt, crown, home, map, puzzle, trophy, user, castle, lock, check, book, repeat,
   bulb, target, crack, gift, buoy, snow, calendar, heart, eye, diamond, clock, chart, medal, magnifier, swords, brain…;
-  ficheros en `public/art/`) y piezas/cofres de **game-icons.net** (CC BY 3.0; pawn…king, chest, chestOpen) pintados con
-  `color`, luz y contorno. Acabado por tema en `src/ui/art/art.css` (B halo neón con `color`; C contorno de tinta y
+  ficheros en `public/art/`), piezas (pawn…king) = **las del tablero** (cburnett, `ui/art/chessPieces.ts`) rellenas
+  con un degradado de `color`, y cofres de **game-icons.net** (CC BY 3.0; chest, chestOpen) con `color`, luz y contorno. Acabado por tema en `src/ui/art/art.css` (B halo neón con `color`; C contorno de tinta y
   sombra de pegatina); `muted` o un color gris = apagado. Glifo de trazo → rico: `richFor` (`ui/art/iconMap.ts`) y
-  `TileGlyph`/`GlyphTile`/`SectionHead` ya lo usan. Iconos nuevos: añádelos a `FLUENT`/`GAME` en `scripts/build-art.ts`
+  `TileGlyph`/`GlyphTile`/`SectionHead` ya lo usan. Iconos nuevos: añádelos a `FLUENT`/`GAME` (o piezas en `chess()`) en `scripts/build-art.ts`
   y ejecuta `node scripts/build-art.ts`. Nunca emoji sueltos en la interfaz. `Icon` (trazo) solo para controles.
 - **Camino de lecciones** (F4): nodos `.g-node` (`is-current|done|todo`, `is-boss`, `is-chest`, `is-cracked`; color con
   `--c`), rastro `.g-trail`, burbuja `.g-node-start`, etiqueta `.g-node-tag`, globo `.g-pop` y cabecera `.g-unit-head`.

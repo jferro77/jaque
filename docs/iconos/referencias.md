@@ -9,7 +9,8 @@ que se pasó a **sets de licencia libre** de calidad de juego, con el acabado de
 | Set | Licencia | Qué se usa | Dónde |
 |---|---|---|---|
 | [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) (Microsoft), estilo «Color» | MIT | Objetos: estrella, llama, rayo, corona, casa, mapa, puzzle, trofeo, candado, libro, bombilla, diana, regalo, salvavidas, hielo, calendario, corazón, ojo, gema, cronómetro, gráfica, medalla, lupa, espadas, cerebro, castillo… | `public/art/*.svg` (ficheros sueltos, se cargan bajo demanda) |
-| [game-icons.net](https://game-icons.net) (Delapouite, Lorc y otros) | CC BY 3.0 | Siluetas de las seis piezas y de los cofres (cerrado y abierto) | `src/ui/art/gameIcons.ts`; `RichIcon` les pone color, luz y contorno |
+| cburnett (Colin M.L. Burnett), las piezas del tablero (vienen con chessground) | GPLv2+ | Las seis piezas, en su versión blanca, rellenas con un degradado del color de cada sitio | `src/ui/art/chessPieces.ts` |
+| [game-icons.net](https://game-icons.net) (Delapouite, Lorc y otros) | CC BY 3.0 | Cofres (cerrado y abierto) | `src/ui/art/gameIcons.ts`; `RichIcon` les pone color, luz y contorno |
 | [Avataaars](https://avataaars.com/) (Pablo Stanley) | Libre para uso personal y comercial | Retratos de Vera, Marco y Alex, con ojos, cejas y boca de cada gesto | `src/ui/coach/avatars.ts` |
 | [DiceBear](https://github.com/dicebear/dicebear) | MIT (código) | Monta los retratos de Avataaars | solo en `scripts/build-art.ts` |
 
@@ -25,7 +26,7 @@ licencia NC (Staunty, Maestro, California…), incompatibles con una app publica
 | [Pixune · How to design game icons](https://pixune.com/blog/how-to-design-game-icons/) | Silueta fuerte, un punto focal, contraste de luz y sombra. |
 | [Material · product icons](https://m1.material.io/style/icons.html), [Apple HIG · app icons](https://developer.apple.com/design/human-interface-guidelines/app-icons) | Luz arriba a la izquierda y sombra interna (lo que añadimos a las piezas). |
 | Supercell (Clash Royale, Brawl Stars) | Contorno grueso + tres tonos: en Cuaderno, contorno de tinta y sombra de pegatina; en Arcade, halo neón. |
-| [Lichess · piezas](https://lichess.org/@/lichess/blog/a-new-logo-for-lichess/XeRN0BAA) | El caballo se reconoce por crin, oreja, ojo y hocico: por eso las piezas salen de game-icons y no de un emoji. |
+| [Lichess · piezas](https://lichess.org/@/lichess/blog/a-new-logo-for-lichess/XeRN0BAA) | El caballo se reconoce por crin, oreja, ojo y hocico. Las siluetas de game-icons salían «chepudas»; se usan las mismas piezas del tablero (cburnett), que el jugador ya reconoce. |
 | Chess.com · entrenadores | El entrenador reacciona con cara + mano a cada momento: mantenemos las manos de los 7 gestos sobre el retrato. |
 
 ## Acabado por tema

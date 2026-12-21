@@ -33,6 +33,11 @@ svg.rich-icon.is-cuaderno {
   filter: none;
 }
 
+/* Piezas del tablero en Cuaderno: la tinta ya va dibujada; solo la sombra de pegatina. */
+svg.rich-icon.is-cuaderno[data-chess] {
+  filter: drop-shadow(max(1px, calc(var(--ri-s, 32px) * 0.035)) max(1px, calc(var(--ri-s, 32px) * 0.045)) 0 var(--c-shade, #3b2a1f));
+}
+
 /* Apagado: bloqueado, por hacer o estrella sin ganar. */
 .rich-icon.is-muted {
   filter: grayscale(1) opacity(0.45);

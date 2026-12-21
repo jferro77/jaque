@@ -57,12 +57,6 @@ export const FLUENT: Record<string, string> = {
 
 /** Nombre en Jaque → icono de game-icons.net (silueta, se colorea con volumen). */
 const GAME: Record<string, string> = {
-  pawn: 'chess-pawn',
-  knight: 'chess-knight',
-  bishop: 'chess-bishop',
-  rook: 'chess-rook',
-  queen: 'chess-queen',
-  king: 'chess-king',
   chest: 'locked-chest',
   chestOpen: 'open-treasure-chest',
 }
@@ -99,6 +93,31 @@ function game() {
   writeFileSync(
     'src/ui/art/gameIcons.ts',
     `/* Generado por scripts/build-art.ts. Siluetas de game-icons.net (Delapouite, Lorc y otros), CC BY 3.0:\n * https://game-icons.net · https://creativecommons.org/licenses/by/3.0/ — rejilla de 512. */\nexport const GAME_ICONS = {\n${out.join('\n')}\n} as const\n\nexport type GameIconName = keyof typeof GAME_ICONS\n`,
+  )
+}
+
+/**
+ * Piezas de ajedrez: las mismas del tablero («cburnett» de Colin M.L. Burnett, que trae chessground), en su versión
+ * blanca. Se guardan con marcadores: __F__ relleno (degradado del color), __K__ tinta (currentColor), __W__ grosor.
+ */
+function chess() {
+  const css = readFileSync('node_modules/chessground/assets/chessground.cburnett.css', 'utf8')
+  const out: string[] = []
+  for (const piece of ['pawn', 'knight', 'bishop', 'rook', 'queen', 'king']) {
+    const m = css.match(new RegExp(`piece\\.${piece}\\.white\\s*\\{[^}]*base64,([^'")]+)`))
+    if (!m) throw new Error(`cburnett: falta ${piece}`)
+    const inner = Buffer.from(m[1], 'base64')
+      .toString()
+      .replace(/^<svg[^>]*>/, '')
+      .replace(/<\/svg>\s*$/, '')
+      .replace(/fill="#fff"/g, 'fill="__F__"')
+      .replace(/(fill|stroke)="#000"/g, '$1="__K__"')
+      .replace(/stroke-width="1\.5"/g, 'stroke-width="__W__"')
+    out.push(`  ${piece}: ${JSON.stringify(inner)},`)
+  }
+  writeFileSync(
+    'src/ui/art/chessPieces.ts',
+    `/* Generado por scripts/build-art.ts. Piezas «cburnett» (Colin M.L. Burnett, GPLv2+), las mismas del tablero\n * (chessground). Rejilla de 45; marcadores __F__ (relleno), __K__ (tinta), __W__ (grosor). */\nexport const CHESS_PIECES = {\n${out.join('\n')}\n} as const\n\nexport type ChessPieceName = keyof typeof CHESS_PIECES\n`,
   )
 }
 
@@ -172,5 +191,6 @@ function coaches() {
 
 fluent()
 game()
+chess()
 coaches()
-console.log('Arte generado: public/art/, src/ui/art/gameIcons.ts, src/ui/coach/avatars.ts')
+console.log('Arte generado: public/art/, src/ui/art/gameIcons.ts, src/ui/art/chessPieces.ts, src/ui/coach/avatars.ts')

@@ -2223,8 +2223,9 @@ Pendiente / ideas siguientes:
 
 ## Iconos y entrenadores con sets libres (2026-12-21, rama `claude/iconos-detalle-1bfd15`)
 - Primero se redibujaron a mano con más volumen; no convenció, así que se pasó a **sets de licencia libre**:
-  objetos con **Fluent Emoji** (Microsoft, MIT) en `public/art/*.svg`; piezas de ajedrez y cofres con siluetas de
-  **game-icons.net** (CC BY 3.0) que `RichIcon` pinta con color, luz y contorno; entrenadores con retratos
+  objetos con **Fluent Emoji** (Microsoft, MIT) en `public/art/*.svg`; piezas de ajedrez = las mismas del tablero
+  (**cburnett**, GPLv2+, vienen con chessground; al usuario no le gustaban las de game-icons) rellenas con un degradado
+  del color; cofres con siluetas de **game-icons.net** (CC BY 3.0) que `RichIcon` pinta con color, luz y contorno; entrenadores con retratos
   **Avataaars** (Pablo Stanley, libre también comercial) montados con DiceBear (MIT), cara propia en los 7 gestos y la
   mano del gesto encima. Créditos en Ajustes › Acerca de. Todo sale de `node scripts/build-art.ts` (paquetes en
   devDependencies: `@iconify-json/fluent-emoji`, `@iconify-json/game-icons`, `@dicebear/core`, `@dicebear/avataaars`).

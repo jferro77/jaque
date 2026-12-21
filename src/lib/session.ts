@@ -9,7 +9,8 @@ import { MAX_FREEZES } from './streak.ts'
  * cofre sale por una sesión perfecta (no al azar), su contenido se ve antes de abrirlo y hay un tope diario.
  */
 
-export type SessionKind = 'lesson' | 'puzzles' | 'review' | 'practice' | 'defend'
+/** Diversión F8: también puzzle del día, retos (Contrarreloj, Sin fallos…) y errores de tus partidas. */
+export type SessionKind = 'lesson' | 'puzzles' | 'review' | 'practice' | 'defend' | 'daily' | 'rush' | 'mistakes'
 
 export interface SessionResult {
   kind: SessionKind

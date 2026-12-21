@@ -11,10 +11,13 @@ import PuzzleSolver from '../puzzles/PuzzleSolver'
 import { bandsByDistance, loadBand, PUZZLES_LOAD_ERROR } from '../puzzles/data'
 import Notice from '../../ui/Notice'
 import Coach from '../../ui/Coach'
-import { CoachSays, GlyphTile, HeroCard } from '../../ui/kit'
+import { GlyphTile, HeroCard } from '../../ui/kit'
 import { pillarSoft as soft } from '../lessons/look'
 import type { IconName } from '../../ui/Icon'
 import { saveRun, useGami } from './store'
+import SessionEnd from './SessionEnd'
+import RichIcon from '../../ui/RichIcon'
+import { bestComboOf, newSessionId } from '../../lib/session'
 import { t } from '../../i18n'
 
 const TACTICS = 'var(--color-tactics)'
@@ -54,7 +57,7 @@ export default function PuzzleRun({ initialMode, level = 1, onBlind }: { initial
   const [puzzle, setPuzzle] = useState<Puzzle | null>(null)
   const [played, setPlayed] = useState<{ p: Puzzle; ok: boolean | null }[]>([])
   const [now, setNow] = useState(0)
-  const [record, setRecord] = useState<{ best: number; xp: number } | null>(null)
+  const [record, setRecord] = useState<{ best: number; xp: number; id: string } | null>(null)
   const used = useRef(new Set<string>())
   /** Rating desde el que empiezan los retos (M-12). */
   const base = useRef<number | undefined>(undefined)
@@ -126,7 +129,7 @@ export default function PuzzleRun({ initialMode, level = 1, onBlind }: { initial
     saved.current = true
     const prevBest = g.best[run.mode]
     const xp = runXp(run.mode === 'streak' ? 'streak' : 'rush', run.score)
-    saveRun(run, xp).then(() => setRecord({ best: prevBest, xp }))
+    saveRun(run, xp).then(() => setRecord({ best: prevBest, xp, id: newSessionId() }))
   }, [run, g])
 
   function onDone(ok: boolean) {
@@ -200,6 +203,29 @@ export default function PuzzleRun({ initialMode, level = 1, onBlind }: { initial
     )
   }
 
+  // Diversión F8: el final del reto es la pantalla de fin común (récord dentro).
+  if (run.endedAt !== undefined && record && played.some((x) => x.ok !== null)) {
+    const answered = played.filter((x) => x.ok !== null).map((x) => !!x.ok)
+    const newRecord = run.score > record.best
+    return (
+      <SessionEnd
+        result={{ kind: 'rush', total: answered.length, firstTry: answered.filter(Boolean).length, bestCombo: bestComboOf(answered), xp: record.xp, id: record.id }}
+        primary={{ label: t('Otra vez'), onClick: () => start(run.mode) }}
+        actions={[{ label: t('Elegir modo'), onClick: () => setRun(null) }]}
+      >
+        <div className={`flex items-center justify-center gap-3 rounded-[14px] p-3 ${newRecord ? 'bg-gold/20' : 'bg-gray-900'}`} data-testid="run-record">
+          <RichIcon name="trophy" color="var(--color-gold)" size={34} />
+          <span className="text-left">
+            <span className="block text-xs font-bold uppercase tracking-wide text-gray-400">{RUN_MODES[run.mode].name}</span>
+            <span className="figure block text-xl leading-tight">
+              {newRecord ? t('¡Nuevo récord! (antes {n})', { n: record.best }) : t('{n} puzzles · récord {best}', { n: run.score, best: record.best })}
+            </span>
+          </span>
+        </div>
+      </SessionEnd>
+    )
+  }
+
   const info = RUN_MODES[run.mode]
   const left = timeLeft(run, Math.max(now, run.startedAt))
   const over = run.endedAt !== undefined
@@ -264,6 +290,18 @@ export default function PuzzleRun({ initialMode, level = 1, onBlind }: { initial
             ))}
           </div>
         )}
+        {over && (
+          // Reto sin ningún puzzle respondido: sin pantalla de fin (no hay nada que premiar).
+          <div className="flex flex-wrap gap-2">
+            <button className="btn btn-primary" onClick={() => start(run.mode)}>
+              <Icon name="refresh" size={18} />
+              {t('Otra vez')}
+            </button>
+            <button className="btn" onClick={() => setRun(null)}>
+              {t('Elegir modo')}
+            </button>
+          </div>
+        )}
         {!over && (
           <div className="flex flex-wrap gap-2">
             {run.skipsLeft > 0 && (
@@ -276,33 +314,6 @@ export default function PuzzleRun({ initialMode, level = 1, onBlind }: { initial
               {t('Terminar')}
             </button>
           </div>
-        )}
-        {over && (
-          <CoachSays
-            mood={record && run.score > record.best ? 'celebra' : 'anima'}
-            tone={record && run.score > record.best ? 'ok' : 'brand'}
-            title={
-              record && run.score > record.best ? (
-                <span className="flex items-center gap-2">
-                  <Icon name="trophy" size={22} className="text-flame" />
-                  {t('¡Nuevo récord! (antes {n})', { n: record.best })}
-                </span>
-              ) : record ? (
-                t('Récord: {n}', { n: record.best })
-              ) : undefined
-            }
-          >
-            {record && <p className="figure text-xl text-brand">+{record.xp} XP</p>}
-            <div className="flex flex-wrap gap-2">
-              <button className="btn btn-primary" onClick={() => start(run.mode)}>
-                <Icon name="refresh" size={18} />
-                {t('Otra vez')}
-              </button>
-              <button className="btn" onClick={() => setRun(null)}>
-                {t('Elegir modo')}
-              </button>
-            </div>
-          </CoachSays>
         )}
       </div>
     </div>

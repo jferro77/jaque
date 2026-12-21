@@ -16,12 +16,15 @@ import { t } from '../../i18n'
  * Lo propio de cada actividad (objetivos de la lección, «repasar lo fallado»…) entra como `children` y `actions`.
  */
 
-const TITLES: Record<SessionKind, () => string> = {
+const TITLES: Record<SessionKind, (r: SessionResult) => string> = {
   lesson: () => t('¡Lección completada!'),
   puzzles: () => t('¡Bloque terminado!'),
   review: () => t('¡Repaso hecho!'),
   practice: () => t('¡Práctica superada!'),
   defend: () => t('¡Repertorio defendido!'),
+  daily: (r) => (r.firstTry > 0 ? t('¡Puzzle del día resuelto!') : t('Hoy no salió. ¡Mañana, otro!')),
+  rush: () => t('¡Reto terminado!'),
+  mistakes: () => t('¡Errores repasados!'),
 }
 
 export interface SessionEndAction {
@@ -84,8 +87,8 @@ export default function SessionEnd({
   return (
     <div ref={root} className="card animate-pop mx-auto max-w-md space-y-5 text-center" data-testid="session-end" data-kind={result.kind} data-stars={stars ?? ''}>
       <div className="flex items-center justify-center gap-3">
-        <Coach mood="celebra" size={56} />
-        <p className="font-display text-2xl font-extrabold leading-tight">{TITLES[result.kind]()}</p>
+        <Coach mood={result.total > 0 && result.firstTry === 0 ? 'anima' : 'celebra'} size={56} />
+        <p className="font-display text-2xl font-extrabold leading-tight">{TITLES[result.kind](result)}</p>
       </div>
 
       <div className="relative mx-auto grid w-fit place-items-center pt-1">

@@ -473,7 +473,7 @@ export default function App() {
             />
           </div>
         )}
-        {view.name === 'daily' && <DailyPuzzle />}
+        {view.name === 'daily' && <DailyPuzzle onMore={() => go({ name: 'puzzles' })} />}
         {view.name === 'lessonReview' && (
           <RecallRun key={view.lessonId ?? ''} only={view.lessonId} kinds={['lesson']} onExit={() => go(view.lessonId ? { name: 'lessons' } : { name: 'home' })} onLesson={openLesson} />
         )}

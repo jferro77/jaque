@@ -14,6 +14,10 @@ import Notice from '../../ui/Notice'
 import { t } from '../../i18n'
 import { useHotkeys } from '../../ui/hotkeys'
 import { coachLine } from '../../lib/coachLines'
+import SessionEnd from '../gamification/SessionEnd'
+import { bestComboOf, newSessionId, nextCombo } from '../../lib/session'
+import { ComboBadge } from '../../ui/game'
+import { juice } from '../../ui/juice'
 
 type Status = 'loading' | 'play' | 'checking' | 'solved' | 'failed' | 'empty' | 'missing' | 'error'
 
@@ -49,6 +53,12 @@ export default function MistakeTrainer({
   const [hint, setHint] = useState(false)
   const [started, setStarted] = useState(0)
   const [, setTick] = useState(0)
+  /** Diversión F8: resultados de la sesión (a la primera), combo y XP, para la pantalla de fin común. */
+  const [results, setResults] = useState<boolean[]>([])
+  const [combo, setCombo] = useState(0)
+  const [xp, setXp] = useState(0)
+  const [sid, setSid] = useState(newSessionId)
+  const [ended, setEnded] = useState(false)
 
   const start = useCallback((x: MistakePuzzle | undefined) => {
     setHint(false)
@@ -95,7 +105,14 @@ export default function MistakeTrainer({
     if (!p) return
     const grade = correct ? gradeFromResult({ correct, hinted: hint, ms: Date.now() - started }) : Rating.Again
     await gradeCard('mistake', `mistake:${p.id}`, p.id, grade)
-    award('mistake', gaveUp ? 0 : correct ? XP.mistakeSolved : failXp(XP.mistakeFailed, Date.now() - started), `${p.id}:${correct ? 'ok' : 'ko'}`)
+    const amount = gaveUp ? 0 : correct ? XP.mistakeSolved : failXp(XP.mistakeFailed, Date.now() - started)
+    award('mistake', amount, `${p.id}:${correct ? 'ok' : 'ko'}`)
+    const first = correct && !hint
+    const c = nextCombo(combo, first)
+    setCombo(c)
+    setResults((r) => [...r, first])
+    setXp((x) => x + amount)
+    juice(correct ? (c >= 2 ? 'combo' : 'correct') : 'wrong', { combo: c })
   }
 
   async function onMove(uci: string) {
@@ -128,7 +145,16 @@ export default function MistakeTrainer({
   function next() {
     const rest = queue.filter((x) => x.id !== p?.id)
     setQueue(rest)
+    if (!rest.length && results.length) return setEnded(true)
     start(rest[0])
+  }
+  function again() {
+    setResults([])
+    setCombo(0)
+    setXp(0)
+    setSid(newSessionId())
+    setEnded(false)
+    reload()
   }
   function giveUp() {
     setStatus('failed')
@@ -142,6 +168,14 @@ export default function MistakeTrainer({
     enter: (status === 'solved' || status === 'failed') && next,
   })
 
+  if (ended)
+    return (
+      <SessionEnd
+        result={{ kind: 'mistakes', total: results.length, firstTry: results.filter(Boolean).length, bestCombo: bestComboOf(results), xp, id: sid }}
+        primary={{ label: t('Volver a Partidas'), onClick: onGames }}
+        actions={[{ label: t('Buscar más'), onClick: again }]}
+      />
+    )
   if (status === 'missing')
     return (
       <Notice title={t('Esta partida ya no está en este dispositivo')} icon="games" actions={[{ label: t('Ir a Partidas'), onClick: onGames, primary: true }]}>
@@ -196,7 +230,10 @@ export default function MistakeTrainer({
           {msg && <p className={`mt-2 ${status === 'solved' ? 'text-green-400' : status === 'failed' ? 'text-red-300' : 'text-gray-300'}`}>{msg}</p>}
           {done && solution && <p className="mt-1 font-mono text-sm text-green-300">{t('Mejor línea:')} {solution}</p>}
         </div>
-        <p className="text-sm text-gray-400">{t('{n} en esta sesión', { n: queue.length })}</p>
+        <p className="flex items-center gap-3 text-sm text-gray-400">
+          {t('{n} en esta sesión', { n: queue.length })}
+          <ComboBadge combo={combo} />
+        </p>
         <div className="flex flex-wrap gap-2">
           {status === 'play' && (
             <>

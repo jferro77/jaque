@@ -50,4 +50,13 @@ export default {
   "1 repaso y vuelve a brillar. ¡Al rescate!": "1 review and it shines again. To the rescue!",
   "{n} repasos y vuelven a brillar. ¡Al rescate!": "{n} reviews and they shine again. To the rescue!",
   "Un repaso corto y no se te escapa nada.": "A short review and nothing slips away.",
+  "Más puzzles": "More puzzles",
+  "Vuelve mañana para el siguiente.": "Come back tomorrow for the next one.",
+  "{n} puzzles · récord {best}": "{n} puzzles · record {best}",
+  "¡Puzzle del día resuelto!": "Daily puzzle solved!",
+  "Hoy no salió. ¡Mañana, otro!": "Not today. Another one tomorrow!",
+  "¡Reto terminado!": "Challenge over!",
+  "¡Errores repasados!": "Mistakes reviewed!",
+  "Volver a Partidas": "Back to Games",
+  "Buscar más": "Look for more",
 }

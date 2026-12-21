@@ -100,7 +100,7 @@ export function syncMissions(g?: GamiData): Promise<MissionsView & { claimedNow:
 /** Lo que muestra la pantalla de fin. */
 export interface SessionOutcome {
   result: SessionResult
-  stars: 1 | 2 | 3
+  stars: 0 | 1 | 2 | 3
   accuracy: number
   /** XP extra por el mejor combo (ya dado). */
   comboXp: number
@@ -129,7 +129,8 @@ export async function finishSession(result: SessionResult): Promise<SessionOutco
   // Los premios de los últimos ejercicios (p. ej. el XP de la lección, que se da en el mismo render) van primero.
   await new Promise((r) => setTimeout(r, 0))
   await settled()
-  const stars = sessionStars(result)
+  // Sin ejercicios no hay estrellas (salvo una lección solo de teoría): terminar un reto vacío no cumple misiones.
+  const stars = result.total === 0 && result.kind !== 'lesson' ? 0 : sessionStars(result)
   const day = dayKey()
   const marks = addSessionMarks(await getSetting<DayMarks | null>(MARKS_KEY, null), day, { bestCombo: result.bestCombo, stars })
   await setSetting(MARKS_KEY, marks)

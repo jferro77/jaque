@@ -7,6 +7,8 @@ import PuzzleSolver from '../puzzles/PuzzleSolver'
 import WhyWrong, { type WrongMove } from '../engine/WhyWrong'
 import { loadBand, loadPuzzleIndex, PUZZLES_LOAD_ERROR } from '../puzzles/data'
 import { award, useGamiState } from './store'
+import SessionEnd from './SessionEnd'
+import { newSessionId, type SessionResult } from '../../lib/session'
 import Notice from '../../ui/Notice'
 import Icon from '../../ui/Icon'
 import KingChip from '../../ui/KingChip'
@@ -14,12 +16,14 @@ import { CoachSays, HeroCard } from '../../ui/kit'
 import { locale, t } from '../../i18n'
 
 /** Puzzle del día: el mismo para todos los de tu franja de nivel; un intento cuenta para la XP. */
-export default function DailyPuzzle() {
+export default function DailyPuzzle({ onMore }: { onMore?: () => void } = {}) {
   const { data: g, error: gamiError, retry: retryGami } = useGamiState()
   const [puzzle, setPuzzle] = useState<Puzzle | null>(null)
   const [error, setError] = useState('')
   const [result, setResult] = useState<boolean | null>(null)
   const [replay, setReplay] = useState(0)
+  /** Diversión F8: el intento de hoy acaba en la pantalla de fin común. */
+  const [session, setSession] = useState<SessionResult | null>(null)
   const [attempt, setAttempt] = useState(0)
   /** Jugada fallada (A-03): se explica por qué no funciona. */
   const [wrong, setWrong] = useState<WrongMove | null>(null)
@@ -61,8 +65,27 @@ export default function DailyPuzzle() {
     setWrong(ok ? null : (wrong ?? null))
     if (done) return
     setResult(ok)
-    await award('daily', ok ? XP.daily : 5, g!.today)
+    const xp = ok ? XP.daily : 5
+    await award('daily', xp, g!.today)
+    setSession({ kind: 'daily', total: 1, firstTry: ok ? 1 : 0, bestCombo: ok ? 1 : 0, xp, id: newSessionId() })
   }
+
+  if (session && puzzle && replay === 0)
+    return (
+      <SessionEnd
+        result={session}
+        primary={{ label: onMore ? t('Más puzzles') : t('Repetir (sin XP)'), onClick: () => (onMore ? onMore() : setReplay((r) => r + 1)) }}
+        actions={onMore ? [{ label: t('Repetir (sin XP)'), onClick: () => setReplay((r) => r + 1) }] : []}
+      >
+        <div className="space-y-2 text-left">
+          {wrong && <WhyWrong move={wrong} />}
+          <p className="text-sm">
+            {t('Solución:')} <span className="font-mono font-bold">{solutionText(puzzle)}</span>
+          </p>
+          <p className="text-sm font-semibold text-gray-400">{t('Vuelve mañana para el siguiente.')}</p>
+        </div>
+      </SessionEnd>
+    )
 
   return (
     <div className="grid gap-4 md:grid-cols-[minmax(0,560px)_1fr]">

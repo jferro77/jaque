@@ -15,6 +15,12 @@
   filter: drop-shadow(0 0 calc(var(--ri-s, 32px) * 0.09) color-mix(in srgb, var(--ri-c, #c6f432) 60%, transparent));
 }
 
+/* Arcade claro (data-mode=light): el halo ancho se emborrona sobre lavanda; halo corto y sombra nítida. */
+[data-mode='light'] .rich-icon.is-arcade:not(.is-muted) {
+  filter: drop-shadow(0 0 calc(var(--ri-s, 32px) * 0.04) color-mix(in srgb, var(--ri-c, #6d3df5) 45%, transparent))
+    drop-shadow(0 max(1px, calc(var(--ri-s, 32px) * 0.04)) 0 color-mix(in srgb, var(--ri-c, #6d3df5) 30%, #2a1a6b 40%));
+}
+
 /* Cuaderno: contorno de tinta (cuatro sombras de 1 px) y sombra desplazada de pegatina. */
 .rich-icon.is-cuaderno {
   --ink: var(--c-line, #3b2a1f);

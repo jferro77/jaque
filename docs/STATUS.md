@@ -2238,6 +2238,10 @@ Pendiente / ideas siguientes:
 - Revisado en el navegador a 375 px (Inicio, Lecciones, fin de sesión, Progreso, Vitrina, Logros, `?v=kit`) en los
   dos temas. 580 tests, lint sin avisos y build OK.
 - Peso: los SVG de Fluent suman ~400 KB sin comprimir y van al precache del PWA (para verse sin conexión).
-- Pendiente: probar con el modo claro/oscuro cuando se fusione; si `--c-line` es claro en Cuaderno oscuro, revisar el
-  contorno de los iconos. Las imágenes `docs/iconos/{elegido,propuestas,variantes-fondo}.png` (icono de la app) no son
+- Modo claro/oscuro (main eb33225): probado con main fusionado en una copia temporal (no en esta rama) en las 4
+  combinaciones. Los iconos toman la tinta de `--c-line`/`--c-shade` (tiza en Cuaderno oscuro); Arcade claro usa halo
+  corto y sombra nítida (`art.css`); el entrenador acepta `mode` y usa los colores de main (`<html data-mode>`). Al
+  fusionar, `src/ui/Coach.tsx` y `docs/STATUS.md` chocan: quedarse con el Coach de esta rama (ya lleva `mode`) y
+  conservar las dos secciones de STATUS. Con eso compila y pasan 587 tests.
+- Pendiente: Las imágenes `docs/iconos/{elegido,propuestas,variantes-fondo}.png` (icono de la app) no son
   de esta rama y no se han tocado.

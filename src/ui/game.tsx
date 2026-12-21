@@ -254,7 +254,7 @@ export function LevelBadge({ level, glyph, color, frame = 'none', size = 64 }: {
     >
       <span className="g-level-ring" aria-hidden="true" />
       <span className="g-level-face" aria-hidden="true">
-        <span className="g-level-glyph">{TIER_PIECE[glyph] ? <RichIcon name={TIER_PIECE[glyph]} color={color} size={Math.round(size * 0.46)} /> : glyph}</span>
+        <span className="g-level-glyph">{TIER_PIECE[glyph] ? <RichIcon name={TIER_PIECE[glyph]} color={`color-mix(in oklab, ${color} 65%, var(--color-gray-100))`} muted={false} size={Math.round(size * 0.46)} /> : glyph}</span>
       </span>
       <span className="g-level-num figure" aria-hidden="true">
         {level}

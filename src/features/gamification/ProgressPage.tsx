@@ -1,4 +1,5 @@
 import Icon from '../../ui/Icon'
+import { ScreenTitle } from '../../ui/game'
 import { useEffect, useState } from 'react'
 import { ACHIEVEMENTS } from '../../lib/achievements'
 import Flame from '../../ui/Flame'
@@ -44,7 +45,7 @@ export default function ProgressPage({ onAchievements, onCollection, onAccount, 
 
   return (
     <div className="space-y-6">
-      <h1 className="page-title">{t('Tu progreso')}</h1>
+      <ScreenTitle icon="trophy" color="var(--color-gold)" title={t('Tu progreso')} />
       <PlayerCard onCollection={onCollection} onAchievements={onAchievements} />
       {/* Diversión F7 · Competición: contra tu semana pasada y con tus amigos (personas reales). */}
       <section className="grid gap-4 md:grid-cols-2">

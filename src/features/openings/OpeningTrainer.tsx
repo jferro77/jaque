@@ -1,4 +1,5 @@
 import Icon from '../../ui/Icon'
+import { ScreenTitle } from '../../ui/game'
 import Coach from '../../ui/Coach'
 import type { CoachMood } from '../../ui/coachPrefs'
 import Notice from '../../ui/Notice'
@@ -157,10 +158,7 @@ export default function OpeningTrainer({ onChooseRepertoire, onLesson, onDefend 
   const toLearn = groupLines(lines).flatMap(([, g]) => g).filter((l) => !l.learned)
   return (
     <div className="space-y-5">
-      <div className="flex items-center gap-3">
-        <GlyphTile icon="lessons" color={OPENINGS} size={48} />
-        <h1 className="page-title">{t('Aperturas')}</h1>
-      </div>
+      <ScreenTitle icon="book" color={OPENINGS} title={t('Aperturas')} />
       {lines.length > 0 && (
         <HeroCard color={OPENINGS} icon="lessons" className="animate-rise">
           <div className="flex flex-wrap items-center gap-4">

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { ScreenTitle } from '../../ui/game'
 import { Chess } from 'chess.js'
 import { BOTS, botFor, humanBot, maiaRating, ownGame, type BotProfile } from '../../lib/bot'
 import type { MaiaWeights } from '../../lib/maia/weights'
@@ -160,10 +161,7 @@ function Setup({ setup, userLevel, onChange, onStart }: { setup: Setup; userLeve
   const toggle = (k: keyof Aids) => onChange({ ...setup, aids: { ...setup.aids, [k]: !setup.aids[k] } })
   return (
     <div className="mx-auto max-w-3xl space-y-5">
-      <div className="flex items-center gap-3">
-        <GlyphTile icon="play" color="var(--color-brand)" size={48} />
-        <h1 className="page-title">{t('Jugar')}</h1>
-      </div>
+      <ScreenTitle icon="knight" color="var(--color-gold)" title={t('Jugar')} />
 
       <CoachSays mood="anima">
         <p>{t('Juega una partida entera. Al acabar, la analizamos juntos.')}</p>

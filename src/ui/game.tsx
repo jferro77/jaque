@@ -318,3 +318,19 @@ export function CollectTile({
     </button>
   )
 }
+
+/**
+ * Diversión F8 · Cabecera de pantalla: dibujo del área en su losa (B hexágono con brillo, C pegatina de tinta),
+ * título y, a la derecha, una cifra o acción opcional. Para Aperturas, Partidas, Progreso, Cuenta, Jugar…
+ */
+export function ScreenTitle({ icon, color, title, children }: { icon: RichIconName; color: string; title: string; children?: ReactNode }) {
+  return (
+    <div className="g-screen-title" style={{ ['--c' as string]: color }}>
+      <span className="g-screen-icon" aria-hidden="true">
+        <RichIcon name={icon} color={color} size={30} />
+      </span>
+      <h1 className="page-title min-w-0">{title}</h1>
+      {children && <div className="ml-auto flex shrink-0 items-center gap-2">{children}</div>}
+    </div>
+  )
+}

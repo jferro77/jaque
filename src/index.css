@@ -2159,3 +2159,57 @@ cg-board square.current-premove {
     transform: none;
   }
 }
+
+/* ---------- Cabecera de pantalla, tarjeta héroe y pestañas (F8) ---------- */
+.g-screen-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.g-screen-icon {
+  display: grid;
+  place-items: center;
+  width: 3.1rem;
+  height: 3.1rem;
+  flex-shrink: 0;
+  background: color-mix(in srgb, var(--c) 16%, transparent);
+}
+[data-theme='arcade'] .g-screen-icon {
+  clip-path: polygon(25% 3%, 75% 3%, 100% 50%, 75% 97%, 25% 97%, 0 50%);
+  background: linear-gradient(160deg, color-mix(in srgb, var(--c) 30%, #16132b), #0d0b1a);
+  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--c) 45%, transparent));
+}
+[data-theme='arcade'] .g-screen-title .page-title {
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+[data-theme='cuaderno'] .g-screen-icon {
+  border-radius: 50%;
+  border: 2.5px solid #3b2a1f;
+  box-shadow: 3px 3px 0 #3b2a1f;
+  background: color-mix(in srgb, var(--c) 18%, #fffaf0);
+  transform: rotate(-4deg);
+}
+[data-theme='arcade'] .g-herocard {
+  background-color: #0d0b1a;
+  border: 1px solid color-mix(in srgb, var(--c) 45%, #2a2645);
+  box-shadow: 0 0 30px -12px color-mix(in srgb, var(--c) 70%, transparent);
+  border-radius: 4px;
+  clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+}
+[data-theme='cuaderno'] .g-herocard {
+  border: 2.5px solid #3b2a1f;
+  box-shadow: 5px 5px 0 #3b2a1f;
+  border-radius: 22px;
+}
+[data-theme='arcade'] .g-tab {
+  border-radius: 4px;
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-family: 'Chakra Petch', var(--font-sans);
+}
+[data-theme='cuaderno'] .g-tab.is-on {
+  outline: 2.5px solid #3b2a1f;
+  box-shadow: 3px 3px 0 #3b2a1f !important;
+}

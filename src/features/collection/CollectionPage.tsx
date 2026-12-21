@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { ScreenTitle } from '../../ui/game'
 import { t } from '../../i18n'
 import { itemProgress, itemsOf, KINDS, owns, ITEMS, type Item, type ItemKind } from '../../lib/collection'
 import { CollectTile, GlowBar, LevelBadge } from '../../ui/game'
@@ -42,7 +43,7 @@ export default function CollectionPage() {
   }
   return (
     <div className="space-y-6">
-      <h1 className="page-title">{t('Vitrina')}</h1>
+      <ScreenTitle icon="gift" color="var(--color-gold)" title={t('Vitrina')} />
       <section className="card flex items-center gap-5" data-testid="collection-hero">
         <LevelBadge level={level.level} glyph={level.tier.glyph} color={level.tier.color} frame={worn.frame} size={96} />
         <div className="min-w-0 flex-1 space-y-2">

@@ -1,4 +1,5 @@
 import { Fragment, useEffect, useState } from 'react'
+import { ScreenTitle } from '../../ui/game'
 import { Chess } from 'chess.js'
 import Board from '../board/Board'
 import EvalPanel from './EvalPanel'
@@ -10,7 +11,6 @@ import type { Score } from '../../lib/review'
 import EvalBar from '../../ui/EvalBar'
 import { t } from '../../i18n'
 import { useHotkeys } from '../../ui/hotkeys'
-import { GlyphTile } from '../../ui/kit'
 import { addMove, branchesAt, continuation, fromLine, newTree, pathTo, type VariationTree } from '../../lib/variationTree'
 import ShareMenu from '../../ui/ShareMenu'
 import { pgnDate, toPgn } from '../../lib/share'
@@ -117,10 +117,7 @@ export default function AnalysisPage({ onPlay }: { onPlay?: (fen: string, color:
 
   return (
     <div className="space-y-3">
-      <div className="flex items-center gap-3">
-        <GlyphTile icon="analysis" color="var(--color-analysis)" size={48} />
-        <h1 className="page-title">{t('Análisis')}</h1>
-      </div>
+      <ScreenTitle icon="target" color="var(--color-analysis)" title={t('Análisis')} />
       <div className="grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-[auto_minmax(0,1fr)] md:items-start">
         <div className="space-y-2 md:w-[clamp(300px,calc(100dvh-245px),min(560px,55vw))]">
           <Board

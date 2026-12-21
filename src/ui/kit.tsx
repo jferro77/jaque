@@ -40,7 +40,7 @@ export function IconTabs<T extends string>({
             key={it.id}
             role="tab"
             aria-selected={on}
-            className={`flex min-h-11 shrink-0 items-center gap-1.5 rounded-full py-1.5 pl-1.5 pr-3.5 text-[14px] font-extrabold sm:gap-2 sm:pl-2 sm:pr-4 sm:text-[15px] transition-[background-color,transform] active:scale-[0.97] ${on ? 'text-gray-900' : 'text-gray-200 hover:brightness-110'}`}
+            className={`g-tab ${on ? 'is-on' : ''} flex min-h-11 shrink-0 items-center gap-1.5 rounded-full py-1.5 pl-1.5 pr-3.5 text-[14px] font-extrabold sm:gap-2 sm:pl-2 sm:pr-4 sm:text-[15px] transition-[background-color,transform] active:scale-[0.97] ${on ? 'text-gray-900' : 'text-gray-200 hover:brightness-110'}`}
             style={on ? { background: color, boxShadow: `0 3px 0 ${soft(color, 55)}` } : { background: soft(color, 10), boxShadow: `inset 0 0 0 1.5px ${soft(color, 28)}` }}
             onClick={() => onPick(it.id)}
           >
@@ -103,8 +103,8 @@ export function CoachSays({
 export function HeroCard({ color, icon, children, className = '' }: { color: string; icon: IconName; children: ReactNode; className?: string }) {
   return (
     <div
-      className={`relative overflow-hidden rounded-[var(--radius-lg)] bg-brand-field p-5 text-white shadow-[var(--shadow-card)] ${className}`}
-      style={{ backgroundImage: heroGlow(color) }}
+      className={`g-herocard relative overflow-hidden rounded-[var(--radius-lg)] bg-brand-field p-5 text-white shadow-[var(--shadow-card)] ${className}`}
+      style={{ backgroundImage: heroGlow(color), ['--c' as string]: color }}
     >
       <span className="pointer-events-none absolute -bottom-6 -right-4 opacity-25" style={{ color }} aria-hidden="true">
         <Icon name={icon} size={130} />

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { ScreenTitle } from '../../ui/game'
 import { Chess } from 'chess.js'
 import { uciLineToSan } from '../../lib/chess'
 import { db, setSetting, type ImportedGame } from '../../lib/db'
@@ -37,7 +38,7 @@ import Icon from '../../ui/Icon'
 
 import type { ReviewTab } from '../../lib/route'
 import { t } from '../../i18n'
-import { GlyphTile, IconTabs, type TabItem } from '../../ui/kit'
+import { IconTabs, type TabItem } from '../../ui/kit'
 import { isNative } from '../../lib/native'
 const ANALYSIS = 'var(--color-analysis)'
 export type { ReviewTab }
@@ -112,10 +113,7 @@ export default function ReviewPage({
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
-        <div className="flex items-center gap-3">
-          <GlyphTile icon="games" color={ANALYSIS} size={48} />
-          <h1 className="page-title">{t('Partidas')}</h1>
-        </div>
+        <ScreenTitle icon="target" color={ANALYSIS} title={t('Partidas')} />
         <div className="flex w-full gap-2 sm:w-auto">
           {games.length > 0 && (
             <button

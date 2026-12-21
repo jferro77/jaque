@@ -112,9 +112,10 @@ export default function DailyPlan({ nav, onLevelChange }: { nav: PlanNav; onLeve
             <span
               className={`figure rounded-full px-2.5 py-0.5 text-sm tabular-nums ${complete ? 'bg-ok text-gray-900' : 'bg-brand-soft text-brand-strong'}`}
               data-testid="plan-count"
-              aria-label={t('{done} de {total} tareas hechas', { done: doneCount, total: totalCount })}
             >
-              {doneCount}/{totalCount}
+              {/* F9: un aria-label en un span sin rol no se lee; la cifra visual va oculta y la frase, solo para el lector. */}
+              <span aria-hidden="true">{doneCount}/{totalCount}</span>
+              <span className="sr-only">{`, ${t('{done} de {total} tareas hechas', { done: doneCount, total: totalCount })}`}</span>
             </span>
           </h2>
           <p className="mt-1 flex items-center gap-3 text-sm font-semibold text-gray-400">

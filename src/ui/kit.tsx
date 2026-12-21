@@ -1,4 +1,4 @@
-import { useRef, type ReactNode } from 'react'
+import { useRef, type CSSProperties, type ReactNode } from 'react'
 import SpeakButton from './SpeakButton'
 import Icon, { type IconName } from './Icon'
 import Coach from './Coach'
@@ -41,7 +41,7 @@ export function IconTabs<T extends string>({
             role="tab"
             aria-selected={on}
             className={`g-tab ${on ? 'is-on' : ''} flex min-h-11 shrink-0 items-center gap-1.5 rounded-full py-1.5 pl-1.5 pr-3.5 text-[14px] font-extrabold sm:gap-2 sm:pl-2 sm:pr-4 sm:text-[15px] transition-[background-color,transform] active:scale-[0.97] ${on ? 'text-gray-900' : 'text-gray-200 hover:brightness-110'}`}
-            style={on ? { background: color, boxShadow: `0 3px 0 ${soft(color, 55)}` } : { background: soft(color, 10), boxShadow: `inset 0 0 0 1.5px ${soft(color, 28)}` }}
+            style={on ? ({ '--c': color, background: 'var(--g-tab-on)', boxShadow: `0 3px 0 ${soft(color, 55)}` } as CSSProperties) : { background: soft(color, 10), boxShadow: `inset 0 0 0 1.5px ${soft(color, 28)}` }}
             onClick={() => onPick(it.id)}
           >
             <span

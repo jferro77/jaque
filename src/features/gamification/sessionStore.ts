@@ -132,7 +132,7 @@ export async function finishSession(result: SessionResult): Promise<SessionOutco
   // Sin ejercicios no hay estrellas (salvo una lección solo de teoría): terminar un reto vacío no cumple misiones.
   const stars = result.total === 0 && result.kind !== 'lesson' ? 0 : sessionStars(result)
   const day = dayKey()
-  const marks = addSessionMarks(await getSetting<DayMarks | null>(MARKS_KEY, null), day, { bestCombo: result.bestCombo, stars })
+  const marks = addSessionMarks(await getSetting<DayMarks | null>(MARKS_KEY, null), day, { bestCombo: result.bestCombo, stars, total: result.total, id: result.id })
   await setSetting(MARKS_KEY, marks)
   const comboXp = comboBonus(result.bestCombo)
   let g = await loadGami()

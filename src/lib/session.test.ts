@@ -13,7 +13,7 @@ import {
   type ChestInput,
 } from './session'
 import { computeStreak, MAX_FREEZES } from './streak'
-import { addSessionMarks, dailyProgress, mergeMarks, missionRef, MISSION_XP, MISSIONS_ALL_XP, pendingRewards, pickDailyMissions, emptyMarks, type MissionContext } from './missions'
+import { addSessionMarks, countsAsPerfect, PERFECT_MIN_EXERCISES, dailyProgress, mergeMarks, missionRef, MISSION_XP, MISSIONS_ALL_XP, pendingRewards, pickDailyMissions, emptyMarks, type MissionContext } from './missions'
 import { addDays, XP } from './xp'
 import { mergeSetting } from './syncSpecs'
 
@@ -115,7 +115,7 @@ describe('misiones diarias', () => {
       { source: 'daily', amount: XP.daily },
       { source: 'mission', amount: MISSION_XP, ref: missionRef(day, 'puzzles') },
     ]
-    const marks = addSessionMarks(addSessionMarks(null, day, { bestCombo: 3, stars: 3 }), day, { bestCombo: 6, stars: 2 })
+    const marks = addSessionMarks(addSessionMarks(null, day, { bestCombo: 3, stars: 3, total: 5 }), day, { bestCombo: 6, stars: 2, total: 5 })
     expect(marks).toEqual({ day, bestCombo: 6, perfect: 1 })
     const ms = dailyProgress(day, defs, { events, marks, xpToday: 50 + MISSION_XP, goal: 60 })
     expect(ms.map((m) => [m.done, m.complete, m.claimed])).toEqual([
@@ -130,9 +130,22 @@ describe('misiones diarias', () => {
     expect(MISSIONS_ALL_XP).toBeGreaterThan(0)
   })
   it('marcas de otro día empiezan de cero; al sincronizar se queda el máximo', () => {
-    expect(addSessionMarks({ day: '2026-12-19', bestCombo: 9, perfect: 3 }, '2026-12-20', { bestCombo: 2, stars: 1 })).toEqual({ day: '2026-12-20', bestCombo: 2, perfect: 0 })
+    expect(addSessionMarks({ day: '2026-12-19', bestCombo: 9, perfect: 3 }, '2026-12-20', { bestCombo: 2, stars: 1, total: 4 })).toEqual({ day: '2026-12-20', bestCombo: 2, perfect: 0 })
     expect(mergeMarks({ day: '2026-12-20', bestCombo: 2, perfect: 1 }, { day: '2026-12-20', bestCombo: 5, perfect: 0 })).toEqual({ day: '2026-12-20', bestCombo: 5, perfect: 1 })
     expect(mergeMarks(emptyMarks('2026-12-19'), emptyMarks('2026-12-20')).day).toBe('2026-12-20')
+  })
+  it('F9: la misión de 3 estrellas pide al menos 3 ejercicios y cada sesión cuenta una vez', () => {
+    const day = '2026-12-21'
+    // Una sesión de un solo ejercicio (puzzle del día) o de dos no cuenta.
+    expect(addSessionMarks(null, day, { bestCombo: 1, stars: 3, total: 1, id: 'a' }).perfect).toBe(0)
+    expect(addSessionMarks(null, day, { bestCombo: 2, stars: 3, total: 2, id: 'b' }).perfect).toBe(0)
+    const m = addSessionMarks(null, day, { bestCombo: 3, stars: 3, total: PERFECT_MIN_EXERCISES, id: 'c' })
+    expect(m.perfect).toBe(1)
+    // La misma sesión otra vez (la pantalla de fin se vuelve a montar) no suma.
+    expect(addSessionMarks(m, day, { bestCombo: 3, stars: 3, total: 3, id: 'c' })).toBe(m)
+    expect(countsAsPerfect({ stars: 2, total: 10 })).toBe(false)
+    // Al sincronizar se unen los ids.
+    expect(mergeMarks({ ...m, sessions: ['c'] }, { day, bestCombo: 0, perfect: 0, sessions: ['d'] }).sessions).toEqual(['c', 'd'])
   })
 })
 

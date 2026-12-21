@@ -77,22 +77,43 @@ export interface DayMarks {
   day: string
   /** Mejor combo del día. */
   bestCombo: number
-  /** Sesiones terminadas con 3 estrellas. */
+  /** Sesiones terminadas con 3 estrellas (y al menos `PERFECT_MIN_EXERCISES` ejercicios). */
   perfect: number
+  /** Diversión F9: ids de las sesiones ya sumadas hoy (para no contar dos veces la misma). */
+  sessions?: string[]
 }
 
 export const emptyMarks = (day: string): DayMarks => ({ day, bestCombo: 0, perfect: 0 })
 
-/** Suma una sesión terminada a las marcas de hoy (si las guardadas son de otro día, empieza de cero). */
-export function addSessionMarks(m: DayMarks | null, day: string, s: { bestCombo: number; stars: number }): DayMarks {
+/**
+ * Ejercicios mínimos para que una sesión cuente como «sesión de 3 estrellas» (misión). Diversión F9: con uno solo
+ * (puzzle del día, una lección corta) la misión se cumplía sin esfuerzo.
+ */
+export const PERFECT_MIN_EXERCISES = 3
+
+/** ¿Cuenta esta sesión para la misión «sesión de 3 estrellas»? */
+export const countsAsPerfect = (s: { stars: number; total: number }) => s.stars >= 3 && s.total >= PERFECT_MIN_EXERCISES
+
+/**
+ * Suma una sesión terminada a las marcas de hoy (si las guardadas son de otro día, empieza de cero). Una sesión ya
+ * sumada (`id` en `sessions`, p. ej. si la pantalla de fin se vuelve a montar) no vuelve a contar.
+ */
+export function addSessionMarks(m: DayMarks | null, day: string, s: { bestCombo: number; stars: number; total: number; id?: string }): DayMarks {
   const base = m?.day === day ? m : emptyMarks(day)
-  return { day, bestCombo: Math.max(base.bestCombo, s.bestCombo), perfect: base.perfect + (s.stars >= 3 ? 1 : 0) }
+  if (s.id && base.sessions?.includes(s.id)) return base
+  return {
+    day,
+    bestCombo: Math.max(base.bestCombo, s.bestCombo),
+    perfect: base.perfect + (countsAsPerfect(s) ? 1 : 0),
+    ...(s.id ? { sessions: [...(base.sessions ?? []), s.id].slice(-50) } : base.sessions ? { sessions: base.sessions } : {}),
+  }
 }
 
 /** Une las marcas de dos dispositivos (sincronización): del mismo día, el máximo de cada una; si no, la más reciente. */
 export function mergeMarks(a: DayMarks, b: DayMarks): DayMarks {
   if (a.day !== b.day) return a.day > b.day ? a : b
-  return { day: a.day, bestCombo: Math.max(a.bestCombo, b.bestCombo), perfect: Math.max(a.perfect, b.perfect) }
+  const sessions = [...new Set([...(a.sessions ?? []), ...(b.sessions ?? [])])]
+  return { day: a.day, bestCombo: Math.max(a.bestCombo, b.bestCombo), perfect: Math.max(a.perfect, b.perfect), ...(sessions.length ? { sessions } : {}) }
 }
 
 export interface MissionActivity {

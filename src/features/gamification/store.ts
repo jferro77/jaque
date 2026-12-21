@@ -4,7 +4,7 @@ import { newlyUnlocked, seasonAchievement, type Achievement, type GamiStats } fr
 import { db, getProfile, getSetting, setSetting, type Profile } from '../../lib/db'
 import { bestScores, type RunMode, type RunRecord, type RunState } from '../../lib/rush'
 import { computeStreak, repairedDays, type StreakState } from '../../lib/streak'
-import { backfillEvents, dayKey, DEFAULT_GOAL, makeXpEvent, XP, xpSummary, type XpEvent, type XpSource, type XpSummary } from '../../lib/xp'
+import { backfillEvents, dayKey, DEFAULT_GOAL, makeXpEvent, paidToday, XP, xpSummary, type XpEvent, type XpSource, type XpSummary } from '../../lib/xp'
 import { SYNCED_EVENT } from '../account/syncStore'
 import { bonusFreezeDays } from '../../lib/session'
 import { levelFor, levelsGained, type LevelInfo } from '../../lib/playerLevel'
@@ -254,10 +254,12 @@ export function awardSeason(id: string): Promise<boolean> {
  * Da XP por una actividad, comprueba logros y avisa a la interfaz y a los recordatorios.
  * Una sola lectura por premio: el estado nuevo va en el aviso y los suscriptores no vuelven a leer.
  */
-export function award(source: XpSource, amount: number, ref?: string): Promise<XpAward> {
+export function award(source: XpSource, amount: number, ref?: string, opts?: { oncePerDay?: boolean }): Promise<XpAward> {
   return serial(async () => {
     const now = new Date()
     const raw = await readRaw()
+    // Diversión F9: con `oncePerDay`, la misma fuente + ref solo da XP una vez al día.
+    if (opts?.oncePerDay && ref && paidToday(raw.events, dayKey(now), source, ref)) amount = 0
     const before = derive(raw, now)
     let events = raw.events
     if (amount > 0) {

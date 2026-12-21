@@ -13,7 +13,7 @@ Jaque tiene **dos temas** elegidos por el usuario y nada más (no hay claro/oscu
 |---|---|---|
 | Esquema | oscuro (`color-scheme: dark`) | claro (`color-scheme: light`) |
 | Fondo / tarjeta | `#07060f` con rejilla y brillo violeta / degradado `#16132b→#0d0b1a`, borde 1 px `#2a2645` | papel `#f5ead6` con motas / `#fffaf0`, contorno de tinta 2,5 px `#3b2a1f` y sombra desplazada `4px 4px 0` |
-| Marca | lima `#c6f432` (texto `#0b0a14`) | teja `#c4481e` (botón de juego `#e5643a`) |
+| Marca | lima `#c6f432` (texto `#0b0a14`) | teja `#b8411a` (botón de juego `#e5643a`) |
 | Letra | Chakra Petch (titulares, cifras, botones en MAYÚSCULAS) + Inter | Fraunces (titulares, cifras) + Nunito |
 | Forma | esquinas cortadas, hexágonos, radios pequeños | redondo, pegatina con costura |
 | Movimiento | seco y rápido `cubic-bezier(.2,.8,.2,1)`, destellos, parpadeo | elástico `cubic-bezier(.3,1.4,.5,1)`, sello, balanceo, confeti de papel |

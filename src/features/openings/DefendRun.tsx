@@ -96,7 +96,10 @@ export default function DefendRun({ onExit, onOpenings }: { onExit: () => void; 
       void gradeCard('opening', openingCardId(line.id, i), line.id, grade)
     }
     const xp = openingXp(userPlies.length - [...errs].filter((i) => userPlies.includes(i)).length)
-    award('opening', xp, line.id)
+    // Diversión F9: una línea ya premiada hoy no vuelve a dar XP (el contador se corrige al saberlo).
+    void award('opening', xp, line.id, { oncePerDay: true }).then((a) => {
+      if (a.amount < xp) setStats((s) => ({ ...s, xp: s.xp - xp + a.amount }))
+    })
     const combo = nextCombo(stats.combo, clean)
     setStats((s) => ({ firstTry: s.firstTry + (clean ? 1 : 0), combo, best: Math.max(s.best, combo), xp: s.xp + xp, rescues: s.rescues + (rescue ? 1 : 0) }))
     if (clean) juice(combo >= 2 ? 'combo' : 'correct', { combo })

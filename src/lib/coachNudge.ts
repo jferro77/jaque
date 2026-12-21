@@ -1,5 +1,6 @@
 import { t } from '../i18n/index.ts'
 import type { StreakState } from './streak.ts'
+import { TANDA_DEFAULT, TANDA_MAX } from './memory.ts'
 
 /*
  * Diversión F8 · Lo que dice el entrenador en Inicio: un solo aviso, el más urgente, con su gesto y (si toca) la
@@ -51,8 +52,19 @@ export function coachNudge(i: NudgeInput): Nudge {
       text: s.freezes > 0 ? t('¡Tu racha de {n} días está en peligro! Tienes congelador, pero mejor no gastarlo.', { n: s.current }) : t('¡Tu racha de {n} días está en peligro! Un puzzle y a salvo.', { n: s.current }),
       action: 'daily',
     }
+  // Diversión F9: con muchas pendientes (p. ej. 300 tras una pausa) la cifra abruma; se propone una sola tanda.
   if (i.rescue > 0)
-    return { kind: 'rescue', mood: 'pista', text: i.rescue === 1 ? t('Algo está a punto de olvidarse. ¡Al rescate!') : t('{n} cosas a punto de olvidarse. ¡Al rescate!', { n: i.rescue }), action: 'recall' }
+    return {
+      kind: 'rescue',
+      mood: 'pista',
+      text:
+        i.rescue === 1
+          ? t('Algo está a punto de olvidarse. ¡Al rescate!')
+          : i.rescue <= TANDA_MAX
+            ? t('{n} cosas a punto de olvidarse. ¡Al rescate!', { n: i.rescue })
+            : t('Hay cosas que se te escapan. Rescata {n} y listo por hoy.', { n: TANDA_DEFAULT }),
+      action: 'recall',
+    }
   if (i.chests > 0) return { kind: 'chest', mood: 'celebra', text: t('Tienes un cofre esperando en el mapa. ¡Ábrelo!'), action: 'lessons' }
   if (!s.activeToday && i.away >= 3 && s.longest > 0) return { kind: 'comeback', mood: 'celebra', text: t('¡Has vuelto! Empezamos suave: el puzzle del día.'), action: 'daily' }
   if (i.goalMet) return { kind: 'goal', mood: 'celebra', text: t('¡Objetivo cumplido! Eres una máquina. ¿Otro puzzle?') }

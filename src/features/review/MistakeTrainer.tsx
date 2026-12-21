@@ -106,7 +106,10 @@ export default function MistakeTrainer({
     const grade = correct ? gradeFromResult({ correct, hinted: hint, ms: Date.now() - started }) : Rating.Again
     await gradeCard('mistake', `mistake:${p.id}`, p.id, grade)
     const amount = gaveUp ? 0 : correct ? XP.mistakeSolved : failXp(XP.mistakeFailed, Date.now() - started)
-    award('mistake', amount, `${p.id}:${correct ? 'ok' : 'ko'}`)
+    // Diversión F9: el mismo error solo da XP una vez al día (acertado o fallado).
+    void award('mistake', amount, `${p.id}:${correct ? 'ok' : 'ko'}`, { oncePerDay: true }).then((a) => {
+      if (a.amount < amount) setXp((x) => x - amount + a.amount)
+    })
     const first = correct && !hint
     const c = nextCombo(combo, first)
     setCombo(c)

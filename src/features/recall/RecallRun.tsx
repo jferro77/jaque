@@ -187,15 +187,20 @@ export default function RecallRun({
     setCombo(c)
     setBest((b) => Math.max(b, c))
     if (first) juice(c >= 2 ? 'combo' : 'correct', { combo: c })
-    const amount = first ? XP.review : it.kind === 'puzzle' ? failXp(XP.puzzleFailed, ms) : XP.puzzleFailed
+    // Diversión F9: un fallo al azar (< 3 s) no da XP, y volver a fallar el mismo ejercicio hoy tampoco.
+    const amount = first ? XP.review : failXp(XP.puzzleFailed, ms)
     setXp((x) => x + amount)
+    const pay = (ref: string) =>
+      void award('review', amount, ref, { oncePerDay: !first }).then((a) => {
+        if (a.amount < amount) setXp((x) => x - amount + a.amount)
+      })
     if (it.kind === 'lesson') {
       const id = lessonCardId(it.lesson.id, it.step)
       void gradeCard('lesson', id, it.lesson.id, first ? Rating.Good : Rating.Again)
-      award('review', amount, id)
+      pay(id)
     } else {
       void gradeCard('puzzle', it.card.id, it.puzzle.id, first ? gradeFromResult({ correct: true, ms }) : Rating.Again)
-      award('review', amount, it.puzzle.id)
+      pay(it.puzzle.id)
     }
   }
   const next = () => {

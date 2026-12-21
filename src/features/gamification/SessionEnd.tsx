@@ -53,6 +53,10 @@ export default function SessionEnd({
   /** Una sola llamada a `finishSession` por sesión (en modo estricto el efecto se ejecuta dos veces). */
   const pending = useRef<{ id: string; p: Promise<SessionOutcome> } | null>(null)
   const root = useRef<HTMLDivElement>(null)
+  const title = useRef<HTMLHeadingElement>(null)
+  useEffect(() => {
+    title.current?.focus({ preventScroll: true })
+  }, [])
 
   useEffect(() => {
     if (pending.current?.id !== result.id) pending.current = { id: result.id, p: finishSession(result) }
@@ -88,7 +92,10 @@ export default function SessionEnd({
     <div ref={root} className="card animate-pop mx-auto max-w-md space-y-5 text-center" data-testid="session-end" data-kind={result.kind} data-stars={stars ?? ''}>
       <div className="flex items-center justify-center gap-3">
         <Coach mood={result.total > 0 && result.firstTry === 0 ? 'anima' : 'celebra'} size={56} />
-        <p className="font-display text-2xl font-extrabold leading-tight">{TITLES[result.kind](result)}</p>
+        {/* F9: título como encabezado y con el foco al aparecer, para que el lector de pantalla anuncie el final. */}
+        <h2 ref={title} tabIndex={-1} className="font-display text-2xl font-extrabold leading-tight outline-none">
+          {TITLES[result.kind](result)}
+        </h2>
       </div>
 
       <div className="relative mx-auto grid w-fit place-items-center pt-1">

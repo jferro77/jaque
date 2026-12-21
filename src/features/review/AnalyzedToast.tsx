@@ -62,10 +62,11 @@ export default function AnalyzedToast({ onOpen }: { onOpen: (gameId?: string) =>
   }, [])
 
   if (!done) return null
+  // F9: en el móvil va arriba, bajo la cabecera: abajo tapaba el botón principal («Siguiente») de puzzles y lecciones.
   return (
     <div
       role="status"
-      className="fixed inset-x-4 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] z-40 mx-auto flex max-w-md items-center gap-3 rounded-[16px] bg-gray-800 p-3 shadow-2xl ring-1 ring-gray-600 animate-rise lg:bottom-6 lg:left-auto lg:right-6 lg:mx-0"
+      className="fixed inset-x-4 top-[calc(4.25rem+env(safe-area-inset-top))] z-40 mx-auto flex max-w-md items-center gap-3 rounded-[16px] bg-gray-800 p-3 shadow-2xl ring-1 ring-gray-600 animate-rise lg:top-auto lg:bottom-6 lg:left-auto lg:right-6 lg:mx-0"
     >
       <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-brand-soft text-brand-strong">
         <Icon name="games" size={20} />

@@ -25,6 +25,8 @@ describe('avisos del entrenador', () => {
     expect(coachNudge(risk)).toMatchObject({ kind: 'risk', action: 'daily' })
     // Por la mañana la racha aún no apura: primero el rescate.
     expect(coachNudge({ ...risk, hour: 9 })).toMatchObject({ kind: 'rescue', action: 'recall' })
+    // F9: con muchas pendientes no se da la cifra (abruma); se propone una tanda.
+    expect(coachNudge({ ...risk, hour: 9, rescue: 336 }).text).not.toContain('336')
     expect(coachNudge({ ...base, chests: 1 }).kind).toBe('chest')
     expect(coachNudge({ ...base, away: 4, streak: { ...base.streak, longest: 3 } }).kind).toBe('comeback')
     expect(coachNudge({ ...base, goalMet: true }).kind).toBe('goal')

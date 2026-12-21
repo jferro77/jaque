@@ -1957,6 +1957,60 @@ Pendiente:
   tarjetas y pestañas.
 - Siguiente: Fase 9 (auditoría y pruebas en móvil).
 
+## Diversión y motivación — Fase 9: auditoría y pruebas en móvil ✅ (2026-12-21)
+Hecho:
+- **Recompensas que no se pueden explotar** (fallar rápido, repetir lo mismo):
+  - Misión «sesión de 3 estrellas» (pendiente de la F8): solo cuenta con **≥ 3 ejercicios** (`PERFECT_MIN_EXERCISES`,
+    `countsAsPerfect` en `lib/missions.ts`); el puzzle del día o una lección de un ejercicio ya no la cumplen. Cada
+    sesión suma una sola vez a las marcas del día (ids en `dayMarks.sessions`, unidos al sincronizar): si la pantalla de
+    fin se volvía a montar, contaba doble. Texto: «3 estrellas en 3+ ejercicios».
+  - `award(…, { oncePerDay: true })` (helper puro `paidToday` en `lib/xp.ts`): **la misma línea de apertura** (entrenador
+    y «Defiende») y **volver a fallar el mismo ejercicio** el mismo día (repaso de puzzles, tanda de repaso, errores de
+    partidas) ya no dan XP. Antes se podía repetir una línea en modo «Aprender» sin fin o fallar despacio el mismo
+    ejercicio una y otra vez. Los contadores de la pantalla de fin se corrigen con lo que de verdad se dio.
+  - En la tanda de repaso, un fallo al azar (< 3 s) en un ejercicio de lección tampoco da XP (antes solo en puzzles).
+  - Revisado y bien: lecciones (XP solo la primera vez), prácticas (una vez al día), cofre de sesión (3 estrellas,
+    ≥ 3 ejercicios, 3 al día), combo (solo aciertos a la primera), retos (por puzzles resueltos), misión de puzzles
+    (solo resueltos), jefe y cofres del mapa (una vez), recuperar racha (pide el objetivo).
+- **Aviso del entrenador sin culpa**: con más de 10 cosas a punto de olvidarse ya no dice la cifra («336 cosas…»,
+  visto en el móvil del usuario) sino «Hay cosas que se te escapan. Rescata 8 y listo por hoy.» (`coachNudge`).
+- **Accesibilidad**:
+  - Contraste (script en el navegador sobre 11 pantallas × 2 temas a 375 px): la marca de Cuaderno pasa de `#c4481e`
+    (4,1:1 sobre el papel del fondo) a **`#b8411a`** (4,7:1); la pestaña activa (`IconTabs`) en Cuaderno se oscurece con
+    tinta (`--g-tab-on`; «Curso» estaba en 3,8:1, ahora > 5:1). Lo demás que marcó el script eran falsos positivos
+    (fondos con degradado, coordenadas del tablero, miniaturas `aria-hidden` del selector de tema). Sin botones sin nombre.
+  - Lector de pantalla: el contador del plan («0/3») se leía «Tu plan de hoy0/3» (un `aria-label` en un `span` sin rol
+    no se lee); ahora «Tu plan de hoy, 0 de 3 tareas hechas». La pantalla de fin tiene el título como `h2` y recibe el
+    foco al aparecer, para que se anuncie.
+  - Movimiento reducido: regla global en `index.css`, `juice`/`confetti`/`flyXp`/`XpCounter` lo respetan (revisado).
+- **Móvil**: el aviso «Partida analizada» va arriba en el móvil (abajo tapaba «Siguiente» en Puzzles; visto en el móvil).
+- **Android real** (Xiaomi M2012K11AG, Android 13): APK debug compilado e instalado con `adb install -r` (datos del
+  usuario intactos). Arranque en frío 2,2–2,5 s. Fluidez (`dumpsys gfxinfo`): desplazar Inicio, 448 fotogramas,
+  7 % con tirones, p50 13 ms, p90 24 ms; resolver/ver solución de un puzzle (animaciones), p50 19 ms, p90 25 ms.
+  Inicio y Puzzles a 1080 px en Arcade y Cuaderno sin cortes.
+- **Rendimiento**: JS inicial ≈ 78 kB gzip (React 67 kB + armazón), CSS 40 kB gzip; el resto se carga por pantalla.
+  Precache 173 entradas (2,0 MiB).
+- 580 tests, lint sin avisos, build OK y e2e 45/45 (incluye «a 375 px ninguna vista se sale por los lados»).
+  Textos nuevos en `src/i18n/en/diversion9.ts`.
+
+Decisiones:
+- «Una vez al día» por actividad y no un tope global de XP: repetir para aprender sigue valiendo (estrellas, combo,
+  FSRS), solo deja de sumar XP.
+- Fallar despacio un ejercicio nuevo sigue dando 2 XP (fallar es parte de aprender y la solución se ve); repetirlo no.
+- Marca de Cuaderno algo más oscura en vez de tocar cada texto: arregla todos los `text-brand` sobre papel de una vez.
+
+Pendiente (lo tiene que hacer el usuario en el móvil; el APK nuevo ya está instalado):
+1. **Sonidos**: con el móvil sin silencio, resuelve un bloque de 5 puzzles: acierto, fallo (suave), combo que sube de
+   tono desde ×2, estrellas y XP al final, y abre un cofre si sale. Cambia a Cuaderno y repite (timbre distinto).
+2. **Vibración**: lo mismo con «Vibración» encendida en Cuenta; apágala y comprueba que deja de vibrar (y «Sonidos»).
+3. **Fluidez**: confeti y subida de nivel en gama media; si notas tirones, dilo (se puede reducir el confeti).
+4. **Movimiento reducido**: Ajustes de Android › Accesibilidad › «Quitar animaciones» → sin confeti ni saltos.
+5. **Lector de pantalla** (TalkBack): termina un bloque y comprueba que anuncia el título de la pantalla de fin.
+- Mientras se mide hubo un «Ver solución» en un puzzle de Entrenar en el móvil (cuenta como fallo en el rating).
+- Siguen de antes: avisos push del servidor con el texto antiguo (`send-reminders`), probar amigos con dos cuentas.
+- La barra de ventaja y los temas se miraron en el navegador; el confeti y la subida de nivel no se dispararon en el
+  móvil para no tocar los datos del usuario.
+
 ## Análisis de partidas — Fase 1: investigación ✅ (2026-12-20)
 Hecho:
 - `docs/investigacion-analisis.md`: cómo clasifican y presentan las jugadas Chess.com (Classification V2 por puntos

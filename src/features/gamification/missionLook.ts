@@ -1,4 +1,4 @@
-import type { DailyMission, DailyMissionKind } from '../../lib/missions'
+import { PERFECT_MIN_EXERCISES, type DailyMission, type DailyMissionKind } from '../../lib/missions'
 import type { RichIconName } from '../../ui/RichIcon'
 import { t } from '../../i18n'
 
@@ -25,7 +25,7 @@ export function dailyTitle(m: Pick<DailyMission, 'kind' | 'total'>): string {
     case 'combo':
       return t('Consigue un combo ×{n}', { n: m.total })
     case 'stars':
-      return t('Acaba una sesión con 3 estrellas')
+      return t('3 estrellas en {n}+ ejercicios', { n: PERFECT_MIN_EXERCISES })
     case 'review':
       return t('Repasa {n} ejercicios', { n: m.total })
     case 'openings':

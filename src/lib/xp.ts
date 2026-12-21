@@ -63,6 +63,13 @@ export const RANDOM_FAIL_MS = 3000
 /** XP de un fallo: `base` si se pensó al menos `RANDOM_FAIL_MS`; 0 si se respondió al azar (JQ-007). */
 export const failXp = (base: number, ms: number) => (ms >= RANDOM_FAIL_MS ? base : 0)
 
+/**
+ * Diversión F9: ¿ya dio XP hoy esta misma actividad (fuente + ref)? Lo usan los premios «una vez al día»: repetir la
+ * misma línea de apertura o volver a fallar el mismo ejercicio no suma más XP ese día (no se gana XP sin aprender).
+ */
+export const paidToday = (events: { day: string; source: string; ref?: string }[], day: string, source: string, ref: string) =>
+  events.some((e) => e.day === day && e.source === source && e.ref === ref)
+
 /** XP de un quiz: completa si se acierta a la primera, la mitad si hubo fallos. */
 export const quizXp = (firstTry: boolean) => (firstTry ? XP.quiz : XP.quiz / 2)
 

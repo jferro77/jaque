@@ -304,7 +304,8 @@ export default function PuzzleTrainer({
         ? gradeFromResult({ correct: true, hinted: usedHint.current, ms: Date.now() - startedAt.current })
         : Rating.Again
       await gradeCard('puzzle', `puzzle:${run.puzzle.id}`, run.puzzle.id, grade)
-      award('review', xp ?? (solved ? XP.review : failAmount), run.puzzle.id)
+      // Diversión F9: volver a fallar el mismo puzzle hoy no da XP.
+      award('review', xp ?? (solved ? XP.review : failAmount), run.puzzle.id, { oncePerDay: !solved })
     }
     refreshStats()
   }

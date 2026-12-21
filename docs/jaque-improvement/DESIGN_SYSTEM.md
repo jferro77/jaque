@@ -15,7 +15,7 @@ siguientes: skill `jaque-ui` (borrador en `docs/jaque-ui-skill.md`).
 - Cada token es `light-dark(Cuaderno, Arcade)`; `color-scheme` del tema decide. La variante `dark:` = Arcade.
 - Grises (fondo 900, tarjeta 800, superficie 700, texto 100, secundario 400): B `#07060f/#110f20/#2a2645/#f3f1ff/#8d88b5`;
   C `#f5ead6/#fffaf0/#ead8b8/#3b2a1f/#74604f`.
-- Marca: B lima `#c6f432` (texto `#0b0a14`); C teja `#c4481e` (4,7:1 sobre tarjeta; el botón de juego usa `#e5643a`
+- Marca: B lima `#c6f432` (texto `#0b0a14`); C teja `#b8411a` (≥ 4,5:1 también sobre el papel del fondo; F9: antes `#c4481e`, 4,1:1 sobre papel; el botón de juego usa `#e5643a`
   con texto grande). Error (`coral`) B `#ff3d9a` / C `#b8344f`; `ok` `#4fd58c` / `#2f7a4f`; `flame` `#ff8a3d` / `#c4481e`.
 - Pilares B (neón) / C (acuarela, ≥ 3:1 sobre papel): tácticas `#ff3d9a`/`#b23a6b`, finales `#22e0ff`/`#2f7fa3`,
   estrategia `#ffb31a`/`#b07806`, cálculo `#a77bff`/`#8a55a8`, medio juego `#c6f432`/`#5a7d1a`, análisis

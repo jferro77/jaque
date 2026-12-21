@@ -35,7 +35,7 @@
   --color-gray-950: light-dark(#ecdcc0, #040309);
 
   /* Marca: B lima eléctrica · C naranja teja (oscurecido para 4,5:1 sobre papel) */
-  --color-brand: light-dark(#c4481e, #c6f432);
+  --color-brand: light-dark(#b8411a, #c6f432);
   --color-brand-strong: light-dark(#9e3612, #dbff6e);
   --color-brand-soft: light-dark(#fbe1d3, #222b0c);
   --color-brand-field: light-dark(#3b2a1f, #150f2c);
@@ -2209,7 +2209,12 @@ cg-board square.current-premove {
   letter-spacing: 0.03em;
   font-family: 'Chakra Petch', var(--font-sans);
 }
+/* F9: fondo de la pestaña activa. En Cuaderno se oscurece con tinta para que el texto de papel llegue a 4,5:1. */
+.g-tab.is-on {
+  --g-tab-on: var(--c);
+}
 [data-theme='cuaderno'] .g-tab.is-on {
+  --g-tab-on: color-mix(in oklab, var(--c) 72%, #3b2a1f);
   outline: 2.5px solid #3b2a1f;
   box-shadow: 3px 3px 0 #3b2a1f !important;
 }

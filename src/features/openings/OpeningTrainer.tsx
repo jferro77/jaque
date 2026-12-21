@@ -478,7 +478,8 @@ function TrainSession({
       await gradeCard('opening', openingCardId(line.id, s.ply), line.id, grade)
     }
     const userMoves = steps.filter((x) => x.byUser).length
-    award('opening', openingXp(userMoves - errors.size), line.id)
+    // Diversión F9: repetir la misma línea el mismo día no vuelve a dar XP.
+    award('opening', openingXp(userMoves - errors.size), line.id, { oncePerDay: true })
   }
 
   function onMove(uci: string) {

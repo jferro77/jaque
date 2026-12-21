@@ -121,7 +121,7 @@ export default function SessionEnd({
             <span className="block font-display text-lg font-extrabold leading-tight">{t('¡Rescate! ×{n}', { n: result.rescues ?? 0 })}</span>
             <span className="text-xs font-semibold text-gray-400">{t('Lo salvaste justo antes de olvidarlo')}</span>
           </span>
-          <span className="figure text-lg text-gold">+{o.rescueXp} XP</span>
+          <span className="figure text-lg text-gold-ink">+{o.rescueXp} XP</span>
         </div>
       )}
 
@@ -205,7 +205,7 @@ function Stat({ icon, color, label, value, extra }: { icon: 'target' | 'bolt' | 
       <RichIcon name={icon} color={color} size={24} />
       <dd className="figure text-xl leading-none">{value}</dd>
       <dt className="text-xs font-semibold text-gray-400">{label}</dt>
-      {extra && <span className="figure animate-pop text-xs text-gold">{extra}</span>}
+      {extra && <span className="figure animate-pop text-xs text-gold-ink">{extra}</span>}
     </div>
   )
 }
@@ -254,7 +254,7 @@ export function DailyRing({ m, fresh = false, size = 52, onClick }: { m: DailyMi
         <RichIcon name={m.complete ? 'check' : look.icon} color={m.complete ? 'var(--color-ok)' : look.color} size={Math.round(size * 0.46)} />
       </span>
       <span className="text-xs font-bold leading-tight text-gray-300">{dailyTitle(m)}</span>
-      <span className={`figure text-xs tabular-nums ${fresh ? 'animate-pop text-gold' : 'text-gray-400'}`}>{fresh ? `+${MISSION_XP} XP` : dailyShort(m)}</span>
+      <span className={`figure text-xs tabular-nums ${fresh ? 'animate-pop text-gold-ink' : 'text-gray-400'}`}>{fresh ? `+${MISSION_XP} XP` : dailyShort(m)}</span>
     </>
   )
   const cls = 'flex flex-col items-center gap-1 rounded-[14px] px-1 py-1.5'

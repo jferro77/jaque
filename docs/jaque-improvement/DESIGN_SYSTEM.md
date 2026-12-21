@@ -7,16 +7,42 @@ siguientes: skill `jaque-ui` (borrador en `docs/jaque-ui-skill.md`).
 ## Temas
 - `src/ui/theme.ts`: `ThemeId = 'arcade' | 'cuaderno'` en `localStorage['jaque:theme']` y `<html data-theme>`.
   Cualquier valor antiguo (`light`, `dark`, «como el sistema») migra a `arcade` al arrancar, sin preguntar.
-  Ya no hay modo claro/oscuro aparte: Arcade es oscuro y Cuaderno claro.
+  **Modo claro/oscuro por tema** (2026-12-21): ajuste «Modo» Claro / Oscuro / Automático en `localStorage['jaque:mode']`
+  y `<html data-mode="light|dark">` (ya resuelto). Sin valor guardado, cada tema va en su modo de siempre (Arcade
+  oscuro, Cuaderno claro), así que a nadie le cambia nada. Migración (`migrateMode`): quien aún tuviera el `light` de
+  «Nocturno» guardado pasa a Arcade **claro** (lo que eligió entonces); `dark` y «como el sistema» no guardan modo.
+  «Automático» sigue a `prefers-color-scheme` en vivo. Lógica pura con tests en `src/ui/theme.test.ts`.
 - Selector con vista previa (`src/ui/ThemePicker.tsx`): en la bienvenida («Elige tu estilo») y en Ajustes › Apariencia.
-- Barra del navegador/Android: `#07060f` / `#f5ead6`. Manifiesto PWA: `#07060f`.
+  Debajo de los dos temas, el «Modo» (3 chips); cada vista previa enseña su tema en el modo que tendría, así que se ven
+  las 4 combinaciones (colores fijos en `LOOK[tema][modo]`).
+- Barra del navegador (`meta theme-color`, `THEME_BAR[tema][modo]` = fondo): Arcade `#07060f` / claro `#f3f1fb`;
+  Cuaderno `#f5ead6` / oscuro `#1d1813`. Android (borde a borde): `SystemBars.setStyle` de `@capacitor/core` pone los
+  iconos de la barra de estado claros u oscuros según el modo. Manifiesto PWA: `#07060f`.
 
 ## Tokens (`src/index.css`)
-- Cada token es `light-dark(Cuaderno, Arcade)`; `color-scheme` del tema decide. La variante `dark:` = Arcade.
+- Cada token es `light-dark(Cuaderno claro, Arcade oscuro)`; `color-scheme` lo decide el **modo** (`data-mode`), y las dos
+  combinaciones nuevas sustituyen los tokens en `:root[data-theme='arcade'][data-mode='light']` y
+  `:root[data-theme='cuaderno'][data-mode='dark']`. La variante `dark:` = modo oscuro. Los `light-dark()` sueltos (sombras de
+  `.btn`, rampas de `styles/ramps.css`) siguen al modo solos.
+- Superficies de las reglas por tema como variables que cambian con el modo: Arcade `--a-s1/--a-s2` (degradado de
+  tarjeta), `--a-edge`, `--a-track`, `--a-lime-ink`, `--a-gold-ink`, `--a-pink-ink`, `--a-mix`, `--a-ok-*`, `--a-ghost-*`,
+  `--a-glow`, `--a-grid`; Cuaderno `--c-line` (contorno), `--c-shade` (sombra desplazada), `--c-ink`, `--paper`, `--c-speck*`.
+- **Arcade claro**: fondo `#f3f1fb` con brillo lavanda y rejilla violeta, tarjeta blanca→`#f4f1ff`, borde `#ddd7f3`;
+  texto `#15122b`, secundario `#524c7d`; marca de texto `#4a7a00` (botón principal y de juego siguen lima con texto
+  oscuro); `coral #d0105a`, `ok #0e7638`, `flame #bc4300`; pilares en neón oscurecido (tácticas `#c8006c`, finales
+  `#0089b3`, estrategia `#c27800`, cálculo `#7a3df0`, medio juego `#437600`, análisis `#2563eb`, aperturas `#10904a`);
+  tablero `#bdb3f0`/`#7769cf`; entrenador en pantalla lavanda con el aro de neón.
+- **Cuaderno oscuro**: papel de estraza `#1d1813` (fondo) / `#2a231c` (tarjeta, papel de las pegatinas), contornos de
+  tiza `#e6d8bf`, sombra desplazada `#0b0806`; texto `#f3e8d3`, secundario `#bba98b`; marca `#f08a5d` con texto oscuro;
+  acuarelas luminosas (tácticas `#ec84ad`, finales `#74bcdb`, estrategia `#e3ad45`, cálculo `#bf93dc`, medio juego
+  `#a9c862`, análisis `#86ade8`, aperturas `#74d394`); tablero `#e8cf9f`/`#a47546`; entrenador en disco oscuro con tiza.
+- Contraste comprobado (texto ≥ 4,5:1 sobre fondo, tarjeta y superficie; glifos ≥ 3:1) en las 4 combinaciones, con un
+  script de tokens y una auditoría en el navegador a 375 px. De paso: `--color-gold-ink` (oro como texto: `text-gold-ink`)
+  y en Cuaderno claro `ok` `#2a7047` y `flame` `#b5401a` (antes 4,4:1 y 4,1:1).
 - Grises (fondo 900, tarjeta 800, superficie 700, texto 100, secundario 400): B `#07060f/#110f20/#2a2645/#f3f1ff/#8d88b5`;
   C `#f5ead6/#fffaf0/#ead8b8/#3b2a1f/#74604f`.
 - Marca: B lima `#c6f432` (texto `#0b0a14`); C teja `#b8411a` (≥ 4,5:1 también sobre el papel del fondo; F9: antes `#c4481e`, 4,1:1 sobre papel; el botón de juego usa `#e5643a`
-  con texto grande). Error (`coral`) B `#ff3d9a` / C `#b8344f`; `ok` `#4fd58c` / `#2f7a4f`; `flame` `#ff8a3d` / `#c4481e`.
+  con texto grande). Error (`coral`) B `#ff3d9a` / C `#b8344f`; `ok` `#4fd58c` / `#2a7047`; `flame` `#ff8a3d` / `#b5401a`.
 - Pilares B (neón) / C (acuarela, ≥ 3:1 sobre papel): tácticas `#ff3d9a`/`#b23a6b`, finales `#22e0ff`/`#2f7fa3`,
   estrategia `#ffb31a`/`#b07806`, cálculo `#a77bff`/`#8a55a8`, medio juego `#c6f432`/`#5a7d1a`, análisis
   `#60a5fa`/`#3d6fb5`, aperturas `#4ade80`/`#2f7a4f`. Extras: `gold`, `sky`, `ink`.

@@ -1,6 +1,6 @@
 import { useId } from 'react'
 import { useCoach, type CoachId, type CoachMood } from './coachPrefs'
-import { useTheme, type ThemeId } from './theme'
+import { useTheme, useThemeMode, type Mode, type ThemeId } from './theme'
 import { useEquipped } from './cosmetics'
 
 type Persona = {
@@ -252,6 +252,7 @@ export default function Coach({
   size = 48,
   who,
   frame,
+  mode,
   acc,
   className = '',
 }: {
@@ -260,6 +261,8 @@ export default function Coach({
   who?: CoachId
   /** Fuerza el marco de un tema (vista previa). */
   frame?: ThemeId
+  /** Fuerza el modo claro/oscuro del marco (vista previa); por defecto, el actual. */
+  mode?: Mode
   /** Atuendo (vista previa); por defecto, el equipado en la vitrina. */
   acc?: string
   className?: string
@@ -268,6 +271,10 @@ export default function Coach({
   const chosen = useCoach()
   const theme = useTheme()
   const paper = (frame ?? theme) === 'cuaderno'
+  const shown = useThemeMode().mode
+  /** Arcade claro: pantalla lavanda; Cuaderno oscuro: disco de papel oscuro con contorno de tiza. */
+  const dark = (mode ?? (frame ? (paper ? 'light' : 'dark') : shown)) === 'dark'
+  const chalk = paper && dark ? '#e6d8bf' : '#3b2a1f'
   const p = PERSONAS[who ?? chosen]
   const f = FACE[mood]
   const uid = useId()
@@ -305,15 +312,15 @@ export default function Coach({
           ) : (
             <>
               <stop offset="0" stopColor={p.bg} stopOpacity="0.55" />
-              <stop offset="0.55" stopColor="#1a1035" />
-              <stop offset="1" stopColor="#07060f" />
+              <stop offset="0.55" stopColor={dark ? "#1a1035" : "#e4ddff"} />
+              <stop offset="1" stopColor={dark ? "#07060f" : "#cdc3f6"} />
             </>
           )}
         </radialGradient>
         {!paper && (
           <>
             <pattern id={grid} width="8" height="8" patternUnits="userSpaceOnUse">
-              <path d="M8 0H0V8" fill="none" stroke="#ffffff" strokeOpacity="0.07" strokeWidth="0.6" />
+              <path d="M8 0H0V8" fill="none" stroke={dark ? "#ffffff" : "#5b3fd0"} strokeOpacity={dark ? 0.07 : 0.12} strokeWidth="0.6" />
             </pattern>
             <linearGradient id={neon} x1="0" y1="0" x2="1" y2="0">
               <stop offset="0" stopColor="#22e0ff" />
@@ -333,8 +340,8 @@ export default function Coach({
       </defs>
       {paper && (
         <>
-          <circle cx="50.5" cy="51" r="46.5" fill="#3b2a1f" />
-          <circle cx="48" cy="48" r="46" fill="#fffaf0" />
+          <circle cx="50.5" cy="51" r="46.5" fill={dark ? "#0b0806" : "#3b2a1f"} />
+          <circle cx="48" cy="48" r="46" fill={dark ? "#2a231c" : "#fffaf0"} />
         </>
       )}
       <circle cx="48" cy="48" r="44" fill={`url(#${bg})`} />
@@ -410,9 +417,9 @@ export default function Coach({
       </g>
       {paper ? (
         <g>
-          <circle cx="48" cy="48" r="44.5" stroke="#3b2a1f" strokeWidth="3" fill="none" />
+          <circle cx="48" cy="48" r="44.5" stroke={chalk} strokeWidth="3" fill="none" />
           <circle cx="48" cy="48" r="40.5" stroke="#fffaf0" strokeOpacity="0.5" strokeWidth="1.2" strokeDasharray="3 3" fill="none" />
-          <circle cx="83" cy="83" r="7" fill={ring} stroke="#3b2a1f" strokeWidth="2.2" />
+          <circle cx="83" cy="83" r="7" fill={ring} stroke={chalk} strokeWidth="2.2" />
           <circle cx="81" cy="81" r="1.8" fill="#fff" opacity="0.7" />
         </g>
       ) : (

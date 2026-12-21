@@ -2455,3 +2455,10 @@ El usuario quiere que la revisión salga «igualita que Chess.com». Con la cach
 - 18 pantallas recorridas en la copia: sin errores ni desbordes. Icono visto en los ajustes de Android; la pantalla de
   carga no se llegó a capturar. Copia desinstalada.
 - `app.jaque` actualizada con `adb install -r` (conserva los datos); no se ha abierto. Web sin desplegar.
+
+### Acceso para otras personas (2026-12-21)
+- **Google:** la pantalla de consentimiento (proyecto `jaque-517318`) pasó de «Prueba» a «En producción»; antes solo
+  podía entrar la cuenta del dueño. Página principal y privacidad rellenas; sin logotipo, porque subirlo obliga a
+  pasar la verificación de Google.
+- **Enlace por correo:** pendiente. Supabase no tiene SMTP propio (2 correos por hora, solo a miembros del proyecto).
+  Plan: una cuenta de Gmail para Jaque con contraseña de aplicación (Brevo y Resend piden dominio propio).

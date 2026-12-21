@@ -59,4 +59,10 @@ export default {
   "¡Errores repasados!": "Mistakes reviewed!",
   "Volver a Partidas": "Back to Games",
   "Buscar más": "Look for more",
+  "¡Jaque mate! Primera victoria": "Checkmate! First win",
+  "Tu primer reto: mate en 1": "Your first challenge: mate in 1",
+  "Así se aprende aquí: jugando. Elige quién te acompaña.": "This is how you learn here: by playing. Choose who comes along.",
+  "Juegan las blancas. ¿Encuentras el jaque mate?": "White to move. Can you find checkmate?",
+  "Casi. Pista: el rey negro no puede salir de detrás de sus peones.": "Close. Hint: the black king can't get out from behind its pawns.",
+  "Pista: sube la torre hasta la última fila.": "Hint: move the rook all the way up to the last rank.",
 }

@@ -11,6 +11,7 @@ import { GAMES_EVENT } from '../account/links'
 import { REVIEWS_EVENT } from '../review/analysisQueue'
 import type { Strength } from '../../lib/strength'
 import Footer from './Footer'
+import FirstWin from './FirstWin'
 import Board from '../board/Board'
 import Icon, { type IconName } from '../../ui/Icon'
 import Coach from '../../ui/Coach'
@@ -24,8 +25,9 @@ import { getLang, LANGS, t } from '../../i18n'
 import { setLang } from '../../i18n/prefs'
 
 /** M-08: sin paso de repertorio (se elegía sin saber el nivel); lo propone el plan cuando toca. */
-type Step = 'welcome' | 'level' | 'connect' | 'goal'
-const STEPS: Step[] = ['welcome', 'level', 'connect', 'goal']
+/** Diversión F8: tras la bienvenida, la primera victoria (mate en 1) y elegir entrenador, antes de nada más. */
+type Step = 'welcome' | 'win' | 'level' | 'connect' | 'goal'
+const STEPS: Step[] = ['welcome', 'win', 'level', 'connect', 'goal']
 
 const savedStep = (): Step => {
   const s = localStorage.getItem(KEY) as Step | null
@@ -165,7 +167,7 @@ export default function Onboarding({ onDone, onPrivacy }: { onDone: (next: 'home
             <p className="text-xs text-gray-400">{t('Puedes cambiarlo cuando quieras en Ajustes.')}</p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <button className="btn btn-primary min-h-12 px-6 text-base" onClick={() => setStep('level')}>
+            <button className="btn btn-primary min-h-12 px-6 text-base" onClick={() => setStep('win')}>
               {t('Empezar')}
               <Icon name="arrow" size={20} />
             </button>
@@ -211,6 +213,7 @@ export default function Onboarding({ onDone, onPrivacy }: { onDone: (next: 'home
       </div>
 
       <div key={step} className="view-enter">
+        {step === 'win' && <FirstWin onNext={() => setStep('level')} />}
         {step === 'level' && (
           <>
             {title(t('¿Cuál es tu nivel?'), t('Puedes cambiarlo luego.'), 'piensa')}

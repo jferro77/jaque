@@ -1,5 +1,7 @@
 import type { Achievement } from '../../lib/achievements'
 import Icon from '../../ui/Icon'
+import RichIcon from '../../ui/RichIcon'
+import { richFor } from '../../ui/art/iconMap'
 import { MEDAL_METAL, medalIcon, tierOf } from './medalLook'
 
 
@@ -23,7 +25,11 @@ export function Medal({ a, at, p = 0, size = 64 }: { a: Achievement; at?: number
         {/* Bloqueada: se intuye el metal que tendrá, para distinguir unas de otras. */}
         {!at && <span className={`absolute inset-0 rounded-full bg-gradient-to-br opacity-35 ${metal}`} />}
         <span className="relative" aria-hidden="true">
-          <Icon name={medalIcon(a)} size={Math.round(size * 0.4)} />
+          {richFor(medalIcon(a)) ? (
+            <RichIcon name={richFor(medalIcon(a))!} color={at ? 'var(--color-gold)' : 'var(--color-gray-500)'} size={Math.round(size * 0.46)} muted={!at} />
+          ) : (
+            <Icon name={medalIcon(a)} size={Math.round(size * 0.4)} />
+          )}
         </span>
       </span>
       {!at && (

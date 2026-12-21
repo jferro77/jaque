@@ -10,6 +10,7 @@ import { buzz } from '../../../lib/haptics'
 import Layout from './Layout'
 import { t } from '../../../i18n'
 import { coachLine } from '../../../lib/coachLines'
+import RichIcon from '../../../ui/RichIcon'
 
 const sideOf = (fen: string): Color => (fen.split(' ')[1] === 'w' ? 'white' : 'black')
 
@@ -127,16 +128,16 @@ export default function Guess({
       }
     >
       <CoachText text={step.text} tone="question" />
-      {!msg && !solved && <p className="text-center text-sm font-semibold text-gray-400">👆 {t('Haz tu jugada en el tablero')}</p>}
+      {!msg && !solved && <p className="text-center text-sm font-semibold text-gray-400"><RichIcon name="knight" color="var(--color-brand)" size={20} className="mr-1 -mt-0.5" />{t('Haz tu jugada en el tablero')}</p>}
       {msg && <Feedback key={`${ply}:${tick}:${msg.ok}`} ok={msg.ok} text={msg.text} />}
       {msg && !msg.ok && <WhyWrong move={wrongMove} showIdea={false} />}
       {!solved && step.hint && (
         <div>
           {hint ? (
-            <p className="animate-rise rounded-[16px] bg-[#ffd25c]/15 p-3 text-gray-100">💡 <GlossText text={step.hint} /></p>
+            <p className="animate-rise rounded-[16px] bg-[#ffd25c]/15 p-3 text-gray-100"><RichIcon name="bulb" color="var(--color-gold)" size={20} className="mr-1 -mt-0.5" /><GlossText text={step.hint} /></p>
           ) : (
             <button className="btn btn-ghost" onClick={() => setHint(true)}>
-              💡 {t('Pista')}
+              <RichIcon name="bulb" color="var(--color-gold)" size={20} /> {t('Pista')}
             </button>
           )}
         </div>

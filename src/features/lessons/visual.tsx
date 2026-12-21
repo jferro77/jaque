@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import Icon from '../../ui/Icon'
 import Coach from '../../ui/Coach'
+import RichIcon from '../../ui/RichIcon'
 import { chunkText, PILLAR_LOOK, pillarSoft } from './look'
 import { t } from '../../i18n'
 import SpeakButton from '../../ui/SpeakButton'
@@ -14,7 +15,7 @@ export function PillarTile({ pillar, size = 48 }: { pillar: string; size?: numbe
       style={{ width: size, height: size, color: look.color, background: pillarSoft(look.color), boxShadow: `inset 0 0 0 1.5px ${pillarSoft(look.color, 40)}` }}
       aria-hidden="true"
     >
-      <Icon name={look.icon} size={Math.round(size * 0.56)} />
+      <RichIcon name={look.rich} color={look.color} size={Math.round(size * 0.66)} />
     </span>
   )
 }

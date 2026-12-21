@@ -10,6 +10,7 @@ import { getSpeakMoves, speak } from '../../ui/speech'
 import Icon from '../../ui/Icon'
 import { useHotkeys } from '../../ui/hotkeys'
 import { t } from '../../i18n'
+import RichIcon from '../../ui/RichIcon'
 
 export interface BoardProps {
   fen: string
@@ -49,11 +50,11 @@ function fenAfter(fen: string, uci: string): string | null {
 }
 
 const PROMO = [
-  { p: 'q', w: '♕', b: '♛' },
-  { p: 'r', w: '♖', b: '♜' },
-  { p: 'b', w: '♗', b: '♝' },
-  { p: 'n', w: '♘', b: '♞' },
-]
+  { p: 'q', icon: 'queen', label: 'Dama' },
+  { p: 'r', icon: 'rook', label: 'Torre' },
+  { p: 'b', icon: 'bishop', label: 'Alfil' },
+  { p: 'n', icon: 'knight', label: 'Caballo' },
+] as const
 
 /** Tablero interactivo (chessground) que solo permite jugadas legales (chess.js). */
 export default function Board(props: BoardProps) {
@@ -183,13 +184,14 @@ export default function Board(props: BoardProps) {
             {PROMO.map((x) => (
               <button
                 key={x.p}
-                className="h-14 w-14 rounded-lg bg-gray-200 text-4xl text-gray-900 hover:bg-white"
+                className="grid h-14 w-14 place-items-center rounded-lg bg-gray-200 text-gray-900 hover:bg-white"
+                aria-label={t(x.label)}
                 onClick={() => {
                   setPromo(null)
                   userMove(promo.from + promo.to + x.p)
                 }}
               >
-                {x[color]}
+                <RichIcon name={x.icon} color={color === 'w' ? '#f4f2ea' : '#2a2638'} size={44} />
               </button>
             ))}
             <button className="px-2 text-gray-300" onClick={() => setPromo(null)} aria-label={t('Cancelar')}>
@@ -252,7 +254,7 @@ function MoveInput({ fen, myTurn, onMove }: { fen: string; myTurn: boolean; onMo
             requestAnimationFrame(() => input.current?.focus())
           }}
         >
-          ⌨️ {t('Teclado')}
+          <Icon name="keyboard" size={16} /> {t('Teclado')}
         </button>
       </div>
     )

@@ -122,7 +122,7 @@ export function Chest({ open, contents, onOpen, size = 96 }: { open: boolean; co
       }}
     >
       <span className="g-chest-rays" aria-hidden="true" />
-      <RichIcon name="chest" color="#b36a33" size={size} />
+      <RichIcon name={open ? 'chestOpen' : 'chest'} color="#c27a3a" size={size} />
       <span className="g-chest-loot">{contents}</span>
     </button>
   )
@@ -240,6 +240,9 @@ export function RescueTag() {
  * Emblema del nivel de jugador: la pieza del tramo (`tierOf`), el número y el marco desbloqueable (`frame`:
  * none | silver | laurel | gold | flame | diamond). B: hexágono con brillo; C: sello de papel con tinta.
  */
+/** Pieza de cada tramo de nivel (los glifos de `playerLevel` son caracteres de ajedrez). */
+const TIER_PIECE: Record<string, RichIconName> = { '♟': 'pawn', '♞': 'knight', '♝': 'bishop', '♜': 'rook', '♛': 'queen', '♚': 'king', '★': 'star' }
+
 export function LevelBadge({ level, glyph, color, frame = 'none', size = 64 }: { level: number; glyph: string; color: string; frame?: string; size?: number }) {
   return (
     <span
@@ -251,7 +254,7 @@ export function LevelBadge({ level, glyph, color, frame = 'none', size = 64 }: {
     >
       <span className="g-level-ring" aria-hidden="true" />
       <span className="g-level-face" aria-hidden="true">
-        <span className="g-level-glyph">{glyph}</span>
+        <span className="g-level-glyph">{TIER_PIECE[glyph] ? <RichIcon name={TIER_PIECE[glyph]} color={color} size={Math.round(size * 0.46)} /> : glyph}</span>
       </span>
       <span className="g-level-num figure" aria-hidden="true">
         {level}

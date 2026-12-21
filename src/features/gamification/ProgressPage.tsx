@@ -29,6 +29,7 @@ import { t } from '../../i18n'
 import PlayerCard from '../collection/PlayerCard'
 import GhostCard from '../friends/GhostCard'
 import FriendsCard from '../friends/FriendsCard'
+import RichIcon from '../../ui/RichIcon'
 
 
 /** Progreso: racha y calendario, XP y objetivo, récords, logros (resumen) y recordatorios. */
@@ -81,9 +82,7 @@ export default function ProgressPage({ onAchievements, onCollection, onAccount, 
             <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 rounded-[12px] bg-gray-900 p-3" title={t('Cada {every} días seguidos ganas un congelador (máx. {max}); si un día no practicas, se gasta solo.', { every: FREEZE_EVERY, max: MAX_FREEZES })}>
               <span className="flex gap-0.5" aria-label={t('{n} de {max} congeladores', { n: s.freezes, max: MAX_FREEZES })}>
                 {Array.from({ length: MAX_FREEZES }, (_, i) => (
-                  <span key={i} className={i < s.freezes ? 'text-sky-400' : 'text-gray-600'}>
-                    <Icon name="snow" size={20} />
-                  </span>
+                  <RichIcon key={i} name="snow" color="var(--color-sky)" size={22} muted={i >= s.freezes} />
                 ))}
               </span>
               <span>

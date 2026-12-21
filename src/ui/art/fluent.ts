@@ -1,0 +1,4 @@
+/* Generado por scripts/build-art.ts: iconos de Fluent Emoji (© Microsoft Corporation, MIT) en public/art/. */
+export const FLUENT_NAMES = ["star","sparkle","flame","bolt","crown","home","map","puzzle","trophy","user","castle","lock","check","book","books","repeat","bulb","target","crack","gift","buoy","snow","calendar","heart","eye","diamond","clock","chart","medal","magnifier","swords","brain","muscle","party","hourglass"] as const
+
+export type FluentName = (typeof FLUENT_NAMES)[number]

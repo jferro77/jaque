@@ -1,6 +1,8 @@
 import { useRef, type CSSProperties, type ReactNode } from 'react'
 import SpeakButton from './SpeakButton'
 import Icon, { type IconName } from './Icon'
+import RichIcon from './RichIcon'
+import { richFor } from './art/iconMap'
 import Coach from './Coach'
 import type { CoachMood } from './coachPrefs'
 import { heroGlow, pillarSoft as soft } from '../features/lessons/look'
@@ -122,9 +124,15 @@ export function GlyphTile({ icon, color, size = 44 }: { icon: IconName; color: s
       style={{ width: size, height: size, color, background: soft(color), boxShadow: `inset 0 0 0 1.5px ${soft(color, 40)}` }}
       aria-hidden="true"
     >
-      <Icon name={icon} size={Math.round(size * 0.56)} />
+      <TileGlyph icon={icon} color={color} size={size} />
     </span>
   )
+}
+
+/** Glifo de una losa: el icono rico equivalente si lo hay (rediseño dic. 2026), si no el de trazo. */
+export function TileGlyph({ icon, color, size }: { icon: IconName; color: string; size: number }) {
+  const rich = richFor(icon)
+  return rich ? <RichIcon name={rich} color={color} size={Math.round(size * 0.66)} /> : <Icon name={icon} size={Math.round(size * 0.56)} />
 }
 
 /** Título de sección con su glifo (Ajustes, Progreso…). */

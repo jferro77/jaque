@@ -4,6 +4,7 @@ import { EMPTY_PATH, BOSS_PUZZLES, PATH_XP, zigzag, type PathNode, type PathSave
 import { PILLAR_RICH, TITLES, unitName, usePath } from './pathData'
 import RichIcon, { type RichIconName } from '../../ui/RichIcon'
 import Coach from '../../ui/Coach'
+import { useTheme } from '../../ui/theme'
 import { Chest, GameButton, GlowBar, StarBadge } from '../../ui/game'
 import { confetti, flyXp, prefersReducedMotion } from '../../ui/juice'
 import { award } from '../gamification/store'
@@ -191,6 +192,7 @@ function Node({
   onClick: () => void
   children: React.ReactNode
 }) {
+  const paper = useTheme() === 'cuaderno'
   const cracked = n.kind === 'lesson' && n.cracked
   const glyph: RichIconName =
     n.kind === 'boss' ? 'castle' : n.kind === 'chest' ? (n.opened ? 'gift' : 'chest') : cracked ? 'crack' : n.state === 'done' ? 'check' : icon
@@ -220,7 +222,11 @@ function Node({
       >
         <span className="g-node-body">
           <span className="g-node-face">
-            <RichIcon name={glyph} color={todo ? 'var(--color-gray-500)' : n.kind === 'lesson' && n.state !== 'done' ? 'var(--node-ink)' : '#fff'} size={size} />
+            <RichIcon
+              name={glyph}
+              color={todo ? 'var(--color-gray-500)' : n.kind === 'chest' ? '#c27a3a' : n.kind === 'lesson' && n.state !== 'done' && !paper ? color : '#fff'}
+              size={size}
+            />
           </span>
         </span>
         {n.kind !== 'chest' && n.stars > 0 && (
@@ -282,7 +288,7 @@ function ChestPop({ n, onChest }: { n: Extract<PathNode, { kind: 'chest' }>; onC
     return (
       <>
         <div className="flex justify-center opacity-80">
-          <RichIcon name="chest" color="#b36a33" size={72} />
+          <RichIcon name="chest" color="#c27a3a" size={72} />
         </div>
         <p className="font-semibold">{t('Dentro: +{xp} XP', { xp: PATH_XP.chest })}</p>
         <p className="text-sm text-gray-400">{t('Se abre al terminar las lecciones de antes.')}</p>

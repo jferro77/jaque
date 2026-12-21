@@ -3,8 +3,8 @@ import { CollectTile, ComboBadge, Chest, GameButton, GlowBar, HealthBar, LevelBa
 import { itemById, itemsOf } from '../../lib/collection'
 import { TIERS } from '../../lib/playerLevel'
 import { ItemArt } from '../collection/look'
-import RichIcon, { type RichIconName } from '../../ui/RichIcon'
-import { RICH_PATHS } from '../../ui/richIconPaths'
+import RichIcon from '../../ui/RichIcon'
+import { RICH_NAMES } from '../../ui/art/names'
 import Coach from '../../ui/Coach'
 import { COACHES, type CoachMood } from '../../ui/coachPrefs'
 import ThemePicker from '../../ui/ThemePicker'
@@ -77,7 +77,7 @@ export default function KitPage() {
 
       <Block title={t('Iconos detallados')}>
         <div className="flex flex-wrap gap-3">
-          {(Object.keys(RICH_PATHS) as RichIconName[]).map((n, i) => (
+          {RICH_NAMES.map((n, i) => (
             <span key={n} className="grid w-14 place-items-center gap-1 text-[11px] text-gray-400">
               <RichIcon name={n} color={PILLARS[i % PILLARS.length]} size={40} />
               {n}
@@ -143,7 +143,7 @@ export default function KitPage() {
             </div>
           </div>
           <div className="space-y-2 text-center">
-            <Chest open={chestOpen} onOpen={() => setChestOpen(true)} contents={<>+50 XP · 1 ❄</>} />
+            <Chest open={chestOpen} onOpen={() => setChestOpen(true)} contents={<span className="inline-flex items-center gap-1">+50 XP · 1 <RichIcon name="snow" color="var(--color-sky)" size={18} /></span>} />
             <button className="btn btn-ghost text-sm" onClick={() => setChestOpen(false)}>
               {t('Cerrar otra vez')}
             </button>

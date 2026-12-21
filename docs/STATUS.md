@@ -2220,3 +2220,24 @@ Pendiente / ideas siguientes:
   frase y `SessionEnd` al terminar (kind `practice`, total 3). FSRS: `holdRating` (todo a la primera → Good; sin
   perder ninguna → Hard; si no, Again). Lógica pura en `lib/convert.ts` (+ tests); pantalla en `ConvertPage.tsx`.
 - El plan diario cuenta 1 min por posición (antes 3).
+
+## Iconos y entrenadores con sets libres (2026-12-21, rama `claude/iconos-detalle-1bfd15`)
+- Primero se redibujaron a mano con más volumen; no convenció, así que se pasó a **sets de licencia libre**:
+  objetos con **Fluent Emoji** (Microsoft, MIT) en `public/art/*.svg`; piezas de ajedrez y cofres con siluetas de
+  **game-icons.net** (CC BY 3.0) que `RichIcon` pinta con color, luz y contorno; entrenadores con retratos
+  **Avataaars** (Pablo Stanley, libre también comercial) montados con DiceBear (MIT), cara propia en los 7 gestos y la
+  mano del gesto encima. Créditos en Ajustes › Acerca de. Todo sale de `node scripts/build-art.ts` (paquetes en
+  devDependencies: `@iconify-json/fluent-emoji`, `@iconify-json/game-icons`, `@dicebear/core`, `@dicebear/avataaars`).
+- Acabado por tema en `src/ui/art/art.css` (no toca `index.css`): Arcade halo neón; Cuaderno contorno de tinta y sombra
+  de pegatina con `--c-line`/`--c-shade` (con reserva `#3b2a1f`), para que valga con el modo claro/oscuro de la otra rama.
+- Sustituidos: glifos de pilar (Táctica = caballo, Cálculo = cerebro, Finales = rey, Estrategia = torre, Medio juego =
+  rayo, Análisis = lupa, Aperturas = libro), nodos/cofre/jefe del mapa, medallas y cabeceras de logros, emblema de nivel
+  (pieza del tramo en vez del carácter ♟♞…), Vitrina, pantalla de fin, barra de navegación, losas de `SectionHead`,
+  llama de racha, `KingChip`, piezas de promoción y emoji sueltos (💡 👆 ⭐ ❄ ⌨️).
+- Muestra: `docs/iconos/propuesta.html`; referencias y decisiones: `docs/iconos/referencias.md`.
+- Revisado en el navegador a 375 px (Inicio, Lecciones, fin de sesión, Progreso, Vitrina, Logros, `?v=kit`) en los
+  dos temas. 580 tests, lint sin avisos y build OK.
+- Peso: los SVG de Fluent suman ~400 KB sin comprimir y van al precache del PWA (para verse sin conexión).
+- Pendiente: probar con el modo claro/oscuro cuando se fusione; si `--c-line` es claro en Cuaderno oscuro, revisar el
+  contorno de los iconos. Las imágenes `docs/iconos/{elegido,propuestas,variantes-fondo}.png` (icono de la app) no son
+  de esta rama y no se han tocado.

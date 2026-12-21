@@ -46,9 +46,14 @@ Detalle de tokens: `docs/jaque-improvement/DESIGN_SYSTEM.md`.
 - `StarBadge stars(0–3)`: estrellas al terminar (estampa en C, destello en B).
 - `Chest open contents onOpen`: cofre con **contenido visible** (nunca botín opaco).
 - `ComboBadge combo`: ×N desde 2 aciertos seguidos; sube de color a ×4 y ×6.
-- `RichIcon name color size` (`src/ui/RichIcon.tsx`): iconos detallados (flame, star, bolt, crown, chest, home, map,
-  puzzle, trophy, user, castle, lock, check, book, repeat, bulb, target, crack, knight, gift, buoy). Para protagonistas
-  (≥ 24 px). Los glifos pequeños de interfaz siguen con `Icon` (trazo).
+- `RichIcon name color size muted?` (`src/ui/RichIcon.tsx`): iconos de licencia libre (créditos en Acerca de). Objetos
+  de **Fluent Emoji** (MIT; star, flame, bolt, crown, home, map, puzzle, trophy, user, castle, lock, check, book, repeat,
+  bulb, target, crack, gift, buoy, snow, calendar, heart, eye, diamond, clock, chart, medal, magnifier, swords, brain…;
+  ficheros en `public/art/`) y piezas/cofres de **game-icons.net** (CC BY 3.0; pawn…king, chest, chestOpen) pintados con
+  `color`, luz y contorno. Acabado por tema en `src/ui/art/art.css` (B halo neón con `color`; C contorno de tinta y
+  sombra de pegatina); `muted` o un color gris = apagado. Glifo de trazo → rico: `richFor` (`ui/art/iconMap.ts`) y
+  `TileGlyph`/`GlyphTile`/`SectionHead` ya lo usan. Iconos nuevos: añádelos a `FLUENT`/`GAME` en `scripts/build-art.ts`
+  y ejecuta `node scripts/build-art.ts`. Nunca emoji sueltos en la interfaz. `Icon` (trazo) solo para controles.
 - **Camino de lecciones** (F4): nodos `.g-node` (`is-current|done|todo`, `is-boss`, `is-chest`, `is-cracked`; color con
   `--c`), rastro `.g-trail`, burbuja `.g-node-start`, etiqueta `.g-node-tag`, globo `.g-pop` y cabecera `.g-unit-head`.
   Lógica pura en `lib/lessonPath.ts`; pantalla en `features/lessons/LessonPath.tsx` (muestra viva: Lecciones › Curso).
@@ -96,7 +101,9 @@ Detalle de tokens: `docs/jaque-improvement/DESIGN_SYSTEM.md`.
   acción), nunca como tarjeta suelta. Recuperar racha: `repairOffer` (`lib/streak.ts`).
 - Toda actividad que termina usa `SessionEnd` (también puzzle del día `daily`, retos `rush` y errores `mistakes`);
   sin ejercicios respondidos no hay pantalla de fin ni estrellas.
-- `Coach mood size acc?` (`src/ui/Coach.tsx`; `acc` = atuendo, por defecto el equipado): el entrenador va dentro del marco del tema (B aro de neón; C disco de
+- `Coach mood size who? acc?` (`src/ui/Coach.tsx`; `acc` = atuendo, por defecto el equipado): retratos **Avataaars**
+  (Pablo Stanley, vía DiceBear; generados en `ui/coach/avatars.ts` por `scripts/build-art.ts`, cara por gesto) con la
+  mano del gesto encima, dentro del marco del tema (B aro de neón y luz de contorno cian/magenta; C disco de
   papel con tinta); el aro y el piloto se tiñen según el gesto. `CoachSays` (kit.tsx) = entrenador + bocadillo.
 
 ## Motor de feedback (`src/ui/juice.ts`) — un único punto

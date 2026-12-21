@@ -14,7 +14,7 @@ import { ItemArt } from './look'
 import { kindLabel, needLabel } from './labels'
 
 const KIND_ICON: Record<ItemKind, { icon: IconName; color: string }> = {
-  board: { icon: 'analysis', color: 'var(--color-strategy)' },
+  board: { icon: 'more', color: 'var(--color-strategy)' },
   pieces: { icon: 'knight', color: 'var(--color-tactics)' },
   coach: { icon: 'account', color: 'var(--color-calc)' },
   frame: { icon: 'diamond', color: 'var(--color-gold)' },

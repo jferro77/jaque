@@ -1,14 +1,16 @@
 import { t } from '../../i18n'
 import type { IconName } from '../../ui/Icon'
+import type { RichIconName } from '../../ui/RichIcon'
 /** Color (token `--color-<pilar>` de «Nocturno») y glifo de cada pilar del temario. */
-export const PILLAR_LOOK: Record<string, { icon: IconName; color: string; bg: string }> = {
-  TAC: { icon: 'swords', color: 'var(--color-tactics)', bg: 'bg-tactics' },
-  CAL: { icon: 'branches', color: 'var(--color-calc)', bg: 'bg-calc' },
-  FIN: { icon: 'crown', color: 'var(--color-endgames)', bg: 'bg-endgames' },
-  EST: { icon: 'rook', color: 'var(--color-strategy)', bg: 'bg-strategy' },
-  MED: { icon: 'bolt', color: 'var(--color-middlegame)', bg: 'bg-middlegame' },
-  ANA: { icon: 'analysis', color: 'var(--color-analysis)', bg: 'bg-analysis' },
-  APE: { icon: 'lessons', color: 'var(--color-openings)', bg: 'bg-openings' },
+/** `rich` = icono rico del pilar (losas, mapa de lecciones, Inicio); `icon` = glifo de trazo para chips pequeños. */
+export const PILLAR_LOOK: Record<string, { icon: IconName; rich: RichIconName; color: string; bg: string }> = {
+  TAC: { icon: 'swords', rich: 'knight', color: 'var(--color-tactics)', bg: 'bg-tactics' },
+  CAL: { icon: 'branches', rich: 'brain', color: 'var(--color-calc)', bg: 'bg-calc' },
+  FIN: { icon: 'crown', rich: 'king', color: 'var(--color-endgames)', bg: 'bg-endgames' },
+  EST: { icon: 'rook', rich: 'rook', color: 'var(--color-strategy)', bg: 'bg-strategy' },
+  MED: { icon: 'bolt', rich: 'bolt', color: 'var(--color-middlegame)', bg: 'bg-middlegame' },
+  ANA: { icon: 'analysis', rich: 'magnifier', color: 'var(--color-analysis)', bg: 'bg-analysis' },
+  APE: { icon: 'lessons', rich: 'book', color: 'var(--color-openings)', bg: 'bg-openings' },
 }
 
 /** Fondo suave del color del pilar (vale en claro y oscuro). */

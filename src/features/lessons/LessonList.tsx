@@ -229,7 +229,7 @@ function CourseList({
           return (
             <button key={p} className="chip shrink-0" aria-pressed={pillar === p} onClick={() => setPillar(p)}>
               <span style={{ color: look.color }}>
-                <Icon name={look.icon} size={16} />
+                <RichIcon name={look.rich} color={look.color} size={18} />
               </span>
               {PILLAR_NAMES[p]} <span className="opacity-80">{ofLevel.filter((l) => l.pillar === p).length}</span>
             </button>
@@ -380,7 +380,7 @@ function NextUp({ lesson, onOpen }: { lesson: (typeof LESSONS)[number]; onOpen: 
       onClick={onOpen}
     >
       <span className="pointer-events-none absolute -bottom-6 -right-4 opacity-25" style={{ color: look.color }} aria-hidden="true">
-        <Icon name={look.icon} size={140} />
+        <RichIcon name={look.rich} color={look.color} size={140} />
       </span>
       <Coach mood="explica" size={60} className="relative hidden min-[360px]:block" />
       <span className="relative min-w-0 flex-1">

@@ -1,0 +1,43 @@
+/*
+ * Acabado de los iconos ricos por tema (rediseño dic. 2026). Va aparte de index.css a propósito: los colores salen de
+ * --ri-c (color del icono) y de las variables de tinta de Cuaderno (--c-line/--c-shade, con reserva), así valen en
+ * modo claro y oscuro de los dos temas.
+ */
+.rich-icon {
+  display: inline-block;
+  vertical-align: middle;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Arcade: halo de neón del color del icono. */
+.rich-icon.is-arcade {
+  filter: drop-shadow(0 0 calc(var(--ri-s, 32px) * 0.09) color-mix(in srgb, var(--ri-c, #c6f432) 60%, transparent));
+}
+
+/* Cuaderno: contorno de tinta (cuatro sombras de 1 px) y sombra desplazada de pegatina. */
+.rich-icon.is-cuaderno {
+  --ink: var(--c-line, #3b2a1f);
+  --o: max(1px, calc(var(--ri-s, 32px) * 0.03));
+  filter: drop-shadow(var(--o) 0 0 var(--ink)) drop-shadow(calc(var(--o) * -1) 0 0 var(--ink)) drop-shadow(0 var(--o) 0 var(--ink))
+    drop-shadow(0 calc(var(--o) * -1) 0 var(--ink)) drop-shadow(calc(var(--o) * 1.2) calc(var(--o) * 1.5) 0 var(--c-shade, #3b2a1f));
+}
+/* Las piezas y cofres (SVG propio) ya llevan su contorno: solo la sombra / el halo. */
+svg.rich-icon.is-cuaderno {
+  filter: none;
+}
+
+/* Apagado: bloqueado, por hacer o estrella sin ganar. */
+.rich-icon.is-muted {
+  filter: grayscale(1) opacity(0.45);
+}
+.rich-icon.is-cuaderno.is-muted {
+  filter: grayscale(1) opacity(0.5) drop-shadow(1px 0 0 var(--c-line, #3b2a1f)) drop-shadow(-1px 0 0 var(--c-line, #3b2a1f))
+    drop-shadow(0 1px 0 var(--c-line, #3b2a1f)) drop-shadow(0 -1px 0 var(--c-line, #3b2a1f));
+}
+/* Piezas y cofres apagados: sin contorno extra, más claros (se leen como «por hacer»). */
+svg.rich-icon.is-muted.is-arcade,
+svg.rich-icon.is-muted.is-cuaderno {
+  filter: grayscale(1);
+  opacity: 0.5;
+}

@@ -3,18 +3,10 @@ import { db, dueCards, getSetting } from '../../lib/db'
 import { LESSONS } from '../../content/lessons'
 import { buildUnits, crackedLessons, EMPTY_PATH, pathView, type PathSave, type UnitView } from '../../lib/lessonPath'
 import type { RichIconName } from '../../ui/RichIcon'
-import { PILLAR_NAMES } from './look'
+import { PILLAR_LOOK, PILLAR_NAMES } from './look'
 
 /** Icono detallado de cada pilar en los nodos del camino. */
-export const PILLAR_RICH: Record<string, RichIconName> = {
-  TAC: 'knight',
-  CAL: 'bulb',
-  FIN: 'crown',
-  EST: 'target',
-  MED: 'bolt',
-  ANA: 'puzzle',
-  APE: 'book',
-}
+export const PILLAR_RICH: Record<string, RichIconName> = Object.fromEntries(Object.entries(PILLAR_LOOK).map(([k, v]) => [k, v.rich]))
 
 export const TITLES = new Map(LESSONS.map((l) => [l.id, l.title]))
 

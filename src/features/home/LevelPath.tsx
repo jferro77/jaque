@@ -9,6 +9,7 @@ import { XP_EVENT } from '../gamification/store'
 import { celebrate } from '../../ui/celebrate'
 import Coach from '../../ui/Coach'
 import Icon, { type IconName } from '../../ui/Icon'
+import { TileGlyph } from '../../ui/kit'
 import { t } from '../../i18n'
 
 export interface LevelPathNav {
@@ -120,7 +121,7 @@ export default function LevelPath({ nav }: { nav: LevelPathNav }) {
                 data-testid={`level-req-${r.id}`}
               >
                 <Ring ratio={r.ratio} color={look.color} met={r.met} pulse={isNext}>
-                  <Icon name={look.icon} size={20} />
+                  <TileGlyph icon={look.icon} color={look.color} size={30} />
                 </Ring>
                 <span className="figure text-[13px] leading-none tabular-nums">
                   {r.id === 'puzzles' ? (r.provisional ? '?' : r.value) : `${Math.min(r.value, r.goal)}/${r.goal}`}

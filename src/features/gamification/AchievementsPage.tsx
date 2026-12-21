@@ -2,8 +2,7 @@ import { useState } from 'react'
 import { ACHIEVEMENTS, progress, seasonAchievement, type Achievement } from '../../lib/achievements'
 import { useGamiState } from './store'
 import Notice from '../../ui/Notice'
-import Icon from '../../ui/Icon'
-import { HeroCard } from '../../ui/kit'
+import { HeroCard, TileGlyph } from '../../ui/kit'
 import { Medal } from './medals'
 import { FAMILY_LOOK, familyOf } from './medalLook'
 import { locale, t } from '../../i18n'
@@ -108,7 +107,7 @@ export default function AchievementsPage() {
         <section className="card" data-testid="season-medals">
           <div className="mb-3 flex items-center gap-2.5">
             <span className="grid h-8 w-8 place-items-center rounded-[30%]" style={{ color: FAMILY_LOOK.season.color, background: `color-mix(in oklab, ${FAMILY_LOOK.season.color} 18%, transparent)` }} aria-hidden="true">
-              <Icon name={FAMILY_LOOK.season.icon} size={18} />
+              <TileGlyph icon={FAMILY_LOOK.season.icon} color={FAMILY_LOOK.season.color} size={32} />
             </span>
             <h2 className="flex-1 text-base">{FAMILY.season}</h2>
             <span className="text-sm text-gray-400 tabular-nums">{seasons.length}</span>
@@ -139,7 +138,7 @@ export default function AchievementsPage() {
             <div key={f} className="card">
               <div className="mb-3 flex items-center gap-2.5">
                 <span className="grid h-8 w-8 place-items-center rounded-[30%]" style={{ color: FAMILY_LOOK[f]?.color, background: `color-mix(in oklab, ${FAMILY_LOOK[f]?.color} 18%, transparent)` }} aria-hidden="true">
-                  <Icon name={FAMILY_LOOK[f]?.icon ?? 'trophy'} size={18} />
+                  <TileGlyph icon={FAMILY_LOOK[f]?.icon ?? 'trophy'} color={FAMILY_LOOK[f]?.color ?? 'var(--color-gold)'} size={32} />
                 </span>
                 <h2 className="flex-1 text-base">{FAMILY[f] ?? f}</h2>
                 <span className="text-sm text-gray-400 tabular-nums">

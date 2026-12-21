@@ -24,6 +24,7 @@ import { ComboBadge } from '../../ui/game'
 import { juice } from '../../ui/juice'
 import SessionEnd, { type SessionEndAction } from '../gamification/SessionEnd'
 import { bestComboOf, newSessionId, nextCombo } from '../../lib/session'
+import RichIcon from '../../ui/RichIcon'
 
 interface ViewerProps {
   onExit: () => void
@@ -263,7 +264,7 @@ function LessonPlayer({ lesson, onExit, onPractice, onTask, onPlay, onLesson }: 
           </div>
           <div className="flex justify-center gap-3 text-sm font-semibold">
             <span className="flex items-center gap-1.5 rounded-full bg-gray-900 px-3 py-1.5"><Icon name="lessons" size={16} /> {t('{n} pasos', { n: lesson.steps.length })}</span>
-            <span className="rounded-full bg-gray-900 px-3 py-1.5">⭐ +{maxXp} XP</span>
+            <span className="flex items-center gap-1.5 rounded-full bg-gray-900 px-3 py-1.5"><RichIcon name="star" color="var(--color-gold)" size={18} /> +{maxXp} XP</span>
           </div>
           <button className="btn btn-primary min-h-13 w-full max-w-md rounded-full text-lg" onClick={() => setStarted(true)}>
             {t('Empezar')}

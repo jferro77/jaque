@@ -343,7 +343,7 @@ export default function App() {
       <button key={t.name} className={cls} style={{ ['--c' as string]: t.color }} aria-current={active ? 'page' : undefined} onClick={() => go({ name: t.name } as View)}>
         <span className={variant === 'bottom' ? 'g-nav-icon' : variant === 'sheet' ? 'g-nav-tile' : 'grid w-6 place-items-center'} aria-hidden="true">
           {t.rich ? (
-            <RichIcon name={t.rich} color={active || variant === 'sheet' ? t.color! : 'currentColor'} size={variant === 'side' ? 22 : variant === 'sheet' ? 28 : 26} />
+            <RichIcon name={t.rich} color={t.color!} size={variant === 'side' ? 22 : variant === 'sheet' ? 28 : 26} />
           ) : (
             <Icon name={t.icon} size={22} />
           )}

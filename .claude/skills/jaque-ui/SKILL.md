@@ -5,11 +5,12 @@ description: Sistema de diseño y «jugosidad» de Jaque (temas Arcade neón y C
 
 # Jaque UI — reglas del sistema de diseño
 
-Jaque tiene **dos temas** elegidos por el usuario y nada más (no hay claro/oscuro aparte):
+Jaque tiene **dos temas** elegidos por el usuario, cada uno en **modo claro u oscuro** (ajuste «Modo»: Claro / Oscuro /
+Automático; sin elegir, cada tema en el suyo: Arcade oscuro, Cuaderno claro). Son 4 combinaciones:
 
 | | B · Arcade neón (`arcade`) | C · Cuaderno (`cuaderno`) |
 |---|---|---|
-| Esquema | oscuro (`color-scheme: dark`) | claro (`color-scheme: light`) |
+| Modo propio | oscuro; **Arcade claro**: blanco lavanda `#f3f1fb` con la rejilla violeta, tarjeta blanca, neón oscurecido para 4,5:1 (marca de texto `#4a7a00`), el botón de juego sigue lima con texto oscuro | claro; **Cuaderno oscuro**: papel de estraza oscuro `#1d1813`/`#2a231c`, contornos de tiza `#e6d8bf`, sombra desplazada casi negra, acuarelas más luminosas, marca `#f08a5d` |
 | Fondo / tarjeta | `#07060f` con rejilla y brillo violeta / degradado `#16132b→#0d0b1a`, borde 1 px `#2a2645` | papel `#f5ead6` con motas / `#fffaf0`, contorno de tinta 2,5 px `#3b2a1f` y sombra desplazada `4px 4px 0` |
 | Marca | lima `#c6f432` (texto `#0b0a14`) | teja `#b8411a` (botón de juego `#e5643a`) |
 | Letra | Chakra Petch (titulares, cifras, botones en MAYÚSCULAS) + Inter | Fraunces (titulares, cifras) + Nunito |
@@ -20,20 +21,29 @@ Referencia visual: `docs/propuestas-visuales/index.html` (temas B y C). Muestra 
 Detalle de tokens: `docs/jaque-improvement/DESIGN_SYSTEM.md`.
 
 ## Cómo funciona el tema
-- `src/ui/theme.ts`: `useTheme()`, `getTheme()`, `setTheme()`; `<html data-theme="arcade|cuaderno">`.
+- `src/ui/theme.ts`: `useTheme()`, `getTheme()`, `setTheme()`; `<html data-theme="arcade|cuaderno" data-mode="light|dark">`.
+  Modo: `useThemeMode()` → `{ mode, pref }`, `setModePref('light'|'dark'|'auto')`, `resolveMode`, `migrateMode`
+  (`jaque:mode`; sin valor = el del tema). `applyTheme` pone `meta theme-color` (`THEME_BAR[tema][modo]`) y los iconos
+  de la barra de estado de Android (`SystemBars` de Capacitor). «Automático» sigue al sistema en vivo.
   Quien tenía «Nocturno» pasa a `arcade` (`migrateTheme`). El selector con vista previa es `src/ui/ThemePicker.tsx`
   (bienvenida y Ajustes › Apariencia).
-- **Tokens** en `src/index.css` como `light-dark(Cuaderno, Arcade)`. Usa SIEMPRE clases/variables de token
+- **Tokens** en `src/index.css` como `light-dark(Cuaderno claro, Arcade oscuro)`; `color-scheme` lo pone el modo y los
+  bloques `:root[data-theme='arcade'][data-mode='light']` / `[data-theme='cuaderno'][data-mode='dark']` sustituyen los tokens. Usa SIEMPRE clases/variables de token
   (`bg-gray-800`, `text-gray-100`, `text-brand`, `var(--color-tactics)`…), nunca hex sueltos en componentes nuevos:
   así un componente sirve en los dos temas sin código extra.
 - La rampa de grises es «al revés» en Cuaderno: `gray-900` = fondo, `gray-800` = tarjeta, `gray-100` = texto,
   `gray-400` = texto secundario (≥ 4,5:1), `gray-700` = superficie suave/borde.
 - Pilares: `--color-tactics|endgames|strategy|calc|middlegame|analysis|openings` (B neón, C acuarela ≥ 3:1).
   Texto sobre fondo de pilar → `pillarInk(color)`; fondo suave → `pillarSoft(color)` (`features/lessons/look.ts`).
-- Extras: `--color-gold` (estrellas, XP), `--color-sky`, `--color-ink`, `--color-flame`; variables por tema
+- Extras: `--color-gold` (relleno de estrellas e iconos; **como texto usa `text-gold-ink`**, que llega a 4,5:1), `--color-sky`, `--color-ink`, `--color-flame`; variables por tema
   `--line`, `--card-bg`, `--ease-juice`, `--board-*`.
-- `dark:` de Tailwind = Arcade. Para estilos distintos por tema en CSS: `[data-theme='arcade'] .x {}` /
-  `[data-theme='cuaderno'] .x {}`. En TSX, `useTheme()` solo si cambia el dibujo (SVG), no para colores.
+- `dark:` de Tailwind = modo oscuro (no un tema). Para estilos distintos por tema en CSS: `[data-theme='arcade'] .x {}` /
+  `[data-theme='cuaderno'] .x {}`, y dentro de esas reglas **nada de hex de superficie**: usa las variables que cambian con
+  el modo — Arcade `--a-s1/--a-s2` (degradado de tarjeta), `--a-edge`, `--a-track`, `--a-lime-ink`, `--a-gold-ink`,
+  `--a-pink-ink`, `--a-mix`; Cuaderno `--c-line` (contorno), `--c-shade` (sombra desplazada), `--c-ink` (texto sobre
+  papel), `--paper`. Solo si algo no se resuelve con variables: `[data-theme='arcade'][data-mode='light'] .x {}` (al final
+  de `index.css`). En TSX, `useTheme()` / `useThemeMode()` solo si cambia el dibujo (SVG), no para colores; `Coach` acepta
+  `frame` y `mode` para vistas previas.
 - Clases base ya tematizadas: `.card`, `.btn`, `.btn-primary`, `.btn-ghost`, `.chip`, tablero (`--board-light/dark/hl/sel/frame`).
 
 ## Kit de juego (`src/ui/game.tsx`) — úsalo antes de inventar
@@ -120,8 +130,9 @@ Detalle de tokens: `docs/jaque-improvement/DESIGN_SYSTEM.md`.
 2. Solo brilla lo importante (B): botón principal, nodo actual, racha. El resto, apagado.
 3. Recompensa ligada al acierto y a la precisión, **nunca a la velocidad**. Sin vidas, sin muros, sin rivales
    falsos, sin cofres aleatorios opacos, sin culpa.
-4. Todo componente nuevo se mira en los dos temas (`/?v=kit` o cambiando en Ajustes) y a 375 px.
+4. Todo componente nuevo se mira en las **4 combinaciones** (tema × modo; `/?v=kit` o cambiando en Ajustes) y a 375 px.
 5. Textos en español dentro de `t('…')` con traducción en `src/i18n/en/` (el test de i18n falla si falta).
-6. Contraste: texto ≥ 4,5:1 (usa `gray-400` o más oscuro en C para secundario), glifos ≥ 3:1.
+6. Contraste: texto ≥ 4,5:1 en las 4 combinaciones (usa `gray-400` o más fuerte para secundario; el neón o la
+   acuarela como texto, oscurecidos con `color-mix` en el modo claro), glifos ≥ 3:1.
 7. Al añadir piezas al kit: componente en `src/ui/game.tsx`, CSS `.g-*` por tema al final de `src/index.css`,
    una entrada en `/?v=kit` y una línea aquí.

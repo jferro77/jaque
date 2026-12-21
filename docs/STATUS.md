@@ -2221,6 +2221,28 @@ Pendiente / ideas siguientes:
   perder ninguna → Hard; si no, Again). Lógica pura en `lib/convert.ts` (+ tests); pantalla en `ConvertPage.tsx`.
 - El plan diario cuenta 1 min por posición (antes 3).
 
+## Temas · modo claro y oscuro en Arcade y Cuaderno (2026-12-21)
+- Ajuste «Modo» (Claro / Oscuro / Automático) en `src/ui/theme.ts` (`jaque:mode`, `<html data-mode>`): sin elegir, cada
+  tema en su modo de siempre (Arcade oscuro, Cuaderno claro), así que a nadie le cambia nada. Aparecen **Arcade claro**
+  (blanco lavanda con rejilla violeta y neón oscurecido para 4,5:1; el botón de juego sigue lima) y **Cuaderno oscuro**
+  (papel de estraza oscuro con contornos de tiza y acuarelas luminosas). «Automático» sigue al sistema en vivo.
+- Migración (`migrateMode`): quien aún tuviera el `light` de «Nocturno» guardado pasa a Arcade claro; lo demás no
+  guarda modo. Tests en `src/ui/theme.test.ts` (modo por defecto, Claro/Oscuro/Automático, valores antiguos, barras).
+- CSS: `color-scheme` lo pone el modo; tokens de las dos combinaciones nuevas en bloques propios de `index.css`; los
+  colores fijos de las reglas por tema pasan a variables (`--a-*` en Arcade, `--c-line/--c-shade/--c-ink/--paper` en
+  Cuaderno). `dark:` de Tailwind = modo oscuro (no se usaba). Nuevo `text-gold-ink` para cifras de XP en oro.
+- Selector (`ThemePicker`, bienvenida y Ajustes › Apariencia): los 2 temas con vista previa en el modo que tendrían
+  + 3 chips de modo → se ven las 4 combinaciones. Entrenador (`Coach`, prop `mode`) con marco de cada modo.
+- `meta theme-color` = fondo de cada combinación; Android: `SystemBars.setStyle` (iconos de la barra de estado claros
+  u oscuros). **No probado en un móvil real** (solo web).
+- Comprobado: contraste de tokens con script (texto ≥ 4,5:1 en las 4) y auditoría en el navegador a 375 px de Inicio,
+  Lecciones (mapa), Puzzles, Jugar, Progreso, Vitrina, Aperturas, Análisis, Ajustes, `/?v=kit` y la pantalla de fin
+  en las 4 combinaciones. Arreglado de paso en Cuaderno claro: `ok` y `flame` a 4,5:1 y las cifras de XP en oro.
+  Quedan sin tocar (ya pasaba en Cuaderno claro): nombre del entrenador en color de pilar (4,0:1) y los días futuros
+  del calendario de racha en gris tenue (intencionado, desactivados).
+- 587 tests, lint y build OK.
+- Skill `jaque-ui` actualizada (`.claude/skills/jaque-ui/SKILL.md` y su borrador `docs/jaque-ui-skill.md`).
+
 ## Iconos y entrenadores con sets libres (2026-12-21, rama `claude/iconos-detalle-1bfd15`)
 - Primero se redibujaron a mano con más volumen; no convenció, así que se pasó a **sets de licencia libre**:
   objetos con **Fluent Emoji** (Microsoft, MIT) en `public/art/*.svg`; piezas de ajedrez = las mismas del tablero

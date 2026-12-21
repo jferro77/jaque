@@ -4,6 +4,8 @@ export default {
   'Oscuro, con neón y brillo': 'Dark, with neon and glow',
   'Cuaderno': 'Sketchbook',
   'Papel claro, tinta y acuarela': 'Light paper, ink and watercolour',
+  'Claro, con neón y brillo': 'Light, with neon and glow',
+  'Papel oscuro, tiza y acuarela': 'Dark paper, chalk and watercolour',
   '¡Bien jugado!': 'Well played!',
   'Estilo de la app': 'App style',
   'Del tema': 'Theme',

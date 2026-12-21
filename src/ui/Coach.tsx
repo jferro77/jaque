@@ -1,4 +1,4 @@
-import { useId, type ReactNode } from 'react'
+import { useId, useSyncExternalStore, type ReactNode } from 'react'
 import { useCoach, type CoachId, type CoachMood } from './coachPrefs'
 import { useTheme, type ThemeId } from './theme'
 import { useEquipped } from './cosmetics'
@@ -163,11 +163,29 @@ function ringColor(mood: CoachMood, paper: boolean, own: string) {
  * Va dentro del marco del tema: Arcade (fondo con rejilla, aro de neón con arcos y piloto) o Cuaderno (disco de papel
  * con contorno de tinta, costura y sombra desplazada). El aro y el piloto cambian de color con el gesto.
  */
+type Mode = 'light' | 'dark'
+
+/** Modo claro/oscuro de la página (`<html data-mode>`); sin él, el propio del tema. */
+function subscribeMode(cb: () => void) {
+  if (typeof MutationObserver !== 'function') return () => {}
+  const mo = new MutationObserver(cb)
+  mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-mode', 'data-theme'] })
+  return () => mo.disconnect()
+}
+const readMode = (): Mode | null => {
+  const m = typeof document === 'undefined' ? null : document.documentElement.dataset.mode
+  return m === 'light' || m === 'dark' ? m : null
+}
+function usePageMode(): Mode | null {
+  return useSyncExternalStore(subscribeMode, readMode, () => null)
+}
+
 export default function Coach({
   mood = 'explica',
   size = 48,
   who,
   frame,
+  mode,
   acc,
   className = '',
 }: {
@@ -176,6 +194,8 @@ export default function Coach({
   who?: CoachId
   /** Fuerza el marco de un tema (vista previa). */
   frame?: ThemeId
+  /** Fuerza el modo claro/oscuro del marco (vista previa); por defecto, el actual. */
+  mode?: Mode
   /** Atuendo (vista previa); por defecto, el equipado en la vitrina. */
   acc?: string
   className?: string
@@ -184,11 +204,14 @@ export default function Coach({
   const chosen = useCoach()
   const theme = useTheme()
   const paper = (frame ?? theme) === 'cuaderno'
+  const page = usePageMode()
+  /** Arcade claro: pantalla lavanda; Cuaderno oscuro: disco de papel oscuro con contorno de tiza. */
+  const dark = (mode ?? (frame ? null : page) ?? (paper ? 'light' : 'dark')) === 'dark'
   const id = who ?? chosen
   const p = PERSONAS[id]
   const uid = useId().replace(/:/g, '')
   const ring = ringColor(mood, paper, p.bg)
-  const lineInk = 'var(--c-line, #3b2a1f)'
+  const lineInk = paper && dark ? '#e6d8bf' : '#3b2a1f'
   const ol = paper ? lineInk : '#140f24'
   const olw = paper ? 1.4 : 1
   return (
@@ -206,15 +229,15 @@ export default function Coach({
           ) : (
             <>
               <stop offset="0" stopColor={p.bg} stopOpacity="0.75" />
-              <stop offset="0.6" stopColor="#1a1035" />
-              <stop offset="1" stopColor="#07060f" />
+              <stop offset="0.6" stopColor={dark ? '#1a1035' : '#e4ddff'} />
+              <stop offset="1" stopColor={dark ? '#07060f' : '#cdc3f6'} />
             </>
           )}
         </radialGradient>
         {!paper && (
           <>
             <pattern id={`${uid}g`} width="8" height="8" patternUnits="userSpaceOnUse">
-              <path d="M8 0H0V8" fill="none" stroke="#ffffff" strokeOpacity="0.07" strokeWidth="0.6" />
+              <path d="M8 0H0V8" fill="none" stroke={dark ? '#ffffff' : '#5b3fd0'} strokeOpacity={dark ? 0.07 : 0.12} strokeWidth="0.6" />
             </pattern>
             <filter id={`${uid}f`} x="-30%" y="-30%" width="160%" height="160%">
               <feGaussianBlur stdDeviation="2.2" result="b" />
@@ -244,8 +267,8 @@ export default function Coach({
       </defs>
       {paper && (
         <>
-          <circle cx="50.5" cy="51" r="46.5" fill="var(--c-shade, #3b2a1f)" />
-          <circle cx="48" cy="48" r="46" fill="#fffaf0" />
+          <circle cx="50.5" cy="51" r="46.5" fill={dark ? '#0b0806' : '#3b2a1f'} />
+          <circle cx="48" cy="48" r="46" fill={dark ? '#2a231c' : '#fffaf0'} />
         </>
       )}
       <circle cx="48" cy="48" r="44" fill={`url(#${uid}b)`} />

@@ -1,28 +1,18 @@
 // Genera todos los iconos a partir de las imágenes maestras de assets/logo/ (las genera scripts/build-logo.ts:
-// rey lima con el «+» magenta sobre noche violácea; el logo anterior, en assets/logo/original-naranja/).
-//   icon.png        icono normal (el dibujo llega al 90 % del radio)
-//   icon-padded.png con más margen: maskable de la PWA y primer plano adaptativo de Android
+// rey de neón naranja sobre noche violeta).
+//   icon.png        icono normal; el rey ocupa el 64 % del alto y cabe entero en el círculo seguro de la PWA y Android
+//   icon-small.png  más cerca, para favicon y logo dentro de la app
 //   splash.png      pantalla de carga
-//   icon-small.svg  el mismo dibujo con esquinas redondeadas, para favicon y logo dentro de la app
 // Uso: node scripts/make-icons.ts && npx capacitor-assets generate --android
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
 import sharp from 'sharp'
 import { Resvg } from '@resvg/resvg-js'
 
 const L = 'assets/logo'
 const rounded = (size: number) =>
   Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}"><rect width="${size}" height="${size}" rx="${size * 0.22}"/></svg>`)
-// El dibujo de icon-padded.png se amplía un poco (recorte centrado): con el margen del icono adaptativo de
-// Android se veía demasiado pequeño. Con 1,12 la punta de la flecha sigue dentro del círculo de las máscaras.
-const PADDED_ZOOM = 1.12
 async function icon(src: string, size: number, file: string, round = false) {
-  let img = sharp(`${L}/${src}`)
-  if (src === 'icon-padded.png') {
-    const crop = Math.round(1024 / PADDED_ZOOM)
-    const off = Math.round((1024 - crop) / 2)
-    img = sharp(await img.extract({ left: off, top: off, width: crop, height: crop }).toBuffer())
-  }
-  img = img.resize(size, size, { kernel: 'lanczos3' })
+  let img = sharp(`${L}/${src}`).resize(size, size, { kernel: 'lanczos3' })
   if (round) img = img.composite([{ input: rounded(size), blend: 'dest-in' }])
   await img.png().toFile(file)
   console.log(file)
@@ -31,20 +21,16 @@ async function icon(src: string, size: number, file: string, round = false) {
 // Web y PWA
 await icon('icon.png', 192, 'public/pwa-192.png', true)
 await icon('icon.png', 512, 'public/pwa-512.png', true)
-await icon('icon-padded.png', 512, 'public/pwa-maskable-512.png')
+await icon('icon.png', 512, 'public/pwa-maskable-512.png')
 await icon('icon.png', 180, 'public/apple-touch-icon.png')
-// Logo dentro de la app y favicon: a 16–34 px el dibujo completo es un borrón, así que usan la variante simplificada.
-const small = readFileSync(`${L}/icon-small.svg`, 'utf8')
-for (const [size, file] of [[64, 'public/favicon.png'], [128, 'src/ui/logo.png']] as const) {
-  writeFileSync(file, new Resvg(small, { fitTo: { mode: 'width', value: size } }).render().asPng())
-  console.log(file)
-}
+await icon('icon-small.png', 64, 'public/favicon.png', true)
+await icon('icon-small.png', 128, 'src/ui/logo.png', true)
 
 // Android (entrada de capacitor-assets)
 mkdirSync('assets', { recursive: true })
 await icon('icon.png', 1024, 'assets/icon-only.png')
-await icon('icon-padded.png', 1024, 'assets/icon-foreground.png')
-await sharp(`${L}/icon-padded.png`).resize(1, 1).resize(1024, 1024, { kernel: 'nearest' }).png().toFile('assets/icon-background.png')
+await icon('icon.png', 1024, 'assets/icon-foreground.png')
+await sharp(`${L}/icon.png`).resize(1, 1).resize(1024, 1024, { kernel: 'nearest' }).png().toFile('assets/icon-background.png')
 await sharp(`${L}/splash.png`).png().toFile('assets/splash.png')
 await sharp(`${L}/splash.png`).png().toFile('assets/splash-dark.png')
 

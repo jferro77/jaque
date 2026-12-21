@@ -2435,3 +2435,12 @@ El usuario quiere que la revisión salga «igualita que Chess.com». Con la cach
 602 tests, 53 e2e, lint y build OK.
 
 **No probado:** en un móvil real (tiempo, memoria y calor con 2–3 motores). Sin desplegar ni regenerar el APK.
+
+### Icono nuevo: rey de neón (2026-12-21)
+- Imagen del usuario en `assets/logo/original-rey-neon.jpg`; `scripts/build-logo.ts` rellena las esquinas y saca las
+  maestras, `scripts/make-icons.ts` los iconos web, PWA, favicon, logo de la app y pantalla de carga, y
+  `npx capacitor-assets generate --android` los de Android. El rey ocupa el 64 % del alto y cabe entero en el círculo
+  seguro. Los logos anteriores están en `assets/logo/original-lima/` y `original-naranja/`.
+- **Probar en el móvil sin tocar los datos del usuario:** `gradlew assembleDebug -Ppruebas` genera `app.jaque.pruebas`,
+  que convive con `app.jaque` y tiene sus datos aparte. Compilar antes la web con `VITE_SUPABASE_*` vacías.
+- **Pendiente:** instalar en el móvil (Xiaomi pide confirmarlo en pantalla) y medir allí el análisis con varios motores.

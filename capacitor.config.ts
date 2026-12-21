@@ -12,13 +12,13 @@ const config: CapacitorConfig = {
     SplashScreen: {
       launchAutoHide: false, // lo oculta `initNative()` cuando la app ya ha arrancado
       launchShowDuration: 3000,
-      backgroundColor: '#e8b07e', // melocotón del icono (#f3c79a → #dd9a63)
+      backgroundColor: '#150837', // violeta del icono
       androidScaleType: 'CENTER_CROP',
       showSpinner: false,
     },
     LocalNotifications: {
       smallIcon: 'ic_stat_jaque',
-      iconColor: '#2f43d0',
+      iconColor: '#ff6b4a',
     },
   },
 }

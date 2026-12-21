@@ -1,38 +1,50 @@
-// Genera las imágenes maestras del logo «Nocturno» (rey lima con el «+» magenta del jaque sobre noche violácea)
-// en assets/logo/. Después: node scripts/make-icons.ts && npx capacitor-assets generate --android
-// El logo anterior (lupa naranja) está en assets/logo/original-naranja/ y en el historial de git.
-import { writeFileSync } from 'node:fs'
-import { Resvg } from '@resvg/resvg-js'
-
-/** Rey y «+» en un lienzo de 1024; `k` escala el dibujo alrededor del centro. */
-const mark = (k: number) => `<g transform="translate(512 512) scale(${k}) translate(-512 -512)">
-  <g fill="#c6f432">
-    <rect x="452" y="150" width="56" height="170" rx="14"/>
-    <rect x="400" y="200" width="160" height="54" rx="14"/>
-    <path d="M330 352C330 300 630 300 630 352L588 590H372Z"/>
-    <rect x="352" y="606" width="256" height="50" rx="25"/>
-    <path d="M392 672H568L618 800H342Z"/>
-    <rect x="282" y="812" width="396" height="78" rx="34"/>
-  </g>
-  <g fill="#ff4d94">
-    <rect x="723" y="222" width="46" height="170" rx="23"/>
-    <rect x="661" y="284" width="170" height="46" rx="23"/>
-  </g>
-</g>`
-
-const bg = (size: number, rx: number) => `<defs>
-  <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2e2660"/><stop offset="1" stop-color="#14121f"/></linearGradient>
-  <radialGradient id="r" cx="0.45" cy="0.55" r="0.5"><stop offset="0" stop-color="#c6f432" stop-opacity="0.16"/><stop offset="1" stop-color="#c6f432" stop-opacity="0"/></radialGradient>
-</defs><rect width="${size}" height="${size}" rx="${rx}" fill="url(#g)"/><rect width="${size}" height="${size}" rx="${rx}" fill="url(#r)"/>`
-
-const svg = (body: string, size = 1024) => `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">${body}</svg>`
-const png = (s: string, w: number) => new Resvg(s, { fitTo: { mode: 'width', value: w } }).render().asPng()
+// Genera las imágenes maestras del logo (rey de neón naranja sobre noche violeta) en assets/logo/ a partir de
+// original-rey-neon.jpg, que viene con las esquinas redondeadas sobre blanco: se rellenan con el propio fondo para
+// que cada plataforma recorte la forma. Después: node scripts/make-icons.ts && npx capacitor-assets generate --android
+// Logos anteriores: assets/logo/original-lima/ y assets/logo/original-naranja/.
+import sharp from 'sharp'
 
 const L = 'assets/logo'
-writeFileSync(`${L}/icon.png`, png(svg(bg(1024, 0) + mark(0.92)), 1024))
-writeFileSync(`${L}/icon-padded.png`, png(svg(bg(1024, 0) + mark(0.66)), 1024))
-// Logo de la interfaz y favicon: el mismo dibujo, algo más grande (a 16–34 px se lee igual, es una silueta).
-writeFileSync(`${L}/icon-small.svg`, svg(bg(1024, 225) + mark(1.02)))
-// Pantalla de carga: fondo liso de la app y el dibujo en el centro.
-writeFileSync(`${L}/splash.png`, png(svg(`<rect width="1024" height="1024" fill="#14121f"/>` + mark(0.34)), 2732))
-console.log('assets/logo: icon.png, icon-padded.png, icon-small.svg, splash.png')
+const N = 1024
+const { data: src } = await sharp(`${L}/original-rey-neon.jpg`).resize(N, N).removeAlpha().raw().toBuffer({ resolveWithObject: true })
+
+/** ¿Está dentro del cuadrado redondeado del original? (con margen, para no arrastrar el borde suavizado) */
+const INSET = 10
+const RADIUS = 200
+function inside(x: number, y: number): boolean {
+  const c = N / 2
+  const dx = Math.abs(x - c)
+  const dy = Math.abs(y - c)
+  const half = c - INSET
+  if (dx > half || dy > half) return false
+  const ex = dx - (half - RADIUS)
+  const ey = dy - (half - RADIUS)
+  return ex <= 0 || ey <= 0 || Math.hypot(ex, ey) <= RADIUS
+}
+
+// Fuera de la forma: el color del punto más cercano hacia el centro que sí está dentro.
+const full = Buffer.from(src)
+for (let y = 0; y < N; y++)
+  for (let x = 0; x < N; x++) {
+    let k = 1
+    while (!inside(N / 2 + (x - N / 2) * k, N / 2 + (y - N / 2) * k)) k -= 0.002
+    if (k === 1) continue
+    const from = (Math.round(N / 2 + (y - N / 2) * k) * N + Math.round(N / 2 + (x - N / 2) * k)) * 3
+    src.copy(full, (y * N + x) * 3, from, from + 3)
+  }
+const icon = await sharp(full, { raw: { width: N, height: N, channels: 3 } }).png().toBuffer()
+await sharp(icon).toFile(`${L}/icon.png`)
+
+// Interfaz y favicon (16–34 px): el mismo dibujo más cerca, para que el rey se distinga.
+const crop = Math.round(N / 1.3)
+const off = Math.round((N - crop) / 2)
+await sharp(icon).extract({ left: off, top: off, width: crop, height: crop }).resize(N, N).png().toFile(`${L}/icon-small.png`)
+
+// Pantalla de carga: el icono en el centro, fundido con un fondo liso de su mismo color.
+const BG = '#150837'
+const fade = Buffer.from(
+  `<svg xmlns="http://www.w3.org/2000/svg" width="${N}" height="${N}"><defs><radialGradient id="f"><stop offset="0.72" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="${N}" height="${N}" fill="url(#f)"/></svg>`,
+)
+const soft = await sharp(icon).ensureAlpha().composite([{ input: fade, blend: 'dest-in' }]).png().toBuffer()
+await sharp({ create: { width: 2732, height: 2732, channels: 3, background: BG } }).composite([{ input: soft }]).png().toFile(`${L}/splash.png`)
+console.log('assets/logo: icon.png, icon-small.png, splash.png')

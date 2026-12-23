@@ -2472,7 +2472,7 @@ El usuario quiere que la revisión salga «igualita que Chess.com». Con la cach
   saltar en cualquier paso. A quien ya usaba la app no le sale solo (`jaque:tour`: `pending` | `done`).
 - Volver a verlo: tarjeta en Cuenta, menú «Más» (móvil) y menú lateral (escritorio).
 - Análisis solo se señala, no se abre: abrirlo arrancaría el motor.
-- Pruebas: `e2e/tour.spec.ts` (3 tamaños, saltar y repetir). Desplegado en la web el 2026-12-23 con lo de amigos; APK compilado, falta instalarlo en el móvil.
+- Pruebas: `e2e/tour.spec.ts` (3 tamaños, saltar y repetir). Desplegado en la web el 2026-12-23 con lo de amigos; instalado también en el móvil.
 
 ### Amigos: Elo, brillantes, partidas y tablón (2026-12-23)
 - En Progreso › «Con tus amigos»: Elo y brillantes de cada uno, **tablón** con los últimos brillantes y perfil

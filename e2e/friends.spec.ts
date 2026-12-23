@@ -13,12 +13,15 @@ async function fakeServer(page: Page) {
   const base = { week: '2026-01-05', xp: 0, days: 0, lessons: 0, puzzles: 0, frame: 'none', updated_at: '' }
   const now = Date.now()
   const brilliant = (user_id: string, key: string, minsAgo: number): Row => ({ user_id, key: key.repeat(32), fen: FEN, uci: 'a1a8', game: 'e'.repeat(32), ply: 6, played_at: new Date(now - minsAgo * 60_000).toISOString(), created_at: new Date(now - minsAgo * 60_000).toISOString() })
+  const feat = (user_id: string, kind: string, value: string, minsAgo: number): Row => ({ user_id, kind, value, at: new Date(now - minsAgo * 60_000).toISOString(), created_at: new Date(now - minsAgo * 60_000).toISOString() })
   const s = {
     cards: [
-      { ...base, user_id: ME, code: 'AAAAAA', name: 'Yo', level: 3, share_games: false, elo: null, brilliants: 0 },
+      { ...base, user_id: ME, code: 'AAAAAA', name: 'Yo', level: 3, share_games: false, share_feats: false, elo: null, brilliants: 0 },
       { ...base, user_id: ANA, code: 'BBBBBB', name: 'Ana', level: 7, share_games: true, elo: 1240, brilliants: 1 },
     ] as Row[],
     brilliants: [brilliant(ANA, 'a', 90)],
+    feats: [feat(ANA, 'elo', '1200', 200), feat(ANA, 'achievement', 'puzzles-2', 260), feat(ANA, 'achievement', 'streak-2', 261)],
+    feat,
     posted: [] as Row[],
     games: Array.from({ length: 23 }, (_, i): Row => ({
       user_id: ANA,
@@ -56,6 +59,19 @@ async function fakeServer(page: Page) {
       s.cards[0].share_games = req.postDataJSON().p_on
       s.cards[0].share_since = req.postDataJSON().p_on ? new Date().toISOString() : null
       return json(null)
+    }
+    if (url.pathname.endsWith('/rpc/share_feats')) {
+      s.cards[0].share_feats = req.postDataJSON().p_on
+      return json(null)
+    }
+    if (url.pathname.endsWith('/friend_feats')) {
+      if (req.method() === 'POST') {
+        s.feats.push(...(req.postDataJSON() as Row[]).map((r) => ({ ...r, created_at: new Date().toISOString() })))
+        return json(null, 201)
+      }
+      const q = (k: string, op: string) => (url.searchParams.get(k)?.startsWith(`${op}.`) ? url.searchParams.get(k)!.slice(op.length + 1) : null)
+      const [only, not, since] = [q('user_id', 'eq'), q('user_id', 'neq'), q('created_at', 'gt')]
+      return json(s.feats.filter((r) => (!only || r.user_id === only) && (!not || r.user_id !== not) && (!since || String(r.created_at) > since)).sort((a, b) => String(b.created_at).localeCompare(String(a.created_at))))
     }
     if (url.pathname.endsWith('/friend_cards')) {
       if (req.method() === 'PATCH') Object.assign(s.cards[0], req.postDataJSON())
@@ -114,20 +130,27 @@ for (const [name, size] of [
         await db.games.put({ id, source: 'lichess', playedAt: at, speed: 'blitz', white: 'yo', black: 'RivalSecreto', userColor: 'white', result: '1-0', moves, ...(practice && { practice: true }) })
         await db.reviews.put(review)
       }
+      // Nivel 3.
+      await db.xp.put({ id: `${at}:x`, at, day: new Date(at).toISOString().slice(0, 10), source: 'puzzle', amount: 230 })
     }, Date.now() - 3_600_000)
 
     await page.goto(`${URL}/?v=progress`)
     const card = page.getByTestId('friends-card')
-    await expect(card.getByTestId('friends-feed').getByText('Ana ha hecho un brillante')).toBeVisible()
+    const entry = (who: string, what: string) => card.getByRole('article').filter({ hasText: who }).filter({ hasText: what })
+    await expect(entry('Ana', 'Ha hecho un brillante')).toBeVisible()
+    await expect(entry('Ana', 'Ha llegado a 1200 de Elo')).toBeVisible()
+    await expect(entry('Ana', 'Ha conseguido 2 logros')).toContainText('Ojo táctico')
     await expect(card.getByText('Elo 1240')).toBeVisible()
     const fits = () => page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)
     expect(await fits()).toBe(true)
     // Sin mi permiso no sube nada mío.
     expect(server.posted).toEqual([])
+    expect(server.feats).toHaveLength(3)
     await card.scrollIntoViewIfNeeded()
     await page.screenshot({ path: info.outputPath('antes.png') })
     await card.getByRole('button', { name: 'Compartirlos' }).click()
-    await expect(card.getByText('Has hecho un brillante')).toBeVisible()
+    await expect(entry('Tú', 'Has hecho un brillante')).toBeVisible()
+    await expect(entry('Tú', 'Has subido al nivel 3')).toBeVisible()
     await expect(card.getByTestId('share-games')).toHaveCount(0)
     expect(new Set(server.posted.map((r) => r.key)).size).toBe(1)
     expect(Object.keys(server.posted[0]).sort()).toEqual(['fen', 'game', 'key', 'played_at', 'ply', 'uci', 'user_id'])
@@ -149,6 +172,13 @@ for (const [name, size] of [
     await expect(page.getByTestId('friend-toast')).toContainText('¡Ana ha hecho un brillante!')
     await page.waitForTimeout(500)
     await page.screenshot({ path: info.outputPath('aviso.png') })
+    // Y luego sube de Elo.
+    await page.getByTestId('friend-toast').getByRole('button', { name: 'Cerrar aviso' }).click()
+    server.feats.push(server.feat(ANA, 'elo', '1250', 0))
+    await expect(async () => {
+      await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')))
+      await expect(page.getByTestId('friend-toast')).toContainText('¡Ana ha llegado a 1250 de Elo!', { timeout: 800 })
+    }).toPass()
     await page.getByTestId('friend-toast').getByRole('button', { name: 'Ver', exact: true }).click()
 
     const profile = page.getByTestId('friend-page')

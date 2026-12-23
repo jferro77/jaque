@@ -161,6 +161,9 @@ Después, `supabase/migrations/0009_friend_brilliants.sql` (igual: transacción,
 (`friend_brilliants`) y sus últimas 300 partidas (`friend_games`). RLS: solo tú y tus amigos. El total de brillantes y el
 tope de partidas los llevan triggers. **Aplicarla antes de publicar la app nueva**: esta pide las columnas nuevas.
 
+`supabase/migrations/0010_friend_feats.sql` añade los logros del tablón (`friend_feats`) con permiso aparte
+(`share_feats`, RPC `share_feats(bool)`). Puede aplicarse antes o después de publicar la app.
+
 ## 11. Correos de acceso
 Asuntos y textos en `supabase/config.toml` y `supabase/templates/`: español, o inglés si la cuenta usa la app en inglés
 (`user_metadata.lang`, que mantiene `syncStore.ts`). Ver cambios y aplicarlos (no toca lo que no está en el fichero):

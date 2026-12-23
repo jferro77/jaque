@@ -13,7 +13,10 @@ import { t } from '../i18n/index.ts'
  * ya calculadas, así se puede probar sin motor y reutilizar en Node (scripts/analyze-user.ts).
  */
 
-/** Cambia al subir umbrales o fórmulas: las revisiones guardadas con otra versión se rehacen. */
+/**
+ * Cambia al subir umbrales o fórmulas. Lo ya analizado con otra versión sigue valiendo: actualizar la app nunca lo
+ * rehace sola (tarda y gasta batería); se puede pedir en los ajustes del análisis.
+ */
 export const REVIEW_VERSION = 4
 
 export type MoveClass =

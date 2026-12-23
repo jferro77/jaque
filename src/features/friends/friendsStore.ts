@@ -1,5 +1,7 @@
 import { t, tk } from '../../i18n'
 import { db } from '../../lib/db'
+import { eloFeat, FEAT_DAYS, levelFeats } from '../../lib/friendFeats'
+import type { Feat, FriendFeat } from '../../lib/friendFeed'
 import { newFriendCode, type FriendCard } from '../../lib/friends'
 import { tally, weekStart } from '../../lib/ghost'
 import { claimDevice } from '../../lib/sync'
@@ -46,7 +48,8 @@ export async function client() {
   return s
 }
 
-const COLS = 'user_id,code,name,week,xp,days,lessons,puzzles,level,frame,share_games,share_since,elo,brilliants,updated_at'
+/** Todas las columnas: así una app nueva sigue funcionando con un servidor al que aún le falta alguna. */
+const COLS = '*'
 
 /** Tu tarjeta y las de tus amigos (la política del servidor solo deja ver esas). */
 export async function loadCards(myId: string): Promise<{ mine: FriendCard | null; friends: FriendCard[] }> {
@@ -58,6 +61,7 @@ export async function loadCards(myId: string): Promise<{ mine: FriendCard | null
   if (mine) localStorage.setItem(FRIENDS_ON_KEY, myId)
   else localStorage.removeItem(FRIENDS_ON_KEY)
   sharing = mine?.share_games ? (mine.share_since ?? 'si') : null
+  feats = !!mine?.share_games && !!mine.share_feats
   return { mine, friends: cards.filter((c) => c.user_id !== myId) }
 }
 
@@ -115,6 +119,8 @@ const REFRESH_MS = 10 * 60_000
 /** Desde cuándo comparto Elo, brillantes y partidas (null = no). Se sabe al leer mi tarjeta. */
 let sharing: string | null = null
 export const sharingSince = () => sharing
+/** ¿Anuncio mis subidas y logros? */
+let feats = false
 let lastRefresh = 0
 
 /** Actualiza las cifras de tu tarjeta (sin tocar alias ni código). */
@@ -123,13 +129,38 @@ export async function refreshCard(myId: string): Promise<void> {
   if ((await claimDevice(myId)) === 'other') return
   const s = await client()
   // Sin datos en este dispositivo no se pisa el Elo que publicó otro.
-  const elo = sharing ? (await loadStrength())?.rating : undefined
+  const strength = sharing ? await loadStrength() : null
+  const elo = strength?.rating
   const { error } = await s
     .from('friend_cards')
     .update({ ...(await myWeek()), ...(elo ? { elo: Math.max(100, Math.min(3500, Math.round(elo))) } : {}) })
     .eq('user_id', myId)
   if (error) fail(error)
   lastRefresh = Date.now()
+  // El Elo solo se anuncia si sale de partidas reales.
+  if (feats) await publishFeats(myId, strength?.fromGames ? strength.rating : null)
+}
+
+/** Sube tus niveles, logros y marcas de Elo recientes que falten. */
+async function publishFeats(myId: string, elo: number | null): Promise<void> {
+  const now = Date.now()
+  const since = now - FEAT_DAYS * 86_400_000
+  const s = await client()
+  const { data, error } = await s.from('friend_feats').select('kind,value').eq('user_id', myId)
+  if (error) fail(error)
+  const sent = (data ?? []) as Pick<FriendFeat, 'kind' | 'value'>[]
+  const mark = elo === null ? null : eloFeat(elo, sent.filter((f) => f.kind === 'elo').map((f) => Number(f.value)), now)
+  const [events, achievements] = await Promise.all([db.xp.toArray(), db.achievements.toArray()])
+  const mine: Feat[] = [
+    ...levelFeats(events, since),
+    ...achievements.filter((a) => a.at >= since).map((a): Feat => ({ kind: 'achievement', value: a.id, at: a.at })),
+    ...(mark ? [mark] : []),
+  ]
+  const have = new Set(sent.map((f) => `${f.kind}:${f.value}`))
+  const rows = mine.filter((f) => !have.has(`${f.kind}:${f.value}`)).map((f) => ({ user_id: myId, kind: f.kind, value: f.value, at: new Date(f.at).toISOString() }))
+  if (!rows.length) return
+  const r = await s.from('friend_feats').upsert(rows, { onConflict: 'user_id,kind,value', ignoreDuplicates: true })
+  if (r.error) fail(r.error)
 }
 
 /** Al ganar XP, como mucho cada 10 minutos, se suben tus cifras de la semana si juegas con amigos. */
@@ -151,8 +182,16 @@ export async function setShareGames(myId: string, on: boolean): Promise<void> {
   const s = await client()
   const { error } = await s.rpc('share_games', { p_on: on })
   if (error) fail(error)
+  if (on) await setShareFeats().catch(() => {}) // sin 0010 en el servidor, solo las partidas
   await loadCards(myId)
   if (on) await refreshCard(myId)
+}
+
+/** Permiso para anunciar subidas y logros. Se quita con el de las partidas. */
+export async function setShareFeats(): Promise<void> {
+  const s = await client()
+  const { error } = await s.rpc('share_feats', { p_on: true })
+  if (error) fail(error)
 }
 
 const ERRORS: Record<FriendsError, string> = {

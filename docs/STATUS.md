@@ -2494,3 +2494,14 @@ El usuario quiere que la revisión salga «igualita que Chess.com». Con la cach
 - Las 6 plantillas de Supabase, en español, o en inglés si la cuenta usa la app en inglés (`user_metadata.lang`).
   Ficheros en `supabase/config.toml` y `supabase/templates/`; **aplicadas en producción** con `supabase config push`.
   Hasta publicar la app nueva nadie tiene idioma guardado: todos en español. No se ha enviado un correo de prueba.
+
+### Tablón con logros y análisis que no se repiten (2026-12-23)
+- **Reanálisis**: subir `REVIEW_VERSION` daba por caducado todo lo analizado y se rehacía solo (129 partidas en el móvil
+  el 22). Ahora un análisis de otra versión vale (`pendingGames`, `pendingIds`); se rehace a mano en Partidas › Ajustes
+  del análisis. Además Partidas pinta partidas y análisis a la vez (antes, al abrir, parecía «0 analizadas»).
+- **Tablón** (`Feed.tsx`): agrupado por persona, día y tipo (`groupFeed`), con emblema, nombre y color de cada uno; cada
+  tablero abre su partida. Entran las marcas de Elo (cada 50, solo si superan la mejor anunciada y salen de partidas
+  reales), los niveles y los logros de los últimos 30 días (`lib/friendFeats.ts`, `friend_feats`); también avisan.
+- Permiso aparte (`friend_cards.share_feats`): quien ya compartía partidas tiene que aceptarlo.
+- Servidor: `0010_friend_feats.sql`, **sin aplicar en producción**. Sin ella la app nueva funciona y el tablón sale solo
+  con brillantes. Instalado en el móvil; web sin publicar.

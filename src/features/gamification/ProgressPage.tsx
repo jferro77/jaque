@@ -33,7 +33,7 @@ import RichIcon from '../../ui/RichIcon'
 
 
 /** Progreso: racha y calendario, XP y objetivo, récords, logros (resumen) y recordatorios. */
-export default function ProgressPage({ onAchievements, onCollection, onAccount, onPlacement, onFriend, pathNav }: { onFriend: (id: string) => void; onAchievements: () => void; onCollection: () => void; onAccount: () => void; onPlacement: () => void; pathNav: LevelPathNav }) {
+export default function ProgressPage({ onAchievements, onCollection, onAccount, onPlacement, onFriend, pathNav }: { onFriend: (id: string, game?: string, ply?: number) => void; onAchievements: () => void; onCollection: () => void; onAccount: () => void; onPlacement: () => void; pathNav: LevelPathNav }) {
   const { data: g, error, retry } = useGamiState()
   if (!g && error) return <Notice title={t('No se pudo cargar tu progreso')} actions={[{ label: t('Reintentar'), onClick: retry, primary: true }]} />
   if (!g) return <p className="text-gray-400">{t('Cargando…')}</p>

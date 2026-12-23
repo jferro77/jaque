@@ -8,21 +8,22 @@ import { shareText } from '../../lib/share'
 import { dayKey } from '../../lib/xp'
 import { GameButton, GlowBar, LevelBadge } from '../../ui/game'
 import Icon from '../../ui/Icon'
+import RichIcon from '../../ui/RichIcon'
 import { juice } from '../../ui/juice'
 import { useSyncState } from '../account/syncStore'
 import MoveBadge from '../review/MoveBadge'
-import { addFriend, errText, leaveFriends, loadCards, publishCard, refreshCard, removeFriend, setShareGames } from './friendsStore'
+import { addFriend, errText, leaveFriends, loadCards, publishCard, refreshCard, removeFriend, setShareFeats, setShareGames } from './friendsStore'
 import { loadFeed, publishMine } from './feedStore'
 import Feed from './Feed'
 
-/** Entradas del tablón en Progreso. */
-const FEED_SIZE = 12
+/** Brillantes y logros que se piden para el tablón (salen agrupados y por páginas). */
+const FEED_SIZE = 100
 
 /**
  * Diversión F7 · Competición (b): **amigos**. Publicas tu semana con un alias y compartes tu código; quien lo añade
  * aparece en la clasificación de la semana (personas reales, nunca rivales simulados) y en la meta común.
  */
-export default function FriendsCard({ onAccount, onFriend }: { onAccount: () => void; onFriend: (id: string) => void }) {
+export default function FriendsCard({ onAccount, onFriend }: { onAccount: () => void; onFriend: (id: string, game?: string, ply?: number) => void }) {
   const { configured, user } = useSyncState()
   const [mine, setMine] = useState<FriendCard | null>(null)
   const [friends, setFriends] = useState<FriendCard[]>([])
@@ -203,8 +204,19 @@ export default function FriendsCard({ onAccount, onFriend }: { onAccount: () => 
           <p className="flex items-center gap-2 font-extrabold">
             <MoveBadge cls="brilliant" size={22} /> {t('Presume de tus partidas')}
           </p>
-          <p className="text-sm text-gray-300">{t('Tus amigos verán tu Elo en Jaque, tus brillantes y tus últimas 300 partidas, con el nombre de los jugadores.')}</p>
+          <p className="text-sm text-gray-300">{t('Tus amigos verán tu Elo en Jaque, tus brillantes, tus logros y tus últimas 300 partidas, con el nombre de los jugadores.')}</p>
           <button className="btn btn-primary" disabled={busy} onClick={() => void run(() => setShareGames(user.id, true)).then((ok) => ok && juice('star'))}>
+            {t('Compartirlos')}
+          </button>
+        </div>
+      )}
+      {mine.share_games && mine.share_feats === false && (
+        <div className="space-y-2 rounded-[12px] border-2 border-brand bg-brand-soft p-3" data-testid="share-feats">
+          <p className="flex items-center gap-2 font-extrabold">
+            <RichIcon name="trophy" size={24} /> {t('Presume de tus logros')}
+          </p>
+          <p className="text-sm text-gray-300">{t('Saldrá en el tablón cuando subas de Elo o de nivel y cuando consigas un logro.')}</p>
+          <button className="btn btn-primary" disabled={busy} onClick={() => void run(setShareFeats).then((ok) => ok && juice('star'))}>
             {t('Compartirlos')}
           </button>
         </div>
@@ -212,7 +224,7 @@ export default function FriendsCard({ onAccount, onFriend }: { onAccount: () => 
       {feed.length > 0 && (
         <div className="space-y-2">
           <h3 className="text-base font-extrabold">{t('Tablón')}</h3>
-          <Feed items={feed} onFriend={onFriend} />
+          <Feed items={feed} cards={[mine, ...friends]} onFriend={onFriend} />
         </div>
       )}
       {friends.length === 0 && <p className="text-sm text-gray-300">{t('Aún no tienes amigos aquí. Comparte tu código o escribe el de alguien.')}</p>}
@@ -252,7 +264,7 @@ export default function FriendsCard({ onAccount, onFriend }: { onAccount: () => 
           className="block text-sm font-semibold text-gray-400 underline-offset-4 hover:underline"
           disabled={busy}
           onClick={() => {
-            if (confirm(t('¿Dejar de compartir tu Elo, tus brillantes y tus partidas? Tus amigos dejarán de verlos.'))) void run(() => setShareGames(user.id, false))
+            if (confirm(t('¿Dejar de compartir tu Elo, tus brillantes, tus logros y tus partidas? Tus amigos dejarán de verlos.'))) void run(() => setShareGames(user.id, false))
           }}
         >
           {t('Ocultar mi Elo y mis partidas')}

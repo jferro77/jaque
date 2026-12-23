@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { t } from '../../i18n'
-import type { FeedItem } from '../../lib/friendFeed'
+import type { BrilliantItem } from '../../lib/friendFeed'
 import type { FriendGame } from '../../lib/friendGames'
 import type { FriendCard } from '../../lib/friends'
 import { timeAgo } from '../../lib/format'
@@ -16,7 +16,7 @@ import { useSyncState } from '../account/syncStore'
 import Board from '../board/Board'
 import MoveBadge from '../review/MoveBadge'
 import GameRow from '../review/GameRow'
-import { loadFeed, loadFriendGames } from './feedStore'
+import { loadBrilliants, loadFriendGames } from './feedStore'
 import { errText, loadCards } from './friendsStore'
 
 /** Brillantes que se dibujan de golpe (cada uno es un tablero) y los que se piden. */
@@ -28,7 +28,7 @@ const GAMES_PAGE = 20
 export default function FriendPage({ id, onBack, onGame }: { id: string; onBack: () => void; onGame: (key: string, ply?: number) => void }) {
   const { configured, user } = useSyncState()
   const myId = user?.id
-  const [data, setData] = useState<{ card: FriendCard | null; mine: FriendCard | null; items: FeedItem[] } | null>(null)
+  const [data, setData] = useState<{ card: FriendCard | null; mine: FriendCard | null; items: BrilliantItem[] } | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [shown, setShown] = useState(PAGE)
 
@@ -41,7 +41,7 @@ export default function FriendPage({ id, onBack, onGame }: { id: string; onBack:
     try {
       const { mine, friends } = await loadCards(myId)
       const card = id === myId ? mine : (friends.find((f) => f.user_id === id) ?? null)
-      const [items, first] = card?.share_games ? await Promise.all([loadFeed([card], myId, MAX, id), loadFriendGames(id, 0, GAMES_PAGE)]) : [[], []]
+      const [items, first] = card?.share_games ? await Promise.all([loadBrilliants([card], myId, MAX, id), loadFriendGames(id, 0, GAMES_PAGE)]) : [[], []]
       setGames(first)
       setMoreGames(first.length === GAMES_PAGE)
       setData({ card, mine, items })

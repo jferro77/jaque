@@ -1,5 +1,5 @@
 import { db } from '../../lib/db'
-import { feedOf, newsOf, type FeedItem, type FriendBrilliant, type FriendNews } from '../../lib/friendFeed'
+import { featsOf, feedOf, newsOf, type BrilliantItem, type FeedItem, type FriendBrilliant, type FriendFeat, type FriendNews } from '../../lib/friendFeed'
 import { fromFriendGame, toFriendGame, type FriendGame, type FriendGameRow } from '../../lib/friendGames'
 import type { FriendCard } from '../../lib/friends'
 import { loadGameDigest } from '../../lib/gameDigest'
@@ -11,6 +11,7 @@ import { client, fail, FRIENDS_ON_KEY, loadCards, refreshCard, sharingSince } fr
 /** Tablón y partidas de amigos: publicar lo tuyo, leer lo de todos y avisar de los brillantes nuevos. */
 
 const BRILLIANT_COLS = 'user_id,key,fen,uci,game,ply,played_at,created_at'
+const FEAT_COLS = 'user_id,kind,value,at,created_at'
 const GAME_COLS = 'user_id,key,source,played_at,speed,white,black,white_rating,black_rating,user_color,result,opening,classes,white_accuracy,black_accuracy'
 const MAX_BRILLIANTS = 500
 /** El servidor guarda las 300 más recientes de cada uno. */
@@ -113,8 +114,8 @@ export async function loadFriendGame(userId: string, key: string): Promise<Frien
   return row ? fromFriendGame(row) : null
 }
 
-/** El tablón: últimos brillantes tuyos y de tus amigos (o solo los de `userId`). */
-export async function loadFeed(cards: FriendCard[], myId: string, limit: number, userId?: string): Promise<FeedItem[]> {
+/** Últimos brillantes tuyos y de tus amigos (o solo los de `userId`). */
+export async function loadBrilliants(cards: FriendCard[], myId: string, limit: number, userId?: string): Promise<BrilliantItem[]> {
   const s = await client()
   let q = s.from('friend_brilliants').select(BRILLIANT_COLS)
   if (userId) q = q.eq('user_id', userId)
@@ -123,29 +124,47 @@ export async function loadFeed(cards: FriendCard[], myId: string, limit: number,
   return feedOf((data ?? []) as FriendBrilliant[], cards, myId)
 }
 
+/** El tablón: últimos brillantes y logros de todos. */
+export async function loadFeed(cards: FriendCard[], myId: string, limit: number): Promise<FeedItem[]> {
+  const s = await client()
+  const [brilliants, feats] = await Promise.all([loadBrilliants(cards, myId, limit), s.from('friend_feats').select(FEAT_COLS).order('at', { ascending: false }).limit(limit)])
+  // Si fallan los logros (o el servidor aún no los tiene), el tablón sale con los brillantes.
+  return [...brilliants, ...featsOf((feats.data ?? []) as FriendFeat[], cards, myId)]
+}
+
 /** Marca (hora del servidor) hasta la que ya se han mirado las novedades, por usuario. */
 const seenKey = (myId: string) => `jaque:friendsSeen:${myId}`
+const featsSeenKey = (myId: string) => `jaque:friendsFeatsSeen:${myId}`
 
-/** Brillantes de amigos publicados desde la última vez. La primera vez solo apunta por dónde va: no avisa de lo antiguo. */
-async function checkNews(myId: string): Promise<FriendNews | null> {
+/** Filas de amigos publicadas desde la última vez. La primera vez solo apunta por dónde va: no avisa de lo antiguo. */
+async function fresh<T extends { created_at: string }>(table: string, cols: string, myId: string, key: string): Promise<T[]> {
   const s = await client()
-  const since = localStorage.getItem(seenKey(myId))
-  let q = s.from('friend_brilliants').select(BRILLIANT_COLS).neq('user_id', myId)
+  const since = localStorage.getItem(key)
+  let q = s.from(table).select(cols).neq('user_id', myId)
   if (since) q = q.gt('created_at', since)
   const { data, error } = await q.order('created_at', { ascending: false }).limit(since ? 100 : 1)
   if (error) fail(error)
-  const rows = (data ?? []) as FriendBrilliant[]
-  if (rows.length || !since) localStorage.setItem(seenKey(myId), rows[0]?.created_at ?? '1970-01-01T00:00:00Z')
-  if (!since || !rows.length) return null
+  const rows = (data ?? []) as unknown as T[]
+  if (rows.length || !since) localStorage.setItem(key, rows[0]?.created_at ?? '1970-01-01T00:00:00Z')
+  return since ? rows : []
+}
+
+/** Brillantes y logros de amigos desde la última vez. */
+async function checkNews(myId: string): Promise<FriendNews | null> {
+  const [brilliants, feats] = await Promise.all([
+    fresh<FriendBrilliant>('friend_brilliants', BRILLIANT_COLS, myId, seenKey(myId)),
+    fresh<FriendFeat>('friend_feats', FEAT_COLS, myId, featsSeenKey(myId)).catch(() => []),
+  ])
+  if (!brilliants.length && !feats.length) return null
   const { friends } = await loadCards(myId)
-  return newsOf(feedOf(rows, friends, myId))
+  return newsOf([...feedOf(brilliants, friends, myId), ...featsOf(feats, friends, myId)])
 }
 
 const NEWS_MS = 60_000
 
 /**
  * Con sesión y tarjeta: publica lo tuyo al importar o analizar partidas (`events`) y mira cada minuto (con la app a la vista) si
- * tus amigos han hecho alguno. Devuelve la función para parar.
+ * tus amigos tienen novedades. Devuelve la función para parar.
  */
 export function watchFriends(myId: string, events: string[], onNews: (n: FriendNews) => void): () => void {
   let stopped = false

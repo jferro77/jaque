@@ -60,6 +60,8 @@ export default function ReviewPage({
   level: number
   nav: InsightsNav & { onAccount: () => void }
 }) {
+  /** Partidas y análisis llegan juntos: si no, al abrir parecía que estaban todas sin analizar. */
+  const [loaded, setLoaded] = useState(false)
   const [games, setGames] = useState<ImportedGame[]>([])
   const [reviews, setReviews] = useState<Map<string, GameReview>>(new Map())
   const [settings, setSettings] = useState<AnalysisSettings>(defaultAnalysis)
@@ -70,10 +72,12 @@ export default function ReviewPage({
   useEffect(() => {
     const load = async () => {
       const s = await analysisSettings()
+      const [list, done, left] = await Promise.all([db.games.orderBy('playedAt').reverse().toArray(), db.reviews.toArray(), pendingGames(s.limit)])
       setSettings(s)
-      setGames(await db.games.orderBy('playedAt').reverse().toArray())
-      setReviews(new Map((await db.reviews.toArray()).map((r) => [r.gameId, r])))
-      setPending((await pendingGames(s.limit)).length)
+      setGames(list)
+      setReviews(new Map(done.map((r) => [r.gameId, r])))
+      setPending(left.length)
+      setLoaded(true)
     }
     load()
     window.addEventListener(REVIEWS_EVENT, load)
@@ -87,7 +91,9 @@ export default function ReviewPage({
   const [showSettings, setShowSettings] = useState(false)
   const [askAll, setAskAll] = useState(false)
   const all = allStatus()
-  const analyzedNow = useMemo(() => [...reviews.values()].filter((r) => r.version === REVIEW_VERSION).length, [reviews])
+  const analyzedNow = useMemo(() => games.filter((g) => reviews.has(g.id)).length, [games, reviews])
+  /** Analizadas con criterios anteriores: valen, pero se pueden rehacer a mano. */
+  const outdated = useMemo(() => games.filter((g) => (reviews.get(g.id)?.version ?? REVIEW_VERSION) !== REVIEW_VERSION).map((g) => g.id), [games, reviews])
   const unanalyzed = Math.max(0, games.length - analyzedNow)
   // Lo medido aquí manda sobre la tabla (se lee al abrir el aviso: depende de `askAll`).
   const measured = useMemo(() => (askAll ? measuredSecondsPerGame(readPerf().games, settings.depth) : undefined), [askAll, settings.depth])
@@ -143,7 +149,9 @@ export default function ReviewPage({
       </div>
       <IconTabs items={tabs} active={tab} onPick={setTab} color={ANALYSIS} label={t('Secciones')} />
 
-      {tab === 'scout' ? null : games.length === 0 ? (
+      {tab === 'scout' ? null : !loaded ? (
+        <div className="card h-24 animate-pulse" aria-busy="true" />
+      ) : games.length === 0 ? (
         <div className="card border-2 border-dashed border-brand/40">
           <ConnectAccounts />
         </div>
@@ -158,7 +166,7 @@ export default function ReviewPage({
                 {queue.running && queue.mode === 'all'
                   ? t('Analizando todas, de la más reciente a la más antigua · quedan {time}', { time: formatDuration(estimateSeconds(queue.total - queue.done, settings.depth, queue.secPerGame, workers())) })
                   : queue.running
-                    ? t('Analizando con Stockfish en tu dispositivo…')
+                    ? t('Analizando {n} de tus {total} partidas', { n: formatCount(queue.total), total: formatCount(games.length) })
                     : all === 'paused' || all === 'battery'
                       ? t('«Analizar todas» en pausa · faltan {n}', { n: formatCount(unanalyzed) })
                       : pending
@@ -232,6 +240,11 @@ export default function ReviewPage({
                 </select>
               </label>
               <p className="text-xs text-gray-400">{t('El análisis se guarda y no se repite.')}</p>
+              {outdated.length > 0 && (
+                <button className="btn" disabled={queue.running} onClick={() => runAnalysis(outdated)}>
+                  {t('Rehacer {n} con los criterios nuevos', { n: formatCount(outdated.length) })}
+                </button>
+              )}
             </div>
           )}
           {queue.running && (
@@ -310,7 +323,7 @@ function BatteryOption() {
           setBatterySaver(e.target.checked)
         }}
       />
-      Solo con el cargador (se pausa al desenchufar; con batería baja se pausa siempre)
+      {t('Solo con el cargador (se pausa al desenchufar; con batería baja se pausa siempre)')}
     </label>
   )
 }

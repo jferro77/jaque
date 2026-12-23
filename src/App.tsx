@@ -520,7 +520,7 @@ export default function App() {
         {view.name === 'run' && <PuzzleRun key={view.mode ?? ''} initialMode={view.mode} level={level} onBlind={() => go({ name: 'blind' })} />}
         {view.name === 'vision' && <VisionPage />}
         {view.name === 'blind' && <BlindPage onBack={() => go({ name: 'run' })} />}
-        {view.name === 'progress' && <ProgressPage onAchievements={() => go({ name: 'achievements' })} onCollection={() => go({ name: 'collection' })} onAccount={() => go({ name: 'account' })} onPlacement={() => go({ name: 'placement' })} onFriend={(id) => go({ name: 'friend', id })} pathNav={pathNav} />}
+        {view.name === 'progress' && <ProgressPage onAchievements={() => go({ name: 'achievements' })} onCollection={() => go({ name: 'collection' })} onAccount={() => go({ name: 'account' })} onPlacement={() => go({ name: 'placement' })} onFriend={(id, game, ply) => go({ name: 'friend', id, game, ply })} pathNav={pathNav} />}
         {view.name === 'friend' &&
           (view.game ? (
             <FriendGameView key={view.game} userId={view.id} gameKey={view.game} initialPly={view.ply} onBack={() => (routeIdx() > 0 ? history.back() : go({ name: 'friend', id: view.id }, true))} />

@@ -1,24 +1,26 @@
 import { useEffect, useState } from 'react'
 import { t } from '../../i18n'
-import type { FriendNews } from '../../lib/friendFeed'
+import { achievementOf, type FriendNews } from '../../lib/friendFeed'
 import { localSan } from '../../lib/notation'
 import Icon from '../../ui/Icon'
 import { juice } from '../../ui/juice'
 import { GAMES_EVENT } from '../account/links'
 import { useSyncState } from '../account/syncStore'
-import MiniBoard from '../board/MiniBoard'
 import { ANALYZED_EVENT } from '../review/analysisQueue'
-import MoveBadge from '../review/MoveBadge'
+import { BrilliantBoard, FeatArt } from './Feed'
 import { watchFriends } from './feedStore'
 
-const newsText = (n: FriendNews) =>
-  !n.one
-    ? t('Tus amigos han hecho {n} brillantes', { n: n.count })
-    : n.count === 1
-      ? t('¡{name} ha hecho un brillante!', { name: n.one.name })
-      : t('¡{name} ha hecho {n} brillantes!', { name: n.one.name, n: n.count })
+function newsText({ one, count, brilliants, last }: FriendNews): string {
+  if (!one) return brilliants ? t('Tus amigos han hecho {n} brillantes', { n: count }) : t('Tus amigos tienen {n} novedades', { n: count })
+  const name = one.name
+  if (count > 1) return brilliants ? t('¡{name} ha hecho {n} brillantes!', { name, n: count }) : t('{name} tiene {n} novedades', { name, n: count })
+  if (last.kind === 'elo') return t('¡{name} ha llegado a {n} de Elo!', { name, n: last.value })
+  if (last.kind === 'level') return t('¡{name} ha subido al nivel {n}!', { name, n: last.value })
+  if (last.kind === 'achievement') return t('¡{name} ha conseguido un logro!', { name })
+  return t('¡{name} ha hecho un brillante!', { name })
+}
 
-/** Aviso cuando un amigo hace un brillante. Bajo el de «Partida analizada», por si salen a la vez. */
+/** Aviso cuando un amigo hace un brillante, sube de Elo o de nivel o consigue un logro. Bajo el de «Partida analizada», por si salen a la vez. */
 export default function FriendToast({ onOpen }: { onOpen: (friendId?: string) => void }) {
   const { user } = useSyncState()
   const [news, setNews] = useState<FriendNews | null>(null)
@@ -46,12 +48,11 @@ export default function FriendToast({ onOpen }: { onOpen: (friendId?: string) =>
       data-testid="friend-toast"
       className="fixed inset-x-4 top-[calc(9rem+env(safe-area-inset-top))] z-40 mx-auto flex max-w-md items-center gap-3 rounded-[16px] border-2 border-brand bg-gray-800 p-3 shadow-2xl animate-pop lg:top-auto lg:bottom-28 lg:left-auto lg:right-6 lg:mx-0"
     >
-      <MiniBoard fen={news.last.fen} orientation={news.last.fen.split(' ')[1] === 'b' ? 'black' : 'white'} size={56} />
+      {news.last.kind === 'brilliant' ? <BrilliantBoard item={news.last} size={56} /> : <FeatArt item={news.last} size={56} />}
       <span className="min-w-0 flex-1">
         <span className="block text-sm font-extrabold leading-snug [overflow-wrap:anywhere]">{newsText(news)}</span>
-        <span className="mt-0.5 flex items-center gap-1.5 text-sm">
-          <MoveBadge cls="brilliant" size={18} /> <span className="figure">{localSan(news.last.san)}</span>
-        </span>
+        {news.last.kind === 'brilliant' && <span className="figure mt-0.5 block text-sm">{localSan(news.last.san)}</span>}
+        {news.last.kind === 'achievement' && <span className="mt-0.5 block text-sm">{achievementOf(news.last.value)!.name}</span>}
       </span>
       <button
         className="btn btn-primary min-h-9 px-3"

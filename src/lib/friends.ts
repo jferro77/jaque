@@ -21,6 +21,8 @@ export interface FriendCard {
   share_games: boolean
   /** Desde cuándo comparte (null = no). */
   share_since: string | null
+  /** Anuncia en el tablón sus subidas y logros (permiso aparte). Sin valor: el servidor aún no tiene 0010. */
+  share_feats?: boolean
   /** Elo estimado por la app; null si no lo comparte o aún no hay datos. */
   elo: number | null
   /** Brillantes publicados (los cuenta el servidor). */

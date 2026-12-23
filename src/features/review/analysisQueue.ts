@@ -10,7 +10,7 @@ import { findDeviation } from '../../lib/deviations'
 import { recordReplies } from '../openings/replyStore'
 import { mistakePuzzles } from '../../lib/insights'
 import { openingCardId } from '../../lib/openings'
-import { bookPositions, REVIEW_VERSION, type GameReview } from '../../lib/review'
+import { bookPositions, type GameReview } from '../../lib/review'
 import { newSrsCard, Rating } from '../../lib/srs'
 import { batteryPause, batteryPauseMessage, parseBatteryPause, type BatteryInfo, type BatteryPause } from '../../lib/analyzeAll'
 import { EnginePool } from '../engine/enginePool'
@@ -125,11 +125,14 @@ export function loadBookEpds(): Promise<Set<string>> {
   return bookP
 }
 
-/** Partidas sin revisión (o con una versión antigua), las más recientes primero, hasta el límite. */
+/** Partidas ya analizadas (solo las claves: los análisis pesan). */
+const reviewedIds = async () => new Set((await db.reviews.toCollection().primaryKeys()) as string[])
+
+/** Partidas sin revisión (una de otra versión también vale: no se repite), las más recientes primero, hasta el límite. */
 export async function pendingGames(limit: number) {
   const games = await db.games.orderBy('playedAt').reverse().limit(limit).toArray()
-  const reviews = await db.reviews.bulkGet(games.map((g) => g.id))
-  return games.filter((_, i) => !reviews[i] || reviews[i]!.version !== REVIEW_VERSION)
+  const done = await reviewedIds()
+  return games.filter((g) => !done.has(g.id))
 }
 
 let abort: AbortController | null = null
@@ -241,10 +244,7 @@ export function resumeAnalyzeAll() {
 /** Ids de las partidas por analizar, de la más reciente a la más antigua. */
 async function pendingIds(): Promise<{ ids: string[]; total: number }> {
   const ids = (await db.games.orderBy('playedAt').reverse().primaryKeys()) as string[]
-  const ok = new Set<string>()
-  await db.reviews.each((r) => {
-    if (r.version === REVIEW_VERSION) ok.add(r.gameId)
-  })
+  const ok = await reviewedIds()
   return { ids: ids.filter((id) => !ok.has(id)), total: ids.length }
 }
 

@@ -2523,5 +2523,5 @@ El usuario quiere que la revisión salga «igualita que Chess.com». Con la cach
 - **Tutorial**: el corto de la primera vez (14 pasos) y el completo (`?v=guide`, `GuidePage.tsx`): 10 capítulos sobre las
   pantallas reales, sueltos o seguidos, con marca de visto (`jaque:tour-chapters`, por dispositivo). **Función nueva →
   paso nuevo en `CHAPTERS`** (`steps.ts`) y su `data-tour`. Las pestañas de `IconTabs` ya llevan `data-tour="tab-<id>"`.
-- Pruebas: `e2e/{friends,tournament,tour}.spec.ts`. Falta probar la invitación con dos cuentas reales y publicar
-  (web y móvil).
+- Pruebas: `e2e/{friends,tournament,tour}.spec.ts`. Publicado en la web e instalado en el móvil (2026-12-23).
+  Falta probar la invitación con dos cuentas reales.

@@ -3,7 +3,7 @@
  * `public/privacidad.html` (para la ficha de Google Play). `privacy.test.ts` comprueba que coinciden.
  * Región de Supabase: eu-central-1 (Fráncfort), comprobada con `supabase projects list`.
  */
-export const PRIVACY_UPDATED = '13 de diciembre de 2026'
+export const PRIVACY_UPDATED = '23 de diciembre de 2026'
 
 export interface PrivacySection {
   title: string
@@ -24,8 +24,9 @@ export const PRIVACY_SECTIONS: PrivacySection[] = [
     items: [
       'Cuenta (opcional): tu correo electrónico, para enviarte el enlace de acceso o identificarte si entras con Google. Con él se crea un perfil con un nombre visible que se saca de la parte del correo antes de la arroba (o del nombre de tu cuenta de Google).',
       'Progreso sincronizado (solo con cuenta): lecciones, puzzles resueltos y su rating, tarjetas de repaso, repertorio de aperturas, errores para repasar, ajustes, XP, racha, récords y logros.',
-      'Cuentas de Lichess y Chess.com (opcional): el nombre de usuario que conectas. Tus partidas públicas se descargan de Lichess o Chess.com y se analizan en tu dispositivo; las partidas no se suben a nuestros servidores, solo el nombre de usuario enlazado si tienes cuenta. Con Lichess, el permiso que das sirve solo para conocer tu usuario y se revoca al momento.',
+      'Cuentas de Lichess y Chess.com (opcional): el nombre de usuario que conectas. Tus partidas públicas se descargan de Lichess o Chess.com y se analizan en tu dispositivo; las partidas no se suben a nuestros servidores, solo el nombre de usuario enlazado si tienes cuenta (y tus jugadas brillantes, si decides compartirlas con tus amigos). Con Lichess, el permiso que das sirve solo para conocer tu usuario y se revoca al momento.',
       'Recordatorios (opcional, con cuenta): si activas los avisos push, guardamos la suscripción de notificaciones de tu navegador, tu zona horaria y las horas a las que quieres los avisos.',
+      'Amigos (opcional, con cuenta): si compartes tu semana, tus amigos ven el alias que elijas, tu nivel y tus cifras de la semana (XP, días, lecciones y puzzles). Si además activas compartir tu Elo y tus brillantes, guardamos y les enseñamos tu Elo estimado y tus jugadas brillantes: la posición, la jugada y la fecha, sin el rival ni la partida. Solo lo ven las personas con las que has intercambiado el código, y puedes dejar de compartirlo cuando quieras en Progreso: se borra al momento.',
       'Informes de errores (automático, con o sin cuenta): si la app falla, envía un informe técnico con el mensaje y la pila del error, la pantalla en la que estabas y la versión de la app; como mucho 5 por sesión. No lleva tu correo, ningún identificador tuyo ni datos de tu progreso, y no guardamos tu dirección IP con él.',
     ],
   },

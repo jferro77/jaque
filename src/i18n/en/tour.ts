@@ -12,7 +12,7 @@ export default {
   'Juega contra el entrenador. En «Tus partidas» puedes analizarlas y aprender de tus errores.': 'Play against the coach. In “Your games” you can analyse them and learn from your mistakes.',
   'Elige con qué empezar tus partidas y practica esas jugadas hasta que te salgan solas.': 'Choose how to start your games and practise those moves until they come naturally.',
   'Un tablero libre para probar jugadas: el motor Stockfish te dice cuáles son las mejores.': 'A free board to try out moves: the Stockfish engine tells you which ones are best.',
-  'Tu nivel, tus logros y la vitrina con todo lo que vas desbloqueando.': 'Your level, your achievements and the showcase with everything you unlock.',
+  'Tu nivel, tus logros, lo que vas desbloqueando y el tablón de tus amigos.': 'Your level, your achievements, everything you unlock and the feed of your friends.',
   'Conecta Lichess o Chess.com y cambia el estilo, el idioma o el sonido. Desde aquí puedes volver a ver este tutorial.': 'Connect Lichess or Chess.com and change the style, language or sound. You can watch this tutorial again from here.',
   '¡Ya lo tienes!': "You're all set!",
   'Pulsa «Continuar» cuando quieras y a disfrutar.': 'Press “Continue” whenever you like, and enjoy.',

@@ -1,14 +1,17 @@
+import { t, tk } from '../../i18n'
 import { db } from '../../lib/db'
 import { newFriendCode, type FriendCard } from '../../lib/friends'
 import { tally, weekStart } from '../../lib/ghost'
+import { claimDevice } from '../../lib/sync'
 import { levelFor } from '../../lib/playerLevel'
 import { getSupabase } from '../../lib/supabase'
 import { dayKey } from '../../lib/xp'
 import { getEquipped } from '../../ui/cosmetics'
+import { loadStrength } from '../plan/level'
 
 /**
- * Diversión F7 · Amigos: llamadas a Supabase (tablas y RPC de `supabase/migrations/0008_friends.sql`).
- * Lo que se publica es solo la tarjeta: alias, código y las cifras de esta semana.
+ * Diversión F7 · Amigos: llamadas a Supabase (tablas y RPC de `0008_friends.sql` y `0009_friend_brilliants.sql`).
+ * Se publica la tarjeta (alias, código y cifras de la semana) y, solo si se activa aparte, el Elo y los brillantes.
  */
 
 export type FriendsError = 'no-server' | 'not-ready' | 'not-found' | 'self' | 'no-card' | 'limit' | 'network'
@@ -27,9 +30,9 @@ interface PgError {
   message?: string
 }
 
-function fail(e: PgError | null): never {
-  // Tabla o función que no existe: falta aplicar la migración 0008 en el servidor.
-  if (e?.code === '42P01' || e?.code === 'PGRST205' || e?.code === 'PGRST202' || e?.code === '42883') throw new FriendsFail('not-ready')
+export function fail(e: PgError | null): never {
+  // Tabla, columna o función que no existe: falta aplicar una migración (0008 o 0009) en el servidor.
+  if (e?.code === '42703' || e?.code === 'PGRST204' || e?.code === '42P01' || e?.code === 'PGRST205' || e?.code === 'PGRST202' || e?.code === '42883') throw new FriendsFail('not-ready')
   if (e?.hint === 'not_found') throw new FriendsFail('not-found')
   if (e?.hint === 'self') throw new FriendsFail('self')
   if (e?.hint === 'no_card') throw new FriendsFail('no-card')
@@ -37,13 +40,13 @@ function fail(e: PgError | null): never {
   throw new FriendsFail('network')
 }
 
-async function client() {
+export async function client() {
   const s = await getSupabase()
   if (!s) throw new FriendsFail('no-server')
   return s
 }
 
-const COLS = 'user_id,code,name,week,xp,days,lessons,puzzles,level,frame,updated_at'
+const COLS = 'user_id,code,name,week,xp,days,lessons,puzzles,level,frame,share_games,elo,brilliants,updated_at'
 
 /** Tu tarjeta y las de tus amigos (la política del servidor solo deja ver esas). */
 export async function loadCards(myId: string): Promise<{ mine: FriendCard | null; friends: FriendCard[] }> {
@@ -51,7 +54,11 @@ export async function loadCards(myId: string): Promise<{ mine: FriendCard | null
   const { data, error } = await s.from('friend_cards').select(COLS)
   if (error) fail(error)
   const cards = (data ?? []) as FriendCard[]
-  return { mine: cards.find((c) => c.user_id === myId) ?? null, friends: cards.filter((c) => c.user_id !== myId) }
+  const mine = cards.find((c) => c.user_id === myId) ?? null
+  if (mine) localStorage.setItem(FRIENDS_ON_KEY, myId)
+  else localStorage.removeItem(FRIENDS_ON_KEY)
+  sharing = !!mine?.share_games
+  return { mine, friends: cards.filter((c) => c.user_id !== myId) }
 }
 
 /** Cifras de esta semana para la tarjeta (de los eventos de XP locales). */
@@ -105,12 +112,22 @@ export async function leaveFriends(): Promise<void> {
 /** Usuario con tarjeta publicada en este dispositivo (para refrescarla sin preguntar al servidor si la hay). */
 export const FRIENDS_ON_KEY = 'jaque:friendsOn'
 const REFRESH_MS = 10 * 60_000
+/** ¿Comparto Elo y brillantes? Se sabe al leer mi tarjeta. */
+let sharing = false
+export const isSharing = () => sharing
 let lastRefresh = 0
 
 /** Actualiza las cifras de tu tarjeta (sin tocar alias ni código). */
 export async function refreshCard(myId: string): Promise<void> {
+  // Dispositivo con el progreso de otra cuenta: esas cifras no son tuyas.
+  if ((await claimDevice(myId)) === 'other') return
   const s = await client()
-  const { error } = await s.from('friend_cards').update(await myWeek()).eq('user_id', myId)
+  // Sin datos en este dispositivo no se pisa el Elo que publicó otro.
+  const elo = sharing ? (await loadStrength())?.rating : undefined
+  const { error } = await s
+    .from('friend_cards')
+    .update({ ...(await myWeek()), ...(elo ? { elo: Math.max(100, Math.min(3500, Math.round(elo))) } : {}) })
+    .eq('user_id', myId)
   if (error) fail(error)
   lastRefresh = Date.now()
 }
@@ -128,3 +145,23 @@ export function startFriendsRefresh(xpEvent: string) {
     })().catch(() => {})
   })
 }
+
+/** Enciende o apaga compartir el Elo y los brillantes; al apagarlo se borran del servidor. */
+export async function setShareGames(myId: string, on: boolean): Promise<void> {
+  const s = await client()
+  const { error } = await s.rpc('share_games', { p_on: on })
+  if (error) fail(error)
+  sharing = on
+  if (on) await refreshCard(myId)
+}
+
+const ERRORS: Record<FriendsError, string> = {
+  'no-server': tk('Los amigos necesitan conexión con el servidor de Jaque.'),
+  'not-ready': tk('El servidor aún no tiene preparada la parte de amigos.'),
+  'not-found': tk('No hay nadie con ese código.'),
+  self: tk('Ese es tu propio código.'),
+  'no-card': tk('Primero comparte tu semana.'),
+  limit: tk('Ya tienes 50 amigos, el máximo.'),
+  network: tk('No se pudo conectar. Inténtalo de nuevo.'),
+}
+export const errText = (e: unknown) => t(ERRORS[e instanceof FriendsFail ? e.kind : 'network'])

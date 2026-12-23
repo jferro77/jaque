@@ -36,6 +36,8 @@ export type View =
   | { name: 'defend' }
   /** Diversión F7: vitrina de desbloqueables. */
   | { name: 'collection' }
+  /** Perfil de un amigo (o el tuyo): cifras y brillantes. */
+  | { name: 'friend'; id: string }
   /** Muestra interna del kit de juego (sin enlace en la navegación). */
   | { name: 'kit' }
 
@@ -83,6 +85,9 @@ export function viewToSearch(v: View): string {
       p.set('fen', v.fen)
       p.set('color', v.color)
       break
+    case 'friend':
+      p.set('id', v.id)
+      break
     case 'run':
       if (v.mode) p.set('modo', v.mode)
       break
@@ -127,6 +132,8 @@ export function viewFromSearch(search: string): View {
     }
     case 'mistakes':
       return { name, gameId: opt('partida'), ...(p.get('modo') === 'nopierde' && { mode: 'safe' as const }) }
+    case 'friend':
+      return opt('id') ? { name, id: opt('id')! } : { name: 'progress' }
     case 'convert':
       return { name, ...(opt('id') && { spot: opt('id') }) }
     case 'play': {

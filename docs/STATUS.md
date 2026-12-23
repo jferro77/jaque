@@ -2463,7 +2463,7 @@ El usuario quiere que la revisión salga «igualita que Chess.com». Con la cach
 - **Enlace por correo:** SMTP propio activado en Supabase con Gmail (`smtp.gmail.com`, 465, contraseña de aplicación
   guardada solo en Supabase); 30 correos por hora. Envío de prueba aceptado (HTTP 200); llegó, pero a spam: la app ya avisa
   de que se mire ahí. Brevo y Resend piden dominio propio: opción si algún día se compra uno.
-- Las plantillas de los correos se quedan en inglés por decisión del usuario.
+- Las plantillas de los correos se quedaron entonces en inglés; desde el 2026-12-23 van en español (ver más abajo).
 
 ### Tutorial guiado (2026-12-23)
 - `src/features/tour/`: recorrido de 12 pasos por las pantallas reales, con la zona iluminada y el entrenador
@@ -2473,3 +2473,22 @@ El usuario quiere que la revisión salga «igualita que Chess.com». Con la cach
 - Volver a verlo: tarjeta en Cuenta, menú «Más» (móvil) y menú lateral (escritorio).
 - Análisis solo se señala, no se abre: abrirlo arrancaría el motor.
 - Pruebas: `e2e/tour.spec.ts` (3 tamaños, saltar y repetir). Sin desplegar ni instalar en el móvil.
+
+### Amigos: Elo, brillantes y tablón (2026-12-23)
+- En Progreso › «Con tus amigos»: Elo y brillantes de cada uno, **tablón** con los últimos brillantes y perfil
+  (`?v=friend&id=…`) con sus cifras frente a las tuyas y sus jugadas. Aviso en la app cuando un amigo hace uno.
+- **Permiso aparte** (`share_games`, apagado): quien ya compartía su semana no enseña nada nuevo hasta activarlo. Se sube
+  posición, jugada y fecha; ni rival ni partida. Al ocultarlo se borra del servidor. Política de privacidad actualizada.
+- Los análisis son de cada dispositivo: cada uno sube los suyos y el servidor descarta repetidos y lleva el total. Las
+  partidas de práctica (con ayudas) no cuentan.
+- Avisos: se mira cada minuto con la app a la vista; solo partidas de los últimos 7 días y agrupados en uno. Con la app
+  cerrada no llega nada (haría falta push del servidor).
+- Código: `lib/friendFeed.ts`, `features/friends/{feedStore,Feed,FriendPage,FriendToast}`. SQL: `0009_friend_brilliants.sql`,
+  probado en un Postgres local (PGlite: permisos, borrados y recuento). **Sin aplicar en producción**: hay que hacerlo
+  antes de publicar esta versión.
+- Pruebas: `e2e/friends.spec.ts` (Supabase simulado). Falta probarlo con dos cuentas reales.
+
+### Correos de acceso en español (2026-12-23)
+- Las 6 plantillas de Supabase, en español, o en inglés si la cuenta usa la app en inglés (`user_metadata.lang`).
+  Ficheros en `supabase/config.toml` y `supabase/templates/`; **aplicadas en producción** con `supabase config push`.
+  Hasta publicar la app nueva nadie tiene idioma guardado: todos en español. No se ha enviado un correo de prueba.

@@ -1,0 +1,13 @@
+<div style="font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.5;color:#1a1a1a;max-width:480px">
+{{ if eq (printf "%v" .Data.lang) "en" }}
+<h2 style="margin:0 0 12px">Welcome to Jaque</h2>
+<p style="margin:0">Press the button to confirm your email and sign in. Open it on the device where you use Jaque.</p>
+<p style="margin:24px 0"><a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#c6f432;color:#0b0a14;font-weight:bold;text-decoration:none;padding:14px 24px;border-radius:10px">Confirm and sign in</a></p>
+<p style="margin:0;font-size:13px;color:#666">If you did not ask for this email, you can ignore it.</p>
+{{ else }}
+<h2 style="margin:0 0 12px">Te damos la bienvenida a Jaque</h2>
+<p style="margin:0">Pulsa el botón para confirmar tu correo y entrar. Ábrelo en el dispositivo donde usas Jaque.</p>
+<p style="margin:24px 0"><a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#c6f432;color:#0b0a14;font-weight:bold;text-decoration:none;padding:14px 24px;border-radius:10px">Confirmar y entrar</a></p>
+<p style="margin:0;font-size:13px;color:#666">Si no has pedido este correo, puedes ignorarlo.</p>
+{{ end }}
+</div>

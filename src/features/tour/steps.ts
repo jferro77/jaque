@@ -27,7 +27,7 @@ export const TOUR_STEPS: TourStep[] = [
   { id: 'play', view: { name: 'match' }, target: ['play-modes'], mood: 'anima', title: t('Jugar y tus partidas'), text: t('Juega contra el entrenador. En «Tus partidas» puedes analizarlas y aprender de tus errores.') },
   { id: 'openings', view: { name: 'openings' }, target: ['openings'], mood: 'explica', title: t('Aperturas'), text: t('Elige con qué empezar tus partidas y practica esas jugadas hasta que te salgan solas.') },
   { id: 'analysis', view: { name: 'openings' }, target: ['nav-analysis', 'nav-more'], mood: 'piensa', title: t('Análisis'), text: t('Un tablero libre para probar jugadas: el motor Stockfish te dice cuáles son las mejores.') },
-  { id: 'progress', view: { name: 'progress' }, target: ['progress'], mood: 'acierto', title: t('Tu progreso'), text: t('Tu nivel, tus logros y la vitrina con todo lo que vas desbloqueando.') },
+  { id: 'progress', view: { name: 'progress' }, target: ['progress'], mood: 'acierto', title: t('Tu progreso'), text: t('Tu nivel, tus logros, lo que vas desbloqueando y el tablón de tus amigos.') },
   { id: 'account', view: { name: 'account' }, target: ['account-tour'], mood: 'pista', title: t('Cuenta y ajustes'), text: t('Conecta Lichess o Chess.com y cambia el estilo, el idioma o el sonido. Desde aquí puedes volver a ver este tutorial.') },
   { id: 'end', view: { name: 'home' }, mood: 'celebra', title: t('¡Ya lo tienes!'), text: t('Pulsa «Continuar» cuando quieras y a disfrutar.') },
 ]

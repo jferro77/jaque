@@ -6,7 +6,7 @@ import { friendlyError } from '../../../lib/format'
 import { markLoginPending, replaceLocalWithAccount, signOut, syncNow, useSyncState } from '../syncStore'
 import { box, btn, primary, input } from './styles'
 import { PrivacyLink } from './AboutSection'
-import { locale, t } from '../../../i18n'
+import { getLang, locale, t } from '../../../i18n'
 import { SectionHead } from '../../../ui/kit'
 
 function GoogleLogo() {
@@ -55,7 +55,8 @@ export default function SessionSection({ onPrivacy }: { onPrivacy: () => void })
       markLoginPending('email')
       const { error } = await (await getSupabase())!.auth.signInWithOtp({
         email,
-        options: { emailRedirectTo: authReturnUrl() },
+        // `lang`: el correo sale en ese idioma (supabase/templates/); solo cuenta al crear la cuenta, luego lo mantiene syncStore.
+        options: { emailRedirectTo: authReturnUrl(), data: { lang: getLang() } },
       })
       setMsg(error ? friendlyError(error, { fallback: t('No se pudo enviar el enlace. Inténtalo de nuevo.') }) : t('Te hemos enviado un enlace. Ábrelo en este dispositivo para entrar. Si no lo ves, mira en la carpeta de spam.'))
     }

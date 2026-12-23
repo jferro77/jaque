@@ -1,0 +1,13 @@
+<div style="font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.5;color:#1a1a1a;max-width:480px">
+{{ if eq (printf "%v" .Data.lang) "en" }}
+<h2 style="margin:0 0 12px">Your code</h2>
+<p style="margin:0">Enter this code in Jaque to confirm it is you:</p>
+<p style="margin:24px 0;font-size:28px;font-weight:bold;letter-spacing:4px">{{ .Token }}</p>
+<p style="margin:0;font-size:13px;color:#666">If you did not ask for this email, you can ignore it.</p>
+{{ else }}
+<h2 style="margin:0 0 12px">Tu código</h2>
+<p style="margin:0">Escribe este código en Jaque para confirmar que eres tú:</p>
+<p style="margin:24px 0;font-size:28px;font-weight:bold;letter-spacing:4px">{{ .Token }}</p>
+<p style="margin:0;font-size:13px;color:#666">Si no has pedido este correo, puedes ignorarlo.</p>
+{{ end }}
+</div>

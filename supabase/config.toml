@@ -1,0 +1,26 @@
+# Solo lo que se gestiona desde el repo (docs/supabase.md §11): `supabase config push` deja igual lo que no esté aquí.
+# Los correos salen en español, o en inglés si la cuenta usa la app en inglés (`user_metadata.lang`).
+
+[auth.email.template.confirmation]
+subject = '{{ if eq (printf "%v" .Data.lang) "en" }}Confirm your email to sign in to Jaque{{ else }}Confirma tu correo para entrar en Jaque{{ end }}'
+content_path = "./supabase/templates/confirmation.html"
+
+[auth.email.template.magic_link]
+subject = '{{ if eq (printf "%v" .Data.lang) "en" }}Your link to sign in to Jaque{{ else }}Tu enlace para entrar en Jaque{{ end }}'
+content_path = "./supabase/templates/magic_link.html"
+
+[auth.email.template.recovery]
+subject = '{{ if eq (printf "%v" .Data.lang) "en" }}Recover your access to Jaque{{ else }}Recupera tu acceso a Jaque{{ end }}'
+content_path = "./supabase/templates/recovery.html"
+
+[auth.email.template.invite]
+subject = '{{ if eq (printf "%v" .Data.lang) "en" }}You have been invited to Jaque{{ else }}Te han invitado a Jaque{{ end }}'
+content_path = "./supabase/templates/invite.html"
+
+[auth.email.template.email_change]
+subject = '{{ if eq (printf "%v" .Data.lang) "en" }}Confirm your new email in Jaque{{ else }}Confirma tu nuevo correo en Jaque{{ end }}'
+content_path = "./supabase/templates/email_change.html"
+
+[auth.email.template.reauthentication]
+subject = '{{ if eq (printf "%v" .Data.lang) "en" }}Your Jaque code: {{ .Token }}{{ else }}Tu código de Jaque: {{ .Token }}{{ end }}'
+content_path = "./supabase/templates/reauthentication.html"

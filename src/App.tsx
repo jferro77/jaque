@@ -63,6 +63,8 @@ const VisionPage = lazy(() => import('./features/vision/VisionPage'))
 const BlindPage = lazy(() => import('./features/vision/BlindPage'))
 const PrivacyPage = lazy(() => import('./features/account/PrivacyPage'))
 const KitPage = lazy(() => import('./features/kit/KitPage'))
+const FriendToast = lazy(() => import('./features/friends/FriendToast'))
+const FriendPage = lazy(() => import('./features/friends/FriendPage'))
 const CollectionPage = lazy(() => import('./features/collection/CollectionPage'))
 
 /**
@@ -91,12 +93,13 @@ const OWN_TITLE: Partial<Record<View['name'], string>> = {
   mistakes: t('Partidas'),
   achievements: t('Logros'),
   collection: t('Vitrina'),
+  friend: t('Amigos'),
 }
 
 function tabOf(v: View['name']): View['name'] {
   if (v === 'daily' || v === 'run' || v === 'vision' || v === 'blind') return 'puzzles'
   if (v === 'review' || v === 'mistakes' || v === 'play' || v === 'convert') return 'match'
-  if (v === 'achievements' || v === 'collection') return 'progress'
+  if (v === 'achievements' || v === 'collection' || v === 'friend') return 'progress'
   if (v === 'repertoire') return 'home'
   if (v === 'lessonReview') return 'lessons'
   if (v === 'recall') return 'home'
@@ -118,6 +121,7 @@ function viewFor(go: string | null): View | null {
   if (go === 'recall') return { name: 'recall' }
   if (go === 'home') return { name: 'home' }
   if (go === 'collection') return { name: 'collection' }
+  if (go?.startsWith('friend:')) return { name: 'friend', id: go.slice(7) }
   if (go === 'games') return { name: 'review' }
   if (go?.startsWith('game:')) return { name: 'review', gameId: go.slice(5) }
   return null
@@ -515,7 +519,8 @@ export default function App() {
         {view.name === 'run' && <PuzzleRun key={view.mode ?? ''} initialMode={view.mode} level={level} onBlind={() => go({ name: 'blind' })} />}
         {view.name === 'vision' && <VisionPage />}
         {view.name === 'blind' && <BlindPage onBack={() => go({ name: 'run' })} />}
-        {view.name === 'progress' && <ProgressPage onAchievements={() => go({ name: 'achievements' })} onCollection={() => go({ name: 'collection' })} onAccount={() => go({ name: 'account' })} onPlacement={() => go({ name: 'placement' })} pathNav={pathNav} />}
+        {view.name === 'progress' && <ProgressPage onAchievements={() => go({ name: 'achievements' })} onCollection={() => go({ name: 'collection' })} onAccount={() => go({ name: 'account' })} onPlacement={() => go({ name: 'placement' })} onFriend={(id) => go({ name: 'friend', id })} pathNav={pathNav} />}
+        {view.name === 'friend' && <FriendPage key={view.id} id={view.id} onBack={() => (routeIdx() > 0 ? history.back() : go({ name: 'progress' }, true))} />}
         {view.name === 'achievements' && <AchievementsPage />}
         {view.name === 'collection' && <CollectionPage />}
         {view.name === 'puzzles' && (
@@ -709,6 +714,9 @@ export default function App() {
       <SuccessDialog onNavigate={(v) => go(v)} />
       <UpdateToast />
       <AnalyzedToast onOpen={(gameId) => go(gameId ? { name: 'review', gameId } : { name: 'review' })} />
+      <Suspense fallback={null}>
+        <FriendToast onOpen={(id) => go(id ? { name: 'friend', id } : { name: 'progress' })} />
+      </Suspense>
       <ShortcutsHelp />
       {tour && (
         <Suspense fallback={null}>

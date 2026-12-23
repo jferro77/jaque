@@ -33,7 +33,7 @@ import RichIcon from '../../ui/RichIcon'
 
 
 /** Progreso: racha y calendario, XP y objetivo, récords, logros (resumen) y recordatorios. */
-export default function ProgressPage({ onAchievements, onCollection, onAccount, onPlacement, pathNav }: { onAchievements: () => void; onCollection: () => void; onAccount: () => void; onPlacement: () => void; pathNav: LevelPathNav }) {
+export default function ProgressPage({ onAchievements, onCollection, onAccount, onPlacement, onFriend, pathNav }: { onFriend: (id: string) => void; onAchievements: () => void; onCollection: () => void; onAccount: () => void; onPlacement: () => void; pathNav: LevelPathNav }) {
   const { data: g, error, retry } = useGamiState()
   if (!g && error) return <Notice title={t('No se pudo cargar tu progreso')} actions={[{ label: t('Reintentar'), onClick: retry, primary: true }]} />
   if (!g) return <p className="text-gray-400">{t('Cargando…')}</p>
@@ -49,11 +49,11 @@ export default function ProgressPage({ onAchievements, onCollection, onAccount, 
       <ScreenTitle icon="trophy" color="var(--color-gold)" title={t('Tu progreso')} />
       <PlayerCard onCollection={onCollection} onAchievements={onAchievements} />
       {/* Diversión F7 · Competición: contra tu semana pasada y con tus amigos (personas reales). */}
-      <section className="grid gap-4 md:grid-cols-2">
+      <section className="grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-2">
         <GhostCard />
-        <FriendsCard onAccount={onAccount} />
+        <FriendsCard onAccount={onAccount} onFriend={onFriend} />
       </section>
-      <section className="grid gap-4 md:grid-cols-2">
+      <section className="grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-2">
         <div className="space-y-4">
         <HeroCard color="var(--color-flame)" icon="flame">
           <div className="flex items-center gap-4">

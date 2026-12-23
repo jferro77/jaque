@@ -8,7 +8,7 @@ import { celebrate } from '../../ui/celebrate'
 import { friendlyError } from '../../lib/format'
 import { openedFromAuthRedirect } from '../../lib/supabase'
 import { readJson } from '../../lib/storage'
-import { t } from '../../i18n'
+import { getLang, t } from '../../i18n'
 import { adoptSyncedLang } from '../../i18n/prefs'
 
 /** Estado de cuenta y sincronización compartido por toda la app. */
@@ -103,6 +103,9 @@ function listenAuth(supabase: SupabaseClient) {
   supabase.auth.onAuthStateChange((event, session) => {
     const prev = state.user?.id
     set({ user: session?.user ?? null })
+    // Los correos de acceso salen en el idioma guardado en la cuenta. Fuera del aviso: Supabase bloquea aquí sus llamadas.
+    if (session && (event === 'SIGNED_IN' || event === 'INITIAL_SESSION') && session.user.user_metadata?.lang !== getLang())
+      setTimeout(() => void supabase.auth.updateUser({ data: { lang: getLang() } }).catch(() => {}), 0)
     if (event === 'SIGNED_IN' && session?.user.id !== prev) {
       if (consumeLoginPending()) welcome(session!.user)
       syncNow()

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useId, useState } from 'react'
 import { t } from '../../i18n'
 import { aliasProblem, groupGoal, parseFriendCode, weekBoard, type FriendCard } from '../../lib/friends'
+import type { FeedItem } from '../../lib/friendFeed'
 import { weekStart } from '../../lib/ghost'
 import { tierOf } from '../../lib/playerLevel'
 import { shareText } from '../../lib/share'
@@ -9,27 +10,23 @@ import { GameButton, GlowBar, LevelBadge } from '../../ui/game'
 import Icon from '../../ui/Icon'
 import { juice } from '../../ui/juice'
 import { useSyncState } from '../account/syncStore'
-import { addFriend, FRIENDS_ON_KEY, FriendsFail, leaveFriends, loadCards, publishCard, refreshCard, removeFriend, type FriendsError } from './friendsStore'
+import MoveBadge from '../review/MoveBadge'
+import { addFriend, errText, leaveFriends, loadCards, publishCard, refreshCard, removeFriend, setShareGames } from './friendsStore'
+import { loadFeed, publishBrilliants } from './feedStore'
+import Feed from './Feed'
 
-const ERRORS: Record<FriendsError, string> = {
-  'no-server': 'Los amigos necesitan conexión con el servidor de Jaque.',
-  'not-ready': 'El servidor aún no tiene preparada la parte de amigos.',
-  'not-found': 'No hay nadie con ese código.',
-  self: 'Ese es tu propio código.',
-  'no-card': 'Primero comparte tu semana.',
-  limit: 'Ya tienes 50 amigos, el máximo.',
-  network: 'No se pudo conectar. Inténtalo de nuevo.',
-}
-const errText = (e: unknown) => t(ERRORS[e instanceof FriendsFail ? e.kind : 'network'])
+/** Entradas del tablón en Progreso. */
+const FEED_SIZE = 12
 
 /**
  * Diversión F7 · Competición (b): **amigos**. Publicas tu semana con un alias y compartes tu código; quien lo añade
  * aparece en la clasificación de la semana (personas reales, nunca rivales simulados) y en la meta común.
  */
-export default function FriendsCard({ onAccount }: { onAccount: () => void }) {
+export default function FriendsCard({ onAccount, onFriend }: { onAccount: () => void; onFriend: (id: string) => void }) {
   const { configured, user } = useSyncState()
   const [mine, setMine] = useState<FriendCard | null>(null)
   const [friends, setFriends] = useState<FriendCard[]>([])
+  const [feed, setFeed] = useState<FeedItem[]>([])
   const [state, setState] = useState<'loading' | 'ready' | 'error'>('loading')
   const [error, setError] = useState<string | null>(null)
   const [alias, setAlias] = useState('')
@@ -48,13 +45,17 @@ export default function FriendsCard({ onAccount }: { onAccount: () => void }) {
       setFriends(r.friends)
       setState('ready')
       if (r.mine) {
-        localStorage.setItem(FRIENDS_ON_KEY, myId)
-        // Al abrir, tus cifras de la semana se ponen al día.
+        const cards = [r.mine, ...r.friends]
+        const board = () => loadFeed(cards, myId, FEED_SIZE).then(setFeed)
+        void board().catch(() => {})
+        // Al abrir, tus cifras y tus brillantes se ponen al día.
         void refreshCard(myId)
+          .then(() => publishBrilliants(myId))
           .then(() => loadCards(myId))
           .then((x) => setMine(x.mine))
+          .then(board)
           .catch(() => {})
-      } else localStorage.removeItem(FRIENDS_ON_KEY)
+      }
     } catch (e) {
       setError(errText(e))
       setState('error')
@@ -168,10 +169,18 @@ export default function FriendsCard({ onAccount }: { onAccount: () => void }) {
             <li key={r.card.user_id} className={`flex items-center gap-3 rounded-[12px] p-2 ${r.me ? 'bg-brand-soft' : 'bg-gray-900'}`}>
               <span className="figure w-6 text-center text-lg">{r.rank}</span>
               <LevelBadge level={r.card.level} glyph={tier.glyph} color={tier.color} frame={r.card.frame} size={36} />
-              <span className="min-w-0 flex-1">
+              <button className="min-w-0 flex-1 text-left" onClick={() => onFriend(r.card.user_id)} aria-label={t('Ver el perfil de {name}', { name: r.card.name })}>
                 <span className="block truncate font-extrabold">{r.me ? t('{name} (tú)', { name: r.card.name }) : r.card.name}</span>
-                <span className="block text-xs font-semibold text-gray-400">{r.days === 1 ? t('1 día') : t('{n} días', { n: r.days })}</span>
-              </span>
+                <span className="flex flex-wrap items-center gap-x-2 text-xs font-semibold text-gray-400">
+                  <span>{r.days === 1 ? t('1 día') : t('{n} días', { n: r.days })}</span>
+                  {r.card.share_games && r.card.elo && <span className="tabular-nums">Elo {r.card.elo}</span>}
+                  {r.card.share_games && (
+                    <span className="flex items-center gap-1 tabular-nums">
+                      <MoveBadge cls="brilliant" size={14} /> {r.card.brilliants}
+                    </span>
+                  )}
+                </span>
+              </button>
               <span className="figure shrink-0 tabular-nums">{r.xp} XP</span>
               {!r.me && (
                 <button
@@ -189,6 +198,23 @@ export default function FriendsCard({ onAccount }: { onAccount: () => void }) {
           )
         })}
       </ol>
+      {!mine.share_games && (
+        <div className="space-y-2 rounded-[12px] border-2 border-brand bg-brand-soft p-3" data-testid="share-games">
+          <p className="flex items-center gap-2 font-extrabold">
+            <MoveBadge cls="brilliant" size={22} /> {t('Presume de tus brillantes')}
+          </p>
+          <p className="text-sm text-gray-300">{t('Tus amigos verán tu Elo en Jaque y tus jugadas brillantes: la posición y la jugada, sin el rival.')}</p>
+          <button className="btn btn-primary" disabled={busy} onClick={() => void run(() => setShareGames(user.id, true)).then((ok) => ok && juice('star'))}>
+            {t('Compartirlos')}
+          </button>
+        </div>
+      )}
+      {feed.length > 0 && (
+        <div className="space-y-2">
+          <h3 className="text-base font-extrabold">{t('Tablón')}</h3>
+          <Feed items={feed} onFriend={onFriend} />
+        </div>
+      )}
       {friends.length === 0 && <p className="text-sm text-gray-300">{t('Aún no tienes amigos aquí. Comparte tu código o escribe el de alguien.')}</p>}
       <form
         className="flex gap-2"
@@ -221,8 +247,19 @@ export default function FriendsCard({ onAccount }: { onAccount: () => void }) {
         </button>
       </form>
       {error && <p className="text-sm font-semibold text-red-400">{error}</p>}
+      {mine.share_games && (
+        <button
+          className="block text-sm font-semibold text-gray-400 underline-offset-4 hover:underline"
+          disabled={busy}
+          onClick={() => {
+            if (confirm(t('¿Dejar de compartir tu Elo y tus brillantes? Se borran del tablón.'))) void run(() => setShareGames(user.id, false))
+          }}
+        >
+          {t('Ocultar mi Elo y mis brillantes')}
+        </button>
+      )}
       <button
-        className="text-sm font-semibold text-gray-400 underline-offset-4 hover:underline"
+        className="block text-sm font-semibold text-gray-400 underline-offset-4 hover:underline"
         disabled={busy}
         onClick={() => {
           if (confirm(t('¿Dejar de jugar con amigos? Se borran tu tarjeta y tus amistades.'))) void run(() => leaveFriends())

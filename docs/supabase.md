@@ -155,6 +155,17 @@ tarjeta y las de sus amigos. Las amistades se crean y borran con las RPC `add_fr
 está preparado; el resto de la app no cambia. Comprobar: en la app, comparte tu semana, copia el código y añádelo
 desde otra cuenta; los dos os veis en la clasificación.
 
+### Elo y brillantes entre amigos
+Después, `supabase/migrations/0009_friend_brilliants.sql` (igual: transacción, y solo añade). Quien lo activa
+(`friend_cards.share_games`, RPC `share_games(bool)`) publica su Elo estimado y sus jugadas brillantes en
+`friend_brilliants` (posición, jugada y fecha; ni rival ni partida). RLS: solo tú y tus amigos. El total lo cuenta un
+trigger. **Aplicarla antes de publicar la app nueva**: esta pide las columnas nuevas.
+
+## 11. Correos de acceso
+Asuntos y textos en `supabase/config.toml` y `supabase/templates/`: español, o inglés si la cuenta usa la app en inglés
+(`user_metadata.lang`, que mantiene `syncStore.ts`). Ver cambios y aplicarlos (no toca lo que no está en el fichero):
+`npx supabase config diff --remote=<ref>` y `npx supabase config push --remote=<ref>`.
+
 ## Lichess y Chess.com
 No hace falta registrar nada:
 - **Lichess** usa OAuth con PKCE sin secreto ni registro previo (el `client_id` es libre: `jaque-app`). Solo se

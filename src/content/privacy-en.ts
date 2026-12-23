@@ -4,7 +4,7 @@ import type { PrivacySection } from './privacy'
  * English version of the privacy policy (JQ-015, Fase 7). Same structure as `privacy.ts` (same sections, items and
  * order; `privacy.test.ts` checks it). When the Spanish text changes, update this one and `PRIVACY_EN_UPDATED`.
  */
-export const PRIVACY_EN_UPDATED = '15 December 2026'
+export const PRIVACY_EN_UPDATED = '23 December 2026'
 
 export const PRIVACY_EN_SECTIONS: PrivacySection[] = [
   {
@@ -19,8 +19,9 @@ export const PRIVACY_EN_SECTIONS: PrivacySection[] = [
     items: [
       'Account (optional): your email address, to send you the sign-in link or to identify you if you sign in with Google. It creates a profile with a display name taken from the part of your email before the @ (or from your Google account name).',
       'Synced progress (account only): lessons, solved puzzles and their rating, review cards, opening repertoire, mistakes to review, settings, XP, streak, records and achievements.',
-      'Lichess and Chess.com accounts (optional): the username you connect. Your public games are downloaded from Lichess or Chess.com and analysed on your device; games are not uploaded to our servers, only the linked username if you have an account. With Lichess, the permission you grant is used only to learn your username and is revoked straight away.',
+      'Lichess and Chess.com accounts (optional): the username you connect. Your public games are downloaded from Lichess or Chess.com and analysed on your device; games are not uploaded to our servers, only the linked username if you have an account (and your brilliant moves, if you choose to share them with your friends). With Lichess, the permission you grant is used only to learn your username and is revoked straight away.',
       'Reminders (optional, with an account): if you turn on push notifications, we store your browser notification subscription, your time zone and the times you want the reminders.',
+      'Friends (optional, with an account): if you share your week, your friends see the alias you choose, your level and your weekly figures (XP, days, lessons and puzzles). If you also turn on sharing your Elo and your brilliant moves, we store and show them your estimated Elo and your brilliant moves: the position, the move and the date, not the opponent or the game. Only people you have exchanged codes with can see it, and you can stop sharing at any time in Progress: it is deleted straight away.',
       'Error reports (automatic, with or without an account): if the app crashes, it sends a technical report with the error message and stack, the screen you were on and the app version; at most 5 per session. It carries no email, no identifier of yours and no progress data, and we do not store your IP address with it.',
     ],
   },

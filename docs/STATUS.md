@@ -2506,5 +2506,5 @@ El usuario quiere que la revisión salga «igualita que Chess.com». Con la cach
   Jaque (`jaque:1250`) y en Lichess y Chess.com por ritmo (`lichess:blitz:1400`), estas con su fecha real sacada de las
   partidas importadas; las 10 primeras de cada ritmo no cuentan (rating provisional). También avisan.
 - Permiso aparte (`friend_cards.share_feats`): quien ya compartía partidas tiene que aceptarlo.
-- Servidor: `0010_friend_feats.sql`, **sin aplicar en producción**. Sin ella la app nueva funciona y el tablón sale solo
-  con brillantes. Instalado en el móvil; web sin publicar.
+- Servidor: `0010_friend_feats.sql`, **aplicada en producción** (2026-12-23; comprobados
+  RLS, políticas y permisos). Instalado en el móvil y publicado en la web.

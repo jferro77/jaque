@@ -150,6 +150,7 @@ export default function FriendPage({ id, onBack, onGame }: { id: string; onBack:
                   <MoveBadge cls="brilliant" size={16} /> <span className="figure">{localSan(i.san)}</span>
                   <span className="text-gray-400">· {timeAgo(i.at)}</span>
                 </p>
+                {i.rival && <p className="truncate text-sm text-gray-400">{t('contra {name}', { name: i.rival })}</p>}
               </li>
             ))}
           </ul>

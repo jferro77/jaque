@@ -11,7 +11,7 @@ alter table public.friend_cards add column if not exists share_feats boolean not
 create table if not exists public.friend_feats (
   user_id uuid not null default auth.uid() references public.friend_cards (user_id) on delete cascade,
   kind text not null check (kind in ('elo', 'level', 'achievement')),
-  -- Elo o nivel alcanzado, o id del logro.
+  -- Elo («lichess:blitz:1400», «jaque:1250»), nivel alcanzado o id del logro.
   value text not null check (value ~ '^[A-Za-z0-9:_-]+$' and char_length(value) <= 60),
   at timestamptz not null,
   created_at timestamptz not null default now(),

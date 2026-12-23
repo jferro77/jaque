@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { t } from '../../i18n'
-import { achievementOf, type FriendNews } from '../../lib/friendFeed'
+import { achievementOf, eloOf, type FriendNews } from '../../lib/friendFeed'
 import { localSan } from '../../lib/notation'
 import Icon from '../../ui/Icon'
 import { juice } from '../../ui/juice'
@@ -8,13 +8,19 @@ import { GAMES_EVENT } from '../account/links'
 import { useSyncState } from '../account/syncStore'
 import { ANALYZED_EVENT } from '../review/analysisQueue'
 import { BrilliantBoard, FeatArt } from './Feed'
+import { SITE_NAMES } from './sites'
 import { watchFriends } from './feedStore'
+
+function eloText(name: string, value: string): string {
+  const { site, elo } = eloOf(value)!
+  return t('¡{name} ha llegado a {n} de Elo en {site}!', { name, n: elo, site: SITE_NAMES[site] })
+}
 
 function newsText({ one, count, brilliants, last }: FriendNews): string {
   if (!one) return brilliants ? t('Tus amigos han hecho {n} brillantes', { n: count }) : t('Tus amigos tienen {n} novedades', { n: count })
   const name = one.name
   if (count > 1) return brilliants ? t('¡{name} ha hecho {n} brillantes!', { name, n: count }) : t('{name} tiene {n} novedades', { name, n: count })
-  if (last.kind === 'elo') return t('¡{name} ha llegado a {n} de Elo!', { name, n: last.value })
+  if (last.kind === 'elo') return eloText(name, last.value)
   if (last.kind === 'level') return t('¡{name} ha subido al nivel {n}!', { name, n: last.value })
   if (last.kind === 'achievement') return t('¡{name} ha conseguido un logro!', { name })
   return t('¡{name} ha hecho un brillante!', { name })

@@ -20,7 +20,7 @@ async function fakeServer(page: Page) {
       { ...base, user_id: ANA, code: 'BBBBBB', name: 'Ana', level: 7, share_games: true, elo: 1240, brilliants: 1 },
     ] as Row[],
     brilliants: [brilliant(ANA, 'a', 90)],
-    feats: [feat(ANA, 'elo', '1200', 200), feat(ANA, 'achievement', 'puzzles-2', 260), feat(ANA, 'achievement', 'streak-2', 261)],
+    feats: [feat(ANA, 'elo', 'lichess:blitz:1400', 200), feat(ANA, 'achievement', 'puzzles-2', 260), feat(ANA, 'achievement', 'streak-2', 261)],
     feat,
     posted: [] as Row[],
     games: Array.from({ length: 23 }, (_, i): Row => ({
@@ -99,6 +99,8 @@ async function fakeServer(page: Page) {
         return json(null, 201)
       }
       const eq = (k: string) => url.searchParams.get(k)?.replace('eq.', '')
+      const keys = url.searchParams.get('key')
+      if (keys?.startsWith('in.')) return json(s.games.filter((g) => keys.includes(String(g.key))))
       const from = Number(url.searchParams.get('offset') ?? 0)
       return json(s.games.filter((g) => g.user_id === eq('user_id') && (!eq('key') || g.key === eq('key'))).slice(from, from + Number(url.searchParams.get('limit') ?? 1000)))
     }
@@ -137,9 +139,9 @@ for (const [name, size] of [
     await page.goto(`${URL}/?v=progress`)
     const card = page.getByTestId('friends-card')
     const entry = (who: string, what: string) => card.getByRole('article').filter({ hasText: who }).filter({ hasText: what })
-    await expect(entry('Ana', 'Ha hecho un brillante')).toBeVisible()
-    await expect(entry('Ana', 'Ha llegado a 1200 de Elo')).toBeVisible()
-    await expect(entry('Ana', 'Ha conseguido 2 logros')).toContainText('Ojo táctico')
+    await expect(entry('Ana', 'Ha hecho un brillante')).toContainText('contra rival0')
+    await expect(entry('Ana', 'Ha llegado a')).toContainText('1400de Elo en Lichess · Blitz')
+    await expect(entry('Ana', '2 logros')).toContainText('Ojo táctico')
     await expect(card.getByText('Elo 1240')).toBeVisible()
     const fits = () => page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)
     expect(await fits()).toBe(true)
@@ -149,8 +151,8 @@ for (const [name, size] of [
     await card.scrollIntoViewIfNeeded()
     await page.screenshot({ path: info.outputPath('antes.png') })
     await card.getByRole('button', { name: 'Compartirlos' }).click()
-    await expect(entry('Tú', 'Has hecho un brillante')).toBeVisible()
-    await expect(entry('Tú', 'Has subido al nivel 3')).toBeVisible()
+    await expect(entry('Yo (tú)', 'Has hecho un brillante')).toContainText('contra RivalSecreto')
+    await expect(entry('Yo (tú)', 'Nivel 3')).toBeVisible()
     await expect(card.getByTestId('share-games')).toHaveCount(0)
     expect(new Set(server.posted.map((r) => r.key)).size).toBe(1)
     expect(Object.keys(server.posted[0]).sort()).toEqual(['fen', 'game', 'key', 'played_at', 'ply', 'uci', 'user_id'])
@@ -174,10 +176,10 @@ for (const [name, size] of [
     await page.screenshot({ path: info.outputPath('aviso.png') })
     // Y luego sube de Elo.
     await page.getByTestId('friend-toast').getByRole('button', { name: 'Cerrar aviso' }).click()
-    server.feats.push(server.feat(ANA, 'elo', '1250', 0))
+    server.feats.push(server.feat(ANA, 'elo', 'chesscom:rapid:1250', 0))
     await expect(async () => {
       await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')))
-      await expect(page.getByTestId('friend-toast')).toContainText('¡Ana ha llegado a 1250 de Elo!', { timeout: 800 })
+      await expect(page.getByTestId('friend-toast')).toContainText('¡Ana ha llegado a 1250 de Elo en Chess.com!', { timeout: 800 })
     }).toPass()
     await page.getByTestId('friend-toast').getByRole('button', { name: 'Ver', exact: true }).click()
 

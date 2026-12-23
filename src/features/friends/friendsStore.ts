@@ -1,7 +1,7 @@
 import { t, tk } from '../../i18n'
 import { db } from '../../lib/db'
-import { eloFeat, FEAT_DAYS, levelFeats } from '../../lib/friendFeats'
-import type { Feat, FriendFeat } from '../../lib/friendFeed'
+import { eloFeat, FEAT_DAYS, levelFeats, siteEloFeats } from '../../lib/friendFeats'
+import { eloOf, type Feat, type FriendFeat } from '../../lib/friendFeed'
 import { newFriendCode, type FriendCard } from '../../lib/friends'
 import { tally, weekStart } from '../../lib/ghost'
 import { claimDevice } from '../../lib/sync'
@@ -137,7 +137,7 @@ export async function refreshCard(myId: string): Promise<void> {
     .eq('user_id', myId)
   if (error) fail(error)
   lastRefresh = Date.now()
-  // El Elo solo se anuncia si sale de partidas reales.
+  // El Elo de Jaque solo se anuncia si sale de partidas reales.
   if (feats) await publishFeats(myId, strength?.fromGames ? strength.rating : null)
 }
 
@@ -149,10 +149,11 @@ async function publishFeats(myId: string, elo: number | null): Promise<void> {
   const { data, error } = await s.from('friend_feats').select('kind,value').eq('user_id', myId)
   if (error) fail(error)
   const sent = (data ?? []) as Pick<FriendFeat, 'kind' | 'value'>[]
-  const mark = elo === null ? null : eloFeat(elo, sent.filter((f) => f.kind === 'elo').map((f) => Number(f.value)), now)
-  const [events, achievements] = await Promise.all([db.xp.toArray(), db.achievements.toArray()])
+  const mark = elo === null ? null : eloFeat(elo, sent.flatMap((f) => (f.kind === 'elo' ? [eloOf(f.value)] : [])).flatMap((m) => (m?.site === 'jaque' ? [m.elo] : [])), now)
+  const [events, achievements, games, links] = await Promise.all([db.xp.toArray(), db.achievements.toArray(), db.games.toArray(), db.links.toArray()])
   const mine: Feat[] = [
     ...levelFeats(events, since),
+    ...siteEloFeats(games, links, since),
     ...achievements.filter((a) => a.at >= since).map((a): Feat => ({ kind: 'achievement', value: a.id, at: a.at })),
     ...(mark ? [mark] : []),
   ]

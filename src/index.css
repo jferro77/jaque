@@ -806,6 +806,27 @@ cg-board square.current-premove {
   background-size: cover;
 }
 
+/* Casillas marcadas (salida y llegada de la jugada) */
+.mini-board i {
+  position: absolute;
+  width: 12.5%;
+  height: 12.5%;
+  background: color-mix(in srgb, #22c3c9 60%, transparent);
+}
+
+/* Tablón de amigos: banda de cada novedad, teñida con `--c` */
+.g-feed-band {
+  display: flex;
+  width: 100%;
+  min-height: 7rem;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  text-align: left;
+  color: var(--color-gray-100);
+  background: linear-gradient(160deg, color-mix(in oklab, var(--c) 42%, var(--color-gray-800)), color-mix(in oklab, var(--c) 16%, var(--color-gray-800)));
+}
+
 /* Entrenador: parpadea de vez en cuando */
 .coach-eyes {
   transform-box: fill-box;

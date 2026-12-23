@@ -215,7 +215,7 @@ export default function FriendsCard({ onAccount, onFriend }: { onAccount: () => 
           <p className="flex items-center gap-2 font-extrabold">
             <RichIcon name="trophy" size={24} /> {t('Presume de tus logros')}
           </p>
-          <p className="text-sm text-gray-300">{t('Saldrá en el tablón cuando subas de Elo o de nivel y cuando consigas un logro.')}</p>
+          <p className="text-sm text-gray-300">{t('Saldrá en el tablón cuando subas de Elo (en Jaque, Lichess o Chess.com) o de nivel y cuando consigas un logro.')}</p>
           <button className="btn btn-primary" disabled={busy} onClick={() => void run(setShareFeats).then((ok) => ok && juice('star'))}>
             {t('Compartirlos')}
           </button>

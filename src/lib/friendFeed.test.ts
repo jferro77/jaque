@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { feedOf, newsOf, type FriendBrilliant } from './friendFeed'
+import { feedOf, groupFeed, newsOf, type FriendBrilliant } from './friendFeed'
 
 const FEN = '6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1'
 const NOW = Date.parse('2026-12-23T12:00:00Z')
@@ -17,6 +17,10 @@ describe('tablón de amigos', () => {
       ['Bea', 'Ra8#'],
       ['Ana', 'Ra8#'],
     ])
+  })
+  it('cada brillante es una tarjeta, con su rival si se sabe', () => {
+    const items = feedOf([row('a', '1', '2026-12-22'), row('a', '2', '2026-12-22', { game: 'h' })], cards, 'me', new Map([['a:g', 'rival']]))
+    expect(groupFeed(items).map((g) => g.items.map((i) => i.kind === 'brilliant' && i.rival))).toEqual([['rival'], [undefined]])
   })
   it('avisa solo de lo reciente y de los demás, en un único aviso', () => {
     const news = (...rows: FriendBrilliant[]) => newsOf(feedOf(rows, cards, 'me'), NOW)

@@ -121,7 +121,15 @@ export async function loadBrilliants(cards: FriendCard[], myId: string, limit: n
   if (userId) q = q.eq('user_id', userId)
   const { data, error } = await q.order('played_at', { ascending: false }).limit(limit)
   if (error) fail(error)
-  return feedOf((data ?? []) as FriendBrilliant[], cards, myId)
+  const rows = (data ?? []) as FriendBrilliant[]
+  return feedOf(rows, cards, myId, rows.length ? await loadRivals([...new Set(rows.map((r) => r.game))]) : undefined)
+}
+
+/** Rival de cada partida (`usuario:clave`). Si falla, el tablón sale sin él. */
+async function loadRivals(keys: string[]): Promise<Map<string, string>> {
+  const s = await client()
+  const { data } = await s.from('friend_games').select('user_id,key,white,black,user_color').in('key', keys)
+  return new Map(((data ?? []) as Pick<FriendGameRow, 'user_id' | 'key' | 'white' | 'black' | 'user_color'>[]).map((g) => [`${g.user_id}:${g.key}`, g.user_color === 'white' ? g.black : g.white]))
 }
 
 /** El tablón: últimos brillantes y logros de todos. */

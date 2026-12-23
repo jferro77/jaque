@@ -1,126 +1,130 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { locale, t } from '../../i18n'
-import { achievementOf, groupFeed, type BrilliantItem, type FeatItem, type FeedGroup, type FeedItem } from '../../lib/friendFeed'
+import { speedName, timeAgo } from '../../lib/format'
+import { achievementOf, eloOf, groupFeed, type BrilliantItem, type EloMark, type FeatItem, type FeedGroup, type FeedItem } from '../../lib/friendFeed'
 import type { FriendCard } from '../../lib/friends'
 import { localSan } from '../../lib/notation'
 import { tierOf } from '../../lib/playerLevel'
-import { dayKey } from '../../lib/xp'
+import { CLASS_INFO } from '../../lib/review'
 import { LevelBadge } from '../../ui/game'
+import RichIcon from '../../ui/RichIcon'
 import MiniBoard from '../board/MiniBoard'
 import { Medal } from '../gamification/medals'
 import MoveBadge from '../review/MoveBadge'
+import { SITE_NAMES } from './sites'
 
 const PAGE = 6
-/** Tableros o medallas que se dibujan en una entrada; el resto, «+n». */
-const MAX_ART = 3
-/** Un color por amigo (franja de la entrada), para distinguirlos de un vistazo. El tuyo es el de la marca. */
-const COLORS = ['var(--color-tactics)', 'var(--color-calc)', 'var(--color-endgames)', 'var(--color-openings)', 'var(--color-strategy)', 'var(--color-middlegame)']
+/** Medallas que se dibujan cuando hay varios logros el mismo día; el resto, «+n». */
+const MAX_MEDALS = 3
 
-const DAY = 86_400_000
-function dayTitle(day: string): string {
-  const now = Date.now()
-  if (day === dayKey(new Date(now))) return t('Hoy')
-  if (day === dayKey(new Date(now - DAY))) return t('Ayer')
-  return new Date(`${day}T12:00:00`).toLocaleDateString(locale(), { weekday: 'long', day: 'numeric', month: 'long' })
+const SITE_COLOR: Record<EloMark['site'], string> = { lichess: 'var(--color-calc)', chesscom: 'var(--color-ok)', jaque: 'var(--color-gold)' }
+
+/** «hace 2 h · 23 dic»; de hace más de una semana, solo la fecha. */
+function when(at: number): string {
+  const ago = timeAgo(at)
+  const date = new Date(at).toLocaleDateString(locale(), { day: 'numeric', month: 'short' })
+  return Date.now() - at < 7 * 86_400_000 ? `${ago} · ${date}` : ago
 }
 
-function whatText({ me, kind, items }: FeedGroup): string {
-  const n = items.length
-  const value = kind === 'brilliant' ? '' : (items[0] as FeatItem).value
-  if (kind === 'elo') return me ? t('Has llegado a {n} de Elo', { n: value }) : t('Ha llegado a {n} de Elo', { n: value })
-  if (kind === 'level') return me ? t('Has subido al nivel {n}', { n: value }) : t('Ha subido al nivel {n}', { n: value })
-  if (kind === 'achievement') {
-    if (n === 1) return me ? t('Has conseguido un logro') : t('Ha conseguido un logro')
-    return me ? t('Has conseguido {n} logros', { n }) : t('Ha conseguido {n} logros', { n })
-  }
-  if (n === 1) return me ? t('Has hecho un brillante') : t('Ha hecho un brillante')
-  return me ? t('Has hecho {n} brillantes', { n }) : t('Ha hecho {n} brillantes', { n })
-}
-
-/** Posición tras el brillante, vista por quien lo hizo, con el «!!» en su casilla. */
-export function BrilliantBoard({ item, size }: { item: BrilliantItem; size: number }) {
-  const white = item.fen.split(' ')[1] === 'w'
-  const file = item.uci.charCodeAt(2) - 97
-  const rank = Number(item.uci[3]) - 1
-  const sq = size / 8
-  const badge = Math.round(size * 0.24)
-  const x = ((white ? file : 7 - file) + 1) * sq - badge / 2
-  const y = (white ? 7 - rank : rank) * sq - badge / 2
-  const inside = (v: number) => Math.max(0, Math.min(size - badge, v))
-  return (
-    <span className="relative block shrink-0" style={{ width: size, height: size }}>
-      <MiniBoard fen={item.after} orientation={white ? 'white' : 'black'} size={size} />
-      <span className="absolute z-10" style={{ left: inside(x), top: inside(y) }}>
-        <MoveBadge cls="brilliant" size={badge} />
-      </span>
-    </span>
-  )
-}
+/** Posición tras el brillante, vista por quien lo hizo, con la jugada marcada en sus casillas. */
+export const BrilliantBoard = ({ item, size }: { item: BrilliantItem; size: number }) => (
+  <MiniBoard fen={item.after} orientation={item.fen.split(' ')[1] === 'w' ? 'white' : 'black'} size={size} marks={[item.uci.slice(0, 2), item.uci.slice(2, 4)]} />
+)
 
 /** Dibujo de un logro suelto (tablón y aviso). */
 export function FeatArt({ item, size }: { item: FeatItem; size: number }) {
   if (item.kind === 'achievement') return <Medal a={achievementOf(item.value)!} at={item.at} size={size} />
-  if (item.kind === 'elo') return <span className="figure shrink-0 text-2xl tabular-nums text-brand">{item.value}</span>
+  if (item.kind === 'elo') {
+    const { site } = eloOf(item.value)!
+    return <RichIcon name={site === 'lichess' ? 'knight' : site === 'chesscom' ? 'pawn' : 'king'} color={SITE_COLOR[site]} size={size} />
+  }
   const tier = tierOf(Number(item.value))
   return <LevelBadge level={Number(item.value)} glyph={tier.glyph} color={tier.color} size={size} />
 }
 
+/** Titular, lo importante en grande, detalle, dibujo y color de cada tarjeta. */
+function look({ me, items }: FeedGroup): { title: string; big: ReactNode; sub?: string; art: ReactNode; color: string } {
+  const [i] = items
+  if (i.kind === 'brilliant')
+    return {
+      title: me ? t('Has hecho un brillante') : t('Ha hecho un brillante'),
+      big: (
+        <>
+          <MoveBadge cls="brilliant" size={28} /> {localSan(i.san)}
+        </>
+      ),
+      sub: i.rival && t('contra {name}', { name: i.rival }),
+      art: <BrilliantBoard item={i} size={124} />,
+      color: CLASS_INFO.brilliant.color,
+    }
+  if (i.kind === 'elo') {
+    const { site, speed, elo } = eloOf(i.value)!
+    const where = t('de Elo en {site}', { site: SITE_NAMES[site] })
+    return { title: me ? t('Has llegado a') : t('Ha llegado a'), big: elo, sub: speed ? `${where} · ${speedName(speed)}` : where, art: <FeatArt item={i} size={84} />, color: SITE_COLOR[site] }
+  }
+  if (i.kind === 'level')
+    return { title: me ? t('Has subido de nivel') : t('Ha subido de nivel'), big: t('Nivel {n}', { n: i.value }), art: <FeatArt item={i} size={84} />, color: tierOf(Number(i.value)).color }
+  const n = items.length
+  const feats = items as FeatItem[]
+  if (n === 1) {
+    const a = achievementOf(i.value)!
+    return { title: me ? t('Has conseguido un logro') : t('Ha conseguido un logro'), big: a.name, sub: a.description, art: <FeatArt item={i} size={84} />, color: 'var(--color-gold)' }
+  }
+  const more = n - MAX_MEDALS
+  return {
+    title: me ? t('Has conseguido') : t('Ha conseguido'),
+    big: t('{n} logros', { n }),
+    sub: feats.map((f) => achievementOf(f.value)!.name).join(' · '),
+    art: (
+      <span className="flex items-center">
+        {feats.slice(0, MAX_MEDALS).map((f, k) => (
+          <span key={f.id} className={k ? '-ml-4' : ''}>
+            <FeatArt item={f} size={52} />
+          </span>
+        ))}
+        {more > 0 && <span className="figure ml-1 text-gray-300">+{more}</span>}
+      </span>
+    ),
+    color: 'var(--color-gold)',
+  }
+}
+
 /**
- * El tablón, por días: arriba quién (su emblema, su nombre y su color) y debajo qué ha hecho. Lo del mismo tipo y día va
- * junto. El nombre abre su perfil y cada tablero, su partida.
+ * El tablón: una tarjeta por novedad. Arriba quién y cuándo (abre su perfil); debajo, una banda con el color de lo que ha
+ * hecho, el titular en grande y su dibujo. La banda de un brillante abre la partida en esa jugada.
  */
 export default function Feed({ items, cards, onFriend }: { items: FeedItem[]; cards: FriendCard[]; onFriend: (id: string, game?: string, ply?: number) => void }) {
   const [shown, setShown] = useState(PAGE)
   const groups = groupFeed(items)
-  const visible = groups.slice(0, shown)
-  const friends = cards.filter((c) => !groups.some((g) => g.me && g.userId === c.user_id)).map((c) => c.user_id).sort()
   return (
-    <div className="space-y-2" data-testid="friends-feed">
-      {visible.map((g, i) => {
+    <div className="space-y-3" data-testid="friends-feed">
+      {groups.slice(0, shown).map((g) => {
         const card = cards.find((c) => c.user_id === g.userId)
         const tier = tierOf(card?.level ?? 1)
-        const more = g.items.length - MAX_ART
+        const { title, big, sub, art, color } = look(g)
+        const [first] = g.items
         return (
-          <div key={g.id} className="space-y-2">
-            {g.day !== visible[i - 1]?.day && <h4 className="pt-1 text-xs font-bold uppercase tracking-wide text-gray-400">{dayTitle(g.day)}</h4>}
-            <article
-              className={`space-y-2 rounded-[12px] border-l-4 p-3 ${g.me ? 'bg-brand-soft' : 'bg-gray-900'}`}
-              style={{ borderLeftColor: g.me ? 'var(--color-brand)' : COLORS[friends.indexOf(g.userId) % COLORS.length] }}
+          <article key={g.id} className="overflow-hidden rounded-[12px] bg-gray-900">
+            <button className="flex w-full items-center gap-3 px-3 py-2 text-left" onClick={() => onFriend(g.userId)}>
+              <LevelBadge level={card?.level ?? 1} glyph={tier.glyph} color={tier.color} frame={card?.frame} size={42} />
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-lg font-extrabold leading-tight">{g.me ? t('{name} (tú)', { name: g.name }) : g.name}</span>
+                <span className="block text-xs font-semibold text-gray-400">{when(g.at)}</span>
+              </span>
+            </button>
+            <button
+              className="g-feed-band"
+              style={{ ['--c' as string]: color }}
+              onClick={() => (first.kind === 'brilliant' ? onFriend(first.userId, first.game, first.ply + 1) : onFriend(g.userId))}
             >
-              <div className="flex items-center gap-3">
-                <button className="flex min-w-0 flex-1 items-center gap-3 text-left" onClick={() => onFriend(g.userId)}>
-                  <LevelBadge level={card?.level ?? 1} glyph={tier.glyph} color={tier.color} frame={card?.frame} size={44} />
-                  <span className="min-w-0 flex-1">
-                    <span className="block truncate text-lg font-extrabold leading-tight">{g.me ? t('Tú') : g.name}</span>
-                    <span className="block text-sm font-semibold leading-snug text-gray-300">{whatText(g)}</span>
-                  </span>
-                </button>
-                {(g.kind === 'elo' || g.kind === 'level') && <FeatArt item={g.items[0] as FeatItem} size={48} />}
-              </div>
-              {g.kind === 'brilliant' && (
-                <div className="flex items-end gap-2">
-                  {(g.items as BrilliantItem[]).slice(0, MAX_ART).map((b) => (
-                    <button key={b.id} onClick={() => onFriend(b.userId, b.game, b.ply + 1)} aria-label={t('Ver la jugada {san}', { san: localSan(b.san) })}>
-                      <BrilliantBoard item={b} size={80} />
-                      <span className="figure mt-1 block text-center text-sm">{localSan(b.san)}</span>
-                    </button>
-                  ))}
-                  {more > 0 && <span className="figure self-center text-lg text-gray-400">+{more}</span>}
-                </div>
-              )}
-              {g.kind === 'achievement' && (
-                <ul className="flex flex-wrap items-center gap-x-4 gap-y-2">
-                  {(g.items as FeatItem[]).slice(0, MAX_ART).map((f) => (
-                    <li key={f.id} className="flex items-center gap-2 text-sm font-bold">
-                      <FeatArt item={f} size={40} />
-                      {achievementOf(f.value)!.name}
-                    </li>
-                  ))}
-                  {more > 0 && <li className="figure text-lg text-gray-400">+{more}</li>}
-                </ul>
-              )}
-            </article>
-          </div>
+              <span className="min-w-0 flex-1">
+                <span className="block text-sm font-bold leading-snug">{title}</span>
+                <span className="figure my-0.5 flex items-center gap-2 text-2xl leading-tight [overflow-wrap:anywhere]">{big}</span>
+                {sub && <span className="line-clamp-2 text-sm font-semibold leading-snug [overflow-wrap:anywhere]">{sub}</span>}
+              </span>
+              <span className="shrink-0">{art}</span>
+            </button>
+          </article>
         )
       })}
       {groups.length > shown && (

@@ -1,5 +1,5 @@
 import { IconTabs, type TabItem } from './ui/kit'
-import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import { isLichessCallback, startGamesRefresh } from './features/account/links'
 import { startSync, useSyncState } from './features/account/syncStore'
 import DailyPlan from './features/plan/DailyPlan'
@@ -28,6 +28,7 @@ import AnalyzedToast from './features/review/AnalyzedToast'
 import UpdateToast from './ui/UpdateToast'
 import ShortcutsHelp from './ui/ShortcutsHelp'
 import { historyStep, isOnboarded } from './features/onboarding/state'
+import { onOpenTour, openTour, queueTour, tourPending, tourSeen } from './features/tour/state'
 import { t } from './i18n'
 
 // Pantallas menos usadas o pesadas (motor, informes): se descargan al abrirlas.
@@ -57,6 +58,7 @@ const UnitBoss = lazy(() => import('./features/lessons/UnitBoss'))
 const MasterGameView = lazy(() => import('./features/masters/MastersPage').then((m) => ({ default: m.MasterGameView })))
 const PuzzleRun = lazy(() => import('./features/gamification/PuzzleRun'))
 const Onboarding = lazy(() => import('./features/onboarding/Onboarding'))
+const Tour = lazy(() => import('./features/tour/Tour'))
 const VisionPage = lazy(() => import('./features/vision/VisionPage'))
 const BlindPage = lazy(() => import('./features/vision/BlindPage'))
 const PrivacyPage = lazy(() => import('./features/account/PrivacyPage'))
@@ -184,6 +186,25 @@ export default function App() {
     // Lectores de pantalla y teclado: el foco pasa al contenido nuevo.
     requestAnimationFrame(() => mainRef.current?.focus({ preventScroll: true }))
   }
+  // Tutorial: solo tras la introducción, al llegar a Inicio (si hay prueba de nivel, después de ella); o a mano.
+  const [tour, setTour] = useState(false)
+  const tourBack = useRef<(() => void) | null>(null)
+  if (!tour && onboarded && view.name === 'home' && tourPending()) setTour(true)
+  useEffect(() => onOpenTour(() => setTour(true)), [])
+  /** El recorrido cambia de pantalla sin llenar el historial ni mover el foco. */
+  const showInTour = (v: View) => {
+    replaceRoute(v)
+    setViewState(v)
+    setMoreOpen(false)
+  }
+  const closeTour = useCallback(() => {
+    tourSeen()
+    setTour(false)
+    replaceRoute({ name: 'home' })
+    setViewState({ name: 'home' })
+    window.scrollTo(0, 0)
+    requestAnimationFrame(() => mainRef.current?.focus({ preventScroll: true }))
+  }, [])
   const [level, setLevel] = useState(1)
   const [levelVersion, setLevelVersion] = useState(0)
   useEffect(() => {
@@ -198,6 +219,10 @@ export default function App() {
   useEffect(() => {
     const on = (e: PopStateEvent) => {
       setViewState(isRouteState(e.state) ? e.state.view : viewFromSearch(location.search))
+      if (tourBack.current) {
+        tourSeen()
+        setTour(false)
+      }
       setMoreOpen(false)
       window.scrollTo(0, 0)
     }
@@ -215,7 +240,8 @@ export default function App() {
         else exitApp()
         return
       }
-      if (moreOpen) setMoreOpen(false)
+      if (tourBack.current) tourBack.current()
+      else if (moreOpen) setMoreOpen(false)
       else if (routeIdx() > 0) history.back()
       else if (view.name !== 'home') go({ name: 'home' }, true)
       else exitApp()
@@ -312,6 +338,7 @@ export default function App() {
               <Onboarding
                 onPrivacy={() => go({ name: 'privacy' })}
                 onDone={(next) => {
+                  queueTour()
                   setOnboarded(true)
                   setLevelVersion((v) => v + 1)
                   // Sustituye la entrada del paso: con la introducción hecha, atrás no vuelve a ella.
@@ -340,7 +367,7 @@ export default function App() {
           ? `g-nav-tab ${active ? 'is-active' : ''}`
           : `g-nav-sheet ${active ? 'is-active' : ''}`
     return (
-      <button key={t.name} className={cls} style={{ ['--c' as string]: t.color }} aria-current={active ? 'page' : undefined} onClick={() => go({ name: t.name } as View)}>
+      <button key={t.name} data-tour={variant === 'sheet' ? undefined : `nav-${t.name}`} className={cls} style={{ ['--c' as string]: t.color }} aria-current={active ? 'page' : undefined} onClick={() => go({ name: t.name } as View)}>
         <span className={variant === 'bottom' ? 'g-nav-icon' : variant === 'sheet' ? 'g-nav-tile' : 'grid w-6 place-items-center'} aria-hidden="true">
           {t.rich ? (
             <RichIcon name={t.rich} color={t.color!} size={variant === 'side' ? 22 : variant === 'sheet' ? 28 : 26} />
@@ -375,13 +402,17 @@ export default function App() {
           {TABS.map((t) => navButton(t, 'side'))}
         </nav>
         <div className="mt-auto space-y-2 border-t border-gray-700 px-1 pt-4">
+          <button className="btn btn-ghost w-full justify-start px-2 text-sm" onClick={openTour}>
+            <Icon name="bulb" size={18} />
+            {t('Ver el tutorial')}
+          </button>
           <HeaderBadge onClick={() => go({ name: 'progress' })} />
           <SyncStatus />
         </div>
       </aside>
 
       <div className="min-w-0">
-        <header className="sticky top-0 z-20 flex items-center gap-2 border-b border-gray-700 bg-gray-900/90 px-4 py-2 backdrop-blur pt-[max(0.5rem,env(safe-area-inset-top))] lg:hidden">
+        <header data-tour="header" className="sticky top-0 z-20 flex items-center gap-2 border-b border-gray-700 bg-gray-900/90 px-4 py-2 backdrop-blur pt-[max(0.5rem,env(safe-area-inset-top))] lg:hidden">
           <button className="flex items-center gap-2" onClick={() => go({ name: 'home' })} aria-label={t('Jaque, ir a Inicio')}>
             <Logo size={28} />
             <span className="figure text-lg">Jaque</span>
@@ -391,7 +422,7 @@ export default function App() {
           <HeaderBadge onClick={() => go({ name: 'progress' })} />
         </header>
         <main id="main" ref={mainRef} tabIndex={-1} className="mx-auto max-w-6xl px-4 pb-28 pt-4 outline-none sm:px-6 lg:px-10 lg:pb-12 lg:pt-8">
-          <div key={current} className="view-enter">
+          <div key={current} className="view-enter" data-tour={current}>
           <ErrorBoundary key={viewToSearch(view)} onHome={() => go({ name: 'home' })}>
           <Suspense fallback={<p className="text-gray-400">{t('Cargando…')}</p>}>
         {view.name === 'home' && (
@@ -412,6 +443,7 @@ export default function App() {
                     onCollection: () => go({ name: 'collection' }),
                   }}
                 />
+                <div data-tour="home-plan">
                 <DailyPlan
                   onLevelChange={() => setLevelVersion((v) => v + 1)}
                   nav={{
@@ -436,6 +468,7 @@ export default function App() {
                     },
                   }}
                 />
+                </div>
               </div>
               <div className="space-y-5 lg:sticky lg:top-8">
                 <QuickPlay
@@ -452,7 +485,7 @@ export default function App() {
           </div>
         )}
         {(view.name === 'match' || (view.name === 'review' && !view.gameId)) && (
-          <div className="mb-4">
+          <div className="mb-4" data-tour="play-modes">
             <IconTabs
               items={PLAY_MODES}
               active={view.name}
@@ -463,7 +496,7 @@ export default function App() {
           </div>
         )}
         {puzzleArea && (
-          <div className="mb-4">
+          <div className="mb-4" data-tour="puzzle-modes">
             <IconTabs
               items={PUZZLE_MODES}
               active={view.name === 'blind' ? 'run' : (view.name as 'puzzles' | 'daily' | 'run' | 'vision')}
@@ -615,11 +648,13 @@ export default function App() {
 
       <nav
         aria-label={t('Principal')}
+        data-tour="navbar"
         className="g-navbar fixed inset-x-0 bottom-0 z-30 flex pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
       >
         {TABS.filter((t) => t.primary).map((t) => navButton(t, 'bottom'))}
         <button
           ref={moreBtnRef}
+          data-tour="nav-more"
           className={`g-nav-tab ${moreActive ? 'is-active' : ''}`}
           style={{ ['--c' as string]: 'var(--color-brand)' }}
           aria-expanded={moreOpen}
@@ -656,6 +691,16 @@ export default function App() {
               </button>
             </div>
             {TABS.filter((t) => !t.primary).map((t) => navButton(t, 'sheet'))}
+            <button
+              className="btn col-span-2"
+              onClick={() => {
+                setMoreOpen(false)
+                openTour()
+              }}
+            >
+              <Icon name="bulb" size={20} />
+              {t('Ver el tutorial')}
+            </button>
           </div>
         </div>
       )}
@@ -665,6 +710,11 @@ export default function App() {
       <UpdateToast />
       <AnalyzedToast onOpen={(gameId) => go(gameId ? { name: 'review', gameId } : { name: 'review' })} />
       <ShortcutsHelp />
+      {tour && (
+        <Suspense fallback={null}>
+          <Tour onShow={showInTour} onClose={closeTour} backRef={tourBack} />
+        </Suspense>
+      )}
     </div>
   )
 }

@@ -1,0 +1,23 @@
+/** Tutorial guiado (src/features/tour/). */
+export default {
+  'Te damos la bienvenida a Jaque': 'Welcome to Jaque',
+  '¿Damos una vuelta rápida? En un par de minutos sabrás dónde está todo.': "Shall we take a quick look around? In a couple of minutes you'll know where everything is.",
+  'Empieza siempre por aquí': 'Always start here',
+  'Este botón te lleva a lo siguiente que te conviene. Si no sabes qué hacer, púlsalo.': "This button takes you to the best next thing for you. Not sure what to do? Press it.",
+  'Racha, nivel y objetivo': 'Streak, level and goal',
+  'Practica cada día para mantener la llama. Con cada ejercicio ganas XP y subes de nivel.': 'Practise every day to keep the flame alive. Every exercise earns XP and levels you up.',
+  'Unas pocas tareas elegidas para ti: lecciones, puzzles y repasos de lo que estás a punto de olvidar.': "A few tasks picked for you: lessons, puzzles and reviews of what you're about to forget.",
+  'El curso, por niveles. También tienes prácticas y partidas de grandes maestros.': 'The course, level by level. There are also practice drills and games by great masters.',
+  'Entrena a tu nivel, resuelve el puzzle del día, bate tus récords en los retos o mejora tu visión del tablero.': 'Train at your level, solve the daily puzzle, beat your records in the challenges or sharpen your board vision.',
+  'Juega contra el entrenador. En «Tus partidas» puedes analizarlas y aprender de tus errores.': 'Play against the coach. In “Your games” you can analyse them and learn from your mistakes.',
+  'Elige con qué empezar tus partidas y practica esas jugadas hasta que te salgan solas.': 'Choose how to start your games and practise those moves until they come naturally.',
+  'Un tablero libre para probar jugadas: el motor Stockfish te dice cuáles son las mejores.': 'A free board to try out moves: the Stockfish engine tells you which ones are best.',
+  'Tu nivel, tus logros y la vitrina con todo lo que vas desbloqueando.': 'Your level, your achievements and the showcase with everything you unlock.',
+  'Conecta Lichess o Chess.com y cambia el estilo, el idioma o el sonido. Desde aquí puedes volver a ver este tutorial.': 'Connect Lichess or Chess.com and change the style, language or sound. You can watch this tutorial again from here.',
+  '¡Ya lo tienes!': "You're all set!",
+  'Pulsa «Continuar» cuando quieras y a disfrutar.': 'Press “Continue” whenever you like, and enjoy.',
+  'Vamos': "Let's go",
+  'Saltar': 'Skip',
+  'Ver el tutorial': 'Watch the tutorial',
+  'Un paseo guiado por toda la app': 'A guided walk through the whole app',
+}

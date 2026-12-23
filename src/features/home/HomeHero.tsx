@@ -165,7 +165,7 @@ export default function HomeHero({ nav, level }: { nav: HeroNav; level: number }
         </div>
       </div>
 
-      <div className="grid grid-cols-[auto_auto_minmax(0,1fr)] items-center gap-2.5">
+      <div className="grid grid-cols-[auto_auto_minmax(0,1fr)] items-center gap-2.5" data-tour="home-stats">
         <button
           className={`g-stat ${s.activeToday ? 'is-lit' : ''}`}
           onClick={nav.onProgress}
@@ -192,7 +192,7 @@ export default function HomeHero({ nav, level }: { nav: HeroNav; level: number }
       </div>
 
       {next ? (
-        <div className="g-next space-y-3" data-testid="home-next">
+        <div className="g-next space-y-3" data-testid="home-next" data-tour="home-next">
           <p className="min-w-0 px-1">
             <span className="block truncate text-xs font-bold uppercase tracking-wide text-gray-400">{next.eyebrow}</span>
             <span className="block truncate font-display text-lg font-extrabold leading-tight">{next.title}</span>

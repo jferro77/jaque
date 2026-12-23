@@ -2464,3 +2464,12 @@ El usuario quiere que la revisión salga «igualita que Chess.com». Con la cach
   guardada solo en Supabase); 30 correos por hora. Envío de prueba aceptado (HTTP 200); llegó, pero a spam: la app ya avisa
   de que se mire ahí. Brevo y Resend piden dominio propio: opción si algún día se compra uno.
 - Las plantillas de los correos se quedan en inglés por decisión del usuario.
+
+### Tutorial guiado (2026-12-23)
+- `src/features/tour/`: recorrido de 12 pasos por las pantallas reales, con la zona iluminada y el entrenador
+  explicándola. Pasos y textos en `steps.ts`; colocación pura en `layout.ts` (con tests); zonas marcadas con `data-tour`.
+- Sale solo tras la introducción (también si se salta), al llegar a Inicio; con prueba de nivel, después de ella. Se puede
+  saltar en cualquier paso. A quien ya usaba la app no le sale solo (`jaque:tour`: `pending` | `done`).
+- Volver a verlo: tarjeta en Cuenta, menú «Más» (móvil) y menú lateral (escritorio).
+- Análisis solo se señala, no se abre: abrirlo arrancaría el motor.
+- Pruebas: `e2e/tour.spec.ts` (3 tamaños, saltar y repetir). Sin desplegar ni instalar en el móvil.

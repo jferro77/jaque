@@ -1,14 +1,15 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { t } from '../../i18n'
-import type { View } from '../../lib/route'
+import { tabOf, type View } from '../../lib/route'
 import Coach from '../../ui/Coach'
 import Icon from '../../ui/Icon'
 import { trapFocus } from '../../ui/focus'
 import { GameButton } from '../../ui/game'
 import { confetti, juice } from '../../ui/juice'
-import { cardAt, holeFor, scrollNeeded, type Area, type Box } from './layout'
-import { TOUR_STEPS } from './steps'
+import { cardAt, holeFor, scrollNeeded, trimHole, type Area, type Box } from './layout'
+import { CHAPTERS, stepsOf, type TourId } from './steps'
+import { chapterSeen } from './state'
 
 interface Place {
   hole: Box | null
@@ -33,16 +34,24 @@ const boxOf = (el: HTMLElement): Box => {
 
 /**
  * Tutorial: recorre las pantallas reales de la app con una zona iluminada y la explicación del entrenador.
+ * `quick` es el corto de la primera vez; el completo va por capítulos (`all`, todos seguidos).
  * Lo de detrás no se puede pulsar mientras tanto. `backRef` recibe el «atrás» de Android.
  */
-export default function Tour({ onShow, onClose, backRef }: { onShow: (v: View) => void; onClose: () => void; backRef: { current: (() => void) | null } }) {
+export default function Tour({ id, onShow, onClose: close, backRef }: { id: TourId; onShow: (v: View) => void; onClose: (to: 'home' | 'guide') => void; backRef: { current: (() => void) | null } }) {
+  const quick = id === 'quick'
+  const steps = useMemo(() => stepsOf(id), [id])
+  const onClose = useCallback(() => close(quick ? 'home' : 'guide'), [close, quick])
   const [i, setI] = useState(0)
   const [place, setPlace] = useState<Place | null>(null)
   const root = useRef<HTMLDivElement>(null)
   const card = useRef<HTMLDivElement>(null)
   const title = useRef<HTMLHeadingElement>(null)
-  const step = TOUR_STEPS[i]
-  const last = i === TOUR_STEPS.length - 1
+  const step = steps[i]
+  const last = i === steps.length - 1
+  /** Barra de pasos: los del capítulo en curso. */
+  const chapter = CHAPTERS.find((c) => c.id === step.chapter)
+  const part = chapter?.steps ?? steps
+  const at = part.findIndex((s) => s.id === step.id)
 
   const show = useRef(onShow)
   useEffect(() => {
@@ -51,19 +60,22 @@ export default function Tour({ onShow, onClose, backRef }: { onShow: (v: View) =
 
   const back = useCallback(() => (i > 0 ? setI(i - 1) : onClose()), [i, onClose])
   const next = useCallback(() => {
-    if (last) return onClose()
-    if (i + 1 === TOUR_STEPS.length - 1) {
+    // Capítulo terminado: marcado en la lista.
+    const closed = steps[i].chapter && steps[i].chapter !== steps[i + 1]?.chapter ? steps[i].chapter : undefined
+    if (closed) chapterSeen(closed)
+    if (closed || (quick && i + 1 === steps.length - 1)) {
       juice('star')
-      void confetti('small')
+      if (last || quick) void confetti('small')
     }
+    if (last) return onClose()
     setI(i + 1)
-  }, [i, last, onClose])
+  }, [i, last, onClose, quick, steps])
 
   useEffect(() => {
-    show.current(TOUR_STEPS[i].view)
+    show.current(steps[i].view)
     window.scrollTo(0, 0)
     title.current?.focus({ preventScroll: true })
-  }, [i])
+  }, [i, steps])
 
   // La pantalla de detrás carga y cambia de tamaño: se mide en cada fotograma y solo se repinta si algo se movió.
   useLayoutEffect(() => {
@@ -72,7 +84,7 @@ export default function Tour({ onShow, onClose, backRef }: { onShow: (v: View) =
     const measure = () => {
       raf = requestAnimationFrame(measure)
       if (!card.current) return
-      const { target, view } = TOUR_STEPS[i]
+      const { target, view } = steps[i]
       const bar = findTarget(['navbar'])
       const area: Area = {
         vw: document.documentElement.clientWidth,
@@ -86,10 +98,12 @@ export default function Tour({ onShow, onClose, backRef }: { onShow: (v: View) =
         const dy = scrollNeeded(boxOf(el), area)
         if (dy) window.scrollBy({ top: dy, behavior: 'instant' })
       }
-      const hole = el ? holeFor(boxOf(el), area, pinned) : null
+      const full = el ? holeFor(boxOf(el), area, pinned) : null
+      const at = cardAt(full, area, pinned && !bar)
+      const hole = full && !pinned ? trimHole(full, { ...at, ...area.card }) : full
       // La pestaña de la pantalla también se ilumina, para aprender dónde está.
-      const tab = target && !pinned ? findTarget([`nav-${view.name}`, 'nav-more']) : null
-      const now: Place = { hole, nav: tab && boxOf(tab), card: cardAt(hole, area, pinned && !bar) }
+      const tab = target && !pinned ? findTarget([`nav-${tabOf(view.name)}`, 'nav-more']) : null
+      const now: Place = { hole, nav: tab && boxOf(tab), card: at }
       const key = JSON.stringify(now)
       if (key !== prev) {
         prev = key
@@ -98,7 +112,7 @@ export default function Tour({ onShow, onClose, backRef }: { onShow: (v: View) =
     }
     measure()
     return () => cancelAnimationFrame(raf)
-  }, [i])
+  }, [i, steps])
 
   useEffect(() => {
     backRef.current = back
@@ -161,6 +175,11 @@ export default function Tour({ onShow, onClose, backRef }: { onShow: (v: View) =
         <div className="flex items-start gap-3">
           <Coach key={step.id} mood={step.mood} size={64} className="shrink-0 animate-pop" />
           <div className="min-w-0 flex-1">
+            {chapter && (
+              <p className="text-xs font-bold uppercase tracking-wide text-gray-400">
+                {chapter.title} · {at + 1}/{part.length}
+              </p>
+            )}
             <h2 id="tour-title" ref={title} tabIndex={-1} className="font-display text-xl font-extrabold leading-tight outline-none">
               {step.title}
             </h2>
@@ -169,9 +188,9 @@ export default function Tour({ onShow, onClose, backRef }: { onShow: (v: View) =
             </p>
           </div>
         </div>
-        <div className="flex gap-1" role="progressbar" aria-valuemin={1} aria-valuemax={TOUR_STEPS.length} aria-valuenow={i + 1} aria-label={t('Paso {n} de {total}', { n: i + 1, total: TOUR_STEPS.length })}>
-          {TOUR_STEPS.map((s, k) => (
-            <span key={s.id} className={`h-1.5 flex-1 rounded-full transition-colors ${k <= i ? 'bg-brand' : 'bg-gray-700'}`} />
+        <div className="flex gap-1" role="progressbar" aria-valuemin={1} aria-valuemax={steps.length} aria-valuenow={i + 1} aria-label={t('Paso {n} de {total}', { n: i + 1, total: steps.length })}>
+          {part.map((s, k) => (
+            <span key={s.id} className={`h-1.5 flex-1 rounded-full transition-colors ${k <= at ? 'bg-brand' : 'bg-gray-700'}`} />
           ))}
         </div>
         <div className="flex items-center gap-2">
@@ -185,8 +204,13 @@ export default function Tour({ onShow, onClose, backRef }: { onShow: (v: View) =
               <Icon name="back" size={20} />
             </button>
           )}
+          {last && quick && (
+            <button className="btn min-h-11 px-3" onClick={() => close('guide')}>
+              {t('Verlo todo')}
+            </button>
+          )}
           <GameButton className={last ? 'flex-1' : ''} onClick={next}>
-            {i === 0 ? t('Vamos') : last ? t('Empezar a entrenar') : t('Siguiente')}
+            {last ? (quick ? t('Empezar') : t('¡Listo!')) : quick && i === 0 ? t('Vamos') : t('Siguiente')}
           </GameButton>
         </div>
       </div>

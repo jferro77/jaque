@@ -42,6 +42,9 @@ const VIEWS = [
   '/?v=defend',
   '/?v=collection',
   '/?v=kit',
+  '/?v=friends',
+  '/?v=tournament',
+  '/?v=guide',
 ]
 
 test.describe('vistas', () => {

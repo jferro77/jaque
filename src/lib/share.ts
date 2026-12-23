@@ -1,4 +1,5 @@
 import { Chess } from 'chess.js'
+import { isNative } from './native'
 
 const START = new Chess().fen()
 
@@ -81,6 +82,16 @@ export const canShare = (): boolean => typeof navigator !== 'undefined' && typeo
  * hoja) o `'failed'`.
  */
 export async function shareText(text: string, title: string): Promise<'shared' | 'copied' | 'cancelled' | 'failed'> {
+  // La WebView de Android no tiene `navigator.share`: la hoja del sistema la abre el complemento.
+  if (isNative()) {
+    try {
+      const { Share } = await import('@capacitor/share')
+      await Share.share({ title, text })
+      return 'shared'
+    } catch (e) {
+      if (/cancel/i.test((e as Error)?.message ?? '')) return 'cancelled'
+    }
+  }
   if (canShare()) {
     try {
       await navigator.share({ title, text })

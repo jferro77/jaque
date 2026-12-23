@@ -6,7 +6,7 @@ import { useEffect, useState } from 'react'
 import { setSetting } from '../../lib/db'
 import { PILLAR_NAMES, type Pillar } from '../../lib/insights'
 import { LEVELS } from '../../lib/levels'
-import { RELIABLE_GAMES, type PlanSettings, type PlanTask, type TaskKind } from '../../lib/plan'
+import { RELIABLE_GAMES, type PlanSettings, type PlanTask, type TaskKind, type TaskProgress } from '../../lib/plan'
 import { GAMES_EVENT } from '../account/links'
 import { SYNCED_EVENT } from '../account/syncStore'
 import { XP_EVENT } from '../gamification/store'
@@ -22,6 +22,7 @@ import type { DailyMissionKind } from '../../lib/missions'
 import { syncMissions, type MissionsView } from '../gamification/sessionStore'
 import { DailyRing } from '../gamification/SessionEnd'
 import RichIcon from '../../ui/RichIcon'
+import TournamentStrip from '../tournament/TournamentStrip'
 
 export interface PlanNav {
   onTask: (t: PlanTask) => void
@@ -33,6 +34,7 @@ export interface PlanNav {
   onWeekly: (m: Mission, theme: string) => void
   /** Diversión F5: abrir la actividad de una misión diaria. */
   onDaily: (kind: DailyMissionKind) => void
+  onTournament: () => void
 }
 
 /** Glifo y color de cada tarea: las lecciones toman el de su pilar (id `N1-TAC-01`). */
@@ -48,6 +50,7 @@ const TASK_LOOK: Record<TaskKind, { icon: IconName; color: string }> = {
   puzzles: { icon: 'puzzles', color: 'var(--color-tactics)' },
   lesson: { icon: 'lessons', color: 'var(--color-brand)' },
   vision: { icon: 'eye', color: 'var(--color-calc)' },
+  game: { icon: 'knight', color: 'var(--color-gold)' },
 }
 function taskLook(task: PlanTask) {
   const pillar = task.kind === 'lesson' ? task.lessonId?.split('-')[1] : undefined
@@ -128,6 +131,7 @@ export default function DailyPlan({ nav, onLevelChange }: { nav: PlanNav; onLeve
         </div>
         <button
           className={`btn ml-auto shrink-0 px-3 ${showSettings ? 'btn-active' : 'btn-ghost'}`}
+          data-tour="home-adjust"
           aria-expanded={showSettings}
           aria-label={t('Ajustar plan')}
           title={t('Ajustar plan')}
@@ -147,7 +151,7 @@ export default function DailyPlan({ nav, onLevelChange }: { nav: PlanNav; onLeve
         </div>
         {(daily || weekly) && (
           // Diversión F5: misiones de hoy y reto semanal en el mismo bloque, con los mismos anillos.
-          <section className="space-y-3" data-testid="missions" aria-label={t('Misiones')}>
+          <section className="space-y-3" data-testid="missions" data-tour="home-missions" aria-label={t('Misiones')}>
             {daily && daily.missions.length > 0 && (
               <div className="rounded-[var(--radius-card)] bg-gray-800 p-3" data-testid="daily-missions">
                 <p className="mb-1 flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-gray-400">
@@ -214,6 +218,8 @@ export default function DailyPlan({ nav, onLevelChange }: { nav: PlanNav; onLeve
         </div>
       )}
 
+      {data.tournament && <TournamentStrip cup={data.tournament} onClick={nav.onTournament} />}
+
       {plan.focus && (
         <div className="flex items-center gap-3 rounded-[var(--radius-card)] bg-brand-soft p-4">
           <Coach mood="pista" size={52} className="shrink-0" />
@@ -245,44 +251,7 @@ export default function DailyPlan({ nav, onLevelChange }: { nav: PlanNav; onLeve
         </div>
       )}
 
-      <ol className="space-y-2">
-        {plan.tasks.map((task, i) => {
-          const p = progress[i]
-          const ok = !!p?.complete
-          const look = taskLook(task)
-          return (
-            <li key={i} className="animate-rise" style={{ animationDelay: `${i * 40}ms` }}>
-              <button
-                className={`card group flex w-full items-center gap-3 !py-3 text-left transition-colors hover:bg-gray-700 ${ok ? 'opacity-75' : ''}`}
-                onClick={() => nav.onTask(task)}
-                aria-label={`${task.title}${ok ? '. ' + t('Hecha') : ''}`}
-              >
-                <span
-                  className={`grid size-11 shrink-0 place-items-center rounded-[30%] ${ok ? 'bg-ok text-gray-900 animate-pop' : ''}`}
-                  style={ok ? undefined : { color: look.color, background: pillarSoft(look.color), boxShadow: `inset 0 0 0 1.5px ${pillarSoft(look.color, 40)}` }}
-                  data-testid={ok ? 'task-done' : undefined}
-                >
-                  <Icon name={ok ? 'check' : look.icon} size={22} />
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className={`block font-semibold ${ok ? 'text-gray-300 line-through decoration-2 decoration-ok/70' : ''}`}>{task.title}</span>
-                  {ok ? null : <span className="block text-sm text-gray-400">{task.reason}</span>}
-                  {!ok && p && p.total > 1 && p.done > 0 && (
-                    <span className="mt-1.5 flex items-center gap-2">
-                      <span className="h-1.5 w-24 overflow-hidden rounded-full bg-gray-700">
-                        <span className="block h-full rounded-full" style={{ width: `${(p.done / p.total) * 100}%`, background: look.color }} />
-                      </span>
-                      <span className="text-xs font-bold text-gray-400 tabular-nums">{p.done}/{p.total}</span>
-                    </span>
-                  )}
-                </span>
-                {task.minutes > 0 && !ok && <span className="figure whitespace-nowrap rounded-full bg-gray-900 px-2 py-0.5 text-xs text-gray-300">{task.minutes} min</span>}
-                <span className="text-gray-500 transition-transform group-hover:translate-x-0.5"><Icon name="arrow" size={20} /></span>
-              </button>
-            </li>
-          )
-        })}
-      </ol>
+      <TaskList tasks={plan.tasks} progress={progress} onTask={nav.onTask} />
 
       {weekly && <WeeklySuggestion w={weekly} onMission={(m) => nav.onWeekly(m, weekly.state.theme)} />}
 
@@ -313,6 +282,50 @@ export default function DailyPlan({ nav, onLevelChange }: { nav: PlanNav; onLeve
         </ul>
       </section>}
     </div>
+  )
+}
+
+/** Tareas del plan con lo que llevan (Inicio y Torneo). */
+export function TaskList({ tasks, progress, onTask }: { tasks: PlanTask[]; progress: TaskProgress[]; onTask: (t: PlanTask) => void }) {
+  return (
+    <ol className="space-y-2" data-tour="home-tasks">
+      {tasks.map((task, i) => {
+        const p = progress[i]
+        const ok = !!p?.complete
+        const look = taskLook(task)
+        return (
+          <li key={i} className="animate-rise" style={{ animationDelay: `${i * 40}ms` }}>
+            <button
+              className={`card group flex w-full items-center gap-3 !py-3 text-left transition-colors hover:bg-gray-700 ${ok ? 'opacity-75' : ''}`}
+              onClick={() => onTask(task)}
+              aria-label={`${task.title}${ok ? '. ' + t('Hecha') : ''}`}
+            >
+              <span
+                className={`grid size-11 shrink-0 place-items-center rounded-[30%] ${ok ? 'bg-ok text-gray-900 animate-pop' : ''}`}
+                style={ok ? undefined : { color: look.color, background: pillarSoft(look.color), boxShadow: `inset 0 0 0 1.5px ${pillarSoft(look.color, 40)}` }}
+                data-testid={ok ? 'task-done' : undefined}
+              >
+                <Icon name={ok ? 'check' : look.icon} size={22} />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className={`block font-semibold ${ok ? 'text-gray-300 line-through decoration-2 decoration-ok/70' : ''}`}>{task.title}</span>
+                {ok ? null : <span className="block text-sm text-gray-400">{task.reason}</span>}
+                {!ok && p && p.total > 1 && p.done > 0 && (
+                  <span className="mt-1.5 flex items-center gap-2">
+                    <span className="h-1.5 w-24 overflow-hidden rounded-full bg-gray-700">
+                      <span className="block h-full rounded-full" style={{ width: `${(p.done / p.total) * 100}%`, background: look.color }} />
+                    </span>
+                    <span className="text-xs font-bold text-gray-400 tabular-nums">{p.done}/{p.total}</span>
+                  </span>
+                )}
+              </span>
+              {task.minutes > 0 && !ok && <span className="figure whitespace-nowrap rounded-full bg-gray-900 px-2 py-0.5 text-xs text-gray-300">{task.minutes} min</span>}
+              <span className="text-gray-500 transition-transform group-hover:translate-x-0.5"><Icon name="arrow" size={20} /></span>
+            </button>
+          </li>
+        )
+      })}
+    </ol>
   )
 }
 

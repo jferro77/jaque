@@ -55,7 +55,7 @@ Detalle de tokens: `docs/jaque-improvement/DESIGN_SYSTEM.md`.
 - `Chest open contents onOpen`: cofre con **contenido visible** (nunca botín opaco).
 - `ComboBadge combo`: ×N desde 2 aciertos seguidos; sube de color a ×4 y ×6.
 - `RichIcon name color size muted?` (`src/ui/RichIcon.tsx`): iconos de licencia libre (créditos en Acerca de). Objetos
-  de **Fluent Emoji** (MIT; star, flame, bolt, crown, home, map, puzzle, trophy, user, castle, lock, check, book, repeat,
+  de **Fluent Emoji** (MIT; star, flame, bolt, crown, home, map, puzzle, trophy, user, friends, castle, lock, check, book, repeat,
   bulb, target, crack, gift, buoy, snow, calendar, heart, eye, diamond, clock, chart, medal, magnifier, swords, brain…;
   ficheros en `public/art/`), piezas (pawn…king) = **las del tablero** (cburnett, `ui/art/chessPieces.ts`) rellenas
   con un degradado de `color`, y cofres de **game-icons.net** (CC BY 3.0; chest, chestOpen) con `color`, luz y contorno. Acabado por tema en `src/ui/art/art.css` (B halo neón con `color`; C contorno de tinta y
@@ -94,7 +94,7 @@ Detalle de tokens: `docs/jaque-improvement/DESIGN_SYSTEM.md`.
   Piezas con otro acabado: variables `--piece-w/--piece-b` por `[data-pieces]` en `index.css`. CSS `.g-level*`,
   `.g-tile*`, `.g-levelup*`.
 - **Competición** (F7): solo contra uno mismo (`GhostCard`, `lib/ghost.ts`: esta semana frente a la pasada a estas
-  alturas) y con amigos reales por código (`FriendsCard`, `lib/friends.ts`, Supabase `0008_friends.sql`). Nunca
+  alturas) y con amigos reales por enlace o código (`FriendsPage`, `lib/friends.ts`, Supabase `0008_friends.sql`). Nunca
   rivales simulados.
 - **Barra de ventaja** (F8): `EvalBar score orientation` (`src/ui/EvalBar.tsx`, CSS `.g-evalbar`; cifra «+1,3»/«M3»
   con `lib/evalBar.ts`). `score` desde las blancas (null = calculando: se queda donde estaba, atenuada). Va al lado del

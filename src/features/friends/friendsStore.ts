@@ -92,6 +92,15 @@ export async function publishCard(myId: string, mine: FriendCard | null, name?: 
   throw new FriendsFail('network')
 }
 
+/** Entrar en Amigos, en un paso: crea la tarjeta y comparte Elo, partidas, brillantes y logros (la pantalla lo avisa). */
+export async function joinFriends(myId: string, name: string): Promise<void> {
+  await publishCard(myId, null, name)
+  await setShareGames(myId, true)
+}
+
+/** Nombre propuesto: el de tu cuenta de ajedrez enlazada. */
+export const suggestedName = async () => (await db.links.toArray())[0]?.username.slice(0, 24) ?? ''
+
 export async function addFriend(code: string): Promise<void> {
   const s = await client()
   const { error } = await s.rpc('add_friend', { p_code: code })
@@ -200,7 +209,7 @@ const ERRORS: Record<FriendsError, string> = {
   'not-ready': tk('El servidor aún no tiene preparada la parte de amigos.'),
   'not-found': tk('No hay nadie con ese código.'),
   self: tk('Ese es tu propio código.'),
-  'no-card': tk('Primero comparte tu semana.'),
+  'no-card': tk('Primero elige tu nombre.'),
   limit: tk('Ya tienes 50 amigos, el máximo.'),
   network: tk('No se pudo conectar. Inténtalo de nuevo.'),
 }

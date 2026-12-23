@@ -1,7 +1,7 @@
 /**
  * Diversión F7 · Competición (b): **amigos** (lógica pura). Cada jugador que quiere jugar con amigos publica una
- * tarjeta con su alias y su semana (XP, días, lecciones, puzzles, nivel y marco) y comparte un código de 6
- * caracteres. Solo hay personas reales que se han añadido con su código: nada de rivales simulados.
+ * tarjeta con su alias y su semana (XP, días, lecciones, puzzles, nivel y marco) y comparte un enlace con su código
+ * de 6 caracteres. Solo hay personas reales que se han añadido con su código: nada de rivales simulados.
  * Tablas y RPC en `supabase/migrations/0008_friends.sql`; llamadas en `features/friends/friendsStore.ts`.
  */
 
@@ -42,6 +42,12 @@ export function newFriendCode(rand = Math.random): string {
 export function parseFriendCode(input: string): string | null {
   const c = input.toUpperCase().replace(/[\s-]/g, '')
   return CODE_RE.test(c) ? c : null
+}
+
+/** Código escrito o enlace de invitación pegado (también dentro del mensaje entero) → código, o null. */
+export function parseFriendInput(input: string): string | null {
+  const link = /[?&]amigo=([^&#\s]+)/i.exec(input)
+  return parseFriendCode(link ? link[1] : input)
 }
 
 /** Problema del alias (null si vale): 2–24 caracteres. */

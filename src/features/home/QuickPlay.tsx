@@ -24,7 +24,7 @@ export default function QuickPlay({ nav }: { nav: QuickNav }) {
     { id: 'play', icon: 'knight', color: 'var(--color-brand)', title: t('Jugar'), sub: t('Contra el entrenador'), go: nav.onPlay },
   ]
   return (
-    <section aria-label={t('Juega ya')} className="space-y-2">
+    <section aria-label={t('Juega ya')} data-tour="home-quick" className="space-y-2">
       <div className="grid grid-cols-2 gap-3">
         {tiles.map((x) => (
           <button key={x.id} className="g-quick relative" style={{ ['--c' as string]: x.color }} onClick={x.go} data-testid={`quick-${x.id}`}>

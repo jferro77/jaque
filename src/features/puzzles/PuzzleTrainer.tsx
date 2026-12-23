@@ -596,7 +596,11 @@ export default function PuzzleTrainer({
         {mode === 'rated' && weakest && weakest.theme !== theme && (
           <WeakestTile stat={weakest} onPick={() => changeTheme(weakest.theme)} />
         )}
-        {mode === 'rated' && <ThemePicker themes={themes} value={theme} onPick={changeTheme} />}
+        {mode === 'rated' && (
+          <div data-tour="puzzle-themes">
+            <ThemePicker themes={themes} value={theme} onPick={changeTheme} />
+          </div>
+        )}
         {mode === 'history' && <HistoryList list={history} current={replay?.id} onRepeat={repeat} />}
       </div>
     </div>

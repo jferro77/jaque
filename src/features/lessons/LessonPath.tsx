@@ -58,7 +58,7 @@ export default function LessonPath({
   if (!view) return <div className="h-96" aria-busy="true" />
   if (!view.length) return null
   return (
-    <div ref={root} className="space-y-6" data-testid="lesson-path">
+    <div ref={root} className="space-y-6" data-testid="lesson-path" data-tour="lesson-path">
       {sel && <button className="fixed inset-0 z-10 cursor-default" aria-label={t('Cerrar')} onClick={() => setSel(null)} />}
       {view.map((u) => (
         <UnitBlock

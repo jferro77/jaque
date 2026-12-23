@@ -152,11 +152,11 @@ export default function ReviewPage({
       {tab === 'scout' ? null : !loaded ? (
         <div className="card h-24 animate-pulse" aria-busy="true" />
       ) : games.length === 0 ? (
-        <div className="card border-2 border-dashed border-brand/40">
+        <div className="card border-2 border-dashed border-brand/40" data-tour="review-list">
           <ConnectAccounts />
         </div>
       ) : (
-        <div className="card space-y-3">
+        <div className="card space-y-3" data-tour="review-list">
           <div className="flex flex-wrap items-center gap-3">
             <p className="min-w-[min(100%,15rem)] flex-1 text-sm">
               <span className="font-semibold" data-testid="analyzed-count">

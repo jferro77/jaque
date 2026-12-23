@@ -27,6 +27,7 @@ import { celebrate } from '../../ui/celebrate'
 import { currentLevel, type LevelSource } from './level'
 import { pendingSpots } from '../../lib/convert'
 import { t } from '../../i18n'
+import { daysBetween, prepFocus, prepPlan, TOURNAMENT_KEY, type Tournament } from '../../lib/tournament'
 import { daySummary, type DaySummary } from '../../lib/daySummary'
 
 export const available = new Set(LESSONS.map((l) => l.id))
@@ -55,6 +56,8 @@ export interface TodayPlan {
   reviewedGames: number
   /** Ventajas de tus partidas pendientes de rematar (NEW-003; el reto semanal las propone). */
   convertDue: number
+  /** Torneo en preparación: el plan de hoy es el suyo. */
+  tournament: Tournament | null
 }
 
 /** Clave del plan guardado. Va en ajustes: se sincroniza, así el plan es el mismo en todos tus dispositivos. */
@@ -74,7 +77,7 @@ export function loadTodayPlan(force = false): Promise<TodayPlan> {
 
 async function build(force: boolean): Promise<TodayPlan> {
   const today = dayKey()
-  const [{ level, source }, settings, chosen, digest, dp, dop, dm, dl, lessons, repLines, openingCards, repChoice, saved, events, linkedAccounts] = await Promise.all([
+  const [{ level, source }, settings, chosen, digest, dp, dop, dm, dl, lessons, repLines, openingCards, repChoice, saved, events, linkedAccounts, planned, gamesToday] = await Promise.all([
     currentLevel(),
     getSetting<PlanSettings>('plan', DEFAULT_PLAN_SETTINGS),
     getSetting<number | null>('level', null),
@@ -90,6 +93,8 @@ async function build(force: boolean): Promise<TodayPlan> {
     getSetting<DayPlan | null>(PLAN_KEY, null),
     db.xp.where('day').equals(today).toArray(),
     db.links.count(),
+    getSetting<Tournament | null>(TOURNAMENT_KEY, null),
+    db.games.where('playedAt').aboveOrEqual(new Date().setHours(0, 0, 0, 0)).count(),
   ])
   void noticeLevelChange(level, source)
   const { report } = digest
@@ -115,14 +120,17 @@ async function build(force: boolean): Promise<TodayPlan> {
     linkedAccounts,
     openingLessons: await openingLessonsFor(repChoice),
   }
-  const activity = { events, done, hasRepertoire: input.hasRepertoire, reviewedGames: digest.reviewed }
+  const activity = { events, done, hasRepertoire: input.hasRepertoire, reviewedGames: digest.reviewed, gamesToday }
+  const left = planned ? daysBetween(today, planned.date) : -1
+  const tournament = left >= 0 ? planned : null
+  const prep = tournament ? `${tournament.id}:${tournament.date}` : undefined
   let plan: DailyPlan
-  if (!force && samePlanDay(saved, today, level.id, merged.minutes)) plan = saved.plan
+  if (!force && samePlanDay(saved, today, level.id, merged.minutes, prep)) plan = saved.plan
   else {
-    plan = dailyPlan(input)
+    plan = tournament ? prepPlan(prepFocus(left, report.weaknesses, digest.reviewed > 0), input) : dailyPlan(input)
     // JQ-016: si ya había plan hoy, lo hecho se conserva (y la celebración sigue siendo alcanzable).
     if (saved?.day === today) plan = carryOverPlan(saved.plan, planProgress(saved.plan.tasks, activity), plan)
-    await setSetting(PLAN_KEY, { day: today, level: level.id, minutes: merged.minutes, plan } satisfies DayPlan)
+    await setSetting(PLAN_KEY, { day: today, level: level.id, minutes: merged.minutes, plan, ...(prep && { prep }) } satisfies DayPlan)
   }
   const progress = planProgress(plan.tasks, activity)
   return {
@@ -137,6 +145,7 @@ async function build(force: boolean): Promise<TodayPlan> {
     chosen,
     reviewedGames: digest.reviewed,
     convertDue,
+    tournament,
   }
 }
 
@@ -158,6 +167,8 @@ async function checkPlanDone(): Promise<void> {
   const today_ = await loadTodayPlan()
   if (!today_.complete) return
   const today = dayKey()
+  const cup = today_.tournament
+  if (cup && !cup.done.includes(today)) await setSetting(TOURNAMENT_KEY, { ...cup, done: [...cup.done, today] } satisfies Tournament)
   if ((await getSetting<string | null>(DONE_KEY, null)) === today) return
   await setSetting(DONE_KEY, today)
   const start = new Date()

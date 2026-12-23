@@ -161,7 +161,7 @@ export default function PuzzleRun({ initialMode, level = 1, onBlind }: { initial
             <p className="text-sm font-semibold text-gray-400">{t('Sube la dificultad. Bate tu récord.')}</p>
           </div>
         </div>
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid gap-3 sm:grid-cols-2" data-tour="run-modes">
           {(Object.keys(RUN_MODES) as RunMode[]).map((m, i) => (
             <button
               key={m}

@@ -30,6 +30,7 @@ import diversion9 from './diversion9.ts'
 import iconos from './iconos.ts'
 import tour from './tour.ts'
 import friends from './friends.ts'
+import tournament from './tournament.ts'
 
-const en: Record<string, string> = { ...app, ...review, ...gamification, ...plan, ...screens, ...analysis, ...look, ...play, ...variations, ...practices, ...convert, ...levelPath, ...vision, ...improve6, ...improve7, ...improve8, ...improve9, ...improve10, ...improve11, ...improve12, ...improve13, ...review4, ...diversion3, ...diversion4, ...diversion5, ...diversion6, ...diversion7, ...diversion8, ...diversion9, ...iconos, ...friends, ...tour }
+const en: Record<string, string> = { ...app, ...review, ...gamification, ...plan, ...screens, ...analysis, ...look, ...play, ...variations, ...practices, ...convert, ...levelPath, ...vision, ...improve6, ...improve7, ...improve8, ...improve9, ...improve10, ...improve11, ...improve12, ...improve13, ...review4, ...diversion3, ...diversion4, ...diversion5, ...diversion6, ...diversion7, ...diversion8, ...diversion9, ...iconos, ...friends, ...tour, ...tournament }
 export default en

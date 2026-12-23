@@ -52,6 +52,7 @@ const TASK_ICON: Partial<Record<PlanTask['kind'], RichIconName>> = {
   lessonReview: 'repeat',
   puzzles: 'puzzle',
   vision: 'bulb',
+  game: 'knight',
 }
 
 function useNext(nav: HeroNav): Next | null {

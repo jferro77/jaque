@@ -9,16 +9,15 @@ const ANA = '22222222-0000-4000-8000-000000000000'
 const FEN = '6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1'
 type Row = Record<string, unknown>
 
-async function fakeServer(page: Page) {
+async function fakeServer(page: Page, { joined = true, signedIn = true } = {}) {
   const base = { week: '2026-01-05', xp: 0, days: 0, lessons: 0, puzzles: 0, frame: 'none', updated_at: '' }
   const now = Date.now()
   const brilliant = (user_id: string, key: string, minsAgo: number): Row => ({ user_id, key: key.repeat(32), fen: FEN, uci: 'a1a8', game: 'e'.repeat(32), ply: 6, played_at: new Date(now - minsAgo * 60_000).toISOString(), created_at: new Date(now - minsAgo * 60_000).toISOString() })
   const feat = (user_id: string, kind: string, value: string, minsAgo: number): Row => ({ user_id, kind, value, at: new Date(now - minsAgo * 60_000).toISOString(), created_at: new Date(now - minsAgo * 60_000).toISOString() })
+  const ana: Row = { ...base, user_id: ANA, code: 'BBBBBB', name: 'Ana', level: 7, share_games: true, share_feats: true, elo: 1240, brilliants: 1 }
   const s = {
-    cards: [
-      { ...base, user_id: ME, code: 'AAAAAA', name: 'Yo', level: 3, share_games: false, share_feats: false, elo: null, brilliants: 0 },
-      { ...base, user_id: ANA, code: 'BBBBBB', name: 'Ana', level: 7, share_games: true, elo: 1240, brilliants: 1 },
-    ] as Row[],
+    cards: (joined ? [{ ...base, user_id: ME, code: 'AAAAAA', name: 'Yo', level: 3, share_games: false, share_feats: false, elo: null, brilliants: 0 }, ana] : []) as Row[],
+    added: [] as string[],
     brilliants: [brilliant(ANA, 'a', 90)],
     feats: [feat(ANA, 'elo', 'lichess:blitz:1400', 200), feat(ANA, 'achievement', 'puzzles-2', 260), feat(ANA, 'achievement', 'streak-2', 261)],
     feat,
@@ -47,7 +46,7 @@ async function fakeServer(page: Page) {
   const b64 = (o: unknown) => Buffer.from(JSON.stringify(o)).toString('base64url')
   const exp = Math.floor(now / 1000) + 86_400
   const session = { access_token: `${b64({ alg: 'HS256', typ: 'JWT' })}.${b64({ sub: ME, exp })}.x`, refresh_token: 'x', token_type: 'bearer', expires_in: 86_400, expires_at: exp, user }
-  await page.addInitScript((v) => localStorage.setItem('sb-127-auth-token', v), JSON.stringify(session))
+  if (signedIn) await page.addInitScript((v) => localStorage.setItem('sb-127-auth-token', v), JSON.stringify(session))
   await page.route('http://127.0.0.1:54999/**', async (route) => {
     const req = route.request()
     const url = new globalThis.URL(req.url())
@@ -73,7 +72,16 @@ async function fakeServer(page: Page) {
       const [only, not, since] = [q('user_id', 'eq'), q('user_id', 'neq'), q('created_at', 'gt')]
       return json(s.feats.filter((r) => (!only || r.user_id === only) && (!not || r.user_id !== not) && (!since || String(r.created_at) > since)).sort((a, b) => String(b.created_at).localeCompare(String(a.created_at))))
     }
+    if (url.pathname.endsWith('/rpc/add_friend')) {
+      s.added.push(req.postDataJSON().p_code)
+      s.cards.push(ana)
+      return json(ANA)
+    }
     if (url.pathname.endsWith('/friend_cards')) {
+      if (req.method() === 'POST') {
+        s.cards.unshift({ ...base, share_games: false, share_feats: false, elo: null, brilliants: 0, ...req.postDataJSON() })
+        return json(s.cards[0], 201)
+      }
       if (req.method() === 'PATCH') Object.assign(s.cards[0], req.postDataJSON())
       return json(s.cards)
     }
@@ -136,7 +144,7 @@ for (const [name, size] of [
       await db.xp.put({ id: `${at}:x`, at, day: new Date(at).toISOString().slice(0, 10), source: 'puzzle', amount: 230 })
     }, Date.now() - 3_600_000)
 
-    await page.goto(`${URL}/?v=progress`)
+    await page.goto(`${URL}/?v=friends`)
     const card = page.getByTestId('friends-card')
     const entry = (who: string, what: string) => card.getByRole('article').filter({ hasText: who }).filter({ hasText: what })
     await expect(entry('Ana', 'Ha hecho un brillante')).toContainText('contra rival0')
@@ -150,7 +158,7 @@ for (const [name, size] of [
     expect(server.feats).toHaveLength(3)
     await card.scrollIntoViewIfNeeded()
     await page.screenshot({ path: info.outputPath('antes.png') })
-    await card.getByRole('button', { name: 'Compartirlos' }).click()
+    await card.getByRole('button', { name: 'Activar' }).click()
     await expect(entry('Yo (tú)', 'Has hecho un brillante')).toContainText('contra RivalSecreto')
     await expect(entry('Yo (tú)', 'Nivel 3')).toBeVisible()
     await expect(card.getByTestId('share-games')).toHaveCount(0)
@@ -213,7 +221,66 @@ for (const [name, size] of [
     await profile.getByRole('button', { name: 'Volver' }).click()
 
     page.on('dialog', (d) => void d.accept())
+    await card.getByText('Privacidad', { exact: true }).click()
     await card.getByRole('button', { name: 'Ocultar mi Elo y mis partidas' }).click()
     await expect(card.getByTestId('share-games')).toBeVisible()
     errors.check()
   })
+
+test('amigos: con el enlace de invitación basta un nombre para verse en el tablón', async ({ page }, info) => {
+  const errors = watchErrors(page)
+  await page.setViewportSize({ width: 375, height: 740 })
+  await skipOnboarding(page)
+  const server = await fakeServer(page, { joined: false })
+  await page.goto(`${URL}/?amigo=bbbbbb`)
+  const friends = page.getByTestId('friends-card')
+  await expect(friends.getByText('¡Te han invitado!')).toBeVisible()
+  // Sin pulsar nada no se añade a nadie.
+  expect(server.added).toEqual([])
+  await friends.getByLabel('Tu nombre').fill('Yo')
+  await page.waitForTimeout(400)
+  await page.screenshot({ path: info.outputPath('entrar.png') })
+  await friends.getByRole('button', { name: 'Aceptar la invitación' }).click()
+  await expect(friends.getByRole('article').filter({ hasText: 'Ha hecho un brillante' })).toBeVisible()
+  await expect(friends.getByTestId('friends-board').getByRole('listitem')).toHaveCount(2)
+  expect(server.added).toEqual(['BBBBBB'])
+  expect(server.cards[0]).toMatchObject({ name: 'Yo', share_games: true, share_feats: true })
+  await page.waitForTimeout(600)
+  await page.screenshot({ path: info.outputPath('dentro.png'), fullPage: true })
+  await page.reload()
+  await expect(friends.getByTestId('friends-board')).toBeVisible()
+  await expect(friends.getByTestId('friend-invite')).toHaveCount(0)
+  errors.check()
+})
+
+test('amigos: quien ya está acepta la invitación, invita con un enlace y pega el de otro', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: URL })
+  await skipOnboarding(page)
+  await page.addInitScript(() => Object.defineProperty(navigator, 'share', { value: undefined }))
+  const server = await fakeServer(page)
+  server.cards.pop()
+  await page.goto(`${URL}/?amigo=BBBBBB`)
+  const friends = page.getByTestId('friends-card')
+  await friends.getByRole('button', { name: 'Ahora no' }).click()
+  await expect(friends.getByTestId('friend-invite')).toHaveCount(0)
+  await friends.getByRole('button', { name: 'Invitar a un amigo' }).click()
+  await expect(friends.getByText('Enlace copiado')).toBeVisible()
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(`${URL}/?amigo=AAAAAA`)
+  await friends.getByLabel('Código o enlace de un amigo').fill('¿Nos vemos? https://jaque-9e3.pages.dev/?amigo=BBBBBB')
+  await friends.getByRole('button', { name: 'Añadir' }).click()
+  await expect(friends.getByTestId('friends-board').getByRole('listitem')).toHaveCount(2)
+  expect(server.added).toEqual(['BBBBBB'])
+})
+
+test('amigos: sin sesión, la invitación espera a que entres', async ({ page }, info) => {
+  await page.setViewportSize({ width: 375, height: 740 })
+  await skipOnboarding(page)
+  await fakeServer(page, { signedIn: false })
+  await page.goto(`${URL}/?amigo=BBBBBB`)
+  const friends = page.getByTestId('friends-card')
+  await expect(friends.getByText('¡Te han invitado!')).toBeVisible()
+  await expect(friends.getByRole('button', { name: 'Entrar con Google' })).toBeVisible()
+  await page.waitForTimeout(400)
+  await page.screenshot({ path: info.outputPath('sin-sesion.png') })
+  expect(await page.evaluate(() => localStorage.getItem('jaque:invite'))).toBe('BBBBBB')
+})

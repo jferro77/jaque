@@ -15,12 +15,14 @@ import { adoptSyncedLang } from '../../i18n/prefs'
 export interface SyncState {
   configured: boolean
   user: User | null
+  /** Ya se sabe si hay sesión (hasta entonces, `user` null no quiere decir nada). */
+  ready: boolean
   status: 'idle' | 'syncing' | 'error' | 'offline' | 'other-account'
   error?: string
   lastSync?: string
 }
 
-let state: SyncState = { configured: supabaseConfigured, user: null, status: 'idle' }
+let state: SyncState = { configured: supabaseConfigured, user: null, ready: !supabaseConfigured, status: 'idle' }
 const listeners = new Set<() => void>()
 
 function set(p: Partial<SyncState>) {
@@ -85,13 +87,13 @@ export function startSync() {
   getSupabase().then((supabase) => {
     if (!supabase) return
     supabase.auth.getSession().then(({ data }) => {
-      set({ user: data.session?.user ?? null })
+      set({ user: data.session?.user ?? null, ready: true })
       syncNow()
     })
     listenAuth(supabase)
   }, (e) => {
     console.error('[jaque] No se pudo cargar Supabase:', e)
-    set({ status: 'error', error: t('No se pudo cargar la sincronización. Se reintentará al recargar.') })
+    set({ ready: true, status: 'error', error: t('No se pudo cargar la sincronización. Se reintentará al recargar.') })
   })
   setInterval(() => document.visibilityState === 'visible' && syncNow(), INTERVAL_MS)
   document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && syncNow())
@@ -102,7 +104,7 @@ export function startSync() {
 function listenAuth(supabase: SupabaseClient) {
   supabase.auth.onAuthStateChange((event, session) => {
     const prev = state.user?.id
-    set({ user: session?.user ?? null })
+    set({ user: session?.user ?? null, ready: true })
     // Los correos de acceso salen en el idioma guardado en la cuenta. Fuera del aviso: Supabase bloquea aquí sus llamadas.
     if (session && (event === 'SIGNED_IN' || event === 'INITIAL_SESSION') && session.user.user_metadata?.lang !== getLang())
       setTimeout(() => void supabase.auth.updateUser({ data: { lang: getLang() } }).catch(() => {}), 0)

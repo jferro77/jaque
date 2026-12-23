@@ -36,12 +36,17 @@ export type View =
   | { name: 'defend' }
   /** Diversión F7: vitrina de desbloqueables. */
   | { name: 'collection' }
+  /** Amigos: invitar, tablón y clasificación. */
+  | { name: 'friends' }
+  | { name: 'tournament' }
+  /** Tutorial completo, por capítulos. */
+  | { name: 'guide' }
   /** Perfil de un amigo (o el tuyo): cifras y brillantes. */
   | { name: 'friend'; id: string; /** Una de sus partidas (`friend_games.key`) y la jugada. */ game?: string; ply?: number }
   /** Muestra interna del kit de juego (sin enlace en la navegación). */
   | { name: 'kit' }
 
-const SIMPLE = ['home', 'match', 'openings', 'analysis', 'account', 'placement', 'repertoire', 'progress', 'achievements', 'daily', 'privacy', 'vision', 'blind', 'kit', 'recall', 'defend', 'collection'] as const
+const SIMPLE = ['home', 'match', 'openings', 'analysis', 'account', 'placement', 'repertoire', 'progress', 'achievements', 'daily', 'privacy', 'vision', 'blind', 'kit', 'recall', 'defend', 'collection', 'friends', 'tournament', 'guide'] as const
 const TABS: ReviewTab[] = ['games', 'report', 'tree', 'scout']
 const RUN_MODES: RunMode[] = ['rush3', 'rush5', 'survival', 'streak']
 
@@ -136,7 +141,7 @@ export function viewFromSearch(search: string): View {
       return { name, gameId: opt('partida'), ...(p.get('modo') === 'nopierde' && { mode: 'safe' as const }) }
     case 'friend': {
       const ply = Number(p.get('jugada'))
-      if (!opt('id')) return { name: 'progress' }
+      if (!opt('id')) return { name: 'friends' }
       return { name, id: opt('id')!, ...(opt('partida') && { game: opt('partida'), ...(p.has('jugada') && Number.isInteger(ply) && ply >= 0 && { ply }) }) }
     }
     case 'convert':
@@ -176,4 +181,18 @@ export const urlFor = (v: View, loc: { pathname: string; hash: string } = locati
 /** Sustituye la entrada actual del historial por esta pantalla (sin crear una nueva). */
 export function replaceRoute(view: View, idx = isRouteState(history.state) ? history.state.idx : 0) {
   history.replaceState({ view, idx } satisfies RouteState, '', urlFor(view))
+}
+
+/** Pestaña a la que pertenece cada vista (para marcarla como actual). */
+export function tabOf(v: View['name']): View['name'] {
+  if (v === 'daily' || v === 'run' || v === 'vision' || v === 'blind') return 'puzzles'
+  if (v === 'review' || v === 'mistakes' || v === 'play' || v === 'convert') return 'match'
+  if (v === 'achievements' || v === 'collection') return 'progress'
+  if (v === 'friend') return 'friends'
+  if (v === 'repertoire') return 'openings'
+  if (v === 'lessonReview') return 'lessons'
+  if (v === 'recall') return 'home'
+  if (v === 'defend') return 'openings'
+  if (v === 'privacy' || v === 'kit' || v === 'guide') return 'account'
+  return v
 }

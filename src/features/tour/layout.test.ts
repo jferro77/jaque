@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { cardAt, holeFor, scrollNeeded, type Area, type Box } from './layout'
+import { cardAt, holeFor, scrollNeeded, trimHole, type Area, type Box } from './layout'
 
 const mobile: Area = { vw: 375, top: 50, bottom: 740, card: { w: 351, h: 220 } }
 const overlap = (a: Box, b: Box) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h
@@ -22,6 +22,16 @@ describe('tutorial: colocación', () => {
   it('si la página no puede bajar más, la tarjeta va encima', () => {
     const hole = { x: 16, y: 600, w: 343, h: 100 }
     expect(cardAt(hole, mobile, false).y + mobile.card.h).toBeLessThan(hole.y)
+  })
+
+  it('si no cabe en ningún lado, la zona se recorta y no se pisan', () => {
+    for (const y of [130, 330]) {
+      const hole = { x: 10, y, w: 340, h: 380 }
+      const card = { ...cardAt(hole, mobile, false), ...mobile.card }
+      const lit = trimHole(hole, card)
+      expect(overlap(lit, card)).toBe(false)
+      expect(lit.h).toBeGreaterThan(70)
+    }
   })
 
   it('sin zona, centrada', () => {

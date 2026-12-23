@@ -13,7 +13,7 @@ import { HeaderBadge } from './features/gamification/TodayCard'
 import { XP_EVENT } from './features/gamification/store'
 import { celebrateIfPlanDone } from './features/plan/todayPlan'
 import type { PlanTask } from './lib/plan'
-import { isRouteState, replaceRoute, urlFor, viewFromSearch, viewToSearch, type RouteState, type View } from './lib/route'
+import { isRouteState, replaceRoute, tabOf, urlFor, viewFromSearch, viewToSearch, type RouteState, type View } from './lib/route'
 import { exitApp, onBackButton } from './lib/native'
 import Icon, { type IconName } from './ui/Icon'
 import RichIcon, { type RichIconName } from './ui/RichIcon'
@@ -28,7 +28,10 @@ import AnalyzedToast from './features/review/AnalyzedToast'
 import UpdateToast from './ui/UpdateToast'
 import ShortcutsHelp from './ui/ShortcutsHelp'
 import { historyStep, isOnboarded } from './features/onboarding/state'
-import { onOpenTour, openTour, queueTour, tourPending, tourSeen } from './features/tour/state'
+import { queueTour, tourPending, tourSeen } from './features/tour/state'
+import type { TourId } from './features/tour/steps'
+import { captureInvite, pendingInvite } from './features/friends/invite'
+import { openedFromAuthRedirect } from './lib/supabase'
 import { t } from './i18n'
 
 // Pantallas menos usadas o pesadas (motor, informes): se descargan al abrirlas.
@@ -66,6 +69,9 @@ const KitPage = lazy(() => import('./features/kit/KitPage'))
 const FriendToast = lazy(() => import('./features/friends/FriendToast'))
 const FriendGameView = lazy(() => import('./features/friends/FriendGameView'))
 const FriendPage = lazy(() => import('./features/friends/FriendPage'))
+const FriendsPage = lazy(() => import('./features/friends/FriendsPage'))
+const TournamentPage = lazy(() => import('./features/tournament/TournamentPage'))
+const GuidePage = lazy(() => import('./features/tour/GuidePage'))
 const CollectionPage = lazy(() => import('./features/collection/CollectionPage'))
 
 /**
@@ -79,11 +85,12 @@ const TABS: { name: View['name']; label: string; icon: IconName; rich?: RichIcon
   { name: 'match', label: t('Jugar'), icon: 'play', rich: 'knight', color: 'var(--color-gold)', primary: true, hint: t('Partida contra el entrenador') },
   { name: 'openings', label: t('Aperturas'), icon: 'openings', rich: 'book', color: 'var(--color-openings)', hint: t('Tu repertorio') },
   { name: 'analysis', label: t('Análisis'), icon: 'analysis', rich: 'target', color: 'var(--color-analysis)', hint: t('Tablero con Stockfish') },
+  { name: 'friends', label: t('Amigos'), icon: 'friends', rich: 'friends', color: 'var(--color-sky)', hint: t('Tablón y clasificación') },
+  { name: 'tournament', label: t('Torneo'), icon: 'calendar', rich: 'medal', color: 'var(--color-gold)', hint: t('Prepárate con un plan') },
   { name: 'progress', label: t('Progreso'), icon: 'progress', rich: 'trophy', color: 'var(--color-gold)', hint: t('Racha, nivel, logros y vitrina') },
   { name: 'account', label: t('Cuenta'), icon: 'account', rich: 'user', color: 'var(--color-sky)', hint: t('Sesión, cuentas y ajustes') },
 ]
 
-/** Pestaña a la que pertenece cada vista (para marcarla como actual). */
 /** Pantallas sin pestaña propia (o que no son la de su pestaña) con título de pestaña del navegador propio (JQ-019). */
 const OWN_TITLE: Partial<Record<View['name'], string>> = {
   placement: t('Prueba de nivel'),
@@ -94,19 +101,7 @@ const OWN_TITLE: Partial<Record<View['name'], string>> = {
   mistakes: t('Partidas'),
   achievements: t('Logros'),
   collection: t('Vitrina'),
-  friend: t('Amigos'),
-}
-
-function tabOf(v: View['name']): View['name'] {
-  if (v === 'daily' || v === 'run' || v === 'vision' || v === 'blind') return 'puzzles'
-  if (v === 'review' || v === 'mistakes' || v === 'play' || v === 'convert') return 'match'
-  if (v === 'achievements' || v === 'collection' || v === 'friend') return 'progress'
-  if (v === 'repertoire') return 'home'
-  if (v === 'lessonReview') return 'lessons'
-  if (v === 'recall') return 'home'
-  if (v === 'defend') return 'openings'
-  if (v === 'privacy' || v === 'kit') return 'account'
-  return v
+  guide: t('Tutorial'),
 }
 
 startSync()
@@ -135,7 +130,11 @@ function viewFor(go: string | null): View | null {
 function initialView(): View {
   if (isLichessCallback()) return { name: 'account' }
   const params = new URLSearchParams(location.search)
-  const v: View = params.has('go')
+  // Enlace de un amigo, o vuelta de iniciar sesión con la invitación a medias.
+  const invited = captureInvite() || (openedFromAuthRedirect && !!pendingInvite())
+  const v: View = invited
+    ? { name: 'friends' }
+    : params.has('go')
     ? (viewFor(params.get('go')) ?? { name: 'home' })
     : isRouteState(history.state)
       ? history.state.view
@@ -192,21 +191,20 @@ export default function App() {
     requestAnimationFrame(() => mainRef.current?.focus({ preventScroll: true }))
   }
   // Tutorial: solo tras la introducción, al llegar a Inicio (si hay prueba de nivel, después de ella); o a mano.
-  const [tour, setTour] = useState(false)
+  const [tour, setTour] = useState<TourId | null>(null)
   const tourBack = useRef<(() => void) | null>(null)
-  if (!tour && onboarded && view.name === 'home' && tourPending()) setTour(true)
-  useEffect(() => onOpenTour(() => setTour(true)), [])
+  if (!tour && onboarded && view.name === 'home' && tourPending()) setTour('quick')
   /** El recorrido cambia de pantalla sin llenar el historial ni mover el foco. */
   const showInTour = (v: View) => {
     replaceRoute(v)
     setViewState(v)
     setMoreOpen(false)
   }
-  const closeTour = useCallback(() => {
+  const closeTour = useCallback((to: 'home' | 'guide') => {
     tourSeen()
-    setTour(false)
-    replaceRoute({ name: 'home' })
-    setViewState({ name: 'home' })
+    setTour(null)
+    replaceRoute({ name: to })
+    setViewState({ name: to } as View)
     window.scrollTo(0, 0)
     requestAnimationFrame(() => mainRef.current?.focus({ preventScroll: true }))
   }, [])
@@ -226,7 +224,7 @@ export default function App() {
       setViewState(isRouteState(e.state) ? e.state.view : viewFromSearch(location.search))
       if (tourBack.current) {
         tourSeen()
-        setTour(false)
+        setTour(null)
       }
       setMoreOpen(false)
       window.scrollTo(0, 0)
@@ -327,6 +325,8 @@ export default function App() {
         return go({ name: 'repertoire' })
       case 'vision':
         return go({ name: 'vision' })
+      case 'game':
+        return go({ name: 'match' })
     }
   }
 
@@ -349,7 +349,7 @@ export default function App() {
                   // Sustituye la entrada del paso: con la introducción hecha, atrás no vuelve a ella.
                   // La introducción ya explicó la prueba: empieza sin la pantalla previa (M-09).
                   if (next === 'placement') sessionStorage.setItem('jaque:placement-now', '1')
-                  go(next === 'placement' ? { name: 'placement' } : { name: 'home' }, true)
+                  go({ name: next === 'placement' ? 'placement' : pendingInvite() ? 'friends' : 'home' }, true)
                 }}
               />
             )}
@@ -407,7 +407,7 @@ export default function App() {
           {TABS.map((t) => navButton(t, 'side'))}
         </nav>
         <div className="mt-auto space-y-2 border-t border-gray-700 px-1 pt-4">
-          <button className="btn btn-ghost w-full justify-start px-2 text-sm" onClick={openTour}>
+          <button className="btn btn-ghost w-full justify-start px-2 text-sm" onClick={() => go({ name: 'guide' })}>
             <Icon name="bulb" size={18} />
             {t('Ver el tutorial')}
           </button>
@@ -457,6 +457,7 @@ export default function App() {
                     onPractice: practice,
                     onPlacement: () => go({ name: 'placement' }),
                     onRepertoire: () => go({ name: 'repertoire' }),
+                    onTournament: () => go({ name: 'tournament' }),
                     onWeekly: (m, theme) => {
                       if (m.kind === 'lesson') return m.lessonId ? openLesson(m.lessonId) : go({ name: 'lessons' })
                       if (m.kind === 'puzzles') return practice(theme)
@@ -520,7 +521,19 @@ export default function App() {
         {view.name === 'run' && <PuzzleRun key={view.mode ?? ''} initialMode={view.mode} level={level} onBlind={() => go({ name: 'blind' })} />}
         {view.name === 'vision' && <VisionPage />}
         {view.name === 'blind' && <BlindPage onBack={() => go({ name: 'run' })} />}
-        {view.name === 'progress' && <ProgressPage onAchievements={() => go({ name: 'achievements' })} onCollection={() => go({ name: 'collection' })} onAccount={() => go({ name: 'account' })} onPlacement={() => go({ name: 'placement' })} onFriend={(id, game, ply) => go({ name: 'friend', id, game, ply })} pathNav={pathNav} />}
+        {view.name === 'progress' && <ProgressPage onAchievements={() => go({ name: 'achievements' })} onCollection={() => go({ name: 'collection' })} onPlacement={() => go({ name: 'placement' })} onFriends={() => go({ name: 'friends' })} pathNav={pathNav} />}
+        {view.name === 'friends' && <FriendsPage onPrivacy={() => go({ name: 'privacy' })} onFriend={(id, game, ply) => go({ name: 'friend', id, game, ply })} />}
+        {view.name === 'tournament' && (
+          <TournamentPage
+            nav={{
+              onTask,
+              onGames: () => go({ name: 'review' }),
+              onReport: () => go({ name: 'review', tab: 'report' }),
+              onScout: () => go({ name: 'review', tab: 'scout' }),
+            }}
+          />
+        )}
+        {view.name === 'guide' && <GuidePage onStart={setTour} />}
         {view.name === 'friend' &&
           (view.game ? (
             <FriendGameView key={view.game} userId={view.id} gameKey={view.game} initialPly={view.ply} onBack={() => (routeIdx() > 0 ? history.back() : go({ name: 'friend', id: view.id }, true))} />
@@ -528,7 +541,7 @@ export default function App() {
             <FriendPage
               key={view.id}
               id={view.id}
-              onBack={() => (routeIdx() > 0 ? history.back() : go({ name: 'progress' }, true))}
+              onBack={() => (routeIdx() > 0 ? history.back() : go({ name: 'friends' }, true))}
               onGame={(game, ply) => go({ name: 'friend', id: view.id, game, ply })}
             />
           ))}
@@ -605,14 +618,14 @@ export default function App() {
             }}
             onFinish={() => {
               setLevelVersion((v) => v + 1)
-              go({ name: 'home' }, true)
+              go({ name: pendingInvite() ? 'friends' : 'home' }, true)
             }}
           />
         )}
         {view.name === 'repertoire' && <RepertoireChooser level={level} onDone={() => go({ name: 'home' })} />}
         {view.name === 'openings' && <OpeningTrainer onChooseRepertoire={() => go({ name: 'repertoire' })} onLesson={openLesson} onDefend={() => go({ name: 'defend' })} />}
         {view.name === 'analysis' && <AnalysisPage onPlay={(fen, color) => go({ name: 'play', fen, color, back: { name: 'analysis' } })} />}
-        {view.name === 'account' && <AccountPage onPrivacy={() => go({ name: 'privacy' })} />}
+        {view.name === 'account' && <AccountPage onGuide={() => go({ name: 'guide' })} onPrivacy={() => go({ name: 'privacy' })} />}
         {view.name === 'privacy' && <PrivacyPage onBack={() => go({ name: 'account' })} />}
         {view.name === 'kit' && <KitPage />}
         {view.name === 'lessons' &&
@@ -709,10 +722,7 @@ export default function App() {
             {TABS.filter((t) => !t.primary).map((t) => navButton(t, 'sheet'))}
             <button
               className="btn col-span-2"
-              onClick={() => {
-                setMoreOpen(false)
-                openTour()
-              }}
+              onClick={() => go({ name: 'guide' })}
             >
               <Icon name="bulb" size={20} />
               {t('Ver el tutorial')}
@@ -726,12 +736,12 @@ export default function App() {
       <UpdateToast />
       <AnalyzedToast onOpen={(gameId) => go(gameId ? { name: 'review', gameId } : { name: 'review' })} />
       <Suspense fallback={null}>
-        <FriendToast onOpen={(id) => go(id ? { name: 'friend', id } : { name: 'progress' })} />
+        <FriendToast onOpen={(id) => go(id ? { name: 'friend', id } : { name: 'friends' })} />
       </Suspense>
       <ShortcutsHelp />
       {tour && (
         <Suspense fallback={null}>
-          <Tour onShow={showInTour} onClose={closeTour} backRef={tourBack} />
+          <Tour key={tour} id={tour} onShow={showInTour} onClose={closeTour} backRef={tourBack} />
         </Suspense>
       )}
     </div>

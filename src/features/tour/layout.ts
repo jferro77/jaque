@@ -44,7 +44,7 @@ export function holeFor(target: Box, a: Area, pinned: boolean): Box {
 
 const clamp = (n: number, lo: number, hi: number) => Math.max(lo, Math.min(n, Math.max(lo, hi)))
 
-/** Esquina de la tarjeta: al lado (menú lateral), debajo, encima o, si no cabe, pegada abajo. */
+/** Esquina de la tarjeta: al lado (menú lateral), debajo, encima o, si no cabe, pegada al borde que deje ver más zona. */
 export function cardAt(hole: Box | null, a: Area, beside: boolean): { x: number; y: number } {
   const { w, h } = a.card
   const maxX = a.vw - w - 12
@@ -55,5 +55,19 @@ export function cardAt(hole: Box | null, a: Area, beside: boolean): { x: number;
   if (below + h <= a.bottom) return { x, y: below }
   const above = hole.y - GAP - h
   if (above >= a.top) return { x, y: above }
-  return { x, y: Math.max(a.top, a.bottom - h - GAP) }
+  const low = Math.max(a.top, a.bottom - h - GAP)
+  const high = a.top + GAP
+  const seenAbove = low - hole.y
+  const seenBelow = hole.y + hole.h - (high + h)
+  return { x, y: seenBelow > seenAbove ? high : low }
+}
+
+/** Recorta la zona iluminada para que la tarjeta no la pise (páginas que no pueden desplazarse más). */
+export function trimHole(hole: Box, card: Box): Box {
+  if (hole.x >= card.x + card.w || card.x >= hole.x + hole.w) return hole
+  const end = hole.y + hole.h
+  if (end <= card.y || hole.y >= card.y + card.h) return hole
+  if (hole.y < card.y) return { ...hole, h: Math.max(0, card.y - GAP - hole.y) }
+  const y = card.y + card.h + GAP
+  return { ...hole, y, h: Math.max(0, end - y) }
 }

@@ -161,7 +161,7 @@ function CourseList({
         </div>
       </div>
       {tabs}
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-2" data-tour="lesson-search">
         <div className="min-w-0 flex-1">
           <SearchBox value={query} onChange={setQuery} placeholder={gloss ? t('Buscar en el glosario') : undefined} />
         </div>

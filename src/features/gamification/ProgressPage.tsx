@@ -28,12 +28,11 @@ import { Medal } from './medals'
 import { t } from '../../i18n'
 import PlayerCard from '../collection/PlayerCard'
 import GhostCard from '../friends/GhostCard'
-import FriendsCard from '../friends/FriendsCard'
 import RichIcon from '../../ui/RichIcon'
 
 
 /** Progreso: racha y calendario, XP y objetivo, récords, logros (resumen) y recordatorios. */
-export default function ProgressPage({ onAchievements, onCollection, onAccount, onPlacement, onFriend, pathNav }: { onFriend: (id: string, game?: string, ply?: number) => void; onAchievements: () => void; onCollection: () => void; onAccount: () => void; onPlacement: () => void; pathNav: LevelPathNav }) {
+export default function ProgressPage({ onAchievements, onCollection, onFriends, onPlacement, pathNav }: { onFriends: () => void; onAchievements: () => void; onCollection: () => void; onPlacement: () => void; pathNav: LevelPathNav }) {
   const { data: g, error, retry } = useGamiState()
   if (!g && error) return <Notice title={t('No se pudo cargar tu progreso')} actions={[{ label: t('Reintentar'), onClick: retry, primary: true }]} />
   if (!g) return <p className="text-gray-400">{t('Cargando…')}</p>
@@ -47,11 +46,22 @@ export default function ProgressPage({ onAchievements, onCollection, onAccount, 
   return (
     <div className="space-y-6">
       <ScreenTitle icon="trophy" color="var(--color-gold)" title={t('Tu progreso')} />
-      <PlayerCard onCollection={onCollection} onAchievements={onAchievements} />
-      {/* Diversión F7 · Competición: contra tu semana pasada y con tus amigos (personas reales). */}
-      <section className="grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-2">
-        <GhostCard />
-        <FriendsCard onAccount={onAccount} onFriend={onFriend} />
+      <div data-tour="progress-level">
+        <PlayerCard onCollection={onCollection} onAchievements={onAchievements} />
+      </div>
+      {/* Diversión F7 · Competición: contra tu semana pasada; con tus amigos, en su pantalla. */}
+      <section className="grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-2 md:items-start">
+        <div data-tour="progress-week">
+          <GhostCard />
+        </div>
+        <button className="card flex w-full items-center gap-4 text-left transition-colors hover:bg-gray-700" onClick={onFriends}>
+          <RichIcon name="friends" color="var(--color-sky)" size={48} />
+          <span className="min-w-0 flex-1">
+            <span className="block font-display text-lg font-bold">{t('Amigos')}</span>
+            <span className="block text-sm text-gray-400">{t('Tablón y clasificación')}</span>
+          </span>
+          <Icon name="arrow" className="text-gray-400" />
+        </button>
       </section>
       <section className="grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-2">
         <div className="space-y-4">
@@ -69,7 +79,7 @@ export default function ProgressPage({ onAchievements, onCollection, onAccount, 
         <CoachSays mood={s.activeToday ? 'celebra' : s.current > 0 ? 'anima' : 'explica'} size={44}>
           {s.activeToday ? t('¡Hoy ya está!') : s.current > 0 ? t('Practica hoy para mantenerla') : t('Resuelve un puzzle para encenderla')}
         </CoachSays>
-        <div className="card space-y-5">
+        <div className="card space-y-5" data-tour="progress-streak">
           <WeekFlames today={g.today} active={active} frozen={frozen} />
           <div className="grid grid-cols-2 gap-2">
             <div className="flex items-center gap-2.5 rounded-[12px] bg-gray-900 p-3">
@@ -96,7 +106,7 @@ export default function ProgressPage({ onAchievements, onCollection, onAccount, 
         </div>
 
         <div className="space-y-4">
-          <button className="card flex w-full items-center gap-4 text-left transition-colors hover:bg-gray-700" onClick={onAchievements}>
+          <button className="card flex w-full items-center gap-4 text-left transition-colors hover:bg-gray-700" onClick={onAchievements} data-tour="progress-achievements">
             <GlyphTile icon="trophy" color="var(--color-strategy)" size={56} />
             <span className="min-w-0 flex-1">
               <span className="block font-display text-lg font-bold">{t('Logros')}</span>
@@ -116,7 +126,7 @@ export default function ProgressPage({ onAchievements, onCollection, onAccount, 
             </span>
           </button>
 
-          <div className="card">
+          <div className="card" data-tour="progress-goal">
             <h2 className="flex items-center gap-2 text-lg">
               <GlyphTile icon="star" color="var(--color-brand)" size={32} /> {t('Experiencia')}
             </h2>
@@ -148,7 +158,7 @@ export default function ProgressPage({ onAchievements, onCollection, onAccount, 
       </section>
 
       {/* Diversión F8: el nivel y su gráfico salen de Inicio y viven aquí. */}
-      <section className="grid gap-4 lg:grid-cols-2 lg:items-start">
+      <section className="grid gap-4 lg:grid-cols-2 lg:items-start" data-tour="progress-elo">
         <LevelPath nav={pathNav} />
         <LevelCard onPlacement={onPlacement} />
       </section>
@@ -204,7 +214,7 @@ function ReminderPanel() {
   }
 
   return (
-    <section className="card">
+    <section className="card" data-tour="progress-reminders">
       <h2 className="flex items-center gap-2 text-lg">
         <GlyphTile icon="clock" color="var(--color-calc)" size={32} /> {t('Recordatorios')}
       </h2>

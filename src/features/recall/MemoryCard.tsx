@@ -27,7 +27,7 @@ export default function MemoryCard({ nav }: { nav: MemoryNav }) {
   const tone = healthTone(report.health ?? 1)
   const open = (a: MemoryArea) => (a === 'openings' ? nav.onDefend : a === 'errors' && m.recallDue === 0 && m.mistakeDue > 0 ? nav.onMistakes : nav.onRecall)
   return (
-    <section className="card space-y-4" data-testid="memory-card" aria-label={t('Memoria')}>
+    <section className="card space-y-4" data-testid="memory-card" data-tour="home-memory" aria-label={t('Memoria')}>
       <div className="flex items-center gap-4">
         <MemoryMeter value={report.health} size={104} />
         <div className="min-w-0 flex-1 space-y-2">

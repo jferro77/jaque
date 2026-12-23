@@ -167,7 +167,7 @@ function Setup({ setup, userLevel, onChange, onStart }: { setup: Setup; userLeve
         <p>{t('Juega una partida entera. Al acabar, la analizamos juntos.')}</p>
       </CoachSays>
 
-      <section aria-labelledby="rival-h" className="space-y-2">
+      <section aria-labelledby="rival-h" className="space-y-2" data-tour="play-rival">
         <h2 id="rival-h" className="text-sm font-bold uppercase tracking-wide text-gray-400">{t('Rival')}</h2>
         <div className="grid grid-cols-5 gap-1.5 sm:gap-2" role="radiogroup" aria-labelledby="rival-h">
           {BOTS.map((b) => (
@@ -179,7 +179,7 @@ function Setup({ setup, userLevel, onChange, onStart }: { setup: Setup; userLeve
         </p>
       </section>
 
-      <section aria-labelledby="style-h" className="space-y-2">
+      <section aria-labelledby="style-h" className="space-y-2" data-tour="play-style">
         <h2 id="style-h" className="text-sm font-bold uppercase tracking-wide text-gray-400">{t('Estilo')}</h2>
         <div className="grid grid-cols-2 gap-2" role="radiogroup" aria-labelledby="style-h">
           {([false, true] as const).map((h) => (
@@ -224,7 +224,7 @@ function Setup({ setup, userLevel, onChange, onStart }: { setup: Setup; userLeve
         </div>
       </section>
 
-      <section aria-labelledby="aids-h" className="space-y-2">
+      <section aria-labelledby="aids-h" className="space-y-2" data-tour="play-aids">
         <h2 id="aids-h" className="text-sm font-bold uppercase tracking-wide text-gray-400">{t('Ayudas')}</h2>
         <div className="grid grid-cols-3 gap-2">
           <AidToggle icon="eye" label={t('Aviso de peligro')} on={setup.aids.warn} onClick={() => toggle('warn')} />

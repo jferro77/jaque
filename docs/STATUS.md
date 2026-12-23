@@ -2508,3 +2508,20 @@ El usuario quiere que la revisión salga «igualita que Chess.com». Con la cach
 - Permiso aparte (`friend_cards.share_feats`): quien ya compartía partidas tiene que aceptarlo.
 - Servidor: `0010_friend_feats.sql`, **aplicada en producción** (2026-12-23; comprobados
   RLS, políticas y permisos). Instalado en el móvil y publicado en la web.
+
+### Amigos sencillo, torneo y tutorial completo (2026-12-23)
+- **Amigos** tiene pantalla propia (`?v=friends`, `FriendsPage.tsx`; Progreso solo la enlaza). Entrar es un nombre y un
+  botón, que activa de una vez semana, partidas, brillantes y logros (el texto lo dice encima). «Invitar a un amigo»
+  comparte `/?amigo=CÓDIGO` (`invite.ts`; hoja nativa con `@capacitor/share`); quien lo abre acepta con un toque —nunca se
+  añade a nadie solo— y os veis los dos. La invitación sobrevive a la introducción y al inicio de sesión
+  (`jaque:invite`). El campo admite código, enlace o el mensaje entero. Ocultar o salir: Amigos › Privacidad. Quien ya
+  usaba Amigos conserva lo que tuviera activado. Política de privacidad actualizada. Sin cambios en la base de datos.
+- **Torneo** (`?v=tournament`, `lib/tournament.ts`, `features/tournament/`): nombre y día. Hasta esa fecha el plan diario
+  de Inicio **es** el de preparación: rota los 3 puntos débiles de tus partidas, tus errores, aperturas y partidas
+  serias; dos días antes aperturas, la víspera suave y el día, calentar. Se rehace cada día con los fallos nuevos.
+  Se guarda en el ajuste sincronizado `tournament`.
+- **Tutorial**: el corto de la primera vez (14 pasos) y el completo (`?v=guide`, `GuidePage.tsx`): 10 capítulos sobre las
+  pantallas reales, sueltos o seguidos, con marca de visto (`jaque:tour-chapters`, por dispositivo). **Función nueva →
+  paso nuevo en `CHAPTERS`** (`steps.ts`) y su `data-tour`. Las pestañas de `IconTabs` ya llevan `data-tour="tab-<id>"`.
+- Pruebas: `e2e/{friends,tournament,tour}.spec.ts`. Falta probar la invitación con dos cuentas reales y publicar
+  (web y móvil).

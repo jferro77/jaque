@@ -1,8 +1,10 @@
-/** Tutorial guiado: 'pending' = toca enseñarlo al llegar a Inicio; 'done' = visto o saltado. */
-const KEY = 'jaque:tour'
+import { readJson } from '../../lib/storage'
+import type { ChapterId } from './steps'
 
-/** Evento para abrirlo a mano desde cualquier pantalla (menú y Ajustes). */
-const TOUR_EVENT = 'jaque:tour-open'
+/** Tutorial guiado: 'pending' = toca enseñar el corto al llegar a Inicio; 'done' = visto o saltado. */
+const KEY = 'jaque:tour'
+/** Capítulos del tutorial completo ya vistos. */
+const CHAPTERS_KEY = 'jaque:tour-chapters'
 
 /** Se llama al terminar (o saltar) la introducción; a quien ya lo vio no se le repite. */
 export function queueTour() {
@@ -12,9 +14,5 @@ export function queueTour() {
 export const tourPending = () => localStorage.getItem(KEY) === 'pending'
 export const tourSeen = () => localStorage.setItem(KEY, 'done')
 
-export const openTour = () => window.dispatchEvent(new CustomEvent(TOUR_EVENT))
-
-export function onOpenTour(handler: () => void): () => void {
-  window.addEventListener(TOUR_EVENT, handler)
-  return () => window.removeEventListener(TOUR_EVENT, handler)
-}
+export const chaptersSeen = () => new Set(readJson<ChapterId[]>(localStorage, CHAPTERS_KEY) ?? [])
+export const chapterSeen = (id: ChapterId) => localStorage.setItem(CHAPTERS_KEY, JSON.stringify([...chaptersSeen().add(id)]))

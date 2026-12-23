@@ -220,7 +220,7 @@ export default function OpeningTrainer({ onChooseRepertoire, onLesson, onDefend 
       )}
       {gaps.length > 0 && <GapList gaps={gaps} dataFor={(g) => explorer.get(gapLevel(g))} locked={lines.length >= limit.lines} limit={limit.lines} onAnswer={setAnswering} />}
       <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-        <section aria-labelledby="rep-title">
+        <section aria-labelledby="rep-title" data-tour="opening-mine">
           <h2 id="rep-title" className="mb-3 text-xl">
             {t('Mi repertorio')}
           </h2>
@@ -361,7 +361,7 @@ function AddLine({ onAdded }: { onAdded: () => void }) {
   }
   const results = q.length >= 2 ? searchOpenings(all, q, 20) : []
   return (
-    <section className="card h-fit lg:sticky lg:top-8">
+    <section className="card h-fit lg:sticky lg:top-8" data-tour="opening-add">
       <div className="mb-3 flex items-center gap-3">
         <GlyphTile icon="analysis" color={OPENINGS} size={40} />
         <h2 className="text-xl">{t('Añadir una línea')}</h2>

@@ -82,7 +82,7 @@ export interface CourseItem {
   weak?: boolean
 }
 
-export type TaskKind = 'mistakes' | 'convert' | 'openings' | 'learnLine' | 'review' | 'lessonReview' | 'lesson' | 'puzzles' | 'analyze' | 'repertoire' | 'vision'
+export type TaskKind = 'mistakes' | 'convert' | 'openings' | 'learnLine' | 'review' | 'lessonReview' | 'lesson' | 'puzzles' | 'analyze' | 'repertoire' | 'vision' | 'game'
 
 export interface PlanTask {
   kind: TaskKind
@@ -295,6 +295,8 @@ export interface DayPlan {
   level: number
   minutes: number
   plan: DailyPlan
+  /** Torneo que se prepara con este plan (id y fecha). */
+  prep?: string
 }
 
 /** Lo hecho hoy: eventos de XP del día, lecciones terminadas, repertorio y partidas analizadas. */
@@ -303,6 +305,8 @@ export interface DayActivity {
   done: Set<string>
   hasRepertoire: boolean
   reviewedGames: number
+  /** Partidas jugadas hoy, en Jaque o fuera. */
+  gamesToday?: number
 }
 
 export interface TaskProgress {
@@ -331,6 +335,7 @@ export function planProgress(tasks: PlanTask[], a: DayActivity): TaskProgress[] 
     let total = 1
     if (t.kind === 'lesson') done = t.lessonId && a.done.has(t.lessonId) ? 1 : 0
     else if (t.kind === 'repertoire') done = a.hasRepertoire ? 1 : 0
+    else if (t.kind === 'game') done = a.gamesToday ? 1 : 0
     else if (t.kind === 'analyze') done = a.reviewedGames > 0 ? 1 : 0
     else {
       const match = POOL[t.kind]!
@@ -356,9 +361,9 @@ export function nextTask(tasks: PlanTask[], progress: TaskProgress[], skipLesson
   return tasks.find((t, i) => !progress[i]?.complete && t.kind !== 'analyze' && !(t.kind === 'lesson' && t.lessonId === skipLesson))
 }
 
-/** ¿Sirve el plan guardado para hoy? Solo si es de hoy, del mismo nivel y de la misma duración. */
-export function samePlanDay(saved: DayPlan | null, day: string, level: number, minutes: number): saved is DayPlan {
-  return !!saved && saved.day === day && saved.level === level && saved.minutes === minutes
+/** ¿Sirve el plan guardado para hoy? Solo si es de hoy, del mismo nivel, de la misma duración y para el mismo torneo. */
+export function samePlanDay(saved: DayPlan | null, day: string, level: number, minutes: number, prep?: string): saved is DayPlan {
+  return !!saved && saved.day === day && saved.level === level && saved.minutes === minutes && saved.prep === prep
 }
 
 const sameTask = (a: PlanTask, b: PlanTask) => a.kind === b.kind && (a.kind !== 'lesson' || a.lessonId === b.lessonId)

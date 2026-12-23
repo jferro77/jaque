@@ -17,6 +17,7 @@ const RICH: Partial<Record<IconName, RichIconName>> = {
   analysis: 'magnifier',
   search: 'magnifier',
   account: 'user',
+  friends: 'friends',
   flame: 'flame',
   snow: 'snow',
   clock: 'clock',

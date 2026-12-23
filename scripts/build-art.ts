@@ -28,6 +28,7 @@ export const FLUENT: Record<string, string> = {
   puzzle: 'puzzle-piece',
   trophy: 'trophy',
   user: 'bust-in-silhouette',
+  friends: 'handshake',
   castle: 'castle',
   lock: 'locked',
   check: 'check-mark-button',

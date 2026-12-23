@@ -12,7 +12,7 @@ import { juice } from '../../ui/juice'
 import { useSyncState } from '../account/syncStore'
 import MoveBadge from '../review/MoveBadge'
 import { addFriend, errText, leaveFriends, loadCards, publishCard, refreshCard, removeFriend, setShareGames } from './friendsStore'
-import { loadFeed, publishBrilliants } from './feedStore'
+import { loadFeed, publishMine } from './feedStore'
 import Feed from './Feed'
 
 /** Entradas del tablón en Progreso. */
@@ -50,7 +50,7 @@ export default function FriendsCard({ onAccount, onFriend }: { onAccount: () => 
         void board().catch(() => {})
         // Al abrir, tus cifras y tus brillantes se ponen al día.
         void refreshCard(myId)
-          .then(() => publishBrilliants(myId))
+          .then(() => publishMine(myId))
           .then(() => loadCards(myId))
           .then((x) => setMine(x.mine))
           .then(board)
@@ -201,9 +201,9 @@ export default function FriendsCard({ onAccount, onFriend }: { onAccount: () => 
       {!mine.share_games && (
         <div className="space-y-2 rounded-[12px] border-2 border-brand bg-brand-soft p-3" data-testid="share-games">
           <p className="flex items-center gap-2 font-extrabold">
-            <MoveBadge cls="brilliant" size={22} /> {t('Presume de tus brillantes')}
+            <MoveBadge cls="brilliant" size={22} /> {t('Presume de tus partidas')}
           </p>
-          <p className="text-sm text-gray-300">{t('Tus amigos verán tu Elo en Jaque y tus jugadas brillantes: la posición y la jugada, sin el rival.')}</p>
+          <p className="text-sm text-gray-300">{t('Tus amigos verán tu Elo en Jaque, tus brillantes y tus últimas 300 partidas, con el nombre de los jugadores.')}</p>
           <button className="btn btn-primary" disabled={busy} onClick={() => void run(() => setShareGames(user.id, true)).then((ok) => ok && juice('star'))}>
             {t('Compartirlos')}
           </button>
@@ -252,10 +252,10 @@ export default function FriendsCard({ onAccount, onFriend }: { onAccount: () => 
           className="block text-sm font-semibold text-gray-400 underline-offset-4 hover:underline"
           disabled={busy}
           onClick={() => {
-            if (confirm(t('¿Dejar de compartir tu Elo y tus brillantes? Se borran del tablón.'))) void run(() => setShareGames(user.id, false))
+            if (confirm(t('¿Dejar de compartir tu Elo, tus brillantes y tus partidas? Tus amigos dejarán de verlos.'))) void run(() => setShareGames(user.id, false))
           }}
         >
-          {t('Ocultar mi Elo y mis brillantes')}
+          {t('Ocultar mi Elo y mis partidas')}
         </button>
       )}
       <button

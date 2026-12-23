@@ -30,7 +30,7 @@ export function outcomeOf(g: ImportedGame): Outcome {
 }
 
 /** Resumen del jugador (sus jugadas) en una partida analizada. */
-export const mySide = (g: ImportedGame, r: GameReview): PlayerSummary => (g.userColor === 'white' ? r.white : r.black)
+export const mySide = (g: ImportedGame, r: Pick<GameReview, 'white' | 'black'>): PlayerSummary => (g.userColor === 'white' ? r.white : r.black)
 
 export const opponentOf = (g: ImportedGame) =>
   g.userColor === 'white' ? { name: g.black, rating: g.blackRating } : { name: g.white, rating: g.whiteRating }

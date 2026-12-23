@@ -42,6 +42,7 @@ const card = (user_id: string, name: string, xp: number, week = '2026-12-14', da
   level: 1,
   frame: 'none',
   share_games: false,
+  share_since: null,
   elo: null,
   brilliants: 0,
 })

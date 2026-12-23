@@ -4,12 +4,15 @@ import type { FriendCard } from './friends.ts'
 
 /** Tablón de amigos (lógica pura): brillantes publicados en `friend_brilliants` (0009_friend_brilliants.sql). */
 
-/** Una jugada brillante publicada: la posición y la jugada, sin rival ni partida. */
+/** Una jugada brillante publicada: la posición y la jugada. */
 export interface FriendBrilliant {
   user_id: string
   key: string
   fen: string
   uci: string
+  /** Partida (`friend_games.key`) y jugada. */
+  game: string
+  ply: number
   played_at: string
   created_at: string
 }
@@ -22,6 +25,8 @@ export interface FeedItem {
   me: boolean
   fen: string
   uci: string
+  game: string
+  ply: number
   san: string
   at: number
 }
@@ -41,7 +46,7 @@ export function feedOf(rows: FriendBrilliant[], cards: Pick<FriendCard, 'user_id
     .flatMap((r) => {
       const name = names.get(r.user_id)
       const san = name === undefined ? null : legalSan(r.fen, r.uci)
-      return san && name !== undefined ? [{ id: `${r.user_id}:${r.key}`, userId: r.user_id, name, me: r.user_id === myId, fen: r.fen, uci: r.uci, san, at: Date.parse(r.played_at) }] : []
+      return san && name !== undefined ? [{ id: `${r.user_id}:${r.key}`, userId: r.user_id, name, me: r.user_id === myId, fen: r.fen, uci: r.uci, game: r.game, ply: r.ply, san, at: Date.parse(r.played_at) }] : []
     })
     .sort((a, b) => b.at - a.at)
 }

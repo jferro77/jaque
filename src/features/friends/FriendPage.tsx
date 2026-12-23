@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { t } from '../../i18n'
 import type { FeedItem } from '../../lib/friendFeed'
+import type { FriendGame } from '../../lib/friendGames'
 import type { FriendCard } from '../../lib/friends'
 import { timeAgo } from '../../lib/format'
 import { weekStart } from '../../lib/ghost'
@@ -14,27 +15,36 @@ import { CoachSays } from '../../ui/kit'
 import { useSyncState } from '../account/syncStore'
 import Board from '../board/Board'
 import MoveBadge from '../review/MoveBadge'
-import { loadFeed } from './feedStore'
+import GameRow from '../review/GameRow'
+import { loadFeed, loadFriendGames } from './feedStore'
 import { errText, loadCards } from './friendsStore'
 
 /** Brillantes que se dibujan de golpe (cada uno es un tablero) y los que se piden. */
 const PAGE = 6
 const MAX = 60
+const GAMES_PAGE = 20
 
 /** Perfil de un amigo: sus cifras frente a las tuyas y sus jugadas brillantes. Con tu propio id, lo que ven de ti. */
-export default function FriendPage({ id, onBack }: { id: string; onBack: () => void }) {
+export default function FriendPage({ id, onBack, onGame }: { id: string; onBack: () => void; onGame: (key: string, ply?: number) => void }) {
   const { configured, user } = useSyncState()
   const myId = user?.id
   const [data, setData] = useState<{ card: FriendCard | null; mine: FriendCard | null; items: FeedItem[] } | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [shown, setShown] = useState(PAGE)
 
+  const [games, setGames] = useState<FriendGame[]>([])
+  const [moreGames, setMoreGames] = useState(false)
+  const [busy, setBusy] = useState(false)
+
   const load = useCallback(async () => {
     if (!myId) return
     try {
       const { mine, friends } = await loadCards(myId)
       const card = id === myId ? mine : (friends.find((f) => f.user_id === id) ?? null)
-      setData({ card, mine, items: card?.share_games ? await loadFeed([card], myId, MAX, id) : [] })
+      const [items, first] = card?.share_games ? await Promise.all([loadFeed([card], myId, MAX, id), loadFriendGames(id, 0, GAMES_PAGE)]) : [[], []]
+      setGames(first)
+      setMoreGames(first.length === GAMES_PAGE)
+      setData({ card, mine, items })
       setError(null)
     } catch (e) {
       setError(errText(e))
@@ -45,6 +55,19 @@ export default function FriendPage({ id, onBack }: { id: string; onBack: () => v
     const timer = setTimeout(() => void load(), 0)
     return () => clearTimeout(timer)
   }, [load])
+
+  const nextGames = async () => {
+    setBusy(true)
+    try {
+      const page = await loadFriendGames(id, games.length, GAMES_PAGE)
+      setGames((g) => [...g, ...page.filter((x) => !g.some((y) => y.key === x.key))])
+      setMoreGames(page.length === GAMES_PAGE)
+    } catch (e) {
+      setError(errText(e))
+    } finally {
+      setBusy(false)
+    }
+  }
 
   const back = (
     <button className="btn btn-ghost -ml-2 px-2" onClick={onBack}>
@@ -112,15 +135,17 @@ export default function FriendPage({ id, onBack }: { id: string; onBack: () => v
         </h2>
         {items.length === 0 ? (
           <CoachSays mood="explica">
-            <p>{!card.share_games ? t('No comparte sus brillantes.') : t('Aún no hay ninguna. Un sacrificio correcto aparecerá aquí.')}</p>
+            <p>{!card.share_games ? t('No comparte sus partidas.') : t('Aún no hay ninguna. Un sacrificio correcto aparecerá aquí.')}</p>
           </CoachSays>
         ) : (
           <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3" data-testid="friend-brilliants">
             {items.slice(0, shown).map((i) => (
               <li key={i.id}>
-                <div className="pointer-events-none">
-                  <Board fen={i.fen} orientation={i.fen.split(' ')[1] === 'b' ? 'black' : 'white'} arrows={[i.uci]} />
-                </div>
+                <button className="block w-full" onClick={() => onGame(i.game, i.ply + 1)} aria-label={t('Ver la jugada {san}', { san: localSan(i.san) })}>
+                  <span className="pointer-events-none block">
+                    <Board fen={i.fen} orientation={i.fen.split(' ')[1] === 'b' ? 'black' : 'white'} arrows={[i.uci]} />
+                  </span>
+                </button>
                 <p className="mt-1 flex items-center gap-1.5 text-sm">
                   <MoveBadge cls="brilliant" size={16} /> <span className="figure">{localSan(i.san)}</span>
                   <span className="text-gray-400">· {timeAgo(i.at)}</span>
@@ -135,6 +160,27 @@ export default function FriendPage({ id, onBack }: { id: string; onBack: () => v
           </button>
         )}
       </section>
+      {card.share_games && (
+        <section className="space-y-3">
+          <h2 className="text-xl">{t('Partidas')}</h2>
+          {games.length === 0 ? (
+            <p className="text-sm text-gray-300">{t('Aún no hay partidas.')}</p>
+          ) : (
+            <ul className="card divide-y divide-gray-700 overflow-hidden !p-0" data-testid="friend-games">
+              {games.map((g) => (
+                <li key={g.key}>
+                  <GameRow game={g.game} review={g.review} onOpen={() => onGame(g.key)} />
+                </li>
+              ))}
+            </ul>
+          )}
+          {moreGames && (
+            <button className="btn w-full" disabled={busy} onClick={() => void nextGames()}>
+              {t('Ver más')}
+            </button>
+          )}
+        </section>
+      )}
     </div>
   )
 }

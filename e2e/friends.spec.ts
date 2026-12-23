@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test'
 import { FRIENDS_PORT } from '../playwright.config.ts'
 import { settled, skipOnboarding, watchErrors } from './helpers.ts'
 
-/** Amigos con un Supabase simulado: consentimiento, tablón, perfil y aviso de un brillante nuevo. */
+/** Amigos con un Supabase simulado: consentimiento, tablón, perfil, partidas y aviso de un brillante nuevo. */
 const URL = `http://localhost:${FRIENDS_PORT}`
 const ME = '11111111-0000-4000-8000-000000000000'
 const ANA = '22222222-0000-4000-8000-000000000000'
@@ -12,7 +12,7 @@ type Row = Record<string, unknown>
 async function fakeServer(page: Page) {
   const base = { week: '2026-01-05', xp: 0, days: 0, lessons: 0, puzzles: 0, frame: 'none', updated_at: '' }
   const now = Date.now()
-  const brilliant = (user_id: string, key: string, minsAgo: number): Row => ({ user_id, key: key.repeat(32), fen: FEN, uci: 'a1a8', played_at: new Date(now - minsAgo * 60_000).toISOString(), created_at: new Date(now - minsAgo * 60_000).toISOString() })
+  const brilliant = (user_id: string, key: string, minsAgo: number): Row => ({ user_id, key: key.repeat(32), fen: FEN, uci: 'a1a8', game: 'e'.repeat(32), ply: 6, played_at: new Date(now - minsAgo * 60_000).toISOString(), created_at: new Date(now - minsAgo * 60_000).toISOString() })
   const s = {
     cards: [
       { ...base, user_id: ME, code: 'AAAAAA', name: 'Yo', level: 3, share_games: false, elo: null, brilliants: 0 },
@@ -20,6 +20,24 @@ async function fakeServer(page: Page) {
     ] as Row[],
     brilliants: [brilliant(ANA, 'a', 90)],
     posted: [] as Row[],
+    games: Array.from({ length: 23 }, (_, i): Row => ({
+      user_id: ANA,
+      key: i ? String(i).padStart(32, '0') : 'e'.repeat(32),
+      source: 'lichess',
+      played_at: new Date(now - (90 + i * 60) * 60_000).toISOString(),
+      speed: 'blitz',
+      white: 'ana_lichess',
+      black: `rival${i}`,
+      white_rating: 1500,
+      black_rating: 1480,
+      user_color: 'white',
+      result: '1-0',
+      opening: "Scholar's Mate",
+      moves: 'e4 e5 Qh5 Nc6 Bc4 Nf6 Qxf7#',
+      classes: i ? null : 'ffeeela',
+      white_accuracy: i ? null : 97,
+      black_accuracy: i ? null : 41,
+    })),
     brilliant,
   }
   const user = { id: ME, aud: 'authenticated', role: 'authenticated', email: 'yo@example.test', app_metadata: {}, user_metadata: { lang: 'es' }, created_at: '2026-01-01T00:00:00Z' }
@@ -36,6 +54,7 @@ async function fakeServer(page: Page) {
     if (url.pathname.endsWith('/auth/v1/user')) return json(user)
     if (url.pathname.endsWith('/rpc/share_games')) {
       s.cards[0].share_games = req.postDataJSON().p_on
+      s.cards[0].share_since = req.postDataJSON().p_on ? new Date().toISOString() : null
       return json(null)
     }
     if (url.pathname.endsWith('/friend_cards')) {
@@ -57,6 +76,15 @@ async function fakeServer(page: Page) {
       const since = is('created_at', 'gt')
       const by = url.searchParams.get('order')!.split('.')[0]
       return json(s.brilliants.filter((r) => (!only || r.user_id === only) && (!not || r.user_id !== not) && (!since || r.created_at! > since)).sort((a, b) => String(b[by]).localeCompare(String(a[by]))))
+    }
+    if (url.pathname.endsWith('/friend_games')) {
+      if (req.method() === 'POST') {
+        s.games.push(...(req.postDataJSON() as Row[]))
+        return json(null, 201)
+      }
+      const eq = (k: string) => url.searchParams.get(k)?.replace('eq.', '')
+      const from = Number(url.searchParams.get('offset') ?? 0)
+      return json(s.games.filter((g) => g.user_id === eq('user_id') && (!eq('key') || g.key === eq('key'))).slice(from, from + Number(url.searchParams.get('limit') ?? 1000)))
     }
     return json([])
   })
@@ -102,8 +130,11 @@ for (const [name, size] of [
     await expect(card.getByText('Has hecho un brillante')).toBeVisible()
     await expect(card.getByTestId('share-games')).toHaveCount(0)
     expect(new Set(server.posted.map((r) => r.key)).size).toBe(1)
-    expect(Object.keys(server.posted[0]).sort()).toEqual(['fen', 'key', 'played_at', 'uci', 'user_id'])
-    expect(JSON.stringify(server.posted)).not.toMatch(/RivalSecreto|lichess/)
+    expect(Object.keys(server.posted[0]).sort()).toEqual(['fen', 'game', 'key', 'played_at', 'ply', 'uci', 'user_id'])
+    const mine = server.games.filter((g) => g.user_id === ME)
+    expect(mine).toHaveLength(1)
+    expect(mine[0]).toMatchObject({ key: server.posted[0].game, classes: 'eeeeeea', moves: 'e4 e5 Qh5 Nc6 Bc4 Nf6 Qxf7#' })
+    expect(JSON.stringify(mine)).not.toContain('lichess:x')
     expect(server.cards[0].elo).toBeGreaterThan(0)
     await card.screenshot({ path: info.outputPath('tarjeta.png') })
 
@@ -127,10 +158,30 @@ for (const [name, size] of [
     await page.waitForTimeout(500)
     await page.screenshot({ path: info.outputPath('perfil.png'), fullPage: true })
     expect(await fits()).toBe(true)
+    // Sus partidas, de 20 en 20.
+    const games = profile.getByTestId('friend-games').getByRole('listitem')
+    await expect(games).toHaveCount(20)
+    await profile.getByRole('button', { name: 'Ver más' }).click()
+    await expect(games).toHaveCount(23)
+    await games.first().getByRole('button').click()
+    const game = page.getByTestId('friend-game')
+    await expect(game.getByText('ana_lichess', { exact: true })).toBeVisible()
+    await game.getByRole('button', { name: 'Última posición' }).click()
+    await expect(game.locator('[aria-current="step"]')).toContainText('Dxf7#')
+    await page.keyboard.press('ArrowLeft')
+    await expect(game.locator('[aria-current="step"]')).toContainText('Cf6')
+    await page.waitForTimeout(500)
+    await page.screenshot({ path: info.outputPath('partida.png') })
+    expect(await fits()).toBe(true)
+    await game.getByRole('button', { name: 'Volver' }).click()
+    // Un brillante abre su partida en esa jugada.
+    await profile.getByRole('button', { name: 'Ver la jugada Ta8#' }).first().click()
+    await expect(game.locator('[aria-current="step"]')).toContainText('Dxf7#')
+    await game.getByRole('button', { name: 'Volver' }).click()
     await profile.getByRole('button', { name: 'Volver' }).click()
 
     page.on('dialog', (d) => void d.accept())
-    await card.getByRole('button', { name: 'Ocultar mi Elo y mis brillantes' }).click()
+    await card.getByRole('button', { name: 'Ocultar mi Elo y mis partidas' }).click()
     await expect(card.getByTestId('share-games')).toBeVisible()
     errors.check()
   })

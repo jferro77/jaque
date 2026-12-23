@@ -4,6 +4,7 @@ import type { FriendNews } from '../../lib/friendFeed'
 import { localSan } from '../../lib/notation'
 import Icon from '../../ui/Icon'
 import { juice } from '../../ui/juice'
+import { GAMES_EVENT } from '../account/links'
 import { useSyncState } from '../account/syncStore'
 import MiniBoard from '../board/MiniBoard'
 import { ANALYZED_EVENT } from '../review/analysisQueue'
@@ -24,7 +25,7 @@ export default function FriendToast({ onOpen }: { onOpen: (friendId?: string) =>
   const myId = user?.id
   useEffect(() => {
     if (!myId) return
-    const stop = watchFriends(myId, ANALYZED_EVENT, (n) => {
+    const stop = watchFriends(myId, [ANALYZED_EVENT, GAMES_EVENT], (n) => {
       setNews(n)
       juice('star')
     })

@@ -155,11 +155,11 @@ tarjeta y las de sus amigos. Las amistades se crean y borran con las RPC `add_fr
 está preparado; el resto de la app no cambia. Comprobar: en la app, comparte tu semana, copia el código y añádelo
 desde otra cuenta; los dos os veis en la clasificación.
 
-### Elo y brillantes entre amigos
+### Elo, brillantes y partidas entre amigos
 Después, `supabase/migrations/0009_friend_brilliants.sql` (igual: transacción, y solo añade). Quien lo activa
-(`friend_cards.share_games`, RPC `share_games(bool)`) publica su Elo estimado y sus jugadas brillantes en
-`friend_brilliants` (posición, jugada y fecha; ni rival ni partida). RLS: solo tú y tus amigos. El total lo cuenta un
-trigger. **Aplicarla antes de publicar la app nueva**: esta pide las columnas nuevas.
+(`friend_cards.share_games`, RPC `share_games(bool)`) publica su Elo estimado, sus brillantes
+(`friend_brilliants`) y sus últimas 300 partidas (`friend_games`). RLS: solo tú y tus amigos. El total de brillantes y el
+tope de partidas los llevan triggers. **Aplicarla antes de publicar la app nueva**: esta pide las columnas nuevas.
 
 ## 11. Correos de acceso
 Asuntos y textos en `supabase/config.toml` y `supabase/templates/`: español, o inglés si la cuenta usa la app en inglés

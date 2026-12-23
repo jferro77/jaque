@@ -64,6 +64,7 @@ const BlindPage = lazy(() => import('./features/vision/BlindPage'))
 const PrivacyPage = lazy(() => import('./features/account/PrivacyPage'))
 const KitPage = lazy(() => import('./features/kit/KitPage'))
 const FriendToast = lazy(() => import('./features/friends/FriendToast'))
+const FriendGameView = lazy(() => import('./features/friends/FriendGameView'))
 const FriendPage = lazy(() => import('./features/friends/FriendPage'))
 const CollectionPage = lazy(() => import('./features/collection/CollectionPage'))
 
@@ -520,7 +521,17 @@ export default function App() {
         {view.name === 'vision' && <VisionPage />}
         {view.name === 'blind' && <BlindPage onBack={() => go({ name: 'run' })} />}
         {view.name === 'progress' && <ProgressPage onAchievements={() => go({ name: 'achievements' })} onCollection={() => go({ name: 'collection' })} onAccount={() => go({ name: 'account' })} onPlacement={() => go({ name: 'placement' })} onFriend={(id) => go({ name: 'friend', id })} pathNav={pathNav} />}
-        {view.name === 'friend' && <FriendPage key={view.id} id={view.id} onBack={() => (routeIdx() > 0 ? history.back() : go({ name: 'progress' }, true))} />}
+        {view.name === 'friend' &&
+          (view.game ? (
+            <FriendGameView key={view.game} userId={view.id} gameKey={view.game} initialPly={view.ply} onBack={() => (routeIdx() > 0 ? history.back() : go({ name: 'friend', id: view.id }, true))} />
+          ) : (
+            <FriendPage
+              key={view.id}
+              id={view.id}
+              onBack={() => (routeIdx() > 0 ? history.back() : go({ name: 'progress' }, true))}
+              onGame={(game, ply) => go({ name: 'friend', id: view.id, game, ply })}
+            />
+          ))}
         {view.name === 'achievements' && <AchievementsPage />}
         {view.name === 'collection' && <CollectionPage />}
         {view.name === 'puzzles' && (

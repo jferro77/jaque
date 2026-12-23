@@ -16,7 +16,8 @@ export default function GameRow({
   onOpen,
 }: {
   game: ImportedGame
-  review?: GameReview
+  /** Solo hace falta el resumen de los dos bandos (las partidas de amigos no traen más). */
+  review?: Pick<GameReview, 'white' | 'black'>
   analyzing?: boolean
   onOpen: () => void
 }) {

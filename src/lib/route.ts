@@ -37,7 +37,7 @@ export type View =
   /** Diversión F7: vitrina de desbloqueables. */
   | { name: 'collection' }
   /** Perfil de un amigo (o el tuyo): cifras y brillantes. */
-  | { name: 'friend'; id: string }
+  | { name: 'friend'; id: string; /** Una de sus partidas (`friend_games.key`) y la jugada. */ game?: string; ply?: number }
   /** Muestra interna del kit de juego (sin enlace en la navegación). */
   | { name: 'kit' }
 
@@ -87,6 +87,8 @@ export function viewToSearch(v: View): string {
       break
     case 'friend':
       p.set('id', v.id)
+      if (v.game) p.set('partida', v.game)
+      if (v.game && v.ply !== undefined) p.set('jugada', String(v.ply))
       break
     case 'run':
       if (v.mode) p.set('modo', v.mode)
@@ -132,8 +134,11 @@ export function viewFromSearch(search: string): View {
     }
     case 'mistakes':
       return { name, gameId: opt('partida'), ...(p.get('modo') === 'nopierde' && { mode: 'safe' as const }) }
-    case 'friend':
-      return opt('id') ? { name, id: opt('id')! } : { name: 'progress' }
+    case 'friend': {
+      const ply = Number(p.get('jugada'))
+      if (!opt('id')) return { name: 'progress' }
+      return { name, id: opt('id')!, ...(opt('partida') && { game: opt('partida'), ...(p.has('jugada') && Number.isInteger(ply) && ply >= 0 && { ply }) }) }
+    }
     case 'convert':
       return { name, ...(opt('id') && { spot: opt('id') }) }
     case 'play': {

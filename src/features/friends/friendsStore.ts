@@ -46,7 +46,7 @@ export async function client() {
   return s
 }
 
-const COLS = 'user_id,code,name,week,xp,days,lessons,puzzles,level,frame,share_games,elo,brilliants,updated_at'
+const COLS = 'user_id,code,name,week,xp,days,lessons,puzzles,level,frame,share_games,share_since,elo,brilliants,updated_at'
 
 /** Tu tarjeta y las de tus amigos (la política del servidor solo deja ver esas). */
 export async function loadCards(myId: string): Promise<{ mine: FriendCard | null; friends: FriendCard[] }> {
@@ -57,7 +57,7 @@ export async function loadCards(myId: string): Promise<{ mine: FriendCard | null
   const mine = cards.find((c) => c.user_id === myId) ?? null
   if (mine) localStorage.setItem(FRIENDS_ON_KEY, myId)
   else localStorage.removeItem(FRIENDS_ON_KEY)
-  sharing = !!mine?.share_games
+  sharing = mine?.share_games ? (mine.share_since ?? 'si') : null
   return { mine, friends: cards.filter((c) => c.user_id !== myId) }
 }
 
@@ -112,9 +112,9 @@ export async function leaveFriends(): Promise<void> {
 /** Usuario con tarjeta publicada en este dispositivo (para refrescarla sin preguntar al servidor si la hay). */
 export const FRIENDS_ON_KEY = 'jaque:friendsOn'
 const REFRESH_MS = 10 * 60_000
-/** ¿Comparto Elo y brillantes? Se sabe al leer mi tarjeta. */
-let sharing = false
-export const isSharing = () => sharing
+/** Desde cuándo comparto Elo, brillantes y partidas (null = no). Se sabe al leer mi tarjeta. */
+let sharing: string | null = null
+export const sharingSince = () => sharing
 let lastRefresh = 0
 
 /** Actualiza las cifras de tu tarjeta (sin tocar alias ni código). */
@@ -146,12 +146,12 @@ export function startFriendsRefresh(xpEvent: string) {
   })
 }
 
-/** Enciende o apaga compartir el Elo y los brillantes; al apagarlo se borran del servidor. */
+/** Enciende o apaga compartir el Elo, los brillantes y las partidas; al apagarlo se borran del servidor. */
 export async function setShareGames(myId: string, on: boolean): Promise<void> {
   const s = await client()
   const { error } = await s.rpc('share_games', { p_on: on })
   if (error) fail(error)
-  sharing = on
+  await loadCards(myId)
   if (on) await refreshCard(myId)
 }
 

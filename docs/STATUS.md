@@ -2474,16 +2474,18 @@ El usuario quiere que la revisión salga «igualita que Chess.com». Con la cach
 - Análisis solo se señala, no se abre: abrirlo arrancaría el motor.
 - Pruebas: `e2e/tour.spec.ts` (3 tamaños, saltar y repetir). Sin desplegar ni instalar en el móvil.
 
-### Amigos: Elo, brillantes y tablón (2026-12-23)
+### Amigos: Elo, brillantes, partidas y tablón (2026-12-23)
 - En Progreso › «Con tus amigos»: Elo y brillantes de cada uno, **tablón** con los últimos brillantes y perfil
-  (`?v=friend&id=…`) con sus cifras frente a las tuyas y sus jugadas. Aviso en la app cuando un amigo hace uno.
-- **Permiso aparte** (`share_games`, apagado): quien ya compartía su semana no enseña nada nuevo hasta activarlo. Se sube
-  posición, jugada y fecha; ni rival ni partida. Al ocultarlo se borra del servidor. Política de privacidad actualizada.
-- Los análisis son de cada dispositivo: cada uno sube los suyos y el servidor descarta repetidos y lleva el total. Las
+  (`?v=friend&id=…`) con sus cifras frente a las tuyas, sus brillantes y sus partidas; cada partida se recorre jugada a
+  jugada con sus notas (`FriendGameView`), y un brillante abre la suya. Aviso en la app cuando un amigo hace uno.
+- **Permiso aparte** (`share_games`, apagado): quien ya compartía su semana no enseña nada nuevo hasta activarlo. Se suben
+  las últimas 300 partidas (jugadores, resultado, jugadas y notas) y los brillantes. Al ocultarlo se borra del servidor. Política de privacidad actualizada.
+- Los análisis son de cada dispositivo: cada uno sube los suyos (solo lo que falte) y el servidor descarta repetidos; una
+  partida analizada sustituye a la misma sin analizar, nunca al revés. Las
   partidas de práctica (con ayudas) no cuentan.
 - Avisos: se mira cada minuto con la app a la vista; solo partidas de los últimos 7 días y agrupados en uno. Con la app
   cerrada no llega nada (haría falta push del servidor).
-- Código: `lib/friendFeed.ts`, `features/friends/{feedStore,Feed,FriendPage,FriendToast}`. SQL: `0009_friend_brilliants.sql`,
+- Código: `lib/friendFeed.ts`, `lib/friendGames.ts` (letras de las notas: no cambiarlas), `features/friends/{feedStore,Feed,FriendPage,FriendGameView,FriendToast}`. SQL: `0009_friend_brilliants.sql`,
   probado en un Postgres local (PGlite: permisos, borrados y recuento). **Sin aplicar en producción**: hay que hacerlo
   antes de publicar esta versión.
 - Pruebas: `e2e/friends.spec.ts` (Supabase simulado). Falta probarlo con dos cuentas reales.

@@ -17,8 +17,10 @@ export interface FriendCard {
   puzzles: number
   level: number
   frame: string
-  /** Enseña a sus amigos su Elo y sus brillantes (apagado por defecto). */
+  /** Enseña a sus amigos su Elo, sus brillantes y sus partidas (apagado por defecto). */
   share_games: boolean
+  /** Desde cuándo comparte (null = no). */
+  share_since: string | null
   /** Elo estimado por la app; null si no lo comparte o aún no hay datos. */
   elo: number | null
   /** Brillantes publicados (los cuenta el servidor). */

@@ -1,34 +1,116 @@
 import { db } from '../../lib/db'
 import { feedOf, newsOf, type FeedItem, type FriendBrilliant, type FriendNews } from '../../lib/friendFeed'
+import { fromFriendGame, toFriendGame, type FriendGame, type FriendGameRow } from '../../lib/friendGames'
 import type { FriendCard } from '../../lib/friends'
 import { loadGameDigest } from '../../lib/gameDigest'
+import { readJson } from '../../lib/storage'
 import { claimDevice } from '../../lib/sync'
-import { client, fail, FRIENDS_ON_KEY, isSharing, loadCards, refreshCard } from './friendsStore'
+import type { ImportedGame } from '../../lib/types'
+import { client, fail, FRIENDS_ON_KEY, loadCards, refreshCard, sharingSince } from './friendsStore'
 
-/** Tablón de amigos: publicar tus brillantes, leer los de todos y avisar de los nuevos. */
+/** Tablón y partidas de amigos: publicar lo tuyo, leer lo de todos y avisar de los brillantes nuevos. */
 
-const BRILLIANT_COLS = 'user_id,key,fen,uci,played_at,created_at'
-const MAX_PUBLISHED = 500
-/** Clave de una jugada: la misma en todos tus dispositivos, sin decir de qué partida es. */
-async function brilliantKey(myId: string, gameId: string, ply: number): Promise<string> {
-  const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${myId}:${gameId}#${ply}`))
+const BRILLIANT_COLS = 'user_id,key,fen,uci,game,ply,played_at,created_at'
+const GAME_COLS = 'user_id,key,source,played_at,speed,white,black,white_rating,black_rating,user_color,result,opening,classes,white_accuracy,black_accuracy'
+const MAX_BRILLIANTS = 500
+/** El servidor guarda las 300 más recientes de cada uno. */
+const MAX_GAMES = 300
+/** Los análisis pesan (~50 KB): se leen y se suben de pocos en pocos. */
+const BATCH = 25
+
+/** Clave de una partida o jugada: la misma en todos tus dispositivos. */
+async function hashKey(text: string): Promise<string> {
+  const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text))
   return [...new Uint8Array(hash).slice(0, 16)].map((b) => b.toString(16).padStart(2, '0')).join('')
 }
+const gameKey = (myId: string, gameId: string) => hashKey(`${myId}:${gameId}`)
 
-/** Sube tus brillantes que falten. Las partidas de práctica (con ayudas del entrenador) no cuentan. */
-export async function publishBrilliants(myId: string): Promise<void> {
-  if (!isSharing() || (await claimDevice(myId)) === 'other') return
+/** Partidas ya subidas desde este dispositivo («id:1» = con análisis). Si se deja de compartir y se vuelve, se empieza de cero. */
+const SENT_KEY = 'jaque:friendsSent'
+interface Sent {
+  who: string
+  ids: string[]
+}
+
+async function publishGames(myId: string, since: string): Promise<void> {
+  const latest = await db.games.orderBy('playedAt').reverse().filter((g) => !g.practice).limit(MAX_GAMES).toArray()
+  if (!latest.length) return
+  const reviewed = new Set((await db.reviews.where('gameId').anyOf(latest.map((g) => g.id)).primaryKeys()) as string[])
+  const who = `${myId}:${since}`
+  const saved = readJson<Sent>(localStorage, SENT_KEY)
+  const sent = new Set(saved?.who === who ? saved.ids : [])
+  const mark = (g: ImportedGame) => `${g.id}:${reviewed.has(g.id) ? 1 : 0}`
+  const pending = latest.filter((g) => !sent.has(mark(g)))
+  const s = await client()
+  for (const withReview of [true, false]) {
+    const group = pending.filter((g) => reviewed.has(g.id) === withReview)
+    for (let i = 0; i < group.length; i += BATCH) {
+      const games = group.slice(i, i + BATCH)
+      const reviews = withReview ? await db.reviews.bulkGet(games.map((g) => g.id)) : []
+      const rows = (await Promise.all(games.map(async (g, k) => toFriendGame(myId, await gameKey(myId, g.id), g, reviews[k])))).filter((r) => !!r)
+      if (rows.length) {
+        // Sin análisis no se pisa la que otro dispositivo ya subió analizada.
+        const { error } = await s.from('friend_games').upsert(rows, { onConflict: 'user_id,key', ignoreDuplicates: !withReview })
+        if (error) fail(error)
+      }
+      games.forEach((g) => sent.add(mark(g)))
+      const current = new Set(latest.flatMap((g) => [`${g.id}:0`, `${g.id}:1`]))
+      localStorage.setItem(SENT_KEY, JSON.stringify({ who, ids: [...sent].filter((id) => current.has(id)) } satisfies Sent))
+    }
+  }
+}
+
+async function publishBrilliants(myId: string): Promise<void> {
   const all = (await loadGameDigest()).report.brilliants
   const games = await db.games.bulkGet([...new Set(all.map((b) => b.gameId))])
   const practice = new Set(games.flatMap((g) => (g?.practice ? [g.id] : [])))
-  const latest = all.filter((b) => !practice.has(b.gameId)).sort((a, b) => b.playedAt - a.playedAt).slice(0, MAX_PUBLISHED)
-  const rows = (
-    await Promise.all(latest.map(async (b) => ({ user_id: myId, key: await brilliantKey(myId, b.gameId, b.ply), fen: b.fenBefore, uci: b.uci, played_at: new Date(b.playedAt).toISOString() })))
+  const latest = all.filter((b) => !practice.has(b.gameId)).sort((a, b) => b.playedAt - a.playedAt).slice(0, MAX_BRILLIANTS)
+  const rows = await Promise.all(
+    latest.map(async (b) => ({
+      user_id: myId,
+      key: await hashKey(`${myId}:${b.gameId}#${b.ply}`),
+      fen: b.fenBefore,
+      uci: b.uci,
+      game: await gameKey(myId, b.gameId),
+      ply: b.ply,
+      played_at: new Date(b.playedAt).toISOString(),
+    })),
   )
   if (!rows.length) return
   const s = await client()
   const { error } = await s.from('friend_brilliants').upsert(rows, { onConflict: 'user_id,key', ignoreDuplicates: true })
   if (error) fail(error)
+}
+
+let publishing: Promise<void> | null = null
+
+/** Sube tus partidas y brillantes que falten, si los compartes. Las de práctica (con ayudas del entrenador) no cuentan. */
+export function publishMine(myId: string): Promise<void> {
+  publishing ??= (async () => {
+    const since = sharingSince()
+    if (!since || (await claimDevice(myId)) === 'other') return
+    // Primero las partidas: al tocar un brillante se abre la suya.
+    await publishGames(myId, since)
+    await publishBrilliants(myId)
+  })().finally(() => (publishing = null))
+  return publishing
+}
+
+/** Partidas de un amigo (o tuyas), las más recientes primero. */
+export async function loadFriendGames(userId: string, from: number, count: number): Promise<FriendGame[]> {
+  const s = await client()
+  const { data, error } = await s.from('friend_games').select(GAME_COLS).eq('user_id', userId).order('played_at', { ascending: false }).order('key').range(from, from + count - 1)
+  if (error) fail(error)
+  return ((data ?? []) as FriendGameRow[]).map(fromFriendGame)
+}
+
+/** Una partida con sus jugadas; null si ya no está. */
+export async function loadFriendGame(userId: string, key: string): Promise<FriendGame | null> {
+  const s = await client()
+  const { data, error } = await s.from('friend_games').select(`${GAME_COLS},moves`).eq('user_id', userId).eq('key', key).limit(1)
+  if (error) fail(error)
+  const row = (data as FriendGameRow[] | null)?.[0]
+  return row ? fromFriendGame(row) : null
 }
 
 /** El tablón: últimos brillantes tuyos y de tus amigos (o solo los de `userId`). */
@@ -62,10 +144,10 @@ async function checkNews(myId: string): Promise<FriendNews | null> {
 const NEWS_MS = 60_000
 
 /**
- * Con sesión y tarjeta: publica tus brillantes al terminar de analizar y mira cada minuto (con la app a la vista) si
+ * Con sesión y tarjeta: publica lo tuyo al importar o analizar partidas (`events`) y mira cada minuto (con la app a la vista) si
  * tus amigos han hecho alguno. Devuelve la función para parar.
  */
-export function watchFriends(myId: string, analyzedEvent: string, onNews: (n: FriendNews) => void): () => void {
+export function watchFriends(myId: string, events: string[], onNews: (n: FriendNews) => void): () => void {
   let stopped = false
   let ready = false
   let busy = false
@@ -77,7 +159,7 @@ export function watchFriends(myId: string, analyzedEvent: string, onNews: (n: Fr
       if (!ready) {
         const { mine } = await loadCards(myId)
         ready = true
-        if (mine) await publishBrilliants(myId)
+        if (mine) await publishMine(myId)
       }
       if (localStorage.getItem(FRIENDS_ON_KEY) === myId) {
         const n = await checkNews(myId)
@@ -93,19 +175,19 @@ export function watchFriends(myId: string, analyzedEvent: string, onNews: (n: Fr
   // Las partidas que acaban seguidas se suben juntas.
   const publish = () => {
     window.clearTimeout(timer)
-    timer = window.setTimeout(() => void refreshCard(myId).then(() => publishBrilliants(myId)).catch(() => {}), 4000)
+    timer = window.setTimeout(() => void refreshCard(myId).then(() => publishMine(myId)).catch(() => {}), 4000)
   }
-  const onAnalyzed = () => isSharing() && publish()
+  const onGames = () => sharingSince() && publish()
   const first = window.setTimeout(wake, 3000)
   const every = window.setInterval(wake, NEWS_MS)
   document.addEventListener('visibilitychange', wake)
-  window.addEventListener(analyzedEvent, onAnalyzed)
+  for (const e of events) window.addEventListener(e, onGames)
   return () => {
     stopped = true
     window.clearTimeout(first)
     window.clearTimeout(timer)
     window.clearInterval(every)
     document.removeEventListener('visibilitychange', wake)
-    window.removeEventListener(analyzedEvent, onAnalyzed)
+    for (const e of events) window.removeEventListener(e, onGames)
   }
 }

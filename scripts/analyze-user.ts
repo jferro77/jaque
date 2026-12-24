@@ -11,7 +11,7 @@ import type { ImportedGame } from '../src/lib/types.ts'
 import { buildReport, mistakePuzzles, SKILL_NAMES, type SkillId } from '../src/lib/insights.ts'
 import { courseOrder, dailyPlan, DEFAULT_PLAN_SETTINGS, type CurriculumItem } from '../src/lib/plan.ts'
 import { levelForRating } from '../src/lib/levels.ts'
-import { bookPositions, CLASS_INFO, CLASS_ORDER, type EngineLine, type PositionEval } from '../src/lib/review.ts'
+import { bookPositions, CLASS_INFO, CLASS_ORDER, explain, type EngineLine, type PositionEval } from '../src/lib/review.ts'
 import { parseInfo } from '../src/lib/uci.ts'
 
 const [user, nArg, dArg] = process.argv.slice(2)
@@ -98,7 +98,7 @@ for (const g of games) {
     `${g.speed.padEnd(9)} ${g.userColor === 'white' ? 'B' : 'N'} ${g.result.padEnd(7)} precisión ${s.accuracy.toFixed(1)} rend. ${s.performance}  ${((Date.now() - t0) / 1000).toFixed(0)} s  [${counts}]`,
   )
   const bad = review.moves.find((m) => m.color === (g.userColor === 'white' ? 'w' : 'b') && (m.cls === 'blunder' || m.cls === 'miss'))
-  if (bad) console.log(`   ${Math.floor(bad.ply / 2) + 1}${bad.color === 'w' ? '.' : '…'}${bad.san}: ${bad.explanation}`)
+  if (bad) console.log(`   ${Math.floor(bad.ply / 2) + 1}${bad.color === 'w' ? '.' : '…'}${bad.san}: ${explain(bad, undefined, true, review.moves[bad.ply - 1])}`)
 }
 engine.terminate()
 

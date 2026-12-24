@@ -2,6 +2,7 @@ import { Chess, type Move, type PieceSymbol, type Square } from 'chess.js'
 import { playUci, uciLineToSan } from './chess.ts'
 import { decimal } from './format.ts'
 import { localSan } from './openings.ts'
+import { evenTrade, lineBalance, materialCost, moveIdea, type Idea } from './moveWhy.ts'
 import { t } from '../i18n/index.ts'
 
 /**
@@ -191,7 +192,7 @@ export function classByLoss(loss: number): MoveClass {
 
 // ---------- Material y motivos ----------
 
-const VALUE: Record<PieceSymbol, number> = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 }
+export const VALUE: Record<PieceSymbol, number> = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 }
 export const PIECE_NAME: Record<PieceSymbol, string> = { p: t('peón'), n: t('caballo'), b: t('alfil'), r: t('torre'), q: t('dama'), k: t('rey') }
 /** La pieza con su artículo: «el caballo», «la torre». */
 export const THE_PIECE: Record<PieceSymbol, string> = { p: t('el peón'), n: t('el caballo'), b: t('el alfil'), r: t('la torre'), q: t('la dama'), k: t('el rey') }
@@ -241,22 +242,23 @@ export function hangingValue(chess: Chess, color: 'w' | 'b'): { value: number; s
   return best
 }
 
-/** Piezas valiosas (≥ 3 o el rey) de `victim` atacadas por la pieza en `sq`. */
-function forkTargets(chess: Chess, sq: Square): number {
+/** Piezas valiosas (≥ 3 o el rey) del otro bando atacadas por la pieza en `sq`, de más a menos valor (el rey, primero). */
+export function attackTargets(chess: Chess, sq: Square): { sq: Square; type: PieceSymbol }[] {
   const piece = chess.get(sq)
-  if (!piece) return 0
+  if (!piece) return []
   const victim = piece.color === 'w' ? 'b' : 'w'
-  let n = 0
+  const out: { sq: Square; type: PieceSymbol }[] = []
   for (const row of chess.board()) {
     for (const p of row) {
       if (!p || p.color !== victim) continue
       if (p.type !== 'k' && VALUE[p.type] < 3) continue
       if (p.type !== 'k' && VALUE[p.type] <= VALUE[piece.type] && chess.attackers(p.square, victim).length) continue
-      if (chess.attackers(p.square, piece.color).includes(sq)) n++
+      if (chess.attackers(p.square, piece.color).includes(sq)) out.push({ sq: p.square, type: p.type })
     }
   }
-  return n
+  return out.sort((a, b) => pieceValue(b.type) - pieceValue(a.type))
 }
+const forkTargets = (chess: Chess, sq: Square): number => attackTargets(chess, sq).length
 
 // ---------- Intercambio estático legal (SEE) ----------
 
@@ -285,7 +287,7 @@ export function seeGain(chess: Chess, sq: Square): number {
 }
 
 /** La misma posición con el turno cambiado (jugada nula); null si no es válida (p. ej. el que mueve da jaque). */
-function nullMove(fen: string): Chess | null {
+export function nullMove(fen: string): Chess | null {
   const f = fen.split(' ')
   f[1] = f[1] === 'w' ? 'b' : 'w'
   f[3] = '-'
@@ -298,7 +300,7 @@ function nullMove(fen: string): Chess | null {
 }
 
 /** Piezas de `color` (sin el rey) que el rival puede ganar si le toca: casilla, pieza y ganancia SEE. */
-function enPrise(chess: Chess, color: 'w' | 'b'): { sq: Square; type: PieceSymbol; gain: number }[] {
+export function enPrise(chess: Chess, color: 'w' | 'b'): { sq: Square; type: PieceSymbol; gain: number }[] {
   const enemy = color === 'w' ? 'b' : 'w'
   const pos = chess.turn() === enemy ? chess : nullMove(chess.fen())
   if (!pos) return []
@@ -313,7 +315,7 @@ function enPrise(chess: Chess, color: 'w' | 'b'): { sq: Square; type: PieceSymbo
 }
 
 /** ¿Tiene el bando al que le toca un mate en 1? */
-function hasMateIn1(chess: Chess): boolean {
+export function hasMateIn1(chess: Chess): boolean {
   for (const m of chess.moves({ verbose: true })) {
     chess.move(m)
     const mate = chess.isCheckmate()
@@ -497,7 +499,6 @@ export interface ReviewInput {
   clocks?: number[]
   /** Tiempo inicial (s) para detectar apuros de reloj. */
   initialTime?: number
-  openingName?: string
   whiteRating?: number
   blackRating?: number
   result?: string
@@ -533,7 +534,6 @@ export interface MoveReview {
   /** Motivos de lo que se permitió (error) y de lo que se dejó escapar. */
   allowed: string[]
   missed: string[]
-  explanation: string
 }
 
 export interface PlayerSummary {
@@ -571,14 +571,6 @@ const neg = (s: Score): Score => ({
   mate: s.mate !== undefined ? -s.mate : undefined,
 })
 
-function sanLine(fen: string, pv: string[], n = 4): string {
-  try {
-    return uciLineToSan(fen, pv.slice(0, n)).map(localSan).join(' ')
-  } catch {
-    return ''
-  }
-}
-
 /** Línea del motor con números de jugada: «12… Cc6 13. h5 gxh5». */
 export function numberedLine(fen: string, pv: string[], n = 4): string {
   try {
@@ -611,56 +603,66 @@ export function evalFor(s: Score, userColor: 'white' | 'black'): { text: string;
   return { text: `${v > 0 ? t('Tú') : t('Rival')} +${decimal(Math.abs(v))}`, side: v > 0 ? 'you' : 'rival' }
 }
 
-/** Quién está mejor tras la jugada, en palabras. `score` desde las blancas. */
-function standing(score: Score, moverIsWhite: boolean, mine: boolean): string {
-  const cp = (score.cp ?? 0) * (moverIsWhite ? 1 : -1)
-  const abs = Math.abs(cp)
-  if (abs < 60) return t('La posición queda igualada')
-  const size = abs < 150 ? t('una ligera ventaja') : abs < 400 ? t('clara ventaja') : t('una ventaja decisiva')
-  // «cp» es desde quien mueve; «mine» dice si quien mueve es el usuario.
-  const yours = cp > 0 === mine
-  return yours ? t('Te quedas con {size}', { size }) : t('El rival se queda con {size}', { size })
+/** Situación en palabras según los centipeones de quien mueve. */
+function situation(cp: number): string {
+  if (cp >= 500) return t('posición ganada')
+  if (cp >= 150) return t('clara ventaja')
+  if (cp >= 60) return t('ligera ventaja')
+  if (cp > -60) return t('igualdad')
+  if (cp > -150) return t('ligera desventaja')
+  if (cp > -500) return t('clara desventaja')
+  return t('posición perdida')
 }
 
-/** Piezas que el que mueve pierde (neto) si el rival sigue la línea: «el caballo», «dos peones»… o nada. */
-export function materialLoss(fenBefore: string, after: Chess, replyPv: string[]): string | null {
-  const before = new Chess(fenBefore)
-  const me = before.turn()
-  const them = me === 'w' ? 'b' : 'w'
-  const balance = (c: Chess) => material(c, me) - material(c, them)
-  const count = (c: Chess) => {
-    const out: Partial<Record<PieceSymbol, number>> = {}
-    for (const row of c.board()) for (const p of row) if (p && p.color === me) out[p.type] = (out[p.type] ?? 0) + 1
-    return out
+/** Cómo cambia la posición con la jugada, en palabras. Evaluaciones desde las blancas; `before` puede no conocerse. */
+function change(m: MoveReview, before: Score | undefined, mine: boolean, even: boolean): string {
+  const sign = m.color === 'w' ? 1 : -1
+  const cp = (s: Score) => (s.mate !== undefined ? 10000 * Math.sign(s.mate) : (s.cp ?? 0)) * sign
+  const b = cp(m.evalAfter)
+  const to = situation(b)
+  if (!before) return mine ? t('Te quedas en {to}.', { to }) : t('El rival se queda en {to}.', { to })
+  const a = cp(before)
+  const from = situation(a)
+  if (from !== to) {
+    if (even) return mine ? t('No pierdes material, pero pasas de {from} a {to}.', { from, to }) : t('El rival no pierde material, pero pasa de {from} a {to}.', { from, to })
+    return mine ? t('Pasas de {from} a {to}.', { from, to }) : t('El rival pasa de {from} a {to}.', { from, to })
   }
-  const line = new Chess(after.fen())
-  // Se mira tras respuestas completas (rival + tú) para no contar un cambio a medias.
-  for (let i = 0; i < 4 && i < replyPv.length; i++) if (!playUci(line, replyPv[i])) break
-  const lost = balance(before) - balance(line)
-  if (lost < 1) return null
-  const had = count(before)
-  const has = count(line)
-  const gone = (['q', 'r', 'b', 'n', 'p'] as PieceSymbol[]).filter((t) => (had[t] ?? 0) > (has[t] ?? 0))
-  const main = gone[0]
-  if (!main) return t('material')
-  if (main === 'p') return lost >= 2 ? t('dos peones') : t('un peón')
-  if (VALUE[main] - lost >= 2) return t('material')
-  return THE_PIECE[main]
+  const n = (x: number) => decimal(Math.abs(x) / 100)
+  if (Math.abs(a) >= 10000 || Math.abs(b) >= 10000 || a <= b || Math.sign(a) !== Math.sign(b)) return mine ? t('Sigues en {to}, pero algo peor.', { to }) : t('El rival sigue en {to}, pero algo peor.', { to })
+  if (a > 0) return mine ? t('Tu ventaja baja de {a} a {b}.', { a: n(a), b: n(b) }) : t('La ventaja del rival baja de {a} a {b}.', { a: n(a), b: n(b) })
+  return mine ? t('Tu desventaja crece de {a} a {b}.', { a: n(a), b: n(b) }) : t('La desventaja del rival crece de {a} a {b}.', { a: n(a), b: n(b) })
+}
+
+/** Lo que aporta la jugada anterior de la partida: la evaluación de partida y dónde se acaba de capturar. */
+export type PrevMove = Pick<MoveReview, 'san' | 'uci' | 'evalAfter'>
+
+/** Ideas de la respuesta que explican por qué una jugada es mala (desarrollar o enrocar no lo explican). */
+const THREATS: Idea['kind'][] = ['threatMate', 'fork', 'attack']
+
+/** «Mejor era 12. Cd5: ataca la dama de c7.» (con la línea si hace falta para verlo). */
+function betterMove(m: MoveReview, mine: boolean, prev?: PrevMove): string {
+  if (!m.bestPv.length || m.bestUci === m.uci) return ''
+  if (m.missed.includes('mate')) {
+    const line = numberedLine(m.fenBefore, m.bestPv, 5)
+    return mine ? t('Tenías mate: {line}.', { line }) : t('El rival tenía mate: {line}.', { line })
+  }
+  const lastTake = prev?.san.includes('x') ? (prev.uci.slice(2, 4) as Square) : undefined
+  let idea = moveIdea(m.fenBefore, m.bestPv, lastTake)
+  // Si la jugada hecha ya conseguía lo mismo (p. ej. también salvaba la dama), eso no explica por qué la otra es mejor.
+  if (idea && moveIdea(m.fenBefore, [m.uci, ...m.replyPv], lastTake)?.text === idea.text) idea = null
+  const line = numberedLine(m.fenBefore, m.bestPv, idea ? idea.plies : 3)
+  if (!line) return ''
+  return idea ? t('Mejor era {line}: {idea}.', { line, idea: idea.text }) : t('Mejor era {line}.', { line })
 }
 
 /**
  * Explicación en lenguaje natural de una jugada ya clasificada. No repite la clase ni la jugada (ya van en
- * la cabecera de la ficha). `mine` indica si la jugada es del usuario o de su rival.
+ * la cabecera de la ficha). `mine` indica si la jugada es del usuario o de su rival; `prev`, la jugada anterior.
+ * Se calcula al mostrarla (no al analizar): así vale para revisiones ya guardadas y no frena el análisis.
+ * En los fallos dice, por este orden: el mate o el material que cuesta y cómo se pierde; si solo era un cambio
+ * igualado, lo aclara y busca la amenaza que deja; y qué era mejor y para qué.
  */
-export function explain(m: MoveReview, opening?: string, mine = true): string {
-  const best = m.bestUci ? sanLine(m.fenBefore, [m.bestUci], 1) : ''
-  const bestLine = numberedLine(m.fenBefore, m.bestPv)
-  const after = new Chess(m.fenBefore)
-  playUci(after, m.uci)
-  const afterFen = after.fen()
-  const reply = numberedLine(afterFen, m.replyPv, 3)
-  const replyMove = numberedLine(afterFen, m.replyPv, 1)
-  const parts: string[] = []
+export function explain(m: MoveReview, opening?: string, mine = true, prev?: PrevMove): string {
   switch (m.cls) {
     case 'book':
       return opening ? t('Sigue la teoría: {opening}.', { opening }) : t('Sigue la teoría de aperturas.')
@@ -679,45 +681,36 @@ export function explain(m: MoveReview, opening?: string, mine = true): string {
         ? t('Jugada con trampa: le pones un problema al rival, que solo tiene una respuesta buena.')
         : t('Jugada con trampa: el rival te pone un problema y solo tienes una respuesta buena.')
     case 'excellent':
-      return best ? t('Casi perfecta. Un pelín mejor era {move}.', { move: best }) : t('Casi perfecta.')
+      return [t('Casi perfecta.'), betterMove(m, mine, prev)].filter(Boolean).join(' ')
     case 'good':
-      return best ? t('Razonable, aunque {move} era algo mejor.', { move: best }) : t('Razonable.')
+      return [t('Razonable.'), betterMove(m, mine, prev)].filter(Boolean).join(' ')
   }
+  const after = new Chess(m.fenBefore)
+  playUci(after, m.uci)
+  const afterFen = after.fen()
+  const parts: string[] = []
   if (m.cls === 'miss') parts.push(mine ? t('El rival acababa de fallar y no lo aprovechas.') : t('Acababas de fallar y el rival no lo aprovecha.'))
-  // Lo que se permite, desde el punto de vista del que mueve.
-  const allowed = new Set(m.allowed)
-  const sq = m.replyPv[0]?.slice(2, 4) as Square | undefined
-  const target = sq ? after.get(sq) : undefined
-  if (allowed.has('mate')) {
-    const n = m.evalAfter.mate !== undefined ? Math.abs(m.evalAfter.mate) : undefined
-    const mate = n ? (mine ? t('El rival tiene mate en {n}', { n }) : t('Tú tienes mate en {n}', { n })) : mine ? t('El rival tiene mate') : t('Tú tienes mate')
-    parts.push(`${mate}${reply ? `: ${reply}` : ''}.`)
-  } else if (allowed.has('hangingPiece') && target) {
-    const fem = target.type === 'r' || target.type === 'q'
-    const p = { piece: PIECE_NAME[target.type], sq: sq!, move: replyMove }
-    parts.push(
-      mine
-        ? fem ? t('Tu {piece} de {sq} queda sin defensa: {move} la captura.', p) : t('Tu {piece} de {sq} queda sin defensa: {move} lo captura.', p)
-        : fem ? t('Su {piece} de {sq} queda sin defensa: {move} la captura.', p) : t('Su {piece} de {sq} queda sin defensa: {move} lo captura.', p),
-    )
-  } else if (allowed.has('fork')) {
-    parts.push(mine ? t('El rival puede atacar dos piezas a la vez con {move}.', { move: replyMove }) : t('Tú puedes atacar dos piezas a la vez con {move}.', { move: replyMove }))
-  } else {
-    const lost = materialLoss(m.fenBefore, after, m.replyPv)
-    if (lost) parts.push(mine ? t('Pierdes {what}: {line}.', { what: lost, line: reply }) : t('El rival pierde {what}: {line}.', { what: lost, line: reply }))
-    else if (m.cls !== 'miss')
-      parts.push(`${standing(m.evalAfter, m.color === 'w', mine)}${reply ? `: ${reply}` : ''}.`)
+  const mate = m.evalAfter.mate !== undefined ? m.evalAfter.mate * (m.color === 'w' ? 1 : -1) : 0
+  const cost = mate < 0 ? null : materialCost(m.fenBefore, m.uci, m.replyPv, m.bestPv, mine)
+  if (mate < 0) {
+    const n = -mate
+    const text = mine ? t('El rival tiene mate en {n}', { n }) : t('Tú tienes mate en {n}', { n })
+    const line = numberedLine(afterFen, m.replyPv, Math.min(5, n * 2 - 1))
+    parts.push(`${text}${line ? `: ${line}` : ''}.`)
+  } else if (cost) parts.push(cost.text)
+  else {
+    const trade = evenTrade(m.fenBefore, m.uci, m.replyPv)
+    if (trade) parts.push(t('Cambiar {a} por {b} no pierde material.', { a: PIECE_NAME[trade.gave], b: PIECE_NAME[trade.took] }))
+    // Si el rival tenía la misma respuesta tras la mejor jugada, esa amenaza no es lo que la distingue.
+    const threat = m.replyPv[0] !== m.bestPv[1] ? moveIdea(afterFen, m.replyPv) : null
+    const net = lineBalance(m.fenBefore, [m.uci, ...m.replyPv])?.net
+    if (threat && THREATS.includes(threat.kind)) {
+      const move = numberedLine(afterFen, m.replyPv, 1)
+      parts.push(mine ? t('El problema es {move}: {idea}.', { move, idea: threat.text }) : t('Ahora tienes {move}: {idea}.', { move, idea: threat.text }))
+    } else if (m.cls !== 'miss') parts.push(change(m, prev?.evalAfter, mine, !trade && net !== undefined && net >= 0))
   }
-  // Lo que se dejó escapar.
-  if (best) {
-    const missed = new Set(m.missed)
-    const line = { line: bestLine }
-    if (missed.has('mate')) parts.push(mine ? t('Tenías mate: {line}.', line) : t('El rival tenía mate: {line}.', line))
-    else if (missed.has('fork')) parts.push(mine ? t('Tenías un ataque doble: {line}.', line) : t('El rival tenía un ataque doble: {line}.', line))
-    else if (missed.has('hangingPiece')) parts.push(mine ? t('Tenías una pieza gratis: {line}.', line) : t('El rival tenía una pieza gratis: {line}.', line))
-    else if (missed.has('material')) parts.push(mine ? t('Tenías ganancia de material: {line}.', line) : t('El rival tenía ganancia de material: {line}.', line))
-    else parts.push(t('Mejor era {line}.', { line: bestLine || best }))
-  }
+  const better = betterMove(m, mine, prev)
+  if (better) parts.push(better)
   return parts.join(' ')
 }
 
@@ -820,6 +813,12 @@ function stdev(xs: number[]): number {
   return Math.sqrt(xs.reduce((a, x) => a + (x - m) ** 2, 0) / xs.length)
 }
 
+/** Quita de los motivos los de ganar material (y deja «posicional» si no queda ninguno). */
+function dropMaterial(themes: string[]): void {
+  const rest = themes.filter((x) => x !== 'hangingPiece' && x !== 'material')
+  themes.splice(0, themes.length, ...(rest.length ? rest : ['positional']))
+}
+
 /** Construye la revisión completa de una partida a partir de las evaluaciones. */
 export function buildReview(input: ReviewInput, depth = 0, now = Date.now()): GameReview {
   const chess = new Chess(input.startFen ?? START)
@@ -910,7 +909,10 @@ export function buildReview(input: ReviewInput, depth = 0, now = Date.now()): Ga
     }
     if (cls === 'mistake' || cls === 'blunder' || cls === 'miss') {
       allowed.push(...lineMotifs(chess.fen(), evAfter?.lines[0]?.pv ?? [], evAfter?.lines[0]).themes)
+      // Un cambio igualado no es «pieza colgada» ni «material»: solo cuentan si la jugada cuesta material de verdad.
+      if (!materialCost(fenBefore, uci, evAfter?.lines[0]?.pv ?? [], lines[0]?.pv)) dropMaterial(allowed)
       if (lines[0]) missed.push(...lineMotifs(fenBefore, lines[0].pv, lines[0]).themes)
+      if (prev?.san.includes('x') && lines[0]?.pv[0]?.slice(2, 4) === prev.uci.slice(2, 4)) dropMaterial(missed)
     }
 
     // Especiales positivos (§7.2, §7.3). «Ya ganado»: la 2.ª línea da ≥ +7 o mate.
@@ -985,9 +987,7 @@ export function buildReview(input: ReviewInput, depth = 0, now = Date.now()): Ga
       timeTrouble: clock !== undefined ? clock < limit : undefined,
       allowed,
       missed,
-      explanation: '',
     }
-    mr.explanation = explain(mr, input.openingName)
     out.push(mr)
   }
 

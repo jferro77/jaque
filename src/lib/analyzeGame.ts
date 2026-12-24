@@ -149,7 +149,6 @@ export async function analyzeGame(game: ImportedGame, analyse: Analyser, opts: A
         bookPlies,
         clocks: game.clocks,
         initialTime: game.initialTime,
-        openingName: game.opening,
         whiteRating: game.whiteRating,
         blackRating: game.blackRating,
         result: game.result,

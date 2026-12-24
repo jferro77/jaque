@@ -22,6 +22,7 @@
     "data:curriculum": "node scripts/build-curriculum.ts",
     "analyze:user": "node scripts/analyze-user.ts",
     "eval:review": "node scripts/eval-review.ts",
+    "check:why": "node scripts/check-why.ts",
     "e2e": "playwright test"
   },
   "dependencies": {

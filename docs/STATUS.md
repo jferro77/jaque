@@ -2525,3 +2525,23 @@ El usuario quiere que la revisión salga «igualita que Chess.com». Con la cach
   paso nuevo en `CHAPTERS`** (`steps.ts`) y su `data-tour`. Las pestañas de `IconTabs` ya llevan `data-tour="tab-<id>"`.
 - Pruebas: `e2e/{friends,tournament,tour}.spec.ts`. Publicado en la web e instalado en el móvil (2026-12-23).
   Falta probar la invitación con dos cuentas reales.
+
+## Análisis de partidas — plan 2 (2026-12-24)
+- Plan nuevo de 10 fases en `docs/plan-analisis-2.md` (la 0 está hecha, abajo). **Siguiente: Fase 1**,
+  criterios definitivos en `docs/criterios-analisis.md`.
+- Medido hoy a prof. 16: 62,4 % exacto, 90 % con la clase vecina y 135 discrepancias graves; 58 de los 75 fallos que
+  Jaque no ve están en posiciones ya decididas.
+
+### Fase 0 — Explicación de los fallos ✅ (2026-12-24)
+- Queja del usuario: un cambio de alfil por caballo salía como «tu alfil queda sin defensa y lo capturan». Causa: se miraba
+  la captura del rival sin descontar lo que acababas de comer.
+- `src/lib/moveWhy.ts` (con tests): saldo de material de la línea entera (`lineBalance`), cómo se pierde (`materialCost`),
+  cambio igualado (`evenTrade`) y para qué sirve una jugada (`moveIdea`). Lo usan `explain` (revisión) y `whyWrong`
+  (puzzles y lecciones). Textos en inglés en `src/i18n/en/moveWhy.ts`.
+- En los 748 fallos del banco (`npm run check:why`): los que decían perder material sin perderlo pasan de 20 a 0, y los que
+  no daban ni causa ni idea de la mejor, de 513 a 273 (69 % → 36 %; casi todos, jugadas de estrategia → Fase 7).
+- `explain` se calcula al mostrar la jugada, no al analizar (`MoveReview` ya no guarda `explanation`): vale para partidas ya
+  analizadas y no frena el análisis. Recibe la jugada anterior para decir de qué evaluación vienes.
+- Las clases no cambian, así que `REVIEW_VERSION` sigue en 4. Los temas guardados (botón «Puzzles: pieza colgada» y «Tus
+  puntos débiles») de partidas viejas no se corrigen hasta volver a analizarlas.
+- Comprobado en el navegador a 375 px con una partida real. **Sin publicar** en la web ni instalar en el móvil.

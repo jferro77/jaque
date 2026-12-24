@@ -6,7 +6,7 @@ import type { ImportedGame } from './types'
 const game: ImportedGame = { id: 'g', source: 'lichess', playedAt: 0, speed: 'blitz', white: 'yo', black: 'rival', userColor: 'white', result: '1-0', moves: [] }
 
 function mv(ply: number, cls: MoveClass, wpBefore: number, wpAfter: number, wpWhite: number, phase: Phase = 'middlegame', accuracy = 90, gap?: number): MoveReview {
-  return { ply, san: ply % 2 ? 'Nf6' : 'Nf3', uci: '', color: ply % 2 ? 'b' : 'w', fenBefore: '', cls, wpBefore, wpAfter, wpWhite, evalAfter: {}, accuracy, bestUci: null, bestPv: [], replyPv: [], phase, allowed: [], missed: [], explanation: '', gap } as MoveReview
+  return { ply, san: ply % 2 ? 'Nf6' : 'Nf3', uci: '', color: ply % 2 ? 'b' : 'w', fenBefore: '', cls, wpBefore, wpAfter, wpWhite, evalAfter: {}, accuracy, bestUci: null, bestPv: [], replyPv: [], phase, allowed: [], missed: [], gap } as MoveReview
 }
 
 function review(moves: MoveReview[], acc = 85): GameReview {

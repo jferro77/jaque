@@ -506,7 +506,7 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
                   </div>
                   <div className="mt-2.5">
                     <CoachBubble mood={coachMood(m.cls, mine)} shout={coachShout(m.cls, mine)} color={CLASS_INFO[m.cls].ink}>
-                      {explain(m, game.opening, mine)}
+                      {explain(m, game.opening, mine, review?.moves[ply - 1])}
                     </CoachBubble>
                   </div>
                   <p className="mt-1.5 text-xs text-gray-400">

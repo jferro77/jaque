@@ -11,12 +11,12 @@ describe('explainWrong (A-03)', () => {
 
   it('sin motor ve la pieza que se queda sin defensa', () => {
     const r = explainWrong({ fen: '4k3/8/8/3q4/8/8/8/4K2R w - - 0 1', wrong: 'h1h5' })
-    expect(r.refutation).toBe('Tras Th5, tu torre de h5 se queda sin defensa.')
+    expect(r.refutation).toBe('Tras Th5, el rival puede ganar la torre de h5.')
   })
 
   it('con la línea del motor nombra la captura', () => {
     const r = explainWrong({ fen: '4k3/8/8/3q4/8/8/8/4K2R w - - 0 1', wrong: 'h1h5', reply: { cp: 900, pv: ['d5h5'] } })
-    expect(r.refutation).toBe('Tras Th5, tu torre de h5 se queda sin defensa: 1… Dxh5 la captura.')
+    expect(r.refutation).toBe('Tu torre en h5 se puede comer gratis: 1… Dxh5.')
   })
 
   it('con el motor, el mate del rival', () => {

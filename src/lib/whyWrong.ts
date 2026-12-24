@@ -1,7 +1,8 @@
 import { Chess } from 'chess.js'
 import { playUci, uciLineToSan } from './chess.ts'
 import { localSan } from './openings.ts'
-import { hangingValue, lineMotifs, materialLoss, numberedLine, PIECE_NAME, THE_PIECE, type EngineLine } from './review.ts'
+import { evenTrade, materialCost, moveIdea } from './moveWhy.ts'
+import { enPrise, lineMotifs, numberedLine, PIECE_NAME, THE_PIECE, VALUE, type EngineLine } from './review.ts'
 import { t } from '../i18n/index.ts'
 
 /**
@@ -58,18 +59,15 @@ export function explainWrong({ fen, wrong, reply, correct }: WrongInput): WrongE
         motifs.mateIn > 1
           ? t('Tras {move}, el rival da mate en {n}: {line}.', { move: yourMove, n: motifs.mateIn, line })
           : t('Tras {move}, el rival da mate: {line}.', { move: yourMove, line })
-    } else if (motifs.themes.includes('hangingPiece') && motifs.first?.captured) {
-      const p = motifs.first.captured
-      const params = { move: yourMove, piece: PIECE_NAME[p], sq: motifs.first.to, reply: first }
-      refutation =
-        p === 'q' || p === 'r'
-          ? t('Tras {move}, tu {piece} de {sq} se queda sin defensa: {reply} la captura.', params)
-          : t('Tras {move}, tu {piece} de {sq} se queda sin defensa: {reply} lo captura.', params)
-    } else if (motifs.themes.includes('fork')) {
-      refutation = t('Tras {move}, el rival juega {reply} y ataca dos piezas a la vez.', { move: yourMove, reply: first })
     } else {
-      const lost = materialLoss(fen, after, reply.pv)
-      if (lost) refutation = t('Tras {move} pierdes {what}: {line}.', { move: yourMove, what: lost, line: numberedLine(afterFen, reply.pv, 3) })
+      // Cuenta el intercambio entero: un cambio de piezas iguales no es una pieza perdida.
+      const cost = materialCost(fen, wrong, reply.pv, correct)
+      const trade = evenTrade(fen, wrong, reply.pv)
+      const threat = moveIdea(afterFen, reply.pv)
+      if (cost) refutation = cost.text
+      else if (threat?.kind === 'fork' || threat?.kind === 'attack' || threat?.kind === 'threatMate')
+        refutation = t('Tras {move}, el rival juega {reply}: {idea}.', { move: yourMove, reply: first, idea: threat.text })
+      else if (trade) refutation = t('{move} solo cambia {a} por {b}: no pierde material, pero había algo mejor.', { move: yourMove, a: PIECE_NAME[trade.gave], b: PIECE_NAME[trade.took] })
       else if (reply.mate === undefined && (reply.cp ?? 0) >= 150)
         refutation = t('Tras {move}, el rival queda mejor: {line}.', { move: yourMove, line: numberedLine(afterFen, reply.pv, 3) })
     }
@@ -78,10 +76,10 @@ export function explainWrong({ fen, wrong, reply, correct }: WrongInput): WrongE
     const mate = mateInOne(after)
     if (mate) refutation = t('Tras {move}, el rival da mate: {line}.', { move: yourMove, line: numberedLine(afterFen, [mate], 1) })
     else {
-      const h = hangingValue(after, mine)
-      const piece = h.square ? after.get(h.square) : undefined
-      if (h.value >= 2 && piece && piece.type !== 'p')
-        refutation = t('Tras {move}, tu {piece} de {sq} se queda sin defensa.', { move: yourMove, piece: PIECE_NAME[piece.type], sq: h.square! })
+      // Lo que el rival puede ganar, descontando lo que acabas de comer.
+      const h = enPrise(after, mine).sort((a, b) => b.gain - a.gain)[0]
+      if (h && h.type !== 'p' && h.gain - (played.captured ? VALUE[played.captured] : 0) >= 2)
+        refutation = t('Tras {move}, el rival puede ganar {piece} de {sq}.', { move: yourMove, piece: THE_PIECE[h.type], sq: h.sq })
     }
   }
   if (!refutation && correct?.length) refutation = t('{move} no pierde nada, pero deja escapar lo que había en la posición.', { move: yourMove })

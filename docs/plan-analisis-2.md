@@ -1,0 +1,238 @@
+# Plan 2: mejorar a fondo el análisis de partidas
+
+Escrito el 2026-12-24. Continúa `docs/plan-analisis.md` (terminado) y usa `docs/investigacion-analisis.md`.
+Una fase por sesión. Al acabar cada una: tests, `npm run eval:review`, `docs/STATUS.md` y commit.
+
+**Objetivo:** que cada jugada reciba la clase que le daría Chess.com siempre que se pueda, que no haya etiquetas
+absurdas y que la app explique **por qué esa clase y no la de al lado**.
+
+**Qué significa «perfecto» aquí.** Un 100 % de coincidencia no es posible: Chess.com no publica su curva por rating, ni
+los umbrales de Brillante, Gran jugada, Complicado y Oportunidad perdida. Tampoco usamos su mismo motor. Lo que sí se
+puede exigir: cero fallos absurdos conocidos, reglas escritas y probadas, y el mismo resultado siempre.
+
+## 1. Punto de partida (medido el 2026-12-24)
+
+`npm run eval:review`, prof. 16, MultiPV 3: 49 partidas y 3.655 jugadas con la clase de Chess.com.
+
+| Medida | Hoy |
+|---|---|
+| Misma clase exacta | 62,4 % (2.281) |
+| Misma clase o la vecina | 90 % |
+| Discrepancias graves (uno dice Error/Grave/Oportunidad perdida y el otro Buena o mejor) | 135 (3,7 %) |
+| Precisión de partida | se desvía 7,6 puntos de media |
+
+| Clase | Chess.com la pone | Jaque la encuentra | Cuando Jaque la pone, acierta |
+|---|---|---|---|
+| Brillante | 9 | 56 % | 71 % |
+| Gran jugada | 109 | 66 % | 64 % |
+| Mejor | 1.235 | 77 % | 73 % |
+| Excelente | 769 | 53 % | 52 % |
+| Buena | 297 | **20 %** | **26 %** |
+| Imprecisión | 229 | **27 %** | **31 %** |
+| Error | 326 | 56 % | 53 % |
+| Oportunidad perdida | 123 | 50 % | 53 % |
+| Error grave | 75 | 61 % | 49 % |
+| Teoría / Forzada | 444 / 37 | 88 % / 100 % | 93 % / 100 % |
+
+### Qué falla
+
+1. **Posiciones ya decididas.** De los 75 fallos que Chess.com marca como Error, Grave u Oportunidad perdida y Jaque da
+   por buenos, 58 (77 %) ocurren cuando un bando ya iba claramente ganando (más de ~4 peones). Nuestra curva casi no
+   resta ahí. *Es la pista más clara; la causa exacta se confirma en la Fase 4.*
+2. **Mejor / Excelente / Buena.** 659 de los 1.374 desacuerdos (48 %) son entre estas tres. En parte es ruido: en 133 de
+   las 206 «Mejor» que damos como Excelente la pérdida es menor de 0,01.
+3. **Los errores se detectan, pero se gradúan mal.** En 585 jugadas ambos ven un fallo; en 234 de ellas no coincide el
+   grado.
+4. **Evaluaciones que no son comparables.** Si la jugada hecha no está entre las 2 líneas del motor, su valor sale de otra
+   búsqueda (la posición siguiente). En el móvil, además, el repaso puede mezclar profundidad 14 y 16 en la misma resta.
+5. **El banco no mide exactamente la app.** El banco usa 3 líneas, sin tope de tiempo; la app usa 2, con topes de 4 s y
+   1,5 s. Además, los umbrales se ajustaron con las mismas partidas con que se miden, así que el 62 % puede ser optimista.
+6. **Pocos datos en niveles bajos.** Solo 7 partidas tienen algún jugador de 1000–1400, y 9 Brillantes y 2 Complicados no
+   bastan para afinar esas clases.
+7. **No se dice el porqué.** «No había nada mejor» o «La única buena» no explican la clase. En los fallos, el 69 % de las
+   explicaciones no daba ni causa ni idea de la mejor, y 20 de las 42 de «queda sin defensa» eran falsas (arreglado en la Fase 0).
+8. **Las partidas viejas conservan etiquetas viejas.** Solo se guarda el resultado, no la 2.ª línea completa: para aplicar
+   reglas nuevas hay que volver a pasar Stockfish.
+
+## 2. Criterios de partida
+
+La nota de una jugada sale de los **puntos esperados** que pierde: 1 = victoria segura, 0,5 = igualdad, 0 = derrota.
+
+| Clase | Pérdida en Chess.com | Pérdida en Jaque hoy | En Jaque, desde 0,0 | En Jaque, desde +5,0 |
+|---|---|---|---|---|
+| Mejor | 0 | 1.ª del motor o ≤ 0,002 | ~0 | ~0 |
+| Excelente | hasta 0,02 | hasta 0,03 | hasta 0,2 peones | hasta 0,8 |
+| Buena | 0,02–0,05 | 0,03–0,05 | hasta 0,4 | hasta 1,2 |
+| Imprecisión | 0,05–0,10 | 0,05–0,08 | hasta 0,6 | hasta 1,7 |
+| Error | 0,10–0,20 | 0,08–0,25 | hasta 2,0 | hasta 3,6 |
+| Error grave | más de 0,20 | más de 0,25 y quedar peor | más de 2,0 | más de 3,6 (y quedar peor) |
+
+Por eso perder medio peón es Imprecisión con la partida igualada, pero Excelente si ibas +5.
+
+Clases que no dependen solo de la pérdida:
+
+| Clase | Qué la distingue | Por qué no es la vecina |
+|---|---|---|
+| **Brillante** | Mejor o casi mejor **y** entrega una pieza de verdad; no quedas mal ni estabas ya ganado | Sin sacrificio real es Gran jugada o Mejor |
+| **Gran jugada** | Única buena, o cambia el resultado | Si había otra casi igual, es Mejor |
+| **Complicado** | Buena o Imprecisión que crea una amenaza difícil | Nunca es la mejor; si la mejor crea la misma amenaza, no cuenta |
+| **Oportunidad perdida** | El rival falló y no lo aprovechas | Si además quedas perdido, es Error o Error grave |
+| **Teoría** | Está en el libro de aperturas | No se juzga |
+| **Forzada** | Solo había una jugada legal | No se juzga |
+
+Fuentes: tabla y definiciones de Brillante, Gran jugada, Complicado y Oportunidad perdida, de la
+[ayuda de Chess.com](https://support.chess.com/en/articles/8572705-how-are-moves-classified-what-is-a-blunder-or-brilliant-etc)
+(releída el 2026-12-24; no publica números para esas cuatro). Forzada y Teoría: datos propios. Columnas de Jaque:
+`TUNING` en `src/lib/review.ts`.
+
+## 3. Fases
+
+Orden: la 0 (explicaciones falsas) ya está hecha. Después, saber qué es correcto (1) y medirlo bien (2); luego los datos del motor (3), las reglas (4–6), la
+explicación (7–8), la precisión (9) y la salida (10).
+
+### Fase 0 — Que la explicación de un fallo sea verdad ✅ (2026-12-24)
+Pedida por el usuario: al cambiar un alfil por un caballo decía «tu alfil queda sin defensa y lo capturan».
+
+- [x] Contar el intercambio entero, desde antes de la jugada hasta que se acaban las capturas (`src/lib/moveWhy.ts`).
+- [x] Si el cambio es igualado, decirlo; no llamarlo pieza perdida.
+- [x] Decir **cómo** se pierde: pieza gratis, cambio malo, defensor que se va, línea que se abre, amenaza ignorada o doble
+      ataque.
+- [x] No culpar a la jugada de algo que también se perdía con la mejor.
+- [x] Decir **para qué** servía la mejor («ataca el alfil de e5»), solo si se comprueba en el tablero.
+- [x] Lo mismo en «¿Por qué no?» de puzzles y lecciones, y en los temas de «Tus puntos débiles».
+- [x] Medidor: `npm run check:why`.
+
+Lo que queda (jugadas de estrategia sin causa concreta) se hace en la Fase 7.
+
+### Fase 1 — Criterios definitivos
+**Pregunta:** ¿por qué una jugada es Buena y no Excelente, Error y no Imprecisión, Brillante y no Gran jugada?
+
+- [ ] Partir de `investigacion-analisis.md`; buscar solo lo que falta: posiciones decididas, efecto del rating, Oportunidad
+      perdida, Gran jugada y Complicado.
+- [ ] Comparar cómo tratan esos casos Lichess, Duolingo, WintrChess, Chesskit y En Croissant (ideas, nunca su código).
+- [ ] Clasificar los 1.374 desacuerdos por causa: motor, curva, regla, falta de datos o etiqueta dudosa de Chess.com.
+- [ ] Mirar una a una las 135 discrepancias graves y las 6 de Brillante.
+- [ ] Escribir una ficha por clase: definición, condiciones, exclusiones, **frontera con cada vecina** y 3 ejemplos
+      (claro, límite y contraejemplo) sacados del banco.
+- [ ] Decidir los conflictos: mate que se alarga, ir perdido, recapturas, varias jugadas igual de buenas.
+- [ ] Marcar cada criterio como *oficial*, *observado en datos* o *decisión nuestra*.
+
+**Entrega:** `docs/criterios-analisis.md`. **Sin tocar código de la app.**
+**Hecho cuando:** las 12 clases tienen ficha y cada discrepancia grave tiene causa asignada.
+
+### Fase 2 — Un banco de pruebas fiable
+- [ ] Separar partidas de **ajuste** y de **examen**, sin que un mismo jugador esté en los dos grupos. Los umbrales solo
+      se ajustan con las primeras; el resultado que vale es el de las segundas.
+- [ ] Modo `--app`: mismas líneas, topes, repaso y perfil (ordenador, móvil, gama baja) que la app.
+- [ ] Repartir el cálculo en varios procesos. Con la caché llena, bajar el informe de 91 s a menos de 30 s.
+- [ ] Añadir al informe discrepancias graves, resultados por nivel y por tipo de posición (igualada, ventaja, decidida).
+- [ ] Ampliar datos: prioridad 400–1400 y más Brillantes y Complicados. Chess.com limita las revisiones gratis, así que
+      se avanza con las que se puedan abrir y se anota cuántas faltan.
+- [ ] Convertir los ejemplos de la Fase 1 en tests en `review.gold.test.ts`.
+- [ ] Revisar `nullMove`: acepta posiciones con el rival en jaque, y eso puede inventar amenazas en Complicado y Brillante.
+- [ ] Fijar la línea base nueva con el grupo de examen.
+
+**Hecho cuando:** un comando da la nota real de cada perfil y avisa si algo empeora.
+
+### Fase 3 — Evaluaciones comparables y guardadas
+- [ ] Evaluar la jugada hecha y la mejor **desde la misma posición y a la misma profundidad** (`searchmoves` cuando no
+      salga entre las líneas del motor).
+- [ ] No mezclar profundidades en una resta; si un tope corta la búsqueda, anotar la profundidad alcanzada.
+- [ ] Repasar las jugadas **dudosas** (cerca de una frontera), no solo Brillante y Gran jugada. En la prueba anterior,
+      prof. 12 más dudosas a 16 igualó a la 16 completa, repasando el 64 % de las posiciones: hay que recortar ese coste.
+- [ ] Comparar 2 y 3 líneas: acierto frente a tiempo.
+- [ ] Guardar por posición lo imprescindible (líneas, evaluación y profundidad), medir cuánto ocupa y decidir si se
+      sincroniza o se queda en el dispositivo.
+- [ ] Función `reclassify`: aplicar reglas nuevas **sin volver a usar Stockfish**.
+
+**Ficheros:** `engine.ts`, `enginePool.ts`, `analyzeGame.ts`, `analysisQueue.ts`, `db.ts`.
+**Hecho cuando:** analizar dos veces da lo mismo, el tiempo en el móvil no sube más de un 20 % y reclasificar es casi
+instantáneo.
+
+### Fase 4 — Curva y clases base (Mejor, Excelente, Buena)
+- [ ] Confirmar por qué fallan las posiciones decididas y probar alternativas: otro límite de centipeones, curva con cola
+      menos plana, o una regla extra por caída grande de evaluación.
+- [ ] Probar la curva por rating. Hoy la pendiente es ×1,5 para todos; en el banco, el mejor valor por nivel va de ×1 a
+      ×2 sin una tendencia clara. Solo se cambia si mejora en el grupo de examen.
+- [ ] «Mejor»: aceptar jugadas equivalentes, con un margen acorde al ruido medido.
+- [ ] Reajustar las fronteras 0,03 y 0,05 después de cambiar la curva, no antes.
+- [ ] Unificar las reglas de mate: darlo, alargarlo, perderlo o recibirlo.
+
+**Hecho cuando:** baja la confusión entre las tres clases y no aparecen fallos nuevos en posiciones igualadas.
+
+### Fase 5 — Imprecisión, Error, Error grave y Oportunidad perdida
+- [ ] Reajustar las fronteras con la curva nueva (hoy 0,08 y 0,25; oficiales 0,10 y 0,20).
+- [ ] Error grave: probar si ayuda exigir pérdida de material o mate, además de quedar peor.
+- [ ] Oportunidad perdida: definir qué es un «regalo» del rival y separarla de Error y Error grave.
+- [ ] Posiciones ganadas o perdidas: +9 a +5 y −5 a −9 no deben salir ni ignoradas ni exageradas.
+- [ ] Un test por cada frontera, justo por encima y justo por debajo.
+
+**Meta:** reducir a la mitad las discrepancias graves (de 135 a menos de 70 en el banco actual).
+
+### Fase 6 — Brillante, Gran jugada, Complicado, Teoría y Forzada
+- [ ] Brillante: revisar los 4 que faltan y los 2 falsos. Confirmar con el motor que aceptar el sacrificio no le conviene
+      al rival.
+- [ ] Ampliar `brilliant-bank.json` con sacrificios reales y con **falsos** (clavadas, canjes, desperados, ya ganado).
+- [ ] Gran jugada: 31 salen como Mejor y 38 Mejor salen como Gran jugada. Probar si pesa más «castiga el error del rival»
+      que el hueco con la 2.ª línea.
+- [ ] Complicado: hoy se ponen 7 y acierta 1. Si no hay datos suficientes, hacerlo más estricto.
+- [ ] Teoría: revisar las 53 que se quedan fuera y si la extensión hasta la jugada 6 ayuda o estorba.
+- [ ] Forzada: no tocar (100 %).
+
+**Regla:** ante la duda, no dar Brillante. Uno falso quita más confianza que uno perdido.
+
+### Fase 7 — Por qué esta clase y no otra
+- [ ] El clasificador devuelve también el **motivo**: regla aplicada, pérdida, frontera más cercana y dato decisivo.
+- [ ] Una frase por clase con datos reales de la posición. Ejemplos de tono:
+  - Buena: «Desarrollas, pero con Cd5 ganabas un peón».
+  - Gran jugada: «Solo esta aguantaba: con cualquier otra perdías la torre».
+  - Oportunidad perdida: «Dejó el alfil sin defensa y no lo comiste».
+- [ ] Partir de `moveWhy.ts` (Fase 0) y bajar los fallos que aún no tienen causa ni idea (`npm run check:why`).
+- [ ] Causas de estrategia comprobables: perder el enroque, debilitar el rey, peones doblados o aislados, pieza sin salida.
+- [ ] Añadir clavada, pieza atrapada, ataque a la
+      descubierta, rey expuesto y peón pasado.
+- [ ] Toda frase se comprueba con chess.js y la línea del motor. Si no hay motivo claro, frase neutra, nunca inventada.
+- [ ] Textos con `t()` y su traducción al inglés.
+
+**Hecho cuando:** en 50 jugadas revisadas a mano no hay ninguna explicación falsa.
+
+### Fase 8 — Pantalla de revisión
+- [ ] «¿Por qué?» en la ficha: barra visual con la pérdida y las fronteras entre clases, sin párrafos.
+- [ ] Flechas: tu jugada, la mejor y la amenaza que se te escapó.
+- [ ] Momentos clave: los 3–5 que decidieron la partida, no solo los mayores saltos.
+- [ ] Guía de las 12 clases con un ejemplo en tablero cada una.
+- [ ] Usar la skill `jaque-ui`; revisar los dos temas, claro y oscuro, y 375 px de ancho.
+
+### Fase 9 — Precisión y nivel de la partida
+- [ ] Recalcular con las evaluaciones nuevas y comparar con las 96 precisiones de Chess.com.
+- [ ] Probar pesos y fórmula con ajuste y examen separados. **Meta:** bajar de 7,6 a menos de 6 puntos de desvío.
+- [ ] Casos raros: partidas muy cortas, casi todo teoría, muchas forzadas, abandono temprano.
+- [ ] Revisar el nivel estimado (`estimatePerformance`), hoy una tabla fija. Mostrarlo como aproximado.
+
+### Fase 10 — Prueba real y publicación
+- [ ] Medir en el móvil real tiempo, batería y memoria; la prof. 14 aún no se ha medido ahí.
+- [ ] Revisar a mano 10 partidas tuyas de principio a fin.
+- [ ] Subir `REVIEW_VERSION`. Las partidas con evaluaciones guardadas se reclasifican solas; las anteriores muestran un
+      botón para rehacerlas, sin gastar batería por sorpresa.
+- [ ] Comprobar lo que depende de las clases: ejercicios de tus errores, puntos débiles, logros, brillantes y tablón de
+      amigos. Que un Brillante que cambia de clase no deje avisos incoherentes.
+- [ ] Tests, lint, build, e2e y nota final de antes y después en `STATUS.md`.
+
+## 4. Metas finales
+
+Se miden con el grupo de examen. La Fase 2 fijará su línea base, así que estas cifras pueden ajustarse entonces.
+
+| Medida | Hoy (banco completo) | Meta |
+|---|---|---|
+| Clase exacta | 62,4 % | 66 % o más |
+| Clase exacta o vecina | 90 % | 94 % o más |
+| Discrepancias graves | 3,7 % | menos de 2 % |
+| Precisión de partida | ±7,6 | menos de ±6 |
+| Explicaciones falsas en la revisión a mano | sin medir | 0 de 50 |
+
+## 5. Reglas de trabajo
+
+- Un cambio de regla cada vez, siempre medido antes y después.
+- Un cambio que mejora el ajuste pero empeora el examen se descarta.
+- No se cambia un umbral para arreglar una sola partida: hace falta una regla que lo justifique.
+- Si una meta no se alcanza, se anota el motivo y el límite; no se fuerza el dato.

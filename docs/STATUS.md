@@ -2536,8 +2536,8 @@ El usuario quiere que la revisión salga «igualita que Chess.com». Con la cach
 - Pruebas: `lib/tournament.test.ts` y `e2e/tournament.spec.ts`. **Sin publicar** en la web ni instalar en el móvil.
 
 ## Análisis de partidas — plan 2 (2026-12-24)
-- Plan nuevo de 10 fases en `docs/plan-analisis-2.md` (de la 0 a la 9, hechas, abajo). **Queda de la 10**: medir
-  en el móvil real y revisar 10 partidas del usuario.
+- Plan nuevo de 10 fases en `docs/plan-analisis-2.md` (de la 0 a la 9, hechas, abajo). **Queda de la 10**: revisar 10
+  partidas del usuario, medir la batería sin cable y publicar en la web.
 - Medido hoy a prof. 16: 62,4 % exacto, 90 % con la clase vecina y 135 discrepancias graves; 58 de los 75 fallos que
   Jaque no ve están en posiciones ya decididas.
 
@@ -2659,8 +2659,8 @@ El usuario quiere que la revisión salga «igualita que Chess.com». Con la cach
 - Para la Fase 10: revisar los logros de precisión (85, 92 y 97 %), que ahora cuestan unos 3 puntos más.
 - **Siguiente: Fase 10 (necesita al usuario)**: medir en el móvil real, revisar 10 partidas a mano y publicar.
 
-### Fase 10 — Lo que depende de las clases ✅ (2026-12-24; falta la prueba en el móvil)
-Pendiente: medir en el móvil real y revisar a mano 10 partidas del usuario. **Sin publicar** en la web ni instalar en el móvil.
+### Fase 10 — Lo que depende de las clases ✅ (2026-12-24)
+Pendiente: revisar a mano 10 partidas del usuario. Instalado en el móvil (ver abajo). **Sin publicar** en la web.
 
 | | Antes | Ahora |
 |---|---|---|
@@ -2679,3 +2679,15 @@ Pendiente: medir en el móvil real y revisar a mano 10 partidas del usuario. **S
 - El logro «Brillante» y su anuncio en el tablón se quedan aunque la jugada deje de serlo: ya estaba ganado.
 - El e2e de amigos fallaba desde la Fase 9 (una partida de 4 jugadas ya no da nivel); corregidos sus datos.
 - Logros de precisión: se quedan en 85, 92 y 97 (decisión del usuario). Medida, en el plan.
+
+### Fase 10 — En el móvil real (2026-12-24)
+- `app.jaque` actualizada en el Poco F3 con `adb install -r` (commit f91ffe4): incluye el análisis nuevo y los torneos. La base de datos
+  pasó a la versión 9 y las tablas de datos quedaron idénticas, comparadas registro a registro; las partidas antiguas se abren.
+- Prof. 14 con 2 motores: **26,5 s por partida** (se estimaban 35), 336 MB como máximo en la WebView, procesador a 62 °C y batería de
+  30,5 a 31,7 °C. Mismas clases que el banco en 679 de 679 jugadas. Tabla y límites en el plan.
+- **Falta la batería gastada**: solo se puede medir sin cable.
+- Falta la revisión a mano: las partidas del usuario se analizaron con la versión 4 y sin evaluaciones guardadas, así que hay que rehacer
+  las 10 elegidas desde su ficha. La lista está fuera del repositorio.
+- Para otra vez: `dumpsys battery unplug` congela la temperatura y la carga que da Android; no usarlo para medirlas. Instalar por primera
+  vez la copia de pruebas exige aceptar un aviso en la pantalla del Xiaomi; actualizar `app.jaque` no lo pidió.
+- Antes de actualizar se puede copiar todo con `adb exec-out "run-as app.jaque tar -cf - app_webview shared_prefs files databases"`.

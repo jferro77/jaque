@@ -343,13 +343,32 @@ una partida se parece poco al rating (correlación 0,5). Límites: el ajuste est
 la Fase 10.
 
 ### Fase 10 — Prueba real y publicación
-- [ ] Medir en el móvil real tiempo, batería y memoria; la prof. 14 aún no se ha medido ahí.
+- [x] Medir en el móvil real tiempo, memoria y temperatura a prof. 14, que es la que elige la app (cifras abajo).
+- [ ] Medir ahí la batería gastada: por USB el móvil carga y solo salen unos límites. Hace falta analizar sin cable.
 - [ ] Revisar a mano 10 partidas tuyas de principio a fin.
 - [x] `REVIEW_VERSION` (11 desde la Fase 9). Las partidas con evaluaciones guardadas se reclasifican solas; las anteriores muestran un
       botón para rehacerlas, en su ficha y en los ajustes del análisis, sin gastar batería por sorpresa.
 - [x] Comprobar lo que depende de las clases: ejercicios de tus errores, puntos débiles, logros, brillantes y tablón de
       amigos. Que un Brillante que cambia de clase no deje avisos incoherentes.
 - [x] Tests, lint, build, e2e y nota de antes y después en `STATUS.md`.
+
+**Medido en el móvil real (Poco F3, 2026-12-24).** 10 partidas del banco seguidas (684 posiciones), dos tandas, con el plan de la app:
+prof. 14, 2 motores y repaso a 16. Copia de pruebas aparte, pantalla encendida y enchufado por USB.
+
+| | 1.ª tanda | 2.ª tanda |
+|---|---|---|
+| Segundos por partida: media (mín.–máx.) | 26,5 (16,3–37,1) | 26,6 (16,3–37,6) |
+| Milisegundos por posición | 387 | 389 |
+| Memoria máxima (RSS): WebView · app | 311 · 192 MB | 336 · 194 MB |
+| Procesador, máximo | 62 °C | 62 °C |
+| Batería | lectura no válida | 30,5 → 31,7 °C |
+| Clases iguales a las del banco (perfil «Móvil») | 679 de 679 | 679 de 679 |
+
+- **La prof. 14 es viable**: más rápida que los 35 s estimados, y la segunda tanda no va más lenta por el calor.
+- El banco imita bien este móvil: da exactamente las mismas clases.
+- **Batería gastada, sin medir.** Android no trae el consumo del procesador de este móvil (da 0 mAh). En la 2.ª tanda la carga bajó 15 mAh
+  aun enchufado: el gasto es de al menos 1,5 mAh por partida, pantalla incluida. Si el cable dio sus 500 mA enteros, serían unos
+  6 mAh (0,2 % de la batería). Es un cálculo, no una medida.
 
 **Comprobado sin el móvil (2026-12-24).** Lo que fallaba y se ha corregido está en `STATUS.md`. Ninguna clase cambia en el banco.
 

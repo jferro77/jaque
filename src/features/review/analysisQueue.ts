@@ -14,7 +14,7 @@ import { bookPositions, type GameReview } from '../../lib/review'
 import { newSrsCard, Rating } from '../../lib/srs'
 import { batteryPause, batteryPauseMessage, parseBatteryPause, type BatteryInfo, type BatteryPause } from '../../lib/analyzeAll'
 import { EnginePool } from '../engine/enginePool'
-import { analysisWorkers, BASE_MOVETIME_MS, currentDevice, DEEP_MOVETIME_MS, deepDepthFor, deepLimits, defaultDepth } from '../../lib/device'
+import { analysisPlan, analysisWorkers, currentDevice, defaultDepth } from '../../lib/device'
 import { addGameTiming, heapMB, readPerf, writePerf } from '../../lib/perf'
 import type { ImportedGame } from '../../lib/db'
 import { t } from '../../i18n'
@@ -50,7 +50,7 @@ export async function analysisSettings(): Promise<AnalysisSettings> {
  * y guarda cuánto tardó en las mediciones de este dispositivo (Cuenta → Acerca de → Rendimiento).
  */
 async function analyzeOne(eng: EnginePool, g: ImportedGame, depth: number, bookEpds: Set<string>, signal: AbortSignal) {
-  const deepDepth = deepDepthFor(depth)
+  const plan = analysisPlan(currentDevice(), depth)
   const t0 = performance.now()
   let positions = 0
   let deepPositions = 0
@@ -60,7 +60,7 @@ async function analyzeOne(eng: EnginePool, g: ImportedGame, depth: number, bookE
     g,
     async (fen, d, lane) => {
       const t = performance.now()
-      const r = await eng.lines(fen, d, 2, d === depth ? (depth >= 14 ? BASE_MOVETIME_MS : undefined) : DEEP_MOVETIME_MS, lane)
+      const r = await eng.lines(fen, d, plan.lines, d === depth ? plan.baseMs : plan.deepMs, lane)
       if (d === depth) positions++
       else {
         deepPositions++
@@ -68,7 +68,7 @@ async function analyzeOne(eng: EnginePool, g: ImportedGame, depth: number, bookE
       }
       return r
     },
-    { bookEpds, depth, deepDepth, lanes: workers(), deepLimits: deepLimits(currentDevice()), signal, onProgress: (d, t) => set({ partial: d / t }) },
+    { bookEpds, depth, deepDepth: plan.deepDepth, lanes: plan.lanes, deepLimits: plan.deepLimits, signal, onProgress: (d, t) => set({ partial: d / t }) },
   )
   const seconds = (performance.now() - t0) / 1000
   heapPeak = Math.max(heapPeak, heapMB() ?? 0)

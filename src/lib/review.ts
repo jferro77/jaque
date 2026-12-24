@@ -18,7 +18,7 @@ import { t } from '../i18n/index.ts'
  * Cambia al subir umbrales o fórmulas. Lo ya analizado con otra versión sigue valiendo: actualizar la app nunca lo
  * rehace sola (tarda y gasta batería); se puede pedir en los ajustes del análisis.
  */
-export const REVIEW_VERSION = 4
+export const REVIEW_VERSION = 5
 
 export type MoveClass =
   | 'brilliant'
@@ -264,7 +264,16 @@ const forkTargets = (chess: Chess, sq: Square): number => attackTargets(chess, s
 
 /** Capturas legales sobre `sq` del bando al que le toca (sin coronar a menos de dama). */
 function capturesOn(chess: Chess, sq: Square): Move[] {
-  return chess.moves({ verbose: true }).filter((m) => m.to === sq && m.captured && (!m.promotion || m.promotion === 'q') && !m.isEnPassant())
+  // Se prueba solo la captura de cada pieza que ataca la casilla: con `moves()`, la revisión tardaba varias veces más.
+  return chess.attackers(sq, chess.turn()).flatMap((from) => {
+    try {
+      const m = chess.move({ from, to: sq, promotion: 'q' })
+      chess.undo()
+      return m.captured && !m.isEnPassant() ? [m] : []
+    } catch {
+      return [] // clavada, o el rey entraría en jaque
+    }
+  })
 }
 
 const pieceValue = (t: PieceSymbol) => (t === 'k' ? 100 : VALUE[t])
@@ -286,14 +295,17 @@ export function seeGain(chess: Chess, sq: Square): number {
   return Math.max(0, pieceValue(target.type) - back)
 }
 
-/** La misma posición con el turno cambiado (jugada nula); null si no es válida (p. ej. el que mueve da jaque). */
+/**
+ * La misma posición con el turno cambiado (jugada nula); null si quien tendría que pasar está en jaque: no puede pasar, y
+ * el otro bando «amenazaría» comerse el rey o piezas que la respuesta al jaque va a salvar.
+ */
 export function nullMove(fen: string): Chess | null {
-  const f = fen.split(' ')
-  f[1] = f[1] === 'w' ? 'b' : 'w'
-  f[3] = '-'
   try {
-    const c = new Chess(f.join(' '))
-    return c.isCheck() ? null : c
+    if (new Chess(fen).isCheck()) return null
+    const f = fen.split(' ')
+    f[1] = f[1] === 'w' ? 'b' : 'w'
+    f[3] = '-'
+    return new Chess(f.join(' '))
   } catch {
     return null
   }
@@ -338,9 +350,10 @@ export interface Sacrifice {
  * rey) que el rival gana con capturas legales (SEE ≥ `minGain`), que vale más que lo capturado y que no es un
  * simple canje. Se descartan las piezas que ya estaban igual de colgadas antes (salvo la movida), la pieza movida
  * que estaba atrapada (desperado) y las que el rival no puede tomar sin dejar otra igual de valiosa en prise.
+ * Salir de un jaque nunca es un sacrificio.
  */
 export function findSacrifice(before: Chess, move: Move, after: Chess, minGain = 2, prevFen?: string): Sacrifice | null {
-  if (after.isCheckmate() || move.promotion) return null
+  if (before.isCheck() || after.isCheckmate() || move.promotion) return null
   const me = move.color
   const captured = move.captured ? VALUE[move.captured] : 0
   const prevGain = new Map(enPrise(before, me).map((p) => [p.sq, p.gain]))

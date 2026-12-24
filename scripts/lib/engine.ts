@@ -1,5 +1,6 @@
 /**
  * Stockfish lite (el mismo paquete que la app) para los scripts, con caché en disco por profundidad y FEN.
+ * `readOnly`: no escribe el fichero (varios procesos con la misma caché; las guarda quien los lanza).
  * Uso: const e = cachedEngine('.cache/eval-review/evals-mpv3.json', 3); await e.analyse(fen, 12); e.save(); e.close()
  */
 import { createRequire } from 'node:module'
@@ -13,7 +14,7 @@ type Engine = { processCommand(c: string): void; terminate(): void }
 /** `lite-single`: el motor de la app (red pequeña). `single`: Stockfish completo (red grande, ~100 MB), para medir. */
 export type Flavor = 'lite-single' | 'single'
 
-export function cachedEngine(file: string, multipv: number, flavor: Flavor = 'lite-single') {
+export function cachedEngine(file: string, multipv: number, flavor: Flavor = 'lite-single', opts: { readOnly?: boolean } = {}) {
   mkdirSync(dirname(file), { recursive: true })
   const cache: Record<string, PositionEval> = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : {}
   let engine: Engine | undefined
@@ -53,6 +54,7 @@ export function cachedEngine(file: string, multipv: number, flavor: Flavor = 'li
     return result
   }
   function save() {
+    if (opts.readOnly) return
     writeFileSync(file, JSON.stringify(cache))
   }
   return {

@@ -2536,8 +2536,8 @@ El usuario quiere que la revisión salga «igualita que Chess.com». Con la cach
 - Pruebas: `lib/tournament.test.ts` y `e2e/tournament.spec.ts`. **Sin publicar** en la web ni instalar en el móvil.
 
 ## Análisis de partidas — plan 2 (2026-12-24)
-- Plan nuevo de 10 fases en `docs/plan-analisis-2.md` (la 0 y la 1 están hechas, abajo). **Siguiente: Fase 2**,
-  un banco de pruebas fiable.
+- Plan nuevo de 10 fases en `docs/plan-analisis-2.md` (la 0, la 1 y la 2 están hechas, abajo). **Siguiente: Fase 3**,
+  evaluaciones comparables y guardadas.
 - Medido hoy a prof. 16: 62,4 % exacto, 90 % con la clase vecina y 135 discrepancias graves; 58 de los 75 fallos que
   Jaque no ve están en posiciones ya decididas.
 
@@ -2563,3 +2563,26 @@ El usuario quiere que la revisión salga «igualita que Chess.com». Con la cach
 - La pista de las posiciones decididas se confirma: 55 de esos 58 fallos son de quien ya iba perdiendo.
 - Más rentable (Fase 5): permitir mate en 3 o menos yendo perdido es Error. Simulado: 135 → 124 graves y 2.281 → 2.293
   aciertos. Es con las mismas partidas del ajuste: hay que confirmarlo con el grupo de examen de la Fase 2.
+
+### Fase 2 — Un banco de pruebas fiable ✅ (2026-12-24)
+- **`npm run eval:review -- --app`** analiza como la app en ordenador, móvil y gama baja, da la nota y acaba con error si el
+  examen empeora frente a `scripts/fixtures/eval-baseline.json`. Sin `--app`, a prof. 16 con 3 líneas, como antes.
+- Nota del examen (15 partidas, 1.144 jugadas): ordenador 66,4 % exacto y 29 graves; móvil 66,7 % y 30; gama baja 61,8 % y 37.
+  En el móvil no se pierde calidad frente al ordenador. En las condiciones de antes: 67,2 % y 28 (ajuste: 60,2 % y 107).
+- Reparto fijo en `eval-split.json`: el examen son las partidas propias y dos de titulados; el ajuste, las de Nemsko, porque casi
+  todas las partidas comparten a uno de esos dos jugadores y no había otra forma de separarlos.
+- La app y el banco leen la misma configuración (`analysisPlan` en `lib/device.ts`). Comprobado en el navegador: con el motor
+  recién arrancado, dos partidas en gama baja dan las mismas 136 clases que el banco. Los topes van en nodos (570 por ms y
+  motor medidos en este ordenador; se usan 550). El Poco F3 se imita con sus medidas (×3,2 más lento); la gama baja (×6,4)
+  es una suposición, sin aparato con que medir.
+- `nullMove` aceptaba posiciones en jaque. Arreglado: en el banco y en el ordenador no cambia ninguna clase; en móvil y gama
+  baja cambian 9 de 7.310, porque las salidas de jaque ya no gastan repaso (examen del móvil: 764 → 763 aciertos).
+  `REVIEW_VERSION` 4 → 5; las partidas ya analizadas no se rehacen solas.
+- La revisión (sin contar el motor) va mucho más rápida: `capturesOn` ya no genera todas las jugadas. Mismas clases en las
+  3.655 jugadas.
+- 36 ejemplos reales en `review.gold.test.ts` (los genera `scripts/build-gold.ts`): 9 pendientes, con su fase. Varios son de
+  partidas del examen, así que hacerlos pasar no cuenta como mejora: manda la nota.
+- Las mejoras de la Fase 1, medidas por separado, están en el plan. Permitir mate en 3 o menos no se contradice en el examen,
+  pero solo hay 3–5 casos y allí suma 1 acierto; la mejora grande es en el ajuste.
+- **No se han podido ampliar los datos**: Chess.com exige cuenta y captcha. Lo que falta está anotado en el plan.
+- `scripts/fixtures/eval-review-before.json` (clases de la v3) ya no se usa. **Sin publicar** en la web ni instalar en el móvil.

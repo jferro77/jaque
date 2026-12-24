@@ -1,14 +1,17 @@
 import { describe, expect, it } from 'vitest'
 import { Chess } from 'chess.js'
-import { buildReview, type EngineLine, type MoveReview } from './review'
+import { buildReview, type EngineLine, type MoveClass, type MoveReview, type ReviewInput } from './review'
+import gold from './review.gold.json'
 
 /**
  * Banco «oro» de la clasificación de jugadas (Análisis · Fase 2). Cada caso es una posición, la jugada y las
  * líneas del motor (inventadas, para no depender de Stockfish) con la clase que debe salir según la
  * especificación de `docs/investigacion-analisis.md` §7.
  *
- * Los `it.fails` («[Fase 3]») son los que la lógica actual aún clasifica mal: hoy fallan a propósito. Cuando la
- * Fase 3 los arregle, Vitest avisará de que «pasan» y habrá que cambiarlos a `it`.
+ * Al final van los ejemplos reales de `docs/criterios-analisis.md` (`review.gold.json`, lo escribe
+ * `scripts/build-gold.ts`). Los que la app aún clasifica mal llevan `pending` con la fase del plan 2 que los arregla y
+ * se prueban con `it.fails`: hoy fallan a propósito y, cuando una fase los arregle, Vitest dará error por «pasar» y habrá
+ * que quitarlos de `PENDING` en el script.
  */
 
 type Opts = { book?: number; rating?: number }
@@ -386,4 +389,27 @@ describe('banco oro · Error, Error grave y Miss', () => {
     })
     expect(ms[6].cls).toBe('blunder')
   })
+})
+
+interface GoldCase extends Omit<ReviewInput, 'gameId'> {
+  ficha: string
+  kind: string
+  name: string
+  expected: MoveClass
+  pending?: number
+}
+
+describe('banco oro · ejemplos de los criterios (docs/criterios-analisis.md)', () => {
+  const cases = gold as GoldCase[]
+
+  it('hay tres por clase: claro, límite y contraejemplo', () => {
+    expect(cases).toHaveLength(36)
+    expect(new Set(cases.map((c) => c.ficha)).size).toBe(12)
+  })
+
+  for (const { ficha, kind, name, expected, pending, ...input } of cases) {
+    const check = () => expect(buildReview({ gameId: 'oro', ...input }).moves.at(-1)?.cls).toBe(expected)
+    if (pending) it.fails(`[pendiente: Fase ${pending}] ${ficha} · ${kind}: ${name} debe ser «${expected}»`, check)
+    else it(`${ficha} · ${kind}: ${name} es «${expected}»`, check)
+  }
 })

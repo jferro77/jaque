@@ -78,6 +78,39 @@ export function deepDepthFor(base: number): number | undefined {
   return base < DEEP_DEPTH ? DEEP_DEPTH : undefined
 }
 
+/** Líneas que pide la app en cada posición. */
+export const ANALYSIS_LINES = 2
+/** Tabla hash de cada motor (MB). */
+export const ENGINE_HASH_MB = 32
+
+/** Todo lo que decide cómo se analiza una partida en un dispositivo. */
+export interface AnalysisPlan {
+  depth: number
+  deepDepth?: number
+  lines: number
+  lanes: number
+  deepLimits: ReturnType<typeof deepLimits>
+  /** Topes de tiempo por posición (ms): sin tope si falta. */
+  baseMs?: number
+  deepMs: number
+}
+
+/**
+ * Cómo analiza la app en el dispositivo `d`. La usan la cola de análisis y el banco de pruebas (`npm run eval:review -- --app`):
+ * así el banco mide siempre lo mismo que hace la app.
+ */
+export function analysisPlan(d: DeviceInfo, depth = defaultDepth(d)): AnalysisPlan {
+  return {
+    depth,
+    deepDepth: deepDepthFor(depth),
+    lines: ANALYSIS_LINES,
+    lanes: analysisWorkers(d),
+    deepLimits: deepLimits(d),
+    baseMs: depth >= 14 ? BASE_MOVETIME_MS : undefined,
+    deepMs: DEEP_MOVETIME_MS,
+  }
+}
+
 /** Lee el dispositivo actual. */
 export function currentDevice(): DeviceInfo {
   const nav = navigator as Navigator & { deviceMemory?: number; userAgentData?: { mobile?: boolean } }

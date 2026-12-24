@@ -4,10 +4,13 @@ import {
   buildReview,
   classByLoss,
   countBookPlies,
+  enPrise,
   explain,
+  findSacrifice,
   hangingValue,
   lineMotifs,
   moveAccuracy,
+  nullMove,
   winProb,
   type PositionEval,
 } from './review'
@@ -144,5 +147,31 @@ describe('motivos', () => {
     chess.move('e4')
     const epd = chess.fen().split(' ').slice(0, 4).join(' ')
     expect(countBookPlies(['e4', 'a6'], new Set([epd]))).toBe(1)
+  })
+})
+
+describe('jugada nula (amenazas)', () => {
+  it('cambia el turno y olvida la captura al paso', () => {
+    const c = nullMove('rnbqkbnr/ppp1pppp/8/8/3pP3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 3')
+    expect(c?.turn()).toBe('w')
+    expect(c?.fen().split(' ')[3]).toBe('-')
+  })
+
+  it('en jaque no se puede pasar: sin ella, el que da jaque «amenazaría» más de lo que amenaza', () => {
+    // La torre de e2 da jaque y ataca de paso la torre de b2, sin defensa: las negras aún tienen que responder al jaque.
+    const fen = '4k3/8/8/8/8/8/1r2R3/4K3 b - - 0 1'
+    expect(nullMove(fen)).toBeNull()
+    expect(enPrise(new Chess(fen), 'b')).toEqual([])
+    // Sin jaque (el rey en d8) sí se ve la amenaza.
+    expect(enPrise(new Chess('3k4/8/8/8/8/8/1r2R3/4K3 b - - 0 1'), 'b')).toMatchObject([{ sq: 'b2', type: 'r' }])
+  })
+
+  it('salir de un jaque no es un sacrificio, aunque deje una pieza en prise', () => {
+    // La torre de e8 da jaque; el rey se aparta y el caballo de c3 sigue atacado por el peón de b4.
+    const before = new Chess('4r1k1/8/8/8/1p6/2N5/8/4K3 w - - 0 1')
+    const after = new Chess(before.fen())
+    const move = after.move('Kf2')
+    expect(before.isCheck()).toBe(true)
+    expect(findSacrifice(before, move, after)).toBeNull()
   })
 })

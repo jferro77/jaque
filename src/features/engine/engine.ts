@@ -1,5 +1,6 @@
 import type { EngineLine, PositionEval } from '../../lib/review'
 import { parseBestMove, parseInfo, type EngineInfo } from '../../lib/uci'
+import { ENGINE_HASH_MB } from '../../lib/device'
 import { writePerf } from '../../lib/perf'
 import { t } from '../../i18n'
 
@@ -65,7 +66,7 @@ export class Engine {
         }
       }
       this.send('uci')
-      this.send('setoption name Hash value 32')
+      this.send(`setoption name Hash value ${ENGINE_HASH_MB}`)
       this.send('isready')
     })
     this.failed.catch(() => {

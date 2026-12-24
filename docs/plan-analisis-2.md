@@ -1,7 +1,7 @@
 # Plan 2: mejorar a fondo el análisis de partidas
 
 Escrito el 2026-12-24. Continúa `docs/plan-analisis.md` (terminado) y usa `docs/investigacion-analisis.md`.
-Una fase por sesión. Al acabar cada una: tests, `npm run eval:review`, `docs/STATUS.md` y commit.
+Una fase por sesión. Al acabar cada una: tests, `npm run eval:review -- --app`, `docs/STATUS.md` y commit.
 
 **Objetivo:** que cada jugada reciba la clase que le daría Chess.com siempre que se pueda, que no haya etiquetas
 absurdas y que la app explique **por qué esa clase y no la de al lado**.
@@ -122,23 +122,46 @@ Lo que queda (jugadas de estrategia sin causa concreta) se hace en la Fase 7.
 Lo que debe hacer cada fase siguiente está en su sección 7.
 **Hecho cuando:** las 12 clases tienen ficha y cada discrepancia grave tiene causa asignada.
 
-### Fase 2 — Un banco de pruebas fiable
-- [ ] Separar partidas de **ajuste** y de **examen**, sin que un mismo jugador esté en los dos grupos. Los umbrales solo
-      se ajustan con las primeras; el resultado que vale es el de las segundas.
-- [ ] Modo `--app`: mismas líneas, topes, repaso y perfil (ordenador, móvil, gama baja) que la app.
-- [ ] Repartir el cálculo en varios procesos. Con la caché llena, bajar el informe de 91 s a menos de 30 s.
-- [ ] Añadir al informe discrepancias graves, resultados por nivel y por tipo de posición (igualada, ventaja, decidida).
-- [ ] Ampliar datos: prioridad 400–1400 y más Brillantes y Complicados. Chess.com limita las revisiones gratis, así que
-      se avanza con las que se puedan abrir y se anota cuántas faltan.
-- [ ] Convertir los ejemplos de la Fase 1 en tests en `review.gold.test.ts`.
-- [ ] Revisar `nullMove`: acepta posiciones con el rival en jaque, y eso puede inventar amenazas en Complicado y Brillante.
-- [ ] Fijar la línea base nueva con el grupo de examen.
+### Fase 2 — Un banco de pruebas fiable ✅ (2026-12-24)
+- [x] Separar partidas de **ajuste** (34, 2.511 jugadas) y de **examen** (15, 1.144), sin ningún jugador en los dos grupos:
+      `scripts/fixtures/eval-split.json`, comprobado por un test. Los umbrales solo se ajustan con las primeras; el resultado
+      que vale es el de las segundas.
+- [x] Modo `--app`: mismas líneas, topes, repaso y perfil (ordenador, móvil, gama baja) que la app. Los dos leen
+      `analysisPlan` (`src/lib/device.ts`). Los topes de tiempo se pasan a nodos, para que repetirlo dé siempre lo mismo.
+- [x] Repartir el cálculo en varios procesos. Con la caché llena: 4 s el banco y 20 s los tres perfiles (antes, 102 s el banco).
+- [x] Añadir al informe discrepancias graves, resultados por nivel y por tipo de posición (igualada, ventaja, decidida).
+- [ ] Ampliar datos: **no se ha podido**. Chess.com pide cuenta y captcha para ver cualquier revisión, también las ya
+      hechas. Faltan, como mínimo: unas 10 partidas entre jugadores de 400–1400 (en el examen solo hay 67 jugadas de ese
+      nivel), ~20 Brillantes (hay 9) y ~28 Complicados (hay 2) para llegar a unos 30 de cada.
+- [x] Convertir los 36 ejemplos de la Fase 1 en tests en `review.gold.test.ts`: 27 pasan y 9 quedan como `it.fails` con su
+      fase (dos de la 4, dos de la 5 y cinco de la 6).
+- [x] Revisar `nullMove`: ya no acepta posiciones en jaque, y salir de un jaque no cuenta como sacrificio.
+- [x] Fijar la línea base nueva con el grupo de examen (`scripts/fixtures/eval-baseline.json`).
 
-**Hecho cuando:** un comando da la nota real de cada perfil y avisa si algo empeora.
+**Hecho:** `npm run eval:review -- --app` da la nota de cada perfil y acaba con error si el examen empeora.
+
+Cómo trabajar con él en las fases siguientes:
+- `npm run eval:review` (banco) mientras se prueba; `-- --app` antes de dar algo por bueno. `--detail` saca las matrices.
+- `--try` mide las reglas propuestas de `scripts/lib/evalCandidates.ts` sin implantarlas.
+- Si un cambio es bueno, `--save-baseline` (sin y con `--app`) y el nuevo `eval-baseline.json` va en el mismo commit.
+
+Mejoras simuladas en la Fase 1, comprobadas ahora por separado (ordenador; en móvil y gama baja, parecido):
+
+| Regla | Ajuste: aciertos · graves | Examen: aciertos · graves | Conclusión |
+|---|---|---|---|
+| Permitir mate en 3 o menos yendo perdido es Error | +10 · −10 | +1 · 0 (solo 3 casos) | No la contradice, pero el examen casi no tiene casos. Probar en la Fase 5 |
+| Lo anterior + pieza en prise | +12 · +3 | +6 · +1 | Más aciertos, pero más graves: no |
+| Error grave exige material o mate | +1 · 0 | +2 · 0 | Casi neutro; en gama baja el examen pierde 3 |
+| Oportunidad perdida desde 0,30 | +5 · 0 | +2 · 0 | Mejora pequeña y coherente |
+| Resto de la tabla de mates | +3 · −1 | +3 · −1 | Mejora pequeña y coherente |
+| Bandas oficiales | −45 · −19 | −13 · −3 | Confirmado: primero la curva, luego las bandas |
+| Brillante: «ya ganado» desde +6 | 0 · 0 | 0 · 0 (ningún caso) | Sin datos en el examen |
 
 ### Fase 3 — Evaluaciones comparables y guardadas
 - [ ] Evaluar la jugada hecha y la mejor **desde la misma posición y a la misma profundidad** (`searchmoves` cuando no
       salga entre las líneas del motor).
+- [ ] Vaciar la memoria del motor (`ucinewgame`) entre partidas: hoy, en un lote, la partida anterior influye y pueden cambiar
+      clases (visto en la Fase 2: 22 de 101 jugadas en gama baja, 5 de 35 en otra partida).
 - [ ] No mezclar profundidades en una resta; si un tope corta la búsqueda, anotar la profundidad alcanzada.
 - [ ] Repasar las jugadas **dudosas** (cerca de una frontera), no solo Brillante y Gran jugada. En la prueba anterior,
       prof. 12 más dudosas a 16 igualó a la 16 completa, repasando el 64 % de las posiciones: hay que recortar ese coste.
@@ -222,15 +245,23 @@ instantáneo.
 
 ## 4. Metas finales
 
-Se miden con el grupo de examen. La Fase 2 fijará su línea base, así que estas cifras pueden ajustarse entonces.
+Se miden con el grupo de **examen**, analizando como la app (`npm run eval:review -- --app`). Ajustadas en la Fase 2: el examen
+es más fácil que el banco completo (67,2 % frente a 62,4 % en las mismas condiciones), así que las metas suben con él.
 
-| Medida | Hoy (banco completo) | Meta |
-|---|---|---|
-| Clase exacta | 62,4 % | 66 % o más |
-| Clase exacta o vecina | 90 % | 94 % o más |
-| Discrepancias graves | 3,7 % | menos de 2 % |
-| Precisión de partida | ±7,6 | menos de ±6 |
-| Explicaciones falsas en la revisión a mano | sin medir | 0 de 50 |
+| Medida | Ordenador | Móvil | Gama baja | Meta (ordenador y móvil) |
+|---|---|---|---|---|
+| Clase exacta | 66,4 % | 66,7 % | 61,8 % | 70 % o más |
+| Clase exacta o vecina | 93,0 % | 91,8 % | 90,4 % | 95 % o más |
+| Discrepancias graves | 2,5 % (29) | 2,6 % (30) | 3,2 % (37) | menos de 1,5 % |
+| Precisión de partida | ±7,4 | ±8,8 | ±6,9 | menos de ±6 |
+| Explicaciones falsas en la revisión a mano | sin medir | sin medir | sin medir | 0 de 50 |
+
+La gama baja no debe empeorar. Con 1.144 jugadas, el porcentaje exacto tiene un margen de unos ±3 puntos: las diferencias
+pequeñas entre perfiles no significan nada, pero un cambio de reglas se compara sobre las mismas jugadas y sí se nota.
+
+**Límites del examen.** Tres de cada cuatro jugadas son de jugadores de 1400–1799; hay 1 Brillante y 1 Complicado. Los umbrales
+actuales y las reglas de la Fase 1 se eligieron viendo también estas partidas: solo es una prueba limpia para lo que se ajuste
+desde ahora.
 
 ## 5. Reglas de trabajo
 

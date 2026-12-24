@@ -353,7 +353,7 @@ la Fase 10.
 
 **Comprobado sin el móvil (2026-12-24).** Lo que fallaba y se ha corregido está en `STATUS.md`. Ninguna clase cambia en el banco.
 
-**Logros de precisión: decide el usuario.** Partidas de 10 jugadas propias o más (98 fichas del banco) que llegan a cada umbral:
+**Logros de precisión: se quedan en 85, 92 y 97 (decisión del usuario, 2026-12-24).** Partidas de 10 jugadas propias o más (98 fichas del banco) que llegan a cada umbral:
 
 | Umbral | Fórmula de antes (ordenador · móvil) | Ahora (ordenador · móvil) | Chess.com (96 de las 98) |
 |---|---|---|---|
@@ -361,9 +361,8 @@ la Fase 10.
 | 92 % | 12 · 12 | 9 · 8 | 7 |
 | 97 % | 3 · 3 | 1 · 0 | 1 |
 
-Por encima de 80 %, la misma partida saca de 2 a 5 puntos menos. Recomendación: dejar 85 y 92, que ahora cuestan casi lo mismo que en
-Chess.com, y bajar 97 a **95**: en el móvil no lo alcanza ninguna partida del banco (con 95, 2 en ordenador y 1 en móvil). Los umbrales no
-se han tocado; los logros ya ganados no se pierden en ningún caso.
+Por encima de 80 %, la misma partida saca de 2 a 5 puntos menos. 85 y 92 cuestan ahora casi lo mismo que en
+Chess.com. Se propuso bajar 97 a 95 (en el móvil no llega ninguna partida del banco) y se descartó. Los logros ya ganados no se pierden en ningún caso.
 
 ## 4. Metas finales
 

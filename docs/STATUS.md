@@ -2678,4 +2678,4 @@ Pendiente: medir en el móvil real y revisar a mano 10 partidas del usuario. **S
 - La precisión total y el nivel de las partidas antiguas siguen con la fórmula de su día hasta que se rehagan.
 - El logro «Brillante» y su anuncio en el tablón se quedan aunque la jugada deje de serlo: ya estaba ganado.
 - El e2e de amigos fallaba desde la Fase 9 (una partida de 4 jugadas ya no da nivel); corregidos sus datos.
-- **Por decidir:** umbrales de los logros de precisión. Recomendado: dejar 85 y 92 y bajar 97 a 95. Medida, en el plan.
+- Logros de precisión: se quedan en 85, 92 y 97 (decisión del usuario). Medida, en el plan.

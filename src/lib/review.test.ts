@@ -9,6 +9,7 @@ import {
   findSacrifice,
   hangingValue,
   lineMotifs,
+  mateRule,
   moveAccuracy,
   nullMove,
   winProb,
@@ -173,5 +174,27 @@ describe('jugada nula (amenazas)', () => {
     const move = after.move('Kf2')
     expect(before.isCheck()).toBe(true)
     expect(findSacrifice(before, move, after)).toBeNull()
+  })
+})
+
+describe('mateRule', () => {
+  it('perder un mate en 1 o 2 es Oportunidad perdida, aunque se siga ganando', () => {
+    expect(mateRule({ mate: 1 }, { cp: 900 })).toBe('miss')
+    expect(mateRule({ mate: 2 }, { cp: 1500 })).toBe('miss')
+  })
+  it('perder un mate largo sin dejar de ganar de calle es Buena', () => {
+    expect(mateRule({ mate: 6 }, { cp: 500 })).toBe('good')
+    expect(mateRule({ mate: 3 }, { cp: 1000 })).toBe('good')
+    expect(mateRule({ mate: 3 }, { cp: 600 })).toBeUndefined()
+    expect(mateRule({ mate: 6 }, { cp: 100 })).toBeUndefined()
+  })
+  it('permitir un mate largo cuando ya estaba perdido es Buena; uno corto, no', () => {
+    expect(mateRule({ cp: -1200 }, { mate: -6 })).toBe('good')
+    expect(mateRule({ cp: -1200 }, { mate: -2 })).toBeUndefined()
+    expect(mateRule({ cp: -200 }, { mate: -6 })).toBeUndefined()
+  })
+  it('no opina si el mate se mantiene o no hay ninguno', () => {
+    expect(mateRule({ mate: 3 }, { mate: 5 })).toBeUndefined()
+    expect(mateRule({ cp: 50 }, { cp: -300 })).toBeUndefined()
   })
 })

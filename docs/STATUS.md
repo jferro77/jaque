@@ -2536,8 +2536,8 @@ El usuario quiere que la revisión salga «igualita que Chess.com». Con la cach
 - Pruebas: `lib/tournament.test.ts` y `e2e/tournament.spec.ts`. **Sin publicar** en la web ni instalar en el móvil.
 
 ## Análisis de partidas — plan 2 (2026-12-24)
-- Plan nuevo de 10 fases en `docs/plan-analisis-2.md` (de la 0 a la 3, hechas, abajo). **Siguiente: Fase 4**,
-  evaluaciones comparables y guardadas.
+- Plan nuevo de 10 fases en `docs/plan-analisis-2.md` (de la 0 a la 4, hechas, abajo). **Siguiente: Fase 5**,
+  Imprecisión, Error, Error grave y Oportunidad perdida.
 - Medido hoy a prof. 16: 62,4 % exacto, 90 % con la clase vecina y 135 discrepancias graves; 58 de los 75 fallos que
   Jaque no ve están en posiciones ya decididas.
 
@@ -2600,3 +2600,9 @@ El usuario quiere que la revisión salga «igualita que Chess.com». Con la cach
 - Banco: las búsquedas se guardan por contenido en `.cache/eval-review/app/`, comunes a todos los perfiles, y
   `--plan='{"lines":3}'` prueba variantes. `review.gold.test.ts`: 8 ejemplos pendientes (antes 9; dos arreglados y uno nuevo).
 - **Sin publicar** en la web ni instalar en el móvil.
+
+### Fase 4 — Curva y clases base ✅ (2026-12-24)
+- Entran: reglas de mate (`mateRule`) e Imprecisión hasta 0,09. `REVIEW_VERSION` 6 → 7 (las partidas analizadas desde la Fase 3
+  se ponen al día solas). Examen: ordenador 66,3 % y 27 graves; móvil 68,7 % y 23; gama baja 61,7 % y 24.
+- Descartada una curva nueva que mejoraba mucho en el ajuste y empeoraba en el examen. Detalle en el plan.
+- Banco: opción `--tuning='{…}'` para probar umbrales de `TUNING`. **Sin publicar** en la web ni instalar en el móvil.

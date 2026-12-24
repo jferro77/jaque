@@ -15,6 +15,7 @@
  *   --json=salida.json filas jugada a jugada
  *   --procs=8          procesos a la vez
  *   --plan='{"lines":3}'  con `--app`: prueba otros valores de `analysisPlan` (no se compara con la línea base)
+ *   --tuning='{"excellent":0.02}'  prueba otros umbrales de `TUNING` (no se compara con la línea base)
  *   --depth=16 --deep=16 --engine=full   otra profundidad o el Stockfish completo (sin `--app`; no se comparan)
  */
 import { fork } from 'node:child_process'
@@ -33,7 +34,7 @@ const t0 = Date.now()
 const CACHE = '.cache/eval-review'
 const BASELINE = 'scripts/fixtures/eval-baseline.json'
 
-const known = [/^--(app|detail|try|save-baseline)$/, /^--(app|games|json|procs|depth|deep|engine|plan)=/]
+const known = [/^--(app|detail|try|save-baseline)$/, /^--(app|games|json|procs|depth|deep|engine|plan|tuning)=/]
 const wrong = process.argv.slice(2).filter((a) => !known.some((k) => k.test(a)))
 if (wrong.length) throw new Error(`Opción desconocida: ${wrong.join(' ')}`)
 const profiles: ProfileId[] = has('app') ? APP_PROFILES : arg('app') ? (arg('app').split(',') as ProfileId[]) : ['banco']
@@ -42,11 +43,12 @@ const depth = Number(arg('depth', '16'))
 const deep = Number(arg('deep', '16'))
 const full = arg('engine') === 'full'
 const plan: Job['plan'] = arg('plan') ? JSON.parse(arg('plan')) : undefined
+const tuning: Job['tuning'] = arg('tuning') ? JSON.parse(arg('tuning')) : undefined
 const ids = arg('games').split(',').filter(Boolean)
 const games = loadBank().filter((g) => !ids.length || ids.includes(g.id))
 if (!games.length || ids.length > games.length) throw new Error('Alguna partida de --games no está en el banco')
 /** ¿Son las condiciones de la línea base? */
-const standard = !ids.length && depth === 16 && deep === 16 && !full && !plan
+const standard = !ids.length && depth === 16 && deep === 16 && !full && !plan && !tuning
 
 // ---------- Cálculo en varios procesos ----------
 
@@ -119,7 +121,7 @@ async function runAll(jobs: Job[]): Promise<GameResult[]> {
 
 // Las partidas largas primero: así ningún proceso se queda solo al final.
 const jobs = profiles
-  .flatMap((profile) => games.map((g) => ({ n: g.moves.length * PROFILES[profile].slowdown ** -1, job: { game: g.id, profile, depth, deep, full, plan, candidates: has('try') } })))
+  .flatMap((profile) => games.map((g) => ({ n: g.moves.length * PROFILES[profile].slowdown ** -1, job: { game: g.id, profile, depth, deep, full, plan, tuning, candidates: has('try') } })))
   .sort((a, b) => b.n - a.n)
   .map((x): Job => x.job)
 const results = await runAll(jobs)

@@ -43,29 +43,11 @@ function costsMaterial(m: MoveReview, e: Evals): boolean {
   return (lineBalance(m.fenBefore, m.bestPv)?.net ?? 0) - played >= 2
 }
 
-/** Tabla «Mate» de los criterios (sección 4), sin la regla de permitir mate corto, que va aparte. */
-function mates(m: MoveReview, e: Evals): MoveClass {
-  if (!judged(m)) return m.cls
-  const b = e.before.mate
-  const a = e.after.mate
-  if (b !== undefined && b > 0) {
-    if (a !== undefined && a > 0) return m.cls === 'good' && a - (b - 1) <= 6 ? 'excellent' : m.cls
-    if (a !== undefined) return m.cls
-    if (b <= 2) return 'miss'
-    if (b >= 5 ? cp(e.after) >= 500 : cp(e.after) >= 1000) return 'good'
-    return m.cls
-  }
-  if (b === undefined && a !== undefined && a < -3 && cp(e.before) <= -1000 && ['inaccuracy', 'mistake', 'blunder'].includes(m.cls)) return 'good'
-  return m.cls
-}
-
 export const CANDIDATES: Candidate[] = [
   { id: 'mate-corto', name: 'Permitir mate en 3 o menos yendo perdido es Error', phase: 5, rule: shortMate },
   { id: 'pieza', name: 'Mate corto + dejar pieza en prise yendo perdido es Error', phase: 5, rule: (m, e) => (judged(m) && leavesPiece(m, e) ? 'mistake' : shortMate(m, e)) },
   { id: 'grave-material', name: 'Error grave exige perder material o permitir mate', phase: 5, rule: (m, e) => (m.cls === 'blunder' && !costsMaterial(m, e) ? 'mistake' : m.cls) },
   { id: 'miss-030', name: 'Oportunidad perdida desde 0,30 (hoy 0,40)', phase: 5, tuning: { missAfter: 0.3 } },
-  { id: 'mates', name: 'Resto de la tabla de mates', phase: 4, rule: mates },
-  { id: 'bandas', name: 'Bandas oficiales (0,02 / 0,05 / 0,10 / 0,20)', phase: 4, tuning: { excellent: 0.02, good: 0.05, inaccuracy: 0.1, mistake: 0.2 } },
   // winProb(+6,00) = 0,901.
   { id: 'brillante-6', name: 'Brillante: «ya ganado» desde +6 (hoy +7)', phase: 6, tuning: { brilliantDecided: 0.901 } },
 ]

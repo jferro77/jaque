@@ -178,16 +178,21 @@ La nota no sube: sin cambiar reglas, el acierto se mueve dentro del ruido del mo
 unos 20 aciertos en el examen: **una diferencia así, si cambian las evaluaciones, no demuestra nada**. Los cambios de reglas de
 las Fases 4–6 no tienen ese ruido, porque se miden sobre las mismas evaluaciones.
 
-### Fase 4 — Curva y clases base (Mejor, Excelente, Buena)
-- [ ] Confirmar por qué fallan las posiciones decididas y probar alternativas: otro límite de centipeones, curva con cola
-      menos plana, o una regla extra por caída grande de evaluación.
-- [ ] Probar la curva por rating. Hoy la pendiente es ×1,5 para todos; en el banco, el mejor valor por nivel va de ×1 a
-      ×2 sin una tendencia clara. Solo se cambia si mejora en el grupo de examen.
-- [ ] «Mejor»: aceptar jugadas equivalentes, con un margen acorde al ruido medido.
-- [ ] Reajustar las fronteras 0,03 y 0,05 después de cambiar la curva, no antes.
-- [ ] Unificar las reglas de mate: darlo, alargarlo, perderlo o recibirlo.
+### Fase 4 — Curva y clases base (Mejor, Excelente, Buena) ✅ (2026-12-24)
+- [x] Curva nueva (más inclinada, ×2,5, con una cola recta): **descartada**. En el ajuste sumaba 113 aciertos en ordenador (26 graves
+      menos), pero en el examen perdía 6 y sumaba 4 graves; en móvil, 12 menos y 10 graves más. Es el mejor ejemplo de por
+      qué manda el examen, y de que el ajuste y el examen no se parecen: con más partidas habría que volver a probarla.
+- [x] Pendiente por rating: probada junto con esa curva, de ×2 a ×3 en los dos sentidos; no mejora en conjunto. Sigue siendo única.
+- [x] «Mejor»: el margen se queda en 0,002. Con 0,004 y 0,006 acierta menos; con 0,001, prácticamente igual.
+- [x] Fronteras: Imprecisión pasa de 0,08 a **0,09**. Quita 9, 11 y 7 graves en el ajuste y 2, 2 y 6 en el examen. Las de
+      0,03 y 0,05 no se tocan: moverlas sube unos aciertos y empeora otra cosa.
+- [x] Mates (`mateRule` en `lib/review.ts`): alargarlo hasta 6 jugadas es Excelente; perder uno en 1 o 2 es Oportunidad perdida;
+      perder uno largo sin dejar de ganar de calle, o permitir uno largo yendo a −10, es Buena.
 
-**Hecho cuando:** baja la confusión entre las tres clases y no aparecen fallos nuevos en posiciones igualadas.
+**Resultado (examen, antes → ahora).** Ordenador 752 → 759 aciertos y 30 → 27 graves; móvil 770 → 786 y 26 → 23; gama baja 704 → 706
+y 31 → 24. Fallo que sigue pendiente: en ventaja clara, +6 → +3 sale Error (34…Txc1 en los ejemplos).
+
+Para probar umbrales sin tocar código: `npm run eval:review -- --app --tuning='{"excellent":0.035}'`.
 
 ### Fase 5 — Imprecisión, Error, Error grave y Oportunidad perdida
 - [ ] Reajustar las fronteras con la curva nueva (hoy 0,08 y 0,25; oficiales 0,10 y 0,20).
@@ -254,13 +259,13 @@ es más fácil que el banco completo (67,2 % frente a 62,4 % en las mismas condi
 
 | Medida | Ordenador | Móvil | Gama baja | Meta (ordenador y móvil) |
 |---|---|---|---|---|
-| Clase exacta | 65,7 % | 67,3 % | 61,5 % | 70 % o más |
-| Clase exacta o vecina | 91,4 % | 92,5 % | 89,7 % | 95 % o más |
-| Discrepancias graves | 2,6 % (30) | 2,3 % (26) | 2,7 % (31) | menos de 1,5 % |
+| Clase exacta | 66,3 % | 68,7 % | 61,7 % | 70 % o más |
+| Clase exacta o vecina | 91,7 % | 92,7 % | 90,0 % | 95 % o más |
+| Discrepancias graves | 2,4 % (27) | 2,0 % (23) | 2,1 % (24) | menos de 1,5 % |
 | Precisión de partida | ±7,7 | ±7,5 | ±6,7 | menos de ±6 |
 | Explicaciones falsas en la revisión a mano | sin medir | sin medir | sin medir | 0 de 50 |
 
-Medidas tras la Fase 3. La gama baja no debe empeorar. Con 1.144 jugadas, el porcentaje exacto tiene un margen de unos ±3 puntos: las diferencias
+Medidas tras la Fase 4. La gama baja no debe empeorar. Con 1.144 jugadas, el porcentaje exacto tiene un margen de unos ±3 puntos: las diferencias
 pequeñas entre perfiles no significan nada, pero un cambio de reglas se compara sobre las mismas jugadas y sí se nota.
 
 **Límites del examen.** Tres de cada cuatro jugadas son de jugadores de 1400–1799; hay 1 Brillante y 1 Complicado. Los umbrales

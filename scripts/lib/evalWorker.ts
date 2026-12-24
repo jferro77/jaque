@@ -26,6 +26,8 @@ export interface Job {
   full: boolean
   /** Valores del plan que se cambian para probarlos. */
   plan?: Partial<AppPlan>
+  /** Umbrales de `TUNING` que se cambian para probarlos. */
+  tuning?: Partial<typeof TUNING>
   /** Medir también las reglas propuestas. */
   candidates: boolean
 }
@@ -158,7 +160,7 @@ async function run(job: Job): Promise<GameResult> {
   const g = games.get(job.game)!
   const profile = PROFILES[job.profile]
   const review = () => (profile.device ? reviewApp(g, appPlan(profile, job.plan)) : reviewBank(g, job))
-  Object.assign(TUNING, DEFAULTS)
+  Object.assign(TUNING, DEFAULTS, job.tuning)
   const main = await review()
   let computed = main.computed
   const fresh: Evals = { ...main.fresh }
@@ -185,7 +187,7 @@ async function run(job: Job): Promise<GameResult> {
   })
   if (job.candidates)
     for (const c of CANDIDATES.filter((x) => x.tuning)) {
-      Object.assign(TUNING, DEFAULTS, c.tuning)
+      Object.assign(TUNING, DEFAULTS, job.tuning, c.tuning)
       const alt = await review()
       computed += alt.computed
       Object.assign(fresh, alt.fresh)

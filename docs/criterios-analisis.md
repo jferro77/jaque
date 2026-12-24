@@ -72,7 +72,7 @@ Es el orden actual, salvo el paso 5, que hoy no incluye la regla de ir perdido.
 | Caso | Decisión | Base |
 |---|---|---|
 | Das mate, o mantienes el más corto | Mejor | [D] 59 de 61 |
-| Alargas el mate entre 1 y 6 jugadas | Excelente (hoy, de 3 a 6 es Buena) | [D] 19 de 22 |
+| Alargas el mate entre 1 y 6 jugadas | Excelente | [D] 19 de 22 |
 | Tenías mate en 1 o 2 y lo pierdes | Oportunidad perdida, aunque sigas ganando | [D] 4 de 4, todos mate en 1 |
 | Tenías mate en 3 o 4 y lo pierdes | Buena si te quedas en +10 o más; si no, Oportunidad perdida | [N] solo 4 casos |
 | Tenías mate en 5 o más y sigues en +5 aprox. | Buena, nunca un fallo | [D] 15 de 15, Buena o mejor |
@@ -110,7 +110,7 @@ Es el orden actual, salvo el paso 5, que hoy no incluye la regla de ir perdido.
 
 ## 5. Fichas
 
-Bandas de pérdida: las **oficiales** son 0,02 / 0,05 / 0,10 / 0,20. Las de Jaque hoy son 0,03 / 0,05 / 0,08 / 0,25, ajustadas a
+Bandas de pérdida: las **oficiales** son 0,02 / 0,05 / 0,10 / 0,20. Las de Jaque hoy son 0,03 / 0,05 / 0,09 / 0,25, ajustadas a
 nuestro motor. Cambiar solo las bandas a las oficiales baja las graves de 135 a 112, pero también los aciertos, de 2.283 a
 2.228: por eso primero va la curva y luego las bandas (Fase 4).
 
@@ -306,7 +306,7 @@ si la extensión compensa.
 | Contraejemplo | 28.Re4 | Excelente | Mejor | −7,94 → −7,94 | Dos jugadas legales: ya se juzga | `8/1pp1k3/p5pp/3nP3/1P3K2/8/6rP/2R5 w - - 2 28` (190191335452) |
 
 ### 9. Imprecisión (?!)
-**Definición.** Fallo pequeño: pérdida de 0,05 a 0,10. [O] En Jaque hoy, de 0,05 a 0,08. [D]
+**Definición.** Fallo pequeño: pérdida de 0,05 a 0,10. [O] En Jaque hoy, de 0,05 a 0,09. [D]
 
 **Condiciones.** Desde la igualdad, ceder alrededor de medio peón. La mediana del banco es 0,056. [D]
 
@@ -316,7 +316,7 @@ si la extensión compensa.
 **Fronteras**
 - *Con Buena*: se nota en la valoración de la partida.
 - *Con Error*: es Imprecisión si la partida sigue más o menos igual; es Error si cambia quién está mejor o cuesta en torno a un
-  peón. Entre 0,08 y 0,10 Jaque es más duro que la tabla oficial: 62 Imprecisiones salen como Error.
+  peón. Entre 0,09 y 0,10 Jaque es más duro que la tabla oficial (hasta la Fase 4 lo era desde 0,08: 62 Imprecisiones salían como Error).
 
 | Ejemplo | Jugada | Chess.com | Jaque | Evaluación | Por qué | FEN y partida |
 |---|---|---|---|---|---|---|
@@ -325,7 +325,7 @@ si la extensión compensa.
 | Contraejemplo | 7.d4 | Error | Error | −0,25 → −1,30 | Cuesta un peón: Error | `r1bq1rk1/pppp1ppp/1bn2n2/4p1N1/2B1P3/2P5/PP1P1PPP/RNBQ1RK1 w - - 3 7` (189996296636) |
 
 ### 10. Error (?)
-**Definición.** Fallo claro: pérdida de 0,10 a 0,20. [O] En Jaque hoy, de 0,08 a 0,25. [D]
+**Definición.** Fallo claro: pérdida de 0,10 a 0,20. [O] En Jaque hoy, de 0,09 a 0,25. [D]
 
 **También es Error**
 - Perder más de eso si no acabas peor que el rival. [D] En Jaque ya se aplica.

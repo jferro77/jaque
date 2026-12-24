@@ -18,7 +18,7 @@ import { t } from '../i18n/index.ts'
  * Cambia al subir umbrales o fórmulas. Lo ya analizado con otra versión sigue valiendo: actualizar la app nunca lo
  * rehace sola (tarda y gasta batería); se puede pedir en los ajustes del análisis.
  */
-export const REVIEW_VERSION = 6
+export const REVIEW_VERSION = 7
 
 export type MoveClass =
   | 'brilliant'
@@ -121,7 +121,7 @@ export const TUNING = {
   best: 0.002,
   excellent: 0.03,
   good: 0.05,
-  inaccuracy: 0.08,
+  inaccuracy: 0.09,
   mistake: 0.25,
   /** Error grave solo si quedas por debajo de esto (si no, Error). */
   blunderBelow: 0.5,
@@ -181,7 +181,7 @@ export function moveAccuracy(loss: number): number {
 /**
  * Clasificación por pérdida (sin teoría, brillantes ni oportunidades perdidas), con los umbrales de `TUNING`:
  * Excelente hasta 0,03 (Fase 5: nuestro Stockfish lite a prof. 12 infla las pérdidas pequeñas), Imprecisión hasta
- * 0,08 (arreglo: los «Error» de Chess.com tienen la mediana en 0,099 y con 0,10 salían como Imprecisión) y Error
+ * 0,09 (Fase 4 del plan 2; los «Error» de Chess.com tienen la mediana en 0,099 y con 0,10 salían como Imprecisión) y Error
  * grave desde 0,25. Ver `npm run eval:review`.
  */
 export function classByLoss(loss: number): MoveClass {
@@ -191,6 +191,22 @@ export function classByLoss(loss: number): MoveClass {
   if (loss <= TUNING.inaccuracy) return 'inaccuracy'
   if (loss <= TUNING.mistake) return 'mistake'
   return 'blunder'
+}
+
+/**
+ * Clase de una jugada que pierde un mate propio o permite uno ajeno, cuando la pérdida de puntos engaña (tabla «Mate» de
+ * docs/criterios-analisis.md). `undefined` = la decide la pérdida. Las dos evaluaciones, desde quien mueve.
+ */
+export function mateRule(before: Score, after: Score): MoveClass | undefined {
+  const cp = after.cp ?? 0
+  if (before.mate !== undefined && before.mate > 0 && after.mate === undefined) {
+    if (before.mate <= 2) return 'miss'
+    // Un mate largo que se escapa sin dejar de ganar de calle no es un fallo.
+    if (cp >= (before.mate >= 5 ? 500 : 1000)) return 'good'
+  }
+  // Ya estaba perdido del todo: permitir un mate largo no cambia nada.
+  if (before.mate === undefined && (before.cp ?? 0) <= -1000 && after.mate !== undefined && after.mate < -3) return 'good'
+  return undefined
 }
 
 // ---------- Material y motivos ----------
@@ -887,9 +903,9 @@ export function buildReview(input: ReviewInput, depth = 0, now = Date.now()): Ga
       const d = k === undefined ? 0 : -sBefore.mate - k
       loss = d <= 0 ? 0 : d <= 2 ? 0.01 : 0.07
     } else if (!mated && sBefore.mate !== undefined && sBefore.mate > 0 && sAfter.mate !== undefined && sAfter.mate > 0) {
-      // Se da mate: conservarlo igual o más corto es lo mejor; alargarlo poco, excelente o bueno.
+      // Se da mate: conservarlo igual o más corto es lo mejor; alargarlo hasta 6 jugadas, excelente.
       const d = sAfter.mate - (sBefore.mate - 1)
-      loss = d <= 0 ? 0 : d <= 2 ? 0.01 : d <= 6 ? 0.03 : 0.07
+      loss = d <= 0 ? 0 : d <= 6 ? 0.01 : 0.07
     }
     const bestUci = lines[0]?.pv[0] ?? null
     const gap = lines.length > 1 ? ep(lines[0]) - ep(lines[1]) : undefined
@@ -908,6 +924,8 @@ export function buildReview(input: ReviewInput, depth = 0, now = Date.now()): Ga
     else if (legalCount === 1) cls = 'forced'
     else if (mated || bestUci === null || idx === 0) cls = 'best'
     else cls = classByLoss(loss)
+
+    if (cls !== 'book' && cls !== 'forced' && !mated && idx !== 0) cls = mateRule(sBefore, sAfter) ?? cls
 
     if (cls !== 'book') theoryRun = false
 

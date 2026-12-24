@@ -31,7 +31,7 @@ describe('perfiles como la app', () => {
   it('usan el mismo plan que la app en ese dispositivo', () => {
     for (const id of APP_PROFILES) expect(appPlan(PROFILES[id])).toMatchObject(analysisPlan(PROFILES[id].device!))
   })
-  it('los topes de tiempo pasan a nodos, menos cuanto más lento es el aparato', () => {
+  it('los topes en nodos bajan cuanto más lento es el aparato', () => {
     const [pc, movil, baja] = APP_PROFILES.map((id) => appPlan(PROFILES[id]))
     expect(pc.baseNodes).toBeGreaterThan(movil.baseNodes!)
     expect(baja.baseNodes).toBeUndefined()

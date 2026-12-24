@@ -8,6 +8,8 @@ export interface EngineInfo {
   /** Mate en N (negativo: recibe mate). */
   mate?: number
   pv: string[]
+  /** Solo una cota (la búsqueda aún no tiene el valor exacto). */
+  bound?: true
 }
 
 export function parseInfo(line: string): EngineInfo | null {
@@ -26,6 +28,7 @@ export function parseInfo(line: string): EngineInfo | null {
         if (tok[i + 1] === 'cp') info.cp = Number(tok[i + 2])
         else if (tok[i + 1] === 'mate') info.mate = Number(tok[i + 2])
         i += 2
+        if (tok[i + 1] === 'lowerbound' || tok[i + 1] === 'upperbound') info.bound = true
         break
       case 'pv':
         info.pv = tok.slice(i + 1)
@@ -34,6 +37,35 @@ export function parseInfo(line: string): EngineInfo | null {
     }
   }
   return info
+}
+
+/**
+ * Junta las líneas de una búsqueda y se queda con la última vuelta completa. Si un tope corta la búsqueda, Stockfish
+ * mezcla líneas de dos profundidades: restarlas daría una diferencia falsa.
+ */
+export function lineCollector() {
+  let depth = 0
+  let current: EngineInfo[] = []
+  let last: EngineInfo[] = []
+  let expected = 0
+  const full = () => expected > 0 && current.filter(Boolean).length >= expected
+  return {
+    add(info: EngineInfo) {
+      if (info.bound || info.depth < depth) return
+      if (info.depth > depth) {
+        // La primera vuelta dice cuántas líneas hay (menos que las pedidas si hay pocas jugadas legales).
+        if (depth && !expected) expected = current.filter(Boolean).length
+        if (full()) last = current
+        current = []
+        depth = info.depth
+      }
+      current[info.multipv - 1] = info
+    },
+    result(): { lines: Pick<EngineInfo, 'cp' | 'mate' | 'pv'>[]; depth: number } {
+      const best = !last.length || full() ? current : last
+      return { lines: best.filter(Boolean).map(({ cp, mate, pv }) => ({ cp, mate, pv })), depth: best.find(Boolean)?.depth ?? 0 }
+    },
+  }
 }
 
 export function parseBestMove(line: string): string | null {

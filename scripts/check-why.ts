@@ -10,7 +10,7 @@
 import { execFile } from 'node:child_process'
 import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { promisify } from 'node:util'
-import { analyzeGame } from '../src/lib/analyzeGame.ts'
+import { analyzeGame, type SearchOptions } from '../src/lib/analyzeGame.ts'
 import { lineBalance, materialCost } from '../src/lib/moveWhy.ts'
 import { bookPositions, ERROR_CLASSES, explain, type MoveReview, type PositionEval } from '../src/lib/review.ts'
 import type { ImportedGame } from '../src/lib/types.ts'
@@ -31,12 +31,12 @@ async function build(shard: number): Promise<MoveReview[][]> {
     for (const g of JSON.parse(readFileSync(`scripts/fixtures/${f}.json`, 'utf8')).games) {
       if (n++ % SHARDS !== shard) continue
       const game = { id: g.id, moves: g.moves, whiteRating: g.white.rating, blackRating: g.black.rating, result: '*' } as ImportedGame
-      const analyse = async (fen: string) => {
-        const e = cache[`16|${fen}`]
+      const analyse = async (fen: string, _depth: number, _lane: number, { only }: SearchOptions = {}) => {
+        const e = cache[`16|${fen}${only ? `|${only}` : ''}`]
         if (!e) throw new Error('Faltan evaluaciones: ejecuta antes «npm run eval:review»')
         return e
       }
-      out.push((await analyzeGame(game, analyse, { bookEpds, depth: 16 })).moves)
+      out.push((await analyzeGame(game, analyse, { bookEpds, depth: 16, bookDepth: 16 })).moves)
     }
   return out
 }

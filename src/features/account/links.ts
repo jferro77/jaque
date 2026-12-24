@@ -15,7 +15,7 @@ import {
 import { authReturnUrl } from '../../lib/native'
 import { celebrate } from '../../ui/celebrate'
 import { loadStrength } from '../plan/level'
-import { pendingGames, resumeAnalyzeAll, REVIEWS_EVENT, runAnalysis } from '../review/analysisQueue'
+import { pendingGames, reclassifyOutdated, resumeAnalyzeAll, REVIEWS_EVENT, runAnalysis } from '../review/analysisQueue'
 import { syncNow } from './syncStore'
 import { t } from '../../i18n'
 
@@ -116,6 +116,7 @@ export function startGamesRefresh() {
   started = true
   // «Analizar todas» sigue donde iba si se cerró la app con el análisis en marcha.
   resumeAnalyzeAll()
+  reclassifyOutdated().catch((e: unknown) => console.warn('[jaque] reclasificar', e))
   refreshLinkedGames()
   document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && refreshLinkedGames())
   window.addEventListener('online', () => refreshLinkedGames())

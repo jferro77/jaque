@@ -1,3 +1,4 @@
+import type { GameEvals } from './gameEvals'
 import { Dexie, type DBCore, type EntityTable, type Middleware } from 'dexie'
 import { DEFAULT_GLICKO, updateGlicko, type Glicko } from './glicko'
 import type { Color } from './chess'
@@ -139,6 +140,8 @@ export class JaqueDB extends Dexie {
   visionStats!: EntityTable<SquareStat, 'square'>
   /** NEW-009: lo que te juega el rival dentro de tu repertorio, por posición (solo en el dispositivo: sale de las partidas). */
   repReplies!: EntityTable<ReplyRecord, 'id'>
+  /** Evaluaciones del motor de cada partida analizada (solo en el dispositivo): para reclasificar sin Stockfish. */
+  gameEvals!: EntityTable<GameEvals, 'gameId'>
 
   constructor(name = 'jaque') {
     super(name)
@@ -204,6 +207,8 @@ export class JaqueDB extends Dexie {
     this.version(7).stores({ visionStats: 'square' })
     // NEW-009: huecos del repertorio (jugadas del rival por posición).
     this.version(8).stores({ repReplies: 'id, color' })
+    // Análisis, plan 2 (Fase 3): evaluaciones guardadas.
+    this.version(9).stores({ gameEvals: 'gameId' })
   }
 }
 

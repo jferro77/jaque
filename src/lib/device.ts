@@ -55,11 +55,18 @@ export function analysisWorkers(d: DeviceInfo): number {
   return Math.min(mem !== undefined && mem <= 4 ? 3 : 6, Math.max(2, Math.floor(cores / 2)))
 }
 
-/** Tope de tiempo por posición del análisis base a prof. ≥ 14 (los picos de la 16 llegan a 12 s). */
-export const BASE_MOVETIME_MS = 4000
-
-/** Tope de tiempo por posición del repaso (la prof. 16 tiene picos de segundos; en el móvil, más). */
-export const DEEP_MOVETIME_MS = 1500
+/**
+ * Topes por posición, en nodos: con topes de tiempo, la misma partida salía distinta según lo ocupado que estuviera el
+ * aparato. Equivalen a 4 s (base) y 1,5 s (repaso) a la velocidad medida en cada gama: 550 nodos por ms y motor en el
+ * ordenador, 172 en un Poco F3 y 86, supuestos, en gama baja.
+ */
+export const MAX_NODES: Record<'desktop' | 'mobile' | 'low', { base: number; deep: number }> = {
+  desktop: { base: 2_200_000, deep: 825_000 },
+  mobile: { base: 687_500, deep: 257_813 },
+  low: { base: 343_750, deep: 128_906 },
+}
+/** Último recurso por posición, por si el aparato es mucho más lento de lo medido (ms). */
+export const SAFETY_MOVETIME_MS = 15_000
 
 /**
  * Cuánto se repasa por partida. Medido en un Poco F3 (Snapdragon 870; 49 partidas reales): prof. 12 ≈ 102 ms por
@@ -90,9 +97,9 @@ export interface AnalysisPlan {
   lines: number
   lanes: number
   deepLimits: ReturnType<typeof deepLimits>
-  /** Topes de tiempo por posición (ms): sin tope si falta. */
-  baseMs?: number
-  deepMs: number
+  /** Topes en nodos por posición: sin tope si falta. */
+  baseNodes?: number
+  deepNodes: number
 }
 
 /**
@@ -100,14 +107,15 @@ export interface AnalysisPlan {
  * así el banco mide siempre lo mismo que hace la app.
  */
 export function analysisPlan(d: DeviceInfo, depth = defaultDepth(d)): AnalysisPlan {
+  const max = MAX_NODES[deviceTier(d) === 'low' ? 'low' : d.mobile ? 'mobile' : 'desktop']
   return {
     depth,
     deepDepth: deepDepthFor(depth),
     lines: ANALYSIS_LINES,
     lanes: analysisWorkers(d),
     deepLimits: deepLimits(d),
-    baseMs: depth >= 14 ? BASE_MOVETIME_MS : undefined,
-    deepMs: DEEP_MOVETIME_MS,
+    baseNodes: depth >= 14 ? max.base : undefined,
+    deepNodes: max.deep,
   }
 }
 

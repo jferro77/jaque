@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { closeEngine, createEngine, Engine, ENGINE_IDLE_MS, ENGINE_PROBE_MS, getEngine } from './engine'
+import { closeEngine, createEngine, ENGINE_IDLE_MS, ENGINE_PROBE_MS, getEngine } from './engine'
 import { EnginePool } from './enginePool'
 
 /** Worker falso: responde «readyok» y «bestmove» como Stockfish. */
@@ -151,13 +151,12 @@ describe('cola y fallos del motor', () => {
     await expect(pool.lines('c 1 30', 12, 2, undefined, 0)).rejects.toThrow()
   })
 
-  it('el grupo recuerda las posiciones de apertura, no las demás', async () => {
-    let n = 0
-    const fake = { dead: false, start: async () => {}, lines: async () => ({ lines: [], depth: ++n }), terminate() {} } as unknown as Engine
-    const pool = new EnginePool(1, () => fake)
-    expect((await pool.lines('x 0 3', 12, 2, undefined, 0)).depth).toBe(1)
-    expect((await pool.lines('x 0 3', 12, 2, undefined, 0)).depth).toBe(1)
-    expect((await pool.lines('x 0 40', 12, 2, undefined, 0)).depth).toBe(2)
-    expect((await pool.lines('x 0 40', 12, 2, undefined, 0)).depth).toBe(3)
+  it('con memoria vacía, topes en nodos y una sola jugada, manda las órdenes justas', async () => {
+    const e = createEngine()
+    const p = e.lines('a', 14, 1, { fresh: true, nodes: 5000, only: 'e2e4' })
+    for (let i = 0; i < 3; i++) await tick()
+    SlowWorker.all[0].finish()
+    await p
+    expect(SlowWorker.all[0].sent.slice(-4)).toEqual(['ucinewgame', 'setoption name MultiPV value 1', 'position fen a', 'go depth 14 nodes 5000 searchmoves e2e4'])
   })
 })

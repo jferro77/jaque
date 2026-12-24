@@ -1,37 +1,55 @@
 import { Chess } from 'chess.js'
 import type { ImportedGame } from './types.ts'
+import { reviewInput, trimEval } from './gameEvals.ts'
 import { buildReview, countBookPlies, type GameReview, type PositionEval } from './review.ts'
+
+export interface SearchOptions {
+  /** Vaciar antes la memoria del motor: empieza un tramo nuevo. */
+  fresh?: boolean
+  /** Buscar solo esta jugada (UCI) y dar una única línea. */
+  only?: string
+  /** Es el repaso (tiene su propio tope). */
+  deep?: boolean
+}
 
 /**
  * Evalúa una posición (FEN) a la profundidad pedida y devuelve sus mejores líneas desde el bando que mueve.
  * `lane` (0…`lanes`-1) dice qué motor usar cuando se analizan varias posiciones a la vez.
  */
-export type Analyser = (fen: string, depth: number, lane: number) => Promise<PositionEval>
+export type Analyser = (fen: string, depth: number, lane: number, opts?: SearchOptions) => Promise<PositionEval>
 
 /**
- * Reparte `items` entre `lanes` carriles que trabajan a la vez. Cada carril recorre un tramo seguido de la partida
- * de atrás hacia delante: su motor ya tiene en la tabla hash lo que viene después de cada jugada, y sale algo más
- * exacto y más rápido que hacia delante (banco Chess.com, prof. 16: 63,2 % frente a 62,6 %). Al acabar, ayuda al que
- * más tenga por el otro extremo de su tramo.
+ * Posiciones seguidas que analiza un motor sin vaciar su memoria. El reparto es fijo, así que el resultado no depende de
+ * cuántos motores haya, de cuál acabe antes ni de la partida anterior.
+ */
+export const CHUNK = 8
+
+/** Tramos de `size` posiciones seguidas, contados desde el final. */
+export function chunksOf(items: number[], size = CHUNK): number[][] {
+  const out: number[][] = []
+  for (let end = items.length; end > 0; end -= size) out.push(items.slice(Math.max(0, end - size), end))
+  return out
+}
+
+/**
+ * Reparte `chunks` entre `lanes` carriles que trabajan a la vez: cada uno coge el siguiente al acabar. Dentro del tramo se va
+ * de atrás hacia delante: el motor ya tiene en memoria lo que viene después de cada jugada, y sale algo más exacto y más
+ * rápido que hacia delante (banco Chess.com, prof. 16: 63,2 % frente a 62,6 %).
  * Si uno falla, los demás paran en cuanto terminan lo que tenían.
  */
-export async function runInLanes(items: number[], lanes: number, run: (item: number, lane: number) => Promise<void>): Promise<void> {
-  const n = Math.max(1, Math.min(lanes, items.length))
-  const queues = Array.from({ length: n }, (_, k) => items.slice(Math.floor((k * items.length) / n), Math.floor(((k + 1) * items.length) / n)))
+export async function runInLanes(chunks: number[][], lanes: number, run: (item: number, lane: number, fresh: boolean) => Promise<void>): Promise<void> {
+  const queue = [...chunks]
   let failed = false
   await Promise.all(
-    queues.map(async (own, lane) => {
-      while (!failed) {
-        let item = own.pop()
-        if (item === undefined) item = queues.reduce((a, b) => (b.length > a.length ? b : a)).shift()
-        if (item === undefined) return
-        try {
-          await run(item, lane)
-        } catch (e) {
-          failed = true
-          throw e
-        }
-      }
+    Array.from({ length: Math.max(1, Math.min(lanes, chunks.length)) }, async (_, lane) => {
+      for (let chunk = queue.shift(); chunk && !failed; chunk = queue.shift())
+        for (let k = chunk.length - 1; k >= 0 && !failed; k--)
+          try {
+            await run(chunk[k], lane, k === chunk.length - 1)
+          } catch (e) {
+            failed = true
+            throw e
+          }
     }),
   )
 }
@@ -49,9 +67,16 @@ export interface AnalyzeOptions {
   deepLimits?: DeepLimits
   /** Posiciones que se analizan a la vez (una por motor). Por defecto, 1. */
   lanes?: number
+  /** Posiciones por tramo (por defecto, `CHUNK`). */
+  chunk?: number
+  /** Profundidad de las posiciones de teoría: su clase no depende del motor. Por defecto, `BOOK_DEPTH`. */
+  bookDepth?: number
   onProgress?: (done: number, total: number) => void
   signal?: AbortSignal
 }
+
+/** Las jugadas de teoría no se juzgan con el motor: basta una evaluación rápida para el gráfico. */
+export const BOOK_DEPTH = 10
 
 /** Máximo de jugadas que se repasan por partida (acota el coste: la prof. 16 es ~20 veces más cara que la 12). */
 export const MAX_DEEP_PLIES = 4
@@ -106,14 +131,19 @@ export function deepCandidates(review: GameReview, max = MAX_DEEP_PLIES, nearGre
     .sort((a, b) => a - b)
 }
 
-/** Analiza todas las posiciones de una partida (una búsqueda por posición) y construye su revisión. */
-export async function analyzeGame(game: ImportedGame, analyse: Analyser, opts: AnalyzeOptions): Promise<GameReview> {
+/** Analiza todas las posiciones de una partida y construye su revisión. */
+export const analyzeGame = async (game: ImportedGame, analyse: Analyser, opts: AnalyzeOptions): Promise<GameReview> => (await analyzeWithEvals(game, analyse, opts)).review
+
+/** Como `analyzeGame`, y además devuelve las evaluaciones usadas, para guardarlas (`packEvals`). */
+export async function analyzeWithEvals(game: ImportedGame, analyse: Analyser, opts: AnalyzeOptions): Promise<{ review: GameReview; evals: PositionEval[] }> {
   const chess = new Chess()
   const fens = [chess.fen()]
   const moves: string[] = []
+  const ucis: string[] = []
   for (const san of game.moves) {
     try {
-      chess.move(san)
+      const m = chess.move(san)
+      ucis.push(m.from + m.to + (m.promotion ?? ''))
     } catch {
       break
     }
@@ -129,34 +159,41 @@ export async function analyzeGame(game: ImportedGame, analyse: Analyser, opts: A
   const total = fens.length + (deep ? 1 : 0)
   const lanes = opts.lanes ?? 1
   const evals: PositionEval[] = fens.map(() => ({ lines: [], depth: 0 }))
+  const bookPlies = countBookPlies(moves, opts.bookEpds)
+  /** Las mejores líneas y, si la jugada hecha no está, esa jugada desde la misma posición y a la misma profundidad. */
+  const evaluate = async (i: number, depth: number, lane: number, fresh: boolean, deep: boolean): Promise<PositionEval> => {
+    checkAbort()
+    const e = await analyse(fens[i], depth, lane, { fresh, deep })
+    const uci = ucis[i]
+    if (!uci || over[i + 1] || i < bookPlies || !e.lines.length || e.lines.some((l) => l.pv[0] === uci)) return trimEval(e)
+    checkAbort()
+    const [played] = (await analyse(fens[i], e.depth, lane, { only: uci, deep })).lines
+    return trimEval(played?.pv[0] === uci ? { ...e, played } : e)
+  }
   let done = over.filter(Boolean).length
   await runInLanes(
-    fens.map((_, i) => i).filter((i) => !over[i]),
+    chunksOf(
+      fens.map((_, i) => i).filter((i) => !over[i]),
+      opts.chunk,
+    ),
     lanes,
-    async (i, lane) => {
-      checkAbort()
-      evals[i] = await analyse(fens[i], opts.depth, lane)
+    async (i, lane, fresh) => {
+      evals[i] = await evaluate(i, i < bookPlies ? Math.min(opts.depth, opts.bookDepth ?? BOOK_DEPTH) : opts.depth, lane, fresh, false)
       opts.onProgress?.(++done, total)
     },
   )
-  const bookPlies = countBookPlies(moves, opts.bookEpds)
   const build = () =>
     buildReview(
       {
-        gameId: game.id,
+        ...reviewInput(game),
         moves,
         evals,
         bookPlies,
-        clocks: game.clocks,
-        initialTime: game.initialTime,
-        whiteRating: game.whiteRating,
-        blackRating: game.blackRating,
-        result: game.result,
       },
       opts.depth,
     )
   const first = build()
-  if (!deep) return first
+  if (!deep) return { review: first, evals }
   const plies = deepCandidates(first, opts.deepLimits?.maxPlies ?? MAX_DEEP_PLIES, opts.deepLimits?.nearGreat ?? true)
   // La posición de antes: la diferencia entre sus dos líneas decide «Gran jugada» y, si la jugada es la mejor, su línea
   // da también la evaluación de después. En los sacrificios se repasa además la de después: si el motor no pone el
@@ -174,14 +211,23 @@ export async function analyzeGame(game: ImportedGame, analyse: Analyser, opts: A
   // Con tope de tiempo puede no llegar a `deep`: se anota la menor profundidad alcanzada.
   let reached = deep
   let again = 0
-  await runInLanes(positions, lanes, async (i, lane) => {
-    checkAbort()
-    const e = await analyse(fens[i], deep, lane)
-    evals[i] = e
-    if (e.depth > 0) reached = Math.min(reached, e.depth)
+  // Las seguidas van juntas (la de después de un sacrificio ayuda a la de antes); cada grupo, con la memoria vacía.
+  const groups: number[][] = []
+  for (const i of positions) {
+    const g = groups.at(-1)
+    if (g?.at(-1) === i - 1) g.push(i)
+    else groups.push([i])
+  }
+  await runInLanes(groups, lanes, async (i, lane, fresh) => {
+    const e = await evaluate(i, deep, lane, fresh, true)
+    // Si el tope la cortó antes que en la primera pasada, vale la primera.
+    if (e.depth >= evals[i].depth) {
+      evals[i] = e
+      reached = Math.min(reached, e.depth)
+    }
     opts.onProgress?.(fens.length + ++again / positions.length, total)
   })
   if (!positions.length) opts.onProgress?.(total, total)
   const review = build()
-  return positions.length ? { ...review, deepDepth: Math.max(reached, opts.depth), deepPlies: positions.length } : review
+  return { review: positions.length ? { ...review, deepDepth: Math.max(reached, opts.depth), deepPlies: positions.length } : review, evals }
 }

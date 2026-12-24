@@ -54,11 +54,7 @@ export const LETTER = Object.fromEntries(Object.entries(CODE).map(([k, v]) => [v
 export type ProfileId = 'banco' | 'ordenador' | 'movil' | 'baja'
 export const APP_PROFILES: ProfileId[] = ['ordenador', 'movil', 'baja']
 
-/**
- * Nodos por milisegundo de un motor del ordenador donde se fijó la línea base, con los 6 de la app a la vez.
- * Los topes de la app son de tiempo; aquí se pasan a nodos para que el resultado sea siempre el mismo, aunque el
- * equipo vaya cargado, y para poder imitar aparatos más lentos.
- */
+/** Nodos por milisegundo de un motor en este ordenador, con los 6 de la app a la vez: para estimar el tiempo de cada perfil. */
 export const DESKTOP_NODES_PER_MS = 550
 
 export interface Profile {
@@ -78,12 +74,8 @@ export const PROFILES: Record<ProfileId, Profile> = {
 }
 
 export interface AppPlan extends AnalysisPlan {
-  /** Topes en nodos equivalentes a los de tiempo. */
-  baseNodes?: number
-  deepNodes: number
+  chunk?: number
+  bookDepth?: number
 }
-export function appPlan(p: Profile): AppPlan {
-  const plan = analysisPlan(p.device!)
-  const nodes = (ms: number) => Math.round((ms * DESKTOP_NODES_PER_MS) / p.slowdown)
-  return { ...plan, baseNodes: plan.baseMs === undefined ? undefined : nodes(plan.baseMs), deepNodes: nodes(plan.deepMs) }
-}
+/** El plan de la app en ese aparato; `over` cambia algún valor para probarlo (`--plan`). */
+export const appPlan = (p: Profile, over: Partial<AppPlan> = {}): AppPlan => ({ ...analysisPlan(p.device!), ...over })

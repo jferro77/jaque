@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { Chess } from 'chess.js'
-import { analyzeGame, deepCandidates, runInLanes, type Analyser } from './analyzeGame'
+import { analyzeGame, chunksOf, deepCandidates, runInLanes, type Analyser, type SearchOptions } from './analyzeGame'
 import type { ImportedGame } from './types'
 import type { GameReview, MoveReview } from './review'
 
@@ -21,7 +21,8 @@ function fakeEngine() {
       return depth >= 16
         ? { depth, lines: [{ cp: 20, pv: ['g1f3'] }, { cp: 10, pv: ['d2d4'] }] }
         : { depth, lines: [{ cp: 20, pv: ['g1f3'] }, { cp: -300, pv: ['d2d4'] }] }
-    return { depth, lines: [{ cp: 20, pv: [] }] }
+    // La jugada hecha está entre las líneas: no hace falta buscarla aparte.
+    return { depth, lines: [{ cp: 20, pv: ['e2e4'] }, { cp: 20, pv: ['e7e5'] }] }
   }
   return { analyse, calls }
 }
@@ -69,25 +70,59 @@ describe('Profundidad adaptativa', () => {
 
   it('reparte cada posición una sola vez y, si un carril falla, los demás paran', async () => {
     const seen: number[] = []
-    await runInLanes([0, 1, 2, 3, 4, 5, 6], 3, async (i, lane) => {
+    await runInLanes(chunksOf([0, 1, 2, 3, 4, 5, 6], 2), 3, async (i, lane) => {
       await new Promise((r) => setTimeout(r, lane * 4))
       seen.push(i)
     })
     expect(seen.sort()).toEqual([0, 1, 2, 3, 4, 5, 6])
     const order: number[] = []
-    await runInLanes([0, 1, 2, 3], 1, async (i) => void order.push(i))
-    expect(order).toEqual([3, 2, 1, 0]) // de atrás hacia delante: aprovecha la tabla hash
+    const fresh: number[] = []
+    await runInLanes(chunksOf([0, 1, 2, 3, 4], 3), 1, async (i, _lane, f) => void (order.push(i), f && fresh.push(i)))
+    expect(fresh).toEqual([4, 1]) // cada tramo empieza con la memoria vacía
+    expect(order).toEqual([4, 3, 2, 1, 0]) // de atrás hacia delante: aprovecha la tabla hash
     await runInLanes([], 3, async () => expect.unreachable())
     let runs = 0
     await expect(
-      runInLanes(Array.from({ length: 50 }, (_, i) => i), 2, async (i) => {
+      runInLanes(chunksOf(Array.from({ length: 50 }, (_, i) => i), 5), 2, async (i) => {
         runs++
         await new Promise((r) => setTimeout(r, 1))
-        if (i === 23) throw new Error('fallo')
+        if (i === 47) throw new Error('fallo')
       }),
     ).rejects.toThrow('fallo')
     await new Promise((r) => setTimeout(r, 20))
     expect(runs).toBeLessThan(8)
+  })
+
+  it('la jugada hecha se busca desde la misma posición y a la profundidad alcanzada, si no está entre las líneas', async () => {
+    const asked: [number, SearchOptions][] = []
+    const analyse: Analyser = async (fen, depth, _lane, o = {}) => {
+      asked.push([depth, o])
+      if (o.only) return { depth, lines: [{ cp: -60, pv: [o.only] }] }
+      // Tras 1.e4 e5 el tope corta a prof. 11 y la mejor es otra; la posición siguiente diría que Cf3 pierde una pieza.
+      if (fen === afterE5) return { depth: 11, lines: [{ cp: 40, pv: ['b1c3'] }, { cp: 30, pv: ['d2d4'] }] }
+      return { depth, lines: [{ cp: fen.includes('5N2') ? 300 : 20, pv: ['e2e4'] }, { cp: 20, pv: ['e7e5'] }] }
+    }
+    const r = await analyzeGame(game, analyse, { bookEpds: new Set(), depth: 12 })
+    expect(asked.filter(([, o]) => o.only)).toEqual([[11, { only: 'g1f3', deep: false }]])
+    expect(r.moves[2].wpAfter).toBeGreaterThan(0.4)
+  })
+
+  it('la teoría se mira a poca profundidad y sin buscar la jugada hecha', async () => {
+    const depths: number[] = []
+    const analyse: Analyser = async (_fen, depth, _lane, o = {}) => {
+      expect(o.only).toBeUndefined()
+      depths.push(depth)
+      return { depth, lines: [{ cp: 0, pv: ['a1a1'] }] }
+    }
+    const epd = (sans: string[]) => {
+      const c = new Chess()
+      sans.forEach((s) => c.move(s))
+      return c.fen().split(' ').slice(0, 4).join(' ')
+    }
+    const bookEpds = new Set([epd(['e4']), epd(['e4', 'e5']), epd(['e4', 'e5', 'Nf3'])])
+    const r = await analyzeGame(game, analyse, { bookEpds, depth: 14 })
+    expect(r.moves.map((m) => m.cls)).toEqual(['book', 'book', 'book'])
+    expect(depths).toEqual([14, 10, 10, 10])
   })
 
   it('no repasa si la profundidad base ya es la del repaso', async () => {

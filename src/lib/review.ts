@@ -18,7 +18,7 @@ import { t } from '../i18n/index.ts'
  * Cambia al subir umbrales o fórmulas. Lo ya analizado con otra versión sigue valiendo: actualizar la app nunca lo
  * rehace sola (tarda y gasta batería); se puede pedir en los ajustes del análisis.
  */
-export const REVIEW_VERSION = 5
+export const REVIEW_VERSION = 6
 
 export type MoveClass =
   | 'brilliant'
@@ -92,7 +92,10 @@ export interface EngineLine extends Score {
 /** Evaluación de una posición: líneas ordenadas (multipv 1, 2…), desde el bando que mueve. */
 export interface PositionEval {
   lines: EngineLine[]
+  /** Profundidad alcanzada (un tope puede cortar antes de la pedida). Todas las líneas son de esa misma. */
   depth: number
+  /** La jugada hecha, buscada desde esta misma posición y a la misma profundidad, si no está entre las líneas. */
+  played?: EngineLine
 }
 
 /** Expectativa de puntos (0..1) del bando que mueve. Curva logística sobre centipeones. */
@@ -356,14 +359,16 @@ export function findSacrifice(before: Chess, move: Move, after: Chess, minGain =
   if (before.isCheck() || after.isCheckmate() || move.promotion) return null
   const me = move.color
   const captured = move.captured ? VALUE[move.captured] : 0
+  // Primero lo que decide casi siempre: si no queda ninguna pieza en prise, no hay nada más que mirar (calcularlo pesa).
+  const left = enPrise(after, me).filter((p) => p.gain >= minGain && VALUE[p.type] > captured)
+  if (!left.length) return null
   const prevGain = new Map(enPrise(before, me).map((p) => [p.sq, p.gain]))
   // Piezas que ya estaban en prise antes de la jugada anterior del rival: dejarlas no es un sacrificio nuevo.
   const prev = prevFen ? new Chess(prevFen) : null
   const olderGain = new Map(prev ? enPrise(prev, me).map((p) => [p.sq, p.gain]) : [])
   const calm = ![...olderGain.values()].some((g) => g >= 2)
   let best: Sacrifice | null = null
-  for (const p of enPrise(after, me)) {
-    if (p.gain < minGain || VALUE[p.type] <= captured) continue
+  for (const p of left) {
     const moved = p.sq === move.to
     // Una pieza que ya estaba en prise solo cuenta si se podía salvar (dejarla es ignorar la amenaza a propósito).
     // Ignorar la amenaza (dejar en prise una pieza que el rival acaba de atacar, pudiendo salvarla) sí cuenta, como
@@ -868,8 +873,9 @@ export function buildReview(input: ReviewInput, depth = 0, now = Date.now()): Ga
     const sAfterOpp = sideScore(evAfter, chess)
     const lines = evBefore?.lines ?? []
     const idx = lines.findIndex((l) => l.pv[0] === uci)
-    // Si la jugada está entre las líneas del motor, se usa esa evaluación (misma búsqueda, menos ruido).
-    const sAfter: Score = idx >= 0 ? lines[idx] : neg(sAfterOpp)
+    // La jugada hecha y la mejor se comparan desde la misma posición y a la misma profundidad.
+    const own = idx >= 0 ? lines[idx] : evBefore?.played?.pv[0] === uci ? evBefore.played : undefined
+    const sAfter: Score = own ?? neg(sAfterOpp)
     const wpBefore = ep(sBefore)
     let wpAfter = idx === 0 ? wpBefore : ep(sAfter)
     if (mated) wpAfter = 1

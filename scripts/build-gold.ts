@@ -9,7 +9,7 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs'
 import { Chess } from 'chess.js'
-import { bookPositions, buildReview, CLASS_INFO, countBookPlies, type MoveClass, type PositionEval } from '../src/lib/review.ts'
+import { bookPositions, buildReview, CLASS_INFO, countBookPlies, type MoveClass, type EngineLine, type PositionEval } from '../src/lib/review.ts'
 import { loadBank } from './lib/evalBank.ts'
 
 /** Lo que aún no sale y la fase del plan que lo arregla. Clave: partida y jugada, como en el documento. */
@@ -17,11 +17,10 @@ const PENDING: Record<string, number> = {
   '190175609698 26…Thd8': 4,
   '189945701526 34…Txc1': 4,
   '190201748490 13.a4': 5,
-  '190049988958 16.g4': 5,
+  '190049988958 10.De2+': 5,
   '190293249550 33…Dc6': 6,
   '190203200864 11…c6': 6,
   '189996296636 7…h6': 6,
-  '189990989660 4.c3': 6,
   '189446719942 2.a3': 6,
 }
 /** Donde el criterio no es la clase de Chess.com: pérdida de 0,002 o menos es Mejor («Varias jugadas igual de buenas»). */
@@ -48,10 +47,13 @@ for (const line of doc.split(/\r?\n/)) {
   const fens = [chess.fen(), ...g.moves.map((m) => (chess.move(m), chess.fen()))]
   const at = fens.indexOf(fen)
   if (at < 0) throw new Error(`${key}: esa posición no sale en la partida`)
-  const evals = fens.map((f): PositionEval => {
+  const evals = fens.map((f, i): PositionEval => {
     const e = cache[`16|${f}`]
     if (!e && !new Chess(f).isGameOver()) throw new Error(`${key}: faltan evaluaciones; ejecuta antes «npm run eval:review»`)
-    return { depth: e?.depth ?? 0, lines: (e?.lines ?? []).map((l) => ({ ...l, pv: l.pv.slice(0, 10) })) }
+    const cut = (l: EngineLine): EngineLine => ({ ...l, pv: l.pv.slice(0, 10) })
+    // La jugada hecha, si no estaba entre las líneas (como en la app).
+    const played = g.moves[i] && cache[`16|${f}|${new Chess(f).move(g.moves[i]).lan}`]?.lines[0]
+    return { depth: e?.depth ?? 0, lines: (e?.lines ?? []).map(cut), ...(played && { played: cut(played) }) }
   })
   const bookPlies = countBookPlies(g.moves, book)
   const ratings = { whiteRating: g.white.rating, blackRating: g.black.rating }

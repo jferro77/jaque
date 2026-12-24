@@ -35,12 +35,12 @@ describe('Profundidad según el dispositivo', () => {
     expect(analysisWorkers({ mobile: false })).toBe(1)
   })
   it('el plan de análisis junta todo lo del dispositivo (lo comparten la app y el banco de pruebas)', () => {
-    expect(analysisPlan({ cores: 16, memoryGB: 8, mobile: false })).toEqual({ depth: 16, deepDepth: undefined, lines: 2, lanes: 6, deepLimits: { maxPlies: 4, nearGreat: true }, baseMs: 4000, deepMs: 1500 })
-    expect(analysisPlan({ cores: 8, memoryGB: 4, mobile: true })).toEqual({ depth: 14, deepDepth: 16, lines: 2, lanes: 2, deepLimits: { maxPlies: 3, nearGreat: false, maxPositions: 6 }, baseMs: 4000, deepMs: 1500 })
+    expect(analysisPlan({ cores: 16, memoryGB: 8, mobile: false })).toEqual({ depth: 16, deepDepth: undefined, lines: 2, lanes: 6, deepLimits: { maxPlies: 4, nearGreat: true }, baseNodes: 2_200_000, deepNodes: 825_000 })
+    expect(analysisPlan({ cores: 8, memoryGB: 4, mobile: true })).toEqual({ depth: 14, deepDepth: 16, lines: 2, lanes: 2, deepLimits: { maxPlies: 3, nearGreat: false, maxPositions: 6 }, baseNodes: 687_500, deepNodes: 257_813 })
     // Gama baja: la base, a prof. 10, no lleva tope de tiempo.
-    expect(analysisPlan({ cores: 4, memoryGB: 2, mobile: true })).toMatchObject({ depth: 10, deepDepth: 16, lanes: 1, baseMs: undefined })
+    expect(analysisPlan({ cores: 4, memoryGB: 2, mobile: true })).toMatchObject({ depth: 10, deepDepth: 16, lanes: 1, baseNodes: undefined })
     // Profundidad elegida a mano.
-    expect(analysisPlan({ cores: 4, memoryGB: 2, mobile: true }, 14)).toMatchObject({ depth: 14, deepDepth: 16, baseMs: 4000 })
+    expect(analysisPlan({ cores: 4, memoryGB: 2, mobile: true }, 14)).toMatchObject({ depth: 14, deepDepth: 16, baseNodes: 343_750 })
   })
   it('repasa a 16 solo si la base no llega', () => {
     expect(deepDepthFor(10)).toBe(16)

@@ -89,7 +89,7 @@ for (const g of games) {
     result: '*',
     moves: g.moves,
   }
-  const review = await analyzeGame(game, eng.analyse, { bookEpds, depth: 12, deepDepth: 16 })
+  const review = await analyzeGame(game, (fen, depth, _lane, o) => eng.analyse(fen, depth, o?.only), { bookEpds, depth: 12, deepDepth: 16 })
   for (const m of review.moves) {
     const before = new Chess(m.fenBefore)
     const after = new Chess(m.fenBefore)

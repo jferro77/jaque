@@ -6,11 +6,11 @@ import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
 import { constants, setPriority } from 'node:os'
 import { Chess } from 'chess.js'
-import { analyzeGame, type Analyser, type AnalyzeOptions } from '../../src/lib/analyzeGame.ts'
+import { analyzeGame, type Analyser } from '../../src/lib/analyzeGame.ts'
 import { deepLimits } from '../../src/lib/device.ts'
 import { REVIEW_VERSION, TUNING, type GameReview, type MoveClass, type PositionEval, type Score } from '../../src/lib/review.ts'
 import type { ImportedGame } from '../../src/lib/types.ts'
-import { appEngines } from './appEngine.ts'
+import { appEngines, type SearchCache } from './appEngine.ts'
 import { cachedEngine } from './engine.ts'
 import { appPlan, CODE, loadBank, PROFILES, type AppPlan, type BankGame, type Group, type ProfileId } from './evalBank.ts'
 import { CANDIDATES } from './evalCandidates.ts'
@@ -24,6 +24,8 @@ export interface Job {
   depth: number
   deep: number
   full: boolean
+  /** Valores del plan que se cambian para probarlos. */
+  plan?: Partial<AppPlan>
   /** Medir también las reglas propuestas. */
   candidates: boolean
 }
@@ -55,17 +57,16 @@ export interface GameResult {
   evals: string
   /** Posiciones calculadas ahora (no estaban en la caché). */
   computed: number
+  /** Nodos buscados, como la app: los del motor que más trabajó y los de todos. */
+  cost?: Cost
   /** Solo en `banco`: evaluaciones nuevas, que guarda el proceso principal. */
   fresh?: Record<string, PositionEval>
 }
 
+type Cost = { elapsed: number; total: number }
 type Evals = Record<string, PositionEval>
-/** Caché de una partida como la app: la pasada base y, por conjunto de posiciones repasadas, el repaso. */
-interface AppCache {
-  plan: string
-  base: Evals
-  deep: Record<string, Evals>
-}
+/** Clave de una búsqueda: la posición y, si solo se buscó una jugada, cuál. */
+const askKey = (fen: string, only?: string) => (only ? `${fen}|${only}` : fen)
 
 const games = new Map(loadBank().map((g) => [g.id, g]))
 let bookEpds: Set<string>
@@ -91,6 +92,7 @@ interface Reviewed {
   /** La evaluación que se usó en cada posición (la del repaso, si lo hubo). */
   used: Evals
   computed: number
+  cost?: Cost
   fresh?: Evals
 }
 
@@ -102,64 +104,38 @@ async function reviewBank(g: BankGame, job: Job): Promise<Reviewed> {
   const used: Evals = {}
   const fresh: Evals = {}
   const start = eng.computed
-  const analyse: Analyser = async (fen, depth) => {
+  const analyse: Analyser = async (fen, depth, _lane, { only } = {}) => {
     const n = eng.computed
-    const e = await eng.analyse(fen, depth)
-    if (eng.computed > n) fresh[`${depth}|${fen}`] = e
-    return (used[fen] = e)
+    const e = await eng.analyse(fen, depth, only)
+    if (eng.computed > n) fresh[`${depth}|${askKey(fen, only)}`] = e
+    return (used[askKey(fen, only)] = e)
   }
-  const review = await analyzeGame(imported(g), analyse, { bookEpds, depth: job.depth, deepDepth: job.deep, deepLimits: deepLimits({ mobile: false }) })
+  const review = await analyzeGame(imported(g), analyse, { bookEpds, depth: job.depth, deepDepth: job.deep, bookDepth: job.depth, deepLimits: deepLimits({ mobile: false }) })
   return { review, used, computed: eng.computed - start, fresh }
 }
 
-const setKey = (fens: Iterable<string>) => createHash('sha1').update([...fens].sort().join('\n')).digest('hex').slice(0, 12)
-
-async function reviewApp(g: BankGame, plan: AppPlan, profile: ProfileId): Promise<Reviewed> {
-  const dir = `${CACHE}/app-${profile}`
+async function reviewApp(g: BankGame, plan: AppPlan): Promise<Reviewed> {
+  const dir = `${CACHE}/app`
   const file = `${dir}/${g.id}.json`
-  const planKey = JSON.stringify(plan)
-  let cache: AppCache = { plan: planKey, base: {}, deep: {} }
-  if (existsSync(file)) {
-    const old: AppCache = JSON.parse(readFileSync(file, 'utf8'))
-    if (old.plan === planKey) cache = old
-  }
-  const opts: AnalyzeOptions = { bookEpds, depth: plan.depth, deepDepth: plan.deepDepth, deepLimits: plan.deepLimits, lanes: plan.lanes }
-  const game = imported(g)
-  // Con la caché: vale un repaso guardado solo si repasó justo las mismas posiciones (la tabla hash depende de todas).
-  if (Object.keys(cache.base).length)
-    for (const [key, deep] of Object.entries(cache.deep).reverse()) {
-      const asked = new Set<string>()
-      const used: Evals = { ...cache.base }
-      const review = await analyzeGame(
-        game,
-        async (fen, depth) => {
-          if (depth === plan.depth) return cache.base[fen]
-          asked.add(fen)
-          return (used[fen] = deep[fen] ?? cache.base[fen])
-        },
-        opts,
-      )
-      if (setKey(asked) === key) return { review, used, computed: 0 }
-    }
-  // Si falta algo se repite la partida entera desde cero, como haría la app.
-  const engines = appEngines(plan)
-  const base: Evals = {}
-  const deep: Evals = {}
-  let computed = 0
+  const cache: SearchCache = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : {}
+  const engines = appEngines(plan, cache)
+  const used: Evals = {}
   const review = await analyzeGame(
-    game,
-    async (fen, depth, lane) => {
-      computed++
-      return ((depth === plan.depth ? base : deep)[fen] = await engines.analyse(fen, depth, lane))
-    },
-    opts,
+    imported(g),
+    async (fen, depth, lane, o = {}) => (used[askKey(fen, o.only)] = await engines.analyse(fen, depth, lane, o)),
+    { bookEpds, depth: plan.depth, deepDepth: plan.deepDepth, deepLimits: plan.deepLimits, lanes: plan.lanes, chunk: plan.chunk, bookDepth: plan.bookDepth },
   )
   engines.close()
-  cache = { plan: planKey, base, deep: { ...cache.deep, [setKey(Object.keys(deep))]: deep } }
-  mkdirSync(dir, { recursive: true })
-  writeFileSync(`${file}.tmp`, JSON.stringify(cache))
-  renameSync(`${file}.tmp`, file)
-  return { review, used: { ...base, ...deep }, computed }
+  const computed = engines.computed()
+  if (computed) {
+    mkdirSync(dir, { recursive: true })
+    // Otro proceso puede estar con la misma partida en otro perfil: se junta con lo que haya guardado.
+    const now: SearchCache = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : {}
+    const tmp = `${file}.${process.pid}.tmp`
+    writeFileSync(tmp, JSON.stringify({ ...now, ...cache }))
+    renameSync(tmp, file)
+  }
+  return { review, used, computed, cost: engines.cost() }
 }
 
 const DEFAULTS = { ...TUNING }
@@ -170,7 +146,7 @@ const only = (s: Score): Score => (s.mate !== undefined ? { mate: s.mate } : { c
 function scores(review: GameReview, used: Evals, i: number): { before: Score; after: Score } {
   const m = review.moves[i]
   const lines = used[m.fenBefore]?.lines ?? []
-  const own = lines.find((l) => l.pv[0] === m.uci)
+  const own = lines.find((l) => l.pv[0] === m.uci) ?? used[askKey(m.fenBefore, m.uci)]?.lines[0]
   const chess = new Chess(m.fenBefore)
   chess.move(m.san)
   const next = used[chess.fen()]?.lines[0]
@@ -181,7 +157,7 @@ function scores(review: GameReview, used: Evals, i: number): { before: Score; af
 async function run(job: Job): Promise<GameResult> {
   const g = games.get(job.game)!
   const profile = PROFILES[job.profile]
-  const review = () => (profile.device ? reviewApp(g, appPlan(profile), job.profile) : reviewBank(g, job))
+  const review = () => (profile.device ? reviewApp(g, appPlan(profile, job.plan)) : reviewBank(g, job))
   Object.assign(TUNING, DEFAULTS)
   const main = await review()
   let computed = main.computed
@@ -223,6 +199,7 @@ async function run(job: Job): Promise<GameResult> {
     accuracy: { ours: [main.review.white.accuracy, main.review.black.accuracy], theirs: g.accuracy && [g.accuracy.white, g.accuracy.black] },
     evals: createHash('sha1').update(JSON.stringify(main.review.moves.map((m) => main.used[m.fenBefore] ?? null))).digest('hex').slice(0, 10),
     computed,
+    cost: main.cost,
     ...(Object.keys(fresh).length && { fresh }),
   }
 }

@@ -1,5 +1,5 @@
-import type { EngineLine, PositionEval } from '../../lib/review'
-import { parseBestMove, parseInfo, type EngineInfo } from '../../lib/uci'
+import type { PositionEval } from '../../lib/review'
+import { lineCollector, parseBestMove, parseInfo, type EngineInfo } from '../../lib/uci'
 import { ENGINE_HASH_MB } from '../../lib/device'
 import { writePerf } from '../../lib/perf'
 import { t } from '../../i18n'
@@ -9,6 +9,19 @@ export const ENGINE_START_MS = 60_000
 /** Si a estas alturas no ha arrancado, se mira si el WASM se puede descargar (el worker no avisa cuando no puede). */
 export const ENGINE_PROBE_MS = 4000
 const ENGINE_URL = `${import.meta.env.BASE_URL}engine/stockfish-19-lite-single`
+
+export interface SearchLimits {
+  depth?: number
+  multipv?: number
+  /** Tope en nodos: a diferencia del tiempo, da siempre el mismo resultado. */
+  nodes?: number
+  /** Tope de tiempo (ms). */
+  movetime?: number
+  /** Vaciar antes la memoria del motor. */
+  fresh?: boolean
+  /** Buscar solo esta jugada (UCI). */
+  only?: string
+}
 
 /**
  * Stockfish 19 lite single-thread en un Web Worker (no necesita COOP/COEP).
@@ -102,22 +115,18 @@ export class Engine {
     this.fail(t('El motor de análisis se ha cerrado.'))
   }
 
-  /** Mejores líneas de la posición (desde el bando que mueve) a la profundidad pedida (con `movetime`, como mucho ese tiempo). */
-  async lines(fen: string, depth: number, multipv = 2, movetime?: number): Promise<PositionEval & { stopped?: boolean }> {
-    const lines: EngineLine[] = []
-    let reached = 0
+  /** Mejores líneas de la posición (desde el bando que mueve) a la profundidad pedida, o a la que lleguen los topes (un número: ms). */
+  async lines(fen: string, depth: number, multipv = 2, limits: number | Omit<SearchLimits, 'depth' | 'multipv'> = {}): Promise<PositionEval & { stopped?: boolean }> {
+    const out = lineCollector()
     const mine = this.seq + 1
-    await this.analyse(fen, { depth, multipv, movetime }, (i) => {
-      lines[i.multipv - 1] = { cp: i.cp, mate: i.mate, pv: i.pv }
-      reached = i.depth
-    })
-    return { lines: lines.filter(Boolean), depth: reached, ...(this.seq !== mine && { stopped: true }) }
+    await this.analyse(fen, { ...(typeof limits === 'number' ? { movetime: limits } : limits), depth, multipv }, out.add)
+    return { ...out.result(), ...(this.seq !== mine && { stopped: true }) }
   }
 
   /** Analiza `fen`; llama a onInfo con cada línea "info" y resuelve con la mejor jugada. */
   analyse(
     fen: string,
-    opts: { depth?: number; multipv?: number; movetime?: number } = {},
+    opts: SearchLimits = {},
     onInfo?: (info: EngineInfo) => void,
   ): Promise<string | null> {
     // Detiene la que esté en marcha y se pone a la cola. Dos peticiones a la vez no se pisan: antes, las dos
@@ -134,7 +143,7 @@ export class Engine {
 
   private search(
     fen: string,
-    opts: { depth?: number; multipv?: number; movetime?: number },
+    opts: SearchLimits,
     mine: number,
     onInfo?: (info: EngineInfo) => void,
   ): Promise<string | null> {
@@ -148,12 +157,13 @@ export class Engine {
           resolve(parseBestMove(l))
         }
       }
+      if (opts.fresh) this.send('ucinewgame')
       this.send(`setoption name MultiPV value ${opts.multipv ?? 1}`)
       this.send(`position fen ${fen}`)
-      // Con los dos límites, Stockfish para en el primero que alcance.
-      const limits = [opts.depth && `depth ${opts.depth}`, opts.movetime && `movetime ${opts.movetime}`].filter(Boolean)
+      // Con varios límites, Stockfish para en el primero que alcance.
+      const limits = [opts.depth && `depth ${opts.depth}`, opts.nodes && `nodes ${opts.nodes}`, opts.movetime && `movetime ${opts.movetime}`].filter(Boolean)
       // Si mientras esperaba se pidió otra (o se paró), lo mínimo para tener una jugada y dejar paso.
-      this.send(`go ${this.seq !== mine ? 'depth 1' : limits.length ? limits.join(' ') : 'depth 18'}`)
+      this.send(`go ${this.seq !== mine ? 'depth 1' : limits.length ? limits.join(' ') : 'depth 18'}${opts.only ? ` searchmoves ${opts.only}` : ''}`)
     })
   }
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatEval, parseBestMove, parseInfo, whitePov } from './uci'
+import { formatEval, lineCollector, parseBestMove, parseInfo, whitePov } from './uci'
 
 describe('uci', () => {
   it('parsea info con cp', () => {
@@ -31,5 +31,20 @@ describe('uci', () => {
     expect(formatEval({ cp: 134 })).toBe('+1.3')
     expect(formatEval({ cp: -40 })).toBe('-0.4')
     expect(formatEval({ mate: -2 })).toBe('#-2')
+  })
+
+  it('si un tope corta la búsqueda, se queda con la última vuelta completa', () => {
+    const c = lineCollector()
+    const add = (l: string) => c.add(parseInfo(l)!)
+    add('info depth 1 multipv 1 score cp 5 pv a2a3')
+    add('info depth 1 multipv 2 score cp 4 pv b2b3')
+    add('info depth 9 multipv 1 score cp 30 pv e2e4')
+    add('info depth 9 multipv 2 score cp 20 pv d2d4')
+    add('info depth 10 multipv 1 score cp 90 lowerbound pv d2d4')
+    add('info depth 10 multipv 1 score cp 80 pv d2d4')
+    add('info depth 9 multipv 2 score cp 30 pv e2e4')
+    expect(c.result()).toEqual({ depth: 9, lines: [{ cp: 30, mate: undefined, pv: ['e2e4'] }, { cp: 20, mate: undefined, pv: ['d2d4'] }] })
+    add('info depth 10 multipv 2 score cp 25 pv e2e4')
+    expect(c.result()).toMatchObject({ depth: 10, lines: [{ cp: 80 }, { cp: 25 }] })
   })
 })

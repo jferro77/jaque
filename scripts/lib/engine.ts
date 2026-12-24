@@ -6,8 +6,8 @@
 import { createRequire } from 'node:module'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname } from 'node:path'
-import type { EngineLine, PositionEval } from '../../src/lib/review.ts'
-import { parseInfo } from '../../src/lib/uci.ts'
+import type { PositionEval } from '../../src/lib/review.ts'
+import { lineCollector, parseInfo } from '../../src/lib/uci.ts'
 
 type Engine = { processCommand(c: string): void; terminate(): void }
 
@@ -30,23 +30,21 @@ export function cachedEngine(file: string, multipv: number, flavor: Flavor = 'li
     }
     return engine
   }
-  async function analyse(fen: string, depth: number): Promise<PositionEval> {
-    const key = `${depth}|${fen}`
+  async function analyse(fen: string, depth: number, only?: string): Promise<PositionEval> {
+    const key = `${depth}|${fen}${only ? `|${only}` : ''}`
     if (cache[key]) return cache[key]
     const eng = get()
     const result = await new Promise<PositionEval>((resolve) => {
-      const lines: EngineLine[] = []
-      let reached = 0
+      const out = lineCollector()
       listener = (l) => {
         const info = parseInfo(l)
-        if (info && info.pv.length) {
-          lines[info.multipv - 1] = { cp: info.cp, mate: info.mate, pv: info.pv }
-          reached = info.depth
-        } else if (l.startsWith('bestmove')) resolve({ lines: lines.filter(Boolean), depth: reached })
+        if (info && info.pv.length) out.add(info)
+        else if (l.startsWith('bestmove')) resolve(out.result())
       }
       eng.processCommand('ucinewgame')
+      eng.processCommand(`setoption name MultiPV value ${only ? 1 : multipv}`)
       eng.processCommand(`position fen ${fen}`)
-      eng.processCommand(`go depth ${depth}`)
+      eng.processCommand(`go depth ${depth}${only ? ` searchmoves ${only}` : ''}`)
     })
     cache[key] = result
     computed++

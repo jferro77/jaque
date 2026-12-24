@@ -2536,7 +2536,7 @@ El usuario quiere que la revisión salga «igualita que Chess.com». Con la cach
 - Pruebas: `lib/tournament.test.ts` y `e2e/tournament.spec.ts`. **Sin publicar** en la web ni instalar en el móvil.
 
 ## Análisis de partidas — plan 2 (2026-12-24)
-- Plan nuevo de 10 fases en `docs/plan-analisis-2.md` (la 0, la 1 y la 2 están hechas, abajo). **Siguiente: Fase 3**,
+- Plan nuevo de 10 fases en `docs/plan-analisis-2.md` (de la 0 a la 3, hechas, abajo). **Siguiente: Fase 4**,
   evaluaciones comparables y guardadas.
 - Medido hoy a prof. 16: 62,4 % exacto, 90 % con la clase vecina y 135 discrepancias graves; 58 de los 75 fallos que
   Jaque no ve están en posiciones ya decididas.
@@ -2586,3 +2586,17 @@ El usuario quiere que la revisión salga «igualita que Chess.com». Con la cach
   pero solo hay 3–5 casos y allí suma 1 acierto; la mejora grande es en el ajuste.
 - **No se han podido ampliar los datos**: Chess.com exige cuenta y captcha. Lo que falta está anotado en el plan.
 - `scripts/fixtures/eval-review-before.json` (clases de la v3) ya no se usa. **Sin publicar** en la web ni instalar en el móvil.
+
+### Fase 3 — Evaluaciones comparables y guardadas ✅ (2026-12-24)
+- Analizar la misma partida da siempre lo mismo: cada tramo de 8 posiciones empieza con la memoria del motor vacía (`chunksOf` y
+  `runInLanes` en `lib/analyzeGame.ts`) y los topes van en nodos (`MAX_NODES` en `lib/device.ts`). Las posiciones de teoría se
+  miran a prof. 10. `lineCollector` (`lib/uci.ts`) descarta la vuelta a medias cuando un tope corta la búsqueda.
+- La jugada hecha se busca desde la misma posición que la mejor (`PositionEval.played`).
+- Tabla nueva `gameEvals` (Dexie v9, solo en el dispositivo, ~9 KB por partida). `reclassifyOutdated` aplica las reglas nuevas al
+  abrir la app, sin motor. Las partidas analizadas antes no tienen evaluaciones: hay que rehacerlas a mano una vez.
+- `REVIEW_VERSION` 5 → 6. Nota del examen: ordenador 65,7 % y 30 graves; móvil 67,3 % y 26; gama baja 61,5 % y 31. En
+  conjunto es neutro (cambios dentro del ruido del motor) y la línea base se ha vuelto a fijar. Detalle y pruebas descartadas
+  (3 líneas, repasar dudosas), en el plan.
+- Banco: las búsquedas se guardan por contenido en `.cache/eval-review/app/`, comunes a todos los perfiles, y
+  `--plan='{"lines":3}'` prueba variantes. `review.gold.test.ts`: 8 ejemplos pendientes (antes 9; dos arreglados y uno nuevo).
+- **Sin publicar** en la web ni instalar en el móvil.

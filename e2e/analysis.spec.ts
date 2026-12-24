@@ -67,6 +67,62 @@ test('si el motor no se puede descargar, avisa y deja reintentar', async ({ page
   await expect(page.getByText(/Stockfish prof\. 12/)).toBeVisible({ timeout: 45_000 })
 })
 
+/** Lee de la base de datos de la app la revisión y las evaluaciones guardadas de una partida. */
+const stored = (page: Page, id: string) =>
+  page.evaluate(async (id) => {
+    const db = await new Promise<IDBDatabase>((ok, ko) => {
+      const r = indexedDB.open('jaque')
+      r.onsuccess = () => ok(r.result)
+      r.onerror = () => ko(r.error)
+    })
+    const get = (table: string) =>
+      new Promise<Record<string, unknown> | undefined>((ok) => {
+        const r = db.transaction(table).objectStore(table).get(id)
+        r.onsuccess = () => ok(r.result)
+      })
+    const out = { review: await get('reviews'), evals: await get('gameEvals') }
+    db.close()
+    return out
+  }, id)
+
+test('en lote o sola, con seis motores o con dos, da lo mismo; y se reclasifica sin motor', async ({ browser }) => {
+  const analyse = async (cores: number, ids: string[]) => {
+    const page = await (await browser.newContext({ serviceWorkers: 'block' })).newPage()
+    const errors = watchErrors(page)
+    await page.addInitScript((c) => Object.defineProperty(Navigator.prototype, 'hardwareConcurrency', { get: () => c }), cores)
+    await skipOnboarding(page)
+    await page.goto('/')
+    await settled(page)
+    await seedGames(page, ids, 11)
+    await page.goto('/?v=review')
+    await page.getByRole('button', { name: /^Analizar/ }).first().click()
+    await expect(page.getByTestId('analyzed-count')).toHaveText(`${ids.length} de ${ids.length} analizadas`, { timeout: 50_000 })
+    errors.check()
+    return page
+  }
+  // La más reciente se analiza primero: «lichess:x» va detrás de otra partida en el lote.
+  const [batch, alone] = await Promise.all([analyse(16, ['lichess:x', 'lichess:y']), analyse(5, ['lichess:x'])])
+  const [a, b] = [await stored(batch, 'lichess:x'), await stored(alone, 'lichess:x')]
+  expect(a.evals).toEqual(b.evals)
+  expect({ ...a.review, analyzedAt: 0 }).toEqual({ ...b.review, analyzedAt: 0 })
+
+  // Como si se hubiera analizado con reglas de otra versión: al abrir la app se pone al día, sin descargar el motor.
+  await alone.evaluate(async (review) => {
+    const db = await new Promise<IDBDatabase>((ok) => {
+      const r = indexedDB.open('jaque')
+      r.onsuccess = () => ok(r.result)
+    })
+    const tx = db.transaction('reviews', 'readwrite')
+    tx.objectStore('reviews').put({ ...review, version: 1, moves: (review.moves as object[]).map((m) => ({ ...m, cls: 'good' })) })
+    await new Promise((ok) => (tx.oncomplete = ok))
+    db.close()
+    localStorage.removeItem('jaque:review-rules')
+  }, b.review!)
+  await alone.route('**/engine/**', (r) => r.abort())
+  await alone.goto('/')
+  await expect.poll(async () => (await stored(alone, 'lichess:x')).review).toEqual(b.review)
+})
+
 // Medición a mano: BENCH=1 npx playwright test analysis --workers=1
 test('medición: un motor frente a varios', async ({ page }) => {
   test.skip(!process.env.BENCH)

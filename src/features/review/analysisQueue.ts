@@ -1,7 +1,7 @@
 import { friendlyError } from '../../lib/format'
 import { Chess } from 'chess.js'
 import { useSyncExternalStore } from 'react'
-import { analyzeGame } from '../../lib/analyzeGame'
+import { analyzeWithEvals } from '../../lib/analyzeGame'
 import { sanLineToUci } from '../../lib/chess'
 import { db, getSetting, gradeCard } from '../../lib/db'
 import { refreshGameStats } from '../../lib/gameStatsCache'
@@ -10,11 +10,12 @@ import { findDeviation } from '../../lib/deviations'
 import { recordReplies } from '../openings/replyStore'
 import { mistakePuzzles } from '../../lib/insights'
 import { openingCardId } from '../../lib/openings'
-import { bookPositions, type GameReview } from '../../lib/review'
+import { packEvals, reclassify } from '../../lib/gameEvals'
+import { bookPositions, REVIEW_VERSION, type GameReview, type PositionEval } from '../../lib/review'
 import { newSrsCard, Rating } from '../../lib/srs'
 import { batteryPause, batteryPauseMessage, parseBatteryPause, type BatteryInfo, type BatteryPause } from '../../lib/analyzeAll'
 import { EnginePool } from '../engine/enginePool'
-import { analysisPlan, analysisWorkers, currentDevice, defaultDepth } from '../../lib/device'
+import { analysisPlan, analysisWorkers, currentDevice, defaultDepth, SAFETY_MOVETIME_MS } from '../../lib/device'
 import { addGameTiming, heapMB, readPerf, writePerf } from '../../lib/perf'
 import type { ImportedGame } from '../../lib/db'
 import { t } from '../../i18n'
@@ -56,14 +57,15 @@ async function analyzeOne(eng: EnginePool, g: ImportedGame, depth: number, bookE
   let deepPositions = 0
   let deepMs = 0
   let heapPeak = readPerf().heapPeakMB ?? 0
-  const review = await analyzeGame(
+  const { review, evals } = await analyzeWithEvals(
     g,
-    async (fen, d, lane) => {
+    async (fen, d, lane, { fresh, only, deep } = {}) => {
       const t = performance.now()
-      const r = await eng.lines(fen, d, plan.lines, d === depth ? plan.baseMs : plan.deepMs, lane)
-      if (d === depth) positions++
-      else {
-        deepPositions++
+      const r = await eng.lines(fen, d, only ? 1 : plan.lines, { fresh, only, nodes: deep ? plan.deepNodes : plan.baseNodes, movetime: SAFETY_MOVETIME_MS }, lane)
+      if (!deep) {
+        if (!only) positions++
+      } else {
+        if (!only) deepPositions++
         deepMs += performance.now() - t
       }
       return r
@@ -74,7 +76,7 @@ async function analyzeOne(eng: EnginePool, g: ImportedGame, depth: number, bookE
   heapPeak = Math.max(heapPeak, heapMB() ?? 0)
   const stats = addGameTiming(readPerf(), { seconds, positions, deepPositions, deepSeconds: deepMs / 1000, depth, at: Date.now() })
   writePerf({ ...stats, heapPeakMB: heapPeak || undefined })
-  return { review, seconds }
+  return { review, evals, seconds }
 }
 
 export const workers = () => analysisWorkers(currentDevice())
@@ -299,8 +301,8 @@ async function runAllNow() {
       const g = await db.games.get(ids.shift()!)
       if (!g) continue
       set({ current: g.id, partial: 0 })
-      const { review, seconds } = await analyzeOne(eng, g, settings.depth, bookEpds, signal)
-      await saveReview(g.id, review)
+      const { review, evals, seconds } = await analyzeOne(eng, g, settings.depth, bookEpds, signal)
+      await saveReview(g.id, review, evals)
       times.push(seconds)
       const recent = times.slice(-10)
       set({ done: state.done + 1, secPerGame: recent.reduce((a, x) => a + x, 0) / recent.length })
@@ -347,8 +349,8 @@ async function runBatch(ids?: string[]) {
     const bookEpds = await loadBookEpds()
     for (const g of games) {
       set({ current: g.id, partial: 0 })
-      const { review } = await analyzeOne(eng, g, settings.depth, bookEpds, signal)
-      await saveReview(g.id, review)
+      const { review, evals } = await analyzeOne(eng, g, settings.depth, bookEpds, signal)
+      await saveReview(g.id, review, evals)
       set({ done: state.done + 1 })
       window.dispatchEvent(new CustomEvent<string>(ANALYZED_EVENT, { detail: g.id }))
       window.dispatchEvent(new Event(REVIEWS_EVENT))
@@ -378,20 +380,62 @@ async function flushStats() {
   await refreshGameStats().catch((e: unknown) => console.warn('[jaque] resumen de partidas', e))
 }
 
-async function saveReview(gameId: string, review: GameReview) {
-  const g = await db.games.get(gameId)
-  if (!g) return
-  const now = new Date()
-  await db.reviews.put(review)
-  statsDirty = true
-  if (Date.now() - statsAt > STATS_MS) await flushStats()
-  // Puzzles de tus errores (si ya existían se conservan con su tarjeta).
+/** Puzzles de tus errores (si ya existían se conservan con su tarjeta). */
+async function saveMistakes(g: ImportedGame, review: GameReview, now: Date) {
   for (const p of mistakePuzzles(g, review, now.getTime())) {
     if (await db.mistakes.get(p.id)) continue
     await db.mistakes.put(p)
     const cardId = `mistake:${p.id}`
     if (!(await db.cards.get(cardId))) await db.cards.put(newSrsCard('mistake', cardId, p.id, now))
   }
+}
+
+const RULES_KEY = 'jaque:review-rules'
+
+/**
+ * Pone al día con las reglas de ahora las partidas analizadas con otra versión, sin motor. Las analizadas antes de guardar
+ * las evaluaciones se quedan como están: para esas hay que repetir el análisis.
+ */
+export async function reclassifyOutdated(): Promise<number> {
+  // Leer todos los análisis pesa: solo se hace una vez por versión.
+  if (localStorage.getItem(RULES_KEY) === String(REVIEW_VERSION)) return 0
+  const stored = new Set((await db.gameEvals.toCollection().primaryKeys()) as string[])
+  const old = stored.size ? await db.reviews.filter((r) => r.version !== REVIEW_VERSION && stored.has(r.gameId)).toArray() : []
+  if (!old.length) {
+    localStorage.setItem(RULES_KEY, String(REVIEW_VERSION))
+    return 0
+  }
+  const bookEpds = await loadBookEpds()
+  let n = 0
+  for (const r of old) {
+    const [g, ev] = await Promise.all([db.games.get(r.gameId), db.gameEvals.get(r.gameId)])
+    const review = g && ev && reclassify(g, ev, r, bookEpds)
+    if (!review) continue
+    await db.reviews.put(review)
+    await saveMistakes(g, review, new Date())
+    n++
+    // Deja respirar a la pantalla entre partidas.
+    await new Promise((ok) => setTimeout(ok))
+  }
+  localStorage.setItem(RULES_KEY, String(REVIEW_VERSION))
+  if (n) {
+    statsDirty = true
+    await flushStats()
+    window.dispatchEvent(new Event(REVIEWS_EVENT))
+  }
+  return n
+}
+
+async function saveReview(gameId: string, review: GameReview, evals: PositionEval[]) {
+  const g = await db.games.get(gameId)
+  if (!g) return
+  const now = new Date()
+  await db.reviews.put(review)
+  // Sin ellas solo se pierde poder reclasificar sin motor: que falte sitio no estropea el análisis.
+  await db.gameEvals.put(packEvals(gameId, evals)).catch((e: unknown) => console.warn('[jaque] evaluaciones', e))
+  statsDirty = true
+  if (Date.now() - statsAt > STATS_MS) await flushStats()
+  await saveMistakes(g, review, now)
   // Desviaciones de tu repertorio → la jugada vuelve a repaso.
   try {
     const lines = await db.repertoire.toArray()

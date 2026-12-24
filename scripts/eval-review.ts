@@ -14,6 +14,7 @@
  *   --games=id1,id2    solo esas partidas (sin comparar con la línea base)
  *   --json=salida.json filas jugada a jugada
  *   --procs=8          procesos a la vez
+ *   --plan='{"lines":3}'  con `--app`: prueba otros valores de `analysisPlan` (no se compara con la línea base)
  *   --depth=16 --deep=16 --engine=full   otra profundidad o el Stockfish completo (sin `--app`; no se comparan)
  */
 import { fork } from 'node:child_process'
@@ -21,7 +22,7 @@ import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
 import { availableParallelism, freemem } from 'node:os'
 import { bookPositions, type MoveClass, type PositionEval } from '../src/lib/review.ts'
-import { APP_PROFILES, appPlan, CODE, LETTER, loadBank, PROFILES, type Group, type ProfileId } from './lib/evalBank.ts'
+import { APP_PROFILES, appPlan, CODE, DESKTOP_NODES_PER_MS, LETTER, loadBank, PROFILES, type Group, type ProfileId } from './lib/evalBank.ts'
 import { CANDIDATES } from './lib/evalCandidates.ts'
 import { accuracyError, compare, KINDS, kindOf, levelOf, LEVELS, near, ROWS, severe, SHORT, tally, type Baseline, type Judged, type Measured } from './lib/evalReport.ts'
 import type { GameResult, Job, Row } from './lib/evalWorker.ts'
@@ -32,7 +33,7 @@ const t0 = Date.now()
 const CACHE = '.cache/eval-review'
 const BASELINE = 'scripts/fixtures/eval-baseline.json'
 
-const known = [/^--(app|detail|try|save-baseline)$/, /^--(app|games|json|procs|depth|deep|engine)=/]
+const known = [/^--(app|detail|try|save-baseline)$/, /^--(app|games|json|procs|depth|deep|engine|plan)=/]
 const wrong = process.argv.slice(2).filter((a) => !known.some((k) => k.test(a)))
 if (wrong.length) throw new Error(`Opción desconocida: ${wrong.join(' ')}`)
 const profiles: ProfileId[] = has('app') ? APP_PROFILES : arg('app') ? (arg('app').split(',') as ProfileId[]) : ['banco']
@@ -40,11 +41,12 @@ if (profiles.some((p) => !PROFILES[p])) throw new Error(`Perfiles: ${APP_PROFILE
 const depth = Number(arg('depth', '16'))
 const deep = Number(arg('deep', '16'))
 const full = arg('engine') === 'full'
+const plan: Job['plan'] = arg('plan') ? JSON.parse(arg('plan')) : undefined
 const ids = arg('games').split(',').filter(Boolean)
 const games = loadBank().filter((g) => !ids.length || ids.includes(g.id))
 if (!games.length || ids.length > games.length) throw new Error('Alguna partida de --games no está en el banco')
 /** ¿Son las condiciones de la línea base? */
-const standard = !ids.length && depth === 16 && deep === 16 && !full
+const standard = !ids.length && depth === 16 && deep === 16 && !full && !plan
 
 // ---------- Cálculo en varios procesos ----------
 
@@ -117,7 +119,7 @@ async function runAll(jobs: Job[]): Promise<GameResult[]> {
 
 // Las partidas largas primero: así ningún proceso se queda solo al final.
 const jobs = profiles
-  .flatMap((profile) => games.map((g) => ({ n: g.moves.length * PROFILES[profile].slowdown ** -1, job: { game: g.id, profile, depth, deep, full, candidates: has('try') } })))
+  .flatMap((profile) => games.map((g) => ({ n: g.moves.length * PROFILES[profile].slowdown ** -1, job: { game: g.id, profile, depth, deep, full, plan, candidates: has('try') } })))
   .sort((a, b) => b.n - a.n)
   .map((x): Job => x.job)
 const results = await runAll(jobs)
@@ -149,6 +151,13 @@ for (const p of profiles)
     const b = group === 'exam' ? '**' : ''
     say(`| ${PROFILES[p].name} | ${b}${GROUP[group]}${b} | ${x.n} | ${b}${pct(x.exact, x.n, 1)}${b} (${x.exact}) | ${pct(x.near, x.n, 1)} | ${x.severe} (${pct(x.severe, x.n, 1)}) | ${acc.length ? `±${accuracyError(acc).toFixed(1).replace('.', ',')} (${acc.length} jugadores)` : '—'} |`)
   }
+
+const costs = profiles.filter((p) => PROFILES[p].device && of(p).every((r) => r.cost))
+if (costs.length) say('', '| Perfil | Segundos por partida (estimados) | Millones de nodos por partida |', '|---|---|---|')
+for (const p of costs) {
+  const mean = (k: 'elapsed' | 'total') => of(p).reduce((a, r) => a + r.cost![k], 0) / of(p).length
+  say(`| ${PROFILES[p].name} | ${((mean('elapsed') * PROFILES[p].slowdown) / DESKTOP_NODES_PER_MS / 1000).toFixed(1).replace('.', ',')} | ${(mean('total') / 1e6).toFixed(1).replace('.', ',')} |`)
+}
 
 /** Una fila por parte y dos columnas (examen y ajuste) por perfil: exacto · graves. */
 function parts(title: string, names: string[], pick: (r: Judged) => string) {

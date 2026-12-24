@@ -157,22 +157,26 @@ Mejoras simuladas en la Fase 1, comprobadas ahora por separado (ordenador; en m�
 | Bandas oficiales | −45 · −19 | −13 · −3 | Confirmado: primero la curva, luego las bandas |
 | Brillante: «ya ganado» desde +6 | 0 · 0 | 0 · 0 (ningún caso) | Sin datos en el examen |
 
-### Fase 3 — Evaluaciones comparables y guardadas
-- [ ] Evaluar la jugada hecha y la mejor **desde la misma posición y a la misma profundidad** (`searchmoves` cuando no
-      salga entre las líneas del motor).
-- [ ] Vaciar la memoria del motor (`ucinewgame`) entre partidas: hoy, en un lote, la partida anterior influye y pueden cambiar
-      clases (visto en la Fase 2: 22 de 101 jugadas en gama baja, 5 de 35 en otra partida).
-- [ ] No mezclar profundidades en una resta; si un tope corta la búsqueda, anotar la profundidad alcanzada.
-- [ ] Repasar las jugadas **dudosas** (cerca de una frontera), no solo Brillante y Gran jugada. En la prueba anterior,
-      prof. 12 más dudosas a 16 igualó a la 16 completa, repasando el 64 % de las posiciones: hay que recortar ese coste.
-- [ ] Comparar 2 y 3 líneas: acierto frente a tiempo.
-- [ ] Guardar por posición lo imprescindible (líneas, evaluación y profundidad), medir cuánto ocupa y decidir si se
-      sincroniza o se queda en el dispositivo.
-- [ ] Función `reclassify`: aplicar reglas nuevas **sin volver a usar Stockfish**.
+### Fase 3 — Evaluaciones comparables y guardadas ✅ (2026-12-24)
+- [x] La jugada hecha y la mejor se evalúan **desde la misma posición y a la misma profundidad** (`searchmoves` cuando no sale
+      entre las líneas). Neutro en conjunto: en los tres perfiles, 6.688 aciertos frente a 6.692 sin ello y 417 graves en
+      ambos; en el examen gana en ordenador (+3) y móvil (+12, 31 → 26 graves) y pierde en gama baja (−10). No añade tiempo.
+- [x] La memoria del motor se vacía en cada tramo de 8 posiciones: ya no influyen la partida anterior, cuántos motores hay ni
+      cuál acaba antes. Los topes son en nodos, no en tiempo.
+- [x] Si un tope corta la búsqueda, se usa la última profundidad completa y se anota.
+- [x] Repasar las dudosas: probado y **descartado**. En el móvil, 6 dudosas suman 16 aciertos en el ajuste y 0 en el examen,
+      con un 14 % más de tiempo y 3 graves más; en gama baja, 8 cuestan un 71 % más.
+- [x] 2 o 3 líneas: **2**. Con 3, el móvil tarda un 52 % más y no mejora (examen 770 → 742 aciertos).
+- [x] Evaluaciones guardadas por partida (tabla `gameEvals`): unos 9 KB, frente a unos 40 KB del análisis. Solo en el
+      dispositivo, como los análisis; tampoco van en la copia de seguridad.
+- [x] `reclassify` (`lib/gameEvals.ts`): 0,18 s por partida en el ordenador, sin motor. Al abrir la app con reglas nuevas, las
+      partidas que tienen evaluaciones guardadas se ponen al día solas.
 
-**Ficheros:** `engine.ts`, `enginePool.ts`, `analyzeGame.ts`, `analysisQueue.ts`, `db.ts`.
-**Hecho cuando:** analizar dos veces da lo mismo, el tiempo en el móvil no sube más de un 20 % y reclasificar es casi
-instantáneo.
+**Resultado.** Analizar dos veces da lo mismo (comprobado en la app: en lote o sola, con 6 motores o con 2) y la app coincide con
+el banco en 228 de 228 jugadas. Tiempo estimado por partida: móvil 33,0 → 35,1 s (+6 %), gama baja 17,7 → 19,9 s (+12 %).
+La nota no sube: sin cambiar reglas, el acierto se mueve dentro del ruido del motor. Cambiar solo el tamaño del tramo ya mueve
+unos 20 aciertos en el examen: **una diferencia así, si cambian las evaluaciones, no demuestra nada**. Los cambios de reglas de
+las Fases 4–6 no tienen ese ruido, porque se miden sobre las mismas evaluaciones.
 
 ### Fase 4 — Curva y clases base (Mejor, Excelente, Buena)
 - [ ] Confirmar por qué fallan las posiciones decididas y probar alternativas: otro límite de centipeones, curva con cola
@@ -250,13 +254,13 @@ es más fácil que el banco completo (67,2 % frente a 62,4 % en las mismas condi
 
 | Medida | Ordenador | Móvil | Gama baja | Meta (ordenador y móvil) |
 |---|---|---|---|---|
-| Clase exacta | 66,4 % | 66,7 % | 61,8 % | 70 % o más |
-| Clase exacta o vecina | 93,0 % | 91,8 % | 90,4 % | 95 % o más |
-| Discrepancias graves | 2,5 % (29) | 2,6 % (30) | 3,2 % (37) | menos de 1,5 % |
-| Precisión de partida | ±7,4 | ±8,8 | ±6,9 | menos de ±6 |
+| Clase exacta | 65,7 % | 67,3 % | 61,5 % | 70 % o más |
+| Clase exacta o vecina | 91,4 % | 92,5 % | 89,7 % | 95 % o más |
+| Discrepancias graves | 2,6 % (30) | 2,3 % (26) | 2,7 % (31) | menos de 1,5 % |
+| Precisión de partida | ±7,7 | ±7,5 | ±6,7 | menos de ±6 |
 | Explicaciones falsas en la revisión a mano | sin medir | sin medir | sin medir | 0 de 50 |
 
-La gama baja no debe empeorar. Con 1.144 jugadas, el porcentaje exacto tiene un margen de unos ±3 puntos: las diferencias
+Medidas tras la Fase 3. La gama baja no debe empeorar. Con 1.144 jugadas, el porcentaje exacto tiene un margen de unos ±3 puntos: las diferencias
 pequeñas entre perfiles no significan nada, pero un cambio de reglas se compara sobre las mismas jugadas y sí se nota.
 
 **Límites del examen.** Tres de cada cuatro jugadas son de jugadores de 1400–1799; hay 1 Brillante y 1 Complicado. Los umbrales

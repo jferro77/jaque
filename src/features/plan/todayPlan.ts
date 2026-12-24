@@ -27,7 +27,8 @@ import { celebrate } from '../../ui/celebrate'
 import { currentLevel, type LevelSource } from './level'
 import { pendingSpots } from '../../lib/convert'
 import { t } from '../../i18n'
-import { daysBetween, prepFocus, prepPlan, TOURNAMENT_KEY, type Tournament } from '../../lib/tournament'
+import { activeOn, combine, prepFocus, prepKey, prepPlan, type Tournament } from '../../lib/tournament'
+import { loadTournaments, saveTournament } from '../tournament/store'
 import { daySummary, type DaySummary } from '../../lib/daySummary'
 
 export const available = new Set(LESSONS.map((l) => l.id))
@@ -56,8 +57,10 @@ export interface TodayPlan {
   reviewedGames: number
   /** Ventajas de tus partidas pendientes de rematar (NEW-003; el reto semanal las propone). */
   convertDue: number
-  /** Torneo en preparación: el plan de hoy es el suyo. */
-  tournament: Tournament | null
+  /** Torneos en preparación, el más cercano primero: el plan de hoy es el suyo. */
+  tournaments: Tournament[]
+  /** Minutos que marca su intensidad (null: los del plan diario). */
+  prepMinutes: number | null
 }
 
 /** Clave del plan guardado. Va en ajustes: se sincroniza, así el plan es el mismo en todos tus dispositivos. */
@@ -93,7 +96,7 @@ async function build(force: boolean): Promise<TodayPlan> {
     getSetting<DayPlan | null>(PLAN_KEY, null),
     db.xp.where('day').equals(today).toArray(),
     db.links.count(),
-    getSetting<Tournament | null>(TOURNAMENT_KEY, null),
+    loadTournaments(),
     db.games.where('playedAt').aboveOrEqual(new Date().setHours(0, 0, 0, 0)).count(),
   ])
   void noticeLevelChange(level, source)
@@ -121,16 +124,18 @@ async function build(force: boolean): Promise<TodayPlan> {
     openingLessons: await openingLessonsFor(repChoice),
   }
   const activity = { events, done, hasRepertoire: input.hasRepertoire, reviewedGames: digest.reviewed, gamesToday }
-  const left = planned ? daysBetween(today, planned.date) : -1
-  const tournament = left >= 0 ? planned : null
-  const prep = tournament ? `${tournament.id}:${tournament.date}` : undefined
+  const tournaments = activeOn(planned, today)
+  const prep = combine(tournaments, today)
+  const key = prep ? prepKey(tournaments) : undefined
   let plan: DailyPlan
-  if (!force && samePlanDay(saved, today, level.id, merged.minutes, prep)) plan = saved.plan
+  if (!force && samePlanDay(saved, today, level.id, merged.minutes, key)) plan = saved.plan
   else {
-    plan = tournament ? prepPlan(prepFocus(left, report.weaknesses, digest.reviewed > 0), input) : dailyPlan(input)
+    plan = prep
+      ? prepPlan(prepFocus(prep, report.weaknesses, digest.reviewed > 0), { ...input, settings: { ...merged, minutes: (prep.minutes ?? merged.minutes) as PlanSettings['minutes'] } })
+      : dailyPlan(input)
     // JQ-016: si ya había plan hoy, lo hecho se conserva (y la celebración sigue siendo alcanzable).
     if (saved?.day === today) plan = carryOverPlan(saved.plan, planProgress(saved.plan.tasks, activity), plan)
-    await setSetting(PLAN_KEY, { day: today, level: level.id, minutes: merged.minutes, plan, ...(prep && { prep }) } satisfies DayPlan)
+    await setSetting(PLAN_KEY, { day: today, level: level.id, minutes: merged.minutes, plan, ...(key && { prep: key }) } satisfies DayPlan)
   }
   const progress = planProgress(plan.tasks, activity)
   return {
@@ -145,7 +150,8 @@ async function build(force: boolean): Promise<TodayPlan> {
     chosen,
     reviewedGames: digest.reviewed,
     convertDue,
-    tournament,
+    tournaments,
+    prepMinutes: prep?.minutes ?? null,
   }
 }
 
@@ -167,8 +173,8 @@ async function checkPlanDone(): Promise<void> {
   const today_ = await loadTodayPlan()
   if (!today_.complete) return
   const today = dayKey()
-  const cup = today_.tournament
-  if (cup && !cup.done.includes(today)) await setSetting(TOURNAMENT_KEY, { ...cup, done: [...cup.done, today] } satisfies Tournament)
+  // El plan es el mismo para todos los torneos: el día cuenta en cada uno.
+  for (const cup of today_.tournaments) if (!cup.done.includes(today)) await saveTournament({ ...cup, done: [...cup.done, today] })
   if ((await getSetting<string | null>(DONE_KEY, null)) === today) return
   await setSetting(DONE_KEY, today)
   const start = new Date()

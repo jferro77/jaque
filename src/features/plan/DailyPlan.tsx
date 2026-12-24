@@ -181,11 +181,12 @@ export default function DailyPlan({ nav, onLevelChange }: { nav: PlanNav; onLeve
           </div>
           <label className="text-sm">
             <span className="block text-gray-400">{t('Sesión diaria')}</span>
-            <select className="input w-full" value={settings.minutes} onChange={(e) => saveSettings({ ...settings, minutes: Number(e.target.value) as PlanSettings['minutes'] })}>
+            <select className="input w-full" value={settings.minutes} disabled={data.prepMinutes !== null} onChange={(e) => saveSettings({ ...settings, minutes: Number(e.target.value) as PlanSettings['minutes'] })}>
               {[5, 10, 20].map((m) => (
                 <option key={m} value={m}>{t('{n} minutos', { n: m })}</option>
               ))}
             </select>
+            {data.prepMinutes !== null && <span className="mt-1 block text-gray-400">{t('Ahora manda tu torneo: {n} min al día.', { n: data.prepMinutes })}</span>}
           </label>
           <label className="text-sm">
             <span className="block text-gray-400">{t('Nivel')}</span>
@@ -218,7 +219,7 @@ export default function DailyPlan({ nav, onLevelChange }: { nav: PlanNav; onLeve
         </div>
       )}
 
-      {data.tournament && <TournamentStrip cup={data.tournament} onClick={nav.onTournament} />}
+      {data.tournaments.length > 0 && <TournamentStrip cups={data.tournaments} onClick={nav.onTournament} />}
 
       {plan.focus && (
         <div className="flex items-center gap-3 rounded-[var(--radius-card)] bg-brand-soft p-4">

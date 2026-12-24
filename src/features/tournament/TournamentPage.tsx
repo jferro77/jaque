@@ -1,8 +1,20 @@
 import { useCallback, useEffect, useId, useState } from 'react'
 import { locale, t } from '../../i18n'
-import { getSetting, setSetting } from '../../lib/db'
 import type { PlanTask } from '../../lib/plan'
-import { countdown, daysBetween, prepDays, PREP_WEAKNESSES, TOURNAMENT_KEY, tournamentProblem, type PrepFocus, type Tournament } from '../../lib/tournament'
+import {
+  countdown,
+  daysBetween,
+  EFFORT_MINUTES,
+  EFFORTS,
+  prepDays,
+  PREP_WEAKNESSES,
+  tournamentProblem,
+  TRAINS,
+  type Effort,
+  type PrepFocus,
+  type Tournament,
+  type Train,
+} from '../../lib/tournament'
 import { addDays, dayKey } from '../../lib/xp'
 import ConfirmDialog from '../../ui/ConfirmDialog'
 import { GameButton, GlowBar, ScreenTitle } from '../../ui/game'
@@ -18,6 +30,7 @@ import { PILLAR_RICH } from '../lessons/pathData'
 import { TaskList } from '../plan/DailyPlan'
 import { celebrateIfPlanDone, loadTodayPlan, type TodayPlan } from '../plan/todayPlan'
 import { REVIEWS_EVENT } from '../review/analysisQueue'
+import { loadTournaments, removeTournament, saveTournament } from './store'
 
 /** Días del camino a la vista; el resto, con «Ver todos». */
 const SHOWN = 7
@@ -49,19 +62,33 @@ function focusLook(f: PrepFocus): { icon: RichIconName; color: string; title: st
   }
 }
 
+const EFFORT_LOOK: Record<Effort, { icon: RichIconName; color: string; name: string }> = {
+  easy: { icon: 'heart', color: 'var(--color-ok)', name: t('Sin agobios') },
+  serious: { icon: 'target', color: 'var(--color-tactics)', name: t('En serio') },
+  max: { icon: 'flame', color: 'var(--color-flame)', name: t('A tope') },
+}
+
+const TRAIN_NAME: Record<Train, string> = {
+  weakness: t('Puntos débiles'),
+  mistakes: t('Tus errores'),
+  openings: t('Aperturas'),
+  game: t('Partidas serias'),
+}
+
 const dateOf = (day: string, long = false) =>
   new Date(`${day}T12:00:00`).toLocaleDateString(locale(), long ? { weekday: 'long', day: 'numeric', month: 'long' } : { weekday: 'short', day: 'numeric', month: 'short' })
 
-/** Preparar un torneo: dices cuál y cuándo, y sale un plan día a día con tus fallos. */
+/** Preparar torneos: dices cuáles, cuándo y cómo de en serio, y sale un plan día a día con tus fallos. */
 export default function TournamentPage({ nav }: { nav: TournamentNav }) {
-  const [cup, setCup] = useState<Tournament | null | undefined>(undefined)
+  const [cups, setCups] = useState<Tournament[] | null>(null)
   const [plan, setPlan] = useState<TodayPlan | null>(null)
-  const [editing, setEditing] = useState(false)
+  /** Torneo que se está cambiando, o «new». */
+  const [editing, setEditing] = useState<string | null>(null)
   const load = useCallback(async () => {
     const p = await loadTodayPlan()
     // Las partidas no dan XP: aquí se apunta también el día que se cierra con una.
     if (p.complete) await celebrateIfPlanDone().catch(() => {})
-    setCup(await getSetting<Tournament | null>(TOURNAMENT_KEY, null))
+    setCups(await loadTournaments())
     setPlan(p)
   }, [])
   useEffect(() => {
@@ -72,50 +99,70 @@ export default function TournamentPage({ nav }: { nav: TournamentNav }) {
     return () => evs.forEach((e) => window.removeEventListener(e, on))
   }, [load])
 
-  const save = async (next: Tournament | null) => {
-    await setSetting(TOURNAMENT_KEY, next)
-    setEditing(false)
+  const save = async (cup: Tournament) => {
+    await saveTournament(cup)
+    setEditing(null)
+    await load()
+  }
+  const remove = async (id: string) => {
+    await removeTournament(id)
     await load()
   }
 
   const today = dayKey()
+  const active = cups?.filter((c) => c.date >= today) ?? []
+  const past = cups?.filter((c) => c.date < today) ?? []
+  const cup = cups?.find((c) => c.id === editing)
   return (
     <div className="space-y-5" data-testid="tournament-page">
       <ScreenTitle icon="medal" color={GOLD} title={t('Torneo')} />
-      {cup === undefined || !plan ? (
+      {!cups || !plan ? (
         <div className="card h-40 animate-pulse" aria-busy="true" />
-      ) : !cup || editing ? (
-        <TournamentForm
-          cup={cup}
-          today={today}
-          onCancel={cup ? () => setEditing(false) : undefined}
-          onSave={(name, date) => {
-            juice('star')
-            void save(cup ? { ...cup, name, date } : { id: Date.now().toString(36), name, date, created: today, done: [] })
-          }}
-        />
-      ) : cup.date < today ? (
-        <section className="card mx-auto max-w-2xl space-y-4">
-          <CoachSays mood="celebra" title={cup.name}>
-            <p>{t('¿Qué tal fue? Mira tus partidas del torneo: de ahí sale lo siguiente que entrenar.')}</p>
-          </CoachSays>
-          <div className="flex flex-wrap gap-2">
-            <GameButton onClick={nav.onGames}>{t('Ver mis partidas')}</GameButton>
-            <button className="btn" onClick={() => void save(null)}>
-              {t('Preparar otro torneo')}
-            </button>
-          </div>
-        </section>
       ) : (
-        <Prep cup={cup} plan={plan} today={today} nav={nav} onEdit={() => setEditing(true)} onDelete={() => void save(null)} />
+        <>
+          {!editing &&
+            past.map((c) => (
+              <section key={c.id} className="card mx-auto max-w-2xl space-y-4">
+                <CoachSays mood="celebra" title={c.name}>
+                  <p>{t('¿Qué tal fue? Mira tus partidas del torneo: de ahí sale lo siguiente que entrenar.')}</p>
+                </CoachSays>
+                <div className="flex flex-wrap gap-2">
+                  <button className="btn" onClick={nav.onGames}>
+                    {t('Ver mis partidas')}
+                  </button>
+                  <button className="btn btn-ghost" aria-label={`${t('Quitar el torneo')}: ${c.name}`} onClick={() => void remove(c.id)}>
+                    {t('Quitar')}
+                  </button>
+                </div>
+              </section>
+            ))}
+          {editing || !active.length ? (
+            <TournamentForm
+              key={editing ?? 'first'}
+              cup={cup}
+              today={today}
+              onCancel={editing ? () => setEditing(null) : undefined}
+              onSave={(v) => {
+                juice('star')
+                void save(cup ? { ...cup, ...v } : { id: Date.now().toString(36), created: today, done: [], ...v })
+              }}
+            />
+          ) : (
+            <Prep cups={active} plan={plan} today={today} nav={nav} onEdit={setEditing} onDelete={(id) => void remove(id)} />
+          )}
+        </>
       )}
     </div>
   )
 }
 
-function TournamentForm({ cup, today, onSave, onCancel }: { cup: Tournament | null; today: string; onSave: (name: string, date: string) => void; onCancel?: () => void }) {
+type FormValues = Pick<Tournament, 'name' | 'date' | 'effort' | 'train'>
+
+function TournamentForm({ cup, today, onSave, onCancel }: { cup?: Tournament; today: string; onSave: (v: FormValues) => void; onCancel?: () => void }) {
   const [name, setName] = useState(cup?.name ?? '')
   const [date, setDate] = useState(cup?.date ?? '')
+  const [effort, setEffort] = useState<Effort | undefined>(cup ? cup.effort : 'serious')
+  const [train, setTrain] = useState<Train[]>(cup?.train ?? TRAINS)
   const ids = useId()
   const problem = tournamentProblem(name, date, today)
   const field = 'mt-1 w-full rounded-[12px] border-2 border-gray-700 bg-gray-900 px-3 py-2.5 text-base'
@@ -125,7 +172,7 @@ function TournamentForm({ cup, today, onSave, onCancel }: { cup: Tournament | nu
       data-tour="tournament-form"
       onSubmit={(e) => {
         e.preventDefault()
-        if (!problem) onSave(name.trim(), date)
+        if (!problem) onSave({ name: name.trim(), date, effort, train })
       }}
     >
       <CoachSays mood="anima">
@@ -139,6 +186,48 @@ function TournamentForm({ cup, today, onSave, onCancel }: { cup: Tournament | nu
         {t('¿Qué día empieza?')}
         <input id={`${ids}d`} type="date" className={field} min={today} max={addDays(today, 366)} value={date} onChange={(e) => setDate(e.target.value)} />
       </label>
+      <div className="space-y-2">
+        <p id={`${ids}e`} className="font-bold">
+          {t('¿Cómo de en serio vas?')}
+        </p>
+        <div className="grid grid-cols-3 gap-2" role="radiogroup" aria-labelledby={`${ids}e`}>
+          {EFFORTS.map((e) => {
+            const look = EFFORT_LOOK[e]
+            const on = effort === e
+            return (
+              <button
+                key={e}
+                type="button"
+                role="radio"
+                aria-checked={on}
+                className={`flex min-w-0 flex-col items-center gap-1 rounded-[14px] border-2 px-1 py-3 text-center ${on ? 'border-brand bg-brand-soft' : 'border-gray-700'}`}
+                onClick={() => setEffort(e)}
+              >
+                <RichIcon name={look.icon} color={look.color} size={36} />
+                <span className="font-bold leading-tight">{look.name}</span>
+                <span className="text-xs font-semibold text-gray-300">{t('{n} min al día', { n: EFFORT_MINUTES[e] })}</span>
+              </button>
+            )
+          })}
+        </div>
+      </div>
+      <div className="space-y-2">
+        <p id={`${ids}t`} className="font-bold">
+          {t('¿Qué quieres practicar?')}
+        </p>
+        <div className="flex flex-wrap gap-2" role="group" aria-labelledby={`${ids}t`}>
+          {TRAINS.map((x) => {
+            const on = train.includes(x)
+            return (
+              // Siempre queda al menos uno: el último no se puede quitar.
+              <button key={x} type="button" className="chip" aria-pressed={on} disabled={on && train.length === 1} onClick={() => setTrain(TRAINS.filter((y) => (y === x ? !on : train.includes(y))))}>
+                {on && <Icon name="check" size={16} />}
+                {TRAIN_NAME[x]}
+              </button>
+            )
+          })}
+        </div>
+      </div>
       <div className="flex gap-2">
         <GameButton type="submit" className="flex-1" disabled={!!problem}>
           {cup ? t('Guardar') : t('Crear mi plan')}
@@ -153,39 +242,67 @@ function TournamentForm({ cup, today, onSave, onCancel }: { cup: Tournament | nu
   )
 }
 
-function Prep({ cup, plan, today, nav, onEdit, onDelete }: { cup: Tournament; plan: TodayPlan; today: string; nav: TournamentNav; onEdit: () => void; onDelete: () => void }) {
-  const [all, setAll] = useState(false)
-  const [asking, setAsking] = useState(false)
-  const left = daysBetween(today, cup.date)
+function CupCard({ cup, today, onEdit, onDelete }: { cup: Tournament; today: string; onEdit: () => void; onDelete: () => void }) {
   const total = Math.max(1, daysBetween(cup.created, cup.date) + 1)
-  const days = prepDays(today, cup.date, plan.weaknesses, plan.reviewedGames > 0)
+  return (
+    <HeroCard color={GOLD} icon="trophy">
+      <div className="flex items-start gap-3">
+        <div className="min-w-0 flex-1">
+          <p className="font-display text-xl font-bold leading-tight [overflow-wrap:anywhere]">{cup.name}</p>
+          <p className="text-sm font-semibold text-white/75 first-letter:uppercase">{dateOf(cup.date, true)}</p>
+        </div>
+        <button className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white/12" onClick={onEdit} aria-label={`${t('Cambiar el torneo')}: ${cup.name}`}>
+          <Icon name="sliders" size={20} />
+        </button>
+        <button className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white/12" onClick={onDelete} aria-label={`${t('Quitar el torneo')}: ${cup.name}`}>
+          <Icon name="trash" size={20} />
+        </button>
+      </div>
+      <p className="figure mt-3 text-4xl leading-none text-[#c6f432]" data-testid="tournament-left">
+        {countdown(daysBetween(today, cup.date))}
+      </p>
+      {cup.effort && (
+        <p className="mt-3 flex items-center gap-2 font-bold" data-testid="tournament-effort">
+          <RichIcon name={EFFORT_LOOK[cup.effort].icon} color={EFFORT_LOOK[cup.effort].color} size={24} />
+          {EFFORT_LOOK[cup.effort].name} · {t('{n} min al día', { n: EFFORT_MINUTES[cup.effort] })}
+        </p>
+      )}
+      <div className="mt-4">
+        <GlowBar value={Math.min(1, cup.done.length / total)} color="var(--color-ok)" label={t('Días de preparación hechos')} />
+        <p className="mt-1.5 text-sm font-semibold text-white/75">{t('{done} de {total} días hechos', { done: cup.done.length, total })}</p>
+      </div>
+    </HeroCard>
+  )
+}
+
+function Prep({ cups, plan, today, nav, onEdit, onDelete }: { cups: Tournament[]; plan: TodayPlan; today: string; nav: TournamentNav; onEdit: (id: string) => void; onDelete: (id: string) => void }) {
+  const [all, setAll] = useState(false)
+  const [asking, setAsking] = useState<Tournament | null>(null)
+  const days = prepDays(today, cups, plan.weaknesses, plan.reviewedGames > 0)
   const shown = all || days.length <= SHOWN + 1 ? days : days.slice(0, SHOWN)
   const top = plan.weaknesses.slice(0, PREP_WEAKNESSES)
   return (
     <>
-      <HeroCard color={GOLD} icon="trophy">
-        <div className="flex items-start gap-3">
-          <div className="min-w-0 flex-1">
-            <p className="font-display text-xl font-bold leading-tight [overflow-wrap:anywhere]">{cup.name}</p>
-            <p className="text-sm font-semibold text-white/75 first-letter:uppercase">{dateOf(cup.date, true)}</p>
-          </div>
-          <button className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white/12" onClick={onEdit} aria-label={t('Cambiar el torneo')}>
-            <Icon name="sliders" size={20} />
-          </button>
-          <button className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white/12" onClick={() => setAsking(true)} aria-label={t('Quitar el torneo')}>
-            <Icon name="trash" size={20} />
-          </button>
-        </div>
-        <p className="figure mt-3 text-4xl leading-none text-[#c6f432]" data-testid="tournament-left">
-          {countdown(left)}
-        </p>
-        <div className="mt-4">
-          <GlowBar value={Math.min(1, cup.done.length / total)} color="var(--color-ok)" label={t('Días de preparación hechos')} />
-          <p className="mt-1.5 text-sm font-semibold text-white/75">{t('{done} de {total} días hechos', { done: cup.done.length, total })}</p>
-        </div>
-      </HeroCard>
-      <ConfirmDialog open={asking} title={t('¿Quitar este torneo?')} confirmLabel={t('Quitar')} onClose={() => setAsking(false)} onConfirm={onDelete}>
-        <p>{t('Tu plan diario volverá a ser el de siempre.')}</p>
+      <div className={`grid grid-cols-[minmax(0,1fr)] gap-3 ${cups.length > 1 ? 'md:grid-cols-2' : ''}`}>
+        {cups.map((c) => (
+          <CupCard key={c.id} cup={c} today={today} onEdit={() => onEdit(c.id)} onDelete={() => setAsking(c)} />
+        ))}
+      </div>
+      {cups.length > 1 && <p className="text-sm text-gray-400">{t('Un solo plan para todos: afloja antes de cada uno y sigue el ritmo del más serio.')}</p>}
+      <button className="btn w-full" onClick={() => onEdit('new')}>
+        <Icon name="calendar" size={18} /> {t('Añadir otro torneo')}
+      </button>
+      <ConfirmDialog
+        open={!!asking}
+        title={t('¿Quitar «{name}»?', { name: asking?.name ?? '' })}
+        confirmLabel={t('Quitar')}
+        onClose={() => setAsking(null)}
+        onConfirm={() => {
+          if (asking) onDelete(asking.id)
+          setAsking(null)
+        }}
+      >
+        <p>{cups.length > 1 ? t('Tu plan seguirá con los otros torneos.') : t('Tu plan diario volverá a ser el de siempre.')}</p>
       </ConfirmDialog>
 
       <div className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start">
@@ -224,12 +341,12 @@ function Prep({ cup, plan, today, nav, onEdit, onDelete }: { cup: Tournament; pl
               {shown.map((d) => {
                 const look = focusLook(d.focus)
                 const now = d.day === today
-                const ok = cup.done.includes(d.day)
+                const ok = cups.some((c) => c.done.includes(d.day))
                 return (
                   <li key={d.day} aria-current={now ? 'date' : undefined} className={`flex items-center gap-3 rounded-[12px] p-2 ${now ? 'bg-brand-soft' : 'bg-gray-900'}`}>
                     <RichIcon name={ok ? 'check' : look.icon} color={ok ? 'var(--color-ok)' : look.color} size={30} />
                     <span className="min-w-0 flex-1">
-                      <span className="block font-bold leading-tight">{look.title}</span>
+                      <span className="block font-bold leading-tight [overflow-wrap:anywhere]">{d.events.length ? d.events.map((c) => c.name).join(', ') : look.title}</span>
                       <span className="block text-xs font-semibold text-gray-400 first-letter:uppercase">{now ? t('Hoy') : dateOf(d.day)}</span>
                     </span>
                   </li>

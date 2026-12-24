@@ -1,10 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import type { Weakness } from './insights'
 import { DEFAULT_PLAN_SETTINGS, planProgress, samePlanDay, type PlanInput } from './plan'
-import { daysBetween, prepDays, prepFocus, prepPlan, tournamentProblem } from './tournament'
+import { combine, daysBetween, prepDays, prepFocus as focusOf, prepKey, prepPlan, tournamentProblem, TRAINS, type Effort, type Tournament, type Train } from './tournament'
 
 const w = (id: string, theme: string): Weakness => ({ id, label: id, detail: '', severity: 0.6, themes: [theme], pillar: 'TAC' })
 const W = [w('horquillas', 'fork'), w('clavadas', 'pin'), w('finales', 'endgame'), w('cuarta', 'skewer')]
+const cup = (date: string, p: Partial<Tournament> = {}): Tournament => ({ id: date, name: date, date, created: '2027-01-01', done: [], ...p })
+const prepFocus = (left: number, weaknesses: Weakness[], mistakes: boolean, effort?: Effort, train: Train[] = TRAINS) => focusOf({ left, effort, train }, weaknesses, mistakes)
 const input = (p: Partial<PlanInput> = {}): PlanInput => ({
   level: 2,
   settings: DEFAULT_PLAN_SETTINGS,
@@ -26,7 +28,7 @@ describe('preparar un torneo', () => {
   })
 
   it('un plan largo toca tus tres puntos débiles, errores, partidas y aperturas, y afloja al final', () => {
-    const days = prepDays('2027-01-01', '2027-01-10', W, true)
+    const days = prepDays('2027-01-01', [cup('2027-01-10')], W, true)
     expect(days).toHaveLength(10)
     expect(days.at(-1)).toMatchObject({ day: '2027-01-10', left: 0, focus: { kind: 'event' } })
     expect(days.at(-2)!.focus.kind).toBe('light')
@@ -35,8 +37,8 @@ describe('preparar un torneo', () => {
   })
 
   it('con pocos días, primero tu peor fallo; pasado el torneo no queda nada', () => {
-    expect(prepDays('2027-01-01', '2027-01-04', W, true)[0].focus.weakness!.id).toBe('horquillas')
-    expect(prepDays('2027-01-05', '2027-01-04', W, true)).toEqual([])
+    expect(prepDays('2027-01-01', [cup('2027-01-04')], W, true)[0].focus.weakness!.id).toBe('horquillas')
+    expect(prepDays('2027-01-05', [cup('2027-01-04')], W, true)).toEqual([])
   })
 
   it('sin partidas analizadas: táctica variada en vez de fallos', () => {
@@ -46,10 +48,10 @@ describe('preparar un torneo', () => {
   })
 
   it('cada día respeta los minutos y lleva lo que toca', () => {
-    for (const minutes of [5, 10, 20] as const)
+    for (const minutes of [5, 10, 20, 40])
       for (let left = 3; left < 12; left++) {
         const focus = prepFocus(left, W, true)
-        const plan = prepPlan(focus, input({ settings: { ...DEFAULT_PLAN_SETTINGS, minutes } }))
+        const plan = prepPlan(focus, input({ settings: { ...DEFAULT_PLAN_SETTINGS, minutes: minutes as 20 } }))
         expect(plan.minutes, `${left}/${minutes}`).toBeLessThanOrEqual(minutes)
         expect(plan.tasks.length).toBeGreaterThan(0)
         if (focus.kind !== 'weakness') expect(plan.tasks[0].kind).toBe(focus.kind)
@@ -73,6 +75,34 @@ describe('preparar un torneo', () => {
     expect(samePlanDay(saved, '2027-01-01', 2, 10, 'x')).toBe(false)
     expect(samePlanDay({ ...saved, prep: 'x' }, '2027-01-01', 2, 10, 'x')).toBe(true)
     expect(samePlanDay({ ...saved, prep: 'x' }, '2027-01-01', 2, 10)).toBe(false)
+  })
+
+  it('varios torneos: manda el más cercano en los días, el más serio en el ritmo y se junta lo elegido', () => {
+    const a = cup('2027-01-05', { effort: 'easy', train: ['openings'] })
+    const b = cup('2027-01-12', { effort: 'max', train: ['game'] })
+    expect(combine([a, b], '2027-01-01')).toEqual({ left: 4, effort: 'max', minutes: 40, train: ['openings', 'game'] })
+    expect(combine([a, b], '2027-01-06')).toEqual({ left: 6, effort: 'max', minutes: 40, train: ['game'] })
+    expect(combine([a, b], '2027-01-13')).toBeNull()
+    const days = prepDays('2027-01-01', [a, b], W, true)
+    expect(days).toHaveLength(12)
+    expect(days.filter((d) => d.events.length).map((d) => [d.day, d.focus.kind])).toEqual([['2027-01-05', 'event'], ['2027-01-12', 'event']])
+    expect(days.filter((d) => d.focus.kind === 'light').map((d) => d.day)).toEqual(['2027-01-04', '2027-01-11'])
+  })
+
+  it('un torneo de antes, sin intensidad, sigue con los minutos del plan diario y todo activado', () => {
+    expect(combine([cup('2027-01-05')], '2027-01-01')).toEqual({ left: 4, effort: undefined, minutes: undefined, train: TRAINS })
+    expect(prepKey([cup('2027-01-05')])).toBe('2027-01-05:2027-01-05')
+    expect(prepKey([cup('2027-01-05', { effort: 'max' })])).not.toBe(prepKey([cup('2027-01-05', { effort: 'easy' })]))
+  })
+
+  it('solo toca lo elegido, y a tope hay más partidas', () => {
+    const kinds = (effort?: Effort, train?: Train[]) => Array.from({ length: 36 }, (_, i) => prepFocus(i + 3, W, true, effort, train).kind)
+    for (const x of TRAINS) expect(new Set(kinds('serious', [x]))).toEqual(new Set([x]))
+    const games = (e: Effort) => kinds(e).filter((k) => k === 'game').length
+    expect(games('max')).toBeGreaterThan(games('serious'))
+    expect(prepFocus(2, W, true, 'easy', ['game']).kind).toBe('game')
+    expect(prepFocus(3, W, false, 'easy', ['mistakes']).kind).toBe('mix')
+    expect(prepPlan({ kind: 'mix' }, input()).focus).toBeUndefined()
   })
 
   it('valida nombre y fecha', () => {

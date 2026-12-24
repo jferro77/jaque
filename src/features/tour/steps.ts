@@ -105,7 +105,7 @@ export const CHAPTERS: Chapter[] = [
     { id: 'friends-profile', view: { name: 'friends' }, target: ['friends-board', 'friends'], mood: 'explica', title: t('Su perfil'), text: t('Toca un nombre para compararos y ver sus partidas. Cada semana hay clasificación por XP.') },
   ]),
   chapter('tournament', t('Torneo'), 'medal', 'var(--color-gold)', [
-    { id: 'tournament-form', view: { name: 'tournament' }, target: ['tournament-form', 'tournament'], mood: 'anima', title: t('Prepara un torneo'), text: t('Di cómo se llama y qué día es. Tu plan diario pasa a prepararte para él.') },
+    { id: 'tournament-form', view: { name: 'tournament' }, target: ['tournament-form', 'tournament'], mood: 'anima', title: t('Prepara un torneo'), text: t('Di cómo se llama, qué día es y cómo de en serio vas. Puedes preparar varios a la vez: tu plan diario pasa a ser el suyo.') },
     { id: 'tournament-plan', view: { name: 'tournament' }, target: ['tournament-form', 'tournament'], mood: 'pista', title: t('Un plan con tus fallos'), text: t('Cada día toca una cosa: tus puntos débiles, tus errores, aperturas o una partida seria. La víspera, suave.') },
   ]),
   chapter('progress', t('Progreso'), 'trophy', 'var(--color-gold)', [

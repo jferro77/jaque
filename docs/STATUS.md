@@ -2526,6 +2526,15 @@ El usuario quiere que la revisión salga «igualita que Chess.com». Con la cach
 - Pruebas: `e2e/{friends,tournament,tour}.spec.ts`. Publicado en la web e instalado en el móvil (2026-12-23).
   Falta probar la invitación con dos cuentas reales.
 
+### Torneos: intensidad y varios a la vez ✅ (2026-12-24)
+- Al crear o cambiar un torneo se elige la intensidad (Sin agobios 10 min, En serio 20, A tope 40 y más partidas) y qué
+  practicar (puntos débiles, errores, aperturas, partidas serias; al menos uno). Manda sobre la «Sesión diaria» del plan.
+- Varios torneos, **un solo plan** (`combine` en `lib/tournament.ts`): el más cercano marca los días y cuándo se afloja,
+  la intensidad es la del más serio y se junta lo elegido en todos. «Camino al torneo» es uno, con cada torneo en su día.
+- Cada torneo va en su ajuste sincronizado `tournament:<id>` (`features/tournament/store.ts`); los creados antes siguen en
+  `tournament`, sin intensidad, con los minutos del plan diario hasta que se elija una.
+- Pruebas: `lib/tournament.test.ts` y `e2e/tournament.spec.ts`. **Sin publicar** en la web ni instalar en el móvil.
+
 ## Análisis de partidas — plan 2 (2026-12-24)
 - Plan nuevo de 10 fases en `docs/plan-analisis-2.md` (la 0 y la 1 están hechas, abajo). **Siguiente: Fase 2**,
   un banco de pruebas fiable.

@@ -118,9 +118,9 @@ describe('judgeTry', () => {
     expect(j.replyPv[0]).toBe('d2d3')
   })
 
-  it('usa los umbrales del análisis: perder mucho es error grave', () => {
+  it('usa los umbrales del análisis: dejarse la dama es error grave', () => {
     const before = { lines: [{ cp: -30, pv: ['g8f6'] }], depth: 12 }
-    const after = { lines: [{ cp: 600, pv: ['c4f7'] }], depth: 12 }
+    const after = { lines: [{ cp: 600, pv: ['f3g5'] }], depth: 12 }
     const j = judgeTry(FEN, 'd8g5', before, after)!
     expect(j.cls).toBe('blunder')
     expect(j.bestUci).toBe('g8f6')

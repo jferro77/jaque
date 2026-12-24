@@ -3,15 +3,18 @@ import { Chess } from 'chess.js'
 import {
   buildReview,
   classByLoss,
+  costsMaterial,
   countBookPlies,
   enPrise,
   explain,
   findSacrifice,
   hangingValue,
+  isGift,
   lineMotifs,
   mateRule,
   moveAccuracy,
   nullMove,
+  TUNING,
   winProb,
   type PositionEval,
 } from './review'
@@ -79,7 +82,8 @@ describe('revisión de partida', () => {
       evals: [ev(30, ['e2e4']), ev(-30, ['d7d5']), ev(600, ['d1h5']), ev(-30, ['b8c6']), ev(30, ['f1c4'])],
       bookPlies: 0,
     })
-    expect(r2.moves[1].cls).toBe('blunder')
+    // Sin perder material ni permitir mate no es Error grave, pero sigue siendo un regalo.
+    expect(r2.moves[1].cls).toBe('mistake')
     expect(r2.moves[2].cls).toBe('miss')
     expect(explain(r2.moves[2], undefined, true, r2.moves[1])).toMatch(/acababa de fallar/)
   })
@@ -188,13 +192,101 @@ describe('mateRule', () => {
     expect(mateRule({ mate: 3 }, { cp: 600 })).toBeUndefined()
     expect(mateRule({ mate: 6 }, { cp: 100 })).toBeUndefined()
   })
-  it('permitir un mate largo cuando ya estaba perdido es Buena; uno corto, no', () => {
+  it('permitir un mate largo cuando ya estaba perdido es Buena', () => {
     expect(mateRule({ cp: -1200 }, { mate: -6 })).toBe('good')
-    expect(mateRule({ cp: -1200 }, { mate: -2 })).toBeUndefined()
+    expect(mateRule({ cp: -1200 }, { mate: -4 })).toBe('good')
     expect(mateRule({ cp: -200 }, { mate: -6 })).toBeUndefined()
+  })
+  it('permitir mate en 3 o menos es Error si ya se perdía por más de 3, y si no, Error grave', () => {
+    expect(mateRule({ cp: -301 }, { mate: -3 })).toBe('mistake')
+    expect(mateRule({ cp: -300 }, { mate: -3 })).toBe('blunder')
+    expect(mateRule({ cp: -1200 }, { mate: -1 })).toBe('mistake')
+    expect(mateRule({ cp: -301 }, { mate: -4 })).toBeUndefined()
+    // Ya recibía mate: lo decide cuánto lo acorta.
+    expect(mateRule({ mate: -5 }, { mate: -2 })).toBeUndefined()
+  })
+  it('alargar el mate propio más de 6 jugadas es Buena; hasta 6 lo decide la pérdida (Excelente)', () => {
+    expect(mateRule({ mate: 3 }, { mate: 8 })).toBeUndefined()
+    expect(mateRule({ mate: 3 }, { mate: 9 })).toBe('good')
   })
   it('no opina si el mate se mantiene o no hay ninguno', () => {
     expect(mateRule({ mate: 3 }, { mate: 5 })).toBeUndefined()
     expect(mateRule({ cp: 50 }, { cp: -300 })).toBeUndefined()
+  })
+})
+
+/** Centipeones que dan esos puntos esperados con la curva de la clasificación. */
+const cpFor = (points: number) => Math.log(points / (1 - points)) / (0.00368208 * TUNING.rfBase)
+
+describe('fronteras entre fallos (justo por debajo y justo por encima)', () => {
+  it('por pérdida: Buena, Imprecisión, Error y Error grave', () => {
+    expect([0.05, 0.051, 0.09, 0.091, 0.25, 0.251].map(classByLoss)).toEqual(['good', 'inaccuracy', 'inaccuracy', 'mistake', 'mistake', 'blunder'])
+  })
+
+  // Con h3 el rival se come un peón (o nada); con la mejor jugada no se pierde nada.
+  const FEN = '6k1/5pp1/8/3r4/8/8/P4PPP/R5K1 w - - 0 1'
+  const PAWN = '3r2k1/5pp1/8/8/8/8/P2P1PPP/R5K1 w - - 0 1'
+  const cls = (fen: string, before: number, after: number, reply: string[]) =>
+    buildReview({
+      gameId: 'f',
+      startFen: fen,
+      moves: ['h3'],
+      evals: [{ depth: 16, lines: [{ cp: cpFor(before), pv: ['a1d1'] }] }, { depth: 16, lines: [{ cp: -cpFor(after), pv: reply }] }],
+      bookPlies: 0,
+    }).moves[0].cls
+
+  it('Error grave exige material: un peón basta; sin perder nada es Error', () => {
+    expect(costsMaterial(PAWN, ['h2h3', 'd8d2'], ['a1d1'])).toBe(true)
+    expect(costsMaterial(PAWN, ['h2h3', 'g7g6'], ['a1d1'])).toBe(false)
+    expect(cls(PAWN, 0.6, 0.3, ['d8d2'])).toBe('blunder')
+    expect(cls(PAWN, 0.6, 0.3, ['g7g6'])).toBe('mistake')
+  })
+  it('lo que también se pierde con la mejor jugada no cuenta', () => {
+    expect(costsMaterial(PAWN, ['h2h3', 'd8d2'], ['g1f1', 'd8d2'])).toBe(false)
+  })
+  it('permitir un mate largo sin perder material también es Error grave', () => {
+    const r = buildReview({ gameId: 'f', startFen: FEN, moves: ['h3'], evals: [ev(0, ['a1d1']), ev(0, ['g7g6'], 5)], bookPlies: 0 })
+    expect(r.moves[0].cls).toBe('blunder')
+  })
+  it('Error grave exige quedar peor que el rival', () => {
+    expect(cls(PAWN, 0.8, 0.51, ['d8d2'])).toBe('mistake')
+    expect(cls(PAWN, 0.8, 0.49, ['d8d2'])).toBe('blunder')
+  })
+  it('ya ganado: devolver la ventaja es Oportunidad perdida aunque no hubiera regalo', () => {
+    const won = (cp: number) =>
+      buildReview({ gameId: 'f', startFen: FEN, moves: ['h3'], evals: [ev(cp, ['a1d1']), ev(-100, ['g7g6'])], bookPlies: 0 }).moves[0].cls
+    expect(won(950)).toBe('miss')
+    expect(won(940)).toBe('mistake')
+  })
+
+  it('un regalo: el rival falla de verdad y con ello ganas 0,10 o más', () => {
+    expect(isGift('mistake', 0.1)).toBe(true)
+    expect(isGift('blunder', 0.5)).toBe(true)
+    expect(isGift('miss', 0.1)).toBe(true)
+    expect(isGift('mistake', 0.099)).toBe(false)
+    expect(isGift('inaccuracy', 0.3)).toBe(false)
+    expect(isGift(undefined, 0.3)).toBe(false)
+  })
+
+  // Las negras fallan (g5) y las blancas contestan h3, que cede un peón en d2.
+  const afterGift = (before: number, after: number, rival = 0.5) =>
+    buildReview({
+      gameId: 'f',
+      startFen: '3r2k1/5pp1/8/8/8/8/P2P1PPP/R5K1 b - - 0 1',
+      moves: ['g5', 'h3'],
+      evals: [ev(cpFor(rival), ['g8f8']), ev(cpFor(before), ['a1d1']), ev(-cpFor(after), ['d8d2'])],
+      bookPlies: 0,
+    }).moves
+  it('tras un regalo: Oportunidad perdida desde 0,30 después; por debajo, Error grave', () => {
+    expect(afterGift(0.7, 0.31)[1].cls).toBe('miss')
+    expect(afterGift(0.7, 0.29)[1].cls).toBe('blunder')
+  })
+  it('tras un regalo: devolver poco es Imprecisión, no Oportunidad perdida', () => {
+    expect(afterGift(0.7, 0.615)[1].cls).toBe('inaccuracy')
+    expect(afterGift(0.7, 0.605)[1].cls).toBe('miss')
+  })
+  it('sin regalo (el rival solo cometió una Imprecisión) es Error', () => {
+    const ms = afterGift(0.58, 0.45)
+    expect(ms.map((m) => m.cls)).toEqual(['inaccuracy', 'mistake'])
   })
 })

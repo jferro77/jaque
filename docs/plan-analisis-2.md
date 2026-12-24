@@ -194,14 +194,39 @@ y 31 → 24. Fallo que sigue pendiente: en ventaja clara, +6 → +3 sale Error (
 
 Para probar umbrales sin tocar código: `npm run eval:review -- --app --tuning='{"excellent":0.035}'`.
 
-### Fase 5 — Imprecisión, Error, Error grave y Oportunidad perdida
-- [ ] Reajustar las fronteras con la curva nueva (hoy 0,08 y 0,25; oficiales 0,10 y 0,20).
-- [ ] Error grave: probar si ayuda exigir pérdida de material o mate, además de quedar peor.
-- [ ] Oportunidad perdida: definir qué es un «regalo» del rival y separarla de Error y Error grave.
-- [ ] Posiciones ganadas o perdidas: +9 a +5 y −5 a −9 no deben salir ni ignoradas ni exageradas.
-- [ ] Un test por cada frontera, justo por encima y justo por debajo.
+### Fase 5 — Imprecisión, Error, Error grave y Oportunidad perdida ✅ (2026-12-24)
+Cada variante se eligió mirando solo el ajuste (unas 100 combinaciones) y al examen fue únicamente la elegida de cada regla.
 
-**Meta:** reducir a la mitad las discrepancias graves (de 135 a menos de 70 en el banco actual).
+- [x] Permitir mate en 3 o menos: Error si ya perdías por más de 3 y, si no, Error grave.
+- [x] Error grave exige perder al menos 1 punto de material frente a la mejor, o permitir mate. Con 2 puntos, como decían los
+      criterios, acierta menos en el ajuste.
+- [x] Oportunidad perdida: hay **regalo** si la jugada anterior del rival fue Error, Error grave u Oportunidad perdida y te dio 0,10
+      puntos o más (`isGift`). Tiene que costar lo de un Error (una Imprecisión ya no lo es) y dejarte 0,30 o más (antes 0,40).
+- [x] Alargar mucho un mate propio es Buena, nunca un fallo.
+- [x] Fronteras: probadas Imprecisión / Error en 0,10 y 0,11 y Error / Error grave de 0,20 a 0,35. Se quedan en 0,09 y 0,25.
+- [ ] Posiciones ya ganadas o perdidas: probadas dos reglas y **descartadas**; mejoran mucho el ajuste, pero no el examen.
+- [x] Un test por cada frontera, justo por encima y justo por debajo (`review.test.ts`).
+
+Efecto de cada regla por separado (aciertos · graves; ordenador, móvil, gama baja):
+
+| Regla | Ajuste | Examen | |
+|---|---|---|---|
+| Permitir mate en 3 o menos | +11 · −11, +11 · −11, +10 · −8 | +2 · −1, +1 · 0, +1 · 0 | Entra |
+| Error grave exige material o mate | +7 · 0, +7 · 0, +9 · 0 | +1 · 0, +2 · 0, +1 · 0 | Entra |
+| Oportunidad perdida solo si es Error | +7 · −8, +5 · −5, +2 · −7 | 0 · −3, 0 · −1, 0 · −1 | Entra |
+| Oportunidad perdida desde 0,30 | 0 · 0, 0 · 0, +4 · 0 | +1 · 0, +1 · 0, 0 · 0 | Entra |
+| Alargar mucho un mate es Buena | +2 · −2, 0 · 0, 0 · 0 | 0 · −1, 0 · 0, 0 · 0 | Entra |
+| De +3 o más a +2,5 o más, perdiendo hasta 0,15: Buena | +19 · −14, +16 · −12, +11 · −13 | +1 · **+3**, −1 · **+1**, +4 · **+1** | Descartada |
+| Ya por debajo de −2, perdiendo hasta 0,14: una clase menos | +18 · −6, +8 · −8, +4 · −9 | **−7 · +4**, −6 · +5, −2 · +4 | Descartada |
+| Mate corto + pieza en prise yendo perdido | +12 · +4, +12 · +2, +13 · +2 | +4 · 0, +5 · 0, +3 · +4 | Descartada |
+
+**Resultado (examen, antes → ahora).** Ordenador 759 → 764 aciertos y 27 → 23 graves; móvil 786 → 791 y 23 → 22; gama baja 706 → 708
+y 24 → 23. En el ajuste, 85 → 66, 84 → 68 y 131 → 116 graves.
+
+**La meta no se alcanza:** en el banco quedan **103** graves (eran 121 tras la Fase 4 y 135 al empezar; la meta era menos de 70).
+Lo que falta son sobre todo posiciones ya decididas, donde el ajuste y el examen piden cosas contrarias, igual que con la curva
+de la Fase 4. Sin más partidas no se puede decidir. Por eso +6 a +3 sigue saliendo como fallo, y 34…Txc1, 13.a4 y 10.De2+
+quedan en `PENDING` como «datos».
 
 ### Fase 6 — Brillante, Gran jugada, Complicado, Teoría y Forzada
 - [ ] Brillante: revisar los 4 que faltan y los 2 falsos. Confirmar con el motor que aceptar el sacrificio no le conviene
@@ -221,6 +246,8 @@ Para probar umbrales sin tocar código: `npm run eval:review -- --app --tuning='
   - Buena: «Desarrollas, pero con Cd5 ganabas un peón».
   - Gran jugada: «Solo esta aguantaba: con cualquier otra perdías la torre».
   - Oportunidad perdida: «Dejó el alfil sin defensa y no lo comiste».
+- [ ] Oportunidad perdida: hoy siempre dice «El rival acababa de fallar», también cuando sale por ir ya ganando o por perder
+      un mate sin regalo previo.
 - [ ] Partir de `moveWhy.ts` (Fase 0) y bajar los fallos que aún no tienen causa ni idea (`npm run check:why`).
 - [ ] Causas de estrategia comprobables: perder el enroque, debilitar el rey, peones doblados o aislados, pieza sin salida.
 - [ ] Añadir clavada, pieza atrapada, ataque a la
@@ -259,13 +286,13 @@ es más fácil que el banco completo (67,2 % frente a 62,4 % en las mismas condi
 
 | Medida | Ordenador | Móvil | Gama baja | Meta (ordenador y móvil) |
 |---|---|---|---|---|
-| Clase exacta | 66,3 % | 68,7 % | 61,7 % | 70 % o más |
-| Clase exacta o vecina | 91,7 % | 92,7 % | 90,0 % | 95 % o más |
-| Discrepancias graves | 2,4 % (27) | 2,0 % (23) | 2,1 % (24) | menos de 1,5 % |
+| Clase exacta | 66,8 % | 69,1 % | 61,9 % | 70 % o más |
+| Clase exacta o vecina | 92,0 % | 92,9 % | 90,3 % | 95 % o más |
+| Discrepancias graves | 2,0 % (23) | 1,9 % (22) | 2,0 % (23) | menos de 1,5 % |
 | Precisión de partida | ±7,7 | ±7,5 | ±6,7 | menos de ±6 |
 | Explicaciones falsas en la revisión a mano | sin medir | sin medir | sin medir | 0 de 50 |
 
-Medidas tras la Fase 4. La gama baja no debe empeorar. Con 1.144 jugadas, el porcentaje exacto tiene un margen de unos ±3 puntos: las diferencias
+Medidas tras la Fase 5. La gama baja no debe empeorar. Con 1.144 jugadas, el porcentaje exacto tiene un margen de unos ±3 puntos: las diferencias
 pequeñas entre perfiles no significan nada, pero un cambio de reglas se compara sobre las mismas jugadas y sí se nota.
 
 **Límites del examen.** Tres de cada cuatro jugadas son de jugadores de 1400–1799; hay 1 Brillante y 1 Complicado. Los umbrales

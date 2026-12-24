@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { analysisPlan } from '../../src/lib/device.ts'
 import { APP_PROFILES, appPlan, CODE, loadBank, PROFILES, type Group } from './evalBank.ts'
-import { allowsShortMate } from './evalCandidates.ts'
 import { compare, kindOf, levelOf, near, severe, tally, type Judged, type Measured } from './evalReport.ts'
 
 describe('reparto del banco de la revisión', () => {
@@ -53,12 +52,6 @@ describe('medidas', () => {
   it('nivel y tipo de posición, justo en los límites', () => {
     expect([999, 1000, 1399, 1400, 2200].map(levelOf)).toEqual(['menos de 1000', '1000–1399', '1000–1399', '1400–1799', '2200 o más'])
     expect([{ cp: -149 }, { cp: 150 }, { cp: -399 }, { cp: 400 }, { mate: -3 }].map(kindOf)).toEqual(['igualada', 'ventaja', 'ventaja', 'decidida', 'decidida'])
-  })
-  it('permitir mate corto: solo si ya se perdía por más de 3 y no se recibía mate', () => {
-    expect(allowsShortMate({ before: { cp: -301 }, after: { mate: -3 } })).toBe(true)
-    expect(allowsShortMate({ before: { cp: -300 }, after: { mate: -3 } })).toBe(false)
-    expect(allowsShortMate({ before: { cp: -500 }, after: { mate: -4 } })).toBe(false)
-    expect(allowsShortMate({ before: { mate: -5 }, after: { mate: -2 } })).toBe(false)
   })
 })
 

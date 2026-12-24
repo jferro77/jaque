@@ -52,7 +52,8 @@ describe('saldo de una línea', () => {
       ],
       bookPlies: 0,
     })
-    expect(r.moves[0].cls).toBe('blunder')
+    // Un cambio no pierde material: Error, no Error grave.
+    expect(r.moves[0].cls).toBe('mistake')
     expect(r.moves[0].allowed).toEqual(['positional'])
   })
 })

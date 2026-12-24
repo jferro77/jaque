@@ -18,7 +18,7 @@ import { t } from '../i18n/index.ts'
  * Cambia al subir umbrales o fórmulas. Lo ya analizado con otra versión sigue valiendo: actualizar la app nunca lo
  * rehace sola (tarda y gasta batería); se puede pedir en los ajustes del análisis.
  */
-export const REVIEW_VERSION = 7
+export const REVIEW_VERSION = 8
 
 export type MoveClass =
   | 'brilliant'
@@ -125,12 +125,12 @@ export const TUNING = {
   mistake: 0.25,
   /** Error grave solo si quedas por debajo de esto (si no, Error). */
   blunderBelow: 0.5,
-  /** Oportunidad perdida: regalo mínimo del rival, «ya ganado» (winProb) y EP mínimo tras la jugada. */
+  /** Error grave solo si cuesta al menos este material (peones) frente a la mejor, o permite mate (si no, Error). */
+  blunderMaterial: 1,
+  /** Oportunidad perdida: regalo mínimo del rival (`isGift`), «ya ganado» (winProb) y EP mínimo tras la jugada. */
   missGift: 0.1,
   missWon: 0.97,
-  missAfter: 0.4,
-  /** Pérdida mínima para que una Imprecisión pueda ser Oportunidad perdida (0,1 = solo Error y Error grave). */
-  missMinLoss: 0.06,
+  missAfter: 0.3,
   /** Brillante: pérdida máxima (y bajo 1000), EP mínimo después, «ya ganado» (winProb de la 2.ª línea). */
   brilliantLoss: 0.02,
   brilliantLossLow: 0.03,
@@ -182,7 +182,7 @@ export function moveAccuracy(loss: number): number {
  * Clasificación por pérdida (sin teoría, brillantes ni oportunidades perdidas), con los umbrales de `TUNING`:
  * Excelente hasta 0,03 (Fase 5: nuestro Stockfish lite a prof. 12 infla las pérdidas pequeñas), Imprecisión hasta
  * 0,09 (Fase 4 del plan 2; los «Error» de Chess.com tienen la mediana en 0,099 y con 0,10 salían como Imprecisión) y Error
- * grave desde 0,25. Ver `npm run eval:review`.
+ * grave desde 0,25 (probado de 0,20 a 0,35 en la Fase 5: ninguno mejora). Ver `npm run eval:review`.
  */
 export function classByLoss(loss: number): MoveClass {
   if (loss <= TUNING.best) return 'best'
@@ -199,14 +199,30 @@ export function classByLoss(loss: number): MoveClass {
  */
 export function mateRule(before: Score, after: Score): MoveClass | undefined {
   const cp = after.cp ?? 0
+  // Alargar mucho un mate sigue siendo ganar: nunca es un fallo (hasta 6 jugadas más, lo decide la pérdida: Excelente).
+  if (before.mate !== undefined && before.mate > 0 && after.mate !== undefined && after.mate > 0 && after.mate - (before.mate - 1) > 6) return 'good'
   if (before.mate !== undefined && before.mate > 0 && after.mate === undefined) {
     if (before.mate <= 2) return 'miss'
     // Un mate largo que se escapa sin dejar de ganar de calle no es un fallo.
     if (cp >= (before.mate >= 5 ? 500 : 1000)) return 'good'
   }
+  // Permitir un mate corto siempre es un fallo: Error si ya perdías por más de 3, y si no, Error grave.
+  if (before.mate === undefined && after.mate !== undefined && after.mate < 0 && after.mate >= -3) return (before.cp ?? 0) < -300 ? 'mistake' : 'blunder'
   // Ya estaba perdido del todo: permitir un mate largo no cambia nada.
   if (before.mate === undefined && (before.cp ?? 0) <= -1000 && after.mate !== undefined && after.mate < -3) return 'good'
   return undefined
+}
+
+/**
+ * ¿Fue un regalo la jugada anterior del rival? Lo es si falló de verdad (Error, Error grave u Oportunidad perdida; una
+ * Imprecisión no basta) y con ello ganaste al menos `missGift` puntos esperados (`gain`). No aprovecharlo es Oportunidad perdida.
+ */
+export const isGift = (rival: MoveClass | undefined, gain: number): boolean => (rival === 'mistake' || rival === 'blunder' || rival === 'miss') && gain >= TUNING.missGift
+
+/** ¿Cuesta material frente a la mejor jugada? Compara cómo acaban las dos líneas (`blunderMaterial`). */
+export function costsMaterial(fen: string, playedPv: string[], bestPv: string[]): boolean {
+  const net = (pv: string[]) => lineBalance(fen, pv)?.net ?? 0
+  return net(bestPv) - net(playedPv) >= TUNING.blunderMaterial
 }
 
 // ---------- Material y motivos ----------
@@ -931,16 +947,15 @@ export function buildReview(input: ReviewInput, depth = 0, now = Date.now()): Ga
 
     const prev = out[i - 1]
     const recapture = !!prev && prev.san.includes('x') && prev.uci.slice(2, 4) === move.to
-    // Error grave solo si además se queda peor; si no, Error (§7.12).
-    if (cls === 'blunder' && wpAfter >= TUNING.blunderBelow) cls = 'mistake'
+    // Error grave solo si además se queda peor y cuesta material o permite mate; si no, Error (ficha 12 de los criterios).
+    const allowsMate = sAfter.mate !== undefined && sAfter.mate < 0
+    if (cls === 'blunder' && (wpAfter >= TUNING.blunderBelow || (!allowsMate && !costsMaterial(fenBefore, [uci, ...(evAfter?.lines[0]?.pv.slice(0, 6) ?? [])], lines[0]?.pv.slice(0, 8) ?? [])))) cls = 'mistake'
     const allowed: string[] = []
     const missed: string[] = []
-    // Oportunidad perdida (§7.11): el rival acaba de regalar algo (o ya estaba ganado) y se devuelve buena parte
-    // de la ventaja sin quedar claramente perdido. Con datos de Chess.com también vale una pérdida de Imprecisión
-    // alta (≥ `missMinLoss`): sus «Miss» empiezan en ~0,07.
-    if (cls === 'mistake' || cls === 'blunder' || (cls === 'inaccuracy' && loss >= TUNING.missMinLoss)) {
-      const gift =
-        !!prev && (prev.cls === 'mistake' || prev.cls === 'blunder' || prev.cls === 'miss') && wpBefore - ep(neg(scoresBefore[i - 1])) >= TUNING.missGift
+    // Oportunidad perdida: un Error (o Error grave) cuando el rival acaba de regalar algo o ya estaba ganado, sin quedar
+    // claramente perdido. Una Imprecisión no lo es: lo que se deja escapar es poco.
+    if (cls === 'mistake' || cls === 'blunder') {
+      const gift = isGift(prev?.cls, i > 0 ? wpBefore - ep(neg(scoresBefore[i - 1])) : 0)
       const won = (sBefore.mate !== undefined && sBefore.mate > 0) || winProb(sBefore) >= TUNING.missWon
       if ((gift || won) && wpAfter >= TUNING.missAfter) cls = 'miss'
     }

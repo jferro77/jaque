@@ -64,7 +64,8 @@ la mejor según nuestro motor. No hay que perseguirlas.
 1. **Teoría** → 2. **Forzada** → 3. **jaque mate dado** (Mejor) → 4. clase por pérdida → 5. reglas de mate y de ir perdido →
 6. Error grave o Error → 7. **Oportunidad perdida** → 8. **Brillante**, y si no **Gran jugada** → 9. **Complicado**.
 
-Es el orden actual, salvo el paso 5, que hoy no incluye la regla de ir perdido.
+Es el orden que aplica la app desde la Fase 5. En el paso 5 solo entra el mate: las demás reglas de ir perdido o ganando se
+probaron y se descartaron (ver el plan).
 
 ## 4. Conflictos resueltos
 
@@ -78,6 +79,7 @@ Es el orden actual, salvo el paso 5, que hoy no incluye la regla de ir perdido.
 | Tenías mate en 5 o más y sigues en +5 aprox. | Buena, nunca un fallo | [D] 15 de 15, Buena o mejor |
 | Ya recibías mate y lo acortas en 1 o 2 | Excelente | [D] 10 de 15 |
 | Ya recibías mate y lo acortas en 3 o más | Imprecisión | [N] 3 casos, cada uno distinto |
+| Alargas el mate más de 6 jugadas | Buena, nunca un fallo (Fase 5) | [D] 2 de 2 en el ajuste |
 | Permites mate en 3 o menos y no lo había | Error si ya perdías por más de 3; si no, Error grave | [D] 15 de 17 y 2 de 2 |
 | Permites un mate más largo yendo a −10 o peor | Buena o Excelente, no es un fallo | [D] 22 de 23 |
 
@@ -85,8 +87,7 @@ Es el orden actual, salvo el paso 5, que hoy no incluye la regla de ir perdido.
 - Nunca es Error grave ni Oportunidad perdida si ya perdías por 4 o más: de 62 fallos así, los 62 son Error. [D]
 - Permitir mate en 3 o menos es Error. [D]
 - **Dejar una pieza en prise** yendo perdido es una pista, no una regla: con una caída de 1 peón o más sale Error en 18
-  casos y Excelente en 12. Añadida a la regla del mate daba 4 aciertos más, pero también 4 graves más. Se prueba en la
-  Fase 5; por ahora, no. [N]
+  casos y Excelente en 12. Medida otra vez en la Fase 5: en el ajuste suma aciertos, pero también graves. Descartada. [N]
 - Lo demás se juzga con la curva. Quedan unos 20 casos en los que Chess.com marca Error y no hemos encontrado qué los
   distingue de los que da por Excelente.
 
@@ -113,6 +114,8 @@ Es el orden actual, salvo el paso 5, que hoy no incluye la regla de ir perdido.
 Bandas de pérdida: las **oficiales** son 0,02 / 0,05 / 0,10 / 0,20. Las de Jaque hoy son 0,03 / 0,05 / 0,09 / 0,25, ajustadas a
 nuestro motor. Cambiar solo las bandas a las oficiales baja las graves de 135 a 112, pero también los aciertos, de 2.283 a
 2.228: por eso primero va la curva y luego las bandas (Fase 4).
+
+La columna «Jaque» de los ejemplos es de cuando se escribieron (Fase 1); lo que sale ahora lo comprueba `review.gold.test.ts`.
 
 ### 1. Brillante (!!)
 **Definición.** Encuentras un buen sacrificio de pieza. [O]
@@ -311,7 +314,7 @@ si la extensión compensa.
 **Condiciones.** Desde la igualdad, ceder alrededor de medio peón. La mediana del banco es 0,056. [D]
 
 **Exclusiones.** Si crea una amenaza difícil, Complicado. [O] Si desperdicia un regalo del rival, puede ser Oportunidad perdida
-(hoy, desde 0,06). [D]
+solo si llega a Error, desde 0,09 (Fase 5). [D]
 
 **Fronteras**
 - *Con Buena*: se nota en la valoración de la partida.
@@ -330,7 +333,7 @@ si la extensión compensa.
 **También es Error**
 - Perder más de eso si no acabas peor que el rival. [D] En Jaque ya se aplica.
 - Perder más de eso sin perder material ni permitir mate. [D] Nuevo, ver ficha 12.
-- Permitir mate en 3 o menos cuando ya perdías. [D] Nuevo.
+- Permitir mate en 3 o menos cuando ya perdías por más de 3. [D] Nuevo.
 
 **Exclusiones.** Si el rival acababa de fallar y no quedas claramente perdido, Oportunidad perdida. [O] + [D]
 
@@ -353,7 +356,9 @@ justo después de una de ellas; sin ese regalo solo hay 15 en 355 fallos. [D]
 
 **Condiciones**
 - Hay regalo, o tenías un mate corto. [D]
-- No quedas claramente perdido: 0,30 o más de puntos esperados después (hoy 0,40). Por encima de 0,30 lo son 96 de 119; por
+- Pierdes lo bastante para que sea Error (más de 0,09): una Imprecisión nunca lo es. [D] Fase 5: menos graves en ajuste y examen.
+- El fallo del rival te dio 0,10 o más. Si él solo cometió una Imprecisión, no hay regalo. [D]
+- No quedas claramente perdido: 0,30 o más de puntos esperados después (0,40 hasta la Fase 5). Por encima de 0,30 lo son 96 de 119; por
   debajo, 12 de 50. [D]
 
 **Exclusiones.** Sin regalo ni mate corto es Error o Error grave. Cambiar un mate de 5 o más por otra posición ganada no cuenta. [D]
@@ -361,9 +366,9 @@ justo después de una de ellas; sin ese regalo solo hay 15 en 355 fallos. [D]
 **Fronteras**
 - *Con Error*: hubo regalo. El fallo es de no aprovechar, no de estropear.
 - *Con Error grave*: si además quedas claramente perdido, manda el Error grave.
-- *Con Imprecisión*: si lo que dejas escapar es poco (menos de 0,06), se queda en Imprecisión. [N]
+- *Con Imprecisión*: si lo que dejas escapar es poco (hasta 0,09), se queda en Imprecisión. [D]
 
-Bajar el mínimo de 0,40 a 0,30 da 5 aciertos más en la simulación: es poco, y la Fase 5 debe confirmarlo.
+Bajar el mínimo de 0,40 a 0,30 suma muy poco (de 0 a 4 aciertos en el ajuste, 0 o 1 en el examen), sin empeorar nada: implantado.
 
 | Ejemplo | Jugada | Chess.com | Jaque | Evaluación | Por qué | FEN y partida |
 |---|---|---|---|---|---|---|
@@ -376,7 +381,7 @@ Bajar el mínimo de 0,40 a 0,30 da 5 aciertos más en la simulación: es poco, y
 
 **Condiciones**
 - Quedas peor que el rival (menos de 0,50 después). [D]
-- **Pierdes 2 puntos de material o más que con la mejor jugada, o permites mate.** [D] Lo decía un anuncio de Chess.com que no se
+- **Pierdes 1 punto de material o más que con la mejor jugada, o permites mate.** [D] La Fase 5 lo bajó de 2 a 1: con 2 acierta menos en el ajuste. Lo decía un anuncio de Chess.com que no se
   pudo leer entero. En las jugadas que ambos llaman Error o Error grave:
 
 | Pérdida | Con material o mate: Error grave | Sin material ni mate: Error grave |
@@ -391,8 +396,8 @@ Bajar el mínimo de 0,40 a 0,30 da 5 aciertos más en la simulación: es poco, y
 - *Con Error*: sin material perdido ni mate, o si sigues igualado o mejor, es Error.
 - *Con Oportunidad perdida*: aquí quedas claramente perdido.
 
-La condición separa bien, pero en la simulación solo suma 6 aciertos (2.287), porque medimos el material en la línea a prof. 16.
-La Fase 5 debe probarla con evaluaciones mejores.
+La condición separa bien, pero suma poco: de 7 a 9 aciertos en el ajuste y 1 o 2 en el examen (Fase 5).
+La tabla se midió con 2 puntos; el límite de 1 es el que usa la app.
 
 | Ejemplo | Jugada | Chess.com | Jaque | Evaluación | Por qué | FEN y partida |
 |---|---|---|---|---|---|---|

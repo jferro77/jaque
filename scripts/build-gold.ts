@@ -12,12 +12,15 @@ import { Chess } from 'chess.js'
 import { bookPositions, buildReview, CLASS_INFO, countBookPlies, type MoveClass, type EngineLine, type PositionEval } from '../src/lib/review.ts'
 import { loadBank } from './lib/evalBank.ts'
 
-/** Lo que aún no sale y la fase del plan que lo arregla. Clave: partida y jugada, como en el documento. */
-const PENDING: Record<string, number> = {
-  '190175609698 26…Thd8': 4,
-  '189945701526 34…Txc1': 4,
-  '190201748490 13.a4': 5,
-  '190049988958 10.De2+': 5,
+/**
+ * Lo que aún no sale y la fase del plan que lo arregla. Clave: partida y jugada, como en el documento. «datos»: las reglas
+ * probadas en las Fases 4 y 5 lo arreglaban en el ajuste, pero empeoraban el examen; hacen falta más partidas para decidir.
+ */
+const PENDING: Record<string, number | 'datos'> = {
+  '189945701526 34…Txc1': 'datos',
+  '190201748490 13.a4': 'datos',
+  '190049988958 10.De2+': 'datos',
+  '190175609698 26…Thd8': 6,
   '190293249550 33…Dc6': 6,
   '190203200864 11…c6': 6,
   '189996296636 7…h6': 6,

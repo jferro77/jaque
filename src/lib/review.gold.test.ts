@@ -9,7 +9,7 @@ import gold from './review.gold.json'
  * especificación de `docs/investigacion-analisis.md` §7.
  *
  * Al final van los ejemplos reales de `docs/criterios-analisis.md` (`review.gold.json`, lo escribe
- * `scripts/build-gold.ts`). Los que la app aún clasifica mal llevan `pending` con la fase del plan 2 que los arregla y
+ * `scripts/build-gold.ts`). Los que la app aún clasifica mal llevan `pending` con la fase del plan 2 que los arregla (o «datos») y
  * se prueban con `it.fails`: hoy fallan a propósito y, cuando una fase los arregle, Vitest dará error por «pasar» y habrá
  * que quitarlos de `PENDING` en el script.
  */
@@ -343,9 +343,11 @@ describe('banco oro · Error, Error grave y Miss', () => {
     expect(m.cls).toBe('mistake')
   })
 
-  it('pierde > 0,20 y queda peor: Error grave', () => {
-    const m = one(FEN, 'h3', [{ cp: 100, pv: ['d1d8'] }], [{ cp: 300, pv: ['g8f8'] }])
-    expect(m.cls).toBe('blunder')
+  it('pierde > 0,25, queda peor y pierde la torre: Error grave; sin perder material, Error', () => {
+    const fen = '3r2k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1'
+    const best = [{ cp: 100, pv: ['g1f1'] }]
+    expect(one(fen, 'Rd2', best, [{ cp: 300, pv: ['d8d2'] }]).cls).toBe('blunder')
+    expect(one(fen, 'Rd2', best, [{ cp: 300, pv: ['g8f8'] }]).cls).toBe('mistake')
   })
 
   it('Miss desde una posición ganada (EP ≥ 0,97) sin regalo previo', () => {
@@ -396,7 +398,8 @@ interface GoldCase extends Omit<ReviewInput, 'gameId'> {
   kind: string
   name: string
   expected: MoveClass
-  pending?: number
+  /** Fase que lo arregla, o «datos» si hacen falta más partidas para decidir la regla. */
+  pending?: number | 'datos'
 }
 
 describe('banco oro · ejemplos de los criterios (docs/criterios-analisis.md)', () => {
@@ -409,7 +412,7 @@ describe('banco oro · ejemplos de los criterios (docs/criterios-analisis.md)', 
 
   for (const { ficha, kind, name, expected, pending, ...input } of cases) {
     const check = () => expect(buildReview({ gameId: 'oro', ...input }).moves.at(-1)?.cls).toBe(expected)
-    if (pending) it.fails(`[pendiente: Fase ${pending}] ${ficha} · ${kind}: ${name} debe ser «${expected}»`, check)
+    if (pending) it.fails(`[pendiente: ${pending === 'datos' ? 'más partidas' : `Fase ${pending}`}] ${ficha} · ${kind}: ${name} debe ser «${expected}»`, check)
     else it(`${ficha} · ${kind}: ${name} es «${expected}»`, check)
   }
 })

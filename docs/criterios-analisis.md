@@ -126,7 +126,7 @@ La columna «Jaque» de los ejemplos es de cuando se escribieron (Fase 1); lo qu
 - Vale mover la pieza a un sitio atacado o dejar una amenazada a propósito. [D]
 
 **Exclusiones**
-- Ya ganabas del todo sin ella. [O] Corte propuesto: que la segunda jugada dé +6 o más (hoy, +7). En el banco, 8 de los 9
+- Ya ganabas del todo sin ella. [O] La segunda jugada da +6 o más (desde la Fase 6; antes, +7). En el banco, 8 de los 9
   Brillantes tienen la segunda en +5,5 o menos, y los 2 falsos de Jaque, en +6,1 y +6,7. [D], con muy pocos casos.
 - Un cambio igualado, una coronación, salir de un jaque o mover una pieza que ya estaba perdida. [N]
 
@@ -165,12 +165,12 @@ deberían acercarse solos; conviene volver a mirarlos después, no antes.
 - Es la primera del motor (102 de 109). [D]
 - La segunda es claramente peor: hoy, 0,09 o más (0,08 por debajo de 1200). Con una diferencia menor de 0,03 casi nunca lo es
   (5 de 479). [D]
-- No quedas claramente perdido: ninguna de las 109 parte de −1,5 o peor. [D]
+- No quedas peor: 0,40 puntos esperados o más (unos −0,7). Por debajo de 0,45 suele ser Mejor (23 de 29 en el ajuste). [D]
 
 **Exclusiones**
 - Recapturas. [D]
-- Comer una pieza que el rival dejó gratis: tras un fallo suyo, capturar pieza es Mejor en 15 de 19 casos. Comer un peón o no
-  comer nada, en cambio, es Gran jugada en 36 de 58. [D]
+- Comer lo que el rival dejó colgado, pieza o peón: es lo obvio. En el ajuste, comiendo pieza es Mejor en 16 de 20 casos y comiendo
+  peón, en 12 de 15; sin comer nada es Gran jugada en 49 de 73. [D]
 - Ya ganabas de todos modos (segunda jugada en +7 o más). [N]
 
 **Fronteras**
@@ -180,7 +180,7 @@ deberían acercarse solos; conviene volver a mirarlos después, no antes.
 
 **Límite conocido.** Es la clase menos reproducible: 28 de 102 tienen una diferencia menor que nuestro umbral. Que el rival
 acabe de fallar ayuda (57 de 102), pero bajar el umbral en ese caso empeoró el total en las tres pruebas hechas
-(2.260–2.270 aciertos frente a 2.281). Se mantiene la regla actual.
+(2.260–2.270 aciertos frente a 2.281). Medido otra vez en la Fase 6: tampoco ayuda.
 
 | Ejemplo | Jugada | Chess.com | Jaque | Evaluación | Por qué | FEN y partida |
 |---|---|---|---|---|---|---|
@@ -254,7 +254,7 @@ tu nivel no jugaría. [O]
 - Crea una amenaza real: horquilla, mate, ataque a una pieza mayor o sacrificio. [O]
 
 **Exclusiones.** Retiradas, recapturas simples y casos en los que la mejor jugada crea el mismo tipo de amenaza. [O] Tampoco si
-la respuesta buena es obvia, como comer la pieza que acabas de mover. [N]
+la respuesta buena es obvia, como comer la pieza que acabas de mover o retirar hacia atrás la que atacas. [N]
 
 **Fronteras**
 - *Con Buena e Imprecisión*: pierde lo mismo; la diferencia es que el rival puede equivocarse con facilidad.
@@ -268,13 +268,13 @@ datos, en la duda se queda en Buena o Imprecisión. [N]
 |---|---|---|---|---|---|---|
 | Claro | 18…Cd4 | Complicado | Complicado | +0,23 → 0,00 | Amenaza la torre de e2 y el rival solo tiene una buena respuesta, Te7 | `r1r4k/ppp2Bpp/1bnp4/2q5/8/6Q1/PB2RPPP/5RK1 b - - 4 18` (190125331682) |
 | Límite | 11…c6 | Complicado | Excelente | +0,89 → +0,84 | Pierde muy poco y no vemos la amenaza: Jaque la da por Excelente | `r1bq1rk1/bpp1npp1/p2p1n1p/4p3/PPB1P3/1NPP1N2/1B3PPP/R2Q1RK1 b - - 2 11` (190203200864) |
-| Contraejemplo | 7…h6 | Buena | Complicado | +1,19 → +0,85 | Ataca el caballo, pero la respuesta es obvia: retirarlo. Jaque se equivoca al ponerla como Complicado | `r1bq1rk1/pppp1ppp/1bn2n2/4p1N1/2BPP3/2P5/PP3PPP/RNBQ1RK1 b - - 0 7` (189996296636) |
+| Contraejemplo | 7…h6 | Buena | Complicado | +1,19 → +0,85 | Ataca el caballo, pero la respuesta es obvia: retirarlo | `r1bq1rk1/pppp1ppp/1bn2n2/4p1N1/2BPP3/2P5/PP3PPP/RNBQ1RK1 b - - 0 7` (189996296636) |
 
 ### 7. Teoría
 **Definición.** Jugada de apertura conocida. [O]
 
-**Condiciones.** La posición está en el libro y todas las anteriores también. [D] Se alarga hasta la jugada 6 de cada bando si no
-se pierde nada. [N]
+**Condiciones.** La posición está en el libro y todas las anteriores también. [D] Se alarga hasta la jugada 6 de cada bando, o dos
+jugadas más de cada uno tras un libro más largo, si no se pierde nada. [D]
 
 **Exclusiones.** Al salir del libro ya no se vuelve. [N]
 
@@ -282,8 +282,8 @@ se pierde nada. [N]
 - *Con cualquier otra*: si es de libro no se juzga, aunque al motor no le guste.
 - *Con Forzada*: gana Teoría. [D] (el único caso del banco)
 
-**Límite conocido.** Faltan 53 por no estar en nuestro libro y sobran 29, por el libro o por la extensión. La Fase 6 decide
-si la extensión compensa.
+**Límite conocido.** Faltan 53 por no estar en nuestro libro y sobran 29, por el libro o por la extensión. La extensión
+compensa (Fase 6). El libro trae jugadas malas con nombre: por la pérdida no se distinguen de un gambito.
 
 | Ejemplo | Jugada | Chess.com | Jaque | Evaluación | Por qué | FEN y partida |
 |---|---|---|---|---|---|---|

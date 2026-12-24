@@ -290,3 +290,62 @@ describe('fronteras entre fallos (justo por debajo y justo por encima)', () => {
     expect(ms.map((m) => m.cls)).toEqual(['inaccuracy', 'mistake'])
   })
 })
+
+describe('fronteras de las clases especiales (Fase 6)', () => {
+  const cpFor = (p: number) => Math.round(Math.log(p / (1 - p)) / (0.00368208 * 1.5))
+  const START = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1'
+  /** Una jugada que es la primera del motor, con la segunda línea y lo que contesta el rival. */
+  const first = (fen: string, san: string, uci: string, best: number, second: number, reply: string) =>
+    buildReview({
+      gameId: 'f',
+      startFen: fen,
+      moves: [san],
+      evals: [{ depth: 16, lines: [{ cp: cpFor(best), pv: [uci] }, { cp: cpFor(second), pv: ['g1h1'] }] }, ev(-cpFor(best), [reply])],
+      bookPlies: 0,
+      whiteRating: 1500,
+    }).moves[0].cls
+
+  it('Gran jugada: solo si con ella no quedas peor (0,40 o más)', () => {
+    const fen = '3r2k1/5pp1/8/8/8/8/P4PPP/R5K1 w - - 0 1'
+    expect(first(fen, 'h3', 'h2h3', 0.42, 0.2, 'g7g6')).toBe('great')
+    expect(first(fen, 'h3', 'h2h3', 0.38, 0.2, 'g7g6')).toBe('best')
+  })
+  it('comer un peón colgado es Mejor, aunque sea la única buena; si estaba defendido, cuenta', () => {
+    expect(first('6k1/5pp1/8/8/p7/8/5PPP/R5K1 w - - 0 1', 'Rxa4', 'a1a4', 0.7, 0.5, 'g7g6')).toBe('best')
+    expect(first('6k1/5pp1/1p6/p7/1P6/8/5PPP/3R2K1 w - - 0 1', 'bxa5', 'b4a5', 0.7, 0.5, 'b6a5')).toBe('great')
+  })
+  it('Brillante: «ya ganado» desde que la segunda jugada da +6', () => {
+    const cls = (second: number) =>
+      buildReview({
+        gameId: 'f',
+        startFen: '4k3/4p3/3n4/8/8/8/8/3RK3 w - - 0 1',
+        moves: ['Rxd6'],
+        evals: [{ depth: 16, lines: [{ cp: 650, pv: ['d1d6', 'e7d6'] }, { cp: second, pv: ['e1e2'] }] }, ev(-650, ['e7d6'])],
+        bookPlies: 0,
+      }).moves[0].cls
+    expect(cls(590)).toBe('brilliant')
+    expect(cls(610)).not.toBe('brilliant')
+  })
+  it('Teoría: dos jugadas más de cada bando tras un libro largo, si no se pierde nada', () => {
+    const moves = ['Nf3', 'Nf6', 'Ng1', 'Ng8', 'Nf3', 'Nf6', 'Ng1', 'Nc6', 'Nf3', 'Nb8', 'Ng1', 'Ng8', 'Nc3', 'Nc6', 'Nb1', 'Nb8', 'e4', 'e5', 'd3', 'd6']
+    const chess = new Chess(START)
+    const evals = moves.map((san) => ({ depth: 16, lines: [{ cp: 20, pv: [chess.move(san).lan] }] }))
+    evals.push({ depth: 16, lines: [{ cp: 20, pv: ['b1c3'] }] })
+    const book = (bookPlies: number) => buildReview({ gameId: 'f', moves, evals, bookPlies }).moves.filter((m) => m.cls === 'book').length
+    expect(book(4)).toBe(12)
+    expect(book(14)).toBe(18)
+  })
+  it('Complicado: no lo es si la única respuesta buena es retirar hacia atrás la pieza atacada', () => {
+    // 7…h6 de 189996296636 (Buena en Chess.com): ataca el caballo de g5. Volver a f3 es lo obvio; ir a otro sitio, no.
+    const cls = (reply: string) =>
+      buildReview({
+        gameId: 'f',
+        startFen: 'r1bq1rk1/pppp1ppp/1bn2n2/4p1N1/2BPP3/2P5/PP3PPP/RNBQ1RK1 b - - 0 7',
+        moves: ['h6'],
+        evals: [ev(105, ['e5d4']), { depth: 16, lines: [{ cp: -71, pv: [reply] }, { cp: -176, pv: ['d4e5'] }] }],
+        bookPlies: 0,
+      }).moves[0].cls
+    expect(cls('g5f3')).toBe('good')
+    expect(cls('d1h5')).toBe('tricky')
+  })
+})

@@ -18,7 +18,7 @@ import { t } from '../i18n/index.ts'
  * Cambia al subir umbrales o fórmulas. Lo ya analizado con otra versión sigue valiendo: actualizar la app nunca lo
  * rehace sola (tarda y gasta batería); se puede pedir en los ajustes del análisis.
  */
-export const REVIEW_VERSION = 8
+export const REVIEW_VERSION = 9
 
 export type MoveClass =
   | 'brilliant'
@@ -131,11 +131,11 @@ export const TUNING = {
   missGift: 0.1,
   missWon: 0.97,
   missAfter: 0.3,
-  /** Brillante: pérdida máxima (y bajo 1000), EP mínimo después, «ya ganado» (winProb de la 2.ª línea). */
+  /** Brillante: pérdida máxima (y bajo 1000), EP mínimo después, «ya ganado» (winProb de la 2.ª línea: 0,901 es +6). */
   brilliantLoss: 0.02,
   brilliantLossLow: 0.03,
   brilliantAfter: 0.5,
-  brilliantDecided: 0.93,
+  brilliantDecided: 0.901,
   /** ¿Cuenta como sacrificio dejar en prise una pieza que ya estaba atacada (y se podía salvar)? */
   keepHanging: true,
   /** ¿Se descarta el Brillante si tomar la pieza permite mate en 1 (trampa obvia)? */
@@ -143,7 +143,7 @@ export const TUNING = {
   /** Gran jugada: hueco mínimo con la 2.ª línea (desde 1200 y por debajo) y EP mínimo después. */
   greatGap: 0.09,
   greatGapLow: 0.08,
-  greatAfter: 0.3,
+  greatAfter: 0.4,
   greatDecided: 0.93,
   /** «Complicado» admite también un Error si pierde menos que esto. */
   trickyLoss: 0.1,
@@ -477,6 +477,13 @@ function threatsOf(before: Chess, move: Move, after: Chess): Set<Threat> {
   return out
 }
 
+/** ¿Es la respuesta `uci` retirar hacia atrás (o de lado) una pieza atacada? Es lo primero que se mira: no hay trampa. */
+function obviousRetreat(chess: Chess, uci: string | undefined): boolean {
+  if (!uci) return false
+  const forward = (Number(uci[3]) - Number(uci[1])) * (chess.turn() === 'w' ? 1 : -1)
+  return forward <= 0 && enPrise(chess, chess.turn()).some((p) => p.sq === uci.slice(0, 2))
+}
+
 export interface Motifs {
   /** Etiquetas compatibles con los temas de puzzles de Lichess (+ 'material', 'positional'). */
   themes: string[]
@@ -764,8 +771,12 @@ export function explain(m: MoveReview, opening?: string, mine = true, prev?: Pre
   return parts.join(' ')
 }
 
-/** Hasta qué media jugada se alarga la teoría más allá del libro (jugada 6 de cada bando). */
+/**
+ * La teoría se alarga más allá del libro (que corta muchas líneas pronto) mientras no se pierda nada: hasta la jugada 6 de
+ * cada bando o, si el libro llegó más lejos, dos jugadas más de cada uno.
+ */
 export const THEORY_EXTENSION_PLIES = 12
+export const THEORY_AFTER_BOOK = 4
 
 /**
  * Una jugada con precisión del 100 % es «mejor», no «excelente» (el motor a veces prefiere otra por una
@@ -934,7 +945,7 @@ export function buildReview(input: ReviewInput, depth = 0, now = Date.now()): Ga
     let cls: MoveClass
     // El libro (Lichess, ~3 900 líneas) no tiene todos los órdenes de jugadas: si la partida empezó en teoría,
     // las primeras jugadas sólidas que siguen (sin perder nada según el motor) también cuentan como teoría.
-    if (i >= input.bookPlies && theoryRun && i < THEORY_EXTENSION_PLIES && input.bookPlies >= 2 && loss < 0.02 && !mated) {
+    if (i >= input.bookPlies && theoryRun && i < Math.max(THEORY_EXTENSION_PLIES, input.bookPlies + THEORY_AFTER_BOOK) && input.bookPlies >= 2 && loss < 0.02 && !mated) {
       cls = 'book'
     } else if (i < input.bookPlies) cls = 'book'
     else if (legalCount === 1) cls = 'forced'
@@ -967,7 +978,7 @@ export function buildReview(input: ReviewInput, depth = 0, now = Date.now()): Ga
       if (prev?.san.includes('x') && lines[0]?.pv[0]?.slice(2, 4) === prev.uci.slice(2, 4)) dropMaterial(missed)
     }
 
-    // Especiales positivos (§7.2, §7.3). «Ya ganado»: la 2.ª línea da ≥ +7 o mate.
+    // Especiales positivos (§7.2, §7.3). «Ya ganado»: la 2.ª línea da mate o al menos +6 (Brillante) o +7 (Gran jugada).
     let sacrifice: Sacrifice | null = null
     const second = lines[1]
     const decidedAt = (x: number) => (second ? winProb(second) >= x || (second.mate ?? 0) > 0 : winProb(sBefore) >= x)
@@ -989,8 +1000,8 @@ export function buildReview(input: ReviewInput, depth = 0, now = Date.now()): Ga
       cls = 'brilliant'
     } else if (!mated && cls === 'best' && idx === 0 && gap !== undefined && gap >= (rating < 1200 ? TUNING.greatGapLow : TUNING.greatGap) && !decidedAt(TUNING.greatDecided) && wpAfter >= TUNING.greatAfter) {
       const inCheckOk = !before.isCheck() || legalCount >= 3
-      // Comer una pieza que el rival dejó colgada no es Genial (los peones sí cuentan, §9.6).
-      const free = !!move.captured && VALUE[move.captured] >= 3 && seeGain(before, move.to) >= 1
+      // Comer lo que el rival dejó colgado, también un peón, es lo obvio: Mejor.
+      const free = !!move.captured && seeGain(before, move.to) >= 1
       if (inCheckOk && !recapture && !free && move.promotion !== 'q') cls = 'great'
     }
 
@@ -1003,7 +1014,7 @@ export function buildReview(input: ReviewInput, depth = 0, now = Date.now()): Ga
       // Si la única respuesta buena es comer la pieza que se acaba de mover (o recapturar), no hay trampa: es lo obvio.
       const replyUci = reply[0]?.pv[0]
       const obviousTake = !!replyUci && replyUci.slice(2, 4) === move.to && !!chess.get(move.to as Square)
-      if (oppGap >= 0.1 && !move.promotion && !recapture && !retreat && !obviousTake) {
+      if (oppGap >= 0.1 && !move.promotion && !recapture && !retreat && !obviousTake && !obviousRetreat(chess, replyUci)) {
         const threats = threatsOf(before, move, chess)
         if (threats.size && bestUci) {
           const alt = new Chess(fenBefore)

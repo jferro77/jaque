@@ -1,7 +1,7 @@
 /**
  * Reglas propuestas en `docs/criterios-analisis.md` que la app todavía NO aplica. `npm run eval:review -- --try` mide qué
- * pasaría con cada una, por separado, en el grupo de ajuste y en el de examen. Las de la Fase 5 ya están implantadas o
- * descartadas (cifras en `docs/plan-analisis-2.md`); queda la de la Fase 6.
+ * pasaría con cada una, por separado, en el grupo de ajuste y en el de examen. Las de las Fases 5 y 6 ya están
+ * implantadas o descartadas (cifras en `docs/plan-analisis-2.md`): ahora no hay ninguna.
  */
 import type { MoveClass, MoveReview, Score, TUNING } from '../../src/lib/review.ts'
 
@@ -19,7 +19,4 @@ export interface Candidate {
   rule?: (m: MoveReview, e: Evals) => MoveClass
 }
 
-export const CANDIDATES: Candidate[] = [
-  // winProb(+6,00) = 0,901.
-  { id: 'brillante-6', name: 'Brillante: «ya ganado» desde +6 (hoy +7)', phase: 6, tuning: { brilliantDecided: 0.901 } },
-]
+export const CANDIDATES: Candidate[] = []

@@ -2536,8 +2536,8 @@ El usuario quiere que la revisión salga «igualita que Chess.com». Con la cach
 - Pruebas: `lib/tournament.test.ts` y `e2e/tournament.spec.ts`. **Sin publicar** en la web ni instalar en el móvil.
 
 ## Análisis de partidas — plan 2 (2026-12-24)
-- Plan nuevo de 10 fases en `docs/plan-analisis-2.md` (de la 0 a la 5, hechas, abajo). **Siguiente: Fase 6**,
-  Brillante, Gran jugada, Complicado, Teoría y Forzada.
+- Plan nuevo de 10 fases en `docs/plan-analisis-2.md` (de la 0 a la 6, hechas, abajo). **Siguiente: Fase 7**,
+  por qué esta clase y no otra.
 - Medido hoy a prof. 16: 62,4 % exacto, 90 % con la clase vecina y 135 discrepancias graves; 58 de los 75 fallos que
   Jaque no ve están en posiciones ya decididas.
 
@@ -2616,3 +2616,15 @@ El usuario quiere que la revisión salga «igualita que Chess.com». Con la cach
   como fallo. **La meta de menos de 70 graves en el banco no se alcanza: quedan 103** (eran 121). Cifras en el plan.
 - `review.gold.test.ts`: 8 ejemplos pendientes, 3 de ellos «datos» (hacen falta más partidas). **Sin publicar** en la web ni instalar
   en el móvil.
+
+### Fase 6 — Brillante, Gran jugada, Complicado, Teoría y Forzada ✅ (2026-12-24)
+- Entran: Brillante no se da si la segunda jugada ya daba +6; Gran jugada no vale por comer algo colgado (tampoco un peón) y exige quedar
+  en 0,40 o más; Complicado no vale si basta con retirar la pieza atacada (`obviousRetreat`); la teoría se alarga 4 medias jugadas
+  tras el libro (`THEORY_AFTER_BOOK`). `REVIEW_VERSION` 8 → 9 (las partidas con evaluaciones guardadas se ponen al día solas).
+- Examen: ordenador 67,1 % y 23 graves; móvil 69,7 % y 22; gama baja 62,4 % y 23. Más aciertos en los tres y las mismas graves.
+- **Gran jugada sale menos**: en el examen acierta 12 de 26 (antes 17), a cambio de menos falsas (10 en vez de 19).
+- Banco de sacrificios reales y falsos: `brilliant-bank.json` → `node scripts/build-brilliant-bank.ts` → `review.brilliant.test.ts`
+  (32 casos, 1 pendiente). `review.gold.test.ts`: 6 ejemplos pendientes, todos «datos».
+- Descartado: hueco menor tras un fallo del rival y juzgar las jugadas de libro malas. Cifras en el plan. **Sin publicar** en la web ni
+  instalar en el móvil.
+- **Siguiente: Fase 7** (por qué esta clase y no otra).

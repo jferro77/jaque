@@ -14,17 +14,15 @@ import { loadBank } from './lib/evalBank.ts'
 
 /**
  * Lo que aún no sale y la fase del plan que lo arregla. Clave: partida y jugada, como en el documento. «datos»: las reglas
- * probadas en las Fases 4 y 5 lo arreglaban en el ajuste, pero empeoraban el examen; hacen falta más partidas para decidir.
+ * probadas en las Fases 4 a 6 no lo arreglan sin empeorar otra cosa; hacen falta más partidas para decidir.
  */
 const PENDING: Record<string, number | 'datos'> = {
   '189945701526 34…Txc1': 'datos',
   '190201748490 13.a4': 'datos',
   '190049988958 10.De2+': 'datos',
-  '190175609698 26…Thd8': 6,
-  '190293249550 33…Dc6': 6,
-  '190203200864 11…c6': 6,
-  '189996296636 7…h6': 6,
-  '189446719942 2.a3': 6,
+  '190175609698 26…Thd8': 'datos',
+  '190203200864 11…c6': 'datos',
+  '189446719942 2.a3': 'datos',
 }
 /** Donde el criterio no es la clase de Chess.com: pérdida de 0,002 o menos es Mejor («Varias jugadas igual de buenas»). */
 const DECIDED: Record<string, MoveClass> = { '190191335452 28.Re4': 'best' }

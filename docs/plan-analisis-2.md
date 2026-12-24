@@ -228,17 +228,43 @@ Lo que falta son sobre todo posiciones ya decididas, donde el ajuste y el examen
 de la Fase 4. Sin más partidas no se puede decidir. Por eso +6 a +3 sigue saliendo como fallo, y 34…Txc1, 13.a4 y 10.De2+
 quedan en `PENDING` como «datos».
 
-### Fase 6 — Brillante, Gran jugada, Complicado, Teoría y Forzada
-- [ ] Brillante: revisar los 4 que faltan y los 2 falsos. Confirmar con el motor que aceptar el sacrificio no le conviene
-      al rival.
-- [ ] Ampliar `brilliant-bank.json` con sacrificios reales y con **falsos** (clavadas, canjes, desperados, ya ganado).
-- [ ] Gran jugada: 31 salen como Mejor y 38 Mejor salen como Gran jugada. Probar si pesa más «castiga el error del rival»
-      que el hueco con la 2.ª línea.
-- [ ] Complicado: hoy se ponen 7 y acierta 1. Si no hay datos suficientes, hacerlo más estricto.
-- [ ] Teoría: revisar las 53 que se quedan fuera y si la extensión hasta la jugada 6 ayuda o estorba.
-- [ ] Forzada: no tocar (100 %).
+### Fase 6 — Brillante, Gran jugada, Complicado, Teoría y Forzada ✅ (2026-12-24)
+Cada variante se eligió mirando solo el ajuste (unas 130) y al examen fue únicamente la elegida de cada regla.
 
-**Regla:** ante la duda, no dar Brillante. Uno falso quita más confianza que uno perdido.
+- [x] Brillante: «ya ganado» desde que la segunda jugada da **+6** (antes +7), como pedía el criterio. En el ordenador ya no pone ningún
+      Brillante que Chess.com no ponga. De los 9 siguen saliendo 5: a los otros 4 el motor les ve pérdida o una alternativa igual de buena.
+- [x] Aceptar el sacrificio no le conviene al rival: comprobado con el motor en 18 de 18 sacrificios reales. No hace falta otra
+      búsqueda en la app: la evaluación de después ya cuenta con la mejor respuesta del rival, incluida la de aceptar.
+- [x] `brilliant-bank.json`: 32 casos (18 reales y 14 falsos: ya ganado, clavadas, canjes, un desperado y una salida de jaque), que
+      `scripts/build-brilliant-bank.ts` pasa a `review.brilliant.test.ts`. Uno falla todavía: 48…hxg5, con la segunda en +5,9.
+- [x] Gran jugada: comer algo que el rival dejó colgado, **también un peón**, es Mejor; y hay que quedar en 0,40 o más (antes 0,30).
+      «Castiga el error del rival» no pesa más que el hueco: bajar el umbral tras un fallo añade más falsos que aciertos.
+- [x] Complicado: no lo es si la única respuesta buena es retirar hacia atrás la pieza atacada. Con 2 ejemplos no se puede ajustar
+      nada más; el resto de condiciones no se toca.
+- [x] Teoría: la extensión hasta la jugada 6 **ayuda** (sin ella, 10, 9 y 12 aciertos menos en el ajuste) y se alarga: dos jugadas más de
+      cada bando si el libro llegó más lejos.
+- [x] Forzada: sin tocar (100 %).
+
+Efecto de cada regla por separado (aciertos · graves; ordenador, móvil, gama baja):
+
+| Regla | Ajuste | Examen | |
+|---|---|---|---|
+| Brillante: ya ganado desde +6 | +1 · 0, +1 · 0, 0 · 0 | 0 · 0, +1 · 0, 0 · 0 | Entra |
+| Gran jugada: sin comer piezas ni peones colgados, y desde 0,40 | +11 · 0, +15 · 0, +14 · 0 | +4 · 0, +2 · 0, +3 · 0 | Entra |
+| Complicado: sin retiradas obvias | +1 · 0, +1 · 0, +1 · 0 | 0 · 0, 0 · 0, 0 · 0 | Entra |
+| Teoría: 4 medias jugadas tras el libro | +8 · 0, +5 · 0, +6 · 0 | 0 · 0, +3 · 0, +2 · 0 | Entra |
+| Gran jugada: hueco de 0,05 tras un fallo del rival | −9 · 0, −5 · 0, −3 · 0 | sin mirar | Descartada |
+| Complicado: sin admitir Errores de menos de 0,10 | 0 · 0, 0 · +1, 0 · 0 | sin mejora | Descartada: 18…Cd4, el ejemplo claro, dejaba de salir |
+| Teoría: juzgar las de libro que pierden 0,09 o más | +6 · 0, +4 · 0, +5 · 0 | sin mirar | Descartada: el gambito Evans saldría como Error |
+
+**Resultado (examen, antes → ahora).** Ordenador 764 → 768 aciertos, 23 graves; móvil 791 → 797, 22; gama baja 708 → 714, 23. Las graves
+no cambian. En el ajuste, 1.560 → 1.581, 1.544 → 1.567 y 1.450 → 1.473.
+
+**Lo que se pierde:** Gran jugada sale menos, pero más fiable. En el examen acierta 12 de 26 (antes 17) y, cuando la pone, es verdad el
+55 % de las veces (antes 47 %); en el ajuste, 50 de 83 (antes 55) y el 76 % (antes 63 %).
+
+**Sin resolver, por falta de datos:** 26…Thd8, 11…c6 y 2.a3 quedan en `PENDING` como «datos». El libro de Lichess incluye jugadas malas con
+nombre, y por la pérdida no se distinguen de los gambitos buenos.
 
 ### Fase 7 — Por qué esta clase y no otra
 - [ ] El clasificador devuelve también el **motivo**: regla aplicada, pérdida, frontera más cercana y dato decisivo.
@@ -286,13 +312,13 @@ es más fácil que el banco completo (67,2 % frente a 62,4 % en las mismas condi
 
 | Medida | Ordenador | Móvil | Gama baja | Meta (ordenador y móvil) |
 |---|---|---|---|---|
-| Clase exacta | 66,8 % | 69,1 % | 61,9 % | 70 % o más |
-| Clase exacta o vecina | 92,0 % | 92,9 % | 90,3 % | 95 % o más |
+| Clase exacta | 67,1 % | 69,7 % | 62,4 % | 70 % o más |
+| Clase exacta o vecina | 92,0 % | 93,2 % | 90,5 % | 95 % o más |
 | Discrepancias graves | 2,0 % (23) | 1,9 % (22) | 2,0 % (23) | menos de 1,5 % |
 | Precisión de partida | ±7,7 | ±7,5 | ±6,7 | menos de ±6 |
 | Explicaciones falsas en la revisión a mano | sin medir | sin medir | sin medir | 0 de 50 |
 
-Medidas tras la Fase 5. La gama baja no debe empeorar. Con 1.144 jugadas, el porcentaje exacto tiene un margen de unos ±3 puntos: las diferencias
+Medidas tras la Fase 6. La gama baja no debe empeorar. Con 1.144 jugadas, el porcentaje exacto tiene un margen de unos ±3 puntos: las diferencias
 pequeñas entre perfiles no significan nada, pero un cambio de reglas se compara sobre las mismas jugadas y sí se nota.
 
 **Límites del examen.** Tres de cada cuatro jugadas son de jugadores de 1400–1799; hay 1 Brillante y 1 Complicado. Los umbrales

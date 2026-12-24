@@ -1,5 +1,5 @@
 import Coach from '../../ui/Coach'
-import { memo, useEffect, useMemo, useRef, useState } from 'react'
+import { lazy, memo, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { Chess } from 'chess.js'
 import Board from '../board/Board'
 import { db, type ImportedGame } from '../../lib/db'
@@ -19,6 +19,12 @@ import Icon, { type IconName } from '../../ui/Icon'
 import Notice from '../../ui/Notice'
 import EvalGraph from './EvalGraph'
 import MoveBadge from './MoveBadge'
+import ArrowLegend from './ArrowLegend'
+import { reviewArrows, toBoardArrows } from './arrows'
+import KeyMoments from './KeyMoments'
+import WhyBar from './WhyBar'
+import { escapedThreat } from '../../lib/classWhy'
+import { keyMoments } from '../../lib/keyMoments'
 import { REVIEWS_EVENT, runAnalysis, useQueue } from './analysisQueue'
 import { buzz } from '../../lib/haptics'
 import { isEditableTarget, navArrow } from '../../lib/keys'
@@ -32,6 +38,8 @@ import EvalBar from '../../ui/EvalBar'
 import { moveLabel, variationArrows } from './variationLook'
 import { branchPoint, branchesAt, continuation, pathTo } from '../../lib/variationTree'
 
+const ClassGuide = lazy(() => import('./ClassGuide'))
+
 export interface ReviewNav {
   onBack: () => void
   onRetry: (gameId: string) => void
@@ -43,8 +51,6 @@ export interface ReviewNav {
 /** Al reproducir, se para en estas jugadas (además de en los momentos clave de la partida). */
 const STOP_AT: MoveClass[] = ['brilliant', 'great', 'mistake', 'miss', 'blunder']
 const STEP_MS = 700
-/** Sin flecha de la mejor en estas clases (no hay nada que enseñar). */
-const NO_ARROW: MoveClass[] = ['book', 'forced']
 /** Intentos de «Reintentar» antes de enseñar la solución (pistas: pieza → casilla). */
 const RETRY_TRIES = 3
 
@@ -89,6 +95,8 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
   /** Jugada en la que se paró la reproducción por ser importante (para avisarlo en la ficha). */
   const [stoppedAt, setStoppedAt] = useState<number | null>(null)
   const [retry, setRetry] = useState<Retry | null>(null)
+  /** Clase que se mira en la guía de las 12 (null: cerrada). */
+  const [guide, setGuide] = useState<MoveClass | null>(null)
   const queue = useQueue()
   const v = useVariations(gameId, game?.moves)
 
@@ -99,7 +107,8 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
       // esté mirando («¿Y si…?») no se reinicia.
       setGame((old) => (old && g && old.id === g.id && old.moves.length === g.moves.length ? old : g))
       const stored = await db.reviews.get(gameId)
-      setReview(stored ? promoteExact(stored) : null)
+      // Los momentos clave se eligen al mostrarlos: así valen también para las revisiones de antes.
+      setReview(stored ? { ...promoteExact(stored), keyMoments: keyMoments(stored.moves) } : null)
       setMistakes(await db.mistakes.where('gameId').equals(gameId).count())
     }
     load()
@@ -120,6 +129,8 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
     }
     return out
   }, [game])
+
+  const threat = useMemo(() => (review?.moves[ply] ? escapedThreat(review.moves[ply]) : undefined), [review, ply])
 
   const total = fens.length - 1
   // Reproducción: avanza sola y se para al llegar a una jugada importante o al final.
@@ -212,7 +223,7 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
     else if (vNode.children[0]) goNode(vNode.children[0])
   }
   // eslint-disable-next-line react/refs -- el atajo de teclado siempre usa el paso de este render
-  stepRef.current = step
+  stepRef.current = guide ? () => {} : step
   const onTry = (uci: string) => {
     const from = v.cur ?? mainId(showBest ? ply - 1 : ply)
     setStoppedAt(null)
@@ -226,6 +237,11 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
     if (!v.cur) return
     const bp = branchPoint(v.tree, v.cur)
     go(bp === v.tree.root ? -1 : v.main.indexOf(bp))
+  }
+  const arrows = m ? reviewArrows(m, threat, showBest) : []
+  const openGuide = (cls: MoveClass) => {
+    setPlaying(false)
+    setGuide(cls)
   }
   const vArrows = vNode ? variationArrows(vNode, userIsWhite) : {}
   const branchRow = (from: number) =>
@@ -320,7 +336,7 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
 
       {/* En PC y tableta: tablero a la izquierda (a la altura de la ventana) y la ficha de la jugada al lado. */}
       <div className="grid gap-4 md:grid-cols-[auto_minmax(0,1fr)] md:items-start">
-        <div className="space-y-2 md:sticky md:top-16 md:w-[clamp(280px,calc(100dvh-235px),min(480px,52vw))] lg:top-3">
+        <div className="space-y-2 md:sticky md:top-16 md:w-[clamp(280px,calc(100dvh-265px),min(480px,52vw))] lg:top-3">
           {vNode ? (
             <nav className="flex min-h-6 items-center gap-1.5 text-sm font-bold" aria-label={t('Dónde estás')}>
               <button className="rounded-full bg-gray-800 px-2.5 py-0.5 hover:bg-gray-700" onClick={backToGame}>
@@ -368,7 +384,7 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
                 movable="both"
                 onMove={onTry}
                 lastMove={lastMove}
-                arrows={best && (showBest || !NO_ARROW.includes(m!.cls)) ? [best] : undefined}
+                brushArrows={toBoardArrows(arrows)}
                 badge={m && !showBest ? { square: m.uci.slice(2, 4), node: <MoveBadge cls={m.cls} size="fill" /> } : undefined}
               />
             )}
@@ -376,6 +392,7 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
             {!r && !vNode && !showBest && m?.cls === 'brilliant' && mine && <BoardCelebration key={`b${ply}`} cls="brilliant" />}
           </div>
           <PlayerLine name={userIsWhite ? game.white : game.black} rating={userIsWhite ? game.whiteRating : game.blackRating} />
+          {review && !vNode && !r && <ArrowLegend kinds={arrows.map((a) => a.kind)} mine={mine} />}
           <div className="flex gap-2">
             <button className="btn flex-1 px-1" onClick={() => go(-1)} aria-label={t('Inicio de la partida')}><Icon name="first" size={20} /></button>
             <button className="btn flex-1 px-1" onClick={() => step(-1)} aria-label={t('Jugada anterior')}><Icon name="prev" size={20} /></button>
@@ -514,6 +531,13 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
                       <MoveWhy m={m} opening={game.opening} mine={mine} prev={review?.moves[ply - 1]} />
                     </CoachBubble>
                   </div>
+                  <div className="mt-3 flex flex-wrap items-center justify-between gap-x-2">
+                    <h3 className="whitespace-nowrap text-sm font-extrabold">{t('¿Por qué?')}</h3>
+                    <button className="btn btn-ghost min-h-10 whitespace-nowrap px-0 text-sm" onClick={() => openGuide(m.cls)}>
+                      <Icon name="book" size={16} /> {t('Las 12 clases')}
+                    </button>
+                  </div>
+                  <WhyBar m={m} />
                   <p className="mt-1.5 text-xs text-gray-400">
                     {t('Precisión')} {percent(m.accuracy, 0)}{m.clock !== undefined && ` · ${t('reloj')} ${fmtClock(m.clock)}${m.timeTrouble ? ` (${t('apuros')})` : ''}`}
                   </p>
@@ -554,7 +578,7 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
                     {t('Dale a')} <b>{t('Play')}</b>{t(': la partida avanza sola y se para en los momentos importantes. O ve jugada a jugada con las flechas.')}
                   </p>
                   {nextStop !== undefined && (
-                    <button className="btn btn-primary min-h-10" onClick={() => goMoment(nextStop)}>
+                    <button className="btn btn-primary min-h-10" onClick={() => goMoment(review.keyMoments[0] ?? nextStop)}>
                       <Icon name="target" size={16} /> {t('Primer momento clave')}
                     </button>
                   )}
@@ -591,30 +615,24 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
 
           {review && (
             <>
-              <div className="flex flex-wrap gap-2">
-                {mistakes > 0 && (
-                  <button className="btn btn-primary" onClick={() => nav.onRetry(gameId)}>
-                    {t('Reintentar errores ({n})', { n: mistakes })}
-                  </button>
-                )}
-                {review.keyMoments.map((i) => (
-                  <button key={i} className="btn min-h-10" onClick={() => go(i)} title={t('Momento clave')}>
-                    <span className="inline-flex items-center gap-1">
-                      <MoveBadge cls={review.moves[i].cls} size={14} />
-                      {Math.floor(i / 2) + 1}
-                      {i % 2 ? '…' : '.'}
-                      {localSan(review.moves[i].san)}
-                    </span>
-                  </button>
-                ))}
-              </div>
+              <KeyMoments review={review} white={userIsWhite} current={vNode ? -1 : ply} onGo={goMoment} />
+              {mistakes > 0 && (
+                <button className="btn btn-primary" onClick={() => nav.onRetry(gameId)}>
+                  {t('Reintentar errores ({n})', { n: mistakes })}
+                </button>
+              )}
               <EvalGraph moves={review.moves} current={ply} onSelect={go} keyMoments={review.keyMoments} />
               <CoachCard summary={summarizeGame(game, review, localSan)} current={ply} onGo={go} />
-              <Summary review={review} game={game} />
+              <Summary review={review} game={game} onClass={openGuide} />
             </>
           )}
         </div>
       </div>
+      {guide && (
+        <Suspense fallback={null}>
+          <ClassGuide initial={guide} onClose={() => setGuide(null)} />
+        </Suspense>
+      )}
     </div>
   )
 }
@@ -669,7 +687,7 @@ export function Progress({ value, label }: { value: number; label?: string }) {
   )
 }
 
-function Summary({ review, game }: { review: GameReview; game: ImportedGame }) {
+function Summary({ review, game, onClass }: { review: GameReview; game: ImportedGame; onClass: (cls: MoveClass) => void }) {
   const cols = [
     { name: game.white, s: review.white, me: game.userColor === 'white' },
     { name: game.black, s: review.black, me: game.userColor === 'black' },
@@ -687,8 +705,10 @@ function Summary({ review, game }: { review: GameReview; game: ImportedGame }) {
           {CLASS_ORDER.filter((cls) => cls !== 'forced' || review.white.counts.forced || review.black.counts.forced).map((cls) => (
             <tr key={cls} className="text-center">
               <td className="w-1/3">{review.white.counts[cls]}</td>
-              <td className="flex items-center justify-center gap-2 py-0.5 text-gray-300">
-                <MoveBadge cls={cls} size={16} /> {CLASS_INFO[cls].name}
+              <td className="p-0">
+                <button className="inline-flex min-h-7 w-full items-center justify-center gap-2 rounded-lg text-gray-300 hover:bg-gray-700" onClick={() => onClass(cls)}>
+                  <MoveBadge cls={cls} size={16} /> {CLASS_INFO[cls].name}
+                </button>
               </td>
               <td className="w-1/3">{review.black.counts[cls]}</td>
             </tr>

@@ -2147,6 +2147,71 @@ cg-board square.current-premove {
   }
 }
 
+/* ---------- Revisión: «¿Por qué?» (`review/WhyBar.tsx`), medidores y flecha de la amenaza ---------- */
+.g-why-track {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 2px;
+}
+.g-why-track > span {
+  display: grid;
+  place-items: center;
+  height: 1.15rem;
+  background: color-mix(in srgb, var(--c) 32%, var(--color-gray-900));
+}
+.g-why-track > .is-on {
+  background: var(--c);
+}
+.g-why-pin {
+  position: absolute;
+  bottom: 0;
+  display: grid;
+  transform: translateX(-50%);
+  animation: g-why-drop 420ms var(--ease-juice) both;
+}
+.g-why-pin::after {
+  content: '';
+  justify-self: center;
+  width: 3px;
+  height: 6px;
+  background: var(--c);
+}
+@keyframes g-why-drop {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -10px);
+  }
+}
+.g-why-meter {
+  display: flex;
+  height: 0.6rem;
+  overflow: hidden;
+  border-radius: 99px;
+  background: var(--color-gray-700);
+}
+[data-theme='arcade'] :is(.g-why-track, .g-why-meter) {
+  border-radius: 0;
+  clip-path: polygon(4px 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%, 0 4px);
+}
+[data-theme='cuaderno'] .g-why-track {
+  overflow: hidden;
+  border: 2px solid var(--c-line);
+  border-radius: 8px;
+  background: var(--c-line);
+}
+[data-theme='cuaderno'] .g-why-meter {
+  border: 1.5px solid var(--c-line);
+}
+/* Flecha de la amenaza: a rayas (color del pincel `threat` de board/Board.tsx). */
+.cg-wrap svg line[stroke='#c62828'] {
+  stroke-dasharray: 0.12 0.2;
+}
+@media (prefers-reduced-motion: reduce) {
+  .g-why-pin {
+    animation: none;
+  }
+}
+
 /* ---------- Inicio (F8): cabecera con entrenador, cifras y «Continuar» ---------- */
 .g-hero-bubble {
   padding: 12px 16px;

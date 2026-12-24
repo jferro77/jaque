@@ -1,5 +1,6 @@
 import { percent } from './format.ts'
 import { outcomeOf } from './highlights.ts'
+import { rankMoments } from './keyMoments.ts'
 import { PHASE_NAMES, type GameReview, type MoveReview, type Phase } from './review.ts'
 import type { ImportedGame } from './types.ts'
 import { t } from '../i18n/index.ts'
@@ -95,18 +96,10 @@ export function summarizeGame(game: ImportedGame, review: GameReview, toSpanish:
   if (worst && loss(worst) >= 0.1)
     add(worst, 'worst', t('Tu momento difícil'), t('{move} te costó un {pct} % de opciones de ganar.', { move: name(worst), pct: Math.round(loss(worst) * 100) }))
 
-  // El giro: el mayor cambio de la evaluación en toda la partida (de cualquiera de los dos).
-  let turn: MoveReview | undefined
-  let swing = 0
-  review.moves.forEach((m, i) => {
-    const before = i === 0 ? 0.5 : review.moves[i - 1].wpWhite
-    const d = Math.abs(m.wpWhite - before)
-    if (d > swing) {
-      swing = d
-      turn = m
-    }
-  })
-  if (turn && swing >= 0.15) {
+  // El giro: el momento que más decidió la partida (de cualquiera de los dos), si fue un fallo de quien movía.
+  const giro = rankMoments(review.moves).find((x) => (review.moves[x.ply].color === 'w' ? x.from - x.to : x.to - x.from) >= 0.15)
+  const turn = giro && review.moves[giro.ply]
+  if (turn) {
     const theirs = turn.color !== me
     add(turn, 'turn', t('El giro de la partida'), theirs ? t('Tu rival falló con {move}. ¿Lo aprovechaste?', { move: name(turn) }) : t('Con {move} cambió la partida.', { move: name(turn) }))
   }

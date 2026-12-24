@@ -12,6 +12,22 @@ import { useHotkeys } from '../../ui/hotkeys'
 import { t } from '../../i18n'
 import RichIcon from '../../ui/RichIcon'
 
+export interface BoardArrow {
+  uci: string
+  brush: string
+  /** Contorno claro, para que se vea sobre cualquier tablero. */
+  hilite?: boolean
+  /** Dibujo SVG sobre la flecha (casilla de 100×100). */
+  mark?: string
+}
+
+/** Pinceles de la revisión (`review/arrows.ts`): grosor distinto por flecha; la de rayas se pinta en `index.css`. */
+const REVIEW_BRUSHES = {
+  played: { key: 'played', color: '#1c4fa8', opacity: 1, lineWidth: 6 },
+  best: { key: 'best', color: '#15781B', opacity: 1, lineWidth: 11 },
+  threat: { key: 'threat', color: '#c62828', opacity: 1, lineWidth: 7 },
+}
+
 export interface BoardProps {
   fen: string
   orientation?: Color
@@ -26,7 +42,7 @@ export interface BoardProps {
   /** Flechas en azul (p. ej. tu mejor respuesta en una variante). */
   blueArrows?: string[]
   /** Flechas con pincel propio de chessground (p. ej. A en azul y B en amarillo en «¿Cuál no pierde?»). */
-  brushArrows?: { uci: string; brush: string }[]
+  brushArrows?: BoardArrow[]
   onMove?: (uci: string) => void
   /** Insignia en la esquina superior derecha de una casilla (p. ej. la clasificación de la última jugada). */
   badge?: { square: string; node: React.ReactNode }
@@ -93,6 +109,7 @@ export default function Board(props: BoardProps) {
       premovable: { enabled: false },
       drawable: { enabled: true },
     })
+    Object.assign(api.current.state.drawable.brushes, REVIEW_BRUSHES)
     return () => api.current?.destroy()
   }, [])
 
@@ -118,7 +135,7 @@ export default function Board(props: BoardProps) {
       ...(arrows ?? []).map((a) => ({ orig: a.slice(0, 2) as Key, dest: a.slice(2, 4) as Key, brush: 'green' })),
       ...(redArrows ?? []).map((a) => ({ orig: a.slice(0, 2) as Key, dest: a.slice(2, 4) as Key, brush: 'red' })),
       ...(blueArrows ?? []).map((a) => ({ orig: a.slice(0, 2) as Key, dest: a.slice(2, 4) as Key, brush: 'blue' })),
-      ...(brushArrows ?? []).map((a) => ({ orig: a.uci.slice(0, 2) as Key, dest: a.uci.slice(2, 4) as Key, brush: a.brush })),
+      ...(brushArrows ?? []).map((a) => ({ orig: a.uci.slice(0, 2) as Key, dest: a.uci.slice(2, 4) as Key, brush: a.brush, ...(a.hilite && { modifiers: { hilite: true } }), ...(a.mark && { customSvg: { html: a.mark, center: 'label' as const } }) })),
       ...(highlights ?? []).map((s) => ({ orig: s as Key, brush: 'yellow' })),
     ]
     api.current?.set({

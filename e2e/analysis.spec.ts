@@ -36,6 +36,24 @@ test('analiza una partida con varios motores y la clasifica', async ({ page }) =
   await page.goto('/?v=review&partida=lichess:e2e')
   await page.getByRole('button', { name: 'Analizar ahora' }).click()
   await expect(page.getByText(/Stockfish prof\. 12/)).toBeVisible({ timeout: 45_000 })
+
+  // Fase 8: momentos clave, «¿Por qué?» y flechas con su leyenda.
+  await page.getByRole('region', { name: 'Momentos clave' }).getByRole('button').first().click()
+  await expect(page.locator('.g-why')).toBeVisible()
+  // Guía: las 12 clases, cada una con su tablero a tamaño completo y la clase que da la app.
+  await page.getByRole('button', { name: 'Las 12 clases' }).click()
+  const guide = page.getByRole('dialog', { name: 'Las 12 clases' })
+  const classes = guide.getByRole('group', { name: 'Clases' }).getByRole('button')
+  await expect(classes).toHaveCount(12)
+  for (const b of await classes.all()) {
+    await b.click()
+    await expect(guide.getByTestId('guide-class')).toHaveText((await b.getByRole('img').getAttribute('aria-label'))!)
+  }
+  await expect(guide.getByRole('list', { name: 'Flechas' }).getByRole('listitem')).toHaveText(['Tu jugada', 'Amenaza', 'La mejor'])
+  const [wrap, board] = [await guide.locator('.cg-wrap').boundingBox(), await guide.locator('cg-board').boundingBox()]
+  expect(Math.abs(wrap!.width - board!.width)).toBeLessThan(10)
+  await page.keyboard.press('Escape')
+  await expect(guide).toBeHidden()
   errors.check()
 })
 

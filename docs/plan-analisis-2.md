@@ -293,12 +293,24 @@ cuando la segunda dejaba igualdad. Antes, al elegir las reglas, se quitaron vari
 **Límites.** El 20 % que queda son sobre todo jugadas de plan o diferencias pequeñas del motor. Una causa de posición es un hecho
 cierto que la mejor evitaba, pero puede no ser la única razón. Las clases no cambian en ningún perfil.
 
-### Fase 8 — Pantalla de revisión
-- [ ] «¿Por qué?» en la ficha: barra visual con la pérdida y las fronteras entre clases, sin párrafos.
-- [ ] Flechas: tu jugada, la mejor y la amenaza que se te escapó.
-- [ ] Momentos clave: los 3–5 que decidieron la partida, no solo los mayores saltos.
-- [ ] Guía de las 12 clases con un ejemplo en tablero cada una.
-- [ ] Usar la skill `jaque-ui`; revisar los dos temas, claro y oscuro, y 375 px de ancho.
+### Fase 8 — Pantalla de revisión ✅ (2026-12-24)
+- [x] «¿Por qué?» en la ficha (`WhyBar`, datos en `lib/classWhy.ts`): una regla con las seis clases que dependen de la pérdida, sus
+      fronteras (leídas de `TUNING`) y dónde cae la jugada. Si la clase la decidió otra regla, no sale la regla de pérdidas, sino lo
+      que pesó: antes y después (mate, ya ganado), regalo y lo que se escapa, esta y la segunda, o solo el motivo.
+- [x] Flechas (`review/arrows.ts`): tu jugada (fina), la mejor (gruesa, con estrella) y la amenaza (a rayas, con aviso), con leyenda bajo
+      el tablero. La amenaza solo sale si se comprueba qué consigue y no era también la respuesta a la mejor jugada.
+- [x] Momentos clave (`lib/keyMoments.ts`): cuenta lo que queda del cambio tres jugadas después, pesa más si cambia quién gana y menos
+      si solo devuelve un regalo; también entra encontrar la única buena. «El giro» del resumen sale de aquí.
+- [x] Guía «Las 12 clases» (`ClassGuide`), desde la ficha y desde la tabla del resumen: un ejemplo real por clase, clasificado al momento
+      por la app (`lib/classGuide.json`, de `scripts/build-class-guide.ts`).
+- [x] Revisado en los dos temas, claro y oscuro, y a 375 px.
+
+**Comprobado.** En las 3.655 jugadas del banco, la marca de la barra cae siempre en la clase puesta. Las clases no cambian en ningún
+perfil.
+
+**Límites.** De las 49 partidas del banco, 45 tienen de 3 a 5 momentos; las otras 4 tienen 1 o 2, porque apenas hubo más cambios que
+duraran. La flecha de amenaza sale en 229 de los 747 fallos: en el resto no hay una amenaza comprobable. El ejemplo de Imprecisión es
+4.Ac4 (el contraejemplo de Buena), porque el suyo sigue pendiente de datos.
 
 ### Fase 9 — Precisión y nivel de la partida
 - [ ] Recalcular con las evaluaciones nuevas y comparar con las 96 precisiones de Chess.com.

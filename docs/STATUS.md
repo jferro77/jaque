@@ -2637,4 +2637,14 @@ El usuario quiere que la revisión salga «igualita que Chess.com». Con la cach
   material sin perderlo: 0. Revisadas a mano 138 explicaciones: 0 falsas y 5 confusas, corregidas.
 - «El rival acababa de fallar» solo sale si de verdad falló, y dice con qué jugada.
 - Las clases no cambian en ningún perfil del banco. **Sin publicar** en la web ni instalar en el móvil.
-- **Siguiente: Fase 8** (pantalla de revisión).
+
+### Fase 8 — Pantalla de revisión ✅ (2026-12-24)
+- «¿Por qué?» en la ficha (`review/WhyBar.tsx`, datos en `lib/classWhy.ts`): dónde cae la pérdida entre las fronteras de `TUNING`; si la
+  clase la decidió otra regla (mate, regalo, sacrificio…), enseña lo que pesó y nunca una barra que la contradiga.
+- Tres flechas con leyenda (`review/arrows.ts`): tu jugada, la mejor y la amenaza (`escapedThreat`), distintas en trazo y dibujo.
+- Momentos clave nuevos (`lib/keyMoments.ts`): los que decidieron la partida. Se calculan al mostrarla, así que valen para revisiones ya
+  guardadas; `REVIEW_VERSION` sigue en 10.
+- Guía «Las 12 clases» (`review/ClassGuide.tsx`): si cambian las reglas o `review.gold.json`, ejecutar `node scripts/build-class-guide.ts`.
+- Un tablero dentro de un diálogo no puede abrirse con `animate-pop`: se mide a mitad de la animación y sale pequeño.
+- Las clases no cambian en ningún perfil del banco. **Sin publicar** en la web ni instalar en el móvil.
+- **Siguiente: Fase 9** (precisión y nivel de la partida).

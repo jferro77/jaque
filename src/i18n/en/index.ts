@@ -20,6 +20,7 @@ import improve11 from './improve11.ts'
 import improve12 from './improve12.ts'
 import improve13 from './improve13.ts'
 import review4 from './review4.ts'
+import reviewScreen from './reviewScreen.ts'
 import moveWhy from './moveWhy.ts'
 import diversion3 from './diversion3.ts'
 import diversion4 from './diversion4.ts'
@@ -33,5 +34,5 @@ import tour from './tour.ts'
 import friends from './friends.ts'
 import tournament from './tournament.ts'
 
-const en: Record<string, string> = { ...app, ...review, ...gamification, ...plan, ...screens, ...analysis, ...look, ...play, ...variations, ...practices, ...convert, ...levelPath, ...vision, ...improve6, ...improve7, ...improve8, ...improve9, ...improve10, ...improve11, ...improve12, ...improve13, ...review4, ...moveWhy, ...diversion3, ...diversion4, ...diversion5, ...diversion6, ...diversion7, ...diversion8, ...diversion9, ...iconos, ...friends, ...tour, ...tournament }
+const en: Record<string, string> = { ...app, ...review, ...gamification, ...plan, ...screens, ...analysis, ...look, ...play, ...variations, ...practices, ...convert, ...levelPath, ...vision, ...improve6, ...improve7, ...improve8, ...improve9, ...improve10, ...improve11, ...improve12, ...improve13, ...review4, ...reviewScreen, ...moveWhy, ...diversion3, ...diversion4, ...diversion5, ...diversion6, ...diversion7, ...diversion8, ...diversion9, ...iconos, ...friends, ...tour, ...tournament }
 export default en

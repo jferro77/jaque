@@ -2,6 +2,7 @@ import { Chess, type Move, type PieceSymbol, type Square } from 'chess.js'
 import { playUci, uciLineToSan } from './chess.ts'
 import { decimal } from './format.ts'
 import { localSan } from './openings.ts'
+import { keyMoments } from './keyMoments.ts'
 import { evenTrade, lineBalance, materialCost, moveIdea, piecesText, preventIdea, type Idea } from './moveWhy.ts'
 import { positionalCause } from './posCause.ts'
 import { t } from '../i18n/index.ts'
@@ -664,7 +665,7 @@ export interface GameReview {
   moves: MoveReview[]
   white: PlayerSummary
   black: PlayerSummary
-  /** Índices de las jugadas con mayores cambios de evaluación. */
+  /** Índices de las 3–5 jugadas que decidieron la partida (`lib/keyMoments.ts`). */
   keyMoments: number[]
   analyzedAt: number
   /** Profundidad (la menor alcanzada) con la que se repasaron las candidatas a «Gran jugada»/«Brillante». */
@@ -752,7 +753,7 @@ function change(m: MoveReview, before: Score | undefined, mine: boolean, even: b
 export type PrevMove = Pick<MoveReview, 'san' | 'uci' | 'evalAfter'> & Partial<Pick<MoveReview, 'cls'>>
 
 /** Ideas de la respuesta que explican por qué una jugada es mala (desarrollar o enrocar no lo explican). */
-const THREATS: Idea['kind'][] = ['threatMate', 'fork', 'discover', 'attack', 'checks']
+export const THREATS: Idea['kind'][] = ['threatMate', 'fork', 'discover', 'attack', 'checks']
 /** Ideas de plan, no de táctica: si la jugada hecha también tiene una igual, no explican la diferencia. */
 const PLANS: Idea['kind'][] = ['castle', 'passed', 'trade', 'develop', 'file', 'break', 'luft', 'center', 'king', 'seventh', 'pin']
 
@@ -1257,13 +1258,6 @@ export function buildReview(input: ReviewInput, depth = 0, now = Date.now()): Ga
       input.result === '1-0' ? (c === 'w' ? 1 : 0) : input.result === '0-1' ? (c === 'w' ? 0 : 1) : input.result === '1/2-1/2' ? 0.5 : undefined
     return { accuracy, performance: estimatePerformance(accuracy, opp, score), counts }
   }
-  const swings = out
-    .map((m, i) => ({ i, d: Math.abs(m.wpWhite - wpWhiteSeries[i]) }))
-    .filter((x) => x.d >= 0.15 && out[x.i].cls !== 'book')
-    .sort((a, b) => b.d - a.d)
-    .slice(0, 5)
-    .map((x) => x.i)
-    .sort((a, b) => a - b)
   return {
     gameId: input.gameId,
     version: REVIEW_VERSION,
@@ -1271,7 +1265,7 @@ export function buildReview(input: ReviewInput, depth = 0, now = Date.now()): Ga
     moves: out,
     white: summary('w'),
     black: summary('b'),
-    keyMoments: swings,
+    keyMoments: keyMoments(out),
     analyzedAt: now,
   }
 }

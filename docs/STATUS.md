@@ -2686,8 +2686,10 @@ Pendiente: revisar a mano 10 partidas del usuario. Instalado en el móvil (ver a
 - Prof. 14 con 2 motores: **26,5 s por partida** (se estimaban 35), 336 MB como máximo en la WebView, procesador a 62 °C y batería de
   30,5 a 31,7 °C. Mismas clases que el banco en 679 de 679 jugadas. Tabla y límites en el plan.
 - **Falta la batería gastada**: solo se puede medir sin cable.
-- Falta la revisión a mano: las partidas del usuario se analizaron con la versión 4 y sin evaluaciones guardadas, así que hay que rehacer
-  las 10 elegidas desde su ficha. La lista está fuera del repositorio.
+- Rehechas en su app 10 partidas del usuario (las otras 136 siguen con la versión 4). **Falta que las mire él.** La lista está fuera del
+  repositorio.
+- **Por arreglar**: «Pierdes el caballo» cuando se recupera (`lineBalance`, `lib/moveWhy.ts`): una explicación falsa y una exagerada en 79
+  fallos. Posiciones en el plan.
 - Para otra vez: `dumpsys battery unplug` congela la temperatura y la carga que da Android; no usarlo para medirlas. Instalar por primera
   vez la copia de pruebas exige aceptar un aviso en la pantalla del Xiaomi; actualizar `app.jaque` no lo pidió.
 - Antes de actualizar se puede copiar todo con `adb exec-out "run-as app.jaque tar -cf - app_webview shared_prefs files databases"`.

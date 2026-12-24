@@ -2527,8 +2527,8 @@ El usuario quiere que la revisión salga «igualita que Chess.com». Con la cach
   Falta probar la invitación con dos cuentas reales.
 
 ## Análisis de partidas — plan 2 (2026-12-24)
-- Plan nuevo de 10 fases en `docs/plan-analisis-2.md` (la 0 está hecha, abajo). **Siguiente: Fase 1**,
-  criterios definitivos en `docs/criterios-analisis.md`.
+- Plan nuevo de 10 fases en `docs/plan-analisis-2.md` (la 0 y la 1 están hechas, abajo). **Siguiente: Fase 2**,
+  un banco de pruebas fiable.
 - Medido hoy a prof. 16: 62,4 % exacto, 90 % con la clase vecina y 135 discrepancias graves; 58 de los 75 fallos que
   Jaque no ve están en posiciones ya decididas.
 
@@ -2545,3 +2545,12 @@ El usuario quiere que la revisión salga «igualita que Chess.com». Con la cach
 - Las clases no cambian, así que `REVIEW_VERSION` sigue en 4. Los temas guardados (botón «Puzzles: pieza colgada» y «Tus
   puntos débiles») de partidas viejas no se corrigen hasta volver a analizarlas.
 - Comprobado en el navegador a 375 px con una partida real. **Sin publicar** en la web ni instalar en el móvil.
+
+### Fase 1 — Criterios definitivos ✅ (2026-12-24)
+- `docs/criterios-analisis.md`: ficha de las 12 clases (condiciones, exclusiones, frontera con las vecinas y 3 ejemplos con
+  FEN) y conflictos resueltos. `docs/criterios-analisis-anexo.md`: causa de las 135 graves. Sin cambios de código.
+- Causa de los 1.374 desacuerdos: motor 45 %, regla 21 %, curva 18 %, etiqueta dudosa 11 %, falta de datos 4 %. Las 135
+  graves se repasaron con Stockfish completo; el resto lo reparte un script, y depende del ruido que se admita.
+- La pista de las posiciones decididas se confirma: 55 de esos 58 fallos son de quien ya iba perdiendo.
+- Más rentable (Fase 5): permitir mate en 3 o menos yendo perdido es Error. Simulado: 135 → 124 graves y 2.281 → 2.293
+  aciertos. Es con las mismas partidas del ajuste: hay que confirmarlo con el grupo de examen de la Fase 2.

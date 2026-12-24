@@ -38,7 +38,8 @@ puede exigir: cero fallos absurdos conocidos, reglas escritas y probadas, y el m
 
 1. **Posiciones ya decididas.** De los 75 fallos que Chess.com marca como Error, Grave u Oportunidad perdida y Jaque da
    por buenos, 58 (77 %) ocurren cuando un bando ya iba claramente ganando (más de ~4 peones). Nuestra curva casi no
-   resta ahí. *Es la pista más clara; la causa exacta se confirma en la Fase 4.*
+   resta ahí. *Confirmado en la Fase 1: en 55 de los 58 el jugador ya iba perdiendo, no ganando. Hace falta una regla
+   aparte, además de la curva.*
 2. **Mejor / Excelente / Buena.** 659 de los 1.374 desacuerdos (48 %) son entre estas tres. En parte es ruido: en 133 de
    las 206 «Mejor» que damos como Excelente la pérdida es menor de 0,01.
 3. **Los errores se detectan, pero se gradúan mal.** En 585 jugadas ambos ven un fallo; en 234 de ellas no coincide el
@@ -104,20 +105,21 @@ Pedida por el usuario: al cambiar un alfil por un caballo decía «tu alfil qued
 
 Lo que queda (jugadas de estrategia sin causa concreta) se hace en la Fase 7.
 
-### Fase 1 — Criterios definitivos
+### Fase 1 — Criterios definitivos ✅ (2026-12-24)
 **Pregunta:** ¿por qué una jugada es Buena y no Excelente, Error y no Imprecisión, Brillante y no Gran jugada?
 
-- [ ] Partir de `investigacion-analisis.md`; buscar solo lo que falta: posiciones decididas, efecto del rating, Oportunidad
+- [x] Partir de `investigacion-analisis.md`; buscar solo lo que falta: posiciones decididas, efecto del rating, Oportunidad
       perdida, Gran jugada y Complicado.
-- [ ] Comparar cómo tratan esos casos Lichess, Duolingo, WintrChess, Chesskit y En Croissant (ideas, nunca su código).
-- [ ] Clasificar los 1.374 desacuerdos por causa: motor, curva, regla, falta de datos o etiqueta dudosa de Chess.com.
-- [ ] Mirar una a una las 135 discrepancias graves y las 6 de Brillante.
-- [ ] Escribir una ficha por clase: definición, condiciones, exclusiones, **frontera con cada vecina** y 3 ejemplos
+- [x] Comparar cómo tratan esos casos Lichess, Duolingo, WintrChess, Chesskit y En Croissant (ideas, nunca su código).
+- [x] Clasificar los 1.374 desacuerdos por causa: motor, curva, regla, falta de datos o etiqueta dudosa de Chess.com.
+- [x] Mirar una a una las 135 discrepancias graves y las 6 de Brillante.
+- [x] Escribir una ficha por clase: definición, condiciones, exclusiones, **frontera con cada vecina** y 3 ejemplos
       (claro, límite y contraejemplo) sacados del banco.
-- [ ] Decidir los conflictos: mate que se alarga, ir perdido, recapturas, varias jugadas igual de buenas.
-- [ ] Marcar cada criterio como *oficial*, *observado en datos* o *decisión nuestra*.
+- [x] Decidir los conflictos: mate que se alarga, ir perdido, recapturas, varias jugadas igual de buenas.
+- [x] Marcar cada criterio como *oficial*, *observado en datos* o *decisión nuestra*.
 
-**Entrega:** `docs/criterios-analisis.md`. **Sin tocar código de la app.**
+**Entrega:** `docs/criterios-analisis.md` (y `docs/criterios-analisis-anexo.md`, con las 135 graves). **Sin tocar código de la app.**
+Lo que debe hacer cada fase siguiente está en su sección 7.
 **Hecho cuando:** las 12 clases tienen ficha y cada discrepancia grave tiene causa asignada.
 
 ### Fase 2 — Un banco de pruebas fiable

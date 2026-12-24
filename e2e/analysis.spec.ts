@@ -49,7 +49,7 @@ test('analiza una partida con varios motores y la clasifica', async ({ page }) =
     await b.click()
     await expect(guide.getByTestId('guide-class')).toHaveText((await b.getByRole('img').getAttribute('aria-label'))!)
   }
-  await expect(guide.getByRole('list', { name: 'Flechas' }).getByRole('listitem')).toHaveText(['Tu jugada', 'Amenaza', 'La mejor'])
+  await expect(guide.getByRole('list', { name: 'Flechas' }).getByRole('listitem')).toHaveText(['Amenaza'])
   const [wrap, board] = [await guide.locator('.cg-wrap').boundingBox(), await guide.locator('cg-board').boundingBox()]
   expect(Math.abs(wrap!.width - board!.width)).toBeLessThan(10)
   await page.keyboard.press('Escape')

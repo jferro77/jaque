@@ -1,6 +1,5 @@
 /** Revisión de partidas · Fase 8 del plan 2: «¿Por qué?», flechas, momentos clave y guía de las 12 clases. */
 export default {
-  "Su jugada": "Their move",
   "Amenaza": "Threat",
   "Tu ocasión": "Your chance",
   "Flechas": "Arrows",

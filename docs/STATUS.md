@@ -2693,3 +2693,8 @@ Pendiente: revisar a mano 10 partidas del usuario. Instalado en el móvil (ver a
 - Para otra vez: `dumpsys battery unplug` congela la temperatura y la carga que da Android; no usarlo para medirlas. Instalar por primera
   vez la copia de pruebas exige aceptar un aviso en la pantalla del Xiaomi; actualizar `app.jaque` no lo pidió.
 - Antes de actualizar se puede copiar todo con `adb exec-out "run-as app.jaque tar -cf - app_webview shared_prefs files databases"`.
+
+### Revisión: una sola flecha a la vez (2026-12-24)
+- El usuario veía lioso el tablero con tres flechas. Ahora (`features/review/arrows.ts`): tras la jugada, solo la amenaza (roja, a rayas)
+  y solo si la hay; en «Ver la mejor», solo la buena (verde). La jugada hecha ya no lleva flecha: la marcan las casillas y la insignia.
+  La guía «Las 12 clases» hace lo mismo. Sin instalar en el móvil ni publicar.

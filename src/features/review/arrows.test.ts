@@ -1,26 +1,22 @@
 import { describe, expect, it } from 'vitest'
 import { ARROW_COLOR, ARROW_MARK, reviewArrows, toBoardArrows } from './arrows'
 
-const m = { uci: 'e2e4', bestUci: 'd2d4', cls: 'mistake' as const }
+const m = { uci: 'e2e4', bestUci: 'd2d4' }
 
-describe('flechas de la revisión', () => {
-  it('tu jugada, la amenaza y la mejor', () => {
-    expect(reviewArrows(m, 'd8h4', false)).toEqual([
-      { kind: 'played', uci: 'e2e4' },
-      { kind: 'threat', uci: 'd8h4' },
-      { kind: 'best', uci: 'd2d4' },
-    ])
+describe('flechas de la revisión: una a la vez', () => {
+  it('tras la jugada, solo la amenaza', () => {
+    expect(reviewArrows(m, 'd8h4', false)).toEqual([{ kind: 'threat', uci: 'd8h4' }])
   })
-  it('en la posición de antes no hay amenaza todavía', () => {
-    expect(reviewArrows(m, 'd8h4', true).map((a) => a.kind)).toEqual(['played', 'best'])
+  it('en «Ver la mejor», solo la buena', () => {
+    expect(reviewArrows(m, 'd8h4', true)).toEqual([{ kind: 'best', uci: 'd2d4' }])
   })
-  it('nada que comparar: ninguna flecha', () => {
-    expect(reviewArrows({ ...m, bestUci: 'e2e4', cls: 'best' }, undefined, false)).toEqual([])
-    expect(reviewArrows({ ...m, cls: 'book' }, undefined, false)).toEqual([])
+  it('sin amenaza, o si ya era la mejor, ninguna', () => {
+    expect(reviewArrows(m, undefined, false)).toEqual([])
+    expect(reviewArrows({ ...m, bestUci: 'e2e4' }, undefined, true)).toEqual([])
   })
   it('se distinguen sin el color: cada una con su dibujo', () => {
-    expect(new Set(Object.values(ARROW_MARK)).size).toBe(3)
-    expect(new Set(Object.values(ARROW_COLOR)).size).toBe(3)
-    expect(toBoardArrows(reviewArrows(m, 'd8h4', false)).map((a) => a.brush)).toEqual(['played', 'threat', 'best'])
+    expect(ARROW_MARK.best).not.toBe(ARROW_MARK.threat)
+    expect(ARROW_COLOR.best).not.toBe(ARROW_COLOR.threat)
+    expect(toBoardArrows(reviewArrows(m, 'd8h4', false))[0]).toMatchObject({ brush: 'threat', mark: ARROW_MARK.threat })
   })
 })

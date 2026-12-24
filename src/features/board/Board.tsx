@@ -21,9 +21,8 @@ export interface BoardArrow {
   mark?: string
 }
 
-/** Pinceles de la revisión (`review/arrows.ts`): grosor distinto por flecha; la de rayas se pinta en `index.css`. */
+/** Pinceles de la revisión (`review/arrows.ts`): la de rayas se pinta en `index.css`. */
 const REVIEW_BRUSHES = {
-  played: { key: 'played', color: '#1c4fa8', opacity: 1, lineWidth: 6 },
   best: { key: 'best', color: '#15781B', opacity: 1, lineWidth: 11 },
   threat: { key: 'threat', color: '#c62828', opacity: 1, lineWidth: 7 },
 }

@@ -312,11 +312,35 @@ perfil.
 duraran. La flecha de amenaza sale en 229 de los 747 fallos: en el resto no hay una amenaza comprobable. El ejemplo de Imprecisión es
 4.Ac4 (el contraejemplo de Buena), porque el suyo sigue pendiente de datos.
 
-### Fase 9 — Precisión y nivel de la partida
-- [ ] Recalcular con las evaluaciones nuevas y comparar con las 96 precisiones de Chess.com.
-- [ ] Probar pesos y fórmula con ajuste y examen separados. **Meta:** bajar de 7,6 a menos de 6 puntos de desvío.
-- [ ] Casos raros: partidas muy cortas, casi todo teoría, muchas forzadas, abandono temprano.
-- [ ] Revisar el nivel estimado (`estimatePerformance`), hoy una tabla fija. Mostrarlo como aproximado.
+### Fase 9 — Precisión y nivel de la partida ✅ (2026-12-24)
+- [x] Recalculado con las evaluaciones nuevas y comparado con las 96 precisiones de Chess.com (68 jugadores de ajuste, 28 de examen).
+- [x] Fórmula nueva (`gameAccuracy`): 100 − 2,16 × lo que se pierde de media por jugada. La pérdida de cada jugada se mide con la curva
+      neutra (`winProb`), no con la de las clases; la teoría cuenta como 100 y las forzadas no cuentan. Un solo parámetro ajustado.
+- [x] Lo que fallaba era pesar por volatilidad y la media armónica: hundían las partidas con un fallo gordo e inflaban las malas.
+- [x] Casos raros, con tests: con menos de 6 jugadas lo perdido se reparte entre 6 (el mate del loco ya no da 0 %); con menos de 10
+      jugadas juzgadas (sin teoría ni forzadas) no se da nivel, ni cuenta para tu nivel de Inicio.
+- [x] Nivel estimado: una recta (73 % ≈ 1500, 45 puntos por cada punto de precisión) en vez de la tabla de 10 tramos, redondeado a 50 y
+      con el aviso «Nivel aproximado: con una sola partida puede variar unos 500 puntos».
+
+**Resultado: meta alcanzada** (desvío medio; ninguna clase cambia en ningún perfil).
+
+| Perfil | Examen: antes → ahora | Ajuste: antes → ahora | Ajuste con validación cruzada por partida |
+|---|---|---|---|
+| Ordenador | 7,7 → **2,7** | 7,3 → 3,3 | 3,4 |
+| Móvil | 7,5 → **2,7** | 7,1 → 3,7 | 3,8 |
+| Gama baja | 6,7 → **3,8** | 6,9 → 3,8 | 3,9 |
+| Banco | 7,3 → **2,9** | 7,5 → 3,3 | 3,4 |
+
+Se compararon unas 100 variantes solo con el ajuste (curva, caída, media simple, ponderada, geométrica y armónica, puntos por clase, con y
+sin teoría), y al examen fue únicamente la elegida. Con la curva de las clases, la misma fórmula se quedaba en unos 4,1.
+
+**Nivel.** Frente al rating real, el error medio baja de 583 a 474 puntos en el examen y de 597 a 502 en el ajuste. No da para más: la precisión de
+una partida se parece poco al rating (correlación 0,5). Límites: el ajuste está dominado por un jugador de 2293 y el examen por jugadores de
+~1500; el peso del resultado y del rival (35 %) no se ha podido calibrar, porque casi ninguna partida trae el resultado.
+
+**Efectos.** La precisión por fase usa la misma fórmula, así que baja respecto a la de antes (un 85 pasa a ser un 70); los umbrales de
+`gameSummary` y `insights` se han adaptado. Los logros de 85, 92 y 97 % no se han tocado: arriba cuestan unos 3 puntos más. Se revisan en
+la Fase 10.
 
 ### Fase 10 — Prueba real y publicación
 - [ ] Medir en el móvil real tiempo, batería y memoria; la prof. 14 aún no se ha medido ahí.
@@ -337,10 +361,10 @@ es más fácil que el banco completo (67,2 % frente a 62,4 % en las mismas condi
 | Clase exacta | 67,1 % | 69,7 % | 62,4 % | 70 % o más |
 | Clase exacta o vecina | 92,0 % | 93,2 % | 90,5 % | 95 % o más |
 | Discrepancias graves | 2,0 % (23) | 1,9 % (22) | 2,0 % (23) | menos de 1,5 % |
-| Precisión de partida | ±7,7 | ±7,5 | ±6,7 | menos de ±6 |
+| Precisión de partida | ±2,7 | ±2,7 | ±3,8 | menos de ±6 ✅ |
 | Explicaciones falsas en la revisión a mano (evaluaciones del banco, prof. 16) | 0 de 138 | sin medir | sin medir | 0 de 50 |
 
-Medidas tras la Fase 6 (la 7 no cambia ninguna clase). La gama baja no debe empeorar. Con 1.144 jugadas, el porcentaje exacto tiene un margen de unos ±3 puntos: las diferencias
+Medidas tras la Fase 9 (las clases no cambian desde la 6). La gama baja no debe empeorar. Con 1.144 jugadas, el porcentaje exacto tiene un margen de unos ±3 puntos: las diferencias
 pequeñas entre perfiles no significan nada, pero un cambio de reglas se compara sobre las mismas jugadas y sí se nota.
 
 **Límites del examen.** Tres de cada cuatro jugadas son de jugadores de 1400–1799; hay 1 Brillante y 1 Complicado. Los umbrales

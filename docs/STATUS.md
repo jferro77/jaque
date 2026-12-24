@@ -2647,4 +2647,14 @@ El usuario quiere que la revisión salga «igualita que Chess.com». Con la cach
 - Guía «Las 12 clases» (`review/ClassGuide.tsx`): si cambian las reglas o `review.gold.json`, ejecutar `node scripts/build-class-guide.ts`.
 - Un tablero dentro de un diálogo no puede abrirse con `animate-pop`: se mide a mitad de la animación y sale pequeño.
 - Las clases no cambian en ningún perfil del banco. **Sin publicar** en la web ni instalar en el móvil.
-- **Siguiente: Fase 9** (precisión y nivel de la partida).
+
+### Fase 9 — Precisión y nivel de la partida ✅ (2026-12-24)
+- Precisión nueva (`gameAccuracy` en `lib/review.ts`): 100 − 2,16 × lo perdido de media por jugada, medido con `winProb`. Sin pesos por
+  volatilidad ni media armónica. Desvío frente a Chess.com en el examen: ordenador 7,7 → **2,7**, móvil 7,5 → **2,7**, gama baja
+  6,7 → **3,8** (meta: menos de 6). Las clases no cambian.
+- La precisión por fase (resumen e informe) usa la misma fórmula: sale más baja que antes, y sus umbrales se han adaptado.
+- Nivel de la partida: una recta en vez de una tabla, de 50 en 50 y marcado como aproximado (se desvía unos 500 puntos en una sola
+  partida). Con menos de 10 jugadas juzgadas no hay nivel: `PlayerSummary.performance` ahora puede faltar.
+- `REVIEW_VERSION` 10 → 11: las partidas con evaluaciones guardadas se ponen al día solas. **Sin publicar** en la web ni instalar en el móvil.
+- Para la Fase 10: revisar los logros de precisión (85, 92 y 97 %), que ahora cuestan unos 3 puntos más.
+- **Siguiente: Fase 10 (necesita al usuario)**: medir en el móvil real, revisar 10 partidas a mano y publicar.

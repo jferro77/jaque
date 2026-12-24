@@ -12,6 +12,9 @@ import {
   isGift,
   lineMotifs,
   mateRule,
+  estimatePerformance,
+  gameAccuracy,
+  MIN_LEVEL_MOVES,
   moveAccuracy,
   nullMove,
   TUNING,
@@ -43,6 +46,64 @@ describe('probabilidad de victoria', () => {
     expect(classByLoss(0.26)).toBe('blunder')
     expect(moveAccuracy(0)).toBeCloseTo(100, 0)
     expect(moveAccuracy(0.3)).toBeLessThan(30)
+  })
+})
+
+describe('precisión y nivel de la partida', () => {
+  /** Partida de `n` jugadas por bando (12 como mucho) sin repetir posición; `cpWhite(i)` = evaluación para las blancas antes de la jugada i. */
+  const pawns = (n: number, cpWhite: (ply: number) => number, bookPlies = 0) => {
+    const moves = 'a3 a6 b3 b6 c3 c6 d3 d6 e3 e6 f3 f6 g3 g6 h3 h6 a4 a5 b4 b5 c4 c5 d4 d5'.split(' ').slice(0, 2 * n)
+    const evals = Array.from({ length: 2 * n + 1 }, (_, i) => ev((i % 2 ? -1 : 1) * cpWhite(i), ['a1a1']))
+    return buildReview({ gameId: 'p', moves, evals, bookPlies, result: '*' })
+  }
+
+  it('es la media de lo perdido, sin que un solo fallo la hunda', () => {
+    expect(gameAccuracy(Array(30).fill(100))).toBe(100)
+    expect(gameAccuracy([...Array(29).fill(100), 0])).toBeCloseTo(92.8)
+    expect(gameAccuracy(Array(20).fill(0))).toBe(0)
+    expect(gameAccuracy([])).toBe(0)
+  })
+  it('partida muy corta: un fallo grave cuenta, pero no la deja en 0', () => {
+    // 1.f3 e5 2.g4?? Dh4#
+    const fool = buildReview({
+      gameId: 'loco',
+      moves: ['f3', 'e5', 'g4', 'Qh4#'],
+      evals: [ev(30, ['e2e4']), ev(80, ['e7e5']), ev(-90, ['b1c3']), ev(0, ['d8h4'], 1), { lines: [], depth: 0 }],
+      bookPlies: 0,
+      result: '0-1',
+    })
+    expect(fool.white.accuracy).toBeGreaterThan(40)
+    expect(fool.white.accuracy).toBeLessThan(70)
+    expect(fool.black.accuracy).toBe(100)
+    expect(fool.white.performance).toBeUndefined()
+  })
+  it('casi todo teoría: cuenta como 100 y no da nivel', () => {
+    const r = pawns(12, () => 0, 22)
+    expect(r.white.accuracy).toBe(100)
+    expect(r.white.performance).toBeUndefined()
+  })
+  it('abandono temprano tras un error: baja la precisión y no da nivel', () => {
+    const r = pawns(8, (ply) => (ply >= 15 ? -900 : 0))
+    expect(r.white.accuracy).toBeLessThan(85)
+    expect(r.black.accuracy).toBe(100)
+    expect(r.white.performance).toBeUndefined()
+  })
+  it('las jugadas forzadas no cuentan ni para la precisión ni para el nivel', () => {
+    // El rey negro solo tiene una casilla en cada turno: Ra7-a8-a7…
+    const n = 12
+    const moves = Array.from({ length: 2 * n }, (_, i) => ['Kc7', 'Ka7', 'Kc8', 'Ka8'][i % 4])
+    const evals = Array.from({ length: 2 * n + 1 }, () => ev(0, ['a1a1']))
+    const r = buildReview({ gameId: 'f', startFen: 'k1K5/8/8/1P6/8/8/8/8 w - - 0 1', moves, evals, bookPlies: 0, result: '*' })
+    expect(r.black.counts.forced).toBeGreaterThan(0)
+    expect(r.black.performance).toBeUndefined()
+    expect(r.white.performance).toBeDefined()
+  })
+  it('con jugadas suficientes da un nivel aproximado, de 50 en 50 y sin salirse de la escala', () => {
+    expect(pawns(MIN_LEVEL_MOVES, () => 0).white.performance).toBe(2700)
+    expect(estimatePerformance(73)).toBe(1500)
+    expect(estimatePerformance(0)).toBe(100)
+    expect(estimatePerformance(80) % 50).toBe(0)
+    expect(estimatePerformance(80, 1500, 1)).toBeGreaterThan(estimatePerformance(80, 1500, 0))
   })
 })
 

@@ -20,7 +20,7 @@ import { t } from '../i18n/index.ts'
  * Cambia al subir umbrales o fórmulas. Lo ya analizado con otra versión sigue valiendo: actualizar la app nunca lo
  * rehace sola (tarda y gasta batería); se puede pedir en los ajustes del análisis.
  */
-export const REVIEW_VERSION = 10
+export const REVIEW_VERSION = 11
 
 export type MoveClass =
   | 'brilliant'
@@ -654,7 +654,8 @@ export interface MoveReview {
 
 export interface PlayerSummary {
   accuracy: number
-  performance: number
+  /** Nivel aproximado al que se jugó. Falta si hubo menos de `MIN_LEVEL_MOVES` jugadas que juzgar. */
+  performance?: number
   counts: Record<MoveClass, number>
 }
 
@@ -971,50 +972,39 @@ export function countBookPlies(moves: string[], bookEpds: Set<string>, startFen 
   return n
 }
 
-/** Rendimiento estimado (escala tipo Elo) a partir de la precisión y, si se sabe, del rival. */
+/** Jugadas propias juzgadas (sin teoría ni forzadas) que hacen falta para estimar un nivel. */
+export const MIN_LEVEL_MOVES = 10
+
+/**
+ * Nivel aproximado (escala tipo Elo) al que se jugó una partida, por la precisión y, si se sabe, por el rival. Una recta
+ * (73 % ≈ 1500 y 45 puntos por cada punto de precisión), ajustada en la Fase 9 del plan 2. Una sola partida dice poco: se
+ * desvía unos 500 puntos de media del rating real, así que hay que enseñarlo como aproximado.
+ */
 export function estimatePerformance(accuracy: number, opponentRating?: number, score?: number): number {
-  const pts: [number, number][] = [
-    [0, 100],
-    [40, 300],
-    [55, 700],
-    [65, 1000],
-    [75, 1400],
-    [82, 1700],
-    [88, 2000],
-    [93, 2300],
-    [97, 2700],
-    [100, 3000],
-  ]
-  let byAcc = pts[pts.length - 1][1]
-  for (let i = 1; i < pts.length; i++) {
-    if (accuracy <= pts[i][0]) {
-      const [a0, r0] = pts[i - 1]
-      const [a1, r1] = pts[i]
-      byAcc = r0 + ((accuracy - a0) / (a1 - a0)) * (r1 - r0)
-      break
-    }
-  }
-  if (opponentRating === undefined || score === undefined) return Math.round(byAcc / 10) * 10
+  const byAcc = Math.max(100, Math.min(3000, 1500 + 45 * (accuracy - 73)))
+  if (opponentRating === undefined || score === undefined) return Math.round(byAcc / 50) * 50
   const byResult = opponentRating + 400 * (score - 0.5)
-  return Math.round((0.65 * byAcc + 0.35 * byResult) / 10) * 10
+  return Math.round((0.65 * byAcc + 0.35 * byResult) / 50) * 50
 }
 
 function emptyCounts(): Record<MoveClass, number> {
   return Object.fromEntries(CLASS_ORDER.map((c) => [c, 0])) as Record<MoveClass, number>
 }
 
-/** Precisión de partida: media ponderada por volatilidad y media armónica, promediadas. */
-export function gameAccuracy(accs: number[], weights: number[]): number {
-  if (!accs.length) return 0
-  const wsum = weights.reduce((a, b) => a + b, 0)
-  const weighted = accs.reduce((a, x, i) => a + x * weights[i], 0) / wsum
-  const harmonic = accs.length / accs.reduce((a, x) => a + 1 / Math.max(1, x), 0)
-  return Math.round(((weighted + harmonic) / 2) * 10) / 10
-}
+/** Cuánto pesa cada punto perdido por jugada en la precisión de partida (ajustado con Chess.com en la Fase 9 del plan 2). */
+const ACCURACY_SLOPE = 2.16
+/** Con menos jugadas, lo perdido se reparte entre estas: un solo fallo en 2 o 3 jugadas no deja la partida en 0. */
+const ACCURACY_MIN_MOVES = 6
 
-function stdev(xs: number[]): number {
-  const m = xs.reduce((a, b) => a + b, 0) / xs.length
-  return Math.sqrt(xs.reduce((a, x) => a + (x - m) ** 2, 0) / xs.length)
+/**
+ * Precisión (0..100) de un grupo de jugadas: 100 menos lo que se perdió de media. Vale para la partida entera y para una
+ * fase. La teoría cuenta como 100. Media simple a propósito: pesar por volatilidad y la media armónica (como Lichess) se
+ * desviaban 7,7 puntos de Chess.com en el examen; así, 2,7.
+ */
+export function gameAccuracy(accs: number[]): number {
+  if (!accs.length) return 0
+  const lost = accs.reduce((a, x) => a + (100 - x), 0) / Math.max(accs.length, ACCURACY_MIN_MOVES)
+  return Math.round(Math.max(0, 100 - ACCURACY_SLOPE * lost) * 10) / 10
 }
 
 /** Quita de los motivos los de ganar material (y deja «posicional» si no queda ninguno). */
@@ -1027,12 +1017,6 @@ function dropMaterial(themes: string[]): void {
 export function buildReview(input: ReviewInput, depth = 0, now = Date.now()): GameReview {
   const chess = new Chess(input.startFen ?? START)
   const out: MoveReview[] = []
-  const wpWhiteSeries: number[] = []
-  {
-    const s = sideScore(input.evals[0], chess)
-    const p = winProb(s)
-    wpWhiteSeries.push(chess.turn() === 'w' ? p : 1 - p)
-  }
   let theoryRun = true
   /** Evaluación antes de cada jugada, desde quien mueve (para «Oportunidad perdida»). */
   const scoresBefore: Score[] = []
@@ -1083,7 +1067,6 @@ export function buildReview(input: ReviewInput, depth = 0, now = Date.now()): Ga
     // El gráfico usa la curva sin ajustar por rating (los dos bandos en la misma escala).
     const neutralAfter = mated ? 1 : idx === 0 ? winProb(sBefore) : winProb(sAfter)
     const wpWhite = color === 'w' ? neutralAfter : 1 - neutralAfter
-    wpWhiteSeries.push(wpWhite)
 
     let cls: MoveClass
     let rule: ReasonRule = 'loss'
@@ -1220,7 +1203,8 @@ export function buildReview(input: ReviewInput, depth = 0, now = Date.now()): Ga
       wpAfter,
       wpWhite,
       evalAfter: evalAfterWhite,
-      accuracy: cls === 'book' ? 100 : moveAccuracy(loss),
+      // Con la curva neutra: la de la clasificación (más inclinada) se desvía más de Chess.com.
+      accuracy: cls === 'book' || mated || idx === 0 ? 100 : moveAccuracy(winProb(sBefore) - winProb(sAfter)),
       bestUci,
       bestPv: lines[0]?.pv.slice(0, 8) ?? [],
       replyPv: evAfter?.lines[0]?.pv.slice(0, 6) ?? [],
@@ -1235,28 +1219,19 @@ export function buildReview(input: ReviewInput, depth = 0, now = Date.now()): Ga
     out.push(mr)
   }
 
-  // Precisión por jugador con pesos por volatilidad de la evaluación.
-  const n = out.length
-  const win = Math.max(2, Math.min(8, Math.floor(n / 10)))
-  const weights = out.map((_, i) => {
-    const lo = Math.max(0, i + 1 - win)
-    const slice = wpWhiteSeries.slice(lo, lo + win + 1).map((x) => x * 100)
-    return Math.max(0.5, Math.min(12, stdev(slice)))
-  })
+  // Las jugadas forzadas (una sola legal) no cuentan para la precisión (darían un 100 regalado).
   const summary = (c: 'w' | 'b'): PlayerSummary => {
-    const own = out.map((m, i) => ({ m, w: weights[i] })).filter((x) => x.m.color === c)
+    const own = out.filter((m) => m.color === c)
     const counts = emptyCounts()
-    for (const x of own) counts[x.m.cls]++
-    // Las jugadas forzadas (una sola legal) no cuentan para la precisión (darían un 100 regalado).
-    const judged = own.some((x) => x.m.cls !== 'forced') ? own.filter((x) => x.m.cls !== 'forced') : own
-    const accuracy = gameAccuracy(
-      judged.map((x) => x.m.accuracy),
-      judged.map((x) => x.w),
-    )
+    for (const m of own) counts[m.cls]++
+    const judged = own.filter((m) => m.cls !== 'forced')
+    const accuracy = gameAccuracy((judged.length ? judged : own).map((m) => m.accuracy))
+    // Con casi todo teoría o forzadas, o si se abandonó pronto, no hay de dónde sacar un nivel.
+    const enough = judged.filter((m) => m.cls !== 'book').length >= MIN_LEVEL_MOVES
     const opp = c === 'w' ? input.blackRating : input.whiteRating
     const score =
       input.result === '1-0' ? (c === 'w' ? 1 : 0) : input.result === '0-1' ? (c === 'w' ? 0 : 1) : input.result === '1/2-1/2' ? 0.5 : undefined
-    return { accuracy, performance: estimatePerformance(accuracy, opp, score), counts }
+    return { accuracy, ...(enough ? { performance: estimatePerformance(accuracy, opp, score) } : {}), counts }
   }
   return {
     gameId: input.gameId,

@@ -45,6 +45,9 @@ async function read(d: JaqueDB): Promise<GameDigest> {
     report: buildReport(reviewed),
     conversions: findConversions(reviewed),
     // Las partidas contra el entrenador con ayudas no dicen cuánto juegas (NEW-001).
-    performances: reviewed.flatMap(({ game, review }) => (game.practice ? [] : [{ performance: mySide(game, review).performance, playedAt: game.playedAt }])),
+    performances: reviewed.flatMap(({ game, review }) => {
+      const { performance } = mySide(game, review)
+      return game.practice || performance === undefined ? [] : [{ performance, playedAt: game.playedAt }]
+    }),
   }
 }

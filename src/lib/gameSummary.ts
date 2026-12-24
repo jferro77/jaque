@@ -1,7 +1,7 @@
 import { percent } from './format.ts'
 import { outcomeOf } from './highlights.ts'
 import { rankMoments } from './keyMoments.ts'
-import { PHASE_NAMES, type GameReview, type MoveReview, type Phase } from './review.ts'
+import { gameAccuracy, PHASE_NAMES, type GameReview, type MoveReview, type Phase } from './review.ts'
 import type { ImportedGame } from './types.ts'
 import { t } from '../i18n/index.ts'
 
@@ -38,7 +38,7 @@ export function summarizeGame(game: ImportedGame, review: GameReview, toSpanish:
   const outcome = outcomeOf(game)
   const name = (m: MoveReview) => `${Math.floor(m.ply / 2) + 1}${m.color === 'w' ? '.' : '…'} ${toSpanish(m.san)}`
 
-  const tone: GameSummary['tone'] = acc >= 88 ? 'great' : acc >= 78 ? 'good' : acc >= 65 ? 'mixed' : 'bad'
+  const tone: GameSummary['tone'] = acc >= 85 ? 'great' : acc >= 74 ? 'good' : acc >= 64 ? 'mixed' : 'bad'
   const base = { great: t('¡Partidaza!'), good: t('Buena partida'), mixed: t('Partida irregular'), bad: t('Partida complicada') }[tone]
   const result = { win: t('y victoria'), draw: t('y tablas'), loss: t('aunque se perdió'), unknown: '' }[outcome]
   const headline = tone === 'bad' && outcome === 'win' ? t('Victoria con apuros') : `${base} ${result}`.trim()
@@ -47,7 +47,7 @@ export function summarizeGame(game: ImportedGame, review: GameReview, toSpanish:
   const phases = (['opening', 'middlegame', 'endgame'] as Phase[])
     .map((p) => {
       const ms = mine.filter((m) => m.phase === p && m.cls !== 'book')
-      return { p, n: ms.length, acc: ms.length ? ms.reduce((a, m) => a + m.accuracy, 0) / ms.length : 0 }
+      return { p, n: ms.length, acc: gameAccuracy(ms.map((m) => m.accuracy)) }
     })
     .filter((x) => x.n >= 3)
   const sentences: string[] = [t('Jugaste con un {pct} de precisión.', { pct: percent(acc) })]
@@ -55,7 +55,7 @@ export function summarizeGame(game: ImportedGame, review: GameReview, toSpanish:
     const sorted = [...phases].sort((a, b) => b.acc - a.acc)
     const top = sorted[0]
     const low = sorted[sorted.length - 1]
-    if (top.acc - low.acc >= 8) {
+    if (top.acc - low.acc >= 16) {
       sentences.push(
         t('Lo mejor, {top} ({topPct} %); lo que más te costó, {low} ({lowPct} %).', {
           top: PHASE_NAMES[top.p].toLowerCase(),

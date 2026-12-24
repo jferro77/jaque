@@ -1,6 +1,6 @@
 import type { ImportedGame, MistakePuzzle } from './types.ts'
 import { MIN_OWN_MOVES, ownPlayed } from './highlights.ts'
-import { ERROR_CLASSES, type GameReview, type MoveReview, type Phase } from './review.ts'
+import { ERROR_CLASSES, gameAccuracy, type GameReview, type MoveReview, type Phase } from './review.ts'
 import { openingName } from './openingNames.ts'
 import { t } from '../i18n/index.ts'
 
@@ -199,7 +199,7 @@ export function buildReport(list: ReviewedGame[]): Report {
     return {
       phase,
       moves: ms.length,
-      accuracy: mean(ms.map((m) => m.accuracy)),
+      accuracy: gameAccuracy(ms.map((m) => m.accuracy)),
       errorRate: ms.length ? (10 * ms.filter(isError).length) / ms.length : 0,
     }
   })
@@ -411,7 +411,7 @@ export function findWeaknesses(r: Report): Weakness[] {
   const op = r.phases.find((p) => p.phase === 'opening')!
   const eg = r.phases.find((p) => p.phase === 'endgame')!
   const mg = r.phases.find((p) => p.phase === 'middlegame')!
-  if (op.moves >= MIN.phaseMoves && (op.accuracy < 85 || op.errorRate > 0.8)) {
+  if (op.moves >= MIN.phaseMoves && (op.accuracy < 70 || op.errorRate > 0.8)) {
     const worst = r.openings.filter((o) => o.games >= 2).sort((a, b) => a.score - b.score)[0]
     out.push({
       id: 'opening',
@@ -420,17 +420,17 @@ export function findWeaknesses(r: Report): Weakness[] {
         t('Precisión en la apertura {pct} %', { pct: Math.round(op.accuracy) }) +
         (worst ? t('; tu peor apertura: {name} ({pct} % de puntos)', { name: worst.label, pct: Math.round(worst.score * 100) }) : '') +
         '.',
-      severity: Math.min(1, Math.max(0, (88 - op.accuracy) / 20) + op.errorRate / 4),
+      severity: Math.min(1, Math.max(0, (76 - op.accuracy) / 40) + op.errorRate / 4),
       themes: ['opening'],
       pillar: 'EST',
     })
   }
-  if (eg.moves >= MIN.phaseMoves && eg.accuracy < mg.accuracy - 3) {
+  if (eg.moves >= MIN.phaseMoves && eg.accuracy < mg.accuracy - 6) {
     out.push({
       id: 'endgame',
       label: t('Finales'),
       detail: t('Precisión en finales {eg} % frente a {mg} % en el medio juego.', { eg: Math.round(eg.accuracy), mg: Math.round(mg.accuracy) }),
-      severity: Math.min(1, (mg.accuracy - eg.accuracy) / 15),
+      severity: Math.min(1, (mg.accuracy - eg.accuracy) / 30),
       themes: ['endgame', 'rookEndgame', 'pawnEndgame'],
       pillar: 'FIN',
     })

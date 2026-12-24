@@ -95,7 +95,7 @@ for (const g of games) {
   const s = g.userColor === 'white' ? review.white : review.black
   const counts = CLASS_ORDER.filter((c) => s.counts[c]).map((c) => `${CLASS_INFO[c].name} ${s.counts[c]}`).join(', ')
   console.log(
-    `${g.speed.padEnd(9)} ${g.userColor === 'white' ? 'B' : 'N'} ${g.result.padEnd(7)} precisión ${s.accuracy.toFixed(1)} rend. ${s.performance}  ${((Date.now() - t0) / 1000).toFixed(0)} s  [${counts}]`,
+    `${g.speed.padEnd(9)} ${g.userColor === 'white' ? 'B' : 'N'} ${g.result.padEnd(7)} precisión ${s.accuracy.toFixed(1)} rend. ${s.performance ?? '—'}  ${((Date.now() - t0) / 1000).toFixed(0)} s  [${counts}]`,
   )
   const bad = review.moves.find((m) => m.color === (g.userColor === 'white' ? 'w' : 'b') && (m.cls === 'blunder' || m.cls === 'miss'))
   if (bad) console.log(`   ${Math.floor(bad.ply / 2) + 1}${bad.color === 'w' ? '.' : '…'}${bad.san}: ${explain(bad, undefined, true, review.moves[bad.ply - 1])}`)

@@ -716,9 +716,23 @@ function Summary({ review, game, onClass }: { review: GameReview; game: Imported
         </tbody>
       </table>
       <p className="mt-2 text-center text-sm text-gray-300">
-        {t('En esta partida jugaste como alguien de')} <b>≈{mine.performance}</b> {t('y tu rival como alguien de')} <b>≈{theirs.performance}</b>.
+        {mine.performance === undefined ? (
+          t('Pocas jugadas fuera de teoría para estimar tu nivel.')
+        ) : (
+          <>
+            {t('En esta partida jugaste como alguien de')} <b>≈{mine.performance}</b>
+            {theirs.performance !== undefined && (
+              <>
+                {' '}
+                {t('y tu rival como alguien de')} <b>≈{theirs.performance}</b>
+              </>
+            )}
+            .
+          </>
+        )}
       </p>
-      <p className="mt-1 text-center text-xs text-gray-400">{t('Estimado por la precisión · Stockfish prof. {depth}', { depth: review.depth })}
+      {mine.performance !== undefined && <p className="mt-1 text-center text-xs text-gray-400">{t('Nivel aproximado: con una sola partida puede variar unos 500 puntos.')}</p>}
+      <p className="mt-1 text-center text-xs text-gray-400">{t('Stockfish prof. {depth}', { depth: review.depth })}
       {review.deepDepth && ` (${t('{depth} en las jugadas clave', { depth: review.deepDepth })})`}
       </p>
     </div>
@@ -729,7 +743,7 @@ function Acc({ name, s, me }: { name: string; s: GameReview['white']; me: boolea
   return (
     <div>
       <p className={`truncate text-sm ${me ? 'font-semibold' : 'text-gray-300'}`}>{name}</p>
-      <p className="text-3xl font-bold">{percent(s.accuracy)}</p>
+      <p className="whitespace-nowrap text-3xl font-bold">{percent(s.accuracy, s.accuracy === 100 ? 0 : 1)}</p>
     </div>
   )
 }

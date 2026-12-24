@@ -141,6 +141,72 @@ test('en lote o sola, con seis motores o con dos, da lo mismo; y se reclasifica 
   await expect.poll(async () => (await stored(alone, 'lichess:x')).review).toEqual(b.review)
 })
 
+test('abrir la app con partidas antiguas: la que tiene evaluaciones se pone al día y la otra espera a que la rehagas', async ({ page }, info) => {
+  const errors = watchErrors(page)
+  await page.setViewportSize({ width: 375, height: 740 })
+  await skipOnboarding(page)
+  await page.goto('/')
+  await settled(page)
+  await seedGames(page, ['lichess:evals', 'lichess:sin'], 10)
+  await page.goto('/?v=review')
+  await page.getByRole('button', { name: 'Analizar 2' }).click()
+  await expect(page.getByTestId('analyzed-count')).toHaveText('2 de 2 analizadas', { timeout: 50_000 })
+  const now = (await stored(page, 'lichess:evals')).review!
+  // Como las dejaba una versión anterior: 1.e4 como error grave con su ejercicio, sin motivos y, una, sin evaluaciones.
+  await page.evaluate(async () => {
+    const db = await new Promise<IDBDatabase>((ok) => {
+      const r = indexedDB.open('jaque')
+      r.onsuccess = () => ok(r.result)
+    })
+    const tx = db.transaction(['reviews', 'gameEvals', 'mistakes', 'cards', 'achievements'], 'readwrite')
+    for (const id of ['lichess:evals', 'lichess:sin']) {
+      const q = tx.objectStore('reviews').get(id)
+      q.onsuccess = () =>
+        tx.objectStore('reviews').put({ ...q.result, version: 4, moves: q.result.moves.map((m: object, i: number) => ({ ...m, reason: undefined, cls: i ? 'good' : 'blunder' })) })
+      tx.objectStore('mistakes').put({ id: `${id}#0`, gameId: id, ply: 0, fen: 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1', color: 'white', best: 'd2d4', bestPv: ['d2d4'], played: 'e2e4', cls: 'blunder', themes: [], phase: 'opening', createdAt: 1 })
+    }
+    tx.objectStore('gameEvals').delete('lichess:sin')
+    tx.objectStore('achievements').put({ id: 'accuracy-3', at: 1 })
+    await new Promise((ok) => (tx.oncomplete = ok))
+    db.close()
+    localStorage.removeItem('jaque:review-rules')
+  })
+  let engine = 0
+  await page.route('**/engine/**', (r) => (engine++, r.continue()))
+  await page.goto('/?v=review&partida=lichess:sin')
+  await expect.poll(async () => (await stored(page, 'lichess:evals')).review).toEqual(now)
+  const redo = page.getByTestId('analyze-card').getByRole('button', { name: 'Rehacer el análisis' })
+  await expect(redo).toBeVisible()
+  await expect(page.getByRole('region', { name: 'Momentos clave' })).toBeVisible()
+  await page.screenshot({ path: info.outputPath('antigua.png'), fullPage: true })
+  expect((await stored(page, 'lichess:sin')).review!.version).toBe(4)
+  const drills = () =>
+    page.evaluate(async () => {
+      const db = await new Promise<IDBDatabase>((ok) => {
+        const r = indexedDB.open('jaque')
+        r.onsuccess = () => ok(r.result)
+      })
+      const q = db.transaction('mistakes').objectStore('mistakes').getAllKeys()
+      await new Promise((ok) => (q.onsuccess = ok))
+      db.close()
+      return q.result
+    })
+  expect(await drills()).not.toContain('lichess:evals#0')
+  expect(await drills()).toContain('lichess:sin#0')
+  // El logro ya ganado sigue ahí.
+  await page.goto('/?v=achievements')
+  await page.getByRole('button', { name: /Como un motor/ }).first().click()
+  await expect(page.getByText(/Conseguido el/)).toBeVisible()
+  expect(engine).toBe(0)
+  // Al rehacerla a mano sale igual que la otra (misma partida) y sin el aviso.
+  await page.goto('/?v=review&partida=lichess:sin')
+  await redo.click()
+  await expect(redo).toBeHidden({ timeout: 45_000 })
+  await expect.poll(async () => (await stored(page, 'lichess:sin')).review?.version).toBe(now.version)
+  await expect.poll(drills).not.toContain('lichess:sin#0')
+  errors.check()
+})
+
 // Medición a mano: BENCH=1 npx playwright test analysis --workers=1
 test('medición: un motor frente a varios', async ({ page }) => {
   test.skip(!process.env.BENCH)

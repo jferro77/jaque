@@ -104,7 +104,8 @@ export default function MistakeTrainer({
   async function finish(correct: boolean, gaveUp = false) {
     if (!p) return
     const grade = correct ? gradeFromResult({ correct, hinted: hint, ms: Date.now() - started }) : Rating.Again
-    await gradeCard('mistake', `mistake:${p.id}`, p.id, grade)
+    // Si al ponerse al día la partida ha dejado de ser un fallo, no se vuelve a crear su tarjeta.
+    if (await db.mistakes.get(p.id)) await gradeCard('mistake', `mistake:${p.id}`, p.id, grade)
     const amount = gaveUp ? 0 : correct ? XP.mistakeSolved : failXp(XP.mistakeFailed, Date.now() - started)
     // Diversión F9: el mismo error solo da XP una vez al día (acertado o fallado).
     void award('mistake', amount, `${p.id}:${correct ? 'ok' : 'ko'}`, { oncePerDay: true }).then((a) => {

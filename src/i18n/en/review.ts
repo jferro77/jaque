@@ -22,6 +22,8 @@ export default {
   "Play": "Play",
   "Final de la partida": "End of the game",
   "Esta partida aún no está analizada.": "This game hasn't been analyzed yet.",
+  "Analizada con criterios anteriores.": "Analyzed with earlier criteria.",
+  "Rehacer el análisis": "Redo the analysis",
   "Analizando con Stockfish…": "Analyzing with Stockfish…",
   "Hay otro análisis en marcha…": "Another analysis is running…",
   "Analizar ahora": "Analyze now",

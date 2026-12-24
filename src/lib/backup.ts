@@ -2,6 +2,7 @@ import { db as defaultDb, type JaqueDB } from './db'
 import { reviveCard, type SrsCard } from './srs'
 import { SYNC_SPECS } from './sync'
 import { refreshGameStats } from './gameStatsCache'
+import { RULES_KEY } from './gameEvals'
 import { t } from '../i18n/index.ts'
 
 type Rec = Record<string, unknown>
@@ -70,6 +71,12 @@ export async function importData(data: unknown, d: JaqueDB = defaultDb): Promise
     }
   })
   await refreshGameStats(d)
+  // La copia puede traer análisis hechos con reglas anteriores: que se pongan al día al volver a abrir la app.
+  try {
+    localStorage.removeItem(RULES_KEY)
+  } catch {
+    /* sin localStorage (tests, modo privado) */
+  }
   // NEW-009: una copia anterior a `repReplies` trae partidas analizadas sin sus huecos: que se vuelvan a contar
   // (el recuento no repite partidas, así que repetirlo con una copia nueva no cambia nada).
   forgetRepRepliesBackfill()

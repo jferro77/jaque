@@ -3,6 +3,7 @@ import { featsOf, feedOf, newsOf, type BrilliantItem, type FeedItem, type Friend
 import { fromFriendGame, toFriendGame, type FriendGame, type FriendGameRow } from '../../lib/friendGames'
 import type { FriendCard } from '../../lib/friends'
 import { loadGameDigest } from '../../lib/gameDigest'
+import { REVIEW_VERSION } from '../../lib/review'
 import { readJson } from '../../lib/storage'
 import { claimDevice } from '../../lib/sync'
 import type { ImportedGame } from '../../lib/types'
@@ -26,7 +27,9 @@ async function hashKey(text: string): Promise<string> {
 }
 const gameKey = (myId: string, gameId: string) => hashKey(`${myId}:${gameId}`)
 
-/** Partidas ya subidas desde este dispositivo («id:1» = con análisis). Si se deja de compartir y se vuelve, se empieza de cero. */
+/**
+ * Partidas ya subidas desde este dispositivo: «id:0» sin análisis, «id:<sello del análisis>» con él (así se vuelve a subir si se
+ * repite o cambian las clases) e «id:1» con uno subido por una versión anterior de la app. Si se deja de compartir y se vuelve, se empieza de cero. */
 const SENT_KEY = 'jaque:friendsSent'
 interface Sent {
   who: string
@@ -36,12 +39,17 @@ interface Sent {
 async function publishGames(myId: string, since: string): Promise<void> {
   const latest = await db.games.orderBy('playedAt').reverse().filter((g) => !g.practice).limit(MAX_GAMES).toArray()
   if (!latest.length) return
-  const reviewed = new Set((await db.reviews.where('gameId').anyOf(latest.map((g) => g.id)).primaryKeys()) as string[])
+  const { analyses: reviewed } = await loadGameDigest()
   const who = `${myId}:${since}`
   const saved = readJson<Sent>(localStorage, SENT_KEY)
-  const sent = new Set(saved?.who === who ? saved.ids : [])
-  const mark = (g: ImportedGame) => `${g.id}:${reviewed.has(g.id) ? 1 : 0}`
-  const pending = latest.filter((g) => !sent.has(mark(g)))
+  const ids = new Set(latest.map((g) => g.id))
+  const sent = new Map((saved?.who === who ? saved.ids : []).map((x) => [x.slice(0, x.lastIndexOf(':')), x.slice(x.lastIndexOf(':') + 1)] as const).filter(([id]) => ids.has(id)))
+  const mark = (g: ImportedGame) => reviewed.get(g.id)?.stamp ?? '0'
+  // Un análisis antiguo que ya se subió no ha cambiado: repetirlo podría pisar el más nuevo de otro dispositivo.
+  const pending = latest.filter((g) => {
+    const was = sent.get(g.id)
+    return was !== mark(g) && !(was === '1' && reviewed.get(g.id)?.version !== REVIEW_VERSION)
+  })
   const s = await client()
   for (const withReview of [true, false]) {
     const group = pending.filter((g) => reviewed.has(g.id) === withReview)
@@ -54,15 +62,26 @@ async function publishGames(myId: string, since: string): Promise<void> {
         const { error } = await s.from('friend_games').upsert(rows, { onConflict: 'user_id,key', ignoreDuplicates: !withReview })
         if (error) fail(error)
       }
-      games.forEach((g) => sent.add(mark(g)))
-      const current = new Set(latest.flatMap((g) => [`${g.id}:0`, `${g.id}:1`]))
-      localStorage.setItem(SENT_KEY, JSON.stringify({ who, ids: [...sent].filter((id) => current.has(id)) } satisfies Sent))
+      games.forEach((g) => sent.set(g.id, mark(g)))
+      localStorage.setItem(SENT_KEY, JSON.stringify({ who, ids: [...sent].map(([id, m]) => `${id}:${m}`) } satisfies Sent))
     }
   }
 }
 
-async function publishBrilliants(myId: string): Promise<void> {
-  const all = (await loadGameDigest()).report.brilliants
+/** Brillantes subidos desde este dispositivo: clave → partida. */
+const BRILLIANTS_KEY = 'jaque:friendsBrilliants'
+interface SentBrilliants {
+  who: string
+  keys: Record<string, string>
+}
+
+/**
+ * Sube los brillantes nuevos y retira los que subió este dispositivo y, con el análisis de ahora, ya no lo son. Solo los suyos:
+ * dos dispositivos que analizan distinto no se los quitan y ponen sin parar (cada alta avisa a los amigos).
+ */
+async function publishBrilliants(myId: string, since: string): Promise<void> {
+  const { analyses, report } = await loadGameDigest()
+  const all = report.brilliants
   const games = await db.games.bulkGet([...new Set(all.map((b) => b.gameId))])
   const practice = new Set(games.flatMap((g) => (g?.practice ? [g.id] : [])))
   const latest = all.filter((b) => !practice.has(b.gameId)).sort((a, b) => b.playedAt - a.playedAt).slice(0, MAX_BRILLIANTS)
@@ -77,22 +96,44 @@ async function publishBrilliants(myId: string): Promise<void> {
       played_at: new Date(b.playedAt).toISOString(),
     })),
   )
-  if (!rows.length) return
-  const s = await client()
-  const { error } = await s.from('friend_brilliants').upsert(rows, { onConflict: 'user_id,key', ignoreDuplicates: true })
+  const who = `${myId}:${since}`
+  const saved = readJson<SentBrilliants>(localStorage, BRILLIANTS_KEY)
+  const sent = new Map(Object.entries(saved?.who === who ? saved.keys : {}))
+  const save = () => localStorage.setItem(BRILLIANTS_KEY, JSON.stringify({ who, keys: Object.fromEntries(sent) } satisfies SentBrilliants))
+  const now = new Set(await Promise.all(all.map((b) => hashKey(`${myId}:${b.gameId}#${b.ply}`))))
+  // Si la partida ya no está en el dispositivo (cuenta desconectada), no se sabe: se queda.
+  const gone = [...sent].filter(([key, game]) => !now.has(key) && analyses.has(game)).map(([key]) => key)
+  for (let i = 0; i < gone.length; i += BATCH) {
+    const keys = gone.slice(i, i + BATCH)
+    const { error } = await (await client()).from('friend_brilliants').delete().eq('user_id', myId).in('key', keys)
+    if (error) fail(error)
+    keys.forEach((k) => sent.delete(k))
+    save()
+  }
+  const fresh = rows.filter((r) => !sent.has(r.key))
+  if (!fresh.length) return
+  const { error } = await (await client()).from('friend_brilliants').upsert(fresh, { onConflict: 'user_id,key', ignoreDuplicates: true })
   if (error) fail(error)
+  rows.forEach((r, i) => sent.set(r.key, latest[i].gameId))
+  save()
 }
 
 let publishing: Promise<void> | null = null
+/** Se ha pedido publicar con una subida en marcha, que pudo leer los datos de antes. */
+let again = false
 
 /** Sube tus partidas y brillantes que falten, si los compartes. Las de práctica (con ayudas del entrenador) no cuentan. */
 export function publishMine(myId: string): Promise<void> {
+  if (publishing) again = true
   publishing ??= (async () => {
-    const since = sharingSince()
-    if (!since || (await claimDevice(myId)) === 'other') return
-    // Primero las partidas: al tocar un brillante se abre la suya.
-    await publishGames(myId, since)
-    await publishBrilliants(myId)
+    do {
+      again = false
+      const since = sharingSince()
+      if (!since || (await claimDevice(myId)) === 'other') return
+      // Primero las partidas: al tocar un brillante se abre la suya.
+      await publishGames(myId, since)
+      await publishBrilliants(myId, since)
+    } while (again)
   })().finally(() => (publishing = null))
   return publishing
 }

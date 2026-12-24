@@ -6,7 +6,7 @@ import { db, type ImportedGame } from '../../lib/db'
 import { localSan } from '../../lib/openings'
 import { openingName } from '../../lib/openingNames'
 import { themeName, THEME_NAMES } from '../../lib/puzzles'
-import { acceptableAlternative, CLASS_INFO, CLASS_ORDER, ERROR_CLASSES, evalFor, explain, numberedLine, promoteExact, THE_PIECE, type GameReview, type MoveReview, type Score } from '../../lib/review'
+import { acceptableAlternative, CLASS_INFO, CLASS_ORDER, ERROR_CLASSES, evalFor, explain, numberedLine, promoteExact, REVIEW_VERSION, THE_PIECE, type GameReview, type MoveReview, type Score } from '../../lib/review'
 import { playUci } from '../../lib/chess'
 import { getEngine } from '../engine/engine'
 import { BoardCelebration, CoachBubble } from './ReviewCoach'
@@ -89,6 +89,8 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
   const [game, setGame] = useState<ImportedGame | null>()
   const [review, setReview] = useState<GameReview | null>(null)
   const [mistakes, setMistakes] = useState(0)
+  /** Analizada con criterios anteriores y sin evaluaciones guardadas: solo se pone al día repitiendo el análisis. */
+  const [outdated, setOutdated] = useState(false)
   const [ply, setPly] = useState(initialPly ?? -1)
   const [showBest, setShowBest] = useState(false)
   const [playing, setPlaying] = useState(false)
@@ -109,6 +111,7 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
       const stored = await db.reviews.get(gameId)
       // Los momentos clave se eligen al mostrarlos: así valen también para las revisiones de antes.
       setReview(stored ? { ...promoteExact(stored), keyMoments: keyMoments(stored.moves) } : null)
+      setOutdated(!!stored && stored.version !== REVIEW_VERSION && !(await db.gameEvals.where('gameId').equals(gameId).count()))
       setMistakes(await db.mistakes.where('gameId').equals(gameId).count())
     }
     load()
@@ -423,14 +426,14 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
         </div>
 
         <div className="min-w-0 space-y-3">
-          {!review && (
-            <div className="card">
-              <p>{t('Esta partida aún no está analizada.')}</p>
+          {(!review || outdated) && (
+            <div className="card" data-testid="analyze-card">
+              <p>{review ? t('Analizada con criterios anteriores.') : t('Esta partida aún no está analizada.')}</p>
               {analysing ? (
                 <Progress value={queue.partial} label={t('Analizando con Stockfish…')} />
               ) : (
-                <button className="btn btn-primary mt-2" disabled={queue.running} onClick={() => runAnalysis([gameId])}>
-                  {queue.running ? t('Hay otro análisis en marcha…') : t('Analizar ahora')}
+                <button className={`btn mt-2 ${review ? '' : 'btn-primary'}`} disabled={queue.running} onClick={() => runAnalysis([gameId])}>
+                  {queue.running ? t('Hay otro análisis en marcha…') : review ? t('Rehacer el análisis') : t('Analizar ahora')}
                 </button>
               )}
               {queue.error && !queue.running && (

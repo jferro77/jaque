@@ -16,6 +16,9 @@ export interface GameEvals {
   positions: string[]
 }
 
+/** En `localStorage`: con qué reglas (`REVIEW_VERSION`) se pusieron al día las partidas guardadas por última vez. */
+export const RULES_KEY = 'jaque:review-rules'
+
 /** Jugadas de cada línea que usa la revisión (las de mate, enteras). */
 const PV_KEEP = 12
 export const trimLine = (l: EngineLine): EngineLine => ({ ...(l.mate !== undefined ? { mate: l.mate } : { cp: l.cp ?? 0 }), pv: l.pv.slice(0, Math.max(PV_KEEP, l.mate !== undefined ? Math.abs(l.mate) * 2 : 0)) })

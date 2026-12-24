@@ -2536,8 +2536,8 @@ El usuario quiere que la revisión salga «igualita que Chess.com». Con la cach
 - Pruebas: `lib/tournament.test.ts` y `e2e/tournament.spec.ts`. **Sin publicar** en la web ni instalar en el móvil.
 
 ## Análisis de partidas — plan 2 (2026-12-24)
-- Plan nuevo de 10 fases en `docs/plan-analisis-2.md` (de la 0 a la 7, hechas, abajo). **Siguiente: Fase 8**,
-  pantalla de revisión.
+- Plan nuevo de 10 fases en `docs/plan-analisis-2.md` (de la 0 a la 9, hechas, abajo). **Queda de la 10**: medir
+  en el móvil real y revisar 10 partidas del usuario.
 - Medido hoy a prof. 16: 62,4 % exacto, 90 % con la clase vecina y 135 discrepancias graves; 58 de los 75 fallos que
   Jaque no ve están en posiciones ya decididas.
 
@@ -2658,3 +2658,24 @@ El usuario quiere que la revisión salga «igualita que Chess.com». Con la cach
 - `REVIEW_VERSION` 10 → 11: las partidas con evaluaciones guardadas se ponen al día solas. **Sin publicar** en la web ni instalar en el móvil.
 - Para la Fase 10: revisar los logros de precisión (85, 92 y 97 %), que ahora cuestan unos 3 puntos más.
 - **Siguiente: Fase 10 (necesita al usuario)**: medir en el móvil real, revisar 10 partidas a mano y publicar.
+
+### Fase 10 — Lo que depende de las clases ✅ (2026-12-24; falta la prueba en el móvil)
+Pendiente: medir en el móvil real y revisar a mano 10 partidas del usuario. **Sin publicar** en la web ni instalar en el móvil.
+
+| | Antes | Ahora |
+|---|---|---|
+| Ejercicios de tus errores | Al reclasificar o repetir un análisis se quedaban los que ya no eran fallo, y los demás, con la solución vieja | Se ponen al día sin perder el repaso; los que ya no son fallo se quitan con su tarjeta (`storeReview`) |
+| Poner al día al abrir | Una partida con datos estropeados frenaba a las demás en cada arranque; podía pisar un análisis recién repetido; tras importar una copia no se repetía | Se salta la estropeada, no pisa el nuevo e importar una copia lo vuelve a pedir |
+| Rehacer un análisis | Volvía a suspender las jugadas de tu repertorio en las que te desviaste | Solo cuentan la primera vez |
+| Puntos débiles | En partidas antiguas, la precisión por fases mezclaba dos escalas (apertura 64 % en vez de 70 %) | Una sola escala (`moveAccuracies`) |
+| Ficha de la partida | 39 de 686 «Excelente» del banco salían como «Mejor», pero no en la lista ni en el tablón | La misma clase en todas partes |
+| Tablón | Un brillante que dejaba de serlo se quedaba publicado, y las clases nuevas de la partida no se subían | Se retira y se sube la partida otra vez |
+| Partidas sin evaluaciones | El botón para rehacerlas solo estaba en los ajustes del análisis | También en la ficha de la partida |
+
+- Bien como estaban: los logros ganados no se quitan ni se avisan dos veces, y abrir la app no analiza nada por sorpresa.
+- Tablón: cada dispositivo retira solo los brillantes que subió él (`jaque:friendsBrilliants`). Si no, dos dispositivos que analizan
+  distinto se los quitarían y pondrían sin parar, con un aviso a los amigos cada vez. Probado con un servidor simulado.
+- La precisión total y el nivel de las partidas antiguas siguen con la fórmula de su día hasta que se rehagan.
+- El logro «Brillante» y su anuncio en el tablón se quedan aunque la jugada deje de serlo: ya estaba ganado.
+- El e2e de amigos fallaba desde la Fase 9 (una partida de 4 jugadas ya no da nivel); corregidos sus datos.
+- **Por decidir:** umbrales de los logros de precisión. Recomendado: dejar 85 y 92 y bajar 97 a 95. Medida, en el plan.

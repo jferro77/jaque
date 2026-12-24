@@ -6,7 +6,7 @@ import Icon from '../../ui/Icon'
 import { juice } from '../../ui/juice'
 import { GAMES_EVENT } from '../account/links'
 import { useSyncState } from '../account/syncStore'
-import { ANALYZED_EVENT } from '../review/analysisQueue'
+import { REVIEWS_EVENT } from '../review/analysisQueue'
 import { BrilliantBoard, FeatArt } from './Feed'
 import { SITE_NAMES } from './sites'
 import { watchFriends } from './feedStore'
@@ -33,7 +33,7 @@ export default function FriendToast({ onOpen }: { onOpen: (friendId?: string) =>
   const myId = user?.id
   useEffect(() => {
     if (!myId) return
-    const stop = watchFriends(myId, [ANALYZED_EVENT, GAMES_EVENT], (n) => {
+    const stop = watchFriends(myId, [REVIEWS_EVENT, GAMES_EVENT], (n) => {
       setNews(n)
       juice('star')
     })

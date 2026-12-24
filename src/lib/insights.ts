@@ -1,6 +1,6 @@
 import type { ImportedGame, MistakePuzzle } from './types.ts'
 import { MIN_OWN_MOVES, ownPlayed } from './highlights.ts'
-import { ERROR_CLASSES, gameAccuracy, type GameReview, type MoveReview, type Phase } from './review.ts'
+import { ERROR_CLASSES, gameAccuracy, moveAccuracies, type GameReview, type MoveReview, type Phase } from './review.ts'
 import { openingName } from './openingNames.ts'
 import { t } from '../i18n/index.ts'
 
@@ -192,6 +192,7 @@ function shrink(p: number, n: number, k = 3): number {
 export function buildReport(list: ReviewedGame[]): Report {
   const all = list.filter((r) => r.review.moves.length > 0).sort((a, b) => a.game.playedAt - b.game.playedAt)
   const own = all.flatMap(ownMoves)
+  const accs = new Map(all.flatMap(({ review }) => moveAccuracies(review).map((a, i) => [review.moves[i], a] as const)))
 
   // Fases.
   const phases: PhaseStat[] = (['opening', 'middlegame', 'endgame'] as Phase[]).map((phase) => {
@@ -199,7 +200,7 @@ export function buildReport(list: ReviewedGame[]): Report {
     return {
       phase,
       moves: ms.length,
-      accuracy: gameAccuracy(ms.map((m) => m.accuracy)),
+      accuracy: gameAccuracy(ms.map((m) => accs.get(m)!)),
       errorRate: ms.length ? (10 * ms.filter(isError).length) / ms.length : 0,
     }
   })

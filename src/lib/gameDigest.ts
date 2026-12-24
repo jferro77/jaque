@@ -17,6 +17,8 @@ export interface GameDigest {
   report: Report
   conversions: ConvertSpot[]
   performances: GamePerformance[]
+  /** Qué análisis tiene cada partida: `stamp` cambia al repetirlo o al ponerlo al día. */
+  analyses: Map<string, { version: number; stamp: string }>
 }
 
 const cache = new WeakMap<JaqueDB, { version: number; digest: Promise<GameDigest> }>()
@@ -44,6 +46,7 @@ async function read(d: JaqueDB): Promise<GameDigest> {
     reviewed: reviewed.length,
     report: buildReport(reviewed),
     conversions: findConversions(reviewed),
+    analyses: new Map(reviewed.map(({ review: r }) => [r.gameId, { version: r.version, stamp: `${r.version}.${r.analyzedAt}` }])),
     // Las partidas contra el entrenador con ayudas no dicen cuánto juegas (NEW-001).
     performances: reviewed.flatMap(({ game, review }) => {
       const { performance } = mySide(game, review)

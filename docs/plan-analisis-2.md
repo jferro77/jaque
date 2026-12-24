@@ -345,11 +345,25 @@ la Fase 10.
 ### Fase 10 — Prueba real y publicación
 - [ ] Medir en el móvil real tiempo, batería y memoria; la prof. 14 aún no se ha medido ahí.
 - [ ] Revisar a mano 10 partidas tuyas de principio a fin.
-- [ ] Subir `REVIEW_VERSION`. Las partidas con evaluaciones guardadas se reclasifican solas; las anteriores muestran un
-      botón para rehacerlas, sin gastar batería por sorpresa.
-- [ ] Comprobar lo que depende de las clases: ejercicios de tus errores, puntos débiles, logros, brillantes y tablón de
+- [x] `REVIEW_VERSION` (11 desde la Fase 9). Las partidas con evaluaciones guardadas se reclasifican solas; las anteriores muestran un
+      botón para rehacerlas, en su ficha y en los ajustes del análisis, sin gastar batería por sorpresa.
+- [x] Comprobar lo que depende de las clases: ejercicios de tus errores, puntos débiles, logros, brillantes y tablón de
       amigos. Que un Brillante que cambia de clase no deje avisos incoherentes.
-- [ ] Tests, lint, build, e2e y nota final de antes y después en `STATUS.md`.
+- [x] Tests, lint, build, e2e y nota de antes y después en `STATUS.md`.
+
+**Comprobado sin el móvil (2026-12-24).** Lo que fallaba y se ha corregido está en `STATUS.md`. Ninguna clase cambia en el banco.
+
+**Logros de precisión: decide el usuario.** Partidas de 10 jugadas propias o más (98 fichas del banco) que llegan a cada umbral:
+
+| Umbral | Fórmula de antes (ordenador · móvil) | Ahora (ordenador · móvil) | Chess.com (96 de las 98) |
+|---|---|---|---|
+| 85 % | 25 · 26 | 16 · 14 | 18 |
+| 92 % | 12 · 12 | 9 · 8 | 7 |
+| 97 % | 3 · 3 | 1 · 0 | 1 |
+
+Por encima de 80 %, la misma partida saca de 2 a 5 puntos menos. Recomendación: dejar 85 y 92, que ahora cuestan casi lo mismo que en
+Chess.com, y bajar 97 a **95**: en el móvil no lo alcanza ninguna partida del banco (con 95, 2 en ordenador y 1 en móvil). Los umbrales no
+se han tocado; los logros ya ganados no se pierden en ningún caso.
 
 ## 4. Metas finales
 

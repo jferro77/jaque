@@ -2,6 +2,7 @@ import { Chess } from 'chess.js'
 import { describe, expect, it } from 'vitest'
 import { analyzeWithEvals, type Analyser } from './analyzeGame'
 import { packEvals, reclassify, unpackEvals } from './gameEvals'
+import { promoteExact, REVIEW_VERSION, type GameReview } from './review'
 import type { ImportedGame } from './types'
 
 const game = { id: 'g', moves: ['f3', 'e5', 'g4', 'Qh4#'], whiteRating: 900, blackRating: 1500, result: '0-1' } as unknown as ImportedGame
@@ -34,4 +35,13 @@ describe('evaluaciones guardadas', () => {
     expect(reclassify({ ...game, moves: ['f3', 'e5'] }, packEvals('g', evals), review, opts.bookEpds)).toBeNull()
     expect(reclassify({ ...game, moves: ['f3', 'xx', 'g4', 'Qh4#', 'a3'] }, packEvals('g', evals), review, opts.bookEpds)).toBeNull()
   })
+})
+
+it('la ficha enseña la clase guardada; solo a los análisis sin motivo se les ajusta «Excelente»', async () => {
+  const { review } = await analyzeWithEvals(game, analyse, opts)
+  const exact: GameReview = { ...review, moves: review.moves.map((m) => ({ ...m, cls: 'excellent', accuracy: 99.8 })) }
+  expect(exact.version).toBe(REVIEW_VERSION)
+  expect(promoteExact(exact)).toBe(exact)
+  const old = { ...exact, moves: exact.moves.map((m) => ({ ...m, reason: undefined })) }
+  expect(promoteExact(old).moves.every((m) => m.cls === 'best')).toBe(true)
 })

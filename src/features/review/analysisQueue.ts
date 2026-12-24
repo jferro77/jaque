@@ -10,7 +10,8 @@ import { findDeviation } from '../../lib/deviations'
 import { recordReplies } from '../openings/replyStore'
 import { mistakePuzzles } from '../../lib/insights'
 import { openingCardId } from '../../lib/openings'
-import { packEvals, reclassify } from '../../lib/gameEvals'
+import { packEvals, reclassify, RULES_KEY } from '../../lib/gameEvals'
+import { stableStringify } from '../../lib/syncSpecs'
 import { bookPositions, REVIEW_VERSION, type GameReview, type PositionEval } from '../../lib/review'
 import { newSrsCard, Rating } from '../../lib/srs'
 import { batteryPause, batteryPauseMessage, parseBatteryPause, type BatteryInfo, type BatteryPause } from '../../lib/analyzeAll'
@@ -380,17 +381,35 @@ async function flushStats() {
   await refreshGameStats().catch((e: unknown) => console.warn('[jaque] resumen de partidas', e))
 }
 
-/** Puzzles de tus errores (si ya existían se conservan con su tarjeta). */
-async function saveMistakes(g: ImportedGame, review: GameReview, now: Date) {
-  for (const p of mistakePuzzles(g, review, now.getTime())) {
-    if (await db.mistakes.get(p.id)) continue
-    await db.mistakes.put(p)
-    const cardId = `mistake:${p.id}`
-    if (!(await db.cards.get(cardId))) await db.cards.put(newSrsCard('mistake', cardId, p.id, now))
-  }
+/**
+ * Guarda el análisis y deja los ejercicios de tus errores como dice él: los que siguen siendo fallo se ponen al día (solución,
+ * clase y temas) sin perder su repaso, y los que ya no lo son se quitan con su tarjeta. Todo o nada, por si se cierra la app.
+ * Con `old`, solo si el análisis guardado sigue siendo ese: `false` si entretanto se ha repetido.
+ */
+export function storeReview(g: ImportedGame, review: GameReview, now = new Date(), old?: GameReview): Promise<boolean> {
+  return db.transaction('rw', db.reviews, db.mistakes, db.cards, async () => {
+    if (old) {
+      const cur = await db.reviews.get(g.id)
+      if (cur?.version !== old.version || cur.analyzedAt !== old.analyzedAt) return false
+    }
+    await db.reviews.put(review)
+    const before = new Map((await db.mistakes.where('gameId').equals(g.id).toArray()).map((p) => [p.id, p]))
+    for (const p of mistakePuzzles(g, review, now.getTime())) {
+      const had = before.get(p.id)
+      before.delete(p.id)
+      const next = had ? { ...p, createdAt: had.createdAt } : p
+      // Sin cambios no se escribe: cada escritura se sube al sincronizar.
+      if (!had || stableStringify(had) !== stableStringify(next)) await db.mistakes.put(next)
+      const cardId = `mistake:${p.id}`
+      if (!(await db.cards.get(cardId))) await db.cards.put(newSrsCard('mistake', cardId, p.id, now))
+    }
+    const gone = [...before.keys()]
+    await db.mistakes.bulkDelete(gone)
+    await db.cards.bulkDelete(gone.map((id) => `mistake:${id}`))
+    return true
+  })
 }
 
-const RULES_KEY = 'jaque:review-rules'
 
 /**
  * Pone al día con las reglas de ahora las partidas analizadas con otra versión, sin motor. Las analizadas antes de guardar
@@ -402,40 +421,45 @@ export async function reclassifyOutdated(): Promise<number> {
   const stored = new Set((await db.gameEvals.toCollection().primaryKeys()) as string[])
   const old = stored.size ? await db.reviews.filter((r) => r.version !== REVIEW_VERSION && stored.has(r.gameId)).toArray() : []
   if (!old.length) {
+    // Si la app se cerró justo al terminar, el resumen para los logros pudo quedarse con las clases de antes.
+    if (stored.size) await refreshGameStats()
     localStorage.setItem(RULES_KEY, String(REVIEW_VERSION))
     return 0
   }
   const bookEpds = await loadBookEpds()
   let n = 0
   for (const r of old) {
-    const [g, ev] = await Promise.all([db.games.get(r.gameId), db.gameEvals.get(r.gameId)])
-    const review = g && ev && reclassify(g, ev, r, bookEpds)
-    if (!review) continue
-    await db.reviews.put(review)
-    await saveMistakes(g, review, new Date())
-    n++
+    try {
+      const [g, ev] = await Promise.all([db.games.get(r.gameId), db.gameEvals.get(r.gameId)])
+      const review = g && ev && reclassify(g, ev, r, bookEpds)
+      if (review && (await storeReview(g, review, new Date(), r))) n++
+    } catch (e) {
+      // Una partida con datos estropeados no deja sin poner al día a las demás.
+      console.warn('[jaque] reclasificar', r.gameId, e)
+    }
     // Deja respirar a la pantalla entre partidas.
     await new Promise((ok) => setTimeout(ok))
   }
-  localStorage.setItem(RULES_KEY, String(REVIEW_VERSION))
   if (n) {
     statsDirty = true
     await flushStats()
-    window.dispatchEvent(new Event(REVIEWS_EVENT))
   }
+  localStorage.setItem(RULES_KEY, String(REVIEW_VERSION))
+  if (n) window.dispatchEvent(new Event(REVIEWS_EVENT))
   return n
 }
 
-async function saveReview(gameId: string, review: GameReview, evals: PositionEval[]) {
+export async function saveReview(gameId: string, review: GameReview, evals: PositionEval[]) {
   const g = await db.games.get(gameId)
   if (!g) return
-  const now = new Date()
-  await db.reviews.put(review)
+  const again = (await db.reviews.where('gameId').equals(gameId).count()) > 0
+  await storeReview(g, review)
   // Sin ellas solo se pierde poder reclasificar sin motor: que falte sitio no estropea el análisis.
   await db.gameEvals.put(packEvals(gameId, evals)).catch((e: unknown) => console.warn('[jaque] evaluaciones', e))
   statsDirty = true
   if (Date.now() - statsAt > STATS_MS) await flushStats()
-  await saveMistakes(g, review, now)
+  // Rehacer un análisis no es volver a jugar la partida: sus desviaciones ya se contaron.
+  if (again) return
   // Desviaciones de tu repertorio → la jugada vuelve a repaso.
   try {
     const lines = await db.repertoire.toArray()

@@ -924,10 +924,11 @@ export const THEORY_AFTER_BOOK = 4
 
 /**
  * Una jugada con precisión del 100 % es «mejor», no «excelente» (el motor a veces prefiere otra por una
- * diferencia inapreciable). Vale también para revisiones ya guardadas.
+ * diferencia inapreciable). Solo para revisiones guardadas antes de la Fase 7 del plan 2, que no traen motivo: en las de
+ * ahora la clase ya está decidida, y cambiarla aquí daba en la ficha otra distinta que en la lista y el tablón.
  */
 export function promoteExact(review: GameReview): GameReview {
-  const exact = (m: MoveReview) => m.cls === 'excellent' && Math.round(m.accuracy) >= 100
+  const exact = (m: MoveReview) => !m.reason && m.cls === 'excellent' && Math.round(m.accuracy) >= 100
   if (!review.moves.some(exact)) return review
   const white = { ...review.white, counts: { ...review.white.counts } }
   const black = { ...review.black, counts: { ...review.black.counts } }
@@ -1005,6 +1006,19 @@ export function gameAccuracy(accs: number[]): number {
   if (!accs.length) return 0
   const lost = accs.reduce((a, x) => a + (100 - x), 0) / Math.max(accs.length, ACCURACY_MIN_MOVES)
   return Math.round(Math.max(0, 100 - ACCURACY_SLOPE * lost) * 10) / 10
+}
+
+/** Desde esta versión `MoveReview.accuracy` se mide con la curva neutra; antes, con la de las clases, que baja más. */
+const NEUTRAL_ACCURACY = 11
+
+/** Precisión de cada jugada en la escala de ahora, también en los análisis antiguos: sale de la curva neutra del gráfico. */
+export function moveAccuracies({ version, moves }: Pick<GameReview, 'version' | 'moves'>): number[] {
+  if (version >= NEUTRAL_ACCURACY) return moves.map((m) => m.accuracy)
+  return moves.map((m, i) => {
+    if (m.cls === 'book' || m.san.endsWith('#')) return 100
+    const gain = m.wpWhite - (i ? moves[i - 1].wpWhite : 0.5)
+    return moveAccuracy(m.color === 'w' ? -gain : gain)
+  })
 }
 
 /** Quita de los motivos los de ganar material (y deja «posicional» si no queda ninguno). */

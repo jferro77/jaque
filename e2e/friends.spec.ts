@@ -86,6 +86,11 @@ async function fakeServer(page: Page, { joined = true, signedIn = true } = {}) {
       return json(s.cards)
     }
     if (url.pathname.endsWith('/friend_brilliants')) {
+      if (req.method() === 'DELETE') {
+        const keys = url.searchParams.get('key')!
+        s.brilliants = s.brilliants.filter((b) => `eq.${b.user_id}` !== url.searchParams.get('user_id') || !keys.includes(String(b.key)))
+        return json(null)
+      }
       if (req.method() === 'POST') {
         s.posted.push(...(req.postDataJSON() as Row[]))
         // Como la clave primaria del servidor: las repetidas se descartan.
@@ -137,6 +142,7 @@ for (const [name, size] of [
       for (const [id, practice] of [['lichess:x', false], ['jaque:y', true]] as const) {
         const review = buildReview({ gameId: id, moves, evals: [...moves.map(() => ev), { lines: [], depth: 0 }], bookPlies: 0, result: '1-0' })
         review.moves.forEach((m: { cls: string }, i: number) => (m.cls = i === 6 ? 'brilliant' : 'good'))
+        review.white.performance = 1500 // con 4 jugadas la app no da nivel (Fase 9 del análisis)
         await db.games.put({ id, source: 'lichess', playedAt: at, speed: 'blitz', white: 'yo', black: 'RivalSecreto', userColor: 'white', result: '1-0', moves, ...(practice && { practice: true }) })
         await db.reviews.put(review)
       }
@@ -219,6 +225,17 @@ for (const [name, size] of [
     await expect(game.locator('[aria-current="step"]')).toContainText('Dxf7#')
     await game.getByRole('button', { name: 'Volver' }).click()
     await profile.getByRole('button', { name: 'Volver' }).click()
+
+    // La partida se pone al día y mi brillante deja de serlo: se retira del tablón y se suben las clases nuevas.
+    await page.evaluate(async () => {
+      const load = (p: string) => import(/* @vite-ignore */ p)
+      const { db } = await load('/src/lib/db.ts')
+      const r = await db.reviews.get('lichess:x')
+      await db.reviews.put({ ...r, analyzedAt: r.analyzedAt + 1, moves: r.moves.map((m: object) => ({ ...m, cls: 'good' })) })
+      window.dispatchEvent(new Event('jaque:reviews'))
+    })
+    await expect.poll(() => server.brilliants.map((b) => b.user_id)).toEqual([ANA, ANA])
+    expect(server.games.filter((g) => g.user_id === ME).at(-1)).toMatchObject({ classes: 'eeeeeee' })
 
     page.on('dialog', (d) => void d.accept())
     await card.getByText('Privacidad', { exact: true }).click()

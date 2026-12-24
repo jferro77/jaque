@@ -58,6 +58,13 @@ describe('informe y debilidades', () => {
     expect(ps[0]).toMatchObject({ id: 'lichess:0#5', best: 'g7g6', played: 'g8f6', cls: 'blunder', color: 'black' })
     expect(mistakePuzzles({ ...game, userColor: 'white' }, review)).toHaveLength(0)
   })
+  it('un análisis de antes de la Fase 9 da la misma precisión por fases que uno de ahora', () => {
+    const now = [0, 1].map((i) => shepherd(i, 'black'))
+    // Antes la precisión de cada jugada salía de la curva de las clases: bajaba más.
+    const old = now.map(({ game, review }) => ({ game, review: { ...review, version: 10, moves: review.moves.map((m) => ({ ...m, accuracy: m.accuracy * 0.8 })) } }))
+    const acc = (l: typeof now) => buildReport(l).phases[0].accuracy
+    expect(Math.abs(acc(old) - acc(now))).toBeLessThan(1.5)
+  })
   it('familia de apertura', () => {
     expect(openingFamily('Sicilian Defense: Najdorf Variation')).toBe('Sicilian Defense')
     expect(openingFamily(undefined)).toBeNull()

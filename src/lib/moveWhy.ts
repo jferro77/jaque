@@ -53,7 +53,8 @@ function cancel(lost: PieceSymbol[], got: PieceSymbol[]): [PieceSymbol[], PieceS
 
 /**
  * Saldo de material de una línea para quien la empieza, medido en el último momento tranquilo (la jugada siguiente no
- * captura ni corona). Null si la línea se corta en medio de un intercambio y nunca hubo un momento tranquilo.
+ * captura ni corona, ni queda una pieza por recuperar). Null si la línea se corta en medio de un intercambio y nunca hubo un
+ * momento tranquilo.
  */
 export function lineBalance(fen: string, ucis: string[]): LineBalance | null {
   const chess = new Chess(fen)
@@ -62,15 +63,24 @@ export function lineBalance(fen: string, ucis: string[]): LineBalance | null {
   const start = balance()
   const moves: Move[] = []
   const nets: number[] = []
-  let openEnd = false
+  /** Tras cada jugada: el rival de quien capturó puede recuperar material en esa casilla. */
+  const open: boolean[] = []
   for (const u of ucis) {
     const m = playUci(chess, u)
     if (!m) break
     moves.push(m)
     nets.push(balance() - start)
-    openEnd = !chess.isCheckmate() && (!!m.captured || !!m.promotion) && seeGain(chess, m.to) > 0
+    open.push(!chess.isCheckmate() && (!!m.captured || !!m.promotion) && seeGain(chess, m.to) > 0)
   }
-  const calm = (i: number) => (i + 1 < moves.length ? !moves[i + 1].captured && !moves[i + 1].promotion : !openEnd)
+  // Con una jugada intermedia (…Cxe5, Te1, Dd6, Txe5), entre la captura y la recaptura la pieza no está perdida todavía. Solo si
+  // ya se podía recuperar: si no, estaba perdida y es el rival quien la devuelve después.
+  const pending = new Set<number>()
+  moves.forEach((m, i) => {
+    if (!m.captured || m.captured === 'p' || !open[i]) return
+    const k = moves.findIndex((x, j) => j > i && (x.from === m.to || x.to === m.to))
+    if (k > 0 && moves[k].captured && moves[k].to === m.to && moves[k].color !== m.color) for (let j = i; j < k; j++) pending.add(j)
+  })
+  const calm = (i: number) => !pending.has(i) && (i + 1 < moves.length ? !moves[i + 1].captured && !moves[i + 1].promotion : !open[i])
   const quiet = moves.map((_, i) => i).filter(calm)
   if (!quiet.length) return null
   const net = nets[quiet[quiet.length - 1]]

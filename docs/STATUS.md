@@ -2688,8 +2688,8 @@ Pendiente: revisar a mano 10 partidas del usuario. Instalado en el móvil (ver a
 - **Falta la batería gastada**: solo se puede medir sin cable.
 - Rehechas en su app 10 partidas del usuario (las otras 136 siguen con la versión 4). **Falta que las mire él.** La lista está fuera del
   repositorio.
-- **Por arreglar**: «Pierdes el caballo» cuando se recupera (`lineBalance`, `lib/moveWhy.ts`): una explicación falsa y una exagerada en 79
-  fallos. Posiciones en el plan.
+- En sus 79 fallos había una explicación falsa («Pierdes el caballo» cuando se recupera), ya corregida en `lineBalance` (`lib/moveWhy.ts`), y
+  dos dudosas sin tocar (posiciones en el plan). Las clases no cambian. **La corrección no está instalada en el móvil.**
 - Para otra vez: `dumpsys battery unplug` congela la temperatura y la carga que da Android; no usarlo para medirlas. Instalar por primera
   vez la copia de pruebas exige aceptar un aviso en la pantalla del Xiaomi; actualizar `app.jaque` no lo pidió.
 - Antes de actualizar se puede copiar todo con `adb exec-out "run-as app.jaque tar -cf - app_webview shared_prefs files databases"`.

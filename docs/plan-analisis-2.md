@@ -372,11 +372,13 @@ prof. 14, 2 motores y repaso a 16. Copia de pruebas aparte, pantalla encendida y
 
 **10 partidas del usuario, rehechas en su móvil (2026-12-24).** 685 jugadas, unos 30 s por partida. Cambia la clase de 180 jugadas frente a la
 versión 4. Repasadas con ayuda del motor las explicaciones de sus 79 fallos; falta que las mire él. En 17 dice «No veo una causa clara».
-- **Una falsa y una exagerada, por lo mismo**: `lineBalance` da por tranquilo un momento con una pieza todavía por recuperar, si la línea
-  guardada (6 medias jugadas) acaba en medio del cambio.
-  - `r1b1r1k1/pppnqpp1/5n1p/3pN3/3P3B/2P5/P1P1BPPP/R2Q1RK1 w`, 12.Ah5: dice «Pierdes el caballo» y se recupera; cuesta un peón.
-  - `r1bqkbnr/pppp1ppp/2n5/4p3/4PP2/2N5/PPPP2PP/R1BQKBNR b`, 3…d5: dice «Pierdes dos peones» y uno se recupera.
-- **Una dudosa**: `rnb1kb1r/ppppqppp/5n2/4P3/2B5/8/PB3PPP/RN1QK1NR w`, 7.Cf3: «Das el alfil y solo recibes un peón», pero queda igualado
+- **Una falsa, corregida**: `r1b1r1k1/pppnqpp1/5n1p/3pN3/3P3B/2P5/P1P1BPPP/R2Q1RK1 w`, 12.Ah5, decía «Pierdes el caballo» y se recupera.
+  `lineBalance` daba por tranquilo un momento con la pieza aún por recuperar cuando la línea guardada (6 medias jugadas) acaba en
+  medio del cambio. Ahora ese momento no cuenta: en el banco cambian 3 textos de 747 y ninguna clase. Ya no dice qué se pierde (un
+  peón), porque no se ve en la línea. Solo con piezas: con peones quitaba también avisos correctos.
+- **Dos dudosas, sin tocar** (el rival tiene ese material de más, pero hay compensación y no se dice):
+  - `r1bqkbnr/pppp1ppp/2n5/4p3/4PP2/2N5/PPPP2PP/R1BQKBNR b`, 3…d5: «Pierdes dos peones»; según la línea, uno se puede recuperar.
+  - `rnb1kb1r/ppppqppp/5n2/4P3/2B5/8/PB3PPP/RN1QK1NR w`, 7.Cf3: «Das el alfil y solo recibes un peón», pero queda igualado
   (hay compensación y no se dice).
 
 **Comprobado sin el móvil (2026-12-24).** Lo que fallaba y se ha corregido está en `STATUS.md`. Ninguna clase cambia en el banco.

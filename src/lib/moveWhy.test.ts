@@ -25,6 +25,20 @@ describe('saldo de una línea', () => {
     expect(lineBalance(fen, ['g5f6'])).toBeNull()
   })
 
+  it('una pieza que se recupera tras una jugada intermedia no está perdida', () => {
+    // Partida real: 12.Ah5 Cxe5 13.Te1 Dd6 14.Txe5 Txe5 15.dxe5, y la línea guardada acaba ahí. Decía «Pierdes el caballo».
+    const real = 'r1b1r1k1/pppnqpp1/5n1p/3pN3/3P3B/2P5/P1P1BPPP/R2Q1RK1 w - - 4 12'
+    const reply = ['d7e5', 'f1e1', 'e7d6', 'e1e5', 'e8e5', 'd4e5']
+    expect(materialCost(real, 'e2h5', reply, ['f2f4', 'e7f8', 'd1d3'])).toBeNull()
+    const text = explain(move({ fenBefore: real, uci: 'e2h5', san: 'Bh5', replyPv: reply, bestUci: 'f2f4', bestPv: ['f2f4', 'e7f8', 'd1d3'], evalAfter: { cp: -95 } }))
+    expect(text).not.toMatch(/Pierdes|No pierdes material/)
+    // Partida del banco: la dama se come gratis, aunque el rival la devuelva luego por torre y caballo.
+    const free = 'r4rk1/ppp2pp1/2n1b2p/8/2Q5/2P1qN2/PP4PP/RN3R1K w - - 2 16'
+    expect(materialCost(free, 'c4e2', ['e3e2', 'b1d2', 'f8d8', 'f1e1', 'd8d2', 'e1e2'], ['c4h4'])!.text).toMatch(/^Tu dama en e2 se puede comer gratis/)
+    // Si nadie la recupera, sí está perdida.
+    expect(lineBalance(real, ['e2h5', 'd7e5', 'f1e1', 'e7d6'])!.net).toBe(-3)
+  })
+
   it('el cambio no se explica como pieza sin defensa', () => {
     expect(materialCost(fen, 'g5f6', ['e7f6', 'c3d5'])).toBeNull()
     const text = explain(move({ fenBefore: fen, uci: 'g5f6', san: 'Bxf6', replyPv: ['e7f6', 'c3d5'], bestUci: 'c3d5', bestPv: ['c3d5'], evalAfter: { cp: -80 } }), undefined, true, {

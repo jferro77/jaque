@@ -2,7 +2,8 @@ import { Chess, type Move, type PieceSymbol, type Square } from 'chess.js'
 import { playUci, uciLineToSan } from './chess.ts'
 import { decimal } from './format.ts'
 import { localSan } from './openings.ts'
-import { evenTrade, lineBalance, materialCost, moveIdea, type Idea } from './moveWhy.ts'
+import { evenTrade, lineBalance, materialCost, moveIdea, piecesText, preventIdea, type Idea } from './moveWhy.ts'
+import { positionalCause } from './posCause.ts'
 import { t } from '../i18n/index.ts'
 
 /**
@@ -18,7 +19,7 @@ import { t } from '../i18n/index.ts'
  * Cambia al subir umbrales o fórmulas. Lo ya analizado con otra versión sigue valiendo: actualizar la app nunca lo
  * rehace sola (tarda y gasta batería); se puede pedir en los ajustes del análisis.
  */
-export const REVIEW_VERSION = 9
+export const REVIEW_VERSION = 10
 
 export type MoveClass =
   | 'brilliant'
@@ -311,7 +312,7 @@ function capturesOn(chess: Chess, sq: Square): Move[] {
   })
 }
 
-const pieceValue = (t: PieceSymbol) => (t === 'k' ? 100 : VALUE[t])
+export const pieceValue = (t: PieceSymbol) => (t === 'k' ? 100 : VALUE[t])
 
 /**
  * Material que gana el bando al que le toca si inicia el intercambio en `sq` (≥ 0). Solo usa capturas legales
@@ -561,6 +562,61 @@ export interface ReviewInput {
   result?: string
 }
 
+/** Regla que decidió la clase de una jugada. */
+export type ReasonRule =
+  /** Está en el libro, o es la extensión de la teoría. */
+  | 'book'
+  | 'theory'
+  /** Solo había una jugada legal. */
+  | 'forced'
+  /** La primera del motor, o da mate. */
+  | 'top'
+  /** La pérdida de puntos y las fronteras de `TUNING`. */
+  | 'loss'
+  /** Pierde un mate propio, lo alarga, permite uno ajeno, o lo permite cuando ya estaba perdido. */
+  | 'mateLost'
+  | 'mateLonger'
+  | 'mateAllowed'
+  | 'mateLate'
+  /** Por la pérdida era Error grave, pero no cuesta material ni permite mate, o no deja peor. */
+  | 'softened'
+  /** Oportunidad perdida: el rival acababa de fallar, o ya ibas ganando. */
+  | 'gift'
+  | 'won'
+  | 'sacrifice'
+  /** Gran jugada: la segunda era mucho peor. */
+  | 'only'
+  /** Complicado: una sola respuesta buena. */
+  | 'problem'
+
+/** Por qué una jugada tiene su clase y no otra. */
+export interface ClassReason {
+  rule: ReasonRule
+  /** Puntos esperados que pierde (0..1). */
+  loss: number
+  /** Frontera más cercana: la clase del otro lado y a qué distancia está (positiva: la pérdida la pasa). */
+  edge: { cls: MoveClass; by: number }
+  /** Dato decisivo: puntos que regaló el rival (`gift`), o los que separan de la segunda mejor (`only`, `problem`). */
+  value?: number
+  /** La segunda mejor jugada con su línea, desde quien mueve (solo Gran jugada). */
+  second?: EngineLine
+}
+
+const round3 = (x: number) => Math.round(x * 1000) / 1000
+
+/** La frontera de `classByLoss` más cercana a una pérdida. */
+export function nearestEdge(loss: number): ClassReason['edge'] {
+  const steps: [number, MoveClass, MoveClass][] = [
+    [TUNING.best, 'best', 'excellent'],
+    [TUNING.excellent, 'excellent', 'good'],
+    [TUNING.good, 'good', 'inaccuracy'],
+    [TUNING.inaccuracy, 'inaccuracy', 'mistake'],
+    [TUNING.mistake, 'mistake', 'blunder'],
+  ]
+  const [at, below, above] = steps.reduce((a, b) => (Math.abs(b[0] - loss) < Math.abs(a[0] - loss) ? b : a))
+  return { cls: loss <= at ? above : below, by: round3(loss - at) }
+}
+
 export interface MoveReview {
   ply: number
   san: string
@@ -568,6 +624,8 @@ export interface MoveReview {
   color: 'w' | 'b'
   fenBefore: string
   cls: MoveClass
+  /** Por qué esa clase (desde la v10). */
+  reason?: ClassReason
   /** Probabilidad del que mueve con la mejor jugada y tras la jugada hecha. */
   wpBefore: number
   wpAfter: number
@@ -685,31 +743,104 @@ function change(m: MoveReview, before: Score | undefined, mine: boolean, even: b
     return mine ? t('Pasas de {from} a {to}.', { from, to }) : t('El rival pasa de {from} a {to}.', { from, to })
   }
   const n = (x: number) => decimal(Math.abs(x) / 100)
-  if (Math.abs(a) >= 10000 || Math.abs(b) >= 10000 || a <= b || Math.sign(a) !== Math.sign(b)) return mine ? t('Sigues en {to}, pero algo peor.', { to }) : t('El rival sigue en {to}, pero algo peor.', { to })
+  if (Math.abs(a) < 60 || Math.abs(a) >= 10000 || Math.abs(b) >= 10000 || a <= b || Math.sign(a) !== Math.sign(b)) return mine ? t('Sigues en {to}, pero algo peor.', { to }) : t('El rival sigue en {to}, pero algo peor.', { to })
   if (a > 0) return mine ? t('Tu ventaja baja de {a} a {b}.', { a: n(a), b: n(b) }) : t('La ventaja del rival baja de {a} a {b}.', { a: n(a), b: n(b) })
   return mine ? t('Tu desventaja crece de {a} a {b}.', { a: n(a), b: n(b) }) : t('La desventaja del rival crece de {a} a {b}.', { a: n(a), b: n(b) })
 }
 
 /** Lo que aporta la jugada anterior de la partida: la evaluación de partida y dónde se acaba de capturar. */
-export type PrevMove = Pick<MoveReview, 'san' | 'uci' | 'evalAfter'>
+export type PrevMove = Pick<MoveReview, 'san' | 'uci' | 'evalAfter'> & Partial<Pick<MoveReview, 'cls'>>
 
 /** Ideas de la respuesta que explican por qué una jugada es mala (desarrollar o enrocar no lo explican). */
-const THREATS: Idea['kind'][] = ['threatMate', 'fork', 'attack']
+const THREATS: Idea['kind'][] = ['threatMate', 'fork', 'discover', 'attack', 'checks']
+/** Ideas de plan, no de táctica: si la jugada hecha también tiene una igual, no explican la diferencia. */
+const PLANS: Idea['kind'][] = ['castle', 'passed', 'trade', 'develop', 'file', 'break', 'luft', 'center', 'king', 'seventh', 'pin']
 
-/** «Mejor era 12. Cd5: ataca la dama de c7.» (con la línea si hace falta para verlo). */
-function betterMove(m: MoveReview, mine: boolean, prev?: PrevMove): string {
-  if (!m.bestPv.length || m.bestUci === m.uci) return ''
+const lastTakeOf = (prev?: PrevMove) => (prev?.san.includes('x') ? (prev.uci.slice(2, 4) as Square) : undefined)
+
+/** «Mejor era 12. Cd5: ataca la dama de c7.» (con la línea si hace falta para verlo). `clear`: dice para qué servía. */
+function betterMove(m: MoveReview, mine: boolean, prev?: PrevMove): { text: string; clear: boolean } {
+  if (!m.bestPv.length || m.bestUci === m.uci) return { text: '', clear: false }
   if (m.missed.includes('mate')) {
     const line = numberedLine(m.fenBefore, m.bestPv, 5)
-    return mine ? t('Tenías mate: {line}.', { line }) : t('El rival tenía mate: {line}.', { line })
+    return { text: mine ? t('Tenías mate: {line}.', { line }) : t('El rival tenía mate: {line}.', { line }), clear: true }
   }
-  const lastTake = prev?.san.includes('x') ? (prev.uci.slice(2, 4) as Square) : undefined
+  const lastTake = lastTakeOf(prev)
   let idea = moveIdea(m.fenBefore, m.bestPv, lastTake)
   // Si la jugada hecha ya conseguía lo mismo (p. ej. también salvaba la dama), eso no explica por qué la otra es mejor.
-  if (idea && moveIdea(m.fenBefore, [m.uci, ...m.replyPv], lastTake)?.text === idea.text) idea = null
+  const own = idea && moveIdea(m.fenBefore, [m.uci, ...m.replyPv], lastTake)
+  if (idea && own && (own.text === idea.text || (own.kind === idea.kind && PLANS.includes(idea.kind)))) idea = null
+  if (!idea || PLANS.includes(idea.kind)) idea = preventIdea(m.fenBefore, m.bestPv[0], m.uci, m.replyPv[0]) ?? idea
   const line = numberedLine(m.fenBefore, m.bestPv, idea ? idea.plies : 3)
-  if (!line) return ''
-  return idea ? t('Mejor era {line}: {idea}.', { line, idea: idea.text }) : t('Mejor era {line}.', { line })
+  if (!line) return { text: '', clear: false }
+  return { text: idea ? t('Mejor era {line}: {idea}.', { line, idea: idea.text }) : t('Mejor era {line}.', { line }), clear: !!idea }
+}
+
+/** Para qué sirve la jugada hecha, como frase: «Desarrolla el caballo.»; vacío si no hay una idea concreta. */
+function ownIdea(m: MoveReview, prev?: PrevMove): string {
+  const idea = moveIdea(m.fenBefore, [m.uci, ...m.replyPv], lastTakeOf(prev))
+  // Lo que se gana muchas jugadas después no es mérito de esta.
+  if (!idea || (idea.plies > 3 && idea.kind !== 'mate' && idea.kind !== 'checks')) return ''
+  const { text } = idea
+  return text ? `${text[0].toUpperCase()}${text.slice(1)}.` : ''
+}
+
+/** Buena por una regla de mate (`mateRule`): lo que pesa es que la partida ya estaba decidida. */
+function goodBecause(rule?: ReasonRule): string {
+  if (rule === 'mateLate') return t('La partida ya estaba perdida.')
+  if (rule === 'mateLonger') return t('Alarga el mate, pero sigue ganando.')
+  if (rule === 'mateLost') return t('Deja escapar un mate, pero sigue ganando de calle.')
+  return ''
+}
+
+/** Centipeones de una evaluación desde las blancas, vistos por quien hizo la jugada. */
+const ownCp = (s: Score, color: 'w' | 'b') => (s.mate !== undefined ? 10000 * Math.sign(s.mate) : (s.cp ?? 0)) * (color === 'w' ? 1 : -1)
+
+/** Brillante: qué se entrega, cómo queda la posición y qué pasa si se acepta. */
+function explainBrilliant(m: MoveReview, afterFen: string, mine: boolean): string {
+  const s = m.sacrifice
+  if (!s) return mine ? t('Sacrificio correcto: se entrega material y la posición sigue siendo buena para ti.') : t('Sacrificio correcto: se entrega material y la posición sigue siendo buena para el rival.')
+  const params = { piece: THE_PIECE[s.piece], sq: s.square, to: situation(ownCp(m.evalAfter, m.color)) }
+  const parts = [mine ? t('Entregas {piece} de {sq} y te quedas en {to}.', params) : t('El rival entrega {piece} de {sq} y se queda en {to}.', params)]
+  const takes = m.replyPv[0]?.slice(2, 4) === s.square
+  const line = numberedLine(afterFen, m.replyPv, takes ? 3 : 1)
+  if (line && takes) parts.push(t('Si se acepta: {line}.', { line }))
+  else if (line) parts.push(mine ? t('Al rival no le conviene aceptar: lo mejor es {line}.', { line }) : t('No te conviene aceptar: lo mejor es {line}.', { line }))
+  return parts.join(' ')
+}
+
+/** Gran jugada: qué pasaba con la segunda mejor (lo único que se sabe seguro de las demás). */
+function explainGreat(m: MoveReview, mine: boolean, prev?: PrevMove): string {
+  const second = m.reason?.second
+  const parts = [ownIdea(m, prev)]
+  if (!second) parts.push(t('La única buena: cualquier otra empeoraba mucho la posición.'))
+  else {
+    const move = numberedLine(m.fenBefore, second.pv, 1)
+    const cp = second.mate !== undefined ? 10000 * Math.sign(second.mate) : (second.cp ?? 0)
+    const lost = materialCost(m.fenBefore, second.pv[0], second.pv.slice(1), m.bestPv, mine) ? lineBalance(m.fenBefore, second.pv) : null
+    if (cp <= -10000) parts.push(t('Solo servía esta: hasta la segunda mejor, {move}, permitía mate.', { move }))
+    else if (lost?.lost.length && !lost.got.length) parts.push(t('Solo servía esta: hasta la segunda mejor, {move}, perdía {lost}.', { move, lost: piecesText(lost.lost) }))
+    else {
+      const to = situation(cp)
+      if (to === situation(ownCp(m.evalAfter, m.color))) parts.push(t('Era la mejor con diferencia: la segunda, {move}, era bastante peor.', { move }))
+      else if (cp > -60) parts.push(t('Era la mejor con diferencia: la segunda, {move}, se quedaba en {to}.', { move, to }))
+      else parts.push(t('Solo servía esta: la segunda mejor, {move}, llevaba a {to}.', { move, to }))
+    }
+  }
+  return parts.filter(Boolean).join(' ')
+}
+
+/** Por qué es Oportunidad perdida: el rival acababa de fallar, o ya ibas ganando (si había mate, lo dice la mejor jugada). */
+function explainMiss(m: MoveReview, mine: boolean, prev?: PrevMove): string {
+  // Las revisiones de antes de la v10 no guardan el motivo: solo se culpa a la jugada anterior si de verdad fue un fallo.
+  const rule = m.reason?.rule ?? (prev?.cls && ['mistake', 'blunder', 'miss'].includes(prev.cls) ? 'gift' : undefined)
+  if (rule === 'gift' && prev) {
+    const full = Number(m.fenBefore.split(' ')[5])
+    const move = `${m.color === 'w' ? `${full - 1}…` : `${full}.`} ${localSan(prev.san)}`
+    return mine ? t('El rival acababa de fallar con {move} y no lo aprovechas.', { move }) : t('Acababas de fallar con {move} y el rival no lo aprovecha.', { move })
+  }
+  if (rule === 'won') return mine ? t('Ibas ganando y dejas escapar buena parte de la ventaja.') : t('El rival iba ganando y deja escapar buena parte de la ventaja.')
+  return ''
 }
 
 /**
@@ -717,36 +848,42 @@ function betterMove(m: MoveReview, mine: boolean, prev?: PrevMove): string {
  * la cabecera de la ficha). `mine` indica si la jugada es del usuario o de su rival; `prev`, la jugada anterior.
  * Se calcula al mostrarla (no al analizar): así vale para revisiones ya guardadas y no frena el análisis.
  * En los fallos dice, por este orden: el mate o el material que cuesta y cómo se pierde; si solo era un cambio
- * igualado, lo aclara y busca la amenaza que deja; y qué era mejor y para qué.
+ * igualado, lo aclara; la amenaza que deja; lo que estropea en la posición (`positionalCause`); y qué era mejor y
+ * para qué. Si no hay ninguna causa comprobable, lo dice y enseña las dos líneas.
  */
 export function explain(m: MoveReview, opening?: string, mine = true, prev?: PrevMove): string {
+  const after = new Chess(m.fenBefore)
+  playUci(after, m.uci)
+  const afterFen = after.fen()
   switch (m.cls) {
     case 'book':
       return opening ? t('Sigue la teoría: {opening}.', { opening }) : t('Sigue la teoría de aperturas.')
     case 'brilliant':
-      return mine
-        ? t('Sacrificio correcto: se entrega material y la posición sigue siendo buena para ti.')
-        : t('Sacrificio correcto: se entrega material y la posición sigue siendo buena para el rival.')
+      return explainBrilliant(m, afterFen, mine)
     case 'great':
-      return t('La única buena: cualquier otra empeoraba mucho la posición.')
+      return explainGreat(m, mine, prev)
     case 'best':
-      return t('No había nada mejor.')
+      return after.isCheckmate() ? t('Jaque mate.') : [ownIdea(m, prev), t('No había nada mejor.')].filter(Boolean).join(' ')
     case 'forced':
       return t('Era la única jugada legal.')
-    case 'tricky':
-      return mine
-        ? t('Jugada con trampa: le pones un problema al rival, que solo tiene una respuesta buena.')
-        : t('Jugada con trampa: el rival te pone un problema y solo tienes una respuesta buena.')
+    case 'tricky': {
+      const reply = numberedLine(afterFen, m.replyPv, 1)
+      const only = !reply
+        ? mine
+          ? t('Jugada con trampa: le pones un problema al rival, que solo tiene una respuesta buena.')
+          : t('Jugada con trampa: el rival te pone un problema y solo tienes una respuesta buena.')
+        : mine
+          ? t('Al rival solo le vale una respuesta: {reply}.', { reply })
+          : t('Solo te vale una respuesta: {reply}.', { reply })
+      return [ownIdea(m, prev), only].filter(Boolean).join(' ')
+    }
     case 'excellent':
-      return [t('Casi perfecta.'), betterMove(m, mine, prev)].filter(Boolean).join(' ')
+      return [t('Casi perfecta.'), betterMove(m, mine, prev).text].filter(Boolean).join(' ')
     case 'good':
-      return [t('Razonable.'), betterMove(m, mine, prev)].filter(Boolean).join(' ')
+      return [goodBecause(m.reason?.rule) || ownIdea(m, prev) || t('Razonable.'), betterMove(m, mine, prev).text].filter(Boolean).join(' ')
   }
-  const after = new Chess(m.fenBefore)
-  playUci(after, m.uci)
-  const afterFen = after.fen()
-  const parts: string[] = []
-  if (m.cls === 'miss') parts.push(mine ? t('El rival acababa de fallar y no lo aprovechas.') : t('Acababas de fallar y el rival no lo aprovecha.'))
+  const parts: string[] = m.cls === 'miss' ? [explainMiss(m, mine, prev)] : []
+  const better = betterMove(m, mine, prev)
   const mate = m.evalAfter.mate !== undefined ? m.evalAfter.mate * (m.color === 'w' ? 1 : -1) : 0
   const cost = mate < 0 ? null : materialCost(m.fenBefore, m.uci, m.replyPv, m.bestPv, mine)
   if (mate < 0) {
@@ -760,15 +897,20 @@ export function explain(m: MoveReview, opening?: string, mine = true, prev?: Pre
     if (trade) parts.push(t('Cambiar {a} por {b} no pierde material.', { a: PIECE_NAME[trade.gave], b: PIECE_NAME[trade.took] }))
     // Si el rival tenía la misma respuesta tras la mejor jugada, esa amenaza no es lo que la distingue.
     const threat = m.replyPv[0] !== m.bestPv[1] ? moveIdea(afterFen, m.replyPv) : null
+    const cause = threat && THREATS.includes(threat.kind) ? null : positionalCause(m.fenBefore, m.uci, m.replyPv, m.bestPv, mine, m.wpBefore - m.wpAfter)
     const net = lineBalance(m.fenBefore, [m.uci, ...m.replyPv])?.net
     if (threat && THREATS.includes(threat.kind)) {
       const move = numberedLine(afterFen, m.replyPv, 1)
       parts.push(mine ? t('El problema es {move}: {idea}.', { move, idea: threat.text }) : t('Ahora tienes {move}: {idea}.', { move, idea: threat.text }))
-    } else if (m.cls !== 'miss') parts.push(change(m, prev?.evalAfter, mine, !trade && net !== undefined && net >= 0))
+    } else if (cause) parts.push(cause.text)
+    else {
+      if (m.cls !== 'miss') parts.push(change(m, prev?.evalAfter, mine, !trade && net !== undefined && net >= 0))
+      const line = numberedLine(afterFen, m.replyPv, 2)
+      if (!better.clear && line) parts.push(t('No veo una causa clara: sigue {line}.', { line }))
+    }
   }
-  const better = betterMove(m, mine, prev)
-  if (better) parts.push(better)
-  return parts.join(' ')
+  parts.push(better.text)
+  return parts.filter(Boolean).join(' ')
 }
 
 /**
@@ -943,16 +1085,30 @@ export function buildReview(input: ReviewInput, depth = 0, now = Date.now()): Ga
     wpWhiteSeries.push(wpWhite)
 
     let cls: MoveClass
+    let rule: ReasonRule = 'loss'
+    let value: number | undefined
     // El libro (Lichess, ~3 900 líneas) no tiene todos los órdenes de jugadas: si la partida empezó en teoría,
     // las primeras jugadas sólidas que siguen (sin perder nada según el motor) también cuentan como teoría.
     if (i >= input.bookPlies && theoryRun && i < Math.max(THEORY_EXTENSION_PLIES, input.bookPlies + THEORY_AFTER_BOOK) && input.bookPlies >= 2 && loss < 0.02 && !mated) {
       cls = 'book'
-    } else if (i < input.bookPlies) cls = 'book'
-    else if (legalCount === 1) cls = 'forced'
-    else if (mated || bestUci === null || idx === 0) cls = 'best'
-    else cls = classByLoss(loss)
+      rule = 'theory'
+    } else if (i < input.bookPlies) {
+      cls = 'book'
+      rule = 'book'
+    } else if (legalCount === 1) {
+      cls = 'forced'
+      rule = 'forced'
+    } else if (mated || bestUci === null || idx === 0) {
+      cls = 'best'
+      rule = 'top'
+    } else cls = classByLoss(loss)
 
-    if (cls !== 'book' && cls !== 'forced' && !mated && idx !== 0) cls = mateRule(sBefore, sAfter) ?? cls
+    const byMate = rule === 'loss' ? mateRule(sBefore, sAfter) : undefined
+    if (byMate) {
+      cls = byMate
+      if (sBefore.mate !== undefined) rule = sAfter.mate === undefined ? 'mateLost' : 'mateLonger'
+      else rule = byMate === 'good' ? 'mateLate' : 'mateAllowed'
+    }
 
     if (cls !== 'book') theoryRun = false
 
@@ -960,15 +1116,23 @@ export function buildReview(input: ReviewInput, depth = 0, now = Date.now()): Ga
     const recapture = !!prev && prev.san.includes('x') && prev.uci.slice(2, 4) === move.to
     // Error grave solo si además se queda peor y cuesta material o permite mate; si no, Error (ficha 12 de los criterios).
     const allowsMate = sAfter.mate !== undefined && sAfter.mate < 0
-    if (cls === 'blunder' && (wpAfter >= TUNING.blunderBelow || (!allowsMate && !costsMaterial(fenBefore, [uci, ...(evAfter?.lines[0]?.pv.slice(0, 6) ?? [])], lines[0]?.pv.slice(0, 8) ?? [])))) cls = 'mistake'
+    if (cls === 'blunder' && (wpAfter >= TUNING.blunderBelow || (!allowsMate && !costsMaterial(fenBefore, [uci, ...(evAfter?.lines[0]?.pv.slice(0, 6) ?? [])], lines[0]?.pv.slice(0, 8) ?? [])))) {
+      cls = 'mistake'
+      rule = 'softened'
+    }
     const allowed: string[] = []
     const missed: string[] = []
     // Oportunidad perdida: un Error (o Error grave) cuando el rival acaba de regalar algo o ya estaba ganado, sin quedar
     // claramente perdido. Una Imprecisión no lo es: lo que se deja escapar es poco.
     if (cls === 'mistake' || cls === 'blunder') {
-      const gift = isGift(prev?.cls, i > 0 ? wpBefore - ep(neg(scoresBefore[i - 1])) : 0)
+      const given = i > 0 ? wpBefore - ep(neg(scoresBefore[i - 1])) : 0
+      const gift = isGift(prev?.cls, given)
       const won = (sBefore.mate !== undefined && sBefore.mate > 0) || winProb(sBefore) >= TUNING.missWon
-      if ((gift || won) && wpAfter >= TUNING.missAfter) cls = 'miss'
+      if ((gift || won) && wpAfter >= TUNING.missAfter) {
+        cls = 'miss'
+        rule = gift ? 'gift' : sBefore.mate !== undefined ? 'mateLost' : 'won'
+        if (gift) value = given
+      }
     }
     if (cls === 'mistake' || cls === 'blunder' || cls === 'miss') {
       allowed.push(...lineMotifs(chess.fen(), evAfter?.lines[0]?.pv ?? [], evAfter?.lines[0]).themes)
@@ -998,11 +1162,16 @@ export function buildReview(input: ReviewInput, depth = 0, now = Date.now()): Ga
       !(captureAllowsMate(chess, sacrifice.square) && (VALUE[sacrifice.piece] < 5 || (TUNING.mateTrap && rating >= 1200)))
     ) {
       cls = 'brilliant'
+      rule = 'sacrifice'
     } else if (!mated && cls === 'best' && idx === 0 && gap !== undefined && gap >= (rating < 1200 ? TUNING.greatGapLow : TUNING.greatGap) && !decidedAt(TUNING.greatDecided) && wpAfter >= TUNING.greatAfter) {
       const inCheckOk = !before.isCheck() || legalCount >= 3
       // Comer lo que el rival dejó colgado, también un peón, es lo obvio: Mejor.
       const free = !!move.captured && seeGain(before, move.to) >= 1
-      if (inCheckOk && !recapture && !free && move.promotion !== 'q') cls = 'great'
+      if (inCheckOk && !recapture && !free && move.promotion !== 'q') {
+        cls = 'great'
+        rule = 'only'
+        value = gap
+      }
     }
 
     // Complicado (§7.4): Buena o Imprecisión que plantea una amenaza y deja al rival una sola respuesta buena. Con la
@@ -1020,7 +1189,11 @@ export function buildReview(input: ReviewInput, depth = 0, now = Date.now()): Ga
           const alt = new Chess(fenBefore)
           const bm = playUci(alt, bestUci)
           const bestThreats = bm ? threatsOf(new Chess(fenBefore), bm, alt) : new Set<Threat>()
-          if (![...threats].some((x) => bestThreats.has(x))) cls = 'tricky'
+          if (![...threats].some((x) => bestThreats.has(x))) {
+            cls = 'tricky'
+            rule = 'problem'
+            value = oppGap
+          }
         }
       }
     }
@@ -1035,6 +1208,13 @@ export function buildReview(input: ReviewInput, depth = 0, now = Date.now()): Ga
       color,
       fenBefore,
       cls,
+      reason: {
+        rule,
+        loss: round3(loss),
+        edge: nearestEdge(loss),
+        ...(value !== undefined ? { value: round3(value) } : {}),
+        ...(rule === 'only' && second ? { second: { ...second, pv: second.pv.slice(0, 7) } } : {}),
+      },
       wpBefore,
       wpAfter,
       wpWhite,

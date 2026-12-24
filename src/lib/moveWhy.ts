@@ -1,6 +1,7 @@
 import { Chess, type Move, type PieceSymbol, type Square } from 'chess.js'
 import { playUci } from './chess.ts'
 import { attackTargets, enPrise, hasMateIn1, material, nullMove, numberedLine, PIECE_NAME, seeGain, THE_PIECE, VALUE } from './review.ts'
+import { discovered, passedPawns, pinsOn, rankFor } from './posCause.ts'
 import { t } from '../i18n/index.ts'
 
 /**
@@ -98,8 +99,8 @@ export function piecesText(list: PieceSymbol[]): string {
   return parts.length === 2 ? t('{a} y {b}', { a: parts[0], b: parts[1] }) : (parts[0] ?? t('material'))
 }
 
-/** Cuántas medias jugadas de la respuesta hacen falta para ver el resultado (como mucho 5, para que se lea). */
-const shown = (settled: number) => Math.max(1, Math.min(5, settled))
+/** Cuántas medias jugadas de la respuesta hacen falta para ver el resultado (como mucho 6, lo que guarda la revisión). */
+const shown = (settled: number) => Math.max(1, Math.min(6, settled))
 
 export type LossKind = 'free' | 'badTrade' | 'undefended' | 'opened' | 'ignored' | 'fork' | 'attacked' | 'promotion' | 'line'
 
@@ -193,6 +194,7 @@ export function evenTrade(fen: string, uci: string, replyPv: string[]): { gave: 
 }
 
 export type IdeaKind = 'mate' | 'retake' | 'win' | 'promote' | 'save' | 'defend' | 'threatMate' | 'fork' | 'attack' | 'castle' | 'passed' | 'trade' | 'develop' | 'file'
+  | 'discover' | 'pin' | 'checks' | 'simplify' | 'break' | 'luft' | 'center' | 'king' | 'seventh' | 'prevent' | 'pawn' | 'taker' | 'take'
 
 export interface Idea {
   kind: IdeaKind
@@ -202,15 +204,10 @@ export interface Idea {
   plies: number
 }
 
-/** ¿Es la pieza de `sq` un peón pasado de `color`? */
-function isPassed(chess: Chess, sq: Square, color: Color): boolean {
-  const file = sq.charCodeAt(0)
-  const rank = Number(sq[1])
-  return !chess
-    .board()
-    .flat()
-    .some((p) => p && p.type === 'p' && p.color !== color && Math.abs(p.square.charCodeAt(0) - file) <= 1 && (color === 'w' ? Number(p.square[1]) > rank : Number(p.square[1]) < rank))
-}
+const distance = (a: string, b: string) => Math.max(Math.abs(a.charCodeAt(0) - b.charCodeAt(0)), Math.abs(Number(a[1]) - Number(b[1])))
+/** Casillas hasta el centro (0 = d4, d5, e4 o e5). */
+const toCenter = (sq: string) => Math.min(...['d4', 'd5', 'e4', 'e5'].map((c) => distance(sq, c)))
+const heavy = (chess: Chess) => chess.board().flat().reduce((n, p) => n + (p && p.type !== 'p' ? VALUE[p.type] : 0), 0)
 
 /**
  * Para qué sirve la primera jugada de `pv`, comprobado sobre el tablero; null si no hay una idea concreta.
@@ -223,14 +220,21 @@ export function moveIdea(fen: string, pv: string[], lastTake?: Square): Idea | n
   const m = pv[0] ? playUci(after, pv[0]) : null
   if (!m) return null
   const end = new Chess(fen)
-  if (pv.every((u) => playUci(end, u)) && end.isCheckmate() && end.turn() !== me) {
+  let checks = 0
+  const legal = pv.every((u, i) => {
+    const ok = playUci(end, u)
+    if (ok && i % 2 === 0 && end.isCheck()) checks++
+    return ok
+  })
+  if (legal && end.isCheckmate() && end.turn() !== me) {
     const n = Math.ceil(pv.length / 2)
     return { kind: 'mate', text: n > 1 ? t('da mate en {n}', { n }) : t('da mate'), plies: Math.min(5, pv.length) }
   }
   if (m.captured && m.to === lastTake) return { kind: 'retake', text: t('recupera {piece}', { piece: THE_PIECE[m.captured] }), plies: 1 }
   const b = lineBalance(fen, pv)
   if (b && b.net >= 1) {
-    const plies = Math.min(5, b.settled + 1)
+    // Hasta donde se ve lo que se gana, aunque la línea sea larga.
+    const plies = b.settled + 1
     if (b.promoted === me) return { kind: 'promote', text: t('acaba coronando'), plies }
     if (b.got.length && !b.lost.length) return { kind: 'win', text: t('gana {piece}', { piece: piecesText(b.got) }), plies }
     if (b.got.length) return { kind: 'win', text: t('da {lost} y gana {got}', { lost: piecesText(b.lost), got: piecesText(b.got) }), plies }
@@ -253,21 +257,84 @@ export function moveIdea(fen: string, pv: string[], lastTake?: Square): Idea | n
   if (moverSafe) {
     const targets = attackTargets(after, m.to)
     if (targets.length >= 2) return { kind: 'fork', text: t('ataca a la vez {a} y {b}', { a: THE_PIECE[targets[0].type], b: THE_PIECE[targets[1].type] }), plies: 1 }
+    const open = discovered(before, m, after)
+    if (open) return { kind: 'discover', text: t('abre el ataque contra {piece} de {sq}', { piece: THE_PIECE[open.type], sq: open.square }), plies: 1 }
     const hit = pass
       ?.moves({ verbose: true })
       .filter((c) => c.from === m.to && c.captured && VALUE[c.captured] >= 3 && seeGain(pass, c.to) >= 2)
       .sort((x, y) => VALUE[y.captured!] - VALUE[x.captured!])[0]
     if (hit) return { kind: 'attack', text: t('ataca {piece} de {sq}', { piece: THE_PIECE[hit.captured!], sq: hit.to }), plies: 1 }
   }
+  const them = other(me)
+  // Tres jaques seguidos o casi: el ataque es al rey.
+  if (after.isCheck() && checks >= 3) return { kind: 'checks', text: t('ataca al rey con varios jaques'), plies: 5 }
+  const pin = moverSafe ? pinsOn(after, them).find((p) => p.by.square === m.to && !pinsOn(before, them).some((x) => x.pinned.square === p.pinned.square)) : undefined
+  if (pin) return { kind: 'pin', text: t('clava {piece} de {sq}', { piece: THE_PIECE[pin.pinned.type], sq: pin.pinned.square }), plies: 1 }
   if (m.isKingsideCastle() || m.isQueensideCastle()) return { kind: 'castle', text: t('enroca y resguarda el rey'), plies: 1 }
-  if (m.piece === 'p' && isPassed(after, m.to, me) && (me === 'w' ? Number(m.to[1]) >= 5 : Number(m.to[1]) <= 4))
+  if (m.piece === 'p' && !m.captured && rankFor(m.to, me) >= 5 && passedPawns(after, me).includes(m.to))
     return { kind: 'passed', text: t('avanza el peón pasado'), plies: 1 }
   const trade = evenTrade(fen, pv[0], pv.slice(1))
+  if (trade?.gave === 'q' && material(before, me) - material(before, them) >= 2) return { kind: 'simplify', text: t('cambia las damas con ventaja de material'), plies: 2 }
   if (trade) return { kind: 'trade', text: t('cambia {a} por {b}', { a: PIECE_NAME[trade.gave], b: PIECE_NAME[trade.took] }), plies: 2 }
+  if (moverSafe && pass && !m.captured) {
+    // Un peón que ahora se puede ganar y antes no.
+    const idle = before.isCheck() ? null : before
+    const prey = pass.moves({ verbose: true }).find((c) => c.from === m.to && c.captured === 'p' && !c.isEnPassant() && seeGain(pass, c.to) >= 1 && idle && seeGain(idle, c.to) === 0)
+    if (prey) return { kind: 'pawn', text: t('ataca {piece} de {sq}', { piece: THE_PIECE.p, sq: prey.to }), plies: 1 }
+  }
   const home = me === 'w' ? '1' : '8'
   if ((m.piece === 'n' || m.piece === 'b') && !m.captured && m.from[1] === home && m.to[1] !== home && Number(fen.split(' ')[5]) <= 12)
     return { kind: 'develop', text: t('desarrolla {piece}', { piece: THE_PIECE[m.piece] }), plies: 1 }
   if (m.piece === 'r' && !m.captured && m.from[0] !== m.to[0] && !after.board().flat().some((p) => p && p.type === 'p' && p.square[0] === m.to[0]))
     return { kind: 'file', text: t('lleva la torre a una columna abierta'), plies: 1 }
+  if (!moverSafe) return null
+  if (m.piece === 'r' && rankFor(m.to, me) === 7 && rankFor(m.from, me) !== 7) return { kind: 'seventh', text: t('mete la torre en la séptima fila'), plies: 1 }
+  if (m.piece === 'p' && !m.captured) {
+    // Un peón que ataca a otro peón (o a una pieza): la ruptura.
+    const target = after.board().flat().find((p) => p && p.color === them && p.type !== 'k' && after.attackers(p.square, me).includes(m.to))
+    if (target) return { kind: 'break', text: t('ataca {piece} de {sq} con un peón', { piece: THE_PIECE[target.type], sq: target.square }), plies: 1 }
+    const king = before.board().flat().find((p) => p && p.type === 'k' && p.color === me)!.square
+    const stuck = nullMove(after.fen())
+    if (stuck && !before.isCheck() && rankFor(king, me) === 1 && distance(king, m.from) === 1 && !before.moves({ square: king }).length && stuck.moves({ square: king }).length)
+      return { kind: 'luft', text: t('da una salida al rey'), plies: 1 }
+  }
+  if (m.piece === 'n' && toCenter(m.to) === 0 && toCenter(m.from) > 0) return { kind: 'center', text: t('lleva el caballo al centro'), plies: 1 }
+  if (m.piece === 'k' && !before.isCheck() && heavy(before) <= 20) {
+    const pawn = passedPawns(before, them).find((sq) => distance(m.to, sq) < distance(m.from, sq))
+    if (pawn) return { kind: 'king', text: t('acerca el rey al peón pasado de {sq}', { sq: pawn }), plies: 1 }
+    if (toCenter(m.to) < toCenter(m.from)) return { kind: 'king', text: t('acerca el rey al centro'), plies: 1 }
+  }
   return null
+}
+
+/**
+ * Lo que la mejor jugada evita y la hecha permite: la respuesta que el motor da a la hecha (`reply`) ya no se puede jugar
+ * bien tras la mejor, o un peón que se quedaba en prise queda protegido. También, si la diferencia es qué se come o con qué. Null si no se puede comprobar.
+ */
+export function preventIdea(fen: string, best: string, uci: string, reply?: string): Idea | null {
+  const before = new Chess(fen)
+  const me = before.turn()
+  const good = new Chess(fen)
+  const bad = new Chess(fen)
+  const m = playUci(good, best)
+  const played = playUci(bad, uci)
+  if (!m || !played) return null
+  // Las dos comen en la misma casilla, pero con otra pieza.
+  if (m.captured && played.captured && m.to === played.to && m.piece !== played.piece) return { kind: 'taker', text: t('come con {piece}', { piece: THE_PIECE[m.piece] }), plies: 1 }
+  // Había algo que comer ya, y la jugada hecha no come nada.
+  const take: Idea | null = m.captured && !m.isEnPassant() && !played.captured && seeGain(before, m.to) >= 1 && seeGain(good, m.to) < VALUE[m.captured] ? { kind: 'take', text: t('come ya {piece} de {sq}', { piece: THE_PIECE[m.captured], sq: m.to }), plies: 1 } : null
+  if (take || good.isCheck() || before.isCheck()) return take
+  if (reply) {
+    const afterBad = new Chess(bad.fen())
+    const r = playUci(afterBad, reply)
+    const again = r && new Chess(good.fen())
+    const same = again && playUci(again, reply)
+    // Se compara el riesgo de la pieza que llega a esa casilla: solo cuenta si antes iba bien y ahora se pierde.
+    if (r && same && same.piece === r.piece && same.captured === r.captured && !afterBad.isCheck() && seeGain(afterBad, r.to) === 0) {
+      const gain = seeGain(again, r.to) - (r.captured ? VALUE[r.captured] : 0)
+      if (gain >= 1 && again.attackers(r.to, me).includes(m.to)) return { kind: 'prevent', text: t('evita {move}', { move: numberedLine(bad.fen(), [reply], 1) }), plies: 1 }
+    }
+  }
+  const pawn = enPrise(before, me).find((p) => p.type === 'p' && p.sq !== m.from && good.get(p.sq)?.type === 'p' && !enPrise(good, me).some((x) => x.sq === p.sq) && enPrise(bad, me).some((x) => x.sq === p.sq))
+  return pawn ? { kind: 'defend', text: t('protege {piece} de {sq}', { piece: THE_PIECE.p, sq: pawn.sq }), plies: 1 } : null
 }

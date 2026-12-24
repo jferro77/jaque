@@ -266,22 +266,32 @@ no cambian. En el ajuste, 1.560 → 1.581, 1.544 → 1.567 y 1.450 → 1.473.
 **Sin resolver, por falta de datos:** 26…Thd8, 11…c6 y 2.a3 quedan en `PENDING` como «datos». El libro de Lichess incluye jugadas malas con
 nombre, y por la pérdida no se distinguen de los gambitos buenos.
 
-### Fase 7 — Por qué esta clase y no otra
-- [ ] El clasificador devuelve también el **motivo**: regla aplicada, pérdida, frontera más cercana y dato decisivo.
-- [ ] Una frase por clase con datos reales de la posición. Ejemplos de tono:
-  - Buena: «Desarrollas, pero con Cd5 ganabas un peón».
-  - Gran jugada: «Solo esta aguantaba: con cualquier otra perdías la torre».
-  - Oportunidad perdida: «Dejó el alfil sin defensa y no lo comiste».
-- [ ] Oportunidad perdida: hoy siempre dice «El rival acababa de fallar», también cuando sale por ir ya ganando o por perder
-      un mate sin regalo previo.
-- [ ] Partir de `moveWhy.ts` (Fase 0) y bajar los fallos que aún no tienen causa ni idea (`npm run check:why`).
-- [ ] Causas de estrategia comprobables: perder el enroque, debilitar el rey, peones doblados o aislados, pieza sin salida.
-- [ ] Añadir clavada, pieza atrapada, ataque a la
-      descubierta, rey expuesto y peón pasado.
-- [ ] Toda frase se comprueba con chess.js y la línea del motor. Si no hay motivo claro, frase neutra, nunca inventada.
-- [ ] Textos con `t()` y su traducción al inglés.
+### Fase 7 — Por qué esta clase y no otra ✅ (2026-12-24)
+- [x] El clasificador devuelve el **motivo** (`MoveReview.reason`): regla aplicada, pérdida, frontera más cercana (`nearestEdge`) y dato
+      decisivo (lo que regaló el rival, el hueco con la segunda o la segunda mejor jugada).
+- [x] Frases con datos de la posición en todas las clases salvo Teoría y Forzada: qué hace la jugada, qué pasaba con la segunda mejor
+      (Gran jugada), qué se entrega (Brillante) y la única respuesta (Complicado).
+- [x] Oportunidad perdida: «El rival acababa de fallar con 15… b6» solo si hubo regalo. Si ya ibas ganando o tenías mate, dice eso.
+- [x] Causas de posición comprobables (`src/lib/posCause.ts`): enroque, rey con menos peones, peones doblados o aislados, pieza sin
+      casillas, clavada, tiempo perdido, torre en la segunda fila, peón pasado, damas y pareja de alfiles. Cada una tiene que
+      verse en la línea jugada y **no** en la de la mejor; peones, damas y alfiles no explican una pérdida de más de 0,15.
+- [x] Ideas nuevas de la mejor: evitar la respuesta del rival, comer ya o con otra pieza, atacar o proteger un peón, clavar,
+      ataque a la descubierta, ruptura de peón, jaques seguidos, rey activo.
+- [x] Si no hay causa comprobable: «No veo una causa clara», con la línea que sigue y la mejor.
+- [x] Textos con `t()` y su traducción al inglés.
 
-**Hecho cuando:** en 50 jugadas revisadas a mano no hay ninguna explicación falsa.
+| 747 fallos del banco | Antes | Ahora |
+|---|---|---|
+| Sin causa ni idea de la mejor | 266 (36 %) | **149 (20 %)** |
+| Sin causa en la propia jugada (aunque diga para qué servía la mejor) | 509 (68 %) | 441 (59 %) |
+| Dicen que pierdes material sin perderlo | 0 | 0 |
+
+**Revisión a mano:** dos muestras de 69 explicaciones de todos los tipos (alguna se repite) contra la posición y la línea del motor.
+Falsas: **0**. En la primera, 5 confusas, ya corregidas: 4 cortaban la línea antes de verse lo que se ganaba y 1 decía «Solo servía esta»
+cuando la segunda dejaba igualdad. Antes, al elegir las reglas, se quitaron varias engañosas (rey «expuesto» que se había movido solo).
+
+**Límites.** El 20 % que queda son sobre todo jugadas de plan o diferencias pequeñas del motor. Una causa de posición es un hecho
+cierto que la mejor evitaba, pero puede no ser la única razón. Las clases no cambian en ningún perfil.
 
 ### Fase 8 — Pantalla de revisión
 - [ ] «¿Por qué?» en la ficha: barra visual con la pérdida y las fronteras entre clases, sin párrafos.
@@ -316,9 +326,9 @@ es más fácil que el banco completo (67,2 % frente a 62,4 % en las mismas condi
 | Clase exacta o vecina | 92,0 % | 93,2 % | 90,5 % | 95 % o más |
 | Discrepancias graves | 2,0 % (23) | 1,9 % (22) | 2,0 % (23) | menos de 1,5 % |
 | Precisión de partida | ±7,7 | ±7,5 | ±6,7 | menos de ±6 |
-| Explicaciones falsas en la revisión a mano | sin medir | sin medir | sin medir | 0 de 50 |
+| Explicaciones falsas en la revisión a mano (evaluaciones del banco, prof. 16) | 0 de 138 | sin medir | sin medir | 0 de 50 |
 
-Medidas tras la Fase 6. La gama baja no debe empeorar. Con 1.144 jugadas, el porcentaje exacto tiene un margen de unos ±3 puntos: las diferencias
+Medidas tras la Fase 6 (la 7 no cambia ninguna clase). La gama baja no debe empeorar. Con 1.144 jugadas, el porcentaje exacto tiene un margen de unos ±3 puntos: las diferencias
 pequeñas entre perfiles no significan nada, pero un cambio de reglas se compara sobre las mismas jugadas y sí se nota.
 
 **Límites del examen.** Tres de cada cuatro jugadas son de jugadores de 1400–1799; hay 1 Brillante y 1 Complicado. Los umbrales

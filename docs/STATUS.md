@@ -2536,8 +2536,8 @@ El usuario quiere que la revisión salga «igualita que Chess.com». Con la cach
 - Pruebas: `lib/tournament.test.ts` y `e2e/tournament.spec.ts`. **Sin publicar** en la web ni instalar en el móvil.
 
 ## Análisis de partidas — plan 2 (2026-12-24)
-- Plan nuevo de 10 fases en `docs/plan-analisis-2.md` (de la 0 a la 6, hechas, abajo). **Siguiente: Fase 7**,
-  por qué esta clase y no otra.
+- Plan nuevo de 10 fases en `docs/plan-analisis-2.md` (de la 0 a la 7, hechas, abajo). **Siguiente: Fase 8**,
+  pantalla de revisión.
 - Medido hoy a prof. 16: 62,4 % exacto, 90 % con la clase vecina y 135 discrepancias graves; 58 de los 75 fallos que
   Jaque no ve están en posiciones ya decididas.
 
@@ -2627,4 +2627,14 @@ El usuario quiere que la revisión salga «igualita que Chess.com». Con la cach
   (32 casos, 1 pendiente). `review.gold.test.ts`: 6 ejemplos pendientes, todos «datos».
 - Descartado: hueco menor tras un fallo del rival y juzgar las jugadas de libro malas. Cifras en el plan. **Sin publicar** en la web ni
   instalar en el móvil.
-- **Siguiente: Fase 7** (por qué esta clase y no otra).
+
+### Fase 7 — Por qué esta clase y no otra ✅ (2026-12-24)
+- `src/lib/posCause.ts` (con tests): causas de un fallo que no pierde material (enroque, clavada, tiempo, peones, rey, torre en segunda…),
+  solo si se ven en la línea jugada y no en la de la mejor. Más ideas en `moveIdea` y `preventIdea` (`lib/moveWhy.ts`).
+- `MoveReview.reason` guarda la regla que decidió la clase, la frontera más cercana y el dato decisivo; `explain` lo usa y la Fase 8 puede
+  enseñarlo. `REVIEW_VERSION` 9 → 10: las partidas con evaluaciones guardadas se ponen al día solas; en las demás, `explain` se apaña sin él.
+- Fallos sin causa ni idea: 266 → **149 de 747** (36 % → 20 %); entonces dice «No veo una causa clara» y enseña las líneas. Que digan perder
+  material sin perderlo: 0. Revisadas a mano 138 explicaciones: 0 falsas y 5 confusas, corregidas.
+- «El rival acababa de fallar» solo sale si de verdad falló, y dice con qué jugada.
+- Las clases no cambian en ningún perfil del banco. **Sin publicar** en la web ni instalar en el móvil.
+- **Siguiente: Fase 8** (pantalla de revisión).

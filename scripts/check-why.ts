@@ -12,6 +12,7 @@ import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { promisify } from 'node:util'
 import { analyzeGame, type SearchOptions } from '../src/lib/analyzeGame.ts'
 import { lineBalance, materialCost } from '../src/lib/moveWhy.ts'
+import { positionalCause } from '../src/lib/posCause.ts'
 import { bookPositions, ERROR_CLASSES, explain, type MoveReview, type PositionEval } from '../src/lib/review.ts'
 import type { ImportedGame } from '../src/lib/types.ts'
 
@@ -61,21 +62,25 @@ const games: MoveReview[][] = existsSync(FILE) && !process.argv.includes('--fres
 const count: Record<string, number> = {}
 const rows: { kind: string; text: string }[] = []
 let vague = 0
+let noCause = 0
 let falseLoss = 0
 for (const moves of games)
   moves.forEach((m, i) => {
     if (!ERROR_CLASSES.includes(m.cls)) return
     const mated = (m.evalAfter.mate ?? 0) * (m.color === 'w' ? 1 : -1) < 0
     const cost = mated ? null : materialCost(m.fenBefore, m.uci, m.replyPv, m.bestPv)
+    const pos = mated || cost ? null : positionalCause(m.fenBefore, m.uci, m.replyPv, m.bestPv, true, m.wpBefore - m.wpAfter)
     const text = explain(m, undefined, true, moves[i - 1])
-    const kind = mated ? 'mate' : cost ? cost.kind : text.includes('El problema es') ? 'amenaza' : text.includes('no pierde material.') ? 'cambio' : 'situación'
+    const kind = mated ? 'mate' : cost ? cost.kind : text.includes('El problema es') ? 'amenaza' : pos ? pos.kind : text.includes('no pierde material.') ? 'cambio' : 'situación'
     count[kind] = (count[kind] ?? 0) + 1
     const net = lineBalance(m.fenBefore, [m.uci, ...m.replyPv])?.net
-    if (/Pierdes|gratis|solo recibes|sin defensa|Había que salvar/.test(text) && (net ?? 0) >= 0) falseLoss++
+    if (/Pierdes (?!un tiempo|la pareja)|gratis|solo recibes|sin defensa|Había que salvar/.test(text) && (net ?? 0) >= 0) falseLoss++
+    if (kind === 'situación' || kind === 'cambio') noCause++
     if (kind === 'situación' && !/Mejor era [^:]*: |Tenías mate/.test(text)) vague++
     rows.push({ kind, text: `[${kind}] ${m.cls} · ${m.fenBefore} · ${m.san}\n    ${text}` })
   })
 console.log(`${rows.length} fallos:`, count)
+console.log(`Sin causa en la jugada hecha: ${noCause} (${Math.round((100 * noCause) / rows.length)} %)`)
 console.log(`Sin causa ni idea: ${vague} (${Math.round((100 * vague) / rows.length)} %) · dicen que pierdes material sin perderlo: ${falseLoss}\n`)
 const only = arg('kind', '')
 rows

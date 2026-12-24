@@ -1,12 +1,12 @@
 import Coach from '../../ui/Coach'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { memo, useEffect, useMemo, useRef, useState } from 'react'
 import { Chess } from 'chess.js'
 import Board from '../board/Board'
 import { db, type ImportedGame } from '../../lib/db'
 import { localSan } from '../../lib/openings'
 import { openingName } from '../../lib/openingNames'
 import { themeName, THEME_NAMES } from '../../lib/puzzles'
-import { acceptableAlternative, CLASS_INFO, CLASS_ORDER, ERROR_CLASSES, evalFor, explain, numberedLine, promoteExact, THE_PIECE, type GameReview, type Score } from '../../lib/review'
+import { acceptableAlternative, CLASS_INFO, CLASS_ORDER, ERROR_CLASSES, evalFor, explain, numberedLine, promoteExact, THE_PIECE, type GameReview, type MoveReview, type Score } from '../../lib/review'
 import { playUci } from '../../lib/chess'
 import { getEngine } from '../engine/engine'
 import { BoardCelebration, CoachBubble } from './ReviewCoach'
@@ -71,6 +71,11 @@ function startScore(review: GameReview): Score | null {
 const pad = (n: number) => String(Math.floor(n)).padStart(2, '0')
 const fmtClock = (s: number) =>
   s >= 3600 ? `${Math.floor(s / 3600)}:${pad((s % 3600) / 60)}:${pad(s % 60)}` : `${Math.floor(s / 60)}:${pad(s % 60)}`
+
+/** La explicación de la jugada. Aparte y con `memo`: calcularla lleva unos milisegundos y la ficha se redibuja a menudo. */
+const MoveWhy = memo(function MoveWhy({ m, opening, mine, prev }: { m: MoveReview; opening?: string; mine: boolean; prev?: MoveReview }) {
+  return <>{explain(m, opening, mine, prev)}</>
+})
 
 /** Revisión de una partida: clasificación de jugadas, precisión, gráfico, momentos clave y explicaciones. */
 export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId: string; initialPly?: number } & ReviewNav) {
@@ -506,7 +511,7 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
                   </div>
                   <div className="mt-2.5">
                     <CoachBubble mood={coachMood(m.cls, mine)} shout={coachShout(m.cls, mine)} color={CLASS_INFO[m.cls].ink}>
-                      {explain(m, game.opening, mine, review?.moves[ply - 1])}
+                      <MoveWhy m={m} opening={game.opening} mine={mine} prev={review?.moves[ply - 1]} />
                     </CoachBubble>
                   </div>
                   <p className="mt-1.5 text-xs text-gray-400">

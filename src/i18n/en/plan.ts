@@ -204,8 +204,6 @@ export default {
   "Jugada con trampa: el rival te pone un problema y solo tienes una respuesta buena.": "A tricky move: your opponent sets you a problem with only one good answer.",
   "Casi perfecta.": "Nearly perfect.",
   "Razonable.": "Reasonable.",
-  "El rival acababa de fallar y no lo aprovechas.": "Your opponent had just slipped and you don't take advantage.",
-  "Acababas de fallar y el rival no lo aprovecha.": "You had just slipped and your opponent doesn't take advantage.",
   "El rival tiene mate en {n}": "Your opponent has mate in {n}",
   "Tú tienes mate en {n}": "You have mate in {n}",
   "El rival tiene mate": "Your opponent has mate",

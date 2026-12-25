@@ -6,7 +6,7 @@ import { db, type ImportedGame } from '../../lib/db'
 import { localSan } from '../../lib/openings'
 import { openingName } from '../../lib/openingNames'
 import { themeName, THEME_NAMES } from '../../lib/puzzles'
-import { acceptableAlternative, CLASS_INFO, CLASS_ORDER, ERROR_CLASSES, evalFor, explain, numberedLine, promoteExact, REVIEW_VERSION, THE_PIECE, type GameReview, type MoveReview, type Score } from '../../lib/review'
+import { acceptableAlternative, CLASS_INFO, CLASS_ORDER, ERROR_CLASSES, evalFor, explainParts, numberedLine, promoteExact, REVIEW_VERSION, THE_PIECE, type GameReview, type MoveReview, type Score } from '../../lib/review'
 import { playUci } from '../../lib/chess'
 import { getEngine } from '../engine/engine'
 import { BoardCelebration, CoachBubble } from './ReviewCoach'
@@ -78,9 +78,39 @@ const pad = (n: number) => String(Math.floor(n)).padStart(2, '0')
 const fmtClock = (s: number) =>
   s >= 3600 ? `${Math.floor(s / 3600)}:${pad((s % 3600) / 60)}:${pad(s % 60)}` : `${Math.floor(s / 60)}:${pad(s % 60)}`
 
-/** La explicación de la jugada. Aparte y con `memo`: calcularla lleva unos milisegundos y la ficha se redibuja a menudo. */
+/**
+ * La explicación de la jugada: qué consigue (o qué pasa por jugarla), una línea con el plan o la mejor, y el resto, plegado.
+ * Aparte y con `memo`: calcularla lleva unos milisegundos y la ficha se redibuja a menudo.
+ */
 const MoveWhy = memo(function MoveWhy({ m, opening, mine, prev }: { m: MoveReview; opening?: string; mine: boolean; prev?: MoveReview }) {
-  return <>{explain(m, opening, mine, prev)}</>
+  const { main, plan, better, next } = explainParts(m, opening, mine, prev)
+  const bad = ERROR_CLASSES.includes(m.cls)
+  const first = bad ? better : plan
+  const after = new Chess(m.fenBefore)
+  playUci(after, m.uci)
+  const line = numberedLine(after.fen(), m.replyPv, 6)
+  const rest = [bad ? next : better, line && t('El motor seguiría: {line}.', { line })].filter(Boolean)
+  return (
+    <>
+      <p>{main || first}</p>
+      {main && first && (
+        <p className="mt-1.5 flex items-start gap-1.5 border-t border-gray-700 pt-1.5" data-testid="why-next">
+          <Icon name={bad ? 'star' : 'target'} size={16} className={`mt-0.5 shrink-0 ${bad ? 'text-ok' : 'text-calc'}`} />
+          <span className="min-w-0">{first}</span>
+        </p>
+      )}
+      {rest.length > 0 && (
+        <details className="mt-0.5" data-testid="why-more">
+          <summary className="flex min-h-10 w-fit cursor-pointer items-center text-xs font-bold text-gray-300 underline underline-offset-2">{t('Más detalles')}</summary>
+          {rest.map((x) => (
+            <p key={x} className="mb-1.5 text-gray-300">
+              {x}
+            </p>
+          ))}
+        </details>
+      )}
+    </>
+  )
 })
 
 /** Revisión de una partida: clasificación de jugadas, precisión, gráfico, momentos clave y explicaciones. */
@@ -531,7 +561,7 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
                   </div>
                   <div className="mt-2.5">
                     <CoachBubble mood={coachMood(m.cls, mine)} shout={coachShout(m.cls, mine)} color={CLASS_INFO[m.cls].ink}>
-                      <MoveWhy m={m} opening={game.opening} mine={mine} prev={review?.moves[ply - 1]} />
+                      <MoveWhy key={ply} m={m} opening={game.opening} mine={mine} prev={review?.moves[ply - 1]} />
                     </CoachBubble>
                   </div>
                   <div className="mt-3 flex flex-wrap items-center justify-between gap-x-2">

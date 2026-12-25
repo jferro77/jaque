@@ -40,6 +40,11 @@ test('analiza una partida con varios motores y la clasifica', async ({ page }) =
   // Fase 8: momentos clave, «¿Por qué?» y flechas con su leyenda.
   await page.getByRole('region', { name: 'Momentos clave' }).getByRole('button').first().click()
   await expect(page.locator('.g-why')).toBeVisible()
+  // El detalle de la explicación va plegado.
+  const more = page.getByTestId('why-more')
+  await expect(more.getByText(/El motor seguiría/)).toBeHidden()
+  await more.getByText('Más detalles').click()
+  await expect(more.getByText(/El motor seguiría/)).toBeVisible()
   // Guía: las 12 clases, cada una con su tablero a tamaño completo y la clase que da la app.
   await page.getByRole('button', { name: 'Las 12 clases' }).click()
   const guide = page.getByRole('dialog', { name: 'Las 12 clases' })

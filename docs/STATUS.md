@@ -2707,3 +2707,26 @@ Pendiente: revisar a mano 10 partidas del usuario. Instalado en el móvil (ver a
 - Error grave: probadas 14 variantes (límite 0,20–0,30, quedar por encima de la igualdad, material, regalo del rival) y ninguna mejora en
   los tres perfiles: no se toca. En el móvil, de los 75 de Chess.com, 44 salen Error grave y 26 Error u Oportunidad perdida; 3 son de
   teoría y 2 Imprecisión. Ninguno de nuestros graves es una jugada buena para Chess.com.
+
+### El fondo de cada jugada (2026-12-25)
+- `explainParts` (`lib/review.ts`) da la explicación por partes: `main` (qué consigue, o qué pasa por jugarla), `plan`, `better` y `next` (con
+  qué sigue el rival). `explain` junta las tres primeras. En la ficha se ven dos frases; el resto va plegado en «Más detalles».
+- `lib/moveFacts.ts` (con tests): rasgos de las jugadas tranquilas comparando el tablero de antes y el de después (enroque libre, casilla fuerte,
+  peón pasado, columnas, piezas activadas, dobles ataques evitados…) y `planAfter`, el plan sacado de la línea del motor. Un paso sale como «Plan»
+  solo si también valdría si el rival pasara; si depende de su respuesta, dice «Si 12… Ae7, sigue…».
+- Fallos: nuevas causas (atraso en el desarrollo, clavada o amenaza de mate antes de perder la pieza, doble ataque tras una jugada intermedia). Sin
+  causa, cuenta qué hace el rival, sin decir que sea la causa, y nunca si también lo haría contra la mejor jugada.
+
+| Banco (3.618 jugadas sin las forzadas) | Antes | Ahora |
+|---|---|---|
+| Buenas y de teoría que dicen algo de la propia jugada | 1.106 de 2.871 (39 %) | **2.702 (94 %)** |
+| Buenas y de teoría con el plan que sigue | 0 | 1.335 (46 %) |
+| Fallos sin nada concreto de lo que pasa por jugarlos | 436 de 747 (58 %) | **316 (42 %)** |
+| Fallos sin eso ni para qué servía la mejor | 156 (21 %) | **80 (11 %)** |
+| Dicen que pierdes material sin perderlo | 0 | 0 |
+
+- Medido con `npm run check:why` (antes y después con el mismo medidor, que ahora cuenta también las buenas; `--group=good|bad`, `--grep=`).
+- Descartado como causa de un fallo, porque en el banco sale igual en jugadas buenas que en malas: piezas del rival con más casillas o las tuyas
+  con menos, caballo rival en casilla fuerte, torre rival en columna abierta, piezas contra el rey y peón pasado que avanza.
+- `hasMateIn1` mira la notación («#») en vez de probar cada jugada: explicar una jugada cuesta unos 13 ms en el ordenador; sin medir en el móvil.
+- Las clases y los datos guardados no cambian: `REVIEW_VERSION` sigue en 12 y vale para partidas ya analizadas. **Sin publicar** ni instalar.

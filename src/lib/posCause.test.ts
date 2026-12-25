@@ -68,7 +68,7 @@ describe('ideas nuevas', () => {
   })
 
   it('un peón que come no «avanza»', () => {
-    expect(moveIdea('rnbqkbnr/ppp2ppp/3p4/8/2B1P3/2p2N2/PP3PPP/RNBQK2R b KQkq - 1 5', ['c3b2'])?.kind).not.toBe('passed')
+    expect(moveIdea('rnbqkbnr/ppp2ppp/3p4/8/2B1P3/2p2N2/PP3PPP/RNBQK2R b KQkq - 1 5', ['c3b2'])?.text).not.toMatch(/avanza/)
   })
 })
 

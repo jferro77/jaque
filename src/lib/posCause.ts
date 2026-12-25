@@ -13,11 +13,11 @@ const other = (c: Color): Color => (c === 'w' ? 'b' : 'w')
 const FILES = 'abcdefgh'
 type Placed = { square: Square; type: PieceSymbol; color: Color }
 
-const pieces = (chess: Chess): Placed[] => chess.board().flatMap((r) => r.filter((p) => p !== null))
-const fileOf = (sq: Square) => FILES.indexOf(sq[0])
+export const pieces = (chess: Chess): Placed[] => chess.board().flatMap((r) => r.filter((p) => p !== null))
+export const fileOf = (sq: Square) => FILES.indexOf(sq[0])
 /** Fila contada desde el bando `c` (1 = la suya de atrás). */
 export const rankFor = (sq: Square, c: Color) => (c === 'w' ? Number(sq[1]) : 9 - Number(sq[1]))
-const pawnsOf = (chess: Chess, c: Color) => pieces(chess).filter((p) => p.type === 'p' && p.color === c)
+export const pawnsOf = (chess: Chess, c: Color) => pieces(chess).filter((p) => p.type === 'p' && p.color === c)
 const hasQueen = (chess: Chess, c: Color) => pieces(chess).some((p) => p.type === 'q' && p.color === c)
 const canCastle = (chess: Chess, c: Color) => Object.values(chess.getCastlingRights(c)).some(Boolean)
 
@@ -30,7 +30,7 @@ export function passedPawns(chess: Chess, c: Color): Square[] {
 }
 
 /** Columnas con peones doblados y con un peón aislado. */
-function pawnFlaws(chess: Chess, c: Color): { doubled: string[]; isolated: string[] } {
+export function pawnFlaws(chess: Chess, c: Color): { doubled: string[]; isolated: string[] } {
   const n = Array.from({ length: 8 }, () => 0)
   for (const p of pawnsOf(chess, c)) n[fileOf(p.square)]++
   return {
@@ -93,7 +93,7 @@ export function stuckPieces(chess: Chess, c: Color): Placed[] {
 }
 
 /** Peones propios delante del rey (su columna y las de al lado, a una o dos filas). */
-function shield(chess: Chess, c: Color): number {
+export function shield(chess: Chess, c: Color): number {
   const k = pieces(chess).find((p) => p.type === 'k' && p.color === c)!.square
   return pawnsOf(chess, c).filter((p) => {
     const d = rankFor(p.square, c) - rankFor(k, c)
@@ -140,12 +140,16 @@ function playLine(fen: string, ucis: string[]): Line {
   return { moves, at, end }
 }
 
-export type PosCauseKind = 'castling' | 'tempo' | 'pinned' | 'stuck' | 'exposed' | 'invasion' | 'passer' | 'doubled' | 'isolated' | 'queens' | 'bishops'
+export type PosCauseKind = 'castling' | 'tempo' | 'pinned' | 'stuck' | 'exposed' | 'invasion' | 'passer' | 'doubled' | 'isolated' | 'queens' | 'bishops' | 'behind'
 
 export interface PosCause {
   kind: PosCauseKind
   text: string
 }
+
+/** Caballos y alfiles que siguen en su casilla de salida. */
+const undeveloped = (chess: Chess, c: Color) =>
+  pieces(chess).filter((p) => p.color === c && rankFor(p.square, c) === 1 && ((p.type === 'n' && 'bg'.includes(p.square[0])) || (p.type === 'b' && 'cf'.includes(p.square[0])))).length
 
 /** Pérdida (puntos esperados) a partir de la cual un detalle de peones o de alfiles no basta para explicar el fallo. */
 const BIG_LOSS = 0.15
@@ -239,6 +243,19 @@ export function positionalCause(fen: string, uci: string, replyPv: string[], bes
   if (passers(endA) > passers(before) && passers(endA) > passers(endB)) {
     const line = upTo(since((c) => passers(c) > passers(before)))
     return { kind: 'passer', text: mine ? t('El rival consigue un peón pasado{line}.', { line }) : t('Consigues un peón pasado{line}.', { line }) }
+  }
+
+  // Las dos líneas, a la misma altura: quién va por delante en el desarrollo.
+  const quiet = (l: Line, k: number) => !l.moves[k + 1]?.captured && !l.moves[k].captured
+  let e = Math.min(a.end, b.end)
+  while (e > 0 && !(quiet(a, e) && quiet(b, e))) e--
+  if (e >= 2) {
+    const [ca, cb] = [a.at[e], b.at[e]]
+    const lag = (c: Chess) => undeveloped(c, me) - undeveloped(c, them)
+    if (Number(fen.split(' ')[5]) <= 14 && lag(ca) - lag(cb) >= 1 && lag(ca) >= 2) {
+      const params = { n: undeveloped(ca, me), m: undeveloped(ca, them) }
+      return { kind: 'behind', text: mine ? t('Te retrasas en el desarrollo: dentro de unas jugadas te quedan {n} piezas sin sacar y al rival, {m}.', params) : t('El rival se retrasa en el desarrollo: dentro de unas jugadas le quedan {n} piezas sin sacar y a ti, {m}.', params) }
+    }
   }
 
   if (loss > BIG_LOSS) return null

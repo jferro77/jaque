@@ -1,6 +1,7 @@
 import { Chess, type Move, type PieceSymbol, type Square } from 'chess.js'
 import { playUci } from './chess.ts'
 import { attackTargets, enPrise, hasMateIn1, material, nullMove, numberedLine, PIECE_NAME, seeGain, THE_PIECE, VALUE } from './review.ts'
+import { isOutpost, quietFacts, stopsMate } from './moveFacts.ts'
 import { discovered, passedPawns, pinsOn, rankFor } from './posCause.ts'
 import { t } from '../i18n/index.ts'
 
@@ -112,7 +113,7 @@ export function piecesText(list: PieceSymbol[]): string {
 /** Cuántas medias jugadas de la respuesta hacen falta para ver el resultado (como mucho 6, lo que guarda la revisión). */
 const shown = (settled: number) => Math.max(1, Math.min(6, settled))
 
-export type LossKind = 'free' | 'badTrade' | 'undefended' | 'opened' | 'ignored' | 'fork' | 'attacked' | 'promotion' | 'line'
+export type LossKind = 'free' | 'badTrade' | 'undefended' | 'opened' | 'ignored' | 'fork' | 'attacked' | 'pinned' | 'mateThreat' | 'promotion' | 'line'
 
 export interface Loss {
   kind: LossKind
@@ -191,6 +192,27 @@ export function materialCost(fen: string, uci: string, replyPv: string[], bestPv
       return { kind: 'attacked', text: `${t('{move} ataca {piece} de {sq}.', { move, piece: the, sq })} ${balanceText(b, mine, line)}` }
     }
   }
+  if (c.i >= 3) {
+    // La jugada del rival justo antes de comer: qué hizo para poder ganar la pieza.
+    const pos = new Chess(afterFen)
+    for (const u of replyPv.slice(0, c.i - 3)) playUci(pos, u)
+    const calmBefore = new Chess(pos.fen())
+    const r = playUci(pos, replyPv[c.i - 3])
+    const target = pos.get(sq)
+    // La pieza ya estaba ahí, no se podía ganar antes, y ahora sí.
+    if (r && !r.captured && target?.color === me && target.type === main && !calmBefore.isCheck() && seeGain(calmBefore, sq) < 1) {
+      const move = numberedLine(calmBefore.fen(), [replyPv[c.i - 3]], 1)
+      const taker = replyPv[c.i - 1].slice(0, 2)
+      const say = (kind: LossKind, text: string): Loss => ({ kind, text: `${text} ${balanceText(b, mine, line)}` })
+      const second = attackTargets(pos, r.to).find((x) => x.sq !== sq)
+      if (taker === r.to && pos.attackers(sq, them).includes(r.to) && second) return say('fork', t('Doble ataque con {move}: {a} y {b}.', { move, a: THE_PIECE[second.type], b: the }))
+      const pass = nullMove(pos.fen())
+      if (pass && hasMateIn1(pass)) return say('mateThreat', t('{move} amenaza mate y no da tiempo a salvar {piece}.', { move, piece: the }))
+      const pin = pinsOn(pos, me).find((p) => p.pinned.square === sq && !pinsOn(calmBefore, me).some((x) => x.pinned.square === sq))
+      if (pin) return say('pinned', t('{move} clava {piece} de {sq}.', { move, piece: the, sq }))
+      if (pass && taker === r.to && pos.attackers(sq, them).includes(r.to) && seeGain(pass, sq) >= Math.min(2, VALUE[main])) return say('attacked', t('{move} ataca {piece} de {sq}.', { move, piece: the, sq }))
+    }
+  }
   return fallback
 }
 
@@ -205,6 +227,8 @@ export function evenTrade(fen: string, uci: string, replyPv: string[]): { gave: 
 
 export type IdeaKind = 'mate' | 'retake' | 'win' | 'promote' | 'save' | 'defend' | 'threatMate' | 'fork' | 'attack' | 'castle' | 'passed' | 'trade' | 'develop' | 'file'
   | 'discover' | 'pin' | 'checks' | 'simplify' | 'break' | 'luft' | 'center' | 'king' | 'seventh' | 'prevent' | 'pawn' | 'taker' | 'take'
+  | 'stopMate' | 'stopFork' | 'escape' | 'blockade' | 'outpost' | 'swap' | 'damage' | 'capture' | 'double' | 'behind' | 'ready' | 'deny' | 'opposition' | 'shelter'
+  | 'open' | 'press' | 'connect' | 'active' | 'guard' | 'space' | 'check' | 'offer'
 
 export interface Idea {
   kind: IdeaKind
@@ -219,11 +243,26 @@ const distance = (a: string, b: string) => Math.max(Math.abs(a.charCodeAt(0) - b
 const toCenter = (sq: string) => Math.min(...['d4', 'd5', 'e4', 'e5'].map((c) => distance(sq, c)))
 const heavy = (chess: Chess) => chess.board().flat().reduce((n, p) => n + (p && p.type !== 'p' ? VALUE[p.type] : 0), 0)
 
+const firstFact = (before: Chess, m: Move, after: Chess, pv: string[]): Idea | null => quietFacts(before, m, after, pv).next().value ?? null
+
+/** Las últimas ideas calculadas: para explicar una jugada se pregunta varias veces por la misma. */
+const ideas = new Map<string, Idea | null>()
+
 /**
  * Para qué sirve la primera jugada de `pv`, comprobado sobre el tablero; null si no hay una idea concreta.
  * `lastTake`: casilla donde el otro bando acaba de capturar (comer ahí es recuperar, no ganar).
  */
 export function moveIdea(fen: string, pv: string[], lastTake?: Square): Idea | null {
+  const key = `${fen}|${pv.join(' ')}|${lastTake ?? ''}`
+  const known = ideas.get(key)
+  if (known !== undefined) return known
+  const idea = findIdea(fen, pv, lastTake)
+  if (ideas.size > 200) ideas.clear()
+  ideas.set(key, idea)
+  return idea
+}
+
+function findIdea(fen: string, pv: string[], lastTake?: Square): Idea | null {
   const before = new Chess(fen)
   const me = before.turn()
   const after = new Chess(fen)
@@ -278,6 +317,7 @@ export function moveIdea(fen: string, pv: string[], lastTake?: Square): Idea | n
   const them = other(me)
   // Tres jaques seguidos o casi: el ataque es al rey.
   if (after.isCheck() && checks >= 3) return { kind: 'checks', text: t('ataca al rey con varios jaques'), plies: 5 }
+  if (stopsMate(before, after)) return { kind: 'stopMate', text: t('evita un mate'), plies: 1 }
   const pin = moverSafe ? pinsOn(after, them).find((p) => p.by.square === m.to && !pinsOn(before, them).some((x) => x.pinned.square === p.pinned.square)) : undefined
   if (pin) return { kind: 'pin', text: t('clava {piece} de {sq}', { piece: THE_PIECE[pin.pinned.type], sq: pin.pinned.square }), plies: 1 }
   if (m.isKingsideCastle() || m.isQueensideCastle()) return { kind: 'castle', text: t('enroca y resguarda el rey'), plies: 1 }
@@ -297,7 +337,8 @@ export function moveIdea(fen: string, pv: string[], lastTake?: Square): Idea | n
     return { kind: 'develop', text: t('desarrolla {piece}', { piece: THE_PIECE[m.piece] }), plies: 1 }
   if (m.piece === 'r' && !m.captured && m.from[0] !== m.to[0] && !after.board().flat().some((p) => p && p.type === 'p' && p.square[0] === m.to[0]))
     return { kind: 'file', text: t('lleva la torre a una columna abierta'), plies: 1 }
-  if (!moverSafe) return null
+  // En un cambio la pieza se recaptura, pero no se pierde nada: aún se puede decir qué deja.
+  if (!moverSafe) return m.captured && seeGain(after, m.to) <= VALUE[m.captured] ? firstFact(before, m, after, pv) : null
   if (m.piece === 'r' && rankFor(m.to, me) === 7 && rankFor(m.from, me) !== 7) return { kind: 'seventh', text: t('mete la torre en la séptima fila'), plies: 1 }
   if (m.piece === 'p' && !m.captured) {
     // Un peón que ataca a otro peón (o a una pieza): la ruptura.
@@ -305,16 +346,16 @@ export function moveIdea(fen: string, pv: string[], lastTake?: Square): Idea | n
     if (target) return { kind: 'break', text: t('ataca {piece} de {sq} con un peón', { piece: THE_PIECE[target.type], sq: target.square }), plies: 1 }
     const king = before.board().flat().find((p) => p && p.type === 'k' && p.color === me)!.square
     const stuck = nullMove(after.fen())
-    if (stuck && !before.isCheck() && rankFor(king, me) === 1 && distance(king, m.from) === 1 && !before.moves({ square: king }).length && stuck.moves({ square: king }).length)
+    if (stuck && !before.isCheck() && rankFor(king, me) === 1 && !'de'.includes(king[0]) && distance(king, m.from) === 1 && !before.moves({ square: king }).length && stuck.moves({ square: king }).length)
       return { kind: 'luft', text: t('da una salida al rey'), plies: 1 }
   }
-  if (m.piece === 'n' && toCenter(m.to) === 0 && toCenter(m.from) > 0) return { kind: 'center', text: t('lleva el caballo al centro'), plies: 1 }
+  if (m.piece === 'n' && toCenter(m.to) === 0 && toCenter(m.from) > 0 && (m.captured || !isOutpost(after, m.to, me))) return { kind: 'center', text: t('lleva el caballo al centro'), plies: 1 }
   if (m.piece === 'k' && !before.isCheck() && heavy(before) <= 20) {
     const pawn = passedPawns(before, them).find((sq) => distance(m.to, sq) < distance(m.from, sq))
     if (pawn) return { kind: 'king', text: t('acerca el rey al peón pasado de {sq}', { sq: pawn }), plies: 1 }
     if (toCenter(m.to) < toCenter(m.from)) return { kind: 'king', text: t('acerca el rey al centro'), plies: 1 }
   }
-  return null
+  return firstFact(before, m, after, pv)
 }
 
 /**

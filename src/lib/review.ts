@@ -4,6 +4,7 @@ import { decimal } from './format.ts'
 import { localSan } from './openings.ts'
 import { keyMoments } from './keyMoments.ts'
 import { evenTrade, lineBalance, materialCost, moveIdea, piecesText, preventIdea, type Idea } from './moveWhy.ts'
+import { extraFact, planAfter, planText } from './moveFacts.ts'
 import { positionalCause } from './posCause.ts'
 import { t } from '../i18n/index.ts'
 
@@ -366,13 +367,8 @@ export function enPrise(chess: Chess, color: 'w' | 'b'): { sq: Square; type: Pie
 
 /** ¿Tiene el bando al que le toca un mate en 1? */
 export function hasMateIn1(chess: Chess): boolean {
-  for (const m of chess.moves({ verbose: true })) {
-    chess.move(m)
-    const mate = chess.isCheckmate()
-    chess.undo()
-    if (mate) return true
-  }
-  return false
+  // La notación ya marca el mate con «#»: sale mucho más barato que construir y probar cada jugada.
+  return chess.moves().some((san) => san.endsWith('#'))
 }
 
 export interface Sacrifice {
@@ -746,9 +742,15 @@ export type PrevMove = Pick<MoveReview, 'san' | 'uci' | 'evalAfter'> & Partial<P
 /** Ideas de la respuesta que explican por qué una jugada es mala (desarrollar o enrocar no lo explican). */
 export const THREATS: Idea['kind'][] = ['threatMate', 'fork', 'discover', 'attack', 'checks']
 /** Ideas de plan, no de táctica: si la jugada hecha también tiene una igual, no explican la diferencia. */
-const PLANS: Idea['kind'][] = ['castle', 'passed', 'trade', 'develop', 'file', 'break', 'luft', 'center', 'king', 'seventh', 'pin']
+const PLANS: Idea['kind'][] = ['castle', 'passed', 'trade', 'develop', 'file', 'break', 'luft', 'center', 'king', 'seventh', 'pin',
+  'escape', 'blockade', 'outpost', 'swap', 'damage', 'capture', 'double', 'behind', 'ready', 'deny', 'opposition', 'shelter', 'open', 'press', 'connect', 'active', 'guard', 'space', 'check', 'offer']
 
 const lastTakeOf = (prev?: PrevMove) => (prev?.san.includes('x') ? (prev.uci.slice(2, 4) as Square) : undefined)
+
+/** Ideas que ya lo dicen todo: no hace falta añadir otra. */
+const SETTLED: Idea['kind'][] = ['mate', 'win', 'promote', 'threatMate', 'fork', 'checks']
+/** Ideas de la respuesta del rival que merece la pena contar aunque no se sepa si son la causa. */
+const NEXT: Idea['kind'][] = [...THREATS, 'pin', 'castle', 'passed', 'file', 'break', 'center', 'king', 'seventh', 'pawn', 'blockade', 'outpost', 'damage', 'double', 'behind', 'deny', 'opposition', 'press', 'active']
 
 /** «Mejor era 12. Cd5: ataca la dama de c7.» (con la línea si hace falta para verlo). `clear`: dice para qué servía. */
 function betterMove(m: MoveReview, mine: boolean, prev?: PrevMove): { text: string; clear: boolean } {
@@ -760,9 +762,18 @@ function betterMove(m: MoveReview, mine: boolean, prev?: PrevMove): { text: stri
   const lastTake = lastTakeOf(prev)
   let idea = moveIdea(m.fenBefore, m.bestPv, lastTake)
   // Si la jugada hecha ya conseguía lo mismo (p. ej. también salvaba la dama), eso no explica por qué la otra es mejor.
-  const own = idea && moveIdea(m.fenBefore, [m.uci, ...m.replyPv], lastTake)
-  if (idea && own && (own.text === idea.text || (own.kind === idea.kind && PLANS.includes(idea.kind)))) idea = null
+  const own = moveIdea(m.fenBefore, [m.uci, ...m.replyPv], lastTake)
+  // En jaque, todas las jugadas salen de él.
+  if (idea?.kind === 'escape' || (idea && own && (own.text === idea.text || (own.kind === idea.kind && PLANS.includes(idea.kind))))) idea = null
   if (!idea || PLANS.includes(idea.kind)) idea = preventIdea(m.fenBefore, m.bestPv[0], m.uci, m.replyPv[0]) ?? idea
+  if (!idea) {
+    // Sin una idea propia, a veces lo que la explica es la jugada que prepara.
+    const mineToo = planAfter(m.fenBefore, m.uci, m.replyPv).map((s) => s.idea.text)
+    const [step] = planAfter(m.fenBefore, m.bestPv[0], m.bestPv.slice(1), own ? [...mineToo, own.text] : mineToo)
+    // Si ya se podía jugar antes, la mejor no la prepara.
+    const already = step && moveIdea(m.fenBefore, [step.uci])?.text === step.idea.text
+    if (step && !step.after && !already) return { text: t('Mejor era {best}, para jugar luego {move}: {idea}.', { best: numberedLine(m.fenBefore, m.bestPv, 1), move: step.move, idea: step.idea.text }), clear: true }
+  }
   const line = numberedLine(m.fenBefore, m.bestPv, idea ? idea.plies : 3)
   if (!line) return { text: '', clear: false }
   return { text: idea ? t('Mejor era {line}: {idea}.', { line, idea: idea.text }) : t('Mejor era {line}.', { line }), clear: !!idea }
@@ -770,11 +781,30 @@ function betterMove(m: MoveReview, mine: boolean, prev?: PrevMove): { text: stri
 
 /** Para qué sirve la jugada hecha, como frase: «Desarrolla el caballo.»; vacío si no hay una idea concreta. */
 function ownIdea(m: MoveReview, prev?: PrevMove): string {
-  const idea = moveIdea(m.fenBefore, [m.uci, ...m.replyPv], lastTakeOf(prev))
-  // Lo que se gana muchas jugadas después no es mérito de esta.
-  if (!idea || (idea.plies > 3 && idea.kind !== 'mate' && idea.kind !== 'checks')) return ''
-  const { text } = idea
-  return text ? `${text[0].toUpperCase()}${text.slice(1)}.` : ''
+  let idea = moveIdea(m.fenBefore, [m.uci, ...m.replyPv], lastTakeOf(prev))
+  // Lo que se gana muchas jugadas después no es mérito de esta: se dice lo que hace ella.
+  if (idea && idea.plies > 3 && idea.kind !== 'mate' && idea.kind !== 'checks') idea = moveIdea(m.fenBefore, [m.uci, ...m.replyPv.slice(0, 1)], lastTakeOf(prev))
+  if (!idea) return ''
+  const extra = SETTLED.includes(idea.kind) ? null : extraFact(m.fenBefore, [m.uci, ...m.replyPv], idea)
+  const both = { a: idea.text, b: extra?.text ?? '' }
+  const text = !extra ? idea.text : idea.kind === 'castle' ? t('{a}; además, {b}', both) : t('{a} y {b}', both)
+  return `${text[0].toUpperCase()}${text.slice(1)}.`
+}
+
+/** Lo que hace el rival tras la jugada y qué consigue, si se ve; '' si solo reacciona. No se dice que sea la causa. */
+function rivalNext(m: MoveReview, afterFen: string, mine: boolean): string {
+  const reply = m.replyPv[0]
+  // Lo que el rival también habría jugado contra la mejor no dice nada de esta jugada.
+  const anyway = m.bestPv.filter((_, i) => i % 2 === 1)
+  if (!reply || anyway.includes(reply) || m.missed.includes('mate')) return ''
+  const took = m.san.includes('x') ? (m.uci.slice(2, 4) as Square) : undefined
+  const idea = moveIdea(afterFen, m.replyPv, took)
+  const move = numberedLine(afterFen, [reply], 1)
+  if (idea && NEXT.includes(idea.kind)) return mine ? t('El rival sigue con {move}: {idea}.', { move, idea: idea.text }) : t('Puedes seguir con {move}: {idea}.', { move, idea: idea.text })
+  const [step] = planAfter(afterFen, reply, m.replyPv.slice(1))
+  if (!step || step.after || anyway.includes(step.uci)) return ''
+  const params = { reply: move, move: step.move, idea: step.idea.text }
+  return mine ? t('El rival juega {reply} y luego {move}: {idea}.', params) : t('Puedes jugar {reply} y luego {move}: {idea}.', params)
 }
 
 /** Buena por una regla de mate (`mateRule`): lo que pesa es que la partida ya estaba decidida. */
@@ -788,6 +818,9 @@ function goodBecause(rule?: ReasonRule): string {
 /** Centipeones de una evaluación desde las blancas, vistos por quien hizo la jugada. */
 const ownCp = (s: Score, color: 'w' | 'b') => (s.mate !== undefined ? 10000 * Math.sign(s.mate) : (s.cp ?? 0)) * (color === 'w' ? 1 : -1)
 
+/** Lo que compensa un sacrificio. */
+const PAYOFF: Idea['kind'][] = ['mate', 'win', 'promote', 'retake', ...THREATS]
+
 /** Brillante: qué se entrega, cómo queda la posición y qué pasa si se acepta. */
 function explainBrilliant(m: MoveReview, afterFen: string, mine: boolean): string {
   const s = m.sacrifice
@@ -796,7 +829,10 @@ function explainBrilliant(m: MoveReview, afterFen: string, mine: boolean): strin
   const parts = [mine ? t('Entregas {piece} de {sq} y te quedas en {to}.', params) : t('El rival entrega {piece} de {sq} y se queda en {to}.', params)]
   const takes = m.replyPv[0]?.slice(2, 4) === s.square
   const line = numberedLine(afterFen, m.replyPv, takes ? 3 : 1)
-  if (line && takes) parts.push(t('Si se acepta: {line}.', { line }))
+  const accepted = new Chess(afterFen)
+  const then = takes && playUci(accepted, m.replyPv[0]) ? moveIdea(accepted.fen(), m.replyPv.slice(1), s.square) : null
+  if (then && PAYOFF.includes(then.kind)) parts.push(t('Si se acepta, {line}: {idea}.', { line: numberedLine(accepted.fen(), m.replyPv.slice(1), then.plies), idea: then.text }))
+  else if (line && takes) parts.push(t('Si se acepta: {line}.', { line }))
   else if (line) parts.push(mine ? t('Al rival no le conviene aceptar: lo mejor es {line}.', { line }) : t('No te conviene aceptar: lo mejor es {line}.', { line }))
   return parts.join(' ')
 }
@@ -835,29 +871,51 @@ function explainMiss(m: MoveReview, mine: boolean, prev?: PrevMove): string {
   return ''
 }
 
+/** La explicación por partes: lo que se lee de un vistazo y lo que se puede desplegar. */
+export interface Explanation {
+  /** Qué consigue la jugada o, si es un fallo, qué pasa por jugarla. */
+  main: string
+  /** El plan que sigue (jugadas buenas); '' si no se ve ninguno. */
+  plan: string
+  /** Qué era mejor y para qué. */
+  better: string
+  /** Lo que hace el rival a continuación, si no lo dice ya `main` (fallos). */
+  next: string
+}
+
 /**
  * Explicación en lenguaje natural de una jugada ya clasificada. No repite la clase ni la jugada (ya van en
  * la cabecera de la ficha). `mine` indica si la jugada es del usuario o de su rival; `prev`, la jugada anterior.
  * Se calcula al mostrarla (no al analizar): así vale para revisiones ya guardadas y no frena el análisis.
- * En los fallos dice, por este orden: el mate o el material que cuesta y cómo se pierde; si solo era un cambio
- * igualado, lo aclara; la amenaza que deja; lo que estropea en la posición (`positionalCause`); y qué era mejor y
- * para qué. Si no hay ninguna causa comprobable, lo dice y enseña las dos líneas.
+ * En las buenas dice qué consiguen y el plan que sigue en la línea del motor. En los fallos dice, por este orden: el mate o el
+ * material que cuesta y cómo se pierde; si solo era un cambio igualado, lo aclara; la amenaza que deja; lo que estropea en la
+ * posición (`positionalCause`); con qué sigue el rival; y qué era mejor y para qué. Si no hay nada comprobable, lo dice.
  */
-export function explain(m: MoveReview, opening?: string, mine = true, prev?: PrevMove): string {
+export function explainParts(m: MoveReview, opening?: string, mine = true, prev?: PrevMove): Explanation {
   const after = new Chess(m.fenBefore)
   playUci(after, m.uci)
   const afterFen = after.fen()
+  // En las demás clases buenas la jugada hecha vale tanto como la primera del motor.
+  const compare = m.cls === 'excellent' || m.cls === 'good' || ERROR_CLASSES.includes(m.cls)
+  const better = compare ? betterMove(m, mine, prev) : { text: '', clear: false }
+  const good = (main: string[], fallback = ''): Explanation => {
+    const idea = moveIdea(m.fenBefore, [m.uci, ...m.replyPv], lastTakeOf(prev))
+    // Si la propia jugada ya cuenta toda la línea (mate, material), el plan la repetiría.
+    const plan = after.isGameOver() || (idea && SETTLED.includes(idea.kind) && idea.kind !== 'fork') ? '' : planText(planAfter(m.fenBefore, m.uci, m.replyPv, idea ? [idea.text] : []))
+    const text = main.filter(Boolean).join(' ')
+    return { main: text || (plan ? '' : fallback), plan, better: better.text, next: '' }
+  }
   switch (m.cls) {
     case 'book':
-      return opening ? t('Sigue la teoría: {opening}.', { opening }) : t('Sigue la teoría de aperturas.')
+      return good([ownIdea(m, prev), opening ? t('Sigue la teoría: {opening}.', { opening }) : t('Sigue la teoría de aperturas.')])
     case 'brilliant':
-      return explainBrilliant(m, afterFen, mine)
+      return good([explainBrilliant(m, afterFen, mine)])
     case 'great':
-      return explainGreat(m, mine, prev)
+      return good([explainGreat(m, mine, prev)])
     case 'best':
-      return after.isCheckmate() ? t('Jaque mate.') : [ownIdea(m, prev), t('No había nada mejor.')].filter(Boolean).join(' ')
+      return after.isCheckmate() ? good([t('Jaque mate.')]) : good([ownIdea(m, prev)], t('No había nada mejor.'))
     case 'forced':
-      return t('Era la única jugada legal.')
+      return { ...good([t('Era la única jugada legal.')]), plan: '' }
     case 'tricky': {
       const reply = numberedLine(afterFen, m.replyPv, 1)
       const only = !reply
@@ -867,17 +925,17 @@ export function explain(m: MoveReview, opening?: string, mine = true, prev?: Pre
         : mine
           ? t('Al rival solo le vale una respuesta: {reply}.', { reply })
           : t('Solo te vale una respuesta: {reply}.', { reply })
-      return [ownIdea(m, prev), only].filter(Boolean).join(' ')
+      return good([ownIdea(m, prev), only])
     }
     case 'excellent':
-      return [t('Casi perfecta.'), betterMove(m, mine, prev).text].filter(Boolean).join(' ')
+      return good([ownIdea(m, prev)], t('Casi perfecta.'))
     case 'good':
-      return [goodBecause(m.reason?.rule) || ownIdea(m, prev) || t('Razonable.'), betterMove(m, mine, prev).text].filter(Boolean).join(' ')
+      return good([goodBecause(m.reason?.rule) || ownIdea(m, prev)], t('Razonable.'))
   }
   const parts: string[] = m.cls === 'miss' ? [explainMiss(m, mine, prev)] : []
-  const better = betterMove(m, mine, prev)
   const mate = m.evalAfter.mate !== undefined ? m.evalAfter.mate * (m.color === 'w' ? 1 : -1) : 0
   const cost = mate < 0 ? null : materialCost(m.fenBefore, m.uci, m.replyPv, m.bestPv, mine)
+  let next = ''
   if (mate < 0) {
     const n = -mate
     const text = mine ? t('El rival tiene mate en {n}', { n }) : t('Tú tienes mate en {n}', { n })
@@ -894,15 +952,26 @@ export function explain(m: MoveReview, opening?: string, mine = true, prev?: Pre
     if (threat && THREATS.includes(threat.kind)) {
       const move = numberedLine(afterFen, m.replyPv, 1)
       parts.push(mine ? t('El problema es {move}: {idea}.', { move, idea: threat.text }) : t('Ahora tienes {move}: {idea}.', { move, idea: threat.text }))
-    } else if (cause) parts.push(cause.text)
-    else {
-      if (m.cls !== 'miss') parts.push(change(m, prev?.evalAfter, mine, !trade && net !== undefined && net >= 0))
-      const line = numberedLine(afterFen, m.replyPv, 2)
-      if (!better.clear && line) parts.push(t('No veo una causa clara: sigue {line}.', { line }))
+    } else {
+      next = rivalNext(m, afterFen, mine)
+      if (cause) parts.push(cause.text)
+      else {
+        if (m.cls !== 'miss') parts.push(change(m, prev?.evalAfter, mine, !trade && net !== undefined && net >= 0))
+        const line = numberedLine(afterFen, m.replyPv, 2)
+        if (next) {
+          parts.push(next)
+          next = ''
+        } else if (!better.clear && line) parts.push(t('No veo una causa clara: sigue {line}.', { line }))
+      }
     }
   }
-  parts.push(better.text)
-  return parts.filter(Boolean).join(' ')
+  return { main: parts.filter(Boolean).join(' '), plan: '', better: better.text, next }
+}
+
+/** La explicación en un solo texto. */
+export function explain(m: MoveReview, opening?: string, mine = true, prev?: PrevMove): string {
+  const { main, plan, better } = explainParts(m, opening, mine, prev)
+  return [main, plan, better].filter(Boolean).join(' ')
 }
 
 /**

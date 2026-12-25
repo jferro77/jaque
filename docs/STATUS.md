@@ -2729,7 +2729,7 @@ Pendiente: revisar a mano 10 partidas del usuario. Instalado en el móvil (ver a
 - Descartado como causa de un fallo, porque en el banco sale igual en jugadas buenas que en malas: piezas del rival con más casillas o las tuyas
   con menos, caballo rival en casilla fuerte, torre rival en columna abierta, piezas contra el rey y peón pasado que avanza.
 - `hasMateIn1` mira la notación («#») en vez de probar cada jugada: explicar una jugada cuesta unos 13 ms en el ordenador; sin medir en el móvil.
-- Las clases y los datos guardados no cambian: `REVIEW_VERSION` sigue en 12 y vale para partidas ya analizadas. **Sin publicar** ni instalar.
+- Las clases y los datos guardados no cambian: `REVIEW_VERSION` sigue en 12 y vale para partidas ya analizadas. Publicado en la web el 2026-12-25; falta instalarlo en el móvil.
 
 ### La apertura de cada partida, y practicarla (2026-12-25)
 - «Tus partidas»: cada fila enseña la apertura (nombre corto) y hay un filtro por apertura encima de la lista, que se conserva al abrir una
@@ -2741,7 +2741,7 @@ Pendiente: revisar a mano 10 partidas del usuario. Instalado en el móvil (ver a
   línea» (repertorio propio) o «Aprender las jugadas» (repertorios del curso, `/?v=openings&linea=…`). La del curso no deja repasos
   pendientes salvo que al acabar se pulse «Añadir a mi repertorio». Al terminar una línea, «Seguir jugando» desde ahí.
 - Las partidas de rivales y amigos enseñan la apertura que dio Lichess o Chess.com, sin practicar. «Tus puntos débiles» sigue agrupando
-  por el nombre del sitio. **Sin publicar** ni instalar.
+  por el nombre del sitio. Publicado en la web el 2026-12-25; falta instalarlo en el móvil.
 
 ### Logros nuevos (2026-12-25)
 - De 48 a **102** (54 nuevos: 16 medios, 24 difíciles y 14 épicos). Los de antes no cambian de condición ni se pierden; ahora todos llevan
@@ -2755,4 +2755,4 @@ Pendiente: revisar a mano 10 partidas del usuario. Instalado en el móvil (ver a
 - El resumen de partidas (`gameStatsCache2`) se rehace una vez al abrir. Supabase no cambia.
 - Descartados por no poder comprobarse: puntuación real en el torneo, ganar sin mirar el tablero, conversión de ventajas (se guarda igual aunque
   falles), seguir tu repertorio en una partida (cambia si lo editas; se usa la teoría), y partidas al ritmo lento «pensando bien».
-- **Sin publicar** ni instalar.
+- Publicado en la web el 2026-12-25; falta instalarlo en el móvil.

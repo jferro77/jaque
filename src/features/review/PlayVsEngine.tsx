@@ -24,10 +24,12 @@ interface Props {
   fen: string
   color: Color
   level: number
+  /** Qué se juega (una apertura). */
+  title?: string
   onBack: () => void
 }
 
-function Game({ fen, color, level, onBack }: Props) {
+function Game({ fen, color, level, title, onBack }: Props) {
   const [round, setRound] = useState(0)
   return (
     <div className="space-y-3">
@@ -35,7 +37,7 @@ function Game({ fen, color, level, onBack }: Props) {
         <button className="btn btn-ghost -ml-2 px-2" onClick={onBack} aria-label={t('Volver')}>
           <Icon name="back" />
         </button>
-        <h1 className="text-xl font-bold">{t('Juega esta posición')}</h1>
+        <h1 className="text-xl font-bold">{title ?? t('Juega esta posición')}</h1>
       </div>
       <BotGame
         key={round}

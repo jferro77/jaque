@@ -11,7 +11,8 @@ export type ReviewTab = 'games' | 'report' | 'tree' | 'scout'
 export type View =
   | { name: 'home' }
   | { name: 'puzzles'; theme?: string; review?: boolean; /** Diversión F5: puzzles del bloque (tarea del plan). */ count?: number }
-  | { name: 'openings' }
+  /** `line`: practicar esa línea (`lineId`) sin pasar por el repertorio; `back`, de dónde se viene. */
+  | { name: 'openings'; line?: string; back?: View }
   | { name: 'lessons'; lessonId?: string; tab?: 'practices' | 'masters'; practice?: string; master?: string; boss?: string; list?: boolean }
   /** `lessonId`: solo los ejercicios de esa lección (una lección «agrietada» del mapa). */
   | { name: 'lessonReview'; lessonId?: string }
@@ -20,7 +21,7 @@ export type View =
   | { name: 'review'; tab?: ReviewTab; gameId?: string; ply?: number; rival?: string; site?: 'lichess' | 'chesscom' }
   | { name: 'mistakes'; gameId?: string; mode?: 'safe' }
   | { name: 'convert'; spot?: string }
-  | { name: 'play'; fen: string; color: Color; back: View }
+  | { name: 'play'; fen: string; color: Color; back: View; /** Qué se juega (una apertura), para el título; no va en la dirección. */ title?: string }
   | { name: 'match' }
   | { name: 'placement' }
   | { name: 'repertoire' }
@@ -46,7 +47,7 @@ export type View =
   /** Muestra interna del kit de juego (sin enlace en la navegación). */
   | { name: 'kit' }
 
-const SIMPLE = ['home', 'match', 'openings', 'analysis', 'account', 'placement', 'repertoire', 'progress', 'achievements', 'daily', 'privacy', 'vision', 'blind', 'kit', 'recall', 'defend', 'collection', 'friends', 'tournament', 'guide'] as const
+const SIMPLE = ['home', 'match', 'analysis', 'account', 'placement', 'repertoire', 'progress', 'achievements', 'daily', 'privacy', 'vision', 'blind', 'kit', 'recall', 'defend', 'collection', 'friends', 'tournament', 'guide'] as const
 const TABS: ReviewTab[] = ['games', 'report', 'tree', 'scout']
 const RUN_MODES: RunMode[] = ['rush3', 'rush5', 'survival', 'streak']
 
@@ -68,6 +69,9 @@ export function viewToSearch(v: View): string {
       if (v.master) p.set('maestro', v.master)
       if (v.boss) p.set('jefe', v.boss)
       if (v.list) p.set('vista', 'lista')
+      break
+    case 'openings':
+      if (v.line) p.set('linea', v.line)
       break
     case 'lessonReview':
       if (v.lessonId) p.set('id', v.lessonId)
@@ -123,6 +127,8 @@ export function viewFromSearch(search: string): View {
         ...(opt('jefe') && { boss: opt('jefe') }),
         ...(p.get('vista') === 'lista' && { list: true }),
       }
+    case 'openings':
+      return { name, ...(opt('linea') && { line: opt('linea') }) }
     case 'lessonReview':
       return { name, ...(opt('id') && { lessonId: opt('id') }) }
     case 'review': {

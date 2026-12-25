@@ -45,6 +45,7 @@ const GameReviewView = lazy(() => import('./features/review/GameReviewView'))
 const MistakeTrainer = lazy(() => import('./features/review/MistakeTrainer'))
 const SafeMoveGame = lazy(() => import('./features/review/SafeMoveGame'))
 const ConvertPage = lazy(() => import('./features/review/ConvertPage'))
+const LinePractice = lazy(() => import('./features/openings/LinePractice'))
 const PlayVsEngine = lazy(() => import('./features/review/PlayVsEngine'))
 const PlayPage = lazy(() => import('./features/play/PlayPage'))
 const ReviewPage = lazy(() => import('./features/review/ReviewPage'))
@@ -556,9 +557,11 @@ export default function App() {
               key={view.gameId}
               gameId={view.gameId}
               initialPly={view.ply}
+              level={level}
               onBack={() => go({ name: 'review' })}
               onRetry={(gameId) => go({ name: 'mistakes', gameId })}
-              onPlay={(fen, color, ply) => go({ name: 'play', fen, color, back: { ...view, ply } })}
+              onPlay={(fen, color, ply, title) => go({ name: 'play', fen, color, title, back: { ...view, ply } })}
+              onLine={(line, ply) => go({ name: 'openings', line, back: { ...view, ply } })}
               onPractice={practice}
               onScout={(rival, site) => go({ name: 'review', tab: 'scout', rival, site })}
             />
@@ -609,7 +612,7 @@ export default function App() {
           />
         )}
         {view.name === 'match' && <PlayPage level={level} onOpenGame={(id) => openGame(id)} />}
-        {view.name === 'play' && <PlayVsEngine fen={view.fen} color={view.color} level={level} onBack={() => go(view.back)} />}
+        {view.name === 'play' && <PlayVsEngine fen={view.fen} color={view.color} title={view.title} level={level} onBack={() => go(view.back)} />}
         {view.name === 'placement' && (
           <PlacementTest
             onLesson={(id) => {
@@ -623,7 +626,16 @@ export default function App() {
           />
         )}
         {view.name === 'repertoire' && <RepertoireChooser level={level} onDone={() => go({ name: 'home' })} />}
-        {view.name === 'openings' && <OpeningTrainer onChooseRepertoire={() => go({ name: 'repertoire' })} onLesson={openLesson} onDefend={() => go({ name: 'defend' })} />}
+        {view.name === 'openings' && view.line && (
+          <LinePractice
+            key={view.line}
+            lineId={view.line}
+            onLesson={openLesson}
+            onExit={() => go(view.back ?? { name: 'openings' })}
+            onPlay={(fen, color, title) => go({ name: 'play', fen, color, title, back: view.back ?? { name: 'openings' } })}
+          />
+        )}
+        {view.name === 'openings' && !view.line && <OpeningTrainer onChooseRepertoire={() => go({ name: 'repertoire' })} onLesson={openLesson} onDefend={() => go({ name: 'defend' })} />}
         {view.name === 'analysis' && <AnalysisPage onPlay={(fen, color) => go({ name: 'play', fen, color, back: { name: 'analysis' } })} />}
         {view.name === 'account' && <AccountPage onGuide={() => go({ name: 'guide' })} onPrivacy={() => go({ name: 'privacy' })} />}
         {view.name === 'privacy' && <PrivacyPage onBack={() => go({ name: 'account' })} />}

@@ -1,5 +1,5 @@
 import Icon from '../../ui/Icon'
-import { ScreenTitle } from '../../ui/game'
+import { GameButton, ScreenTitle } from '../../ui/game'
 import Coach from '../../ui/Coach'
 import type { CoachMood } from '../../ui/coachPrefs'
 import Notice from '../../ui/Notice'
@@ -416,15 +416,21 @@ function AddLine({ onAdded }: { onAdded: () => void }) {
   )
 }
 
-function TrainSession({
+export function TrainSession({
   line,
   learn,
+  free = false,
+  onPlay,
   dataLevel,
   onExit,
   onLesson,
 }: {
   line: RepertoireLine
   learn: boolean
+  /** Línea que no está en tu repertorio: no deja repasos pendientes, salvo que al acabar la añadas. */
+  free?: boolean
+  /** Seguir jugando contra el entrenador desde el final de la línea. */
+  onPlay?: (fen: string) => void
   dataLevel: number
   onExit: () => void
   onLesson?: (id: string) => void
@@ -466,8 +472,9 @@ function TrainSession({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ply])
 
-  async function finish() {
-    setDone(true)
+  const [inRepertoire, setInRepertoire] = useState(!free)
+
+  async function saveCards() {
     for (const s of steps.filter((x) => x.byUser)) {
       const wrong = errors.has(s.ply)
       const grade = wrong
@@ -477,6 +484,11 @@ function TrainSession({
           : gradeFromResult({ correct: true, ms: times.current[s.ply] })
       await gradeCard('opening', openingCardId(line.id, s.ply), line.id, grade)
     }
+  }
+
+  async function finish() {
+    setDone(true)
+    if (inRepertoire) await saveCards()
     const userMoves = steps.filter((x) => x.byUser).length
     // Diversión F9: repetir la misma línea el mismo día no vuelve a dar XP.
     award('opening', openingXp(userMoves - errors.size), line.id, { oncePerDay: true })
@@ -558,7 +570,7 @@ function TrainSession({
             <p className="figure text-2xl text-ok">
               {userCount - errors.size}/{userCount}
             </p>
-            {errors.size > 0 && <p className="text-sm">{t('Los fallos volverán antes en tu repaso.')}</p>}
+            {errors.size > 0 && inRepertoire && <p className="text-sm">{t('Los fallos volverán antes en tu repaso.')}</p>}
           </CoachSays>
         )}
         {lesson && onLesson && (learn || done) && (
@@ -568,7 +580,25 @@ function TrainSession({
             <Icon name="arrow" size={18} />
           </button>
         )}
-        <div className="flex gap-2">
+        {done && onPlay && (
+          <GameButton icon="swords" className="w-full" onClick={() => onPlay(endFen(line))}>
+            {t('Seguir jugando')}
+          </GameButton>
+        )}
+        <div className="flex flex-wrap gap-2">
+          {done && !inRepertoire && (
+            <button
+              className="btn"
+              onClick={async () => {
+                setInRepertoire(true)
+                await addRepertoireLine(line)
+                await saveCards()
+              }}
+            >
+              <Icon name="star" size={18} />
+              {t('Añadir a mi repertorio')}
+            </button>
+          )}
           {!done && !learn && current?.byUser && (
             <button
               className="btn"

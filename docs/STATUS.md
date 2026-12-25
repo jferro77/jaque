@@ -2730,3 +2730,15 @@ Pendiente: revisar a mano 10 partidas del usuario. Instalado en el móvil (ver a
   con menos, caballo rival en casilla fuerte, torre rival en columna abierta, piezas contra el rey y peón pasado que avanza.
 - `hasMateIn1` mira la notación («#») en vez de probar cada jugada: explicar una jugada cuesta unos 13 ms en el ordenador; sin medir en el móvil.
 - Las clases y los datos guardados no cambian: `REVIEW_VERSION` sigue en 12 y vale para partidas ya analizadas. **Sin publicar** ni instalar.
+
+### La apertura de cada partida, y practicarla (2026-12-25)
+- «Tus partidas»: cada fila enseña la apertura (nombre corto) y hay un filtro por apertura encima de la lista, que se conserva al abrir una
+  partida y volver. En la partida, el nombre completo con «Practicar».
+- `lib/gameOpening.ts` (con tests): la apertura sale de las jugadas y de `openings.json`, por posición (valen las transposiciones), sin
+  análisis y sin guardar nada: la base de datos no cambia. Si las jugadas no son legales desde la posición inicial, no se dice ninguna.
+  `features/openings/gameOpenings.ts` las calcula a ratos cortos: 150 partidas, con el procesador frenado 6 veces, sin pausas de más de 0,1 s.
+- «Practicar» (`OpeningSheet`): «Jugarla» contra el entrenador desde la última posición con nombre, con tu color; y, si hay línea, «Repasar tu
+  línea» (repertorio propio) o «Aprender las jugadas» (repertorios del curso, `/?v=openings&linea=…`). La del curso no deja repasos
+  pendientes salvo que al acabar se pulse «Añadir a mi repertorio». Al terminar una línea, «Seguir jugando» desde ahí.
+- Las partidas de rivales y amigos enseñan la apertura que dio Lichess o Chess.com, sin practicar. «Tus puntos débiles» sigue agrupando
+  por el nombre del sitio. **Sin publicar** ni instalar.

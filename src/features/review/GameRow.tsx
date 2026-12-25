@@ -4,21 +4,25 @@ import type { ImportedGame } from '../../lib/db'
 import type { GameReview } from '../../lib/review'
 import MoveBadge from './MoveBadge'
 import { RESULT } from './result'
-import { openingName } from '../../lib/openingNames'
+import { openingFamily } from '../../lib/gameOpening'
 import { t } from '../../i18n'
 import Icon from '../../ui/Icon'
+import RichIcon from '../../ui/RichIcon'
 
 /** Fila de una partida: resultado bien visible, rival, ritmo, cuándo y la precisión si está analizada. */
 export default function GameRow({
   game,
   review,
   analyzing,
+  opening = game.opening,
   onOpen,
 }: {
   game: ImportedGame
   /** Solo hace falta el resumen de los dos bandos (las partidas de amigos no traen más). */
   review?: Pick<GameReview, 'white' | 'black'>
   analyzing?: boolean
+  /** Apertura jugada; null si no sigue ninguna conocida, '' mientras se calcula. Por defecto, la que dio el sitio. */
+  opening?: string | null
   onOpen: () => void
 }) {
   const res = RESULT[outcomeOf(game)]
@@ -42,11 +46,20 @@ export default function GameRow({
           />
           <span className="line-clamp-2 min-w-0 [overflow-wrap:anywhere]">{opp.name}</span>
         </span>
-        <span className="block truncate text-xs text-gray-400">
+        <span className="line-clamp-2 text-xs text-gray-400">
           {opp.rating && <span className="font-semibold text-gray-300">{opp.rating} · </span>}
           {speedName(game.speed)} · {timeAgo(game.playedAt)} · {game.source === 'lichess' ? 'Lichess' : game.source === 'chesscom' ? 'Chess.com' : 'Jaque'}
-          {game.opening ? ` · ${openingName(game.opening)}` : ''}
         </span>
+        {typeof opening === 'string' && (
+          <span className="mt-0.5 flex min-h-5 items-center gap-1.5 text-sm font-semibold text-gray-200" data-testid="row-opening">
+            {opening && (
+              <>
+                <RichIcon name="book" color="var(--color-openings)" size={16} />
+                <span className="line-clamp-2 min-w-0 leading-tight">{openingFamily(opening)}</span>
+              </>
+            )}
+          </span>
+        )}
       </span>
       <span className="flex shrink-0 items-center gap-2 text-sm">
         {me ? (
@@ -71,7 +84,7 @@ export default function GameRow({
         ) : analyzing ? (
           <span className="animate-pulse text-xs text-brand">{t('Analizando…')}</span>
         ) : (
-          <span className="text-xs text-gray-400">{t('Sin analizar')}</span>
+          <span className="max-w-14 text-right text-xs text-gray-400">{t('Sin analizar')}</span>
         )}
       </span>
     </button>

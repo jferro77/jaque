@@ -4,7 +4,6 @@ import { Chess } from 'chess.js'
 import Board from '../board/Board'
 import { db, type ImportedGame } from '../../lib/db'
 import { localSan } from '../../lib/openings'
-import { openingName } from '../../lib/openingNames'
 import { themeName, THEME_NAMES } from '../../lib/puzzles'
 import { acceptableAlternative, CLASS_INFO, CLASS_ORDER, ERROR_CLASSES, evalFor, explainParts, numberedLine, promoteExact, REVIEW_VERSION, THE_PIECE, type GameReview, type MoveReview, type Score } from '../../lib/review'
 import { playUci } from '../../lib/chess'
@@ -18,6 +17,7 @@ import { summarizeGame, type GameSummary, type MomentKind } from '../../lib/game
 import Icon, { type IconName } from '../../ui/Icon'
 import Notice from '../../ui/Notice'
 import EvalGraph from './EvalGraph'
+import GameOpeningBar from '../openings/GameOpeningBar'
 import MoveBadge from './MoveBadge'
 import ArrowLegend from './ArrowLegend'
 import { reviewArrows, toBoardArrows } from './arrows'
@@ -43,7 +43,9 @@ const ClassGuide = lazy(() => import('./ClassGuide'))
 export interface ReviewNav {
   onBack: () => void
   onRetry: (gameId: string) => void
-  onPlay: (fen: string, color: 'white' | 'black', ply: number) => void
+  onPlay: (fen: string, color: 'white' | 'black', ply: number, title?: string) => void
+  /** Practicar una línea de apertura (`lineId`). */
+  onLine: (line: string, ply: number) => void
   onPractice: (theme: string) => void
   onScout: (rival: string, site: 'lichess' | 'chesscom') => void
 }
@@ -114,7 +116,7 @@ const MoveWhy = memo(function MoveWhy({ m, opening, mine, prev }: { m: MoveRevie
 })
 
 /** Revisión de una partida: clasificación de jugadas, precisión, gráfico, momentos clave y explicaciones. */
-export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId: string; initialPly?: number } & ReviewNav) {
+export default function GameReviewView({ gameId, initialPly, level, ...nav }: { gameId: string; initialPly?: number; level: number } & ReviewNav) {
   /** `undefined`: cargando; `null`: no está en este dispositivo (borrada, o enlace de otro). */
   const [game, setGame] = useState<ImportedGame | null>()
   const [review, setReview] = useState<GameReview | null>(null)
@@ -363,9 +365,9 @@ export default function GameReviewView({ gameId, initialPly, ...nav }: { gameId:
         <span className="min-w-0 text-sm text-gray-400">
           <b className={RESULT[outcomeOf(game)].text}>{RESULT[outcomeOf(game)].label}</b> · {speedName(game.speed)} ·{' '}
           {new Date(game.playedAt).toLocaleDateString('es', { day: 'numeric', month: 'short', year: 'numeric' })}
-          {game.opening ? ` · ${openingName(game.opening)}` : ''}
         </span>
       </div>
+      <GameOpeningBar game={game} level={level} onPlay={(f, title) => nav.onPlay(f, game.userColor, ply, title)} onLine={(id) => nav.onLine(id, ply)} />
 
       {/* En PC y tableta: tablero a la izquierda (a la altura de la ventana) y la ficha de la jugada al lado. */}
       <div className="grid gap-4 md:grid-cols-[auto_minmax(0,1fr)] md:items-start">

@@ -31,6 +31,8 @@ import ConfirmDialog from '../../ui/ConfirmDialog'
 import { Progress } from './GameReviewView'
 import InsightsView, { type InsightsNav } from './InsightsView'
 import GameRow from './GameRow'
+import { useGameOpenings } from '../openings/gameOpenings'
+import { openingFamily } from '../../lib/gameOpening'
 import Highlights from './Highlights'
 import ConnectAccounts from '../home/ConnectAccounts'
 import ScoutView from './ScoutView'
@@ -295,9 +297,6 @@ export default function ReviewPage({
         <>
           <Highlights items={items} onOpen={(id) => nav.onOpenGame(id)} />
           <section className="space-y-2" aria-labelledby="all-title">
-            <h2 id="all-title" className="text-xl">
-              {t('Todas tus partidas')}
-            </h2>
             <GameList games={games} reviews={reviews} current={queue.running ? queue.current : undefined} onOpen={(id) => nav.onOpenGame(id)} />
           </section>
         </>
@@ -328,6 +327,9 @@ function BatteryOption() {
   )
 }
 
+/** Apertura elegida en el filtro: se conserva al abrir una partida y volver. */
+let lastFamily = ''
+
 function GameList({
   games,
   reviews,
@@ -340,18 +342,59 @@ function GameList({
   onOpen: (id: string) => void
 }) {
   const [shown, setShown] = useState(30)
+  const [picked, setPicked] = useState(lastFamily)
+  const openingOf = useGameOpenings(games)
+  /** Nombre de la apertura; '' mientras se calcula y el sitio no dio ninguno. */
+  const nameOf = (g: ImportedGame) => {
+    const o = openingOf(g.id)
+    return o === undefined ? (g.opening ?? '') : (o?.name ?? null)
+  }
+  const familyOf = (g: ImportedGame) => {
+    const name = nameOf(g)
+    return name ? openingFamily(name) : ''
+  }
+  const counts = new Map<string, number>()
+  for (const g of games) counts.set(familyOf(g), (counts.get(familyOf(g)) ?? 0) + 1)
+  counts.delete('')
+  const families = [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+  const family = counts.has(picked) ? picked : ''
+  const list = family ? games.filter((g) => familyOf(g) === family) : games
   return (
     <>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 id="all-title" className="text-xl">
+          {t('Todas tus partidas')}
+        </h2>
+        {families.length > 1 && (
+          <select
+            className="input w-full min-w-0 sm:w-auto"
+            aria-label={t('Filtrar por apertura')}
+            value={family}
+            onChange={(e) => {
+              lastFamily = e.target.value
+              setPicked(e.target.value)
+              setShown(30)
+            }}
+          >
+            <option value="">{t('Todas las aperturas')}</option>
+            {families.map(([f, n]) => (
+              <option key={f} value={f}>
+                {f} ({n})
+              </option>
+            ))}
+          </select>
+        )}
+      </div>
       <ul className="divide-y divide-gray-700 overflow-hidden rounded-[14px] bg-gray-800">
-        {games.slice(0, shown).map((g) => (
+        {list.slice(0, shown).map((g) => (
           <li key={g.id}>
-            <GameRow game={g} review={reviews.get(g.id)} analyzing={current === g.id} onOpen={() => onOpen(g.id)} />
+            <GameRow game={g} review={reviews.get(g.id)} analyzing={current === g.id} opening={nameOf(g)} onOpen={() => onOpen(g.id)} />
           </li>
         ))}
       </ul>
-      {games.length > shown && (
+      {list.length > shown && (
         <button className="btn w-full" onClick={() => setShown(shown + 50)}>
-          Ver más ({games.length - shown})
+          {t('Ver más')} ({list.length - shown})
         </button>
       )}
     </>

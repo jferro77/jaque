@@ -2698,3 +2698,12 @@ Pendiente: revisar a mano 10 partidas del usuario. Instalado en el móvil (ver a
 - El usuario veía lioso el tablero con tres flechas. Ahora (`features/review/arrows.ts`): tras la jugada, solo la amenaza (roja, a rayas)
   y solo si la hay; en «Ver la mejor», solo la buena (verde). La jugada hecha ya no lleva flecha: la marcan las casillas y la insignia.
   La guía «Las 12 clases» hace lo mismo. Instalado en el móvil (`adb install -r`, datos intactos); sin publicar.
+
+### Brillantes más generosos y publicación (2026-12-25)
+- Publicado en la web todo el análisis nuevo (fases 1–10) y los torneos.
+- Brillante (`TUNING.brilliant*`, `REVIEW_VERSION` 12): aciertos sobre los 9 de Chess.com, ordenador 5 → 8, móvil 5 → 7, gama baja 5 → 7;
+  de más, 0 → 1, 1 → 2 y 1 → 3. Detalle en la ficha 1 de `criterios-analisis.md`. Con 9 casos no hay examen independiente: se ajustó con todos; en el examen general cambia una jugada por perfil, a peor (gama baja: 714 → 713 aciertos).
+- Caso del usuario: 31.Txb7 (deja el alfil atacado por un peón) ya sale Brillante; está en `brilliant-bank.json`.
+- Error grave: probadas 14 variantes (límite 0,20–0,30, quedar por encima de la igualdad, material, regalo del rival) y ninguna mejora en
+  los tres perfiles: no se toca. En el móvil, de los 75 de Chess.com, 44 salen Error grave y 26 Error u Oportunidad perdida; 3 son de
+  teoría y 2 Imprecisión. Ninguno de nuestros graves es una jugada buena para Chess.com.

@@ -118,6 +118,10 @@ nuestro motor. Cambiar solo las bandas a las oficiales baja las graves de 135 a 
 La columna «Jaque» de los ejemplos es de cuando se escribieron (Fase 1); lo que sale ahora lo comprueba `review.gold.test.ts`.
 
 ### 1. Brillante (!!)
+> **Cambio del 2026-12-25** (manda sobre lo de abajo). El usuario echaba en falta brillantes. Hoy Chess.com define Brillante como un buen
+> sacrificio de pieza, más generoso con los niveles bajos; «difícil de encontrar» era su método antiguo. En Jaque ahora: pérdida de
+> hasta 0,05; ya no se descarta porque tomar la pieza permita mate en 1; y «ya ganado» es que la segunda dé +8 (jugador por debajo de 2000
+> y la mejor jugada), +7 (entrega la pieza que mueve) o +6 (el resto).
 **Definición.** Encuentras un buen sacrificio de pieza. [O]
 
 **Condiciones**

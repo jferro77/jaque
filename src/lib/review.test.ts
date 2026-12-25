@@ -375,17 +375,20 @@ describe('fronteras de las clases especiales (Fase 6)', () => {
     expect(first('6k1/5pp1/8/8/p7/8/5PPP/R5K1 w - - 0 1', 'Rxa4', 'a1a4', 0.7, 0.5, 'g7g6')).toBe('best')
     expect(first('6k1/5pp1/1p6/p7/1P6/8/5PPP/3R2K1 w - - 0 1', 'bxa5', 'b4a5', 0.7, 0.5, 'b6a5')).toBe('great')
   })
-  it('Brillante: «ya ganado» desde que la segunda jugada da +6', () => {
-    const cls = (second: number) =>
+  it('Brillante: «ya ganado» desde +7 si entrega la pieza que mueve, y desde +8 por debajo de 2000', () => {
+    const cls = (second: number, rating: number) =>
       buildReview({
         gameId: 'f',
         startFen: '4k3/4p3/3n4/8/8/8/8/3RK3 w - - 0 1',
         moves: ['Rxd6'],
-        evals: [{ depth: 16, lines: [{ cp: 650, pv: ['d1d6', 'e7d6'] }, { cp: second, pv: ['e1e2'] }] }, ev(-650, ['e7d6'])],
+        evals: [{ depth: 16, lines: [{ cp: 850, pv: ['d1d6', 'e7d6'] }, { cp: second, pv: ['e1e2'] }] }, ev(-850, ['e7d6'])],
         bookPlies: 0,
+        whiteRating: rating,
       }).moves[0].cls
-    expect(cls(590)).toBe('brilliant')
-    expect(cls(610)).not.toBe('brilliant')
+    expect(cls(690, 2200)).toBe('brilliant')
+    expect(cls(715, 2200)).not.toBe('brilliant')
+    expect(cls(790, 1500)).toBe('brilliant')
+    expect(cls(810, 1500)).not.toBe('brilliant')
   })
   it('Teoría: dos jugadas más de cada bando tras un libro largo, si no se pierde nada', () => {
     const moves = ['Nf3', 'Nf6', 'Ng1', 'Ng8', 'Nf3', 'Nf6', 'Ng1', 'Nc6', 'Nf3', 'Nb8', 'Ng1', 'Ng8', 'Nc3', 'Nc6', 'Nb1', 'Nb8', 'e4', 'e5', 'd3', 'd6']

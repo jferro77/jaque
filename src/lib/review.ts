@@ -20,7 +20,7 @@ import { t } from '../i18n/index.ts'
  * Cambia al subir umbrales o fórmulas. Lo ya analizado con otra versión sigue valiendo: actualizar la app nunca lo
  * rehace sola (tarda y gasta batería); se puede pedir en los ajustes del análisis.
  */
-export const REVIEW_VERSION = 11
+export const REVIEW_VERSION = 12
 
 export type MoveClass =
   | 'brilliant'
@@ -133,15 +133,16 @@ export const TUNING = {
   missGift: 0.1,
   missWon: 0.97,
   missAfter: 0.3,
-  /** Brillante: pérdida máxima (y bajo 1000), EP mínimo después, «ya ganado» (winProb de la 2.ª línea: 0,901 es +6). */
-  brilliantLoss: 0.02,
-  brilliantLossLow: 0.03,
+  /** Brillante: pérdida máxima, EP mínimo después y «ya ganado» (winProb de la 2.ª línea: 0,901 es +6; 0,93, +7). */
+  brilliantLoss: 0.05,
   brilliantAfter: 0.5,
   brilliantDecided: 0.901,
+  /** «Ya ganado» si se entrega la propia pieza que se mueve (y no otra que se deja en prise): se pide menos. */
+  brilliantDecidedActive: 0.93,
+  /** Y por debajo de 2000, si además es la mejor jugada (+8): Chess.com es más generoso con los niveles más bajos. */
+  brilliantDecidedLow: 0.95,
   /** ¿Cuenta como sacrificio dejar en prise una pieza que ya estaba atacada (y se podía salvar)? */
   keepHanging: true,
-  /** ¿Se descarta el Brillante si tomar la pieza permite mate en 1 (trampa obvia)? */
-  mateTrap: false,
   /** Gran jugada: hueco mínimo con la 2.ª línea (desde 1200 y por debajo) y EP mínimo después. */
   greatGap: 0.09,
   greatGapLow: 0.08,
@@ -446,17 +447,6 @@ function savable(before: Chess, sq: Square, me: 'w' | 'b'): boolean {
     before.undo()
     return !hang || hang.gain < 2
   })
-}
-
-/** ¿Tomar la pieza entregada permite mate en 1? (trampa obvia, §7.2) */
-function captureAllowsMate(after: Chess, sq: Square): boolean {
-  const caps = capturesOn(after, sq)
-  if (!caps.length) return false
-  const cheapest = caps.reduce((a, b) => (pieceValue(b.piece) < pieceValue(a.piece) ? b : a))
-  after.move(cheapest)
-  const mate = hasMateIn1(after)
-  after.undo()
-  return mate
 }
 
 type Threat = 'sacrifice' | 'fork' | 'mate' | 'attack'
@@ -1140,24 +1130,25 @@ export function buildReview(input: ReviewInput, depth = 0, now = Date.now()): Ga
       if (prev?.san.includes('x') && lines[0]?.pv[0]?.slice(2, 4) === prev.uci.slice(2, 4)) dropMaterial(missed)
     }
 
-    // Especiales positivos (§7.2, §7.3). «Ya ganado»: la 2.ª línea da mate o al menos +6 (Brillante) o +7 (Gran jugada).
+    // Especiales positivos (§7.2, §7.3). «Ya ganado»: la 2.ª línea da mate o al menos +6 (Brillante; +7 u +8 en
+    // los casos de `TUNING`) o +7 (Gran jugada).
     let sacrifice: Sacrifice | null = null
     const second = lines[1]
     const decidedAt = (x: number) => (second ? winProb(second) >= x || (second.mate ?? 0) > 0 : winProb(sBefore) >= x)
-    const decided = decidedAt(TUNING.brilliantDecided)
-    const sacMaxLoss = rating < 1000 ? TUNING.brilliantLossLow : TUNING.brilliantLoss
     if (!mated && cls !== 'book' && cls !== 'forced' && !move.promotion && loss <= 0.1) {
       sacrifice = findSacrifice(before, move, chess, 2, out[i - 1]?.fenBefore)
       if (sacrifice && VALUE[sacrifice.piece] < 3) sacrifice = null
     }
+    /** Entrega la propia pieza que mueve. */
+    const active = sacrifice?.square === move.to
+    const decided = decidedAt(rating < 2000 && cls === 'best' ? TUNING.brilliantDecidedLow : active ? TUNING.brilliantDecidedActive : TUNING.brilliantDecided)
     if (
       sacrifice &&
       (cls === 'best' || cls === 'excellent' || cls === 'good') &&
-      loss <= sacMaxLoss &&
+      loss <= TUNING.brilliantLoss &&
       wpAfter >= TUNING.brilliantAfter &&
       !decided &&
-      !before.isCheck() &&
-      !(captureAllowsMate(chess, sacrifice.square) && (VALUE[sacrifice.piece] < 5 || (TUNING.mateTrap && rating >= 1200)))
+      !before.isCheck()
     ) {
       cls = 'brilliant'
       rule = 'sacrifice'

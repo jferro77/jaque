@@ -742,7 +742,7 @@ export default function App() {
           </div>
         </div>
       )}
-      <Toasts />
+      <Toasts onAchievements={() => go({ name: 'achievements' })} />
       <LevelUp />
       <SuccessDialog onNavigate={(v) => go(v)} />
       <UpdateToast />

@@ -2742,3 +2742,17 @@ Pendiente: revisar a mano 10 partidas del usuario. Instalado en el móvil (ver a
   pendientes salvo que al acabar se pulse «Añadir a mi repertorio». Al terminar una línea, «Seguir jugando» desde ahí.
 - Las partidas de rivales y amigos enseñan la apertura que dio Lichess o Chess.com, sin practicar. «Tus puntos débiles» sigue agrupando
   por el nombre del sitio. **Sin publicar** ni instalar.
+
+### Logros nuevos (2026-12-25)
+- De 48 a **102** (54 nuevos: 16 medios, 24 difíciles y 14 épicos). Los de antes no cambian de condición ni se pierden; ahora todos llevan
+  dificultad y área. El metal de la medalla dice la dificultad (bronce, plata, oro, morado), con barras de 1 a 4.
+- Lógica con tests: `lib/gameFeats.ts` (hazañas de partidas) y `lib/studyFeats.ts` (estudio). Salen de lo que ya se guarda; en la duda no cuentan:
+  fuera las partidas con ayudas y las del entrenador por debajo del nivel 3; remontar o ganar un final no vale por tiempo ni con abandono en mala posición.
+- Calibrado con 2.500 partidas evaluadas de Lichess (1400–1650), por victoria: sin errores 5 %, remontada 11 %, final igualado 5,6 %, perfecta de 30
+  jugadas 0,6 %. `lib/testHistory.ts` inventa un historial con esas frecuencias (150 partidas, 160 puzzles) y un test vigila que salgan pocos.
+- Al actualizar (`ACHIEVEMENT_SET` en `store.ts`), los que ya se cumplen se dan con un solo aviso, sin XP y sin anunciarlos a los amigos
+  (`bulk` en la tabla `achievements`). Igual si llegan 4 o más a la vez (importar, sincronizar). Al añadir logros, súbelo.
+- El resumen de partidas (`gameStatsCache2`) se rehace una vez al abrir. Supabase no cambia.
+- Descartados por no poder comprobarse: puntuación real en el torneo, ganar sin mirar el tablero, conversión de ventajas (se guarda igual aunque
+  falles), seguir tu repertorio en una partida (cambia si lo editas; se usa la teoría), y partidas al ritmo lento «pensando bien».
+- **Sin publicar** ni instalar.

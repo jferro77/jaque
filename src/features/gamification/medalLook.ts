@@ -1,12 +1,30 @@
-import type { Achievement } from '../../lib/achievements'
+import type { Achievement, AchievementArea, Difficulty } from '../../lib/achievements'
+import { tk } from '../../i18n'
 import type { IconName } from '../../ui/Icon'
 import { parseSeasonId, pillarOfTheme } from '../../lib/weekly'
 import { PILLAR_LOOK } from '../lessons/look'
 
 /** El congelador va con la racha: solo tendría una medalla suelta. */
 export const familyOf = (a: Achievement) => (a.id.startsWith('freeze') ? 'streak' : a.id.startsWith('season:') ? 'season' : a.id.replace(/-\d+$/, ''))
-/** Las medallas de temporada (NEW-013) son de oro. */
-export const tierOf = (a: Achievement) => (a.id.startsWith('season:') ? 2 : Number(a.id.match(/-(\d+)$/)?.[1] ?? 1) - 1)
+
+/** Dificultad: nombre (pasar por `t()`), barras encendidas (de 4) y metal de la medalla. */
+export const DIFFICULTY_LOOK: Record<Difficulty, { name: string; bars: number; metal: number }> = {
+  easy: { name: tk('Fácil'), bars: 1, metal: 0 },
+  medium: { name: tk('Media'), bars: 2, metal: 1 },
+  hard: { name: tk('Difícil'), bars: 3, metal: 2 },
+  epic: { name: tk('Épica'), bars: 4, metal: 4 },
+}
+
+export const AREA_LOOK: Record<AchievementArea, { name: string; icon: IconName; color: string }> = {
+  games: { name: tk('Partidas'), icon: 'swords', color: 'var(--color-calc)' },
+  puzzles: { name: tk('Puzzles'), icon: 'puzzles', color: 'var(--color-tactics)' },
+  openings: { name: tk('Aperturas'), icon: 'branches', color: 'var(--color-openings)' },
+  endgames: { name: tk('Finales'), icon: 'rook', color: 'var(--color-endgames)' },
+  lessons: { name: tk('Lecciones'), icon: 'lessons', color: 'var(--color-strategy)' },
+  review: { name: tk('Repaso'), icon: 'refresh', color: 'var(--color-middlegame)' },
+  tournaments: { name: tk('Torneos'), icon: 'trophy', color: 'var(--color-gold)' },
+  habit: { name: tk('Constancia'), icon: 'flame', color: 'var(--color-flame)' },
+}
 
 /** NEW-013: glifo de cada tema de los retos semanales (los demás, el de su pilar). */
 const THEME_GLYPH: Record<string, IconName> = {
@@ -54,6 +72,37 @@ export const FAMILY_LOOK: Record<string, { icon: IconName; color: string }> = {
   brilliant: { icon: 'diamond', color: 'var(--color-calc)' },
   upset: { icon: 'crown', color: 'var(--color-strategy)' },
   season: { icon: 'calendar', color: 'var(--color-flame)' },
+  sac: { icon: 'diamond', color: 'var(--color-calc)' },
+  duo: { icon: 'diamond', color: 'var(--color-calc)' },
+  clean: { icon: 'check', color: 'var(--color-ok)' },
+  perfect: { icon: 'star', color: 'var(--color-gold)' },
+  comeback: { icon: 'heart', color: 'var(--color-coral)' },
+  giants: { icon: 'crown', color: 'var(--color-strategy)' },
+  wins: { icon: 'flame', color: 'var(--color-flame)' },
+  mates: { icon: 'target', color: 'var(--color-tactics)' },
+  smother: { icon: 'knight', color: 'var(--color-tactics)' },
+  long: { icon: 'clock', color: 'var(--color-analysis)' },
+  coach: { icon: 'swords', color: 'var(--color-calc)' },
+  theory: { icon: 'book', color: 'var(--color-openings)' },
+  lines: { icon: 'branches', color: 'var(--color-openings)' },
+  endwin: { icon: 'rook', color: 'var(--color-endgames)' },
+  endclean: { icon: 'crown', color: 'var(--color-endgames)' },
+  finals: { icon: 'swords', color: 'var(--color-endgames)' },
+  hardfinals: { icon: 'diamond', color: 'var(--color-endgames)' },
+  hard: { icon: 'bolt', color: 'var(--color-tactics)' },
+  run: { icon: 'target', color: 'var(--color-tactics)' },
+  tools: { icon: 'puzzles', color: 'var(--color-tactics)' },
+  blind: { icon: 'eye', color: 'var(--color-calc)' },
+  stars: { icon: 'star', color: 'var(--color-gold)' },
+  boss: { icon: 'swords', color: 'var(--color-strategy)' },
+  masters: { icon: 'crown', color: 'var(--color-strategy)' },
+  memory: { icon: 'branches', color: 'var(--color-middlegame)' },
+  fixed: { icon: 'refresh', color: 'var(--color-calc)' },
+  prep: { icon: 'calendar', color: 'var(--color-gold)' },
+  cup: { icon: 'trophy', color: 'var(--color-gold)' },
+  weekly: { icon: 'trophy', color: 'var(--color-flame)' },
+  days: { icon: 'calendar', color: 'var(--color-flame)' },
+  mix: { icon: 'star', color: 'var(--color-flame)' },
 }
 
 export function medalIcon(a: Achievement): IconName {
@@ -63,7 +112,7 @@ export function medalIcon(a: Achievement): IconName {
   return FAMILY_LOOK[familyOf(a)]?.icon ?? 'trophy'
 }
 
-/** Bronce, plata, oro, platino y diamante según el escalón del logro. */
+/** Bronce, plata, oro, platino y diamante. En los logros, el metal dice la dificultad (`DIFFICULTY_LOOK`). */
 export const MEDAL_METAL = [
   'from-[#e7a36a] to-[#9c5a2b]',
   'from-[#eef1f6] to-[#9aa3b5]',

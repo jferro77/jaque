@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { ACHIEVEMENTS, almostThere, newlyUnlocked, progress, unlocked, type GamiStats } from './achievements.ts'
 import { dailyPuzzlePick, tierForLevel } from './dailyPuzzle.ts'
+import { EMPTY_GAME_FEATS } from './gameFeats.ts'
+import { NO_STUDY, studyFeats } from './studyFeats.ts'
 import { DEFAULT_REMINDERS, planReminders } from './reminders.ts'
 import { answer, bestScores, currentIndex, end, isOver, skip, startRating, startRun, targetRating, timeLeft } from './rush.ts'
 import { computeStreak, MAX_FREEZES } from './streak.ts'
@@ -166,6 +168,7 @@ describe('logros', () => {
     totalXp: 0, longestStreak: 0, puzzlesSolved: 0, lessonsCompleted: 0, dailyPuzzles: 0, goalDays: 0, openingLines: 0,
     mistakesFixed: 0, bestRush: 0, bestSurvival: 0, bestStreakRun: 0, puzzleRating: 0, freezesUsed: 0,
     gamesAnalyzed: 0, bestGameAccuracy: 0, brilliantsTotal: 0, bestUpset: 0,
+    ...EMPTY_GAME_FEATS, ...studyFeats(NO_STUDY),
   }
   it('ids únicos y desbloqueo por umbral', () => {
     expect(new Set(ACHIEVEMENTS.map((a) => a.id)).size).toBe(ACHIEVEMENTS.length)

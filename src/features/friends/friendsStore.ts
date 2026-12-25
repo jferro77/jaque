@@ -163,7 +163,7 @@ async function publishFeats(myId: string, elo: number | null): Promise<void> {
   const mine: Feat[] = [
     ...levelFeats(events, since),
     ...siteEloFeats(games, links, since),
-    ...achievements.filter((a) => a.at >= since).map((a): Feat => ({ kind: 'achievement', value: a.id, at: a.at })),
+    ...achievements.filter((a) => a.at >= since && !a.bulk).map((a): Feat => ({ kind: 'achievement', value: a.id, at: a.at })),
     ...(mark ? [mark] : []),
   ]
   const have = new Set(sent.map((f) => `${f.kind}:${f.value}`))

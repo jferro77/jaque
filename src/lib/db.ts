@@ -85,6 +85,8 @@ export interface SyncMeta {
 export interface UnlockedAchievement {
   id: string
   at: number
+  /** Concedido con otros de golpe por el historial (`unlockNew`): no se anuncia a los amigos. */
+  bulk?: true
 }
 
 /** Variantes probadas en la revisión de una partida (NEW-020). Solo en el dispositivo (no se sincronizan). */

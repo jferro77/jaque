@@ -1,3 +1,4 @@
+import achievements from './achievements.ts'
 import app from './app.ts'
 import review from './review.ts'
 import gamification from './gamification.ts'
@@ -35,5 +36,5 @@ import friends from './friends.ts'
 import tournament from './tournament.ts'
 import gameOpening from './gameOpening.ts'
 
-const en: Record<string, string> = { ...app, ...review, ...gamification, ...plan, ...screens, ...analysis, ...look, ...play, ...variations, ...practices, ...convert, ...levelPath, ...vision, ...improve6, ...improve7, ...improve8, ...improve9, ...improve10, ...improve11, ...improve12, ...improve13, ...review4, ...reviewScreen, ...moveWhy, ...diversion3, ...diversion4, ...diversion5, ...diversion6, ...diversion7, ...diversion8, ...diversion9, ...iconos, ...friends, ...tour, ...tournament, ...gameOpening }
+const en: Record<string, string> = { ...achievements, ...app, ...review, ...gamification, ...plan, ...screens, ...analysis, ...look, ...play, ...variations, ...practices, ...convert, ...levelPath, ...vision, ...improve6, ...improve7, ...improve8, ...improve9, ...improve10, ...improve11, ...improve12, ...improve13, ...review4, ...reviewScreen, ...moveWhy, ...diversion3, ...diversion4, ...diversion5, ...diversion6, ...diversion7, ...diversion8, ...diversion9, ...iconos, ...friends, ...tour, ...tournament, ...gameOpening }
 export default en

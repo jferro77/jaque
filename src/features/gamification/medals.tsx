@@ -2,14 +2,27 @@ import type { Achievement } from '../../lib/achievements'
 import Icon from '../../ui/Icon'
 import RichIcon from '../../ui/RichIcon'
 import { richFor } from '../../ui/art/iconMap'
-import { MEDAL_METAL, medalIcon, tierOf } from './medalLook'
+import { t } from '../../i18n'
+import type { Difficulty } from '../../lib/achievements'
+import { DIFFICULTY_LOOK, MEDAL_METAL, medalIcon } from './medalLook'
 
+/** Dificultad en barras, como la cobertura del móvil (1 a 4); se entiende sin depender del color. */
+export function DifficultyBars({ level, className = '' }: { level: Difficulty; className?: string }) {
+  const { name, bars } = DIFFICULTY_LOOK[level]
+  return (
+    <span role="img" aria-label={t('Dificultad: {level}', { level: t(name) })} className={`inline-flex items-end gap-0.5 ${className}`}>
+      {[1, 2, 3, 4].map((n) => (
+        <span key={n} className={`w-1 rounded-sm ${n <= bars ? 'bg-current' : 'bg-current opacity-25'}`} style={{ height: 3 + n * 2 }} />
+      ))}
+    </span>
+  )
+}
 
-/** Medalla: metal según el escalón y glifo de la familia. Bloqueada, anillo de progreso y candado. */
+/** Medalla: metal según la dificultad y glifo de la familia. Bloqueada, anillo de progreso y candado. */
 export function Medal({ a, at, p = 0, size = 64 }: { a: Achievement; at?: number; p?: number; size?: number }) {
   const r = 46
   const c = 2 * Math.PI * r
-  const metal = MEDAL_METAL[tierOf(a)] ?? MEDAL_METAL[0]
+  const metal = MEDAL_METAL[DIFFICULTY_LOOK[a.difficulty].metal]
   return (
     <span className="relative grid shrink-0 place-items-center" style={{ width: size, height: size }}>
       {!at && (

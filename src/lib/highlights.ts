@@ -1,6 +1,7 @@
 import type { GameReview, MoveReview, PlayerSummary } from './review.ts'
 import type { ImportedGame } from './types.ts'
 import { t } from '../i18n/index.ts'
+import { gameFeats } from './gameFeats.ts'
 
 /** Partidas destacadas de un periodo: mejor precisión, más brillantes, mejor rendimiento, mejor victoria. */
 
@@ -204,5 +205,5 @@ export function gameStats(items: GameItem[]) {
     const theirs = opponentOf(game).rating
     if (outcomeOf(game) === 'win' && mine && theirs) bestUpset = Math.max(bestUpset, theirs - mine)
   }
-  return { gamesAnalyzed, bestGameAccuracy, brilliantsTotal, bestUpset }
+  return { gamesAnalyzed, bestGameAccuracy, brilliantsTotal, bestUpset, ...gameFeats(items) }
 }

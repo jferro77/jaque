@@ -71,7 +71,7 @@ describe('periodSummary', () => {
 describe('gameStats', () => {
   it('estadísticas para los logros', () => {
     const won = { ...game('w', 1, '1-0', 1800), whiteRating: 1500 }
-    expect(gameStats([item(won, side(91.7, 2)), item(game('l', 1, '0-1', 2000), side(60, 1)), item(game('n', 1, '1-0'))])).toEqual({
+    expect(gameStats([item(won, side(91.7, 2)), item(game('l', 1, '0-1', 2000), side(60, 1)), item(game('n', 1, '1-0'))])).toMatchObject({
       gamesAnalyzed: 2,
       bestGameAccuracy: 91,
       brilliantsTotal: 3,

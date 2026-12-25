@@ -1,4 +1,5 @@
 import { db as defaultDb, type JaqueDB } from './db'
+import { EMPTY_GAME_FEATS } from './gameFeats'
 import { gameStats } from './highlights'
 
 /**
@@ -9,8 +10,9 @@ import { gameStats } from './highlights'
  */
 export type GameStats = ReturnType<typeof gameStats>
 
-const ID = 'gameStatsCache'
-export const EMPTY_GAME_STATS: GameStats = { gamesAnalyzed: 0, bestGameAccuracy: 0, brilliantsTotal: 0, bestUpset: 0 }
+/** Con otro nombre cada vez que el resumen lleva datos nuevos: el guardado de antes no los tiene. */
+const ID = 'gameStatsCache2'
+export const EMPTY_GAME_STATS: GameStats = { gamesAnalyzed: 0, bestGameAccuracy: 0, brilliantsTotal: 0, bestUpset: 0, ...EMPTY_GAME_FEATS }
 
 /** Recalcula el resumen leyendo partidas y análisis, y lo guarda. */
 export async function refreshGameStats(d: JaqueDB = defaultDb): Promise<GameStats> {

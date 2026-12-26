@@ -15,6 +15,9 @@ const LETTERS = ['k', 'q', 'r', 'b', 'n', 'p'] as const
 /** Mover piezas, borrar o la pieza que se pone al tocar (letra FEN). */
 type Tool = 'move' | 'erase' | (string & {})
 
+/** Movimiento a partir del cual es un arrastre y no un toque. */
+const DRAG_PX = 8
+
 const isWhite = (p: string) => p !== p.toLowerCase()
 const label = (p: string) => (isWhite(p) ? t('{piece} (blancas)', { piece: pieceName(p.toLowerCase()) }) : t('{piece} (negras)', { piece: pieceName(p.toLowerCase()) }))
 /** `P` → `wp`, `n` → `bN` (nombres de `PieceImg`). */
@@ -67,10 +70,24 @@ export default function PositionEditor({ fen, orientation, onDone, onCancel }: {
     api.current.set({ orientation: side, ...(api.current.getFen() !== board && { fen: board }) })
   })
 
-  const grab = (p: string) => (e: React.MouseEvent | React.TouchEvent) => {
-    if ('button' in e && e.button !== 0) return
-    const role = ROLES[LETTERS.indexOf(p.toLowerCase() as (typeof LETTERS)[number])]
-    api.current?.dragNewPiece({ role, color: isWhite(p) ? 'white' : 'black' }, e.nativeEvent as MouchEvent, true)
+  /**
+   * Arrastrar desde la paleta. Hasta que el dedo no se mueve no se le pasa nada a chessground: al soltar anula el «click», y con
+   * el dedo un toque nunca llegaba a elegir la pieza.
+   */
+  const press = useRef<{ x: number; y: number; dragged: boolean } | null>(null)
+  const grab = {
+    onPointerDown: (e: React.PointerEvent<HTMLButtonElement>) => {
+      press.current = e.button === 0 ? { x: e.clientX, y: e.clientY, dragged: false } : null
+      e.currentTarget.setPointerCapture(e.pointerId)
+    },
+    onPointerMove: (e: React.PointerEvent<HTMLButtonElement>) => {
+      const at = press.current
+      if (!at || at.dragged || !e.buttons || Math.hypot(e.clientX - at.x, e.clientY - at.y) < DRAG_PX) return
+      at.dragged = true
+      const p = e.currentTarget.dataset.piece!
+      const role = ROLES[LETTERS.indexOf(p.toLowerCase() as (typeof LETTERS)[number])]
+      api.current?.dragNewPiece({ role, color: isWhite(p) ? 'white' : 'black' }, e.nativeEvent as unknown as MouchEvent, true)
+    },
   }
   const load = (next: string) => setSetup(setupFromFen(next))
   const squares = side === 'white' ? SQUARES : [...SQUARES].reverse()
@@ -82,7 +99,7 @@ export default function PositionEditor({ fen, orientation, onDone, onCancel }: {
     LETTERS.map((l) => {
       const p = white ? l.toUpperCase() : l
       return (
-        <button key={p} type="button" className={pieceClass(tool === p)} aria-pressed={tool === p} aria-label={label(p)} onMouseDown={grab(p)} onTouchStart={grab(p)} onClick={() => setTool(tool === p ? 'move' : p)}>
+        <button key={p} type="button" className={pieceClass(tool === p)} aria-pressed={tool === p} aria-label={label(p)} data-piece={p} {...grab} onClick={() => !press.current?.dragged && setTool(tool === p ? 'move' : p)}>
           <PieceImg piece={imgCode(p)} size={36} />
         </button>
       )

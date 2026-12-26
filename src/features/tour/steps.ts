@@ -1,4 +1,5 @@
 import { t } from '../../i18n'
+import { isNative } from '../../lib/native'
 import type { View } from '../../lib/route'
 import type { CoachMood } from '../../ui/coachPrefs'
 import type { RichIconName } from '../../ui/RichIcon'
@@ -90,7 +91,7 @@ export const CHAPTERS: Chapter[] = [
     { id: 'games-list', view: { name: 'review' }, target: ['review-list'], mood: 'explica', title: t('Trae tus partidas'), text: t('Conecta Lichess o Chess.com y se descargan solas. Al analizarlas, cada jugada lleva su nota: brillante, buena, error…') },
     { id: 'games-why', view: { name: 'review' }, target: ['review-list'], mood: 'piensa', title: t('El porqué de cada jugada'), text: t('Al abrir una partida analizada ves por qué una jugada es buena y qué plan sigue, o cómo castiga el rival tu fallo.') },
     { id: 'games-opening', view: { name: 'review' }, target: ['review-list'], mood: 'anima', title: t('Practica tu apertura'), text: t('Dentro de una partida, toca el nombre de la apertura para jugarla otra vez o repasar sus jugadas.') },
-    { id: 'games-add', view: { name: 'review' }, target: ['review-add'], mood: 'pista', title: t('Partidas contra bots'), text: t('Las de 960 llegan solas. Las de bots, no: en Chess.com copia el PGN de la partida y pégalo aquí.') },
+    { id: 'games-add', view: { name: 'review' }, target: ['review-add'], mood: 'pista', title: t('Partidas contra bots'), text: isNative() ? t('Las de 960 llegan solas. Las de bots, no: en Chess.com toca Opciones, Exportar PGN y elige Jaque.') : t('Las de 960 llegan solas. Las de bots, no: en Chess.com copia el PGN de la partida y pégalo aquí.') },
     { id: 'games-report', view: { name: 'review', tab: 'report' }, target: ['tab-report'], mood: 'pista', title: t('Tus puntos débiles'), text: t('En qué fallas más y qué hacer para arreglarlo.') },
     { id: 'games-tree', view: { name: 'review', tab: 'tree' }, target: ['tab-tree'], mood: 'piensa', title: t('Tus aperturas'), text: t('Qué juegas de verdad al empezar y cómo te va con cada jugada.') },
     { id: 'games-scout', view: { name: 'review', tab: 'scout' }, target: ['tab-scout'], mood: 'piensa', title: t('Estudia a un rival'), text: t('Escribe su usuario y mira qué suele jugar, antes de que os enfrentéis.') },

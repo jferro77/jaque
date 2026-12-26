@@ -2817,4 +2817,11 @@ Pendiente: revisar a mano 10 partidas del usuario. Instalado en el móvil (ver a
 ### Instalado en el móvil (2026-12-26)
 - `app.jaque` en el Poco F3 con `adb install -r` (commit 9a24650), con copia previa; datos intactos y las 151 revisiones en la versión 13.
 - En el móvil: «Compartir» un PGN abre «Añadir una partida»; pasar de jugada en la revisión, 78 ms de mediana (peor, 202); leer los repasos y
-  puzzles que miran los logros, menos de 30 ms. Sin probar: qué manda la app de Chess.com al compartir (PGN o enlace).
+  puzzles que miran los logros, menos de 30 ms.
+
+### Probado en el móvil con toques reales (2026-12-26)
+- Colocar piezas no respondía al dedo: chessground anula el «click» al soltar. Ahora un toque elige la pieza y solo se arrastra al mover el
+  dedo 8 px (`DRAG_PX`, `PositionEditor.tsx`). Prueba táctil en `e2e/position-editor.spec.ts`.
+- La app de Chess.com, con «Compartir», manda solo un enlace; la partida sale de **Opciones → Exportar PGN → Revisar en Jaque** (probado con
+  una de 960). Las instrucciones de «Añadir una partida» y del tutorial dicen eso en Android. Sin probar con una partida real contra un bot.
+- 16 pantallas recorridas: sin errores de consola ni nada fuera de la pantalla.

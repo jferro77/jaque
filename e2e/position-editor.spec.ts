@@ -60,3 +60,42 @@ test('Análisis: flecha con la mejor jugada, y colocar las piezas a mano', async
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/montada.png` })
   errors.check()
 })
+
+test('Colocar piezas con el dedo: tocar pieza y casilla, y arrastrar desde la paleta', async ({ browser }) => {
+  const context = await browser.newContext({ viewport: { width: 393, height: 873 }, hasTouch: true, isMobile: true, locale: 'es-ES', serviceWorkers: 'block' })
+  const page = await context.newPage()
+  await skipOnboarding(page)
+  await page.goto('/?v=analysis')
+  await settled(page)
+  await page.getByRole('button', { name: 'Colocar piezas' }).tap()
+  await page.getByRole('button', { name: 'Vaciar' }).tap()
+  await page.evaluate(() => window.scrollTo(0, 0))
+
+  const knight = page.getByRole('button', { name: 'caballo (blancas)', exact: true })
+  await knight.tap()
+  await expect(knight).toHaveAttribute('aria-pressed', 'true')
+  await page.getByRole('button', { name: 'f5', exact: true }).tap()
+  await expect(page.getByRole('button', { name: 'f5: caballo (blancas)' })).toBeVisible()
+  await knight.tap()
+  await expect(knight).toHaveAttribute('aria-pressed', 'false')
+
+  const cdp = await context.newCDPSession(page)
+  const drag = async (from: { x: number; y: number }, to: { x: number; y: number }) => {
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [from] })
+    for (let i = 1; i <= 8; i++) {
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: from.x + ((to.x - from.x) * i) / 8, y: from.y + ((to.y - from.y) * i) / 8 }] })
+      await page.waitForTimeout(20)
+    }
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+  }
+  const board = (await page.locator('.cg-wrap:not(.piece-icon)').boundingBox())!
+  const center = (sq: string) => ({ x: board.x + ((sq.charCodeAt(0) - 96.5) * board.width) / 8, y: board.y + ((8.5 - Number(sq[1])) * board.height) / 8 })
+  const rook = (await page.getByRole('button', { name: 'torre (blancas)' }).boundingBox())!
+  await drag({ x: rook.x + 20, y: rook.y + 20 }, center('a1'))
+  await drag(center('f5'), center('d5'))
+  // Con «Borrar» se ven los nombres de las casillas ocupadas.
+  await page.getByRole('button', { name: 'Borrar piezas' }).tap()
+  await expect(page.getByRole('button', { name: 'a1: torre (blancas)' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'd5: caballo (blancas)' })).toBeVisible()
+  await context.close()
+})

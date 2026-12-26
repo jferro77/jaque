@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom'
 import { t } from '../../i18n'
 import { Chess } from '../../lib/chessjs'
 import type { ImportedGame } from '../../lib/db'
+import { isNative } from '../../lib/native'
 import { guessColor, parsePgn, type PasteProblem } from '../../lib/pgnImport'
 import { trapFocus } from '../../ui/focus'
 import { GameButton } from '../../ui/game'
@@ -13,14 +14,21 @@ import KindChips from './KindChips'
 import { alreadyImported, myNames, savePasted } from './pasteStore'
 
 const PROBLEM: Record<Exclude<PasteProblem, 'empty'>, string> = {
-  link: t('Eso es un enlace. En Chess.com toca Compartir, elige PGN y copia el texto.'),
+  link: isNative()
+    ? t('Eso es solo un enlace. En la partida de Chess.com toca Opciones, Exportar PGN y elige Jaque.')
+    : t('Eso es un enlace. En Chess.com toca Compartir, elige PGN y copia el texto.'),
   many: t('Hay varias partidas. Pégalas de una en una.'),
   variant: t('Esta variante tiene otras reglas y el motor no la puede analizar.'),
   position: t('La posición inicial no se puede analizar.'),
   invalid: t('No parece una partida. Copia el PGN entero.'),
 }
 
-const STEPS: { icon: IconName; label: string }[] = [
+/** En el móvil, el botón «Compartir» de Chess.com solo manda un enlace: la partida sale de «Exportar PGN». */
+const STEPS: { icon: IconName; label: string }[] = isNative() ? [
+  { icon: 'more', label: t('En Chess.com, Opciones') },
+  { icon: 'share', label: t('Exportar PGN') },
+  { icon: 'rook', label: t('Elige Jaque') },
+] : [
   { icon: 'share', label: t('Comparte en Chess.com') },
   { icon: 'copy', label: t('Copia el PGN') },
   { icon: 'download', label: t('Pégalo aquí') },

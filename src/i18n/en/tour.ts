@@ -103,5 +103,6 @@ export default {
   'Practica tu apertura': "Practise your opening",
   'Dentro de una partida, toca el nombre de la apertura para jugarla otra vez o repasar sus jugadas.': "Inside a game, tap the opening's name to play it again or review its moves.",
   'Partidas contra bots': "Games against bots",
+  'Las de 960 llegan solas. Las de bots, no: en Chess.com toca Opciones, Exportar PGN y elige Jaque.': "960 games arrive by themselves. Bot games don't: on Chess.com tap Options, Export PGN and choose Jaque.",
   'Las de 960 llegan solas. Las de bots, no: en Chess.com copia el PGN de la partida y pégalo aquí.': "960 games arrive by themselves. Bot games don't: copy the game's PGN on Chess.com and paste it here.",
 }

@@ -170,7 +170,7 @@ export default function ReviewPage({
       </div>
       <IconTabs items={tabs} active={tab} onPick={setTab} color={ANALYSIS} label={t('Secciones')} />
       {tab === 'games' && (
-        <button className="btn min-h-12 w-full" onClick={() => setPaste('')}>
+        <button className="btn min-h-12 w-full" data-tour="review-add" onClick={() => setPaste('')}>
           <RichIcon name="robot" size={24} /> {t('Añadir partida contra un bot')}
         </button>
       )}

@@ -2801,3 +2801,15 @@ Pendiente: revisar a mano 10 partidas del usuario. Instalado en el móvil (ver a
 - Las tareas nuevas usan los tipos de tarea que ya había (`play` y `count` en `game`): un móvil con una versión anterior no falla al sincronizar el plan.
 - La partida del plan solo se marca si es de esa modalidad y un ritmo parecido, jugada aquí o fuera (`fitsSpec`). Sin ritmo ni 960, vale cualquiera.
 - Supabase no cambia. Falta publicar en la web e instalarlo en el móvil.
+
+### Pieza regalada yendo ganando (2026-12-26)
+- Era cierto: con mucha ventaja, dejarse una pieza podía salir Brillante. Ahora (`isGiveaway`, `TUNING.giveawayLoss` y `giveawayTrap`,
+  `REVIEW_VERSION` 13), si la entrega cuesta medio peón o más, tiene que verse que tomarla le sale mal al rival. Las partidas con
+  evaluaciones guardadas se ponen al día solas.
+- Brillantes en el banco: ordenador 9 → 8, móvil 9 → 8, gama baja 10 → 10, con los mismos aciertos (8, 7 y 7). Partidas del usuario: 29 → 23.
+- 11 casos «pieza regalada» en `brilliant-bank.json`. Límite conocido: una trampa que cuesta medio peón o más, si el motor no analizó la
+  captura, se queda en Excelente o Buena. Detalle en la ficha 1 de `criterios-analisis.md`.
+
+### Tutorial al día (2026-12-26)
+- Pasos nuevos: colocar piezas, el porqué de cada jugada, practicar la apertura y partidas contra bots. Retocados: Análisis (flecha), plan
+  del torneo según el ritmo y logros. Toda función nueva que lo necesite lleva su paso en `features/tour/steps.ts`.

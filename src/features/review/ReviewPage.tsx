@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useState } from 'react'
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
 import { ScreenTitle } from '../../ui/game'
-import { Chess } from 'chess.js'
+import { Chess } from '../../lib/chessjs'
 import { uciLineToSan } from '../../lib/chess'
 import { db, setSetting, type ImportedGame } from '../../lib/db'
 import { buildReport } from '../../lib/insights'
@@ -43,6 +43,12 @@ import type { ReviewTab } from '../../lib/route'
 import { t } from '../../i18n'
 import { IconTabs, type TabItem } from '../../ui/kit'
 import { isNative } from '../../lib/native'
+import { kindsOf, type GameKind } from '../../lib/gameKind'
+import { hasShared, peekShared, SHARED_EVENT, takeShared } from '../../lib/sharedText'
+import RichIcon from '../../ui/RichIcon'
+import { KIND_LOOK } from './kindLook'
+
+const PasteGame = lazy(() => import('./PasteGame'))
 const ANALYSIS = 'var(--color-analysis)'
 export type { ReviewTab }
 
@@ -88,6 +94,19 @@ export default function ReviewPage({
       window.removeEventListener(REVIEWS_EVENT, load)
       window.removeEventListener(GAMES_EVENT, load)
     }
+  }, [])
+  /** Texto con el que se abre «Añadir una partida» (null: cerrado); lleno, si llega de otra app con «Compartir». */
+  const [paste, setPaste] = useState<string | null>(peekShared)
+  const [pasteKey, setPasteKey] = useState(0)
+  useEffect(() => {
+    takeShared()
+    const on = () => {
+      if (!hasShared()) return
+      setPasteKey((k) => k + 1)
+      setPaste(takeShared())
+    }
+    window.addEventListener(SHARED_EVENT, on)
+    return () => window.removeEventListener(SHARED_EVENT, on)
   }, [])
   const [refreshing, setRefreshing] = useState(false)
   const [showSettings, setShowSettings] = useState(false)
@@ -150,6 +169,24 @@ export default function ReviewPage({
         </div>
       </div>
       <IconTabs items={tabs} active={tab} onPick={setTab} color={ANALYSIS} label={t('Secciones')} />
+      {tab === 'games' && (
+        <button className="btn min-h-12 w-full" onClick={() => setPaste('')}>
+          <RichIcon name="robot" size={24} /> {t('Añadir partida contra un bot')}
+        </button>
+      )}
+      {paste !== null && (
+        <Suspense fallback={null}>
+          <PasteGame
+            key={pasteKey}
+            initial={paste}
+            onClose={() => setPaste(null)}
+            onSaved={(id) => {
+              setPaste(null)
+              nav.onOpenGame(id)
+            }}
+          />
+        </Suspense>
+      )}
 
       {tab === 'scout' ? null : !loaded ? (
         <div className="card h-24 animate-pulse" aria-busy="true" />
@@ -329,9 +366,10 @@ function BatteryOption() {
 
 /** Apertura elegida en el filtro: se conserva al abrir una partida y volver. */
 let lastFamily = ''
+let lastKind: GameKind | '' = ''
 
 function GameList({
-  games,
+  games: all,
   reviews,
   current,
   onOpen,
@@ -343,7 +381,12 @@ function GameList({
 }) {
   const [shown, setShown] = useState(30)
   const [picked, setPicked] = useState(lastFamily)
-  const openingOf = useGameOpenings(games)
+  const [pickedKind, setPickedKind] = useState(lastKind)
+  const openingOf = useGameOpenings(all)
+  const kindCounts = new Map<GameKind, number>()
+  for (const g of all) for (const k of kindsOf(g)) kindCounts.set(k, (kindCounts.get(k) ?? 0) + 1)
+  const kind = pickedKind && kindCounts.has(pickedKind) ? pickedKind : ''
+  const games = kind ? all.filter((g) => kindsOf(g).includes(kind)) : all
   /** Nombre de la apertura; '' mientras se calcula y el sitio no dio ninguno. */
   const nameOf = (g: ImportedGame) => {
     const o = openingOf(g.id)
@@ -365,6 +408,27 @@ function GameList({
         <h2 id="all-title" className="text-xl">
           {t('Todas tus partidas')}
         </h2>
+        {kindCounts.size > 1 && (
+          <select
+            className="input w-full min-w-0 sm:w-auto"
+            aria-label={t('Filtrar por tipo de partida')}
+            value={kind}
+            onChange={(e) => {
+              lastKind = e.target.value as GameKind | ''
+              setPickedKind(lastKind)
+              setShown(30)
+            }}
+          >
+            <option value="">{t('Todos los tipos')}</option>
+            {(Object.keys(KIND_LOOK) as GameKind[])
+              .filter((k) => kindCounts.has(k))
+              .map((k) => (
+                <option key={k} value={k}>
+                  {KIND_LOOK[k].label} ({kindCounts.get(k)})
+                </option>
+              ))}
+          </select>
+        )}
         {families.length > 1 && (
           <select
             className="input w-full min-w-0 sm:w-auto"

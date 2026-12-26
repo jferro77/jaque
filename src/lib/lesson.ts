@@ -1,4 +1,4 @@
-import { Chess, SQUARES } from 'chess.js'
+import { Chess, SQUARES } from './chessjs.ts'
 import type { Lesson, LessonStep } from '../content/schema.ts'
 
 const PILLARS = ['TAC', 'CAL', 'FIN', 'EST', 'MED', 'ANA', 'APE']

@@ -4,9 +4,9 @@ import type { Color } from './chess.ts'
 
 /** Partida importada de Lichess o Chess.com (solo local). */
 export interface ImportedGame {
-  /** `lichess:<id>`, `chesscom:<id>` o `jaque:<id>` (partida contra el entrenador, NEW-001) */
+  /** `lichess:<id>`, `chesscom:<id>`, `jaque:<id>` (partida contra el entrenador, NEW-001) o `pgn:<huella>` (pegada) */
   id: string
-  source: 'lichess' | 'chesscom' | 'jaque'
+  source: 'lichess' | 'chesscom' | 'jaque' | 'pgn'
   playedAt: number
   speed: string
   white: string
@@ -28,6 +28,14 @@ export interface ImportedGame {
   termination?: string
   /** Partida contra el entrenador jugada con ayudas: no cuenta para estimar tu nivel. */
   practice?: boolean
+  /** Posición inicial (FEN de `startPosition`), solo si no es la de siempre. */
+  startFen?: string
+  /** 960, con ventaja de piezas o desde otra posición. Qué cuenta en cada sitio: `gameKind.ts`. */
+  variant?: 'chess960' | 'odds' | 'position'
+  /** Contra un bot de Chess.com o Lichess. */
+  bot?: boolean
+  /** De qué web es una partida pegada. */
+  site?: 'lichess' | 'chesscom'
 }
 
 /** Puzzle creado a partir de un error propio (error grave u oportunidad perdida). Se sincroniza. */

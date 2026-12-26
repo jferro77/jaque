@@ -1,5 +1,6 @@
-import { Chess } from 'chess.js'
+import { Chess } from './chessjs.ts'
 import type { ImportedGame, LinkedAccount } from './db'
+import { readVariant, startOf } from './gameKind.ts'
 import { levelForRating } from './levels.ts'
 import { t } from '../i18n/index.ts'
 
@@ -108,6 +109,8 @@ export async function lichessPublicAccount(username: string, now = Date.now()): 
 interface LichessGameJson {
   id: string
   variant?: string
+  /** Solo en 960 y «desde una posición». */
+  initialFen?: string
   speed?: string
   createdAt: number
   status?: string
@@ -116,15 +119,21 @@ interface LichessGameJson {
   opening?: { eco?: string; name?: string }
   clocks?: number[]
   clock?: { initial: number; increment: number }
-  players: Record<'white' | 'black', { user?: { name?: string }; rating?: number }>
+  players: Record<'white' | 'black', { user?: { name?: string; title?: string }; rating?: number; aiLevel?: number }>
 }
 
 export function parseLichessGame(g: LichessGameJson, username: string): ImportedGame | null {
-  if ((g.variant && g.variant !== 'standard') || !g.moves) return null
+  const variant = readVariant(g.variant)
+  if (!variant || !g.moves) return null
+  const start = startOf(g.initialFen, variant.is960)
+  if (!start) return null
   if (g.status && ['created', 'started', 'aborted', 'noStart', 'unknownFinish'].includes(g.status)) return null
-  const white = g.players.white.user?.name ?? '?'
-  const black = g.players.black.user?.name ?? '?'
+  const nameOf = (p: LichessGameJson['players']['white']) => p.user?.name ?? (p.aiLevel ? `Stockfish ${p.aiLevel}` : '?')
+  const white = nameOf(g.players.white)
+  const black = nameOf(g.players.black)
   const moves = g.moves.split(' ').filter(Boolean)
+  if (start.startFen && !playable(start.startFen, moves)) return null
+  const bot = Object.values(g.players).some((p) => p.aiLevel || p.user?.title === 'BOT')
   return {
     id: `lichess:${g.id}`,
     source: 'lichess',
@@ -136,8 +145,9 @@ export function parseLichessGame(g: LichessGameJson, username: string): Imported
     blackRating: g.players.black.rating,
     userColor: white.toLowerCase() === username.toLowerCase() ? 'white' : 'black',
     result: g.winner === 'white' ? '1-0' : g.winner === 'black' ? '0-1' : '1/2-1/2',
-    eco: g.opening?.eco,
-    opening: g.opening?.name,
+    ...(!start.startFen && { eco: g.opening?.eco, opening: g.opening?.name }),
+    ...start,
+    ...(bot && { bot }),
     moves,
     // Lichess puede dar un reloj más que jugadas: nos quedamos con uno por media jugada.
     clocks: g.clocks && g.clocks.length >= moves.length ? g.clocks.slice(0, moves.length).map((c) => c / 100) : undefined,
@@ -147,8 +157,19 @@ export function parseLichessGame(g: LichessGameJson, username: string): Imported
   }
 }
 
+/** ¿Se puede reproducir entera desde esa posición? */
+function playable(fen: string, moves: string[]): boolean {
+  try {
+    const chess = new Chess(fen)
+    for (const m of moves) chess.move(m)
+    return true
+  } catch {
+    return false
+  }
+}
+
 export async function lichessGames(username: string, max = 100): Promise<ImportedGame[]> {
-  const q = new URLSearchParams({ max: String(max), moves: 'true', opening: 'true', clocks: 'true', perfType: 'bullet,blitz,rapid,classical,correspondence' })
+  const q = new URLSearchParams({ max: String(max), moves: 'true', opening: 'true', clocks: 'true', perfType: 'bullet,blitz,rapid,classical,correspondence,chess960' })
   const res = await fetch(`${LICHESS}/api/games/user/${encodeURIComponent(username)}?${q}`, {
     headers: { Accept: 'application/x-ndjson' },
   })
@@ -210,7 +231,9 @@ export function chesscomOpeningName(slug: string): string {
 }
 
 export function parseChesscomGame(g: ChesscomGameJson, username: string): ImportedGame | null {
-  if ((g.rules && g.rules !== 'chess') || !g.pgn) return null
+  // El resto de variantes (cuatro jugadores, casa de piezas, tres jaques…) tiene otras reglas: el motor no las entiende.
+  const variant = readVariant(g.rules)
+  if (!variant || !g.pgn) return null
   const chess = new Chess()
   try {
     chess.loadPgn(g.pgn)
@@ -220,6 +243,8 @@ export function parseChesscomGame(g: ChesscomGameJson, username: string): Import
   const moves = chess.history()
   if (!moves.length) return null
   const headers = chess.getHeaders()
+  const start = startOf(headers.FEN, variant.is960)
+  if (!start) return null
   const clocks = [...g.pgn.matchAll(/\[%clk (\d+):(\d+):(\d+(?:\.\d+)?)\]/g)].map(
     (m) => Number(m[1]) * 3600 + Number(m[2]) * 60 + Number(m[3]),
   )
@@ -239,8 +264,8 @@ export function parseChesscomGame(g: ChesscomGameJson, username: string): Import
     blackRating: g.black.rating,
     userColor: g.white.username.toLowerCase() === username.toLowerCase() ? 'white' : 'black',
     result: g.white.result === 'win' ? '1-0' : g.black.result === 'win' ? '0-1' : '1/2-1/2',
-    eco: headers.ECO || undefined,
-    opening: openingSlug ? chesscomOpeningName(openingSlug) : undefined,
+    ...(!start.startFen && { eco: headers.ECO || undefined, opening: openingSlug ? chesscomOpeningName(openingSlug) : undefined }),
+    ...start,
     moves,
     clocks: realtime && clocks.length === moves.length ? clocks : undefined,
     initialTime: realtime ? base : undefined,

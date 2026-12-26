@@ -39,7 +39,7 @@
     "@fontsource/chakra-petch": "^5.3.1",
     "@supabase/supabase-js": "^2.120.0",
     "canvas-confetti": "^1.9.4",
-    "chess.js": "^1.4.0",
+    "chess.js": "1.4.0",
     "chessground": "^9.2.1",
     "dexie": "^4.4.7",
     "react": "^19.3.1",

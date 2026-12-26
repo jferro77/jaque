@@ -1,4 +1,4 @@
-import { Chess } from 'chess.js'
+import { Chess } from './chessjs.ts'
 import { afterEach, describe, expect, it } from 'vitest'
 import en from '../i18n/en'
 import { setLangForTests } from '../i18n'

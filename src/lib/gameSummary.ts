@@ -2,6 +2,7 @@ import { percent } from './format.ts'
 import { outcomeOf } from './highlights.ts'
 import { rankMoments } from './keyMoments.ts'
 import { gameAccuracy, moveAccuracies, PHASE_NAMES, type GameReview, type MoveReview, type Phase } from './review.ts'
+import { moveNumber } from './chess.ts'
 import type { ImportedGame } from './types.ts'
 import { t } from '../i18n/index.ts'
 
@@ -36,7 +37,7 @@ export function summarizeGame(game: ImportedGame, review: GameReview, toSpanish:
   const mine = review.moves.filter((m) => m.color === me)
   const acc = game.userColor === 'white' ? review.white.accuracy : review.black.accuracy
   const outcome = outcomeOf(game)
-  const name = (m: MoveReview) => `${Math.floor(m.ply / 2) + 1}${m.color === 'w' ? '.' : '…'} ${toSpanish(m.san)}`
+  const name = (m: MoveReview) => `${moveNumber(m.fenBefore)}${m.color === 'w' ? '.' : '…'} ${toSpanish(m.san)}`
 
   const tone: GameSummary['tone'] = acc >= 85 ? 'great' : acc >= 74 ? 'good' : acc >= 64 ? 'mixed' : 'bad'
   const base = { great: t('¡Partidaza!'), good: t('Buena partida'), mixed: t('Partida irregular'), bad: t('Partida complicada') }[tone]

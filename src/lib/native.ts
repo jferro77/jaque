@@ -1,7 +1,24 @@
-import { Capacitor } from '@capacitor/core'
+import { Capacitor, registerPlugin, type PluginListenerHandle } from '@capacitor/core'
+import { offerShared } from './sharedText'
 
 /** Esquema de los deep links de la app Android (ver `android/app/src/main/AndroidManifest.xml`). */
 export const APP_SCHEME = 'app.jaque'
+
+/** Complemento propio (`SharedTextPlugin.java`): texto o fichero PGN que otra app manda con «Compartir». */
+interface SharedTextPlugin {
+  take(): Promise<{ text?: string }>
+  addListener(event: 'shared', fn: () => void): Promise<PluginListenerHandle>
+}
+
+async function receiveShared() {
+  const plugin = registerPlugin<SharedTextPlugin>('SharedText')
+  const take = async () => {
+    const { text } = await plugin.take()
+    if (text) offerShared(text)
+  }
+  await plugin.addListener('shared', () => void take())
+  await take()
+}
 
 export const isNative = () => Capacitor.isNativePlatform()
 
@@ -35,6 +52,7 @@ export async function initNative() {
     const u = new URL(url.replace(`${APP_SCHEME}://`, 'https://x/'))
     location.href = `${location.origin}/${u.search}${u.hash}`
   })
+  void receiveShared().catch((e: unknown) => console.warn('[jaque] compartir', e))
   await SplashScreen.hide()
 }
 

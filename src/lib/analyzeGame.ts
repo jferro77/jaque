@@ -1,7 +1,7 @@
-import { Chess } from 'chess.js'
+import { Chess } from './chessjs.ts'
 import type { ImportedGame } from './types.ts'
-import { reviewInput, trimEval } from './gameEvals.ts'
-import { buildReview, countBookPlies, type GameReview, type PositionEval } from './review.ts'
+import { bookPliesOf, reviewInput, trimEval } from './gameEvals.ts'
+import { buildReview, type GameReview, type PositionEval } from './review.ts'
 
 export interface SearchOptions {
   /** Vaciar antes la memoria del motor: empieza un tramo nuevo. */
@@ -136,7 +136,7 @@ export const analyzeGame = async (game: ImportedGame, analyse: Analyser, opts: A
 
 /** Como `analyzeGame`, y además devuelve las evaluaciones usadas, para guardarlas (`packEvals`). */
 export async function analyzeWithEvals(game: ImportedGame, analyse: Analyser, opts: AnalyzeOptions): Promise<{ review: GameReview; evals: PositionEval[] }> {
-  const chess = new Chess()
+  const chess = new Chess(game.startFen)
   const fens = [chess.fen()]
   const moves: string[] = []
   const ucis: string[] = []
@@ -159,7 +159,7 @@ export async function analyzeWithEvals(game: ImportedGame, analyse: Analyser, op
   const total = fens.length + (deep ? 1 : 0)
   const lanes = opts.lanes ?? 1
   const evals: PositionEval[] = fens.map(() => ({ lines: [], depth: 0 }))
-  const bookPlies = countBookPlies(moves, opts.bookEpds)
+  const bookPlies = bookPliesOf(game, moves, opts.bookEpds)
   /** Las mejores líneas y, si la jugada hecha no está, esa jugada desde la misma posición y a la misma profundidad. */
   const evaluate = async (i: number, depth: number, lane: number, fresh: boolean, deep: boolean): Promise<PositionEval> => {
     checkAbort()

@@ -1,5 +1,8 @@
 /** Análisis de la salida UCI de Stockfish (sin efectos: testeable). */
 
+/** ¿Es una posición de 960 con enroques pendientes? Van con la columna de la torre («HAha», ver `chessjs.ts`). */
+export const is960Fen = (fen: string): boolean => /[a-h]/i.test(fen.split(' ')[2] ?? '')
+
 export interface EngineInfo {
   depth: number
   multipv: number

@@ -15,6 +15,7 @@ import { celebrateIfPlanDone } from './features/plan/todayPlan'
 import type { PlanTask } from './lib/plan'
 import { isRouteState, replaceRoute, tabOf, urlFor, viewFromSearch, viewToSearch, type RouteState, type View } from './lib/route'
 import { exitApp, onBackButton } from './lib/native'
+import { hasShared, SHARED_EVENT } from './lib/sharedText'
 import Icon, { type IconName } from './ui/Icon'
 import RichIcon, { type RichIconName } from './ui/RichIcon'
 import Logo from './ui/Logo'
@@ -267,6 +268,14 @@ export default function App() {
     window.addEventListener(GO_EVENT, on)
     return () => window.removeEventListener(GO_EVENT, on)
   }, [])
+  // Algo compartido desde otra app (el PGN de una partida): lo recoge Partidas.
+  useEffect(() => {
+    if (!onboarded) return
+    const on = () => hasShared() && go({ name: 'review' })
+    on()
+    window.addEventListener(SHARED_EVENT, on)
+    return () => window.removeEventListener(SHARED_EVENT, on)
+  }, [onboarded])
   const puzzleArea = view.name === 'puzzles' || view.name === 'daily' || view.name === 'run' || view.name === 'vision' || view.name === 'blind'
   const current = tabOf(view.name)
   const currentTab = TABS.find((tab) => tab.name === current)

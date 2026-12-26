@@ -1,4 +1,4 @@
-import { Chess } from 'chess.js'
+import { Chess } from './chessjs.ts'
 import { ACHIEVEMENTS, seasonAchievement, type Achievement } from './achievements.ts'
 import { playUci } from './chess.ts'
 import type { FriendCard } from './friends.ts'

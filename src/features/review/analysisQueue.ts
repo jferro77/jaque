@@ -1,5 +1,5 @@
 import { friendlyError } from '../../lib/format'
-import { Chess } from 'chess.js'
+import { Chess } from '../../lib/chessjs'
 import { useSyncExternalStore } from 'react'
 import { analyzeWithEvals } from '../../lib/analyzeGame'
 import { sanLineToUci } from '../../lib/chess'
@@ -458,8 +458,8 @@ export async function saveReview(gameId: string, review: GameReview, evals: Posi
   await db.gameEvals.put(packEvals(gameId, evals)).catch((e: unknown) => console.warn('[jaque] evaluaciones', e))
   statsDirty = true
   if (Date.now() - statsAt > STATS_MS) await flushStats()
-  // Rehacer un análisis no es volver a jugar la partida: sus desviaciones ya se contaron.
-  if (again) return
+  // Rehacer un análisis no es volver a jugar la partida: sus desviaciones ya se contaron. Desde otra posición no hay repertorio.
+  if (again || g.startFen) return
   // Desviaciones de tu repertorio → la jugada vuelve a repaso.
   try {
     const lines = await db.repertoire.toArray()

@@ -1,4 +1,4 @@
-import { Chess } from 'chess.js'
+import { Chess } from './chessjs.ts'
 import { BOTS, MAIA_RATINGS } from './bot.ts'
 import type { GameReview, MoveReview } from './review.ts'
 import type { ImportedGame } from './types.ts'

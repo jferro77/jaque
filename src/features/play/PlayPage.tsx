@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { ScreenTitle } from '../../ui/game'
-import { Chess } from 'chess.js'
+import { Chess } from '../../lib/chessjs'
 import { BOTS, botFor, humanBot, maiaRating, ownGame, type BotProfile } from '../../lib/bot'
 import type { MaiaWeights } from '../../lib/maia/weights'
 import { loadMaia } from './maiaModel'

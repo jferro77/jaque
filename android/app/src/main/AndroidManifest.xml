@@ -27,6 +27,14 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="app.jaque" android:host="auth" />
             </intent-filter>
+            <!-- «Compartir» el PGN de una partida desde otra app (SharedTextPlugin) -->
+            <intent-filter android:label="@string/share_game">
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+                <data android:mimeType="application/x-chess-pgn" />
+                <data android:mimeType="application/vnd.chess-pgn" />
+            </intent-filter>
         </activity>
 
         <provider

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Chess } from 'chess.js'
+import { Chess } from '../../lib/chessjs'
 import Board from '../board/Board'
 import { playUci, uciLineToSan } from '../../lib/chess'
 import { db, gradeCard, type RepertoireLine } from '../../lib/db'

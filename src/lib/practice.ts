@@ -1,4 +1,4 @@
-import { Chess } from 'chess.js'
+import { Chess } from './chessjs.ts'
 import type { PlayGoal } from '../content/schema.ts'
 import { gameStatus, type Color } from './chess.ts'
 

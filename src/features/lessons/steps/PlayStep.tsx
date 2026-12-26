@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Chess } from 'chess.js'
+import { Chess } from '../../../lib/chessjs'
 import BotGame, { type GameResult, type JudgeInput } from '../../play/BotGame'
 import { FULL_STRENGTH } from '../../../lib/bot'
 import { criticalPly, judgePractice, type PracticeReason } from '../../../lib/practice'

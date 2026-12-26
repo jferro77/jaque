@@ -1,4 +1,4 @@
-import { Chess } from 'chess.js'
+import { Chess } from './chessjs.ts'
 import { isNative } from './native'
 
 const START = new Chess().fen()
@@ -12,6 +12,7 @@ export interface PgnHeaders {
   date?: string
   event?: string
   site?: string
+  variant?: string
 }
 
 /**
@@ -35,6 +36,7 @@ export function toPgn(startFen: string, moves: string[], h: PgnHeaders = {}): st
   c.setHeader('White', h.white ?? '?')
   c.setHeader('Black', h.black ?? '?')
   c.setHeader('Result', result)
+  if (h.variant) c.setHeader('Variant', h.variant)
   if (startFen !== START) {
     c.setHeader('SetUp', '1')
     c.setHeader('FEN', startFen)

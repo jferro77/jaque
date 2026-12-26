@@ -2,12 +2,15 @@ import { timeAgo, speedName } from '../../lib/format'
 import { mySide, opponentOf, outcomeOf } from '../../lib/highlights'
 import type { ImportedGame } from '../../lib/db'
 import type { GameReview } from '../../lib/review'
+import KindChips from './KindChips'
 import MoveBadge from './MoveBadge'
 import { RESULT } from './result'
 import { openingFamily } from '../../lib/gameOpening'
 import { t } from '../../i18n'
 import Icon from '../../ui/Icon'
 import RichIcon from '../../ui/RichIcon'
+
+const SITE = { lichess: 'Lichess', chesscom: 'Chess.com', jaque: 'Jaque', pgn: '' }
 
 /** Fila de una partida: resultado bien visible, rival, ritmo, cuándo y la precisión si está analizada. */
 export default function GameRow({
@@ -48,9 +51,14 @@ export default function GameRow({
         </span>
         <span className="line-clamp-2 text-xs text-gray-400">
           {opp.rating && <span className="font-semibold text-gray-300">{opp.rating} · </span>}
-          {speedName(game.speed)} · {timeAgo(game.playedAt)} · {game.source === 'lichess' ? 'Lichess' : game.source === 'chesscom' ? 'Chess.com' : 'Jaque'}
+          {[speedName(game.speed), timeAgo(game.playedAt), SITE[game.site ?? game.source]].filter(Boolean).join(' · ')}
         </span>
-        {typeof opening === 'string' && (
+        {!!(game.variant || game.bot) && (
+          <span className="mt-1 flex flex-wrap gap-1">
+            <KindChips game={game} />
+          </span>
+        )}
+        {typeof opening === 'string' && !game.startFen && (
           <span className="mt-0.5 flex min-h-5 items-center gap-1.5 text-sm font-semibold text-gray-200" data-testid="row-opening">
             {opening && (
               <>

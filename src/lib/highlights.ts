@@ -2,6 +2,7 @@ import type { GameReview, MoveReview, PlayerSummary } from './review.ts'
 import type { ImportedGame } from './types.ts'
 import { t } from '../i18n/index.ts'
 import { gameFeats } from './gameFeats.ts'
+import { isRegular } from './gameKind.ts'
 
 /** Partidas destacadas de un periodo: mejor precisión, más brillantes, mejor rendimiento, mejor victoria. */
 
@@ -151,7 +152,7 @@ function best(items: GameItem[], value: (i: GameItem) => number | undefined, min
 }
 
 export function periodSummary(all: GameItem[], period: Period, now = Date.now()): PeriodSummary {
-  const items = inPeriod(all, period, now)
+  const items = inPeriod(all, period, now).filter((i) => isRegular(i.game))
   const analyzed = items.filter((i) => i.review)
   const substantial = analyzed.filter(isSubstantial)
   let bestGame: Highlight | undefined
@@ -188,7 +189,8 @@ export function periodSummary(all: GameItem[], period: Period, now = Date.now())
 }
 
 /** Estadísticas de tus partidas para los logros. */
-export function gameStats(items: GameItem[]) {
+export function gameStats(all: GameItem[]) {
+  const items = all.filter((i) => isRegular(i.game))
   let bestGameAccuracy = 0
   let brilliantsTotal = 0
   let bestUpset = 0

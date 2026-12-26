@@ -1,4 +1,4 @@
-import { Chess, type Color, type Move, type PieceSymbol, type Square } from 'chess.js'
+import { Chess, type Color, type Move, type PieceSymbol, type Square } from './chessjs.ts'
 import { playUci } from './chess.ts'
 import { material, nullMove, numberedLine, pieceValue, seeGain, THE_PIECE, VALUE } from './review.ts'
 import { t } from '../i18n/index.ts'

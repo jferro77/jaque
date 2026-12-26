@@ -1,4 +1,4 @@
-import { Chess } from 'chess.js'
+import { Chess } from './chessjs.ts'
 import { playUci, type Color } from './chess.ts'
 import { localSan } from './openings.ts'
 import { getLang, locale, t } from '../i18n/index.ts'

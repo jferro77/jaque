@@ -1,4 +1,4 @@
-import { Chess } from 'chess.js'
+import { Chess } from './chessjs.ts'
 import { playUci, type Color } from './chess.ts'
 import { openingName } from './openingNames.ts'
 import type { OpeningTuple } from './openings.ts'

@@ -1,5 +1,5 @@
 import { beforeAll, describe, expect, it } from 'vitest'
-import { Chess } from 'chess.js'
+import { Chess } from '../chessjs.ts'
 import { gunzipIfNeeded, parseWeights, type MaiaWeights } from './weights'
 import { encodePlanes, evaluate, moveProbs, pickMaiaMove } from './net'
 import { POLICY_INDEX, CONV_POLICY_MAP, policyIndex } from './policy'

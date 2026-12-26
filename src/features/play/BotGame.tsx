@@ -1,7 +1,7 @@
 import { useBotEvalBar, useConfirmMove } from '../../ui/movePrefs'
 import { useHotkeys } from '../../ui/hotkeys'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { Chess } from 'chess.js'
+import { Chess } from '../../lib/chessjs'
 import Board from '../board/Board'
 import { drawText, gameStatus, playUci, type Color } from '../../lib/chess'
 import { botAcceptsDraw, chooseBotMove, lineScore, type BotProfile, type GameOutcome } from '../../lib/bot'

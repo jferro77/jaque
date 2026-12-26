@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Chess } from 'chess.js'
+import { Chess } from '../../lib/chessjs'
 import { gradeCard } from '../../lib/db'
 import { Rating } from '../../lib/srs'
 import { HOLD_MOVES, HOLD_TRIES, holdRating, keepsAdvantage, spotStatus, type ConvertSpot } from '../../lib/convert'

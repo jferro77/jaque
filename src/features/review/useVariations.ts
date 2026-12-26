@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Chess } from 'chess.js'
+import { Chess } from '../../lib/chessjs'
 import { db } from '../../lib/db'
 import type { PositionEval } from '../../lib/review'
 import {
@@ -26,8 +26,8 @@ const MOVETIME = 900
  * Variantes «¿Y si…?» de una partida (NEW-020): árbol con la partida como línea principal, ramas guardadas en
  * Dexie y valoración de cada jugada probada con el motor (corta y cancelable: mover otra vez la cancela).
  */
-export function useVariations(gameId: string, moves: string[] | undefined) {
-  const base = useMemo(() => fromLine<TryJudge>(START, moves ?? []), [moves])
+export function useVariations(gameId: string, moves: string[] | undefined, startFen = START) {
+  const base = useMemo(() => fromLine<TryJudge>(startFen, moves ?? []), [moves, startFen])
   const [tree, setTree] = useState<VariationTree<TryJudge>>(base)
   /** Nodo de la variante en el que se está (null: en la partida). */
   const [cur, setCur] = useState<string | null>(null)

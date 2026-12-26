@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Chess, SQUARES, type Square } from 'chess.js'
+import { Chess, SQUARES, type Square } from '../../lib/chessjs'
 import { Chessground } from 'chessground'
 import type { Api } from 'chessground/api'
 import type { MouchEvent } from 'chessground/types'
@@ -42,7 +42,7 @@ export default function PositionEditor({ fen, orientation, onDone, onCancel }: {
   const setPieces = (next: (p: Placement) => Placement) => setSetup((s) => ({ ...s, pieces: next(s.pieces) }))
   const issue = setupIssue(setup)
   const room = castlingRoom(pieces)
-  const canCastle = [...room].some((c) => setup.castling.includes(c))
+  const canCastle = [...room].some((c) => setup.castling.includes(c)) || /[a-h]/i.test(setup.castling)
 
   useEffect(() => {
     if (!el.current) return

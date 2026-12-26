@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { Chess } from 'chess.js'
+import { Chess } from './chessjs.ts'
 import { canStillMate, criticalPly, decisive, judgePractice, userMoves, type PracticeState } from './practice'
 
 /** Estado de práctica tras jugar `sans` desde `fen`. */

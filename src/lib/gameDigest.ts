@@ -1,5 +1,6 @@
 import { findConversions, type ConvertSpot } from './convert'
 import { db as defaultDb, type JaqueDB } from './db'
+import { isRegular } from './gameKind'
 import { mySide } from './highlights'
 import { buildReport, type Report } from './insights'
 import type { GamePerformance } from './strength'
@@ -47,10 +48,10 @@ async function read(d: JaqueDB): Promise<GameDigest> {
     report: buildReport(reviewed),
     conversions: findConversions(reviewed),
     analyses: new Map(reviewed.map(({ review: r }) => [r.gameId, { version: r.version, stamp: `${r.version}.${r.analyzedAt}` }])),
-    // Las partidas contra el entrenador con ayudas no dicen cuánto juegas (NEW-001).
+    // Las partidas contra el entrenador con ayudas, contra bots o de otra modalidad no dicen cuánto juegas (NEW-001).
     performances: reviewed.flatMap(({ game, review }) => {
       const { performance } = mySide(game, review)
-      return game.practice || performance === undefined ? [] : [{ performance, playedAt: game.playedAt }]
+      return game.practice || !isRegular(game) || performance === undefined ? [] : [{ performance, playedAt: game.playedAt }]
     }),
   }
 }

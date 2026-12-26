@@ -86,7 +86,8 @@ export function findConversions(list: ReviewedGame[], min = CONVERT_MIN): Conver
   const out: ConvertSpot[] = []
   for (const { game, review } of list) {
     const res = outcome(game)
-    if (!res || res === 'win') continue
+    // Con ventaja de piezas o desde una posición puesta, ir ganando no es mérito tuyo.
+    if (!res || res === 'win' || game.variant === 'odds' || game.variant === 'position') continue
     const mine = game.userColor === 'white' ? 'w' : 'b'
     const ms = review.moves
     for (let i = Math.max(1, SKIP_PLIES); i < ms.length; i++) {

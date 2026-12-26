@@ -1,6 +1,6 @@
 import WhyWrong, { type WrongMove } from '../engine/WhyWrong'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Chess } from 'chess.js'
+import { Chess } from '../../lib/chessjs'
 import Board from '../board/Board'
 import KingChip from '../../ui/KingChip'
 import Icon from '../../ui/Icon'

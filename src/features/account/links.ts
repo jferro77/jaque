@@ -13,6 +13,7 @@ import {
   randomToken,
 } from '../../lib/external'
 import { authReturnUrl } from '../../lib/native'
+import { sameGame } from '../../lib/pgnImport'
 import { celebrate } from '../../ui/celebrate'
 import { loadStrength } from '../plan/level'
 import { pendingGames, reclassifyOutdated, resumeAnalyzeAll, REVIEWS_EVENT, runAnalysis } from '../review/analysisQueue'
@@ -64,6 +65,7 @@ async function linkAccount(acc: LinkedAccount) {
   await db.links.put(acc)
   const games = await fetchGames(acc)
   await db.games.bulkPut(games)
+  await dropPastedTwins(games)
   await refreshGameStats()
   await setSetting('gamesRefreshedAt', Date.now())
   window.dispatchEvent(new Event(GAMES_EVENT))
@@ -89,6 +91,15 @@ async function linkAccount(acc: LinkedAccount) {
     ],
     action: { label: t('Ver mis partidas'), view: { name: 'review' } },
   })
+}
+
+/** Una partida pegada que ahora llega sola de la cuenta: se queda la de la cuenta. */
+async function dropPastedTwins(games: ImportedGame[]) {
+  const pasted = await db.games.where('source').equals('pgn').toArray()
+  const twins = pasted.filter((p) => games.some((g) => sameGame(g, p)))
+  if (!twins.length) return
+  const { removePasted } = await import('../review/pasteStore')
+  for (const p of twins) await removePasted(p.id)
 }
 
 function fetchGames(acc: LinkedAccount): Promise<ImportedGame[]> {
@@ -152,6 +163,7 @@ async function doRefresh(force: boolean): Promise<number> {
       const known = new Set(await db.games.where('source').equals(l.id).primaryKeys())
       added += games.filter((g) => !known.has(g.id)).length
       await db.games.bulkPut(games)
+      await dropPastedTwins(games)
       await refreshGameStats()
     } catch {
       /* se reintenta en el próximo refresco */

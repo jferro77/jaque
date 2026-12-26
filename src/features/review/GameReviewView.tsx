@@ -1,12 +1,12 @@
 import Coach from '../../ui/Coach'
 import { lazy, memo, Suspense, useEffect, useMemo, useRef, useState } from 'react'
-import { Chess } from 'chess.js'
+import { Chess } from '../../lib/chessjs'
 import Board from '../board/Board'
 import { db, type ImportedGame } from '../../lib/db'
 import { localSan } from '../../lib/openings'
 import { themeName, THEME_NAMES } from '../../lib/puzzles'
 import { acceptableAlternative, CLASS_INFO, CLASS_ORDER, ERROR_CLASSES, evalFor, explainParts, numberedLine, promoteExact, REVIEW_VERSION, THE_PIECE, type GameReview, type MoveReview, type Score } from '../../lib/review'
-import { playUci } from '../../lib/chess'
+import { landing, moveNumber, playUci, shownMove } from '../../lib/chess'
 import { getEngine } from '../engine/engine'
 import { BoardCelebration, CoachBubble } from './ReviewCoach'
 import { coachMood, coachShout } from './coachShout'
@@ -17,6 +17,8 @@ import { summarizeGame, type GameSummary, type MomentKind } from '../../lib/game
 import Icon, { type IconName } from '../../ui/Icon'
 import Notice from '../../ui/Notice'
 import EvalGraph from './EvalGraph'
+import KindChips from './KindChips'
+import RemovePasted from './RemovePasted'
 import GameOpeningBar from '../openings/GameOpeningBar'
 import MoveBadge from './MoveBadge'
 import ArrowLegend from './ArrowLegend'
@@ -132,7 +134,7 @@ export default function GameReviewView({ gameId, initialPly, level, ...nav }: { 
   /** Clase que se mira en la guía de las 12 (null: cerrada). */
   const [guide, setGuide] = useState<MoveClass | null>(null)
   const queue = useQueue()
-  const v = useVariations(gameId, game?.moves)
+  const v = useVariations(gameId, game?.moves, game?.startFen)
 
   useEffect(() => {
     const load = async () => {
@@ -152,7 +154,7 @@ export default function GameReviewView({ gameId, initialPly, level, ...nav }: { 
   }, [gameId])
 
   const fens = useMemo(() => {
-    const c = new Chess()
+    const c = new Chess(game?.startFen)
     const out = [c.fen()]
     for (const san of game?.moves ?? []) {
       try {
@@ -215,7 +217,7 @@ export default function GameReviewView({ gameId, initialPly, level, ...nav }: { 
   const analysing = queue.running && queue.current === gameId
   const best = m?.bestUci && m.bestUci !== m.uci ? m.bestUci : undefined
   const fen = showBest && m ? m.fenBefore : fens[ply + 1]
-  const lastMove = showBest ? undefined : ply >= 0 ? m?.uci ?? undefined : undefined
+  const lastMove = showBest ? undefined : m && shownMove(m.uci, m.san)
   const bestLine = m && m.bestPv.length ? numberedLine(m.fenBefore, m.bestPv, 6) : ''
   const go = (p: number) => {
     setShowBest(false)
@@ -281,7 +283,7 @@ export default function GameReviewView({ gameId, initialPly, level, ...nav }: { 
   const vArrows = vNode ? variationArrows(vNode, userIsWhite) : {}
   const branchRow = (from: number) =>
     [from, from + 1]
-      .filter((j) => j < total)
+      .filter((j) => j >= 0 && j < total)
       .flatMap((j) => branchesAt(v.tree, mainId(j)))
   const practiceTheme = m && [...m.missed, ...m.allowed].find((t) => THEME_NAMES[t] && t !== 'material')
 
@@ -335,17 +337,21 @@ export default function GameReviewView({ gameId, initialPly, level, ...nav }: { 
 
   const bar = review ? <EvalBar score={barScore} orientation={game.userColor} /> : undefined
 
+  // Desde otra posición pueden empezar las negras: la primera fila va sin jugada blanca.
+  const firstRow = fens[0].split(' ')[1] === 'b' ? -1 : 0
   const pairs: number[] = []
-  for (let i = 0; i < total; i += 2) pairs.push(i)
+  for (let i = firstRow; i < total; i += 2) pairs.push(i)
   const rival = userIsWhite ? game.black : game.white
+  // A un bot no se le puede estudiar: no tiene partidas públicas.
+  const scoutSite = game.bot || game.source === 'jaque' ? undefined : game.source === 'pgn' ? game.site : game.source
   const verdict = m ? evalFor(m.evalAfter, game.userColor) : undefined
 
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
         <button className="btn min-h-10" onClick={nav.onBack}>← {t('Partidas')}</button>
-        {game.source !== 'jaque' && (
-          <button className="btn btn-ghost min-h-10" onClick={() => nav.onScout(rival, game.source as 'lichess' | 'chesscom')}>
+        {scoutSite && (
+          <button className="btn btn-ghost min-h-10" onClick={() => nav.onScout(rival, scoutSite)}>
             {t('Estudiar a {name}', { name: rival })}
           </button>
         )}
@@ -358,16 +364,19 @@ export default function GameReviewView({ gameId, initialPly, level, ...nav }: { 
               black: game.black,
               result: game.result,
               date: pgnDate(game.playedAt),
-              site: game.source === 'lichess' ? 'lichess.org' : game.source === 'chesscom' ? 'chess.com' : 'Jaque',
+              site: { lichess: 'lichess.org', chesscom: 'chess.com', jaque: 'Jaque', pgn: '?' }[game.site ?? game.source],
+              ...(game.variant && { variant: game.variant === 'chess960' ? 'Chess960' : 'From Position' }),
             })
           }
         />
         <span className="min-w-0 text-sm text-gray-400">
-          <b className={RESULT[outcomeOf(game)].text}>{RESULT[outcomeOf(game)].label}</b> · {speedName(game.speed)} ·{' '}
+          <b className={RESULT[outcomeOf(game)].text}>{RESULT[outcomeOf(game)].label}</b>{game.speed && ` · ${speedName(game.speed)}`} ·{' '}
           {new Date(game.playedAt).toLocaleDateString('es', { day: 'numeric', month: 'short', year: 'numeric' })}
         </span>
+        <KindChips game={game} />
+        {game.source === 'pgn' && <RemovePasted id={game.id} onDone={nav.onBack} />}
       </div>
-      <GameOpeningBar game={game} level={level} onPlay={(f, title) => nav.onPlay(f, game.userColor, ply, title)} onLine={(id) => nav.onLine(id, ply)} />
+      {!game.startFen && <GameOpeningBar game={game} level={level} onPlay={(f, title) => nav.onPlay(f, game.userColor, ply, title)} onLine={(id) => nav.onLine(id, ply)} />}
 
       {/* En PC y tableta: tablero a la izquierda (a la altura de la ventana) y la ficha de la jugada al lado. */}
       <div className="grid gap-4 md:grid-cols-[auto_minmax(0,1fr)] md:items-start">
@@ -406,10 +415,10 @@ export default function GameReviewView({ gameId, initialPly, level, ...nav }: { 
                 side={bar}
                 movable="both"
                 onMove={onTry}
-                lastMove={vNode.uci}
+                lastMove={shownMove(vNode.uci, vNode.san)}
                 arrows={vArrows.best ? [vArrows.best] : undefined}
                 blueArrows={vArrows.reply ? [vArrows.reply] : undefined}
-                badge={vNode.data ? { square: vNode.uci.slice(2, 4), node: <MoveBadge cls={vNode.data.cls} size="fill" /> } : undefined}
+                badge={vNode.data ? { square: landing(vNode.uci, vNode.san), node: <MoveBadge cls={vNode.data.cls} size="fill" /> } : undefined}
               />
             ) : (
               <Board
@@ -420,7 +429,7 @@ export default function GameReviewView({ gameId, initialPly, level, ...nav }: { 
                 onMove={onTry}
                 lastMove={lastMove}
                 brushArrows={toBoardArrows(arrows)}
-                badge={m && !showBest ? { square: m.uci.slice(2, 4), node: <MoveBadge cls={m.cls} size="fill" /> } : undefined}
+                badge={m && !showBest ? { square: landing(m.uci, m.san), node: <MoveBadge cls={m.cls} size="fill" /> } : undefined}
               />
             )}
             {r?.state === 'ok' && <BoardCelebration key="retry-ok" cls="best" />}
@@ -549,7 +558,7 @@ export default function GameReviewView({ gameId, initialPly, level, ...nav }: { 
                     </span>
                     <p className="min-w-0 flex-1 text-[17px] font-extrabold leading-tight" style={{ color: CLASS_INFO[m.cls].ink }}>
                       <span className="text-gray-100">
-                        {Math.floor(m.ply / 2) + 1}
+                        {moveNumber(m.fenBefore)}
                         {m.color === 'w' ? '.' : '…'} {localSan(m.san)}
                       </span>{' '}
                       {CLASS_INFO[m.cls].name.toLowerCase()}
@@ -626,9 +635,11 @@ export default function GameReviewView({ gameId, initialPly, level, ...nav }: { 
             {branchesAt(v.tree, v.tree.root).length > 0 && <BranchRow ids={branchesAt(v.tree, v.tree.root)} tree={v.tree} cur={v.cur} onGo={goNode} />}
             {pairs.map((i) => (
               <li key={i} className="contents">
-                <span className="text-gray-400">{i / 2 + 1}.</span>
+                <span className="text-gray-400">{moveNumber(fens[0]) + (i - firstRow) / 2}.</span>
                 {[i, i + 1].map((j) =>
-                  j < total ? (
+                  j < 0 ? (
+                    <span key={j} className="px-1 text-gray-400">…</span>
+                  ) : j < total ? (
                     <button
                       key={j}
                       ref={j === ply ? keepInView : undefined}

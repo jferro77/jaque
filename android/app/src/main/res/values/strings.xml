@@ -4,4 +4,5 @@
     <string name="title_activity_main">Jaque</string>
     <string name="package_name">app.jaque</string>
     <string name="custom_url_scheme">app.jaque</string>
+    <string name="share_game">Revisar en Jaque</string>
 </resources>

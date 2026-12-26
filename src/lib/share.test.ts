@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { Chess } from 'chess.js'
+import { Chess } from './chessjs.ts'
 import { pgnDate, toPgn } from './share'
 
 const START = new Chess().fen()

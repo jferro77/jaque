@@ -2,6 +2,7 @@ import { db } from '../../lib/db'
 import { featsOf, feedOf, newsOf, type BrilliantItem, type FeedItem, type FriendBrilliant, type FriendFeat, type FriendNews } from '../../lib/friendFeed'
 import { fromFriendGame, toFriendGame, type FriendGame, type FriendGameRow } from '../../lib/friendGames'
 import type { FriendCard } from '../../lib/friends'
+import { isRegular } from '../../lib/gameKind'
 import { loadGameDigest } from '../../lib/gameDigest'
 import { REVIEW_VERSION } from '../../lib/review'
 import { readJson } from '../../lib/storage'
@@ -37,7 +38,7 @@ interface Sent {
 }
 
 async function publishGames(myId: string, since: string): Promise<void> {
-  const latest = await db.games.orderBy('playedAt').reverse().filter((g) => !g.practice).limit(MAX_GAMES).toArray()
+  const latest = await db.games.orderBy('playedAt').reverse().filter((g) => !g.practice && isRegular(g)).limit(MAX_GAMES).toArray()
   if (!latest.length) return
   const { analyses: reviewed } = await loadGameDigest()
   const who = `${myId}:${since}`

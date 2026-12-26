@@ -1,10 +1,11 @@
 import { Fragment, useEffect, useState } from 'react'
 import { ScreenTitle } from '../../ui/game'
-import { Chess } from 'chess.js'
+import { Chess, startPosition } from '../../lib/chessjs'
 import Board from '../board/Board'
 import EvalPanel from './EvalPanel'
 import PositionEditor from './PositionEditor'
 import { toBoardArrows } from '../review/arrows'
+import { readVariant } from '../../lib/gameKind'
 import { setupFromFen, setupIssue } from '../../lib/positionSetup'
 import Icon from '../../ui/Icon'
 import { gameStatus, moveToUci, playUci, positionKey, turnColor, type Color } from '../../lib/chess'
@@ -24,13 +25,13 @@ const START = new Chess().fen()
 function parsePosition(text: string): VariationTree | null {
   const input = text.trim()
   if (!input) return null
-  try {
-    const fen = new Chess(input).fen()
+  const start = startPosition(input)
+  if (start) {
     // Una posición imposible (el que no mueve, en jaque) puede tumbar el motor.
-    return setupIssue(setupFromFen(fen)) ? null : newTree(fen)
-  } catch {
-    // No es un FEN: se prueba como PGN.
+    return setupIssue(setupFromFen(start)) ? null : newTree(start)
   }
+  // No es un FEN: se prueba como PGN. Las variantes con otras reglas no se pueden analizar.
+  if (!readVariant(/\[Variant\s+"([^"]*)"/i.exec(input)?.[1])) return null
   try {
     const game = new Chess()
     game.loadPgn(input)

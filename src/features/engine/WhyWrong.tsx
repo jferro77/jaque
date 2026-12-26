@@ -1,6 +1,6 @@
 import Icon from '../../ui/Icon'
 import { useEffect, useMemo, useState } from 'react'
-import { Chess } from 'chess.js'
+import { Chess } from '../../lib/chessjs'
 import { playUci } from '../../lib/chess'
 import { explainWrong, type WrongExplanation } from '../../lib/whyWrong'
 import { getEngine } from './engine'

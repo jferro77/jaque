@@ -1,5 +1,5 @@
 import type { PositionEval } from '../../lib/review'
-import { lineCollector, parseBestMove, parseInfo, type EngineInfo } from '../../lib/uci'
+import { is960Fen, lineCollector, parseBestMove, parseInfo, type EngineInfo } from '../../lib/uci'
 import { ENGINE_HASH_MB } from '../../lib/device'
 import { writePerf } from '../../lib/perf'
 import { t } from '../../i18n'
@@ -36,6 +36,8 @@ export class Engine {
   /** Cola de búsquedas: cada una espera a que acabe la anterior. */
   private tail: Promise<unknown> = Promise.resolve()
   private searching = false
+  /** El motor está en modo 960 (el enroque se escribe del rey a la torre). */
+  private in960 = false
   /** Búsquedas pedidas y sin terminar (la que corre y las que esperan). */
   private waiting = 0
   /** Sube con cada búsqueda o `stop()`: la que no tenga el último número debe parar. */
@@ -159,6 +161,10 @@ export class Engine {
       }
       if (opts.fresh) this.send('ucinewgame')
       this.send(`setoption name MultiPV value ${opts.multipv ?? 1}`)
+      if (is960Fen(fen) !== this.in960) {
+        this.in960 = !this.in960
+        this.send(`setoption name UCI_Chess960 value ${this.in960}`)
+      }
       this.send(`position fen ${fen}`)
       // Con varios límites, Stockfish para en el primero que alcance.
       const limits = [opts.depth && `depth ${opts.depth}`, opts.nodes && `nodes ${opts.nodes}`, opts.movetime && `movetime ${opts.movetime}`].filter(Boolean)

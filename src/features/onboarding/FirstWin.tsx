@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { Chess } from 'chess.js'
+import { Chess } from '../../lib/chessjs'
 import { t } from '../../i18n'
 import { playUci } from '../../lib/chess'
 import { XP } from '../../lib/xp'

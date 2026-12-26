@@ -1,6 +1,6 @@
 import Icon from '../../ui/Icon'
 import { useEffect, useRef, useState } from 'react'
-import { Chess } from 'chess.js'
+import { Chess } from '../../lib/chessjs'
 import Board from '../board/Board'
 import { playUci, uciLineToSan } from '../../lib/chess'
 import { localSan } from '../../lib/openings'

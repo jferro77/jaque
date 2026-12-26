@@ -1,4 +1,4 @@
-import { Chess } from 'chess.js'
+import { Chess } from '../../lib/chessjs'
 import { playUci, sanLineToUci, type Color } from '../../lib/chess'
 import { db, type ImportedGame, type JaqueDB } from '../../lib/db'
 import { countReplies, rivalReplies, type ReplyRecord } from '../../lib/deviations'
@@ -14,6 +14,7 @@ export async function recordReplies(games: ImportedGame[], d: JaqueDB = db): Pro
   const existing = new Map((await d.repReplies.toArray()).map((r): [string, ReplyRecord] => [r.id, r]))
   const changed = new Map<string, ReplyRecord>()
   for (const g of games) {
+    if (g.startFen) continue
     try {
       const uci = sanLineToUci(new Chess().fen(), g.moves.slice(0, PLIES))
       for (const r of countReplies(existing, g.id, rivalReplies(uci, g.userColor, lines), g.playedAt)) changed.set(r.id, r)

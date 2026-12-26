@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Chess } from 'chess.js'
+import { Chess } from '../../../lib/chessjs'
 import Board from '../../board/Board'
 import { moveToUci, sanLineToUci, type Color } from '../../../lib/chess'
 import WhyWrong, { type WrongMove } from '../../engine/WhyWrong'

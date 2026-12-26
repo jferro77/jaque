@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { answer, isFinished, nextTarget, placementReport, placementResult, PLACEMENT_QUESTIONS, startPlacement } from './placement'
 import { findDeviation } from './deviations'
 import { REPERTOIRES } from '../content/repertoireData'
-import { Chess } from 'chess.js'
+import { Chess } from './chessjs.ts'
 
 describe('prueba de nivel', () => {
   it('sube con aciertos y baja con fallos', () => {

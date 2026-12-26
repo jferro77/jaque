@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { Chess } from 'chess.js'
+import { Chess } from './chessjs.ts'
 import { analyzeGame, chunksOf, deepCandidates, runInLanes, type Analyser, type SearchOptions } from './analyzeGame'
 import type { ImportedGame } from './types'
 import type { GameReview, MoveReview } from './review'

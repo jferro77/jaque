@@ -1,4 +1,4 @@
-import { Chess, type Move, type PieceSymbol, type Square } from 'chess.js'
+import { Chess, type Move, type PieceSymbol, type Square } from './chessjs.ts'
 import { playUci, uciLineToSan } from './chess.ts'
 import { decimal } from './format.ts'
 import { localSan } from './openings.ts'

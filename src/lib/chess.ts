@@ -1,6 +1,7 @@
 import { inputLetters } from './notation.ts'
-import { Chess, SQUARES, type Move, type Square } from 'chess.js'
+import { Chess, SQUARES, type Move, type Square } from './chessjs.ts'
 import { getLang, t } from '../i18n/index.ts'
+import { is960Fen } from './uci.ts'
 
 export type Color = 'white' | 'black'
 
@@ -9,7 +10,15 @@ export function legalDests(chess: Chess): Map<Square, Square[]> {
   const dests = new Map<Square, Square[]>()
   for (const s of SQUARES) {
     const moves = chess.moves({ square: s, verbose: true })
-    if (moves.length) dests.set(s, moves.map((m) => m.to))
+    if (!moves.length) continue
+    const to = moves.map((m) => m.to)
+    // En 960 el enroque es «rey a su torre»; llevar el rey a donde acaba también vale, si no se confunde con un paso normal.
+    if (is960Fen(chess.fen()))
+      for (const m of moves) {
+        const end = landing(moveToUci(m), m.san)
+        if (end !== m.to && Math.abs(end.charCodeAt(0) - s.charCodeAt(0)) > 1) to.push(end)
+      }
+    dests.set(s, to)
   }
   return dests
 }
@@ -29,6 +38,18 @@ export function parseUci(uci: string) {
     promotion: uci.length > 4 ? uci[4] : undefined,
   }
 }
+
+/** Casilla en la que queda la pieza que mueve: en un enroque, la del rey (en 960 la jugada se escribe con la de la torre). */
+export const landing = (uci: string, san: string): Square => (san.startsWith('O-O') ? `${san.startsWith('O-O-O') ? 'c' : 'g'}${uci[1]}` : uci.slice(2, 4)) as Square
+
+/** La jugada como se enseña en el tablero: en un enroque de 960, hasta donde llega el rey (salvo si parecería un paso suyo). */
+export function shownMove(uci: string, san: string): string {
+  const to = landing(uci, san)
+  return Math.abs(to.charCodeAt(0) - uci.charCodeAt(0)) > 1 ? uci.slice(0, 2) + to + uci.slice(4) : uci
+}
+
+/** Número de jugada de una posición. */
+export const moveNumber = (fen: string): number => Number(fen.split(' ')[5]) || 1
 
 /** Aplica una jugada UCI; devuelve el Move o null si es ilegal. */
 export function playUci(chess: Chess, uci: string): Move | null {

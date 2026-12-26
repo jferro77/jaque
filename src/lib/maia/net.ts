@@ -1,4 +1,4 @@
-import { Chess } from 'chess.js'
+import { Chess } from '../chessjs.ts'
 import type { Conv, MaiaWeights } from './weights.ts'
 import { CONV_POLICY_MAP, policyIndex } from './policy.ts'
 

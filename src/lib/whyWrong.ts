@@ -1,4 +1,4 @@
-import { Chess } from 'chess.js'
+import { Chess } from './chessjs.ts'
 import { playUci, uciLineToSan } from './chess.ts'
 import { localSan } from './openings.ts'
 import { evenTrade, materialCost, moveIdea } from './moveWhy.ts'

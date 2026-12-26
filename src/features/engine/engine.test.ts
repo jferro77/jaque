@@ -159,4 +159,17 @@ describe('cola y fallos del motor', () => {
     await p
     expect(SlowWorker.all[0].sent.slice(-4)).toEqual(['ucinewgame', 'setoption name MultiPV value 1', 'position fen a', 'go depth 14 nodes 5000 searchmoves e2e4'])
   })
+
+  it('avisa al motor solo al entrar y salir de una posición de 960; las normales, como siempre', async () => {
+    const e = createEngine()
+    const k960 = 'rk6/8/8/8/8/8/8/RK6 w Aa - 0 1'
+    for (const fen of ['a', k960, k960, 'b']) {
+      const p = e.lines(fen, 10)
+      for (let i = 0; i < 3; i++) await tick()
+      SlowWorker.all[0].finish()
+      await p
+    }
+    const sent = SlowWorker.all[0].sent.filter((c) => /960|^position/.test(c))
+    expect(sent).toEqual(['position fen a', 'setoption name UCI_Chess960 value true', `position fen ${k960}`, `position fen ${k960}`, 'setoption name UCI_Chess960 value false', 'position fen b'])
+  })
 })

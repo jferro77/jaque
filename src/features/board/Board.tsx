@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
-import { Chess, type Square } from 'chess.js'
+import { Chess, type Square } from '../../lib/chessjs'
 import { Chessground } from 'chessground'
 import type { Api } from 'chessground/api'
 import type { DrawShape } from 'chessground/draw'
 import type { Key } from 'chessground/types'
-import { describeBoard, isPromotion, legalDests, parseMoveInput, sanOf, spokenMove, turnColor, type Color } from '../../lib/chess'
+import { describeBoard, isPromotion, landing, legalDests, moveToUci, parseMoveInput, playUci, sanOf, spokenMove, turnColor, type Color } from '../../lib/chess'
+import { is960Fen } from '../../lib/uci'
 import { isKnightHop, knightArrowSvg } from '../../lib/knightArrow'
 import { moveSound } from '../../ui/sound'
 import { getSpeakMoves, speak } from '../../ui/speech'
@@ -52,6 +53,12 @@ export interface BoardProps {
   confirm?: boolean
   /** F8: algo a la izquierda del tablero y de su misma altura (la barra de ventaja, `ui/EvalBar`). */
   side?: React.ReactNode
+}
+
+/** Casilla que se ilumina: la de llegada, o la del rey si fue un enroque de 960 (la jugada lleva la de la torre, ya vacía). */
+function restSquare(after: Chess, uci: string): string {
+  const to = uci.slice(2, 4) as Square
+  return after.get(to) ? to : landing(uci, to > uci.slice(0, 2) ? 'O-O' : 'O-O-O')
 }
 
 /** Posición tras una jugada UCI, o null si no es legal. */
@@ -151,7 +158,7 @@ export default function Board(props: BoardProps) {
       orientation,
       turnColor: color,
       check: chess.inCheck(),
-      lastMove: lastMove ? [lastMove.slice(0, 2) as Key, lastMove.slice(2, 4) as Key] : undefined,
+      lastMove: lastMove ? [lastMove.slice(0, 2) as Key, restSquare(chess, lastMove) as Key] : undefined,
       movable: {
         free: false,
         color: canMove ? color : undefined,
@@ -159,7 +166,9 @@ export default function Board(props: BoardProps) {
         showDests: true,
         events: {
           after: (from, to) => {
-            if (isPromotion(chess, from as Square, to as Square)) setPromo({ from: from as Square, to: to as Square })
+            const castle = is960Fen(fen) && playUci(new Chess(fen), from + to)
+            if (castle) userMove(moveToUci(castle))
+            else if (isPromotion(chess, from as Square, to as Square)) setPromo({ from: from as Square, to: to as Square })
             else userMove(from + to)
           },
         },

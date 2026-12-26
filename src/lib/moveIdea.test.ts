@@ -1,4 +1,4 @@
-import { Chess } from 'chess.js'
+import { Chess } from './chessjs.ts'
 import { describe, expect, it } from 'vitest'
 import { moveIdea } from './moveIdea'
 

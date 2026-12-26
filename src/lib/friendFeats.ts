@@ -1,6 +1,7 @@
 import type { LinkedAccount } from './db.ts'
 import { ELO_SPEEDS, type Feat } from './friendFeed.ts'
 import { levelsGained } from './playerLevel.ts'
+import { isRegular } from './gameKind.ts'
 import type { ImportedGame } from './types.ts'
 
 /** Lo que se anuncia en el tablón además de los brillantes (lógica pura; tabla `friend_feats`, 0010_friend_feats.sql). */
@@ -45,7 +46,7 @@ export function siteEloFeats(games: ImportedGame[], links: LinkedAccount[], sinc
     const id = `${site}:${speed}`
     points.set(id, [...(points.get(id) ?? []), { at, elo }])
   }
-  for (const g of games) if (g.source !== 'jaque') add(g.source, g.speed, g.playedAt, g.userColor === 'white' ? g.whiteRating : g.blackRating)
+  for (const g of games) if (g.source !== 'jaque' && isRegular(g)) add(g.source, g.speed, g.playedAt, g.userColor === 'white' ? g.whiteRating : g.blackRating)
   // El rating actual, solo si hay partidas de ese ritmo con las que compararlo.
   for (const l of links) for (const [speed, r] of Object.entries(l.ratings)) if (points.has(`${l.id}:${speed}`)) add(l.id, speed, l.updatedAt, r.rating)
   return [...points].flatMap(([id, list]) => {

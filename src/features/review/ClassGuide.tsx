@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { guideExample } from '../../lib/classGuide'
-import { playUci } from '../../lib/chess'
+import { landing, playUci } from '../../lib/chess'
 import { escapedThreat } from '../../lib/classWhy'
 import { localSan } from '../../lib/openings'
 import { CLASS_INFO, CLASS_ORDER, explain, type MoveClass } from '../../lib/review'
-import { Chess } from 'chess.js'
+import { Chess } from '../../lib/chessjs'
 import { t } from '../../i18n'
 import { trapFocus } from '../../ui/focus'
 import Icon from '../../ui/Icon'
@@ -118,7 +118,7 @@ export default function ClassGuide({ initial, onClose }: { initial: MoveClass; o
               orientation={m.color === 'w' ? 'white' : 'black'}
               lastMove={played ? m.uci : undefined}
               brushArrows={played ? toBoardArrows(arrows) : undefined}
-              badge={played ? { square: m.uci.slice(2, 4), node: <MoveBadge cls={m.cls} size="fill" /> } : undefined}
+              badge={played ? { square: landing(m.uci, m.san), node: <MoveBadge cls={m.cls} size="fill" /> } : undefined}
             />
             <ArrowLegend kinds={played ? arrows.map((a) => a.kind) : []} mine />
           </div>

@@ -54,6 +54,9 @@ export const FLUENT: Record<string, string> = {
   muscle: 'flexed-biceps',
   party: 'party-popper',
   hourglass: 'hourglass-not-done',
+  robot: 'robot',
+  dice: 'game-die',
+  scales: 'balance-scale',
 }
 
 /** Nombre en Jaque → icono de game-icons.net (silueta, se colorea con volumen). */

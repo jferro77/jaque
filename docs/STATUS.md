@@ -2764,3 +2764,29 @@ Pendiente: revisar a mano 10 partidas del usuario. Instalado en el móvil (ver a
   jaque), tampoco pegando un FEN: pueden tumbar el motor.
 - Las flechas de caballo que pone la app salen en L en todos los tableros (`lib/knightArrow.ts`, desde `Board`). Las que dibuja el usuario con el
   botón derecho siguen rectas (las pinta chessground).
+
+### Revisar también 960, con ventaja, desde otra posición y contra bots (2026-12-26)
+- **Llegan solas** de Chess.com y Lichess: 960 y las que empiezan con ventaja de piezas o en otra posición (`startFen` y `variant` en
+  `ImportedGame`; las de antes no cambian). El resto de variantes (cuatro jugadores, casa de piezas, crazyhouse, tres jaques, rey de la colina,
+  atómico…) tienen otras reglas y no se importan (`readVariant` en `lib/gameKind.ts`).
+- **Contra bots de Chess.com**: su API no las trae. En «Tus partidas», «Añadir partida contra un bot» → se pega el PGN (`PasteGame`, `lib/pgnImport.ts`).
+  Detecta al bot y tu color, o los pregunta; la misma partida no se repite, y si luego llega sola de la cuenta, se queda esa. Solo las pegadas se
+  pueden quitar (papelera en la partida). En Android, Jaque sale en «Compartir» para texto y `.pgn` (`SharedTextPlugin.java`).
+- `lib/chessjs.ts`: chess.js con 960; **toda la app importa `Chess` de ahí**. El modo va en el FEN: enroques con la columna de la torre («HAha») =
+  960, «KQkq» = lo de siempre. El enroque de 960 se escribe del rey a su torre, como el motor con `UCI_Chess960`, que solo se activa en esas
+  posiciones. Usa partes internas de chess.js: versión fijada en 1.4.0 y vigilada por `chessjs.test.ts`; al subirla, pasar ese test.
+- **Qué cuenta en cada sitio** (`lib/gameKind.ts`, con tests):
+
+| | Bots | 960 | Ventaja u otra posición |
+|---|---|---|---|
+| Revisión, «¿Y si…?», reintentar, compartir, jugar desde ahí | sí | sí | sí |
+| Ejercicios de tus errores | sí | sí | sí |
+| «Remata tu ventaja» | sí | sí | no |
+| Tus puntos débiles | sí | no | no |
+| Teoría, apertura, árbol y repertorio | sí | no | no |
+| Logros, récords, brillantes, «Tus mejores partidas», nivel estimado y amigos | no | no | no |
+
+  Las pegadas a mano, aunque sean contra una persona, tampoco cuentan en la última fila.
+- Comprobado: 371 partidas de Chess.com (357 de 960 y 14 con ventaja) acaban en la misma posición que da su API, y 224 de 960 de Lichess se
+  reproducen enteras; 33 revisadas con el motor sin fallos; 69 partidas normales (4.437 jugadas) dan la misma revisión que con el código anterior.
+- Sin probar en un móvil: «Compartir» desde Chess.com (compila; falta ver qué manda su app). Falta publicar en la web e instalarlo en el móvil.

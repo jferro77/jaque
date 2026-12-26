@@ -1,4 +1,4 @@
-import { Chess } from 'chess.js'
+import { Chess } from './chessjs.ts'
 import { playUci } from './chess.ts'
 import { buildReview, type MoveClass, type PositionEval, type Score } from './review.ts'
 

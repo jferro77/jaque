@@ -1,4 +1,4 @@
-import { Chess } from 'chess.js'
+import { Chess } from '../../lib/chessjs'
 import { REPERTOIRES } from '../../content/repertoireData'
 import { sanLineToUci, type Color } from '../../lib/chess'
 import { db, type RepertoireLine } from '../../lib/db'

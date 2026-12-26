@@ -3,7 +3,7 @@ import type { ImportedGame } from '../../lib/db'
 import { gameOpening, type GameOpening, type OpeningIndex } from '../../lib/gameOpening'
 import { loadOpeningIndex } from './openingsData'
 
-type Game = Pick<ImportedGame, 'id' | 'moves'>
+type Game = Pick<ImportedGame, 'id' | 'moves' | 'startFen'>
 
 /** Ya calculadas en esta sesión (las jugadas de una partida no cambian). */
 const known = new Map<string, GameOpening | null>()
@@ -17,7 +17,7 @@ async function fill(games: Game[], index: OpeningIndex, onStep: () => void, live
   let painted = since
   for (const g of games) {
     if (known.has(g.id)) continue
-    known.set(g.id, gameOpening(g.moves, index))
+    known.set(g.id, g.startFen ? null : gameOpening(g.moves, index))
     if (performance.now() - since < SLICE_MS) continue
     if (performance.now() - painted > 150) {
       onStep()

@@ -1,11 +1,11 @@
-import { Chess } from 'chess.js'
+import { Chess } from '../../lib/chessjs'
 import Coach from '../../ui/Coach'
 import Icon from '../../ui/Icon'
 import MoveBadge from './MoveBadge'
 import { sanOf } from '../../lib/chess'
 import { localSan } from '../../lib/openings'
 import { CLASS_INFO, ERROR_CLASSES, evalFor } from '../../lib/review'
-import { moveLabel, variationArrows } from './variationLook'
+import { byWhite, moveLabel, variationArrows } from './variationLook'
 import { branchPoint, continuation, pathTo, type TryJudge, type TreeMove, type VariationTree } from '../../lib/variationTree'
 import { explainWrong } from '../../lib/whyWrong'
 import { t } from '../../i18n'
@@ -48,7 +48,7 @@ export default function VariationCard({ tree, id, userColor, thinking, onGo, onB
   const node = tree.nodes[id]
   const parent = tree.nodes[node.parent!]
   const userIsWhite = userColor === 'white'
-  const mine = (node.ply % 2 === 0) === userIsWhite
+  const mine = byWhite(node) === userIsWhite
   const d = node.data
   const chess = new Chess(node.fen)
   const rivalTurn = (chess.turn() === 'w') !== userIsWhite

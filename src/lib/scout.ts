@@ -74,7 +74,7 @@ function moves(list: string[], top = 4): MoveUse[] {
 }
 
 export function scoutReport(games: ImportedGame[], top = 5): ScoutReport {
-  const real = games.filter((g) => g.moves.length >= 2)
+  const real = games.filter((g) => g.moves.length >= 2 && !g.variant)
   const white = real.filter((g) => g.userColor === 'white')
   const black = real.filter((g) => g.userColor === 'black')
   const latest = [...real].sort((a, b) => b.playedAt - a.playedAt)[0]

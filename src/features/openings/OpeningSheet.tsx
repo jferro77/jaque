@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { Chess } from 'chess.js'
+import { Chess } from '../../lib/chessjs'
 import type { ImportedGame } from '../../lib/db'
 import { openingFamily, theoryFen, type GameOpening } from '../../lib/gameOpening'
 import { openingName } from '../../lib/openingNames'

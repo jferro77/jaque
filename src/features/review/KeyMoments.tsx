@@ -1,4 +1,5 @@
 import { whiteBefore } from '../../lib/keyMoments'
+import { moveNumber } from '../../lib/chess'
 import { localSan } from '../../lib/openings'
 import type { GameReview } from '../../lib/review'
 import { t } from '../../i18n'
@@ -28,8 +29,8 @@ export default function KeyMoments({ review, white, current, onGo }: { review: G
               >
                 <span className="flex items-center gap-1 whitespace-nowrap text-sm font-bold">
                   <MoveBadge cls={m.cls} size={16} />
-                  {Math.floor(i / 2) + 1}
-                  {i % 2 ? '…' : '.'} {localSan(m.san)}
+                  {moveNumber(m.fenBefore)}
+                  {m.color === 'b' ? '…' : '.'} {localSan(m.san)}
                 </span>
                 <span className="mt-1.5 flex items-center gap-1.5" title={t('Tus opciones de ganar: de {from} % a {to} %', { from, to })}>
                   <span className="g-why-meter flex-1" aria-hidden="true">

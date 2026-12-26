@@ -1,4 +1,4 @@
-import { Chess } from 'chess.js'
+import { Chess } from './chessjs.ts'
 import { buildReview, countBookPlies, type EngineLine, type GameReview, type PositionEval } from './review.ts'
 import type { ImportedGame } from './types.ts'
 
@@ -52,13 +52,17 @@ export function unpackEvals(stored: GameEvals): PositionEval[] {
 export function reclassify(game: ImportedGame, stored: GameEvals, old: Pick<GameReview, 'depth' | 'deepDepth' | 'deepPlies' | 'analyzedAt'>, bookEpds: Set<string>): GameReview | null {
   if (stored.v !== 1 || stored.positions.length !== stored.moves + 1 || !sameLength(game, stored.moves)) return null
   const moves = game.moves.slice(0, stored.moves)
-  const review = buildReview({ ...reviewInput(game), moves, evals: unpackEvals(stored), bookPlies: countBookPlies(moves, bookEpds) }, old.depth, old.analyzedAt)
+  const review = buildReview({ ...reviewInput(game), moves, evals: unpackEvals(stored), bookPlies: bookPliesOf(game, moves, bookEpds) }, old.depth, old.analyzedAt)
   return old.deepDepth === undefined ? review : { ...review, deepDepth: old.deepDepth, deepPlies: old.deepPlies }
 }
+
+/** Jugadas de teoría; desde otra posición inicial no hay. */
+export const bookPliesOf = (game: ImportedGame, moves: string[], bookEpds: Set<string>): number => (game.startFen ? 0 : countBookPlies(moves, bookEpds))
 
 /** Los datos de la partida que usa la revisión. */
 export const reviewInput = (game: ImportedGame) => ({
   gameId: game.id,
+  ...(game.startFen && { startFen: game.startFen }),
   clocks: game.clocks,
   initialTime: game.initialTime,
   whiteRating: game.whiteRating,
@@ -70,7 +74,7 @@ export const reviewInput = (game: ImportedGame) => ({
 function sameLength(game: ImportedGame, moves: number): boolean {
   if (game.moves.length === moves) return true
   if (game.moves.length < moves) return false
-  const chess = new Chess()
+  const chess = new Chess(game.startFen)
   let n = 0
   try {
     for (const san of game.moves) {

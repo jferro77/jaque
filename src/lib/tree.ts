@@ -14,7 +14,7 @@ export interface TreeNode {
 export function buildTree(games: ImportedGame[], color: 'white' | 'black', depth = 10): TreeNode {
   const root: TreeNode = { san: '', ply: -1, games: 0, points: 0, children: [] }
   for (const g of games) {
-    if (g.userColor !== color) continue
+    if (g.userColor !== color || g.startFen) continue
     const p = g.result === '1/2-1/2' ? 0.5 : (g.result === '1-0') === (color === 'white') ? 1 : 0
     root.games++
     root.points += p

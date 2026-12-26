@@ -1,4 +1,4 @@
-import { Chess } from 'chess.js'
+import { Chess } from './chessjs.ts'
 import { playUci } from './chess'
 import { localSan } from './notation'
 import { checkPuzzleMove, type Puzzle } from './puzzles'

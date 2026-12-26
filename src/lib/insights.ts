@@ -1,3 +1,4 @@
+import { isRegular } from './gameKind.ts'
 import type { ImportedGame, MistakePuzzle } from './types.ts'
 import { MIN_OWN_MOVES, ownPlayed } from './highlights.ts'
 import { ERROR_CLASSES, gameAccuracy, moveAccuracies, type GameReview, type MoveReview, type Phase } from './review.ts'
@@ -190,7 +191,8 @@ function shrink(p: number, n: number, k = 3): number {
 }
 
 export function buildReport(list: ReviewedGame[]): Report {
-  const all = list.filter((r) => r.review.moves.length > 0).sort((a, b) => a.game.playedAt - b.game.playedAt)
+  // Desde otra posición inicial (960, con ventaja…), las fases, las aperturas y la conversión no dicen lo mismo.
+  const all = list.filter((r) => r.review.moves.length > 0 && !r.game.startFen).sort((a, b) => a.game.playedAt - b.game.playedAt)
   const own = all.flatMap(ownMoves)
   const accs = new Map(all.flatMap(({ review }) => moveAccuracies(review).map((a, i) => [review.moves[i], a] as const)))
 
@@ -266,7 +268,8 @@ export function buildReport(list: ReviewedGame[]): Report {
   }
 
   // Evolución.
-  const trend: TrendPoint[] = all.map((r) => ({
+  const regular = all.filter((r) => isRegular(r.game))
+  const trend: TrendPoint[] = regular.map((r) => ({
     gameId: r.game.id,
     playedAt: r.game.playedAt,
     accuracy: ownSummary(r).accuracy,
@@ -283,7 +286,7 @@ export function buildReport(list: ReviewedGame[]): Report {
       : []
 
   // Brillantes y récords.
-  const brilliants: Brilliant[] = all.flatMap((r) =>
+  const brilliants: Brilliant[] = regular.flatMap((r) =>
     ownMoves(r)
       .filter((m) => m.cls === 'brilliant')
       .map((m) => ({
@@ -298,7 +301,7 @@ export function buildReport(list: ReviewedGame[]): Report {
       })),
   )
   const records: Records = {}
-  for (const r of all) {
+  for (const r of regular) {
     const s = ownSummary(r)
     const id = r.game.id
     // M-17: los récords de calidad piden un mínimo de jugadas propias fuera de teoría.

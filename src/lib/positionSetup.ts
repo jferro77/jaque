@@ -1,4 +1,4 @@
-import { Chess, SQUARES, type Square } from 'chess.js'
+import { Chess, SQUARES, startPosition, type Square } from './chessjs.ts'
 
 /** Posición que se monta a mano: letra FEN de la pieza de cada casilla ocupada. */
 export type Placement = Partial<Record<Square, string>>
@@ -58,6 +58,9 @@ const CORNER: Record<string, [Square, Square, string, string]> = { K: ['e1', 'h1
 export const castlingRoom = (pieces: Placement): string => ['K', 'Q', 'k', 'q'].filter((c) => { const [ks, rs, k, r] = CORNER[c]; return pieces[ks] === k && pieces[rs] === r }).join('')
 
 export function setupFen({ pieces, turn, castling }: Setup): string {
+  // De 960 (columna de la torre): se quedan los que sigan teniendo rey y torre.
+  const kept = /[a-h]/i.test(castling) ? startPosition(`${boardFen(pieces)} ${turn} ${castling} - 0 1`) : null
+  if (kept) return kept
   const rights = [...castlingRoom(pieces)].filter((c) => castling.includes(c)).join('')
   return `${boardFen(pieces)} ${turn} ${rights || '-'} - 0 1`
 }

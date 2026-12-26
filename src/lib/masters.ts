@@ -1,4 +1,4 @@
-import { Chess } from 'chess.js'
+import { Chess } from './chessjs.ts'
 
 /**
  * NEW-010 «Adivina la jugada del maestro»: lógica pura. Las partidas están en src/content/masters.json (español)

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Chess } from 'chess.js'
+import { Chess } from '../../lib/chessjs'
 import { uciLineToSan } from '../../lib/chess'
 import { localSan } from '../../lib/openings'
 import { formatEval, whitePov, type EngineInfo } from '../../lib/uci'

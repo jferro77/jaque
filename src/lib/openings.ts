@@ -1,5 +1,5 @@
 import { localSan as sanIn } from './notation.ts'
-import { Chess } from 'chess.js'
+import { Chess } from './chessjs.ts'
 import { playUci, type Color } from './chess.ts'
 import { openingNameEs } from './openingNames.ts'
 

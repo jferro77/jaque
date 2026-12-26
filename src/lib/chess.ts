@@ -122,7 +122,7 @@ export function parseMoveInput(fen: string, input: string, lang: string = getLan
   return null
 }
 
-const pieceName = (p: string): string =>
+export const pieceName = (p: string): string =>
   ({ k: t('rey'), q: t('dama'), r: t('torre'), b: t('alfil'), n: t('caballo'), p: t('peón') })[p] ?? p
 const piecePlural = (p: string): string =>
   ({ k: t('rey'), q: t('damas'), r: t('torres'), b: t('alfiles'), n: t('caballos'), p: t('peones') })[p] ?? p

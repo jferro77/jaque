@@ -5,6 +5,7 @@ import type { Api } from 'chessground/api'
 import type { DrawShape } from 'chessground/draw'
 import type { Key } from 'chessground/types'
 import { describeBoard, isPromotion, legalDests, parseMoveInput, sanOf, spokenMove, turnColor, type Color } from '../../lib/chess'
+import { isKnightHop, knightArrowSvg } from '../../lib/knightArrow'
 import { moveSound } from '../../ui/sound'
 import { getSpeakMoves, speak } from '../../ui/speech'
 import Icon from '../../ui/Icon'
@@ -130,11 +131,19 @@ export default function Board(props: BoardProps) {
     const chess = new Chess(fen)
     const color = turnColor(chess)
     const canMove = movable === 'both' || movable === color
+    const brushes = api.current?.state.drawable.brushes
+    const arrow = ({ uci, brush, hilite, mark }: BoardArrow): DrawShape => {
+      const orig = uci.slice(0, 2) as Key
+      const b = brushes?.[brush as keyof typeof brushes]
+      // El caballo, en L.
+      if (b && isKnightHop(uci)) return { orig, customSvg: { html: knightArrowSvg(uci, orientation, { color: b.color, lineWidth: b.lineWidth, hilite, dashed: brush === 'threat' }, mark) } }
+      return { orig, dest: uci.slice(2, 4) as Key, brush, ...(hilite && { modifiers: { hilite: true } }), ...(mark && { customSvg: { html: mark, center: 'label' as const } }) }
+    }
     const shapes: DrawShape[] = [
-      ...(arrows ?? []).map((a) => ({ orig: a.slice(0, 2) as Key, dest: a.slice(2, 4) as Key, brush: 'green' })),
-      ...(redArrows ?? []).map((a) => ({ orig: a.slice(0, 2) as Key, dest: a.slice(2, 4) as Key, brush: 'red' })),
-      ...(blueArrows ?? []).map((a) => ({ orig: a.slice(0, 2) as Key, dest: a.slice(2, 4) as Key, brush: 'blue' })),
-      ...(brushArrows ?? []).map((a) => ({ orig: a.uci.slice(0, 2) as Key, dest: a.uci.slice(2, 4) as Key, brush: a.brush, ...(a.hilite && { modifiers: { hilite: true } }), ...(a.mark && { customSvg: { html: a.mark, center: 'label' as const } }) })),
+      ...(arrows ?? []).map((uci) => arrow({ uci, brush: 'green' })),
+      ...(redArrows ?? []).map((uci) => arrow({ uci, brush: 'red' })),
+      ...(blueArrows ?? []).map((uci) => arrow({ uci, brush: 'blue' })),
+      ...(brushArrows ?? []).map(arrow),
       ...(highlights ?? []).map((s) => ({ orig: s as Key, brush: 'yellow' })),
     ]
     api.current?.set({

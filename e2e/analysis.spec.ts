@@ -207,7 +207,8 @@ test('abrir la app con partidas antiguas: la que tiene evaluaciones se pone al d
   await page.goto('/?v=review&partida=lichess:sin')
   await redo.click()
   await expect(redo).toBeHidden({ timeout: 45_000 })
-  await expect.poll(async () => (await stored(page, 'lichess:sin')).review?.version).toBe(now.version)
+  // El botón se esconde al empezar, no al acabar: con el ordenador cargado, el análisis tarda más de 10 s.
+  await expect.poll(async () => (await stored(page, 'lichess:sin')).review?.version, { timeout: 45_000 }).toBe(now.version)
   await expect.poll(drills).not.toContain('lichess:sin#0')
   errors.check()
 })

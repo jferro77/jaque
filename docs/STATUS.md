@@ -2756,3 +2756,11 @@ Pendiente: revisar a mano 10 partidas del usuario. Instalado en el móvil (ver a
 - Descartados por no poder comprobarse: puntuación real en el torneo, ganar sin mirar el tablero, conversión de ventajas (se guarda igual aunque
   falles), seguir tu repertorio en una partida (cambia si lo editas; se usa la teoría), y partidas al ritmo lento «pensando bien».
 - Publicado en la web el 2026-12-25; falta instalarlo en el móvil.
+
+### Análisis: flecha de la mejor jugada, piezas a tu gusto y caballo en L (2026-12-26)
+- Con el motor encendido, el tablero libre enseña la mejor jugada con una flecha (`EvalPanel onBest`, desde prof. 8), y el panel la dice en grande.
+- `PositionEditor` («Colocar piezas»): tocar una pieza y luego las casillas, o arrastrarla; mover, borrar, turno, enroque, vaciar. Lógica en
+  `lib/positionSetup.ts` (con tests). No deja analizar posiciones imposibles (reyes, peones en 1.ª u 8.ª, más de 16 piezas, el que no mueve en
+  jaque), tampoco pegando un FEN: pueden tumbar el motor.
+- Las flechas de caballo que pone la app salen en L en todos los tableros (`lib/knightArrow.ts`, desde `Board`). Las que dibuja el usuario con el
+  botón derecho siguen rectas (las pinta chessground).

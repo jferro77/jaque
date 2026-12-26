@@ -7,8 +7,10 @@ import type { Score } from '../../lib/review'
 import { getEngine } from './engine'
 import { t } from '../../i18n'
 
+const ARROW_DEPTH = 8
+
 /** Evaluación de Stockfish de la posición (punto de vista de las blancas) y mejor línea. */
-export default function EvalPanel({ fen, depth = 18, onScore }: { fen: string; depth?: number; onScore?: (score: Score | null) => void }) {
+export default function EvalPanel({ fen, depth = 18, onScore, onBest }: { fen: string; depth?: number; onScore?: (score: Score | null) => void; onBest?: (best: { fen: string; uci: string } | null) => void }) {
   // El resultado lleva la posición a la que pertenece: al cambiar de posición, el anterior deja de valer solo.
   const key = `${depth} ${fen}`
   const [result, setResult] = useState<{ key: string; info: EngineInfo | null; done: boolean }>({ key: '', info: null, done: false })
@@ -41,6 +43,13 @@ export default function EvalPanel({ fen, depth = 18, onScore }: { fen: string; d
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [info])
 
+  // La mejor jugada, para la flecha: desde una profundidad en la que ya no baila.
+  const best = info && (done || info.depth >= ARROW_DEPTH) ? info.pv[0] : undefined
+  useEffect(() => {
+    onBest?.(best ? { fen, uci: best } : null)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [best, fen])
+
   const chess = new Chess(fen)
   if (chess.isCheckmate()) return <p className="text-sm text-gray-300">{t('Jaque mate.')}</p>
   if (chess.isDraw()) return <p className="text-sm text-gray-300">{t('Tablas.')}</p>
@@ -49,9 +58,12 @@ export default function EvalPanel({ fen, depth = 18, onScore }: { fen: string; d
 
   const side = fen.split(' ')[1] as 'w' | 'b'
   let line = ''
+  let first = ''
   if (info) {
     try {
-      line = uciLineToSan(fen, info.pv.slice(0, 8)).map(localSan).join(' ')
+      const sans = uciLineToSan(fen, info.pv.slice(0, 8)).map(localSan)
+      first = sans[0] ?? ''
+      line = sans.slice(1).join(' ')
     } catch {
       line = ''
     }
@@ -62,10 +74,15 @@ export default function EvalPanel({ fen, depth = 18, onScore }: { fen: string; d
         <span className="font-mono text-lg font-bold">{info ? formatEval(whitePov(info, side)) : '…'}</span>
         <span className="text-gray-400">
           Stockfish · {t('prof.')} {info?.depth ?? 0}
-          {done ? '' : ' (calculando)'}
+          {done ? '' : ` ${t('(calculando)')}`}
         </span>
       </div>
-      {line && <p className="mt-1 font-mono text-gray-300">{line}</p>}
+      {first && (
+        <p className="mt-1 text-gray-300">
+          {t('Mejor jugada:')} <strong className="text-base text-gray-100">{first}</strong>
+          {line && <span className="block font-mono text-gray-400">{line}</span>}
+        </p>
+      )}
     </div>
   )
 }

@@ -3,8 +3,11 @@ import { ScreenTitle } from '../../ui/game'
 import { Chess } from 'chess.js'
 import Board from '../board/Board'
 import EvalPanel from './EvalPanel'
+import PositionEditor from './PositionEditor'
+import { toBoardArrows } from '../review/arrows'
+import { setupFromFen, setupIssue } from '../../lib/positionSetup'
 import Icon from '../../ui/Icon'
-import { gameStatus, moveToUci, playUci, turnColor, type Color } from '../../lib/chess'
+import { gameStatus, moveToUci, playUci, positionKey, turnColor, type Color } from '../../lib/chess'
 import { navArrow } from '../../lib/keys'
 import { localSan } from '../../lib/openings'
 import type { Score } from '../../lib/review'
@@ -22,7 +25,9 @@ function parsePosition(text: string): VariationTree | null {
   const input = text.trim()
   if (!input) return null
   try {
-    return newTree(new Chess(input).fen())
+    const fen = new Chess(input).fen()
+    // Una posición imposible (el que no mueve, en jaque) puede tumbar el motor.
+    return setupIssue(setupFromFen(fen)) ? null : newTree(fen)
   } catch {
     // No es un FEN: se prueba como PGN.
   }
@@ -47,22 +52,30 @@ export default function AnalysisPage({ onPlay }: { onPlay?: (fen: string, color:
   const [error, setError] = useState(false)
   const [engineOn, setEngineOn] = useState(true)
   const [score, setScore] = useState<Score | null>(null)
+  const [best, setBest] = useState<{ fen: string; uci: string } | null>(null)
+  const [editing, setEditing] = useState(false)
   const cur = tree.nodes[at]
   const atStart = cur.parent === null
   const atEnd = cur.children.length === 0
   const step = (d: number) => setAt((id) => (d < 0 ? tree.nodes[id].parent ?? id : tree.nodes[id].children[0] ?? id))
 
   useEffect(() => {
+    if (editing) return
     const onKey = (e: KeyboardEvent) => {
       const d = navArrow(e)
       if (d) setAt((id) => (d < 0 ? tree.nodes[id].parent ?? id : tree.nodes[id].children[0] ?? id))
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [tree])
+  }, [tree, editing])
 
   // MEJ-008: Inicio/Fin, F girar (las flechas, arriba).
-  useHotkeys({ home: () => setAt(tree.root), end: () => setAt(continuation(tree, at).at(-1) ?? at), f: () => setFlip((f) => !f) })
+  useHotkeys({ home: !editing && (() => setAt(tree.root)), end: !editing && (() => setAt(continuation(tree, at).at(-1) ?? at)), f: !editing && (() => setFlip((f) => !f)) })
+
+  function showEditor(open: boolean) {
+    setEditing(open)
+    window.scrollTo({ top: 0 })
+  }
 
   function onMove(uci: string) {
     if (!playUci(new Chess(cur.fen), uci)) return
@@ -115,6 +128,28 @@ export default function AnalysisPage({ onPlay }: { onPlay?: (fen: string, color:
     })
   }
 
+  if (editing)
+    return (
+      <div className="space-y-3">
+        <ScreenTitle icon="target" color="var(--color-analysis)" title={t('Tu posición')} />
+        <PositionEditor
+          fen={cur.fen}
+          orientation={flip ? 'black' : 'white'}
+          onCancel={() => showEditor(false)}
+          onDone={(fen) => {
+            // Sin cambios, se conservan las jugadas que hubiera.
+            if (positionKey(fen) !== positionKey(cur.fen)) {
+              const fresh = newTree(fen)
+              setTree(fresh)
+              setAt(fresh.root)
+            }
+            setEngineOn(true)
+            showEditor(false)
+          }}
+        />
+      </div>
+    )
+
   return (
     <div className="space-y-3">
       <ScreenTitle icon="target" color="var(--color-analysis)" title={t('Análisis')} />
@@ -126,6 +161,7 @@ export default function AnalysisPage({ onPlay }: { onPlay?: (fen: string, color:
             movable="both"
             lastMove={cur.uci || undefined}
             onMove={onMove}
+            brushArrows={engineOn && best?.fen === cur.fen ? toBoardArrows([{ kind: 'best', uci: best.uci }]) : undefined}
             side={engineOn ? <EvalBar score={score} orientation={flip ? 'black' : 'white'} /> : undefined}
           />
           <div className="flex gap-2">
@@ -138,7 +174,11 @@ export default function AnalysisPage({ onPlay }: { onPlay?: (fen: string, color:
         </div>
 
         <div className="min-w-0 space-y-3">
+          {engineOn && <EvalPanel fen={cur.fen} onScore={setScore} onBest={setBest} />}
           <div className="flex flex-wrap gap-2">
+            <button className="btn" onClick={() => showEditor(true)}>
+              <Icon name="knight" size={18} /> {t('Colocar piezas')}
+            </button>
             <button
               className="btn"
               onClick={() => {
@@ -164,7 +204,6 @@ export default function AnalysisPage({ onPlay }: { onPlay?: (fen: string, color:
               </button>
             )}
           </div>
-          {engineOn && <EvalPanel fen={cur.fen} onScore={setScore} />}
           <ol className="flex max-h-44 flex-wrap content-start items-center gap-x-1 gap-y-0.5 overflow-y-auto rounded-[12px] bg-gray-800 p-2 text-sm" aria-label={t('Jugadas')}>
             {!tree.nodes[tree.root].children.length && <li className="px-1 text-gray-400">{t('Mueve una pieza para empezar.')}</li>}
             {tree.nodes[tree.root].children[0] && renderLine(tree.nodes[tree.root].children[0], false)}
@@ -179,6 +218,8 @@ export default function AnalysisPage({ onPlay }: { onPlay?: (fen: string, color:
               setTree(parsed)
               setAt(continuation(parsed, parsed.root).at(-1) ?? parsed.root)
               setInput('')
+              // El tablero queda arriba: se sube a ver la flecha.
+              window.scrollTo({ top: 0 })
             }}
           >
             <textarea className="input w-full font-mono text-sm" rows={3} aria-label={t('Pegar PGN o FEN')} placeholder={t('Pega aquí un PGN o un FEN…')} value={input} onChange={(e) => setInput(e.target.value)} />

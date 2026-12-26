@@ -2813,3 +2813,8 @@ Pendiente: revisar a mano 10 partidas del usuario. Instalado en el móvil (ver a
 ### Tutorial al día (2026-12-26)
 - Pasos nuevos: colocar piezas, el porqué de cada jugada, practicar la apertura y partidas contra bots. Retocados: Análisis (flecha), plan
   del torneo según el ritmo y logros. Toda función nueva que lo necesite lleva su paso en `features/tour/steps.ts`.
+
+### Instalado en el móvil (2026-12-26)
+- `app.jaque` en el Poco F3 con `adb install -r` (commit 9a24650), con copia previa; datos intactos y las 151 revisiones en la versión 13.
+- En el móvil: «Compartir» un PGN abre «Añadir una partida»; pasar de jugada en la revisión, 78 ms de mediana (peor, 202); leer los repasos y
+  puzzles que miran los logros, menos de 30 ms. Sin probar: qué manda la app de Chess.com al compartir (PGN o enlace).

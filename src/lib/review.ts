@@ -21,7 +21,7 @@ import { t } from '../i18n/index.ts'
  * Cambia al subir umbrales o fórmulas. Lo ya analizado con otra versión sigue valiendo: actualizar la app nunca lo
  * rehace sola (tarda y gasta batería); se puede pedir en los ajustes del análisis.
  */
-export const REVIEW_VERSION = 12
+export const REVIEW_VERSION = 13
 
 export type MoveClass =
   | 'brilliant'
@@ -142,6 +142,12 @@ export const TUNING = {
   brilliantDecidedActive: 0.93,
   /** Y por debajo de 2000, si además es la mejor jugada (+8): Chess.com es más generoso con los niveles más bajos. */
   brilliantDecidedLow: 0.95,
+  /**
+   * Pieza regalada (`isGiveaway`): centipeones que cuesta la entrega frente a la mejor, y los que tiene que costarle al
+   * rival tomarla para que sea un sacrificio que funciona.
+   */
+  giveawayLoss: 50,
+  giveawayTrap: 100,
   /** ¿Cuenta como sacrificio dejar en prise una pieza que ya estaba atacada (y se podía salvar)? */
   keepHanging: true,
   /** Gran jugada: hueco mínimo con la 2.ª línea (desde 1200 y por debajo) y EP mínimo después. */
@@ -433,6 +439,33 @@ export function findSacrifice(before: Chess, move: Move, after: Chess, minGain =
   })
   if (caps.length && countered) return null
   return best
+}
+
+/** Centipeones de una evaluación, con el mate como la mayor ventaja: para medir en peones lo que la curva aplasta. */
+const pawnsOf = (s: Score): number => (s.mate !== undefined ? (s.mate > 0 ? 2000 : -2000) : Math.max(-2000, Math.min(2000, s.cp ?? 0)))
+
+/**
+ * ¿Es la pieza entregada en `sq` un regalo y no un sacrificio? Con mucha ventaja, perder una pieza casi no mueve los puntos
+ * esperados, así que se mira en peones: es un regalo si la jugada cuesta al menos `giveawayLoss` frente a la mejor (`best`,
+ * `after`: desde quien mueve) y no se ve que tomarla le salga mal al rival, porque permita mate en 1 o según el motor
+ * (`reply`: la evaluación de `pos`, la posición de después).
+ */
+export function isGiveaway(best: Score, after: Score, pos: Chess, reply: PositionEval | undefined, sq: Square): boolean {
+  if (pawnsOf(best) - pawnsOf(after) < TUNING.giveawayLoss) return false
+  const caps = capturesOn(pos, sq)
+  const mated = caps.every((c) => {
+    pos.move(c)
+    const mate = hasMateIn1(pos)
+    pos.undo()
+    return mate
+  })
+  if (caps.length && mated) return false
+  const lines = reply?.lines ?? []
+  if (!lines.length) return true
+  // Si tomarla no está entre las respuestas analizadas, vale como mucho lo que la última de ellas.
+  const takes = [...lines, ...(reply?.played ? [reply.played] : [])].filter((l) => l.pv[0]?.slice(2, 4) === sq)
+  const take = takes.length ? Math.max(...takes.map(pawnsOf)) : pawnsOf(lines[lines.length - 1])
+  return pawnsOf(lines[0]) - take < TUNING.giveawayTrap
 }
 
 /** ¿Tenía la pieza de `sq` alguna casilla donde dejaba de estar en prise (podía huir)? `before`: le toca a `me`. */
@@ -1217,7 +1250,8 @@ export function buildReview(input: ReviewInput, depth = 0, now = Date.now()): Ga
       loss <= TUNING.brilliantLoss &&
       wpAfter >= TUNING.brilliantAfter &&
       !decided &&
-      !before.isCheck()
+      !before.isCheck() &&
+      !(idx !== 0 && isGiveaway(sBefore, sAfter, chess, evAfter, sacrifice.square))
     ) {
       cls = 'brilliant'
       rule = 'sacrifice'

@@ -47,6 +47,17 @@
   {"game":"189996296636","ply":26,"kind":"canje"},
   {"game":"190003725340","ply":31,"kind":"canje"},
   {"game":"190199533316","ply":53,"kind":"sale de un jaque"},
-  {"fen":"r6N/5pkp/6p1/8/8/8/5PPP/R5K1 w - - 0 1","move":"Nxf7","kind":"desperado"}
+  {"fen":"r6N/5pkp/6p1/8/8/8/5PPP/R5K1 w - - 0 1","move":"Nxf7","kind":"desperado"},
+  {"fen":"2rk1b1r/pp3ppp/8/PBNpB3/8/7P/P1P4P/R3K2R w KQ - 1 18","move":"Ne6+","kind":"pieza regalada"},
+  {"fen":"3r1rk1/p1p2ppp/1p3n2/1Qp5/2n5/P1BqPN1P/1P3PP1/5RK1 b - - 3 19","move":"Ng4","kind":"pieza regalada"},
+  {"fen":"8/1p2k3/p1p3pp/3nP3/1P6/6K1/1r6/7R b - - 3 31","move":"Nf4","kind":"pieza regalada"},
+  {"fen":"8/3q3p/p5k1/6B1/P2p1Q2/6P1/5P1P/6K1 w - - 2 38","move":"Be7","kind":"pieza regalada"},
+  {"fen":"4r3/p2r1pk1/7b/R3P3/5P1P/P5P1/1PP5/1K5b b - - 5 28","move":"Bg5","kind":"pieza regalada"},
+  {"fen":"8/p4pkp/6p1/4n3/8/P1P2P1q/4BQ2/4KR2 w - - 0 33","move":"Bc4","kind":"pieza regalada"},
+  {"fen":"4r1k1/pq3p2/5Bp1/7p/6b1/P7/1P3PPP/R5K1 b - - 2 26","move":"Re5","kind":"pieza regalada"},
+  {"fen":"r3b2r/p4k1p/1p1Bpp2/3p4/3P4/2P5/P1P1KP2/6R1 b - - 3 22","move":"Rb8","kind":"pieza regalada"},
+  {"fen":"7k/6p1/p3p2p/1p1pP3/8/1PP2R2/P1K2PPP/3n4 w - - 2 34","move":"Rf5","kind":"pieza regalada"},
+  {"fen":"3r1rk1/pp3pp1/1bnpb2p/8/4Q3/2N2N2/PP3PPP/3RR1K1 w - - 2 20","move":"Nd4","kind":"pieza regalada"},
+  {"game":"190049988958","ply":47,"kind":"pieza regalada"}
  ]
 }

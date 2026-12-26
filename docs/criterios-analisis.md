@@ -122,6 +122,16 @@ La columna «Jaque» de los ejemplos es de cuando se escribieron (Fase 1); lo qu
 > sacrificio de pieza, más generoso con los niveles bajos; «difícil de encontrar» era su método antiguo. En Jaque ahora: pérdida de
 > hasta 0,05; ya no se descarta porque tomar la pieza permita mate en 1; y «ya ganado» es que la segunda dé +8 (jugador por debajo de 2000
 > y la mejor jugada), +7 (entrega la pieza que mueve) o +6 (el resto).
+>
+> **Pieza regalada (2026-12-26).** El usuario sospechaba que, yendo ganando, dejarse una pieza también salía Brillante, y era cierto: con
+> mucha ventaja la curva se aplana y perder una pieza entera costaba menos de 0,05. Ahora se mira también en peones (`isGiveaway`): si la
+> entrega cuesta **medio peón o más** frente a la mejor, solo es Brillante si se ve que tomarla le sale mal al rival (permite mate en 1, o
+> le deja al menos un peón peor que su mejor respuesta). Si no cuesta nada, sigue valiendo: la entrega se compensa. De los sacrificios de
+> Chess.com que acertamos, solo dos cuestan medio peón o más (Qf5 y, según la profundidad, Nxc6), y en los dos tomar permite mate en 1. [D]
+> El límite exacto es [N].
+> Efecto: ordenador 9 → 8 Brillantes (8 aciertos, igual), móvil 9 → 8 (7, igual), gama baja 10 → 10 (7, igual). En 1.334
+> entregas de prueba en posiciones ganadas, 55 → 16. Coste conocido: una trampa que pierde medio peón o más y cuya refutación no está
+> entre las respuestas analizadas se queda en Excelente o Buena.
 **Definición.** Encuentras un buen sacrificio de pieza. [O]
 
 **Condiciones**

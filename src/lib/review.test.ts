@@ -390,6 +390,26 @@ describe('fronteras de las clases especiales (Fase 6)', () => {
     expect(cls(790, 1500)).toBe('brilliant')
     expect(cls(810, 1500)).not.toBe('brilliant')
   })
+  it('Pieza regalada yendo ganando: no es Brillante si cuesta medio peón o más y el rival puede tomarla tan tranquilo', () => {
+    // La torre se come un caballo defendido por un peón. `take` y `other`: lo que le queda al rival si la toma y si no.
+    const cls = (played: number, take: number, other: number) =>
+      buildReview({
+        gameId: 'f',
+        startFen: '4k3/4p3/3n4/8/8/8/8/3RK3 w - - 0 1',
+        moves: ['Rxd6'],
+        evals: [
+          { depth: 16, lines: [{ cp: 600, pv: ['e1e2'] }, { cp: 590, pv: ['e1f2'] }], played: { cp: played, pv: ['d1d6'] } },
+          { depth: 16, lines: [{ cp: take, pv: ['e7d6'] }, { cp: other, pv: ['e8f7'] }].sort((a, b) => b.cp - a.cp) },
+        ],
+        bookPlies: 0,
+        whiteRating: 1500,
+      }).moves[0].cls
+    expect(cls(500, -500, -520)).toBe('excellent')
+    // Tomarla le cuesta más de un peón: es un sacrificio que funciona.
+    expect(cls(500, -650, -500)).toBe('brilliant')
+    // Casi no cuesta nada frente a la mejor: la entrega se compensa.
+    expect(cls(560, -560, -570)).toBe('brilliant')
+  })
   it('Teoría: dos jugadas más de cada bando tras un libro largo, si no se pierde nada', () => {
     const moves = ['Nf3', 'Nf6', 'Ng1', 'Ng8', 'Nf3', 'Nf6', 'Ng1', 'Nc6', 'Nf3', 'Nb8', 'Ng1', 'Ng8', 'Nc3', 'Nc6', 'Nb1', 'Nb8', 'e4', 'e5', 'd3', 'd6']
     const chess = new Chess(START)

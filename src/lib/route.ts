@@ -1,4 +1,5 @@
 import type { Color } from './chess.ts'
+import { readClock } from './pace.ts'
 import type { RunMode } from './rush.ts'
 
 /**
@@ -22,7 +23,10 @@ export type View =
   | { name: 'mistakes'; gameId?: string; mode?: 'safe' }
   | { name: 'convert'; spot?: string }
   | { name: 'play'; fen: string; color: Color; back: View; /** Qué se juega (una apertura), para el título; no va en la dirección. */ title?: string }
-  | { name: 'match' }
+  /** `clock` («5+3») y `v960`: la partida que pide un torneo. */
+  | { name: 'match'; clock?: string; v960?: boolean }
+  /** Salidas de 960: las 10 primeras jugadas. */
+  | { name: 'start960' }
   | { name: 'placement' }
   | { name: 'repertoire' }
   | { name: 'progress' }
@@ -47,7 +51,7 @@ export type View =
   /** Muestra interna del kit de juego (sin enlace en la navegación). */
   | { name: 'kit' }
 
-const SIMPLE = ['home', 'match', 'analysis', 'account', 'placement', 'repertoire', 'progress', 'achievements', 'daily', 'privacy', 'vision', 'blind', 'kit', 'recall', 'defend', 'collection', 'friends', 'tournament', 'guide'] as const
+const SIMPLE = ['home', 'start960', 'analysis', 'account', 'placement', 'repertoire', 'progress', 'achievements', 'daily', 'privacy', 'vision', 'blind', 'kit', 'recall', 'defend', 'collection', 'friends', 'tournament', 'guide'] as const
 const TABS: ReviewTab[] = ['games', 'report', 'tree', 'scout']
 const RUN_MODES: RunMode[] = ['rush3', 'rush5', 'survival', 'streak']
 
@@ -99,6 +103,10 @@ export function viewToSearch(v: View): string {
       if (v.game) p.set('partida', v.game)
       if (v.game && v.ply !== undefined) p.set('jugada', String(v.ply))
       break
+    case 'match':
+      if (v.clock) p.set('ritmo', v.clock)
+      if (v.v960) p.set('960', '1')
+      break
     case 'run':
       if (v.mode) p.set('modo', v.mode)
       break
@@ -143,6 +151,8 @@ export function viewFromSearch(search: string): View {
         ...(p.get('sitio') === 'lichess' || p.get('sitio') === 'chesscom' ? { site: p.get('sitio') as 'lichess' | 'chesscom' } : {}),
       }
     }
+    case 'match':
+      return { name, ...(readClock(opt('ritmo')) && { clock: opt('ritmo') }), ...(p.get('960') === '1' && { v960: true }) }
     case 'mistakes':
       return { name, gameId: opt('partida'), ...(p.get('modo') === 'nopierde' && { mode: 'safe' as const }) }
     case 'friend': {
@@ -192,7 +202,7 @@ export function replaceRoute(view: View, idx = isRouteState(history.state) ? his
 /** Pestaña a la que pertenece cada vista (para marcarla como actual). */
 export function tabOf(v: View['name']): View['name'] {
   if (v === 'daily' || v === 'run' || v === 'vision' || v === 'blind') return 'puzzles'
-  if (v === 'review' || v === 'mistakes' || v === 'play' || v === 'convert') return 'match'
+  if (v === 'review' || v === 'mistakes' || v === 'play' || v === 'convert' || v === 'start960') return 'match'
   if (v === 'achievements' || v === 'collection') return 'progress'
   if (v === 'friend') return 'friends'
   if (v === 'repertoire') return 'openings'

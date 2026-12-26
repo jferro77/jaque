@@ -80,7 +80,7 @@ export function loadTodayPlan(force = false): Promise<TodayPlan> {
 
 async function build(force: boolean): Promise<TodayPlan> {
   const today = dayKey()
-  const [{ level, source }, settings, chosen, digest, dp, dop, dm, dl, lessons, repLines, openingCards, repChoice, saved, events, linkedAccounts, planned, gamesToday] = await Promise.all([
+  const [{ level, source }, settings, chosen, digest, dp, dop, dm, dl, lessons, repLines, openingCards, repChoice, saved, events, linkedAccounts, planned, games] = await Promise.all([
     currentLevel(),
     getSetting<PlanSettings>('plan', DEFAULT_PLAN_SETTINGS),
     getSetting<number | null>('level', null),
@@ -97,7 +97,7 @@ async function build(force: boolean): Promise<TodayPlan> {
     db.xp.where('day').equals(today).toArray(),
     db.links.count(),
     loadTournaments(),
-    db.games.where('playedAt').aboveOrEqual(new Date().setHours(0, 0, 0, 0)).count(),
+    db.games.where('playedAt').aboveOrEqual(new Date().setHours(0, 0, 0, 0)).toArray(),
   ])
   void noticeLevelChange(level, source)
   const { report } = digest
@@ -123,7 +123,7 @@ async function build(force: boolean): Promise<TodayPlan> {
     linkedAccounts,
     openingLessons: await openingLessonsFor(repChoice),
   }
-  const activity = { events, done, hasRepertoire: input.hasRepertoire, reviewedGames: digest.reviewed, gamesToday }
+  const activity = { events, done, hasRepertoire: input.hasRepertoire, reviewedGames: digest.reviewed, gamesToday: games.length, games }
   const tournaments = activeOn(planned, today)
   const prep = combine(tournaments, today)
   const key = prep ? prepKey(tournaments) : undefined
@@ -131,7 +131,7 @@ async function build(force: boolean): Promise<TodayPlan> {
   if (!force && samePlanDay(saved, today, level.id, merged.minutes, key)) plan = saved.plan
   else {
     plan = prep
-      ? prepPlan(prepFocus(prep, report.weaknesses, digest.reviewed > 0), { ...input, settings: { ...merged, minutes: (prep.minutes ?? merged.minutes) as PlanSettings['minutes'] } })
+      ? prepPlan(prepFocus(prep, report.weaknesses, digest.reviewed > 0), { ...input, settings: { ...merged, minutes: (prep.minutes ?? merged.minutes) as PlanSettings['minutes'] } }, prep.styles)
       : dailyPlan(input)
     // JQ-016: si ya había plan hoy, lo hecho se conserva (y la celebración sigue siendo alcanzable).
     if (saved?.day === today) plan = carryOverPlan(saved.plan, planProgress(saved.plan.tasks, activity), plan)
@@ -174,7 +174,8 @@ async function checkPlanDone(): Promise<void> {
   if (!today_.complete) return
   const today = dayKey()
   // El plan es el mismo para todos los torneos: el día cuenta en cada uno.
-  for (const cup of today_.tournaments) if (!cup.done.includes(today)) await saveTournament({ ...cup, done: [...cup.done, today] })
+  // (Los días que dura, después del primero, ya no son de preparación.)
+  for (const cup of today_.tournaments) if (today <= cup.date && !cup.done.includes(today)) await saveTournament({ ...cup, done: [...cup.done, today] })
   if ((await getSetting<string | null>(DONE_KEY, null)) === today) return
   await setSetting(DONE_KEY, today)
   const start = new Date()

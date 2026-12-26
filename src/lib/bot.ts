@@ -1,5 +1,6 @@
 import type { EngineLine } from './review.ts'
 import type { Color } from './chess.ts'
+import { speedOfClock, type Clock } from './pace.ts'
 import type { ImportedGame } from './types.ts'
 
 /**
@@ -124,6 +125,10 @@ export function ownGame(input: {
   termination: string
   practice: boolean
   playedAt: number
+  clock?: Clock
+  clocks?: number[]
+  /** Partida de 960: su posición inicial. */
+  startFen?: string
 }): ImportedGame {
   const { userColor, outcome } = input
   const userWins = userColor === 'white' ? '1-0' : '0-1'
@@ -132,7 +137,9 @@ export function ownGame(input: {
     id: `jaque:${input.id}`,
     source: 'jaque',
     playedAt: input.playedAt,
-    speed: 'untimed',
+    speed: input.clock ? speedOfClock(input.clock) : 'untimed',
+    ...(input.clock && { initialTime: input.clock.minutes * 60, increment: input.clock.increment, clocks: input.clocks }),
+    ...(input.startFen && { startFen: input.startFen, variant: 'chess960' as const }),
     white: userColor === 'white' ? input.userName : input.botName,
     black: userColor === 'black' ? input.userName : input.botName,
     whiteRating: userColor === 'black' ? input.bot.rating : undefined,

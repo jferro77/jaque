@@ -78,7 +78,7 @@ export default {
   'Su perfil': 'Their profile',
   'Toca un nombre para compararos y ver sus partidas. Cada semana hay clasificación por XP.': "Tap a name to compare yourselves and see their games. There's an XP leaderboard every week.",
   'Prepara un torneo': 'Prepare for a tournament',
-  'Di cómo se llama, qué día es y cómo de en serio vas. Puedes preparar varios a la vez: tu plan diario pasa a ser el suyo.': "Say what it's called, when it is and how serious you are. You can prepare several at once: your daily plan becomes theirs.",
+  'Di cómo se llama, qué día es, a qué ritmo y cómo de en serio vas. Puedes preparar varios a la vez: tu plan diario pasa a ser el suyo.': "Say what it's called, when it is, the time control and how serious you are. You can prepare several at once: your daily plan becomes theirs.",
   'Un plan con tus fallos': 'A plan from your mistakes',
   'Cada día toca una cosa: tus puntos débiles, tus errores, aperturas o una partida seria. La víspera, suave.': 'Each day has a focus: your weak points, your mistakes, openings or a serious game. The day before is easy.',
   'Al subir de nivel desbloqueas tableros, piezas y marcos. Elige los que quieras en la vitrina.': 'As you level up you unlock boards, pieces and frames. Pick your favourites in the showcase.',

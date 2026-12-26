@@ -3,7 +3,9 @@ import { useHotkeys } from '../../ui/hotkeys'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Chess } from '../../lib/chessjs'
 import Board from '../board/Board'
-import { drawText, gameStatus, playUci, type Color } from '../../lib/chess'
+import GameClock from './GameClock'
+import type { Clock } from '../../lib/pace'
+import { drawText, gameStatus, moveToUci, playUci, type Color } from '../../lib/chess'
 import { botAcceptsDraw, chooseBotMove, lineScore, type BotProfile, type GameOutcome } from '../../lib/bot'
 import { moveProbs, pickMaiaMove } from '../../lib/maia/net'
 import type { MaiaWeights } from '../../lib/maia/weights'
@@ -32,8 +34,17 @@ export interface GameResult {
   /** Jugadas en SAN inglesa desde `startFen`. */
   moves: string[]
   practice: boolean
+  fens: string[]
   /** Evaluaciones del rival (cp desde su lado, `lineScore`) por índice de posición. */
   evals: Record<number, number>
+  /** Con reloj: segundos que quedaban tras cada jugada (los del rival no bajan). */
+  clocks?: number[]
+}
+
+/** Lo que te queda de reloj (ms) y lo que quedaba tras cada jugada (s): para retomar la partida. */
+export interface ClockState {
+  left: number
+  clocks: number[]
 }
 
 /** Lo que ve un árbitro externo (`judge`): la partida hasta ahora. */
@@ -53,8 +64,11 @@ interface Props {
   /** Jugadas ya hechas (SAN) para retomar una partida a medias. */
   initialMoves?: string[]
   initialPractice?: boolean
-  /** Cada jugada (para guardar la partida a medias). */
-  onProgress?: (moves: string[], practice: boolean) => void
+  /** Partida con reloj (solo el tuyo: el rival contesta al momento). `initialTime`, al retomarla. */
+  clock?: Clock
+  initialTime?: ClockState
+  /** Cada jugada, y cada segundo si hay reloj (para guardar la partida a medias). */
+  onProgress?: (moves: string[], practice: boolean, time?: ClockState) => void
   onEnd?: (r: GameResult) => void
   /** Botones bajo el resultado (revancha, ver análisis…). */
   endActions?: (r: GameResult) => ReactNode
@@ -80,15 +94,17 @@ interface Ply {
   fen: string
   san?: string
   uci?: string
+  /** Reloj tras la jugada (s). */
+  clock?: number
 }
 
-function replay(startFen: string, sans: string[]): Ply[] {
+function replay(startFen: string, sans: string[], clocks: number[] = []): Ply[] {
   const c = new Chess(startFen)
   const out: Ply[] = [{ fen: startFen }]
-  for (const s of sans) {
+  for (const [i, s] of sans.entries()) {
     try {
       const m = c.move(s)
-      out.push({ fen: c.fen(), san: m.san, uci: m.lan })
+      out.push({ fen: c.fen(), san: m.san, uci: moveToUci(m), clock: clocks[i] })
     } catch {
       break
     }
@@ -99,8 +115,8 @@ function replay(startFen: string, sans: string[]): Ply[] {
 const sideOf = (fen: string): Color => (fen.split(' ')[1] === 'w' ? 'white' : 'black')
 
 /** Partida contra un rival del entrenador desde `startFen`, con ayudas opcionales. */
-export default function BotGame({ startFen, color, bot, maia, aids, initialMoves, initialPractice, onProgress, onEnd, endActions, judge, renderEnd, drawOffer = true, evalBar = false, botSub, before, after }: Props) {
-  const [plies, setPlies] = useState<Ply[]>(() => replay(startFen, initialMoves ?? []))
+export default function BotGame({ startFen, color, bot, maia, aids, initialMoves, initialPractice, clock, initialTime, onProgress, onEnd, endActions, judge, renderEnd, drawOffer = true, evalBar = false, botSub, before, after }: Props) {
+  const [plies, setPlies] = useState<Ply[]>(() => replay(startFen, initialMoves ?? [], initialTime?.clocks))
   const [practice, setPractice] = useState(!!initialPractice)
   const [warning, setWarning] = useState<{ uci: string; text: string; square?: string } | null>(null)
   const [hint, setHint] = useState<string | null>(null)
@@ -122,21 +138,27 @@ export default function BotGame({ startFen, color, bot, maia, aids, initialMoves
   const reported = useRef(false)
   const look = botLook(bot.level)
 
+  /** Tu reloj (ms): lo mueve `GameClock`. */
+  const left = useRef(initialTime?.left ?? (clock?.minutes ?? 0) * 60_000)
+  const clocks = clock && plies.slice(1).map((p) => p.clock ?? clock.minutes * 60)
+
   const pos = plies[plies.length - 1].fen
   const fens = plies.map((p) => p.fen)
   const status = gameStatus(pos, fens)
   const judged = !manualEnd && judge ? judge({ fens, sans: sans(plies), evals }) : null
   const result: GameResult | null = manualEnd
-    ? { ...manualEnd, moves: sans(plies), practice, evals }
+    ? { ...manualEnd, moves: sans(plies), fens, practice, evals, clocks }
     : judged
-      ? { ...judged, moves: sans(plies), practice, evals }
+      ? { ...judged, moves: sans(plies), fens, practice, evals, clocks }
       : status.over && !judge
         ? {
             outcome: status.reason === 'checkmate' ? (status.winner === color ? 'win' : 'loss') : 'draw',
             termination: status.reason === 'checkmate' ? 'mate' : status.reason,
             moves: sans(plies),
+            fens,
             practice,
             evals,
+            clocks,
           }
         : null
 
@@ -178,14 +200,15 @@ export default function BotGame({ startFen, color, bot, maia, aids, initialMoves
       if (top) setBar((b) => ({ ...b, [at]: whitePov(top, pos.split(' ')[1] as 'w' | 'b') }))
       const c = new Chess(pos)
       const m = uci ? playUci(c, uci) : null
-      if (m && uci) setPlies((p) => [...p, { fen: c.fen(), san: m.san, uci }])
+      if (m && uci) setPlies((p) => [...p, { fen: c.fen(), san: m.san, uci, clock: clock && clock.minutes * 60 }])
       else setEngineError(true)
     })()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pos, attempt])
 
+  const progress = () => onProgress?.(sans(plies), practice, clocks && { left: left.current, clocks })
   useEffect(() => {
-    onProgress?.(sans(plies), practice)
+    progress()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [plies, practice])
 
@@ -203,7 +226,9 @@ export default function BotGame({ startFen, color, bot, maia, aids, initialMoves
     setWarning(null)
     setHint(null)
     setDrawRefused(false)
-    setPlies((p) => [...p, { fen: c.fen(), san: m.san, uci }])
+    // El reloj empieza a contar tras tu primera jugada, así que esa no suma.
+    if (clock && clockOn) left.current += clock.increment * 1000
+    setPlies((p) => [...p, { fen: c.fen(), san: m.san, uci, clock: clock && left.current / 1000 }])
   }
 
   function onMove(uci: string) {
@@ -246,6 +271,17 @@ export default function BotGame({ startFen, color, bot, maia, aids, initialMoves
     })
   }
 
+  /** Se acabó tu tiempo: pierdes, salvo que al rival no le quede con qué dar mate. */
+  function flag() {
+    gen.current++
+    getEngine().stop()
+    setWarning(null)
+    setHint(null)
+    setConfirmResign(false)
+    const rival = new Chess(pos).board().flat().filter((p) => p && (p.color === 'w') !== (color === 'white')).length
+    setManualEnd(rival > 1 ? { outcome: 'loss', termination: 'timeout' } : { outcome: 'draw', termination: 'insufficient' })
+  }
+
   function offerDraw() {
     if (botAcceptsDraw(botEval.current, plies.length - 1)) setManualEnd({ outcome: 'draw', termination: 'draw' })
     else setDrawRefused(true)
@@ -254,6 +290,7 @@ export default function BotGame({ startFen, color, bot, maia, aids, initialMoves
   // El rival piensa siempre que le toca (el efecto de arriba ya le ha pedido la jugada al motor).
   const thinking = !result && !engineError && sideOf(pos) !== color
   const myTurn = !result && sideOf(pos) === color
+  const clockOn = myTurn && plies.some((_, i) => i > 0 && sideOf(plies[i - 1].fen) === color)
   const canUndo = aids.undo && !result && plies.some((_, i) => i > 0 && sideOf(plies[i - 1].fen) === color)
   const confirmMove = useConfirmMove()
   // MEJ-008: P pista, U deshacer.
@@ -279,6 +316,8 @@ export default function BotGame({ startFen, color, bot, maia, aids, initialMoves
         ? t('Te has rendido.')
         : result.termination === 'draw'
           ? t('Tablas de mutuo acuerdo.')
+          : result.termination === 'timeout'
+            ? t('Se te acabó el tiempo.')
           : drawText(result.termination as 'stalemate' | 'threefold' | 'fifty' | 'insufficient')
 
   return (
@@ -302,7 +341,9 @@ export default function BotGame({ startFen, color, bot, maia, aids, initialMoves
           highlights={[...(hint ? [hint] : []), ...(warning?.square ? [warning.square] : [])]}
           side={showBar ? <EvalBar score={barScore} orientation={color} /> : undefined}
         />
-        <PlayerBar icon="account" color="var(--color-brand)" name={t('Tú')} sub={practice ? t('Práctica') : ''} active={myTurn} activeText={t('Tu turno')} />
+        <PlayerBar icon="account" color="var(--color-brand)" name={t('Tú')} sub={practice ? t('Práctica') : ''} active={myTurn} activeText={t('Tu turno')}>
+          {clock && <GameClock leftRef={left} running={clockOn} low={Math.min(60_000, clock.minutes * 6000)} onSecond={progress} onFlag={flag} />}
+        </PlayerBar>
       </div>
 
       <div className="mx-auto w-full min-w-0 max-w-[560px] space-y-3 lg:max-w-none">
@@ -383,7 +424,7 @@ export default function BotGame({ startFen, color, bot, maia, aids, initialMoves
 
 const sans = (plies: Ply[]) => plies.slice(1).map((p) => p.san!)
 
-function PlayerBar({ icon, color, name, sub, active, activeText }: { icon: IconName; color: string; name: string; sub: string; active: boolean; activeText: string }) {
+function PlayerBar({ icon, color, name, sub, active, activeText, children }: { icon: IconName; color: string; name: string; sub: string; active: boolean; activeText: string; children?: ReactNode }) {
   return (
     <div className={`flex items-center gap-2.5 rounded-[14px] px-2 py-1.5 transition-colors ${active ? 'bg-gray-800' : ''}`}>
       <GlyphTile icon={icon} color={color} size={36} />
@@ -397,6 +438,7 @@ function PlayerBar({ icon, color, name, sub, active, activeText }: { icon: IconN
           {activeText}
         </span>
       )}
+      {children}
     </div>
   )
 }

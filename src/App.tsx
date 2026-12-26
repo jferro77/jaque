@@ -13,6 +13,7 @@ import { HeaderBadge } from './features/gamification/TodayCard'
 import { XP_EVENT } from './features/gamification/store'
 import { celebrateIfPlanDone } from './features/plan/todayPlan'
 import type { PlanTask } from './lib/plan'
+import { clockId, readClock } from './lib/pace'
 import { isRouteState, replaceRoute, tabOf, urlFor, viewFromSearch, viewToSearch, type RouteState, type View } from './lib/route'
 import { exitApp, onBackButton } from './lib/native'
 import { hasShared, SHARED_EVENT } from './lib/sharedText'
@@ -72,6 +73,7 @@ const FriendToast = lazy(() => import('./features/friends/FriendToast'))
 const FriendGameView = lazy(() => import('./features/friends/FriendGameView'))
 const FriendPage = lazy(() => import('./features/friends/FriendPage'))
 const FriendsPage = lazy(() => import('./features/friends/FriendsPage'))
+const Start960 = lazy(() => import('./features/play/Start960'))
 const TournamentPage = lazy(() => import('./features/tournament/TournamentPage'))
 const GuidePage = lazy(() => import('./features/tour/GuidePage'))
 const CollectionPage = lazy(() => import('./features/collection/CollectionPage'))
@@ -98,6 +100,7 @@ const OWN_TITLE: Partial<Record<View['name'], string>> = {
   placement: t('Prueba de nivel'),
   repertoire: t('Tu repertorio'),
   recall: t('Tanda de repaso'),
+  start960: t('Salidas de 960'),
   defend: t('Defiende tu repertorio'),
   review: t('Partidas'),
   mistakes: t('Partidas'),
@@ -336,7 +339,7 @@ export default function App() {
       case 'vision':
         return go({ name: 'vision' })
       case 'game':
-        return go({ name: 'match' })
+        return go(t.play?.opening ? { name: 'start960' } : { name: 'match', clock: t.play?.clock && clockId(t.play.clock), v960: t.play?.v960 })
     }
   }
 
@@ -620,7 +623,8 @@ export default function App() {
             }}
           />
         )}
-        {view.name === 'match' && <PlayPage level={level} onOpenGame={(id) => openGame(id)} />}
+        {view.name === 'match' && <PlayPage level={level} ask={{ clock: readClock(view.clock), v960: view.v960 }} onOpenGame={(id) => openGame(id)} />}
+        {view.name === 'start960' && <Start960 level={level} onExit={() => (routeIdx() > 0 ? history.back() : go({ name: 'match' }, true))} onPlay={() => go({ name: 'match', v960: true })} />}
         {view.name === 'play' && <PlayVsEngine fen={view.fen} color={view.color} title={view.title} level={level} onBack={() => go(view.back)} />}
         {view.name === 'placement' && (
           <PlacementTest

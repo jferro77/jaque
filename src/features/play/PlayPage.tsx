@@ -10,7 +10,10 @@ import { runAnalysis } from '../review/analysisQueue'
 import { CoachSays, GlyphTile } from '../../ui/kit'
 import KingChip from '../../ui/KingChip'
 import Icon, { type IconName } from '../../ui/Icon'
-import BotGame, { type Aids, type GameResult } from './BotGame'
+import { random960 } from '../../lib/start960'
+import { sameSpec, specName, type Clock, type GameSpec } from '../../lib/pace'
+import { ClockPicker, VariantPicker } from './SpecPicker'
+import BotGame, { type Aids, type ClockState, type GameResult } from './BotGame'
 import { botLook } from './botLook'
 import { t } from '../../i18n'
 
@@ -26,6 +29,9 @@ interface Setup {
   human?: boolean
   color: ColorChoice
   aids: Aids
+  /** Sin valor: sin reloj. */
+  clock?: Clock
+  v960?: boolean
 }
 
 /** Partida a medias (se retoma al volver a «Jugar»). */
@@ -37,7 +43,14 @@ interface Current {
   aids: Aids
   moves: string[]
   practice: boolean
+  clock?: Clock
+  time?: ClockState
+  /** Partida de 960: su posición inicial. */
+  startFen?: string
+  /** Como en el torneo: tampoco se ve la barra de ventaja. */
+  strict?: boolean
 }
+const specOf = (c: Current): GameSpec => ({ clock: c.clock, v960: !!c.startFen })
 
 function readJson(key: string): unknown {
   try {
@@ -49,10 +62,23 @@ function readJson(key: string): unknown {
 
 const newId = () => `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`
 
+/** Partida nueva: sortea el color y, en 960, la posición. */
+function newGame(s: Setup): Current {
+  const color: Color = s.color === 'random' ? (Math.random() < 0.5 ? 'white' : 'black') : s.color
+  return { id: newId(), level: s.level, human: !!s.human && !s.v960, color, aids: s.aids, moves: [], practice: false, clock: s.clock, startFen: s.v960 ? random960().fen : undefined }
+}
+
 /** «Jugar» (NEW-001): partida completa contra un rival del entrenador, con ayudas opcionales. */
-export default function PlayPage({ level, onOpenGame }: { level: number; onOpenGame: (gameId: string) => void }) {
-  const [setup, setSetup] = useState<Setup>(() => (readJson(SETUP_KEY) as Setup | null) ?? { level, color: 'random', aids: { warn: true, hint: true, undo: true } })
+export default function PlayPage({ level, ask = {}, onOpenGame }: { level: number; /** La partida que pide un torneo. */ ask?: GameSpec; onOpenGame: (gameId: string) => void }) {
+  const asked = !!ask.clock || !!ask.v960
+  const [setup, setSetup] = useState<Setup>(() => {
+    const own = (readJson(SETUP_KEY) as Setup | null) ?? { level, color: 'random', aids: { warn: true, hint: true, undo: true } }
+    // Para un torneo: su reloj y su modalidad, y sin ayudas. No cambia lo que tengas elegido para otros días.
+    return asked ? { ...own, ...ask, aids: { warn: false, hint: false, undo: false } } : own
+  })
   const [current, setCurrent] = useState<Current | null>(() => readJson(CURRENT_KEY) as Current | null)
+  /** Hay a medias una partida que no es la que pide el torneo: se elige cuál. */
+  const [other, setOther] = useState(() => asked && !!current && !sameSpec(specOf(current), ask))
   const [saved, setSaved] = useState<string | null>(null)
   /** Red del rival humano por nivel: net null = no disponible (juega el rival «entrenador»). */
   const [loadedMaia, setLoadedMaia] = useState<{ level: number; net: MaiaWeights | null } | null>(null)
@@ -73,10 +99,10 @@ export default function PlayPage({ level, onOpenGame }: { level: number; onOpenG
     }
   }, [wantsHuman, humanLevel])
 
-  function start(s: Setup = setup) {
-    localStorage.setItem(SETUP_KEY, JSON.stringify(s))
-    const color: Color = s.color === 'random' ? (Math.random() < 0.5 ? 'white' : 'black') : s.color
-    const c: Current = { id: newId(), level: s.level, human: !!s.human, color, aids: s.aids, moves: [], practice: false }
+  /** `strict`: como en el torneo; no se guarda como tu elección de siempre. */
+  function start(s: Setup = setup, strict = asked) {
+    if (!strict) localStorage.setItem(SETUP_KEY, JSON.stringify(s))
+    const c = { ...newGame(s), strict }
     localStorage.setItem(CURRENT_KEY, JSON.stringify(c))
     setSaved(null)
     setCurrent(c)
@@ -98,11 +124,36 @@ export default function PlayPage({ level, onOpenGame }: { level: number; onOpenG
       termination: r.termination,
       practice: r.practice,
       playedAt: Date.now(),
+      clock: c.clock,
+      clocks: r.clocks,
+      startFen: c.startFen,
     })
     await db.games.put(game)
     setSaved(game.id)
     void runAnalysis([game.id])
   }
+
+  if (current && other)
+    return (
+      <div className="card mx-auto max-w-md space-y-4">
+        <CoachSays mood="pista">
+          <p>{t('Tienes otra partida a medias. ¿Cuál jugamos?')}</p>
+        </CoachSays>
+        <button
+          className="btn btn-primary min-h-12 w-full rounded-full"
+          onClick={() => {
+            localStorage.removeItem(CURRENT_KEY)
+            setCurrent(null)
+            setOther(false)
+          }}
+        >
+          {t('La del torneo')} ({specName(ask)})
+        </button>
+        <button className="btn min-h-12 w-full rounded-full" onClick={() => setOther(false)}>
+          {t('Seguir la que tenía')}
+        </button>
+      </div>
+    )
 
   if (current) {
     if (current.human && maia === undefined) return <MaiaLoading level={current.level} />
@@ -117,8 +168,10 @@ export default function PlayPage({ level, onOpenGame }: { level: number; onOpenG
         )}
         <BotGame
           key={current.id}
-          startFen={START}
-          evalBar
+          startFen={current.startFen ?? START}
+          clock={current.clock}
+          initialTime={current.time}
+          evalBar={!current.strict}
           color={current.color}
           bot={bot}
           maia={human ? maia : null}
@@ -126,8 +179,8 @@ export default function PlayPage({ level, onOpenGame }: { level: number; onOpenG
           aids={current.aids}
           initialMoves={current.moves}
           initialPractice={current.practice}
-          onProgress={(moves, practice) => {
-            if (localStorage.getItem(CURRENT_KEY)) localStorage.setItem(CURRENT_KEY, JSON.stringify({ ...current, moves, practice }))
+          onProgress={(moves, practice, time) => {
+            if (localStorage.getItem(CURRENT_KEY)) localStorage.setItem(CURRENT_KEY, JSON.stringify({ ...current, moves, practice, time }))
           }}
           onEnd={(r) => void finish(current, r)}
           endActions={(r) => (
@@ -138,7 +191,7 @@ export default function PlayPage({ level, onOpenGame }: { level: number; onOpenG
                 </button>
               )}
               <div className="grid grid-cols-2 gap-2">
-                <button className={`btn min-h-12 rounded-full ${saved ? '' : 'btn-primary'}`} onClick={() => start()}>
+                <button className={`btn min-h-12 rounded-full ${saved ? '' : 'btn-primary'}`} onClick={() => start({ ...setup, level: current.level, human: current.human, aids: current.aids, ...specOf(current) }, current.strict)}>
                   <Icon name="refresh" size={18} /> {t('Revancha')}
                 </button>
                 <button className="btn min-h-12 rounded-full" onClick={() => setCurrent(null)}>
@@ -153,18 +206,21 @@ export default function PlayPage({ level, onOpenGame }: { level: number; onOpenG
     )
   }
 
-  return <Setup setup={setup} userLevel={level} onChange={setSetup} onStart={start} />
+  return <Setup setup={setup} userLevel={level} asked={asked ? ask : undefined} onChange={setSetup} onStart={(s) => start(s)} />
 }
 
-function Setup({ setup, userLevel, onChange, onStart }: { setup: Setup; userLevel: number; onChange: (s: Setup) => void; onStart: (s: Setup) => void }) {
+function Setup({ setup, userLevel, asked, onChange, onStart }: { setup: Setup; userLevel: number; asked?: GameSpec; onChange: (s: Setup) => void; onStart: (s: Setup) => void }) {
   const bot = botLook(setup.level)
+  /** El reloj escrito a mano no vale: no se puede empezar. */
+  const [badClock, setBadClock] = useState(false)
+  const human = !!setup.human && !setup.v960
   const toggle = (k: keyof Aids) => onChange({ ...setup, aids: { ...setup.aids, [k]: !setup.aids[k] } })
   return (
     <div className="mx-auto max-w-3xl space-y-5">
       <ScreenTitle icon="knight" color="var(--color-gold)" title={t('Jugar')} />
 
       <CoachSays mood="anima">
-        <p>{t('Juega una partida entera. Al acabar, la analizamos juntos.')}</p>
+        <p>{asked ? t('Como en tu torneo: {what} y sin ayudas.', { what: specName(asked) }) : t('Juega una partida entera. Al acabar, la analizamos juntos.')}</p>
       </CoachSays>
 
       <section aria-labelledby="rival-h" className="space-y-2" data-tour="play-rival">
@@ -175,11 +231,26 @@ function Setup({ setup, userLevel, onChange, onStart }: { setup: Setup; userLeve
           ))}
         </div>
         <p className="text-center text-sm text-gray-300">
-          <b style={{ color: bot.color }}>{bot.name}</b> · {setup.human ? t('Juega como una persona de {rating}', { rating: maiaRating(setup.level) }) : bot.trait}
+          <b style={{ color: bot.color }}>{bot.name}</b> · {human ? t('Juega como una persona de {rating}', { rating: maiaRating(setup.level) }) : bot.trait}
         </p>
       </section>
 
-      <section aria-labelledby="style-h" className="space-y-2" data-tour="play-style">
+      <section className="space-y-2" data-tour="play-spec">
+        <h2 className="text-sm font-bold uppercase tracking-wide text-gray-400">{t('Partida')}</h2>
+        <VariantPicker label={t('Modalidad')} v960={!!setup.v960} onChange={(v960) => onChange({ ...setup, v960 })} />
+        {setup.v960 && <p className="text-center text-sm text-gray-300">{t('Cada partida, una posición distinta. Para enrocar, lleva el rey a su torre.')}</p>}
+        <ClockPicker
+          label={t('Reloj')}
+          none={t('Sin reloj')}
+          clock={setup.clock}
+          onChange={(clock) => {
+            setBadClock(clock === null)
+            if (clock !== null) onChange({ ...setup, clock })
+          }}
+        />
+      </section>
+
+      {!setup.v960 && <section aria-labelledby="style-h" className="space-y-2" data-tour="play-style">
         <h2 id="style-h" className="text-sm font-bold uppercase tracking-wide text-gray-400">{t('Estilo')}</h2>
         <div className="grid grid-cols-2 gap-2" role="radiogroup" aria-labelledby="style-h">
           {([false, true] as const).map((h) => (
@@ -198,7 +269,7 @@ function Setup({ setup, userLevel, onChange, onStart }: { setup: Setup; userLeve
             </button>
           ))}
         </div>
-      </section>
+      </section>}
 
       <section aria-labelledby="color-h" className="space-y-2">
         <h2 id="color-h" className="text-sm font-bold uppercase tracking-wide text-gray-400">{t('Juegas con')}</h2>
@@ -233,7 +304,7 @@ function Setup({ setup, userLevel, onChange, onStart }: { setup: Setup; userLeve
         </div>
       </section>
 
-      <button className="btn btn-primary min-h-14 w-full rounded-full text-lg" onClick={() => onStart(setup)}>
+      <button className="btn btn-primary min-h-14 w-full rounded-full text-lg" disabled={badClock} onClick={() => onStart(setup)}>
         <Icon name="play" size={22} /> {t('¡A jugar!')}
       </button>
     </div>

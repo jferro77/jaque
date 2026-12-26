@@ -6,6 +6,8 @@ import {
   daysBetween,
   EFFORT_MINUTES,
   EFFORTS,
+  endOf,
+  MAX_DAYS,
   prepDays,
   PREP_WEAKNESSES,
   tournamentProblem,
@@ -15,6 +17,7 @@ import {
   type Tournament,
   type Train,
 } from '../../lib/tournament'
+import type { Clock } from '../../lib/pace'
 import { addDays, dayKey } from '../../lib/xp'
 import ConfirmDialog from '../../ui/ConfirmDialog'
 import { GameButton, GlowBar, ScreenTitle } from '../../ui/game'
@@ -30,6 +33,9 @@ import { PILLAR_RICH } from '../lessons/pathData'
 import { TaskList } from '../plan/DailyPlan'
 import { celebrateIfPlanDone, loadTodayPlan, type TodayPlan } from '../plan/todayPlan'
 import { REVIEWS_EVENT } from '../review/analysisQueue'
+import { ClockPicker, VariantPicker } from '../play/SpecPicker'
+import CupTags from './CupTags'
+import { gameTitle, pillarsOf } from './look'
 import { loadTournaments, removeTournament, saveTournament } from './store'
 
 /** Días del camino a la vista; el resto, con «Ver todos». */
@@ -52,9 +58,17 @@ function focusLook(f: PrepFocus): { icon: RichIconName; color: string; title: st
     case 'mistakes':
       return { icon: 'repeat', color: 'var(--color-analysis)', title: t('Tus errores') }
     case 'game':
-      return { icon: 'knight', color: GOLD, title: t('Partida seria') }
+      return { icon: 'knight', color: GOLD, title: gameTitle(f.game) }
     case 'openings':
       return { icon: 'book', color: 'var(--color-openings)', title: t('Aperturas') }
+    case 'tactics':
+      return { icon: 'bolt', color: 'var(--color-tactics)', title: t('Táctica corta') }
+    case 'calc':
+      return { icon: 'brain', color: 'var(--color-calc)', title: t('Cálculo') }
+    case 'endgames':
+      return { icon: 'castle', color: 'var(--color-endgames)', title: t('Finales') }
+    case 'principles':
+      return { icon: 'dice', color: 'var(--color-openings)', title: t('Salidas de 960') }
     case 'light':
       return { icon: 'heart', color: 'var(--color-ok)', title: t('Día suave') }
     case 'event':
@@ -110,8 +124,8 @@ export default function TournamentPage({ nav }: { nav: TournamentNav }) {
   }
 
   const today = dayKey()
-  const active = cups?.filter((c) => c.date >= today) ?? []
-  const past = cups?.filter((c) => c.date < today) ?? []
+  const active = cups?.filter((c) => endOf(c) >= today) ?? []
+  const past = cups?.filter((c) => endOf(c) < today) ?? []
   const cup = cups?.find((c) => c.id === editing)
   return (
     <div className="space-y-5" data-testid="tournament-page">
@@ -156,15 +170,20 @@ export default function TournamentPage({ nav }: { nav: TournamentNav }) {
   )
 }
 
-type FormValues = Pick<Tournament, 'name' | 'date' | 'effort' | 'train'>
+type FormValues = Pick<Tournament, 'name' | 'date' | 'effort' | 'train' | 'clock' | 'variant' | 'days'>
 
 function TournamentForm({ cup, today, onSave, onCancel }: { cup?: Tournament; today: string; onSave: (v: FormValues) => void; onCancel?: () => void }) {
   const [name, setName] = useState(cup?.name ?? '')
   const [date, setDate] = useState(cup?.date ?? '')
   const [effort, setEffort] = useState<Effort | undefined>(cup ? cup.effort : 'serious')
   const [train, setTrain] = useState<Train[]>(cup?.train ?? TRAINS)
+  /** `null`: el ritmo escrito a mano no vale. */
+  const [clock, setClock] = useState<Clock | undefined | null>(cup?.clock)
+  const [v960, setV960] = useState(cup?.variant === 'chess960')
+  const [days, setDays] = useState(cup?.days ?? 1)
   const ids = useId()
-  const problem = tournamentProblem(name, date, today)
+  // Un torneo ya empezado se puede retocar.
+  const problem = tournamentProblem(name, date, cup && cup.date < today ? cup.date : today) || clock === null
   const field = 'mt-1 w-full rounded-[12px] border-2 border-gray-700 bg-gray-900 px-3 py-2.5 text-base'
   return (
     <form
@@ -172,7 +191,7 @@ function TournamentForm({ cup, today, onSave, onCancel }: { cup?: Tournament; to
       data-tour="tournament-form"
       onSubmit={(e) => {
         e.preventDefault()
-        if (!problem) onSave({ name: name.trim(), date, effort, train })
+        if (!problem) onSave({ name: name.trim(), date, effort, train, clock: clock ?? undefined, variant: v960 ? 'chess960' : undefined, days: days > 1 ? days : undefined })
       }}
     >
       <CoachSays mood="anima">
@@ -182,10 +201,29 @@ function TournamentForm({ cup, today, onSave, onCancel }: { cup?: Tournament; to
         {t('¿Qué torneo es?')}
         <input id={`${ids}n`} className={field} maxLength={60} value={name} onChange={(e) => setName(e.target.value)} placeholder={t('Open de mi club')} autoComplete="off" />
       </label>
+      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-2">
       <label htmlFor={`${ids}d`} className="block font-bold">
         {t('¿Qué día empieza?')}
         <input id={`${ids}d`} type="date" className={field} min={today} max={addDays(today, 366)} value={date} onChange={(e) => setDate(e.target.value)} />
       </label>
+        <div role="group" aria-label={t('Días que dura')}>
+          <p className="font-bold" aria-hidden="true">{t('¿Cuánto dura?')}</p>
+          <div className="mt-1 flex items-center rounded-[12px] border-2 border-gray-700 bg-gray-900">
+            <button type="button" className="grid h-11 w-9 place-items-center text-xl font-bold disabled:opacity-40" aria-label={t('Un día menos')} disabled={days <= 1} onClick={() => setDays(days - 1)}>
+              −
+            </button>
+            <span className="min-w-12 text-center text-sm font-bold" aria-live="polite">{days === 1 ? t('1 día') : t('{n} días', { n: days })}</span>
+            <button type="button" className="grid h-11 w-9 place-items-center text-xl font-bold disabled:opacity-40" aria-label={t('Un día más')} disabled={days >= MAX_DAYS} onClick={() => setDays(days + 1)}>
+              +
+            </button>
+          </div>
+        </div>
+      </div>
+      <div className="space-y-2">
+        <p className="font-bold">{t('¿A qué se juega?')}</p>
+        <VariantPicker label={t('Modalidad')} v960={v960} onChange={setV960} />
+        <ClockPicker label={t('Ritmo')} none={t('No lo sé')} clock={clock ?? undefined} onChange={setClock} />
+      </div>
       <div className="space-y-2">
         <p id={`${ids}e`} className="font-bold">
           {t('¿Cómo de en serio vas?')}
@@ -222,7 +260,7 @@ function TournamentForm({ cup, today, onSave, onCancel }: { cup?: Tournament; to
               // Siempre queda al menos uno: el último no se puede quitar.
               <button key={x} type="button" className="chip" aria-pressed={on} disabled={on && train.length === 1} onClick={() => setTrain(TRAINS.filter((y) => (y === x ? !on : train.includes(y))))}>
                 {on && <Icon name="check" size={16} />}
-                {TRAIN_NAME[x]}
+                {x === 'openings' && v960 ? t('Salidas de 960') : TRAIN_NAME[x]}
               </button>
             )
           })}
@@ -258,8 +296,9 @@ function CupCard({ cup, today, onEdit, onDelete }: { cup: Tournament; today: str
           <Icon name="trash" size={20} />
         </button>
       </div>
+      <CupTags cup={cup} className="mt-3" />
       <p className="figure mt-3 text-4xl leading-none text-[#c6f432]" data-testid="tournament-left">
-        {countdown(daysBetween(today, cup.date))}
+        {cup.date < today ? t('Día {n} de {total}', { n: daysBetween(cup.date, today) + 1, total: cup.days! }) : countdown(daysBetween(today, cup.date))}
       </p>
       {cup.effort && (
         <p className="mt-3 flex items-center gap-2 font-bold" data-testid="tournament-effort">
@@ -272,6 +311,32 @@ function CupCard({ cup, today, onEdit, onDelete }: { cup: Tournament; today: str
         <p className="mt-1.5 text-sm font-semibold text-white/75">{t('{done} de {total} días hechos', { done: cup.done.length, total })}</p>
       </div>
     </HeroCard>
+  )
+}
+
+/** Por qué el plan es el que es: lo que más pesa en cada torneo. */
+function Why({ cups }: { cups: Tournament[] }) {
+  if (!cups.some((c) => c.clock || c.variant)) return null
+  const keep = cups.some((c) => c.variant) && cups.find((c) => !c.variant && (!c.train?.length || c.train.includes('openings')))
+  return (
+    <section className="card space-y-3" data-testid="tournament-why">
+      <h2 className="text-lg">{t('Por qué este plan')}</h2>
+      {cups.map((c) => (
+        <div key={c.id} className="space-y-1.5">
+          {cups.length > 1 && <p className="truncate text-sm font-bold text-gray-300">{c.name}</p>}
+          <ul className="flex flex-wrap gap-2">
+            {pillarsOf(c).map((p) => (
+              <li key={p.label} className="flex min-w-[76px] flex-1 flex-col items-center gap-1 rounded-[12px] bg-gray-900 px-1.5 py-2 text-center text-xs font-bold leading-tight">
+                <RichIcon name={p.icon} color={p.color} size={30} />
+                {p.label}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+      {cups.some((c) => !c.train?.length || c.train.includes('game')) && <p className="text-sm text-gray-400">{t('También cuentan las que juegues fuera a ese ritmo, si tienes tu cuenta conectada.')}</p>}
+      {keep && <p className="text-sm text-gray-400">{t('Tu repertorio se mantiene por {name}.', { name: keep.name })}</p>}
+    </section>
   )
 }
 
@@ -289,6 +354,7 @@ function Prep({ cups, plan, today, nav, onEdit, onDelete }: { cups: Tournament[]
         ))}
       </div>
       {cups.length > 1 && <p className="text-sm text-gray-400">{t('Un solo plan para todos: afloja antes de cada uno y sigue el ritmo del más serio.')}</p>}
+      <Why cups={cups} />
       <button className="btn w-full" onClick={() => onEdit('new')}>
         <Icon name="calendar" size={18} /> {t('Añadir otro torneo')}
       </button>

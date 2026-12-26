@@ -1,5 +1,6 @@
 import { t } from '../../i18n'
 import { countdown, daysBetween, type Tournament } from '../../lib/tournament'
+import CupTags from './CupTags'
 import { dayKey } from '../../lib/xp'
 import Icon from '../../ui/Icon'
 import RichIcon from '../../ui/RichIcon'
@@ -13,6 +14,7 @@ export default function TournamentStrip({ cups, onClick }: { cups: Tournament[];
       <span className="min-w-0 flex-1">
         <span className="block truncate font-display text-lg font-bold leading-tight">{cup.name}</span>
         <span className="block text-sm font-semibold text-gray-400">{countdown(daysBetween(dayKey(), cup.date))}</span>
+        <CupTags cup={cup} size={16} className="mt-1" />
         {rest.length > 0 && <span className="block truncate text-sm font-semibold text-gray-400">{t('Después: {name}', { name: rest.map((c) => c.name).join(', ') })}</span>}
       </span>
       <Icon name="arrow" size={20} className="text-gray-400" />

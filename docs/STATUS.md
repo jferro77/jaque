@@ -2790,3 +2790,14 @@ Pendiente: revisar a mano 10 partidas del usuario. Instalado en el móvil (ver a
 - Comprobado: 371 partidas de Chess.com (357 de 960 y 14 con ventaja) acaban en la misma posición que da su API, y 224 de 960 de Lichess se
   reproducen enteras; 33 revisadas con el motor sin fallos; 69 partidas normales (4.437 jugadas) dan la misma revisión que con el código anterior.
 - Sin probar en un móvil: «Compartir» desde Chess.com (compila; falta ver qué manda su app). Falta publicar en la web e instalarlo en el móvil.
+
+### Torneos: ritmo, 960 y duración, y un plan a su medida (2026-12-26)
+- Al crear o cambiar un torneo: ritmo (los más jugados, otro a mano o «No lo sé»), normal o 960, y días que dura. Campos opcionales en `Tournament`
+  (`clock`, `variant`, `days`): un torneo sin ellos da el mismo plan y la misma `prepKey` que antes. Criterio completo en `docs/criterios-torneos.md`.
+- «Jugar» admite **reloj** (`GameClock`, solo el tuyo; se para al salir y se guarda con la partida) y **960** (`lib/start960.ts`; no con el rival
+  «Humano»). `/?v=match&ritmo=5%2B3&960=1` abre la partida que pide un torneo, sin ayudas ni barra de ventaja y sin tocar tus preferencias.
+  La partida se guarda con su ritmo y tus tiempos; las de 960 no cuentan para logros ni nivel, como las importadas (`gameKind.ts`).
+- **Salidas de 960** (`/?v=start960`, `Start960.tsx`): 10 jugadas y tres comprobaciones; 5 o 10 XP como práctica.
+- Las tareas nuevas usan los tipos de tarea que ya había (`play` y `count` en `game`): un móvil con una versión anterior no falla al sincronizar el plan.
+- La partida del plan solo se marca si es de esa modalidad y un ritmo parecido, jugada aquí o fuera (`fitsSpec`). Sin ritmo ni 960, vale cualquiera.
+- Supabase no cambia. Falta publicar en la web e instalarlo en el móvil.

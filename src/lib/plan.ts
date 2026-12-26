@@ -1,6 +1,7 @@
 import { PILLAR_NAMES, type Pillar, type Weakness } from './insights.ts'
 import { themeName } from './puzzles.ts'
 import { t } from '../i18n/index.ts'
+import { fitsSpec, type GameSpec, type PlayedGame } from './pace.ts'
 
 /**
  * Plan diario y curso adaptado. El núcleo del curso no cambia: solo el orden y el peso de los pilares,
@@ -92,6 +93,8 @@ export interface PlanTask {
   count?: number
   theme?: string
   lessonId?: string
+  /** Tareas `game` de un torneo: con qué reloj y modalidad (sin ella, cualquier partida vale). */
+  play?: GameSpec
 }
 
 export interface DailyPlan {
@@ -307,6 +310,8 @@ export interface DayActivity {
   reviewedGames: number
   /** Partidas jugadas hoy, en Jaque o fuera. */
   gamesToday?: number
+  /** Las mismas, con su ritmo y modalidad. */
+  games?: PlayedGame[]
 }
 
 export interface TaskProgress {
@@ -335,7 +340,12 @@ export function planProgress(tasks: PlanTask[], a: DayActivity): TaskProgress[] 
     let total = 1
     if (t.kind === 'lesson') done = t.lessonId && a.done.has(t.lessonId) ? 1 : 0
     else if (t.kind === 'repertoire') done = a.hasRepertoire ? 1 : 0
-    else if (t.kind === 'game') done = a.gamesToday ? 1 : 0
+    else if (t.kind === 'game' && t.play) {
+      const spec = t.play
+      total = t.count ?? 1
+      const have = spec.opening ? a.events.filter((e) => e.source === 'practice' && e.ref?.startsWith('start960:')) : (a.games ?? []).filter((g) => fitsSpec(g, spec))
+      done = Math.min(total, have.length)
+    } else if (t.kind === 'game') done = a.gamesToday ? 1 : 0
     else if (t.kind === 'analyze') done = a.reviewedGames > 0 ? 1 : 0
     else {
       const match = POOL[t.kind]!

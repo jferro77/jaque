@@ -2836,3 +2836,5 @@ Pendiente: revisar a mano 10 partidas del usuario. Instalado en el móvil (ver a
 - Cuentan para tus puntos débiles, tus errores y la partida que pide el plan; no para logros ni nivel, como las pegadas (`isRegular`).
 - Las apuntadas y las pegadas se sincronizan: cada una va en su ajuste `game:<id>` (`pasteStore.ts`). Supabase no cambia. El análisis se
   hace en cada dispositivo.
+- Publicado en la web e instalado en el Poco F3 con `adb install -r` (commit 61222c1), con copia previa; datos intactos (2026-12-27). En el
+  móvil se ha abierto la pantalla de apuntar, sin guardar ninguna partida.

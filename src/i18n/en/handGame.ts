@@ -1,0 +1,20 @@
+/** Apuntar y guardar una partida jugada en un tablero de verdad. */
+export default {
+  'Apuntar una partida': 'Enter a game',
+  'Pasa aquí las jugadas de tu planilla: mueve las piezas de los dos.': 'Copy the moves from your scoresheet: move the pieces for both sides.',
+  '¿Un error al apuntar? Vuelve a esa posición y mueve la buena: el resto se conserva.': 'Entered a wrong move? Go back to that position and play the right one: the rest is kept.',
+  'Se han quitado {n} jugadas que ya no encajaban. Puedes deshacerlo.': '{n} moves that no longer fit were removed. You can undo it.',
+  '¿Cómo estaban las piezas blancas?': 'How were the white pieces set up?',
+  'Primera fila': 'First rank',
+  'Toca dos piezas para cambiarlas de sitio.': 'Tap two pieces to swap them.',
+  'Los alfiles van en colores distintos y el rey, entre las dos torres.': 'Bishops go on opposite colours and the king between the two rooks.',
+  'Guardar la partida': 'Save the game',
+  'Guardar en mis partidas': 'Save to my games',
+  'Datos de la partida': 'Game details',
+  'Corregir los datos': 'Edit the details',
+  '¿Cómo acabó?': 'How did it end?',
+  'Su nombre': 'Their name',
+  'Día': 'Day',
+  'Partidas de torneo': 'Tournament games',
+  'Al volver de un torneo, pasa aquí las jugadas de tu planilla. Se guarda con tus otras partidas y te dice en qué fallaste.': 'Back from a tournament? Copy your scoresheet here. It is saved with your other games and shows you what went wrong.',
+}

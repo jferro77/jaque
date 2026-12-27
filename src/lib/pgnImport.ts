@@ -39,7 +39,7 @@ function dateOf(h: Record<string, string>, now: number): number {
 }
 
 /** Huella corta y estable de un texto (FNV-1a doble): la misma partida pegada dos veces es la misma. */
-function fingerprint(text: string): string {
+export function fingerprint(text: string): string {
   let a = 0x811c9dc5
   let b = 0x1000193
   for (let i = 0; i < text.length; i++) {

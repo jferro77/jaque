@@ -101,6 +101,8 @@ export async function clearLocalData(d: JaqueDB = defaultDb): Promise<void> {
   // La partida a medias contra el entrenador (NEW-001) vive en localStorage: también es progreso de este dispositivo.
   try {
     localStorage.removeItem('jaque:play-current')
+    // La partida que se está apuntando (`RecordGame.tsx`).
+    localStorage.removeItem('jaque:record')
   } catch {
     /* sin localStorage (tests, modo privado) */
   }

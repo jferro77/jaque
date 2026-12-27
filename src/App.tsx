@@ -40,6 +40,7 @@ import { t } from './i18n'
 const PuzzleTrainer = lazy(() => import('./features/puzzles/PuzzleTrainer'))
 const DailyPuzzle = lazy(() => import('./features/gamification/DailyPuzzle'))
 const RepertoireChooser = lazy(() => import('./features/plan/RepertoireChooser'))
+const RecordGame = lazy(() => import('./features/review/RecordGame'))
 const AnalysisPage = lazy(() => import('./features/engine/AnalysisPage'))
 const OpeningTrainer = lazy(() => import('./features/openings/OpeningTrainer'))
 const PlacementTest = lazy(() => import('./features/plan/PlacementTest'))
@@ -101,6 +102,7 @@ const OWN_TITLE: Partial<Record<View['name'], string>> = {
   repertoire: t('Tu repertorio'),
   recall: t('Tanda de repaso'),
   start960: t('Salidas de 960'),
+  record: t('Apuntar una partida'),
   defend: t('Defiende tu repertorio'),
   review: t('Partidas'),
   mistakes: t('Partidas'),
@@ -541,6 +543,7 @@ export default function App() {
             nav={{
               onTask,
               onGames: () => go({ name: 'review' }),
+              onRecord: (v960) => go({ name: 'record', v960 }),
               onReport: () => go({ name: 'review', tab: 'report' }),
               onScout: () => go({ name: 'review', tab: 'scout' }),
             }}
@@ -586,6 +589,7 @@ export default function App() {
               level={level}
               nav={{
                 onOpenGame: openGame,
+                onRecord: () => go({ name: 'record' }),
                 onPractice: practice,
                 onLesson: openLesson,
                 onRetry: () => go({ name: 'mistakes' }),
@@ -649,7 +653,8 @@ export default function App() {
           />
         )}
         {view.name === 'openings' && !view.line && <OpeningTrainer onChooseRepertoire={() => go({ name: 'repertoire' })} onLesson={openLesson} onDefend={() => go({ name: 'defend' })} />}
-        {view.name === 'analysis' && <AnalysisPage onPlay={(fen, color) => go({ name: 'play', fen, color, back: { name: 'analysis' } })} />}
+        {view.name === 'record' && <RecordGame v960={!!view.v960} onSaved={(id) => go({ name: 'review', gameId: id }, true)} />}
+        {view.name === 'analysis' && <AnalysisPage onSaved={openGame} onPlay={(fen, color) => go({ name: 'play', fen, color, back: { name: 'analysis' } })} />}
         {view.name === 'account' && <AccountPage onGuide={() => go({ name: 'guide' })} onPrivacy={() => go({ name: 'privacy' })} />}
         {view.name === 'privacy' && <PrivacyPage onBack={() => go({ name: 'account' })} />}
         {view.name === 'kit' && <KitPage />}

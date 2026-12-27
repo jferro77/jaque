@@ -2825,3 +2825,14 @@ Pendiente: revisar a mano 10 partidas del usuario. Instalado en el móvil (ver a
 - La app de Chess.com, con «Compartir», manda solo un enlace; la partida sale de **Opciones → Exportar PGN → Revisar en Jaque** (probado con
   una de 960). Las instrucciones de «Añadir una partida» y del tutorial dicen eso en Android. Sin probar con una partida real contra un bot.
 - 16 pantallas recorridas: sin errores de consola ni nada fuera de la pantalla.
+
+### Apuntar partidas de torneo (2026-12-27)
+- **Pantalla nueva** `/?v=record` (`RecordGame.tsx`): se pasan las jugadas de la planilla moviendo o escribiéndolas. Se entra desde «Partidas»
+  y desde «Torneo» (el que se juega hoy y los que ya acabaron). Si se cierra la app, sigue donde iba (`jaque:record`).
+- Corregir una jugada mal apuntada conserva las de detrás mientras encajen (`setMove`, `lib/handGame.ts`), con «Deshacer».
+- **960**: la primera fila se monta tocando dos piezas (`fenOfRow`, `lib/start960.ts`).
+- **Guardar** (`SaveGame.tsx`): color, resultado (con mate sale solo), rival, día, torneo y ritmo. También desde «Análisis» («Guardar en mis
+  partidas»). Se analiza como las demás; sus datos se corrigen con el lápiz de la revisión.
+- Cuentan para tus puntos débiles, tus errores y la partida que pide el plan; no para logros ni nivel, como las pegadas (`isRegular`).
+- Las apuntadas y las pegadas se sincronizan: cada una va en su ajuste `game:<id>` (`pasteStore.ts`). Supabase no cambia. El análisis se
+  hace en cada dispositivo.

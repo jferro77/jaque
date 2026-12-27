@@ -51,7 +51,7 @@ export default function GameRow({
         </span>
         <span className="line-clamp-2 text-xs text-gray-400">
           {opp.rating && <span className="font-semibold text-gray-300">{opp.rating} · </span>}
-          {[speedName(game.speed), timeAgo(game.playedAt), SITE[game.site ?? game.source]].filter(Boolean).join(' · ')}
+          {[speedName(game.speed), timeAgo(game.playedAt), game.event ?? SITE[game.site ?? game.source]].filter(Boolean).join(' · ')}
         </span>
         {!!(game.variant || game.bot) && (
           <span className="mt-1 flex flex-wrap gap-1">

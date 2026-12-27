@@ -18,6 +18,7 @@ import Icon, { type IconName } from '../../ui/Icon'
 import Notice from '../../ui/Notice'
 import EvalGraph from './EvalGraph'
 import KindChips from './KindChips'
+import SaveGame from './SaveGame'
 import RemovePasted from './RemovePasted'
 import GameOpeningBar from '../openings/GameOpeningBar'
 import MoveBadge from './MoveBadge'
@@ -126,6 +127,7 @@ export default function GameReviewView({ gameId, initialPly, level, ...nav }: { 
   /** Analizada con criterios anteriores y sin evaluaciones guardadas: solo se pone al día repitiendo el análisis. */
   const [outdated, setOutdated] = useState(false)
   const [ply, setPly] = useState(initialPly ?? -1)
+  const [editing, setEditing] = useState(false)
   const [showBest, setShowBest] = useState(false)
   const [playing, setPlaying] = useState(false)
   /** Jugada en la que se paró la reproducción por ser importante (para avisarlo en la ficha). */
@@ -364,16 +366,36 @@ export default function GameReviewView({ gameId, initialPly, level, ...nav }: { 
               black: game.black,
               result: game.result,
               date: pgnDate(game.playedAt),
+              event: game.event,
               site: { lichess: 'lichess.org', chesscom: 'chess.com', jaque: 'Jaque', pgn: '?' }[game.site ?? game.source],
               ...(game.variant && { variant: game.variant === 'chess960' ? 'Chess960' : 'From Position' }),
             })
           }
         />
         <span className="min-w-0 text-sm text-gray-400">
-          <b className={RESULT[outcomeOf(game)].text}>{RESULT[outcomeOf(game)].label}</b>{game.speed && ` · ${speedName(game.speed)}`} ·{' '}
+          <b className={RESULT[outcomeOf(game)].text}>{RESULT[outcomeOf(game)].label}</b>{game.speed && ` · ${speedName(game.speed)}`} · {game.event && `${game.event} · `}
           {new Date(game.playedAt).toLocaleDateString('es', { day: 'numeric', month: 'short', year: 'numeric' })}
         </span>
         <KindChips game={game} />
+        {game.hand && (
+          <button className="btn btn-ghost min-h-10 px-2" aria-label={t('Corregir los datos')} title={t('Corregir los datos')} onClick={() => setEditing(true)}>
+            <Icon name="edit" size={18} />
+          </button>
+        )}
+        {editing && (
+          <SaveGame
+            moves={game.moves}
+            startFen={fens[0]}
+            v960={game.variant === 'chess960'}
+            old={game}
+            onClose={() => setEditing(false)}
+            onSaved={async (id) => {
+              setGame(await db.games.get(id))
+              setEditing(false)
+              window.dispatchEvent(new Event(REVIEWS_EVENT))
+            }}
+          />
+        )}
         {game.source === 'pgn' && <RemovePasted id={game.id} onDone={nav.onBack} />}
       </div>
       {!game.startFen && <GameOpeningBar game={game} level={level} onPlay={(f, title) => nav.onPlay(f, game.userColor, ply, title)} onLine={(id) => nav.onLine(id, ply)} />}

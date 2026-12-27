@@ -24,9 +24,16 @@ function backRank(n: number): string {
   return row.join('')
 }
 
-export function fen960(n: number): string {
-  const row = backRank(n)
-  return startPosition(`${row.toLowerCase()}/pppppppp/8/8/8/8/PPPPPPPP/${row} w KQkq - 0 1`)!
+const fenOf = (row: string) => startPosition(`${row.toLowerCase()}/pppppppp/8/8/8/8/PPPPPPPP/${row} w KQkq - 0 1`)!
+
+export const fen960 = (n: number): string => fenOf(backRank(n))
+
+/** Posición inicial con esa primera fila («RNBQKBNR»); null si no es de 960: alfiles en colores distintos y rey entre torres. */
+export function fenOfRow(row: string): string | null {
+  if ([...row].sort().join('') !== 'BBKNNQRR') return null
+  const king = row.indexOf('K')
+  if (row.indexOf('B') % 2 === row.lastIndexOf('B') % 2 || row.indexOf('R') > king || row.lastIndexOf('R') < king) return null
+  return fenOf(row)
 }
 
 /** Una al azar, nunca la de siempre. */

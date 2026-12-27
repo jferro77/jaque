@@ -66,7 +66,7 @@ export default function ReviewPage({
   tab: ReviewTab
   setTab: (t: ReviewTab) => void
   level: number
-  nav: InsightsNav & { onAccount: () => void }
+  nav: InsightsNav & { onAccount: () => void; onRecord: () => void }
 }) {
   /** Partidas y análisis llegan juntos: si no, al abrir parecía que estaban todas sin analizar. */
   const [loaded, setLoaded] = useState(false)
@@ -170,9 +170,14 @@ export default function ReviewPage({
       </div>
       <IconTabs items={tabs} active={tab} onPick={setTab} color={ANALYSIS} label={t('Secciones')} />
       {tab === 'games' && (
-        <button className="btn min-h-12 w-full" data-tour="review-add" onClick={() => setPaste('')}>
-          <RichIcon name="robot" size={24} /> {t('Añadir partida contra un bot')}
-        </button>
+        <div className="grid gap-2 sm:grid-cols-2">
+          <button className="btn min-h-12 w-full" data-tour="review-record" onClick={nav.onRecord}>
+            <RichIcon name="book" size={24} /> {t('Apuntar una partida')}
+          </button>
+          <button className="btn min-h-12 w-full" data-tour="review-add" onClick={() => setPaste('')}>
+            <RichIcon name="robot" size={24} /> {t('Añadir partida contra un bot')}
+          </button>
+        </div>
       )}
       {paste !== null && (
         <Suspense fallback={null}>

@@ -36,6 +36,10 @@ export interface ImportedGame {
   bot?: boolean
   /** De qué web es una partida pegada. */
   site?: 'lichess' | 'chesscom'
+  /** Jugada en un tablero de verdad y apuntada a mano (`handGame.ts`): sus datos se pueden corregir. */
+  hand?: boolean
+  /** Torneo en el que se jugó (partidas apuntadas a mano). */
+  event?: string
 }
 
 /** Puzzle creado a partir de un error propio (error grave u oportunidad perdida). Se sincroniza. */

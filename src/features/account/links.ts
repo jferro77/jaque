@@ -17,7 +17,7 @@ import { sameGame } from '../../lib/pgnImport'
 import { celebrate } from '../../ui/celebrate'
 import { loadStrength } from '../plan/level'
 import { pendingGames, reclassifyOutdated, resumeAnalyzeAll, REVIEWS_EVENT, runAnalysis } from '../review/analysisQueue'
-import { syncNow } from './syncStore'
+import { SYNCED_EVENT, syncNow } from './syncStore'
 import { t } from '../../i18n'
 
 /**
@@ -128,6 +128,10 @@ export function startGamesRefresh() {
   // «Analizar todas» sigue donde iba si se cerró la app con el análisis en marcha.
   resumeAnalyzeAll()
   reclassifyOutdated().catch((e: unknown) => console.warn('[jaque] reclasificar', e))
+  // Las apuntadas y pegadas viajan con los ajustes: se ponen al día al abrir y cada vez que llega algo de otro dispositivo.
+  const shared = () => void import('../review/pasteStore').then((m) => m.syncPasted()).catch((e: unknown) => console.warn('[jaque] partidas apuntadas', e))
+  shared()
+  window.addEventListener(SYNCED_EVENT, shared)
   refreshLinkedGames()
   document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && refreshLinkedGames())
   window.addEventListener('online', () => refreshLinkedGames())

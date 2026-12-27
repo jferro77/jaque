@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useState } from 'react'
+import { Fragment, lazy, Suspense, useEffect, useState } from 'react'
 import { ScreenTitle } from '../../ui/game'
 import { Chess, startPosition } from '../../lib/chessjs'
 import Board from '../board/Board'
@@ -16,9 +16,11 @@ import EvalBar from '../../ui/EvalBar'
 import { t } from '../../i18n'
 import { useHotkeys } from '../../ui/hotkeys'
 import { addMove, branchesAt, continuation, fromLine, newTree, pathTo, type VariationTree } from '../../lib/variationTree'
+import { is960Fen } from '../../lib/uci'
 import ShareMenu from '../../ui/ShareMenu'
 import { pgnDate, toPgn } from '../../lib/share'
 
+const SaveGame = lazy(() => import('../review/SaveGame'))
 const START = new Chess().fen()
 
 /** Lee un FEN o un PGN pegado; devuelve el árbol (la partida como línea principal) o null si no se entiende. */
@@ -44,7 +46,7 @@ function parsePosition(text: string): VariationTree | null {
 }
 
 /** Tablero libre con jugadas legales, análisis de Stockfish, lista de jugadas y carga de FEN o PGN. */
-export default function AnalysisPage({ onPlay }: { onPlay?: (fen: string, color: Color) => void }) {
+export default function AnalysisPage({ onPlay, onSaved }: { onPlay?: (fen: string, color: Color) => void; onSaved: (gameId: string) => void }) {
   // Árbol de variantes (NEW-020): jugar desde el medio abre una rama sin borrar lo que venía después.
   const [tree, setTree] = useState<VariationTree>(() => newTree(START))
   const [at, setAt] = useState(tree.root)
@@ -55,23 +57,27 @@ export default function AnalysisPage({ onPlay }: { onPlay?: (fen: string, color:
   const [score, setScore] = useState<Score | null>(null)
   const [best, setBest] = useState<{ fen: string; uci: string } | null>(null)
   const [editing, setEditing] = useState(false)
+  const [saving, setSaving] = useState(false)
   const cur = tree.nodes[at]
   const atStart = cur.parent === null
   const atEnd = cur.children.length === 0
   const step = (d: number) => setAt((id) => (d < 0 ? tree.nodes[id].parent ?? id : tree.nodes[id].children[0] ?? id))
 
   useEffect(() => {
-    if (editing) return
+    if (editing || saving) return
     const onKey = (e: KeyboardEvent) => {
       const d = navArrow(e)
       if (d) setAt((id) => (d < 0 ? tree.nodes[id].parent ?? id : tree.nodes[id].children[0] ?? id))
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [tree, editing])
+  }, [tree, editing, saving])
 
   // MEJ-008: Inicio/Fin, F girar (las flechas, arriba).
   useHotkeys({ home: !editing && (() => setAt(tree.root)), end: !editing && (() => setAt(continuation(tree, at).at(-1) ?? at)), f: !editing && (() => setFlip((f) => !f)) })
+
+  /** La línea hasta la posición actual y lo que sigue en ella. */
+  const line = () => [...pathTo(tree, at), ...continuation(tree, at)].map((id) => tree.nodes[id])
 
   function showEditor(open: boolean) {
     setEditing(open)
@@ -196,9 +202,13 @@ export default function AnalysisPage({ onPlay }: { onPlay?: (fen: string, color:
             <ShareMenu
               fen={cur.fen}
               title={t('Análisis')}
-              // La línea hasta la posición actual y lo que sigue en ella.
-              pgn={() => toPgn(tree.nodes[tree.root].fen, [...pathTo(tree, at), ...continuation(tree, at)].map((id) => tree.nodes[id].uci), { event: t('Análisis'), date: pgnDate(Date.now()) })}
+              pgn={() => toPgn(tree.nodes[tree.root].fen, line().map((n) => n.uci), { event: t('Análisis'), date: pgnDate(Date.now()) })}
             />
+            {tree.nodes[tree.root].children.length > 0 && (
+              <button className="btn" onClick={() => setSaving(true)}>
+                <Icon name="download" size={18} /> {t('Guardar en mis partidas')}
+              </button>
+            )}
             {onPlay && !gameStatus(cur.fen).over && (
               <button className="btn btn-primary" onClick={() => onPlay(cur.fen, turnColor(new Chess(cur.fen)))}>
                 <Icon name="play" size={18} /> {t('Juega esta posición')}
@@ -231,6 +241,11 @@ export default function AnalysisPage({ onPlay }: { onPlay?: (fen: string, color:
           </form>
         </div>
       </div>
+      {saving && (
+        <Suspense fallback={null}>
+          <SaveGame moves={line().map((n) => n.san)} startFen={tree.nodes[tree.root].fen} v960={is960Fen(tree.nodes[tree.root].fen)} onClose={() => setSaving(false)} onSaved={onSaved} />
+        </Suspense>
+      )}
     </div>
   )
 }

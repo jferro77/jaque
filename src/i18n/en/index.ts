@@ -38,6 +38,7 @@ import gameOpening from './gameOpening.ts'
 import positionEditor from './positionEditor.ts'
 import gameKinds from './gameKinds.ts'
 import pace from './pace.ts'
+import handGame from './handGame.ts'
 
-const en: Record<string, string> = { ...achievements, ...app, ...review, ...gamification, ...plan, ...screens, ...analysis, ...look, ...play, ...variations, ...practices, ...convert, ...levelPath, ...vision, ...improve6, ...improve7, ...improve8, ...improve9, ...improve10, ...improve11, ...improve12, ...improve13, ...review4, ...reviewScreen, ...moveWhy, ...diversion3, ...diversion4, ...diversion5, ...diversion6, ...diversion7, ...diversion8, ...diversion9, ...iconos, ...friends, ...tour, ...tournament, ...gameOpening, ...positionEditor, ...gameKinds, ...pace }
+const en: Record<string, string> = { ...achievements, ...app, ...review, ...gamification, ...plan, ...screens, ...analysis, ...look, ...play, ...variations, ...practices, ...convert, ...levelPath, ...vision, ...improve6, ...improve7, ...improve8, ...improve9, ...improve10, ...improve11, ...improve12, ...improve13, ...review4, ...reviewScreen, ...moveWhy, ...diversion3, ...diversion4, ...diversion5, ...diversion6, ...diversion7, ...diversion8, ...diversion9, ...iconos, ...friends, ...tour, ...tournament, ...gameOpening, ...positionEditor, ...gameKinds, ...pace, ...handGame }
 export default en

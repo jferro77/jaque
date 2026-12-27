@@ -45,6 +45,8 @@ const GOLD = 'var(--color-gold)'
 export interface TournamentNav {
   onTask: (task: PlanTask) => void
   onGames: () => void
+  /** Apuntar una partida del torneo. */
+  onRecord: (v960: boolean) => void
   onReport: () => void
   onScout: () => void
 }
@@ -141,6 +143,9 @@ export default function TournamentPage({ nav }: { nav: TournamentNav }) {
                   <p>{t('¿Qué tal fue? Mira tus partidas del torneo: de ahí sale lo siguiente que entrenar.')}</p>
                 </CoachSays>
                 <div className="flex flex-wrap gap-2">
+                  <button className="btn btn-primary" onClick={() => nav.onRecord(c.variant === 'chess960')}>
+                    <Icon name="edit" size={18} /> {t('Apuntar una partida')}
+                  </button>
                   <button className="btn" onClick={nav.onGames}>
                     {t('Ver mis partidas')}
                   </button>
@@ -346,6 +351,8 @@ function Prep({ cups, plan, today, nav, onEdit, onDelete }: { cups: Tournament[]
   const days = prepDays(today, cups, plan.weaknesses, plan.reviewedGames > 0)
   const shown = all || days.length <= SHOWN + 1 ? days : days.slice(0, SHOWN)
   const top = plan.weaknesses.slice(0, PREP_WEAKNESSES)
+  /** El que se está jugando hoy. */
+  const playing = cups.find((c) => c.date <= today)
   return (
     <>
       <div className={`grid grid-cols-[minmax(0,1fr)] gap-3 ${cups.length > 1 ? 'md:grid-cols-2' : ''}`}>
@@ -354,6 +361,11 @@ function Prep({ cups, plan, today, nav, onEdit, onDelete }: { cups: Tournament[]
         ))}
       </div>
       {cups.length > 1 && <p className="text-sm text-gray-400">{t('Un solo plan para todos: afloja antes de cada uno y sigue el ritmo del más serio.')}</p>}
+      {playing && (
+        <GameButton icon="book" className="w-full" onClick={() => nav.onRecord(playing.variant === 'chess960')}>
+          {t('Apuntar una partida')}
+        </GameButton>
+      )}
       <Why cups={cups} />
       <button className="btn w-full" onClick={() => onEdit('new')}>
         <Icon name="calendar" size={18} /> {t('Añadir otro torneo')}

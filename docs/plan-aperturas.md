@@ -1,0 +1,68 @@
+# Plan: aperturas a fondo
+
+Escrito el 2026-12-28. Una fase por sesión, en orden. El usuario ha aprobado todas las propuestas; no hay que pedirle permiso entre fases.
+
+**Objetivo:** que quien quiera dominar una apertura (empezando por el gambito danés) encuentre en Jaque lo que da una buena guía en vídeo:
+qué busca cada jugada, por qué es buena, qué hacer si el rival responde esto o lo otro (también si se equivoca) y qué plan sigue. Y que quien
+no sabe de aperturas encuentre la suya por cómo le gusta jugar.
+
+## Punto de partida
+- 30 repertorios (`src/content/repertoires/`), 499 líneas de unas 7 jugadas de media, con notas por jugada. Ninguno es de gambitos.
+- «Añadir una línea» (`OpeningTrainer.tsx`) busca en `openings.json`: nombre y jugadas, sin explicación. Ahí salen hoy el danés y el Alien.
+- Se reutiliza: entrenador y repaso, «Defiende tu repertorio» (`DefendRun`), huecos (`RepGaps`), estadísticas humanas
+  (`scripts/build-explorer.ts`, `public/data/explorer/`), porqués (`moveWhy.ts`, `moveFacts.ts`), la apertura de cada partida
+  (`gameOpening.ts`, `OpeningSheet.tsx`), lecciones y `validate:content`.
+
+## Datos medidos (muestra de Lichess de 2026-11, 1,42 M de partidas con media 1000–1900)
+| Posición | Partidas | Ganan blancas | Lo que responden |
+|---|---|---|---|
+| Danés, 3.c3 | 4.882 | 54 % | dxc3 70, Cc6 13, d5 4, d6 3, Cf6 3, d3 2 |
+| Danés, un peón (4.Ac4) | 2.603 | 56 % | cxb2 44, Cc6 12, d6 11, Cf6 9, Ab4 5, Ac5 4 |
+| Danés, dos peones (5.Axb2) | 1.131 | 56 % | Ab4+ 26, Cf6 19, Cc6 14, d6 14, De7 6, d5 6 |
+| Alien, 5.Cg5 | 428 | 53 % | h6 48, Af5 17, e6 9, c5 9, Ag4 7, Ae6 2 |
+
+Motor (prof. 20): danés con dos peones, negras +0,7 con 5…d5; Alien tras 6.Cxf7 Rxf7 7.Cf3, negras +2,2 con 7…c5. La muestra del Alien es
+pequeña: decirlo así. No prometer que un gambito «gana solo».
+
+## Reglas de contenido
+- Texto propio, corto y claro. No se copian libros, vídeos ni cursos. Nunca inventar un porqué: si no se puede comprobar, no se dice.
+- Toda jugada recomendada pasa por Stockfish. En un gambito se admite que el motor no la prefiera, pero **se dice** con su coste, y la línea queda
+  marcada como tal en el validador (no se afloja el listón para lo demás).
+- Las respuestas del rival se eligen con datos: las comunes, los errores comunes y las naturales aunque sean raras. Con pocos datos, se dice.
+- Poco texto, visual, una flecha cada vez. Español e inglés. En la interfaz, nada de jerga sin explicar.
+- Repo público: nada de datos ni nombres del usuario o de sus partidas.
+
+## Propuestas aprobadas
+1. **Cómo de en serio vas**: «La idea», «Saber defenderme», «Dominarla». Se sube de nivel sin perder lo aprendido.
+2. **Guía definitiva**: recorrido con el tablero en el que juega el alumno; qué busca cada jugada, por qué y el plan.
+3. **¿Y si me juega esto?**: respuestas del rival ordenadas por frecuencia, con qué hacer en cada una.
+4. **Castiga el error**: ejercicios con los fallos típicos del rival.
+5. **¿Y ahora qué?**: el plan al salir de la apertura (piezas, rupturas de peones, finales que convienen).
+6. **Lo que no debes hacer**: los errores típicos de quien juega la apertura.
+7. **¿Cómo te gusta jugar?**: pocas preguntas con dibujos, sin nombres de aperturas; recomienda 2 o 3.
+8. **Buscar por lo que quieres**: poner trampas, atacar al rey, jugar tranquilo, estudiar poco.
+9. **Ficha sincera**: riesgo, trampas, estudio necesario, motor y resultados reales.
+10. **Gambitos**: danés, Alien, Smith-Morra, Evans, escocés, de Rey, Viena, Stafford; y cómo defenderse de ellos.
+11. **Rival que se sale del guion**: partida desde la apertura con respuestas humanas según su frecuencia, y se sigue jugando.
+12. **Lo que ya dominas**: **no es un árbol ni un mapa** (el usuario no quiere que repita el formato del camino de lecciones). Algo simple dentro
+    de la ficha: cuánto llevas, y cada respuesta del rival como dominada, floja o sin ver, con un botón para practicar la que toca.
+13. **Unido a tus partidas**: «aquí te saliste de tu apertura» y practicar justo eso.
+14. **Partidas modelo**: 2 o 3 por apertura, históricas y comprobadas, con comentarios propios.
+
+## Fases
+1. **El danés completo, como modelo** (1–6). Formato de datos de una «guía» y su validador, pantalla de la apertura con los tres niveles, y el
+   danés entero. El buscador lleva a la guía cuando existe. Es el molde de las demás: cuidar que el formato sirva para blancas y negras.
+2. **Alien y Smith-Morra, con su ficha sincera** (9, parte de 10). Alien: también qué hacer si no juegan 5…h6 (la mitad de las veces).
+3. **Encontrar tu apertura** (7, 8).
+4. **Practicar y mantener** (11, 12, 13).
+5. **Los demás gambitos, cómo defenderse de ellos y partidas modelo** (10, 14). Si no cabe con calidad, partir en 5a y 5b.
+6. **Los 30 repertorios con la misma profundidad.** Partir en tandas (6a, 6b…) antes que bajar la calidad; empezar por lo más jugado a nivel
+   1000–1800: contra la Siciliana con blancas, y 1.e4 e5 con negras frente a 2.Ac4 y 2.Cc3.
+7. **Revisar todo**: que nada falla y que no se ha roto nada de lo anterior (repaso, repertorios guardados, sincronización, copia, análisis,
+   torneos, sin conexión, inglés, 4 combinaciones de tema, 375 px). Leer las guías con ojos críticos y contrastar cada afirmación.
+8. **Optimizar**: tamaño de datos y de la app, carga bajo demanda, fluidez en móviles modestos, código duplicado.
+9. **Tutorial e instalación**: que la gente sepa que existe y cómo funciona; publicar y, si el móvil está conectado, instalar con copia previa.
+
+**Hecho cuando** (cada fase): tipos, lint, Vitest, `validate:content`, build y Playwright pasan; mirado en móvil a 375 px en los dos temas y modos;
+textos en inglés; sin regresiones; paso de tutorial provisional si la función ya se ve; `docs/STATUS.md` al día; commit y push (la web se publica
+sola), comprobando que la web sirve la versión nueva.

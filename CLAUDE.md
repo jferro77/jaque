@@ -26,4 +26,6 @@ Node se instaló con winget; si `node` no se encuentra en una shell, recarga el 
 - Contenido de cursos original: los libros se usan como referencia, nunca se copia su texto.
 - Toda jugada/evaluación de una lección debe pasar el validador (chess.js + Stockfish).
 - No pegar ficheros de datos grandes en el chat: procesarlos con scripts.
+- **Siempre, en todo lo que se añada**: al final, revisar que no falla y que no rompe lo que ya había, optimizarlo y explicarlo
+  en el tutorial (`src/features/tour/steps.ts`). En un plan por fases, son las últimas fases.
 - Una fase por sesión; al terminar, actualizar `docs/STATUS.md` y hacer commit.

@@ -12,11 +12,13 @@ export const GUIDES: GuideEntry[] = [
   { id: 'alien', name: 'Alien Gambit', nameEn: 'Alien Gambit', eco: 'B15', color: 'white', start: 'e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nf6 Ng5', alias: ['gambito alien', 'alienigena', 'caro-kann', 'caro kann'] },
   { id: 'morra', name: 'Gambito Smith-Morra', nameEn: 'Smith-Morra Gambit', eco: 'B21', color: 'white', start: 'e4 c5 d4 cxd4 c3', alias: ['morra', 'smith morra', 'siciliana', 'sicilian'] },
   { id: 'stafford', name: 'Gambito Stafford', nameEn: 'Stafford Gambit', eco: 'C42', color: 'black', start: 'e4 e5 Nf3 Nf6 Nxe5 Nc6', alias: ['staford', 'petrov', 'petroff', 'rusa', 'russian'] },
+  { id: 'evans', name: 'Gambito Evans', nameEn: 'Evans Gambit', eco: 'C51', color: 'white', start: 'e4 e5 Nf3 Nc6 Bc4 Bc5 b4', alias: ['italiana', 'italian', 'giuoco piano', 'c52'] },
   // Defensas: el mismo gambito desde el otro lado.
   { id: 'contra-danes', against: 'danes', name: 'Contra el gambito danés', nameEn: 'Against the Danish Gambit', eco: 'C21', color: 'black', start: 'e4 e5 d4 exd4 c3', alias: ['danesa', 'danish', 'defensa', 'defence', 'gambito nordico', 'nordic'] },
   { id: 'contra-morra', against: 'morra', name: 'Contra el Smith-Morra', nameEn: 'Against the Smith-Morra', eco: 'B21', color: 'black', start: 'e4 c5 d4 cxd4 c3', alias: ['gambito', 'gambit', 'defensa', 'defence', 'siciliana', 'sicilian'] },
   { id: 'contra-alien', against: 'alien', name: 'Contra el Alien Gambit', nameEn: 'Against the Alien Gambit', eco: 'B15', color: 'black', start: 'e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nf6 Ng5', alias: ['gambito alien', 'alienigena', 'defensa', 'defence', 'caro-kann', 'caro kann'] },
   { id: 'contra-stafford', against: 'stafford', name: 'Contra el Stafford', nameEn: 'Against the Stafford', eco: 'C42', color: 'white', start: 'e4 e5 Nf3 Nf6 Nxe5 Nc6', alias: ['gambito', 'gambit', 'staford', 'defensa', 'defence', 'petrov', 'petroff', 'rusa', 'russian'] },
+  { id: 'contra-evans', against: 'evans', name: 'Contra el gambito Evans', nameEn: 'Against the Evans Gambit', eco: 'C52', color: 'black', start: 'e4 e5 Nf3 Nc6 Bc4 Bc5 b4', alias: ['defensa', 'defence', 'italiana', 'italian', 'giuoco piano', 'c51'] },
 ]
 
 /** Guía de defensa de un gambito, si la hay. */

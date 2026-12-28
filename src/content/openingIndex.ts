@@ -26,6 +26,7 @@ export const OPENINGS: OpeningEntry[] = [
   { id: 'danes', name: 'Gambito danés', nameEn: 'Danish Gambit', slot: 'white', start: 'e4 e5 d4 exd4 c3', guide: 'danes' },
   { id: 'alien', name: 'Alien Gambit', nameEn: 'Alien Gambit', slot: 'white', start: 'e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nf6 Ng5', guide: 'alien' },
   { id: 'morra', name: 'Gambito Smith-Morra', nameEn: 'Smith-Morra Gambit', slot: 'white', start: 'e4 c5 d4 cxd4 c3', guide: 'morra' },
+  { id: 'evans', name: 'Gambito Evans', nameEn: 'Evans Gambit', slot: 'white', start: 'e4 e5 Nf3 Nc6 Bc4 Bc5 b4', guide: 'evans' },
   { id: 'italiana', name: 'Italiana', nameEn: 'Italian Game', slot: 'white', start: 'e4 e5 Nf3 Nc6 Bc4', reps: ['n1-w-italiana', 'n2-w-pianissimo', 'n3-w-pianissimo'] },
   { id: 'escocesa', name: 'Escocesa', nameEn: 'Scotch Game', slot: 'white', start: 'e4 e5 Nf3 Nc6 d4', reps: ['n1-w-escocesa'] },
   { id: 'londres', name: 'Sistema Londres', nameEn: 'London System', slot: 'white', start: 'd4 d5 Nf3 Nf6 Bf4', reps: ['n2-w-londres'] },

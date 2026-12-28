@@ -14,6 +14,7 @@
 //   --only filtra lecciones por prefijo y omite los repertorios; --level=N equivale a --only=NN.
 //   --no-engine omite Stockfish con las lecciones (solo estructura y reglas: segundos en vez de minutos).
 //   --guides valida solo las guías de apertura (src/content/guides/), con --guide-depth=16; --no-guides las omite.
+//   --guide=evans,viena (con --guides) mira solo esas: para ir rápido mientras se escriben.
 //   --repertoires valida solo los repertorios; --fast no usa el motor con los repertorios.
 
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
@@ -334,6 +335,7 @@ async function validateRepertoires() {
 async function validateGuides() {
   const read = (...p: string[]) => JSON.parse(readFileSync(join(ROOT, 'src', 'content', ...p), 'utf8'))
   const ids = readdirSync(join(ROOT, 'src', 'content', 'guides')).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5))
+  const some = opt('guide')?.split(',')
   const cacheFile = join(ROOT, '.cache', 'guide-eval.json')
   const cache: Record<string, { uci: string; score: number }[] | number> = existsSync(cacheFile) ? JSON.parse(readFileSync(cacheFile, 'utf8')) : {}
   const pos = (fen: string) => fen.split(' ').slice(0, 4).join(' ')
@@ -380,6 +382,7 @@ async function validateGuides() {
     console.error(`✗ guía ${x.id}: está en el índice y no hay fichero`)
   }
   for (const id of ids) {
+    if (some && !some.includes(id)) continue
     const g = read('guides', `${id}.json`) as Guide
     const { errors, moves, faults } = checkGuide(g)
     const warnings: string[] = []

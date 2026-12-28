@@ -3,8 +3,10 @@
   "alien": {"results":[1118,52,868],"band":[1000,2300],"reach":38,"gives":"n","worst":-268,"traps":10,"parts":[10,53,92]},
   "morra": {"results":[2283,147,2004],"band":[1000,1900],"reach":81,"gives":"p","worst":-52,"traps":11,"parts":[9,70,113]},
   "stafford": {"results":[1612,93,1421],"band":[1000,1900],"reach":29,"gives":"p","worst":-291,"traps":25,"parts":[7,48,77]},
+  "evans": {"results":[776,41,569],"band":[1000,1900],"reach":20,"gives":"p","worst":-26,"traps":30,"parts":[10,46,67]},
   "contra-danes": {"results":[3031,232,3891],"band":[1000,1900],"reach":33,"gives":"","worst":0,"traps":9,"parts":[5,21,24]},
   "contra-morra": {"results":[2004,147,2283],"band":[1000,1900],"reach":40,"gives":"","worst":-25,"traps":20,"parts":[7,18,24]},
   "contra-alien": {"results":[868,52,1118],"band":[1000,2300],"reach":2,"gives":"","worst":0,"traps":0,"parts":[7,23,29]},
-  "contra-stafford": {"results":[1421,93,1612],"band":[1000,1900],"reach":35,"gives":"","worst":164,"traps":6,"parts":[6,21,24]}
+  "contra-stafford": {"results":[1421,93,1612],"band":[1000,1900],"reach":35,"gives":"","worst":164,"traps":6,"parts":[6,21,24]},
+  "contra-evans": {"results":[569,41,776],"band":[1000,1900],"reach":2,"gives":"","worst":-34,"traps":0,"parts":[9,22,29]}
 }

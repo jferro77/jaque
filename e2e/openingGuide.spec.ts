@@ -7,7 +7,7 @@ const guide = JSON.parse(readFileSync('src/content/guides/danes.json', 'utf8')) 
 /** Jugada en español, como la escribe la gente (sin jaques ni capturas ambiguas: el campo las acepta). */
 const es = (san: string) => san.replace(/[KQRBN]/g, (c) => ({ K: 'R', Q: 'D', R: 'T', B: 'A', N: 'C' })[c]!)
 const line = (id: string) => guide.lines.find((l) => l.id === id)!
-const mine = (l: Line, start: number) => l.san.split(' ').filter((_, i) => i > start && i % 2 === 0)
+const mine = (l: Line, start: number, black = false) => l.san.split(' ').filter((_, i) => i > start && i % 2 === Number(black))
 
 test.use({ viewport: { width: 375, height: 812 } })
 test.beforeEach(async ({ page }) => skipOnboarding(page))
@@ -15,13 +15,13 @@ test.beforeEach(async ({ page }) => skipOnboarding(page))
 const follow = (page: Page) => page.getByRole('button', { name: 'Seguir', exact: true })
 
 /** Juega una línea guiada y luego de memoria. */
-async function learn(page: Page, l: Line) {
-  for (const san of mine(l, l.from)) {
+async function learn(page: Page, l: Line, black = false) {
+  for (const san of mine(l, l.from, black)) {
     await typeMove(page, es(san))
     await follow(page).click()
   }
   await page.getByRole('button', { name: '¡Vamos!' }).click()
-  for (const san of mine(l, l.from)) await typeMove(page, es(san))
+  for (const san of mine(l, l.from, black)) await typeMove(page, es(san))
   await expect(page.getByTestId('part-done')).toBeVisible()
 }
 
@@ -169,9 +169,9 @@ test('del repertorio y de su línea a la guía a fondo, y su progreso no toca el
   await page.goto('/?v=openings&rep=n1-w-italiana')
   await page.getByRole('button', { name: 'Empezar', exact: true }).click()
   await expect(page).toHaveURL(/linea=/)
-  // La Italiana principal no es una Siciliana: ahí no se ofrece.
+  // La línea principal es de la Italiana: ahí se ofrece la suya, no la de la Siciliana.
   await expect(page.getByText('Aprender: juega la flecha')).toBeVisible()
-  await expect(page.getByTestId('line-guide')).toHaveCount(0)
+  await expect(page.getByTestId('line-guide')).toContainText('Italiana')
   await page.goto('/?v=openings&rep=n1-w-italiana')
   await expect(page.getByTestId('rep-sheet').getByTestId('guide-alapin')).toBeVisible()
   await page.goto(`/?v=openings&linea=${encodeURIComponent('w:e2e4 c7c5 c2c3 d7d5 e4d5 d8d5 d2d4')}`)
@@ -242,6 +242,30 @@ test('lo que te encuentras con 1…e5: de la búsqueda y del repertorio a su gu�
   await page.goto('/?v=openings&rep=n1-e4-doscaballos')
   await expect(page.getByTestId('rep-sheet').getByTestId('guide-contra-alfil')).toBeVisible()
   await expect(page.getByTestId('rep-sheet').getByTestId('guide-contra-vienesa')).toBeVisible()
+  log.check()
+})
+
+test('la Italiana con blancas y con negras: se encuentra, se aprende y está unida a su repertorio', async ({ page }) => {
+  const log = watchErrors(page)
+  await page.goto('/?v=openings')
+  await settled(page)
+  await page.getByLabel('Buscar apertura').fill('italiana')
+  for (const id of ['italiana', 'doscaballos', 'piano']) await expect(page.getByTestId('guide-results').getByTestId(`guide-${id}`)).toBeVisible()
+  await page.getByTestId('guide-results').getByTestId('guide-doscaballos').click()
+  await expect(page.getByRole('heading', { name: 'Dos Caballos', exact: true })).toBeVisible()
+  await page.getByTestId('depth-1').click()
+  await expect(page.getByTestId('guide-after').getByTestId('guide-contra-alfil')).toBeVisible()
+  // La línea principal de cada una, con su color.
+  for (const id of ['italiana', 'doscaballos', 'piano']) {
+    const l = load(id).lines[0]
+    await page.goto(`/?v=openings&guia=${id}&parte=l:${l.id}`)
+    await expect(page.locator(`.cg-wrap.orientation-${id === 'italiana' ? 'white' : 'black'}`)).toHaveCount(1)
+    await learn(page, { ...l, from: -1 }, id !== 'italiana')
+  }
+  for (const [rep, id] of [['n1-w-italiana', 'italiana'], ['n3-e4-doscaballos', 'doscaballos'], ['n1-e4-piano', 'piano']]) {
+    await page.goto(`/?v=openings&rep=${rep}`)
+    await expect(page.getByTestId('rep-sheet').getByTestId(`guide-${id}`)).toBeVisible()
+  }
   log.check()
 })
 

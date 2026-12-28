@@ -2971,3 +2971,21 @@ Pendiente: revisar a mano 10 partidas del usuario. Instalado en el móvil (ver a
 - Límites: contra 4.d3 en los Dos Caballos, `n5-e4-berlinesa` juega 4…Ac5 y la guía 4…Ae7 (las dos son buenas); se decide en la 6c. Las partidas no se
   han contrastado con una segunda fuente. No probado en un móvil de verdad ni instalado (toca en la fase 9).
 - **Siguiente: 6c**, Italiana y Dos Caballos, con blancas y con negras.
+
+### Aperturas a fondo, fase 6c: Italiana y Dos Caballos, con blancas y con negras (2026-12-28)
+- **Tres guías nuevas**, en español y en inglés: `italiana` (blancas, 104 líneas), `doscaballos` (negras con 3…Cf6, 83) y `piano` (negras con 3…Ac5, 97).
+  Tres niveles, planes, lo que no hay que hacer, ficha sincera y nueve partidas reales comentadas (Anand – Ding, Carlsen – Dubov, Aronian – Artemiev,
+  Carlsen – Bu, Zeng – Harikrishna, Xie Jun – Ivanchuk, Harikrishna – Tomashevsky, So – Carlsen, Mamedyarov – Karjakin).
+- Contestan todo lo que sale al menos en 4 de cada 100 partidas de esa posición (y en 1 de cada 200 de la apertura), también si el rival no llega a la Italiana.
+  Jugadas y errores, comprobados con Stockfish.
+- **Resuelta la diferencia contra 4.d3**: la Berlinesa juega ahora 4…Ae7, como los demás. Quien ya tenía la línea de 4…Ac5 la conserva con sus repasos
+  (campo `was`), y las guías la dan por buena. Hay pruebas de los dos casos.
+- **Dónde salen**: buscador («italiana», «giuoco piano», «dos caballos», «fried liver», «c54»…), la ficha y la práctica de sus repertorios, y «Encuentra tu
+  apertura». Donde hay repertorio corto y guía, «Aprenderla» abre el corto y «Ver la guía» queda al lado.
+- Otra prueba impide que dos guías de negras contesten distinto a la misma posición de la Italiana.
+- Tutorial: retocado «Aprende una a fondo».
+- Primera carga: 1.009 KB (+0,9 KB como mucho). Las guías se descargan al abrirlas.
+- Pruebas en verde: 1.263 de Vitest, validador completo con Stockfish (lecciones, partidas, repertorios y las 22 guías) y 127 de Playwright. Mirado a 375 px en
+  los dos temas y modos, en español y en inglés.
+- Límites: las partidas no se han contrastado con una segunda fuente. No probado en un móvil de verdad ni instalado (toca en la fase 9).
+- **Siguiente: 6d**, Gambito de Dama Rehusado y Londres.

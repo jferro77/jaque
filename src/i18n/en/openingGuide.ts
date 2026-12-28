@@ -24,7 +24,7 @@ const en: Record<string, string> = {
   'Castiga el error': 'Punish the mistake',
   'Coloca tus piezas. El rival se queda quieto para que veas el plan.': 'Place your pieces. Your opponent stands still so you can see the plan.',
   'Dominarla': 'Master it',
-  'La Alapin, ocho gambitos y qué hacer con negras si sacan pronto el alfil o el caballo: jugada a jugada, y cómo castigar los errores.': 'The Alapin, eight gambits and what to do as Black against an early bishop or knight: move by move, and how to punish mistakes.',
+  'La Italiana con los dos colores, la Alapin y ocho gambitos: jugada a jugada, y cómo castigar los errores. Si es larga, empieza por su repertorio corto.': 'The Italian from both sides, the Alapin and eight gambits: move by move, and how to punish mistakes. If one is long, start with its short repertoire.',
   Gambitos: 'Gambits',
   'Una parte, a fondo': 'One part, in depth',
   'Guía a fondo: {name}': 'In-depth guide: {name}',

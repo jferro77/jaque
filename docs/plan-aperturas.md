@@ -70,6 +70,7 @@ pequeña: decirlo así. No prometer que un gambito «gana solo».
    1000–1800: contra la Siciliana con blancas, y 1.e4 e5 con negras frente a 2.Ac4 y 2.Cc3.
    - 6a. ✅ **Contra la Siciliana con blancas** (Alapin). Ver «Lo que deja la fase 6a» y «Cómo se hace una guía».
    - 6b. ✅ **Con negras, 1.e4 e5 frente a 2.Ac4 y 2.Cc3**. Ver «Lo que deja la fase 6b».
+   - 6c. ✅ **Italiana y Dos Caballos**, con blancas y con negras. Ver «Lo que deja la fase 6c».
 7. **Revisar todo** (ver también «Pendientes para la fase 7»): que nada falla y que no se ha roto nada de lo anterior (repaso, repertorios guardados, sincronización, copia, análisis,
    torneos, sin conexión, inglés, 4 combinaciones de tema, 375 px). Leer las guías con ojos críticos y contrastar cada afirmación.
 8. **Optimizar**: tamaño de datos y de la app, carga bajo demanda, fluidez en móviles modestos, código duplicado.
@@ -227,7 +228,7 @@ Wikipedia. El enlace va en `source` y se ve en la app. Los comentarios son nuest
 |---|---|---|
 | 6a ✅ | Con blancas contra la Siciliana | Es la respuesta más común que hoy va más corta: 1 línea en el nivel 1, 2 en el 2 y 5 en el 3 |
 | 6b ✅ | Con negras, 1.e4 e5 frente a 2.Ac4 y 2.Cc3 | Hoy hay una línea de cada una, y ninguna en el nivel 1. Enlazar con `contra-viena`, que ya cubre 2.Cc3 Cf6 3.f4 |
-| 6c | Italiana y Dos Caballos (blancas y negras) | Las que más se recomiendan al empezar |
+| 6c ✅ | Italiana y Dos Caballos (blancas y negras) | Las que más se recomiendan al empezar |
 | 6d | Gambito de Dama Rehusado y Londres | Lo básico contra 1.d4 y con 1.d4 |
 | 6e | Caro-Kann, Escandinava y Escocesa | |
 | 6f | Española y Berlinesa | La Española es la más larga: 94 líneas |
@@ -250,7 +251,7 @@ Wikipedia. El enlace va en `source` y se ve en la app. Los comentarios son nuest
   actualizar la lista de repertorios de la Alapin si se añade otro.
 - `gambit: true` en `guideIndex.ts` separa los gambitos de las demás aperturas en la lista. Las guías de la fase 6 van sin él.
 
-## Cómo se hace una guía (6c en adelante)
+## Cómo se hace una guía (6d en adelante)
 Todo desde la raíz del repositorio. Plantilla: `scripts/guides/alapin.mjs`; constructor: `scripts/guides/maker.mjs`.
 1. **Partidas**: `guide-stats.ts extract` con la raíz más temprana → `.cache/guides/<id>.txt`.
 2. **Qué responden**: `node scripts/guides/tree.ts <id> <color> "<jugadas>"`, una llamada por rama y varias a la vez (`--procs=3`).
@@ -258,13 +259,13 @@ Todo desde la raíz del repositorio. Plantilla: `scripts/guides/alapin.mjs`; con
 4. **Partidas modelo**: `node scripts/guides/games.ts <id de maestros>` dice qué momentos se pueden preguntar.
 5. **Escribir** `scripts/guides/<id>.mjs` en los dos idiomas a la vez y ejecutarlo. `node scripts/guides/check.ts <id>` avisa en un segundo.
 6. **Apuntarla** en `GUIDES` y en `OPENINGS` (las defensas y las `met`, solo en `GUIDES`). Si la apertura ya está en `OPENINGS` con `reps`, decidir ahí mismo
-   si pasa a `guide` o si conviven: hoy una entrada solo admite una de las dos cosas.
+   si pasa a `guide` o si conviven (`reps` y `guide`): entonces se empieza por el repertorio, que es corto.
 7. **Datos, en este orden**: `guide-stats.ts write <id>` → `validate-content.ts --guides --guide=<id>` (la primera vez falla solo por la ficha) →
    `guide-facts.ts` → `opening-facts.ts extract` y `opening-facts.ts` (unos 3 min, en segundo plano) → otra vez el validador.
 8. **Releer cada nota contra su posición** (`node scripts/guides/reread.mjs <id>`). Es donde salen los fallos. En la 6a: contar mal los peones entregados,
    «lo mejor para él es…» sin preguntar al motor, «nadie defiende h7» con la torre en h8, «caerá después» cuando la pieza podía
    irse y «no puede moverse» cuando podía con jaque.
-9. Si se añaden líneas a un repertorio: `node scripts/guides/repertoire-lines.ts`. Quitar o cambiar una no está permitido sin migrar sus tarjetas.
+9. Si se añaden líneas a un repertorio: `node scripts/guides/repertoire-lines.ts`. Quitar una no está permitido; para cambiarla, las jugadas de antes van en su `was`.
 10. Tutorial (`openings-guide` en `steps.ts` y su inglés) si cambia lo que dice, y las pantallas a 375 px.
 
 ## Lo que deja la fase 6b (con negras, 1.e4 e5 frente a 2.Ac4 y 2.Cc3)
@@ -281,15 +282,31 @@ Todo desde la raíz del repositorio. Plantilla: `scripts/guides/alapin.mjs`; con
 - Al releer, lo que falló aquí: «pieza de más» cuando solo era un peón (en la horquilla el negro ya había dado un caballo) y «cae la torre» en
   una partida sin mirar si la dama podía escaparse.
 
-**Para la 6c (Italiana y Dos Caballos, blancas y negras)**
-- `contra-alfil` ya contesta los Dos Caballos por transposición (2.Ac4 Cf6 3.Cf3 Cc6) en 13 líneas cortas, y `contra-vienesa`, 4.Cc3 Cxe4. La guía
-  de los Dos Caballos tiene que mandar lo mismo en esas posiciones (la prueba lo exige) y puede ir más lejos. Lo elegido: 4.Cg5 d5 5.exd5 Ca5 6.Ab5+ c6
-  con 8.Ae2 h6; 4.d3 Ae7; 4.d4 exd4 5.e5 d5; 4.0-0 Cxe4; 4.Cc3 Cxe4.
-- **Diferencia que ya existe entre repertorios**: contra 4.d3, `n5-e4-berlinesa` juega 4…Ac5 y los de Dos Caballos 4…Ae7. La guía sigue a estos.
-  Quien estudie las dos cosas verá dos jugadas buenas distintas en esa posición. Decidirlo al hacer la 6c.
-- Se puede enlazar con `see` desde las dos guías de la 6b a la de los Dos Caballos.
-- Muestra: `.cache/guides/contra-rey.txt` **no** sirve (está recortada a pocas jugadas). Sacarla con raíz `e4 e5 Nf3 Nc6 Bc4`. Para una guía `met`, dejar
-  también las primeras jugadas de las demás partidas: si no, la ficha no sabe a cuántos te la encuentras.
+## Lo que deja la fase 6c (Italiana y Dos Caballos, blancas y negras)
+- **Tres guías**: `italiana` (blancas, 3.Ac4: 104 líneas), `doscaballos` (negras, 3…Cf6: 83) y `piano` (negras, 3…Ac5: 97), con tres partidas comentadas
+  cada una. El Evans, el escocés, la apertura del Alfil y la Vienesa no se repiten: se enlazan.
+- **4.d3 en los Dos Caballos: se enseña 4…Ae7 en todas partes.** Para el ordenador 4…Ac5, 4…h6 y 4…Ae7 están a una décima (−0,16, −0,23 y −0,26) y a
+  nivel 1000–1900 se gana lo mismo. Gana 4…Ae7 porque sigue igual en todos los repertorios de Dos Caballos y las tres jugadas siguientes son fijas.
+  Las guías `doscaballos` y `contra-alfil` dan 4…Ac5 por buena (`also`).
+- **`was` en una línea de repertorio** (`RepLine`): las jugadas que tuvo antes. Quien las guardó las conserva con su progreso y no recibe la nueva; quien
+  empieza aprende la nueva. Lo usan `lineAsSaved` (`lib/repertoire.ts`), `addRepLines` y `repGuide`. **Es la forma de cambiar una línea publicada.**
+- **Una apertura puede tener `reps` y `guide` a la vez** en `OPENINGS`: «Aprenderla» abre el repertorio, que es corto, y «Ver la guía» queda al lado.
+- `scripts/guides/antes.mjs`: qué contestar si el rival no llega a la Italiana (Española, Escocesa, 2.Ac4…). Lo comparten las dos guías de negras y
+  servirá en la 6f (Española y Berlinesa).
+- La prueba de «misma posición, misma jugada» vale ya también para la Italiana. Se salta a propósito la posición tras 3.Ac4: ahí se elige.
+- **Ojo con las muestras**: `contra-escoces.txt` y `contra-alfil.txt` tienen partidas recortadas tras 2.Cf3. Al juntar ficheros hay que quitar las recortadas o
+  se cuentan dos veces. La buena para 1.e4 e5 completo es `negra.txt` (521.367 partidas).
+- Al releer, lo que falló aquí: «error» en jugadas que solo eran flojas (4.h3), un aviso que no lo era (tomar en c3 con el caballo) y un mate perdido por los
+  dos en una partida relámpago, que se cuenta tal cual.
+
+**Para la 6d (Gambito de Dama Rehusado y Londres)**
+- **Londres** (blancas): `n2-w-londres`, 10 líneas desde 1.d4 d5 2.Cf3 Cf6 3.Af4, y también contra 1…Cf6, 1…d6, 1…f5 y 1…c5. Su orden es Cf3 antes que Af4.
+- **Rehusado** (negras): `n1`, `n2` y `n3-d4-qgd`, 4, 10 y 11 líneas. Ya contestan al Londres (…e6, …c5, …Cc6, …Ad6): la guía del Londres y la del Rehusado se
+  cruzan en esas posiciones, una por cada lado. Analizarlas una vez.
+- `n3-w-qgd-cambio` juega el Cambio con blancas contra el Rehusado: va en la 6h, pero sus posiciones salen aquí.
+- Hacen falta partidas nuevas: ningún fichero de `.cache/guides/` empieza por 1.d4. Extraer con raíz `d4` (o `d4 d5` y `d4 Cf6` por separado).
+- `londres` y `qgd` ya están en `OPENINGS` con `reps`: basta añadir `guide`.
+- No todo el mundo llega por el mismo orden: usar `also` y comprobar transposiciones, que en 1.d4 son muchas más.
 
 **Pendientes para la fase 7 (revisar todo)**
 - El buscador de aperturas queda muy abajo en la pantalla (debajo de la Alapin, los 8 gambitos, las 8 defensas y el repertorio). Pensar si sube arriba.

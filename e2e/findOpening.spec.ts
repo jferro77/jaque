@@ -73,6 +73,19 @@ test('buscar por lo que quieres: desde los botones y escribiéndolo', async ({ p
   log.check()
 })
 
+test('con repertorio corto y guía: se empieza por el corto y la guía está al lado', async ({ page }) => {
+  const log = watchErrors(page)
+  await page.goto('/?v=openings&buscar=ataque')
+  await page.getByTestId('opening-doscaballos').click()
+  await page.getByTestId('in-depth').click()
+  await expect(page).toHaveURL(/guia=doscaballos/)
+  await page.goBack()
+  await page.getByTestId('opening-doscaballos').click()
+  await page.getByRole('button', { name: 'Aprenderla' }).click()
+  await expect(page.getByText('Aprender: juega la flecha')).toBeVisible()
+  log.check()
+})
+
 test('en inglés', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('jaque:lang', 'en'))
   await page.goto('/?v=openings&buscar=ataque')

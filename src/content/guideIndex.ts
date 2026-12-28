@@ -14,6 +14,8 @@ export const GUIDES: GuideEntry[] = [
   { id: 'stafford', name: 'Gambito Stafford', nameEn: 'Stafford Gambit', eco: 'C42', color: 'black', start: 'e4 e5 Nf3 Nf6 Nxe5 Nc6', alias: ['staford', 'petrov', 'petroff', 'rusa', 'russian'] },
   { id: 'evans', name: 'Gambito Evans', nameEn: 'Evans Gambit', eco: 'C51', color: 'white', start: 'e4 e5 Nf3 Nc6 Bc4 Bc5 b4', alias: ['italiana', 'italian', 'giuoco piano', 'c52'] },
   { id: 'escoces', name: 'Gambito escocés', nameEn: 'Scotch Gambit', eco: 'C44', color: 'white', start: 'e4 e5 Nf3 Nc6 d4 exd4 Bc4', alias: ['escocesa', 'scotch', 'goring', 'c45'] },
+  { id: 'rey', name: 'Gambito de Rey', nameEn: 'King’s Gambit', eco: 'C30', color: 'white', start: 'e4 e5 f4', alias: ['gambito del rey', 'kings gambit', 'king\'s gambit', 'falkbeer', 'kieseritzky', 'c31', 'c33', 'c34', 'c36', 'c37', 'c39'] },
+  { id: 'viena', name: 'Gambito Viena', nameEn: 'Vienna Gambit', eco: 'C29', color: 'white', start: 'e4 e5 Nc3 Nf6 f4', alias: ['apertura viena', 'vienesa', 'vienna game', 'c25', 'c26', 'c27', 'c28'] },
   // Defensas: el mismo gambito desde el otro lado.
   { id: 'contra-danes', against: 'danes', name: 'Contra el gambito danés', nameEn: 'Against the Danish Gambit', eco: 'C21', color: 'black', start: 'e4 e5 d4 exd4 c3', alias: ['danesa', 'danish', 'defensa', 'defence', 'gambito nordico', 'nordic'] },
   { id: 'contra-morra', against: 'morra', name: 'Contra el Smith-Morra', nameEn: 'Against the Smith-Morra', eco: 'B21', color: 'black', start: 'e4 c5 d4 cxd4 c3', alias: ['gambito', 'gambit', 'defensa', 'defence', 'siciliana', 'sicilian'] },
@@ -21,6 +23,8 @@ export const GUIDES: GuideEntry[] = [
   { id: 'contra-stafford', against: 'stafford', name: 'Contra el Stafford', nameEn: 'Against the Stafford', eco: 'C42', color: 'white', start: 'e4 e5 Nf3 Nf6 Nxe5 Nc6', alias: ['gambito', 'gambit', 'staford', 'defensa', 'defence', 'petrov', 'petroff', 'rusa', 'russian'] },
   { id: 'contra-evans', against: 'evans', name: 'Contra el gambito Evans', nameEn: 'Against the Evans Gambit', eco: 'C52', color: 'black', start: 'e4 e5 Nf3 Nc6 Bc4 Bc5 b4', alias: ['defensa', 'defence', 'italiana', 'italian', 'giuoco piano', 'c51'] },
   { id: 'contra-escoces', against: 'escoces', name: 'Contra el gambito escocés', nameEn: 'Against the Scotch Gambit', eco: 'C44', color: 'black', start: 'e4 e5 Nf3 Nc6 d4 exd4 Bc4', alias: ['defensa', 'defence', 'escocesa', 'scotch', 'dos caballos', 'two knights', 'c56'] },
+  { id: 'contra-rey', against: 'rey', name: 'Contra el Gambito de Rey', nameEn: 'Against the King’s Gambit', eco: 'C36', color: 'black', start: 'e4 e5 f4', alias: ['gambito del rey', 'kings gambit', 'king\'s gambit', 'defensa', 'defence', 'moderna', 'c33', 'c34'] },
+  { id: 'contra-viena', name: 'Contra el Gambito Viena', nameEn: 'Against the Vienna Gambit', eco: 'C29', color: 'black', start: 'e4 e5 Nc3 Nf6 f4', against: 'viena', alias: ['apertura viena', 'vienesa', 'vienna game', 'defensa', 'defence', 'c25', 'c26', 'c27', 'c28'] },
 ]
 
 /** Guía de defensa de un gambito, si la hay. */

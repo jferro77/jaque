@@ -1,0 +1,759 @@
+{
+  "id": "contra-rey",
+  "against": "rey",
+  "eco": "C36",
+  "color": "black",
+  "reachFrom": 2,
+  "start": "e4 e5 f4",
+  "name": "Contra el Gambito de Rey",
+  "lead": "Toma en {f4} y contesta a casi todo con {d5}.",
+  "honest": "Quedas igual o un poco mejor sin aprenderte ataques: devuelves el peón y sacas las piezas antes.",
+  "groups": [
+    {
+      "id": "nf3",
+      "name": "Saca el caballo: {Nf3}"
+    },
+    {
+      "id": "otras",
+      "name": "Otras jugadas"
+    }
+  ],
+  "lines": [
+    {
+      "id": "principal",
+      "depth": 1,
+      "group": "nf3",
+      "name": "Contra el Gambito de Rey, de principio a fin",
+      "san": "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 Bc4 Nxd5 O-O Be7 d4 O-O",
+      "from": 0
+    },
+    {
+      "id": "bxd5",
+      "depth": 1,
+      "group": "nf3",
+      "name": "Cambia en {d5}",
+      "san": "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 Bc4 Nxd5 O-O Be7 Bxd5 Qxd5 Nc3 Qd8",
+      "from": 12
+    },
+    {
+      "id": "bxd5-ya",
+      "depth": 2,
+      "group": "nf3",
+      "name": "Cambia en {d5} sin enrocar",
+      "san": "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 Bc4 Nxd5 Bxd5 Qxd5",
+      "from": 10
+    },
+    {
+      "id": "qe2",
+      "depth": 3,
+      "group": "nf3",
+      "name": "Da jaque con la dama",
+      "san": "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 Bc4 Nxd5 Qe2+ Be7",
+      "from": 10
+    },
+    {
+      "id": "bc4-d4",
+      "depth": 3,
+      "group": "nf3",
+      "name": "Alfil a {c4} y {d4}",
+      "san": "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 Bc4 Nxd5 d4 Be6",
+      "from": 10
+    },
+    {
+      "id": "c4",
+      "depth": 1,
+      "group": "nf3",
+      "name": "Defiende {d5} con {c4}",
+      "san": "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 c4 c6 d4 cxd5",
+      "from": 8
+    },
+    {
+      "id": "c4-dxc6",
+      "depth": 1,
+      "group": "nf3",
+      "name": "{c4} y se come {c6}",
+      "san": "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 c4 c6 dxc6 Nxc6",
+      "from": 10
+    },
+    {
+      "id": "c4-nc3",
+      "depth": 2,
+      "group": "nf3",
+      "name": "{c4} y saca el caballo",
+      "san": "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 c4 c6 Nc3 cxd5 cxd5 Nxd5",
+      "from": 10
+    },
+    {
+      "id": "d4",
+      "depth": 1,
+      "group": "nf3",
+      "name": "Juega {d4} y luego {c4}",
+      "san": "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 d4 Nxd5 c4 Bb4+",
+      "from": 8,
+      "mistake": 10
+    },
+    {
+      "id": "nc3",
+      "depth": 2,
+      "group": "nf3",
+      "name": "Defiende {d5} con el caballo",
+      "san": "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 Nc3 Nxd5 Nxd5 Qxd5 d4 Be7",
+      "from": 8
+    },
+    {
+      "id": "bb5",
+      "depth": 2,
+      "group": "nf3",
+      "name": "Da jaque en {b5}",
+      "san": "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 Bb5+ c6 dxc6 Nxc6 d4 Bd6",
+      "from": 8
+    },
+    {
+      "id": "e5",
+      "depth": 1,
+      "group": "nf3",
+      "name": "Avanza en vez de tomar: error",
+      "san": "e4 e5 f4 exf4 Nf3 d5 e5 g5 d4 g4",
+      "from": 6,
+      "mistake": 6
+    },
+    {
+      "id": "e5-h4",
+      "depth": 2,
+      "group": "nf3",
+      "name": "Avanza y golpea con {h4}",
+      "san": "e4 e5 f4 exf4 Nf3 d5 e5 g5 h4 g4",
+      "from": 8
+    },
+    {
+      "id": "e5-h3",
+      "depth": 3,
+      "group": "nf3",
+      "name": "Avanza y juega {h3}",
+      "san": "e4 e5 f4 exf4 Nf3 d5 e5 g5 h3 Ne7",
+      "from": 8
+    },
+    {
+      "id": "nf3-d4",
+      "depth": 2,
+      "group": "nf3",
+      "name": "Contesta con {d4}",
+      "san": "e4 e5 f4 exf4 Nf3 d5 d4 dxe4 Ne5 Qh4+ g3 fxg3",
+      "from": 6
+    },
+    {
+      "id": "nf3-nc3",
+      "depth": 3,
+      "group": "nf3",
+      "name": "Contesta con {Nc3}",
+      "san": "e4 e5 f4 exf4 Nf3 d5 Nc3 dxe4 Nxe4 Nc6",
+      "from": 6
+    },
+    {
+      "id": "nf3-d3",
+      "depth": 3,
+      "group": "nf3",
+      "name": "Contesta con {d3}",
+      "san": "e4 e5 f4 exf4 Nf3 d5 d3 dxe4 dxe4 Qxd1+",
+      "from": 6
+    },
+    {
+      "id": "bc4",
+      "depth": 1,
+      "group": "otras",
+      "name": "Saca antes el alfil: {Bc4}",
+      "san": "e4 e5 f4 exf4 Bc4 d5 Bxd5 Nf6 Nc3 Nxd5 Nxd5 Bd6",
+      "from": 4
+    },
+    {
+      "id": "bc4-exd5",
+      "depth": 2,
+      "group": "otras",
+      "name": "{Bc4} y toma con el peón",
+      "san": "e4 e5 f4 exf4 Bc4 d5 exd5 Qh4+ Kf1 Bd6",
+      "from": 6
+    },
+    {
+      "id": "bc4-nf3",
+      "depth": 3,
+      "group": "otras",
+      "name": "{Bc4}, cambia y {Nf3}",
+      "san": "e4 e5 f4 exf4 Bc4 d5 Bxd5 Nf6 Nf3 Nxd5 exd5 Qxd5",
+      "from": 8
+    },
+    {
+      "id": "nc3-3",
+      "depth": 2,
+      "group": "otras",
+      "name": "Saca antes el otro caballo",
+      "san": "e4 e5 f4 exf4 Nc3 Qh4+ Ke2 d5",
+      "from": 4
+    },
+    {
+      "id": "d4-3",
+      "depth": 2,
+      "group": "otras",
+      "name": "Ocupa el centro con {d4}",
+      "san": "e4 e5 f4 exf4 d4 Qh4+ Ke2 d5",
+      "from": 4
+    },
+    {
+      "id": "qf3",
+      "depth": 3,
+      "group": "otras",
+      "name": "Recupera con la dama: {Qf3}",
+      "san": "e4 e5 f4 exf4 Qf3 d5 exd5 Nf6",
+      "from": 4
+    },
+    {
+      "id": "be2",
+      "depth": 3,
+      "group": "otras",
+      "name": "Alfil a {e2}",
+      "san": "e4 e5 f4 exf4 Be2 d5 exd5 Nf6",
+      "from": 4
+    }
+  ],
+  "notes": {
+    "e4": {
+      "text": "Las blancas abren con el peón del rey."
+    },
+    "e4 e5": {
+      "text": "Ocupas tu parte del centro."
+    },
+    "e4 e5 f4": {
+      "text": "El Gambito de Rey: ofrece un peón y destapa a su rey.",
+      "arrow": "f4e5"
+    },
+    "e4 e5 f4 exf4": {
+      "text": "Lo aceptas. Es lo mejor, y no hace falta defenderlo a muerte."
+    },
+    "e4 e5 f4 exf4 Nf3": {
+      "text": "Impide tu jaque en {h4}.",
+      "arrow": "f3h4"
+    },
+    "e4 e5 f4 exf4 Nf3 d5": {
+      "text": "La jugada que hay que saber: golpeas el centro y abres a tu alfil.",
+      "arrow": "d5e4"
+    },
+    "e4 e5 f4 exf4 Nf3 d5 exd5": {
+      "text": "Toma."
+    },
+    "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6": {
+      "text": "No recuperes con la dama: saca el caballo y ataca {d5}.",
+      "arrow": "f6d5"
+    },
+    "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 Bc4": {
+      "text": "Defiende el peón.",
+      "arrow": "c4d5"
+    },
+    "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 Bc4 Nxd5": {
+      "text": "Lo tomas: tu caballo guarda {f4}.",
+      "arrow": "d5f4"
+    },
+    "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 Bc4 Nxd5 O-O": {
+      "text": "Enroca."
+    },
+    "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 Bc4 Nxd5 O-O Be7": {
+      "text": "Preparas tu enroque."
+    },
+    "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 Bc4 Nxd5 O-O Be7 d4": {
+      "text": "Ocupa el centro."
+    },
+    "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 Bc4 Nxd5 O-O Be7 d4 O-O": {
+      "text": "Rey a salvo y ningún peón perdido. Su rey está más al aire que el tuyo."
+    },
+    "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 Bc4 Nxd5 O-O Be7 Bxd5": {
+      "text": "Quita al defensor de {f4}."
+    },
+    "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 Bc4 Nxd5 O-O Be7 Bxd5 Qxd5": {
+      "text": "Retomas: te quedas con los dos alfiles."
+    },
+    "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 Bc4 Nxd5 O-O Be7 Bxd5 Qxd5 Nc3": {
+      "text": "Echa a tu dama.",
+      "arrow": "c3d5"
+    },
+    "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 Bc4 Nxd5 O-O Be7 Bxd5 Qxd5 Nc3 Qd8": {
+      "text": "A casa, sin nervios. Luego enrocas y tus alfiles hablarán."
+    },
+    "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 Bc4 Nxd5 Bxd5": {
+      "text": "Da su mejor pieza."
+    },
+    "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 Bc4 Nxd5 Bxd5 Qxd5": {
+      "text": "Dama fuerte, dos alfiles y un peón de más."
+    },
+    "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 Bc4 Nxd5 Qe2+": {
+      "text": "Un jaque para molestar.",
+      "arrow": "e2e8"
+    },
+    "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 Bc4 Nxd5 Qe2+ Be7": {
+      "text": "Tapas y enrocas en la siguiente."
+    },
+    "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 Bc4 Nxd5 d4": {
+      "text": "Ataca {f4} con su otro alfil.",
+      "arrow": "c1f4"
+    },
+    "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 Bc4 Nxd5 d4 Be6": {
+      "text": "Apoyas el caballo: es la pieza que lo sujeta todo.",
+      "arrow": "e6d5"
+    },
+    "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 c4": {
+      "text": "Quiere quedarse el peón.",
+      "arrow": "c4d5"
+    },
+    "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 c4 c6": {
+      "text": "Ofreces cambiar: tu caballo saldrá a {c6}.",
+      "arrow": "c6d5"
+    },
+    "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 c4 c6 d4": {
+      "text": "Sigue con su centro.",
+      "arrow": "c1f4"
+    },
+    "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 c4 c6 d4 cxd5": {
+      "text": "Abres líneas: {Bb4+} viene con fuerza.",
+      "arrow": "d5c4"
+    },
+    "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 c4 c6 dxc6": {
+      "text": "Se lo come."
+    },
+    "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 c4 c6 dxc6 Nxc6": {
+      "text": "Tienes más piezas fuera y {d4} es un agujero en su campo.",
+      "arrow": "c6d4"
+    },
+    "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 c4 c6 Nc3": {
+      "text": "Defiende {d5} otra vez.",
+      "arrow": "c3d5"
+    },
+    "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 c4 c6 Nc3 cxd5": {
+      "text": "Cambias."
+    },
+    "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 c4 c6 Nc3 cxd5 cxd5": {
+      "text": "Retoma."
+    },
+    "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 c4 c6 Nc3 cxd5 cxd5 Nxd5": {
+      "text": "Y el peón es tuyo."
+    },
+    "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 d4": {
+      "text": "Olvida el peón de {d5}.",
+      "arrow": "c1f4"
+    },
+    "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 d4 Nxd5": {
+      "text": "Lo tomas y defiendes {f4}.",
+      "arrow": "d5f4"
+    },
+    "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 d4 Nxd5 c4": {
+      "text": "Echa al caballo… pero su rey está al aire.",
+      "arrow": "c4d5"
+    },
+    "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 d4 Nxd5 c4 Bb4+": {
+      "text": "¡Jaque antes de moverlo! Si tapa, el caballo salta a {e3}.",
+      "arrow": "b4e1"
+    },
+    "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 Nc3": {
+      "text": "Lo defiende sacando pieza.",
+      "arrow": "c3d5"
+    },
+    "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 Nc3 Nxd5": {
+      "text": "Lo tomas igual."
+    },
+    "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 Nc3 Nxd5 Nxd5": {
+      "text": "Cambia."
+    },
+    "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 Nc3 Nxd5 Nxd5 Qxd5": {
+      "text": "Ya no queda caballo que moleste a tu dama."
+    },
+    "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 Nc3 Nxd5 Nxd5 Qxd5 d4": {
+      "text": "Ataca {f4}.",
+      "arrow": "c1f4"
+    },
+    "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 Nc3 Nxd5 Nxd5 Qxd5 d4 Be7": {
+      "text": "A enrocar: devolver {f4} no duele."
+    },
+    "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 Bb5+": {
+      "text": "Jaque para ganar tiempo.",
+      "arrow": "b5e8"
+    },
+    "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 Bb5+ c6": {
+      "text": "Tapas atacando el alfil.",
+      "arrow": "c6b5"
+    },
+    "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 Bb5+ c6 dxc6": {
+      "text": "Toma."
+    },
+    "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 Bb5+ c6 dxc6 Nxc6": {
+      "text": "Retomas sacando el caballo."
+    },
+    "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 Bb5+ c6 dxc6 Nxc6 d4": {
+      "text": "Ocupa el centro.",
+      "arrow": "c1f4"
+    },
+    "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 Bb5+ c6 dxc6 Nxc6 d4 Bd6": {
+      "text": "Defiendes {f4}, miras a su enroque y preparas el tuyo.",
+      "arrow": "d6f4"
+    },
+    "e4 e5 f4 exf4 Nf3 d5 e5": {
+      "text": "El centro se cierra: ya no hay prisa."
+    },
+    "e4 e5 f4 exf4 Nf3 d5 e5 g5": {
+      "text": "Ahora sí defiendes {f4}: un peón de más, gratis.",
+      "arrow": "g5f4"
+    },
+    "e4 e5 f4 exf4 Nf3 d5 e5 g5 d4": {
+      "text": "Ataca {f4}."
+    },
+    "e4 e5 f4 exf4 Nf3 d5 e5 g5 d4 g4": {
+      "text": "Echas al caballo: el jaque en {h4} vuelve a existir.",
+      "arrow": "g4f3"
+    },
+    "e4 e5 f4 exf4 Nf3 d5 e5 g5 h4": {
+      "text": "Quiere romper la cadena.",
+      "arrow": "h4g5"
+    },
+    "e4 e5 f4 exf4 Nf3 d5 e5 g5 h4 g4": {
+      "text": "Avanzas atacando el caballo, y {h4} se queda suelto.",
+      "arrow": "g4f3"
+    },
+    "e4 e5 f4 exf4 Nf3 d5 e5 g5 h3": {
+      "text": "Impide {g4}."
+    },
+    "e4 e5 f4 exf4 Nf3 d5 e5 g5 h3 Ne7": {
+      "text": "El caballo va a {g6} o a {f5}: {f4} no cae."
+    },
+    "e4 e5 f4 exf4 Nf3 d5 d4": {
+      "text": "Regala {e4}.",
+      "arrow": "c1f4"
+    },
+    "e4 e5 f4 exf4 Nf3 d5 d4 dxe4": {
+      "text": "Peón y ataque al caballo.",
+      "arrow": "e4f3"
+    },
+    "e4 e5 f4 exf4 Nf3 d5 d4 dxe4 Ne5": {
+      "text": "El caballo deja de vigilar {h4}."
+    },
+    "e4 e5 f4 exf4 Nf3 d5 d4 dxe4 Ne5 Qh4+": {
+      "text": "¡Jaque! El rey no tiene casilla buena.",
+      "arrow": "h4e1"
+    },
+    "e4 e5 f4 exf4 Nf3 d5 d4 dxe4 Ne5 Qh4+ g3": {
+      "text": "Tapa.",
+      "arrow": "g3h4"
+    },
+    "e4 e5 f4 exf4 Nf3 d5 d4 dxe4 Ne5 Qh4+ g3 fxg3": {
+      "text": "Amenazas {g2} con jaque: la torre está perdida.",
+      "arrow": "g3h2"
+    },
+    "e4 e5 f4 exf4 Nf3 d5 Nc3": {
+      "text": "Deja que tomes tú.",
+      "arrow": "c3e4"
+    },
+    "e4 e5 f4 exf4 Nf3 d5 Nc3 dxe4": {
+      "text": "Cambias el centro."
+    },
+    "e4 e5 f4 exf4 Nf3 d5 Nc3 dxe4 Nxe4": {
+      "text": "Retoma."
+    },
+    "e4 e5 f4 exf4 Nf3 d5 Nc3 dxe4 Nxe4 Nc6": {
+      "text": "Sacas pieza y {d4} queda vigilada. Sigues con el peón.",
+      "arrow": "c6d4"
+    },
+    "e4 e5 f4 exf4 Nf3 d5 d3": {
+      "text": "Defiende {e4}.",
+      "arrow": "d3e4"
+    },
+    "e4 e5 f4 exf4 Nf3 d5 d3 dxe4": {
+      "text": "Abres la columna d.",
+      "arrow": "e4f3"
+    },
+    "e4 e5 f4 exf4 Nf3 d5 d3 dxe4 dxe4": {
+      "text": "Retoma."
+    },
+    "e4 e5 f4 exf4 Nf3 d5 d3 dxe4 dxe4 Qxd1+": {
+      "text": "Fuera damas: su rey no enroca y tú tienes un peón de más."
+    },
+    "e4 e5 f4 exf4 Bc4": {
+      "text": "No teme el jaque en {h4}.",
+      "arrow": "c4f7"
+    },
+    "e4 e5 f4 exf4 Bc4 d5": {
+      "text": "La misma idea: {d5} y tus piezas salen.",
+      "arrow": "d5c4"
+    },
+    "e4 e5 f4 exf4 Bc4 d5 Bxd5": {
+      "text": "Toma con el alfil."
+    },
+    "e4 e5 f4 exf4 Bc4 d5 Bxd5 Nf6": {
+      "text": "Sacas el caballo y atacas ese alfil.",
+      "arrow": "f6d5"
+    },
+    "e4 e5 f4 exf4 Bc4 d5 Bxd5 Nf6 Nc3": {
+      "text": "Lo defiende.",
+      "arrow": "c3d5"
+    },
+    "e4 e5 f4 exf4 Bc4 d5 Bxd5 Nf6 Nc3 Nxd5": {
+      "text": "Te lo llevas: los dos alfiles son tuyos."
+    },
+    "e4 e5 f4 exf4 Bc4 d5 Bxd5 Nf6 Nc3 Nxd5 Nxd5": {
+      "text": "Retoma."
+    },
+    "e4 e5 f4 exf4 Bc4 d5 Bxd5 Nf6 Nc3 Nxd5 Nxd5 Bd6": {
+      "text": "Defiendes {f4}. Luego {c6} echa al caballo.",
+      "arrow": "d6f4"
+    },
+    "e4 e5 f4 exf4 Bc4 d5 exd5": {
+      "text": "Tapa a su propio alfil."
+    },
+    "e4 e5 f4 exf4 Bc4 d5 exd5 Qh4+": {
+      "text": "Ahora sí: no hay caballo en {f3} y su rey pierde el enroque.",
+      "arrow": "h4e1"
+    },
+    "e4 e5 f4 exf4 Bc4 d5 exd5 Qh4+ Kf1": {
+      "text": "Se aparta."
+    },
+    "e4 e5 f4 exf4 Bc4 d5 exd5 Qh4+ Kf1 Bd6": {
+      "text": "Guardas {f4} y sacas otra pieza.",
+      "arrow": "d6f4"
+    },
+    "e4 e5 f4 exf4 Bc4 d5 Bxd5 Nf6 Nf3": {
+      "text": "No defiende el alfil."
+    },
+    "e4 e5 f4 exf4 Bc4 d5 Bxd5 Nf6 Nf3 Nxd5": {
+      "text": "Alfil fuera."
+    },
+    "e4 e5 f4 exf4 Bc4 d5 Bxd5 Nf6 Nf3 Nxd5 exd5": {
+      "text": "Retoma."
+    },
+    "e4 e5 f4 exf4 Bc4 d5 Bxd5 Nf6 Nf3 Nxd5 exd5 Qxd5": {
+      "text": "Peón de más, dos alfiles y la dama en el centro."
+    },
+    "e4 e5 f4 exf4 Nc3": {
+      "text": "Permite el jaque."
+    },
+    "e4 e5 f4 exf4 Nc3 Qh4+": {
+      "text": "Pues lo das: su rey tendrá que andar.",
+      "arrow": "h4e1"
+    },
+    "e4 e5 f4 exf4 Nc3 Qh4+ Ke2": {
+      "text": "El rey encierra a su alfil y a su dama."
+    },
+    "e4 e5 f4 exf4 Nc3 Qh4+ Ke2 d5": {
+      "text": "Abres la diagonal de tu alfil: {Bg4+} viene ya.",
+      "arrow": "c8g4"
+    },
+    "e4 e5 f4 exf4 d4": {
+      "text": "También permite el jaque.",
+      "arrow": "c1f4"
+    },
+    "e4 e5 f4 exf4 d4 Qh4+": {
+      "text": "Jaque: tapar con {g3} le cuesta la torre.",
+      "arrow": "h4e1"
+    },
+    "e4 e5 f4 exf4 d4 Qh4+ Ke2": {
+      "text": "El rey sale."
+    },
+    "e4 e5 f4 exf4 d4 Qh4+ Ke2 d5": {
+      "text": "Y le abres la puerta a tu alfil.",
+      "arrow": "c8g4"
+    },
+    "e4 e5 f4 exf4 Qf3": {
+      "text": "La dama ocupa el sitio del caballo.",
+      "arrow": "f3f4"
+    },
+    "e4 e5 f4 exf4 Qf3 d5": {
+      "text": "Otra vez {d5}.",
+      "arrow": "d5e4"
+    },
+    "e4 e5 f4 exf4 Qf3 d5 exd5": {
+      "text": "Toma."
+    },
+    "e4 e5 f4 exf4 Qf3 d5 exd5 Nf6": {
+      "text": "Sacas pieza y atacas {d5}. La dama estorba a los suyos.",
+      "arrow": "f6d5"
+    },
+    "e4 e5 f4 exf4 Be2": {
+      "text": "Tranquilo."
+    },
+    "e4 e5 f4 exf4 Be2 d5": {
+      "text": "Lo de siempre.",
+      "arrow": "d5e4"
+    },
+    "e4 e5 f4 exf4 Be2 d5 exd5": {
+      "text": "Toma."
+    },
+    "e4 e5 f4 exf4 Be2 d5 exd5 Nf6": {
+      "text": "El peón de {d5} caerá y tus piezas salen solas.",
+      "arrow": "f6d5"
+    }
+  },
+  "plans": [
+    {
+      "id": "plan-caballo",
+      "depth": 1,
+      "title": "El caballo de {d5} manda",
+      "after": "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 Bc4 Nxd5 O-O Be7 d4 O-O",
+      "steps": [
+        {
+          "move": "Be6",
+          "text": "Apoyas el caballo."
+        },
+        {
+          "move": "c5",
+          "text": "Golpeas {d4}: su centro se deshace."
+        },
+        {
+          "move": "Nc6",
+          "text": "Otra pieza contra {d4}."
+        }
+      ],
+      "end": "No te aferres a {f4}: cámbialo por el centro y por piezas activas."
+    },
+    {
+      "id": "plan-rapido",
+      "depth": 1,
+      "title": "Salir más rápido",
+      "after": "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 c4 c6 dxc6 Nxc6",
+      "steps": [
+        {
+          "move": "Bc5",
+          "text": "El alfil le impide enrocar."
+        },
+        {
+          "move": "O-O",
+          "text": "Tú sí enrocas."
+        },
+        {
+          "move": "Bg4",
+          "text": "Clavas su único caballo activo."
+        }
+      ],
+      "end": "Su rey está en el centro y tus torres llegan a {e8} y {d8}. Eso vale más que un peón."
+    },
+    {
+      "id": "plan-cadena",
+      "depth": 2,
+      "title": "Guardar el peón de más",
+      "after": "e4 e5 f4 exf4 Nf3 d5 e5 g5",
+      "steps": [
+        {
+          "move": "g4",
+          "text": "Echas al caballo de {f3}."
+        },
+        {
+          "move": "Nc6",
+          "text": "Atacas {e5}."
+        },
+        {
+          "move": "Bg7",
+          "text": "Otra vez {e5}."
+        }
+      ],
+      "end": "Con el centro cerrado, tus peones del rey son un ataque, no una debilidad."
+    }
+  ],
+  "avoid": [
+    {
+      "id": "f6",
+      "depth": 1,
+      "title": "Defender {e5} con {f6}",
+      "after": "e4 e5 f4",
+      "bad": "f6",
+      "reply": "Nf3",
+      "text": "Abres la diagonal de tu propio rey y le quitas la casilla a tu caballo.",
+      "good": "exf4",
+      "why": "Tomas: su peón ya no está en el centro y su rey queda al aire."
+    },
+    {
+      "id": "bc5",
+      "depth": 1,
+      "title": "Sacar el alfil a {c5}",
+      "after": "e4 e5 f4 exf4 Nf3",
+      "bad": "Bc5",
+      "reply": "d4",
+      "text": "Le regalas todo el centro con ganancia de tiempo.",
+      "good": "d5",
+      "why": "El centro lo golpeas tú primero."
+    },
+    {
+      "id": "nf6",
+      "depth": 1,
+      "title": "Retirar el caballo atacado",
+      "after": "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 d4 Nxd5 c4",
+      "bad": "Nf6",
+      "reply": "Bxf4",
+      "text": "Recupera el peón y se queda con todo el centro.",
+      "good": "Bb4+",
+      "why": "Un jaque antes: no puede atender a todo."
+    }
+  ],
+  "games": [
+    {
+      "id": "JyVycysL",
+      "white": "Peter Wells",
+      "black": "Ildar Ibragimov",
+      "place": "Odorheiu Secuiesc",
+      "year": 1993,
+      "result": "0-1",
+      "lead": "Ibragimov juega tu línea principal, golpea {d4} y gana en 23 jugadas.",
+      "san": "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 Bc4 Nxd5 O-O Be7 Bxd5 Qxd5 d4 O-O Bxf4 c5 Nc3 Qc4 Qe1 Bf6 Bd6 Bxd4+ Kh1 Rd8 Ne4 Nc6 c3 Bf5 cxd4 Bxe4 Qxe4 Rxd6 Ng5 Rg6 Rae1 Rf8 Nxf7 Qxd4 Ng5 Rxf1+ Rxf1 Qxe4 Nxe4",
+      "stops": [
+        {
+          "at": 6,
+          "text": "La respuesta de la guía: golpear el centro.",
+          "arrow": "d5e4"
+        },
+        {
+          "at": 10,
+          "text": "El caballo en {d5} guarda {f4}.",
+          "arrow": "d5f4"
+        },
+        {
+          "at": 14,
+          "text": "Los dos alfiles son suyos."
+        },
+        {
+          "at": 18,
+          "text": "No llora por {f4}: ataca {d4}.",
+          "arrow": "c5d4"
+        },
+        {
+          "at": 22,
+          "text": "Otra pieza contra {d4}.",
+          "arrow": "f6d4"
+        },
+        {
+          "at": 24,
+          "text": "Cae el peón, y con jaque.",
+          "arrow": "d4g1"
+        },
+        {
+          "at": 30,
+          "text": "Ataca el caballo de {e4}: Wells tiene que decidir.",
+          "arrow": "f5e4"
+        },
+        {
+          "at": 34,
+          "text": "Se cobra el alfil de {d6}: queda un peón de más."
+        },
+        {
+          "at": 39,
+          "text": "Quiere complicar comiéndose {f7}. ¿Qué respondes?",
+          "bad": true,
+          "ask": true
+        },
+        {
+          "at": 40,
+          "text": "Se come {d4} y ofrece cambiar damas.",
+          "arrow": "d4e4"
+        },
+        {
+          "at": 44,
+          "text": "Damas fuera: se acabó el ataque de Wells."
+        },
+        {
+          "at": 45,
+          "text": "Un peón menos y nada a cambio: Wells se rindió."
+        }
+      ],
+      "source": "https://explorer.lichess.ovh/masters/pgn/JyVycysL"
+    }
+  ]
+}

@@ -19,18 +19,18 @@ test('las preguntas acaban en una apertura para cada caso, se recuerdan y se emp
   await page.getByRole('button', { name: 'Lo normal' }).click()
 
   const white = page.getByTestId('pick-white')
-  await expect(white).toHaveAttribute('data-opening', 'danes')
+  await expect(white).toHaveAttribute('data-opening', 'viena')
   await expect(white.getByTestId('pick-why')).toHaveText(/En \d+ de cada 100 partidas el rival es el primero en fallar\./)
   // Con negras, quien quiere trampas tiene el Stafford.
   await expect(page.getByTestId('pick-vsE4')).toHaveAttribute('data-opening', 'stafford')
   await expect(page.getByTestId('pick-vsD4')).toBeVisible()
   await white.getByRole('button', { name: 'Otra' }).click()
-  await expect(white).not.toHaveAttribute('data-opening', 'danes')
+  await expect(white).not.toHaveAttribute('data-opening', 'viena')
 
   await page.reload()
-  await expect(white).toHaveAttribute('data-opening', 'danes')
+  await expect(white).toHaveAttribute('data-opening', 'viena')
   await white.getByRole('button', { name: 'Ver la guía' }).click()
-  await expect(page).toHaveURL(/guia=danes/)
+  await expect(page).toHaveURL(/guia=viena/)
   await page.goBack()
 
   await page.getByTestId('pick-vsD4').getByRole('button', { name: 'Aprenderla' }).click()

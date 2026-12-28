@@ -4,6 +4,8 @@
   "morra": {"games":3412,"looked":450,"first":[37,43,20],"mates":6.4,"win":51,"pawns":3.8,"worst":-52,"study":[160]},
   "evans": {"games":1427,"looked":450,"first":[39,37,24],"mates":9.6,"win":56,"pawns":3.3,"worst":-26,"study":[102]},
   "escoces": {"games":5244,"looked":450,"first":[37,40,23],"mates":9.5,"win":55,"pawns":3.4,"worst":-17,"study":[105]},
+  "rey": {"games":6000,"looked":450,"first":[36,32,32],"mates":8.4,"win":53,"pawns":3.1,"worst":-84,"study":[115]},
+  "viena": {"games":3643,"looked":450,"first":[51,34,15],"mates":9,"win":58,"pawns":3.1,"worst":-22,"study":[72]},
   "italiana": {"games":6000,"looked":450,"first":[26,43,31],"mates":6.2,"win":51,"pawns":2.1,"worst":8,"study":[16,70,89]},
   "escocesa": {"games":6000,"looked":450,"first":[32,46,22],"mates":8.1,"win":54,"pawns":2.9,"worst":15,"study":[16]},
   "londres": {"games":5360,"looked":450,"first":[20,66,14],"mates":5,"win":51,"pawns":1.1,"worst":-23,"study":[49]},

@@ -4,11 +4,15 @@
   "morra": {"results":[2283,147,2004],"band":[1000,1900],"reach":81,"gives":"p","worst":-52,"traps":11,"parts":[9,70,113]},
   "stafford": {"results":[1612,93,1421],"band":[1000,1900],"reach":29,"gives":"p","worst":-291,"traps":25,"parts":[7,48,77]},
   "evans": {"results":[776,41,569],"band":[1000,1900],"reach":20,"gives":"p","worst":-26,"traps":30,"parts":[10,46,67]},
-  "escoces": {"results":[3728,181,2919],"band":[1000,1900],"reach":49,"gives":"","worst":-17,"traps":7,"parts":[13,55,84]},
+  "escoces": {"results":[3728,181,2919],"band":[1000,1900],"reach":49,"gives":"p","worst":-17,"traps":7,"parts":[13,55,84]},
+  "rey": {"results":[15160,884,12580],"band":[1000,1900],"reach":100,"gives":"p","worst":-84,"traps":7,"parts":[23,52,70]},
+  "viena": {"results":[1887,100,1258],"band":[1000,1900],"reach":28,"gives":"p","worst":-22,"traps":36,"parts":[16,41,58]},
   "contra-danes": {"results":[3031,232,3891],"band":[1000,1900],"reach":33,"gives":"","worst":0,"traps":9,"parts":[5,21,24]},
   "contra-morra": {"results":[2004,147,2283],"band":[1000,1900],"reach":40,"gives":"","worst":-25,"traps":20,"parts":[7,18,24]},
   "contra-alien": {"results":[868,52,1118],"band":[1000,2300],"reach":2,"gives":"","worst":0,"traps":0,"parts":[7,23,29]},
   "contra-stafford": {"results":[1421,93,1612],"band":[1000,1900],"reach":35,"gives":"","worst":164,"traps":6,"parts":[6,21,24]},
   "contra-evans": {"results":[569,41,776],"band":[1000,1900],"reach":2,"gives":"","worst":-34,"traps":0,"parts":[9,22,29]},
-  "contra-escoces": {"results":[2919,181,3728],"band":[1000,1900],"reach":4,"gives":"","worst":-35,"traps":9,"parts":[10,22,29]}
+  "contra-escoces": {"results":[2919,181,3728],"band":[1000,1900],"reach":4,"gives":"","worst":-35,"traps":9,"parts":[10,22,29]},
+  "contra-rey": {"results":[12580,884,15160],"band":[1000,1900],"reach":5,"gives":"","worst":-22,"traps":32,"parts":[12,22,30]},
+  "contra-viena": {"results":[1258,100,1887],"band":[1000,1900],"reach":33,"gives":"","worst":-5,"traps":9,"parts":[14,32,35]}
 }

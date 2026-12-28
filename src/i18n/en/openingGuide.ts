@@ -24,7 +24,7 @@ const en: Record<string, string> = {
   'Castiga el error': 'Punish the mistake',
   'Coloca tus piezas. El rival se queda quieto para que veas el plan.': 'Place your pieces. Your opponent stands still so you can see the plan.',
   'Dominarla': 'Master it',
-  'Cuatro gambitos jugada a jugada: el danés, el Smith-Morra, el Alien y, con negras, el Stafford. Qué busca cada jugada y cómo castigar los errores del rival.': 'Four gambits move by move: the Danish, the Smith-Morra, the Alien and, with Black, the Stafford. What each move aims for and how to punish your opponent’s mistakes.',
+  'Ocho gambitos jugada a jugada: con blancas, del danés al Viena o el de Rey; con negras, el Stafford. Qué busca cada jugada y cómo castigar los errores del rival.': 'Eight gambits move by move: with White, from the Danish to the Vienna or the King’s Gambit; with Black, the Stafford. What each move aims for and how to punish your opponent’s mistakes.',
   'Aquí aprendes la defensa: el mismo gambito, visto desde el otro lado del tablero.': 'Learn the defence here: the same gambit, seen from the other side of the board.',
   'Partidas de verdad': 'Real games',
   'En «Partidas» ves cómo lo jugaron los maestros, contado paso a paso. En los momentos clave, la jugada la buscas tú.': 'Under “Games” you see how the masters played it, told step by step. At the key moments, you find the move.',

@@ -61,7 +61,7 @@ describe('recomendar', () => {
 
   it('quien quiere trampas y arriesga, a un gambito; quien quiere calma, no', () => {
     const base = { board: 'abierto', study: 'normal' } as const
-    expect(recommend({ ...base, style: 'trampas', give: true }, 2, 'white', ALL)[0]).toMatchObject({ entry: { id: 'danes' }, reason: 'trampas' })
+    expect(recommend({ ...base, style: 'trampas', give: true }, 2, 'white', ALL)[0]).toMatchObject({ entry: { id: 'viena' }, reason: 'trampas' })
     expect(recommend({ style: 'tranquilo', give: false, board: 'cerrado', study: 'normal' }, 2, 'white', ALL)[0]).toMatchObject({ entry: { id: 'londres' }, reason: 'tranquilo' })
   })
 
@@ -85,12 +85,12 @@ describe('recomendar', () => {
 
 describe('por lo que quieres hacer', () => {
   it('ordena por la cifra, y para jugar tranquilo quita las arriesgadas y las que entregan algo', () => {
-    expect(ids(rankByGoal('trampas', ALL))[0]).toBe('stafford')
-    expect(ids(rankByGoal('trampas', ALL.filter((c) => c.entry.slot === 'white')))[0]).toBe('danes')
+    expect(ids(rankByGoal('trampas', ALL)).slice(0, 2).sort()).toEqual(['stafford', 'viena'])
+    expect(ids(rankByGoal('trampas', ALL.filter((c) => c.entry.slot === 'white'))).slice(0, 2)).toEqual(['viena', 'danes'])
     const study = rankByGoal('poco', ALL).map((c) => c.facts.study[0])
     expect(study).toEqual([...study].sort((a, b) => a - b))
     const calm = ids(rankByGoal('tranquilo', ALL))
-    for (const id of ['danes', 'alien', 'morra', 'stafford', 'najdorf', 'dragon']) expect(calm).not.toContain(id)
+    for (const id of ['danes', 'alien', 'morra', 'stafford', 'evans', 'escoces', 'rey', 'viena', 'najdorf', 'dragon']) expect(calm).not.toContain(id)
     for (const goal of GOALS) for (const slot of SLOTS) expect(rankByGoal(goal, ALL.filter((c) => c.entry.slot === slot)).length).toBeGreaterThanOrEqual(3)
   })
 

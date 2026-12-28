@@ -198,6 +198,9 @@ describe('ficha sincera', () => {
   it('lo que das: una pieza en el Alien, dos peones en el danés', () => {
     expect(givenUp(ALL.find((x) => x.id === 'contra-danes')!.g)).toBe('') // alfil por caballo
     expect(ALL.slice(0, 4).map((x) => givenUp(x.g))).toEqual(['pp', 'n', 'p', 'p'])
+    // Un gambito cuenta aunque recupere el peón, y un cambio a medias no suma; en las defensas no se da nada.
+    for (const id of ['evans', 'escoces', 'rey', 'viena']) expect(givenUp(ALL.find((x) => x.id === id)!.g), id).toBe('p')
+    for (const x of ALL) if (GUIDES.find((y) => y.id === x.id)!.against) expect(givenUp(x.g), x.id).toBe('')
   })
 })
 

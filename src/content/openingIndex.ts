@@ -28,6 +28,8 @@ export const OPENINGS: OpeningEntry[] = [
   { id: 'morra', name: 'Gambito Smith-Morra', nameEn: 'Smith-Morra Gambit', slot: 'white', start: 'e4 c5 d4 cxd4 c3', guide: 'morra' },
   { id: 'evans', name: 'Gambito Evans', nameEn: 'Evans Gambit', slot: 'white', start: 'e4 e5 Nf3 Nc6 Bc4 Bc5 b4', guide: 'evans' },
   { id: 'escoces', name: 'Gambito escocés', nameEn: 'Scotch Gambit', slot: 'white', start: 'e4 e5 Nf3 Nc6 d4 exd4 Bc4', guide: 'escoces' },
+  { id: 'rey', name: 'Gambito de Rey', nameEn: 'King’s Gambit', slot: 'white', start: 'e4 e5 f4', guide: 'rey' },
+  { id: 'viena', name: 'Gambito Viena', nameEn: 'Vienna Gambit', slot: 'white', start: 'e4 e5 Nc3 Nf6 f4', guide: 'viena' },
   { id: 'italiana', name: 'Italiana', nameEn: 'Italian Game', slot: 'white', start: 'e4 e5 Nf3 Nc6 Bc4', reps: ['n1-w-italiana', 'n2-w-pianissimo', 'n3-w-pianissimo'] },
   { id: 'escocesa', name: 'Escocesa', nameEn: 'Scotch Game', slot: 'white', start: 'e4 e5 Nf3 Nc6 d4', reps: ['n1-w-escocesa'] },
   { id: 'londres', name: 'Sistema Londres', nameEn: 'London System', slot: 'white', start: 'd4 d5 Nf3 Nf6 Bf4', reps: ['n2-w-londres'] },

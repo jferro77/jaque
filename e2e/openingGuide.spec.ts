@@ -188,7 +188,7 @@ test('defenderse: del gambito a su defensa y vuelta, y se aprende la respuesta',
   const log = watchErrors(page)
   await page.goto('/?v=openings')
   await settled(page)
-  await expect(page.locator('[data-tour="opening-defences"] li')).toHaveCount(4)
+  await expect(page.locator('[data-tour="opening-defences"] li')).toHaveCount(8)
   await page.goto('/?v=openings&guia=alien')
   await page.getByTestId('depth-1').click()
   await page.getByTestId('guide-other-side').click()

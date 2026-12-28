@@ -144,7 +144,7 @@ describe('las guías publicadas', () => {
     expect(Object.keys(GUIDE_FACTS).sort()).toEqual(GUIDES.map((x) => x.id).sort())
   })
   it('cada gambito tiene su defensa, desde el otro lado y con partidas comentadas', () => {
-    for (const g of GUIDES.filter((x) => !x.against)) expect(defenceOf(g.id)?.color).toBe(g.color === 'white' ? 'black' : 'white')
+    for (const g of GUIDES.filter((x) => x.gambit)) expect(defenceOf(g.id)?.color).toBe(g.color === 'white' ? 'black' : 'white')
     for (const { g } of ALL) expect(g.games?.length).toBeGreaterThan(0)
     const ids = ALL.flatMap(({ g }) => g.games!.map(gameKey))
     expect(new Set(ids).size).toBe(ids.length)
@@ -224,10 +224,11 @@ describe('buscador de guías', () => {
   it('encuentra cada guía por nombre, inglés, apertura o código', () => {
     for (const q of ['danés', 'danes', 'Gambito dan', 'danish', 'c21']) expect(findGuides(q).map((g) => g.id)).toEqual(['danes', 'contra-danes'])
     for (const q of ['alien', 'Gambito Alien', 'caro-kann', 'caro kann', 'b15']) expect(findGuides(q).map((g) => g.id)).toEqual(['alien', 'contra-alien'])
-    for (const q of ['morra', 'smith-morra', 'smith morra', 'siciliana', 'sicilian', 'b21']) expect(findGuides(q).map((g) => g.id)).toEqual(['morra', 'contra-morra'])
+    for (const q of ['morra', 'smith-morra', 'smith morra', 'siciliana', 'sicilian', 'b21']) expect(findGuides(q).map((g) => g.id)).toEqual(q === 'b21' || q.includes('morra') ? ['morra', 'contra-morra'] : ['morra', 'alapin', 'contra-morra'])
     for (const q of ['stafford', 'petrov', 'rusa', 'c42']) expect(findGuides(q).map((g) => g.id)).toEqual(['stafford', 'contra-stafford'])
     expect(findGuides('defensa').map((g) => g.id)).toEqual(GUIDES.filter((g) => g.against).map((g) => g.id))
-    expect(findGuides('gambito').length).toBe(GUIDES.length)
+    for (const q of ['alapin', 'anti-siciliana', 'b22']) expect(findGuides(q).map((g) => g.id)).toEqual(['alapin'])
+    expect(findGuides('gambito').map((g) => g.id)).toEqual(GUIDES.filter((g) => g.gambit || g.against).map((g) => g.id))
     expect(findGuides('francesa')).toEqual([])
     expect(findGuides(' ')).toEqual([])
   })

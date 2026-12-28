@@ -9,7 +9,7 @@ import { useGuideProgress } from './guideStore'
 
 /** Guías a fondo: la entrada desde Aperturas y desde el buscador. */
 
-function GuideCard({ g, onOpen }: { g: GuideEntry; onOpen: (id: string) => void }) {
+export function GuideCard({ g, onOpen }: { g: GuideEntry; onOpen: (id: string) => void }) {
   const progress = useGuideProgress(g.id)
   const fen = useMemo(() => fenAfterSans(g.start), [g.start])
   const n = Object.keys(progress?.done ?? {}).length
@@ -48,6 +48,8 @@ function GuideTile({ g, onOpen }: { g: GuideEntry; onOpen: (id: string) => void 
   )
 }
 
+const OPENINGS = GUIDES.filter((g) => !g.against && !g.gambit)
+
 function GuideGrid({ guides, onOpen }: { guides: GuideEntry[]; onOpen: (id: string) => void }) {
   return (
     <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4">
@@ -66,7 +68,9 @@ export function GuideCards({ onOpen }: { onOpen: (id: string) => void }) {
       <h2 id="guides-title" className="mb-3 text-xl">
         {t('Aprende una a fondo')}
       </h2>
-      <GuideGrid guides={GUIDES.filter((g) => !g.against)} onOpen={onOpen} />
+      {OPENINGS.length > 1 ? <GuideGrid guides={OPENINGS} onOpen={onOpen} /> : OPENINGS.map((g) => <GuideCard key={g.id} g={g} onOpen={onOpen} />)}
+      <h2 className="mb-3 mt-5 text-xl">{t('Gambitos')}</h2>
+      <GuideGrid guides={GUIDES.filter((g) => g.gambit)} onOpen={onOpen} />
       <div data-tour="opening-defences">
         <h2 className="mb-3 mt-5 text-xl">{t('¿Te juegan un gambito?')}</h2>
         <GuideGrid guides={GUIDES.filter((g) => g.against)} onOpen={onOpen} />

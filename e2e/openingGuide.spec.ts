@@ -136,6 +136,7 @@ for (const [query, id, name, risk] of [
   ['scotch', 'escoces', 'Gambito escocés', 'Poco'],
   ['c33', 'rey', 'Gambito de Rey', 'Medio'],
   ['vienesa', 'viena', 'Gambito Viena', 'Poco'],
+  ['siciliana', 'alapin', 'Siciliana Alapin', 'Poco'],
 ] as const)
   test(`buscar «${query}» lleva a la guía ${id}, con su ficha sincera y su línea principal`, async ({ page }) => {
     const log = watchErrors(page)
@@ -162,6 +163,31 @@ for (const [query, id, name, risk] of [
     await expect(page.getByTestId('part-done')).toBeVisible()
     log.check()
   })
+
+test('del repertorio y de su línea a la guía a fondo, y su progreso no toca el del repertorio', async ({ page }) => {
+  const log = watchErrors(page)
+  await page.goto('/?v=openings&rep=n1-w-italiana')
+  await page.getByRole('button', { name: 'Empezar', exact: true }).click()
+  await expect(page).toHaveURL(/linea=/)
+  // La Italiana principal no es una Siciliana: ahí no se ofrece.
+  await expect(page.getByText('Aprender: juega la flecha')).toBeVisible()
+  await expect(page.getByTestId('line-guide')).toHaveCount(0)
+  await page.goto('/?v=openings&rep=n1-w-italiana')
+  await expect(page.getByTestId('rep-sheet').getByTestId('guide-alapin')).toBeVisible()
+  await page.goto(`/?v=openings&linea=${encodeURIComponent('w:e2e4 c7c5 c2c3 d7d5 e4d5 d8d5 d2d4')}`)
+  await page.getByTestId('line-guide').click()
+  await expect(page).toHaveURL(/guia=alapin/)
+  await page.getByTestId('depth-1').click()
+  await page.getByTestId('part-l:dama').click()
+  const l = load('alapin').lines.find((x) => x.id === 'dama')!
+  await learn(page, l)
+  await page.goto('/?v=openings')
+  await settled(page)
+  const rep = page.locator('[data-tour="opening-mine"]')
+  await expect(rep.getByText('Siciliana Alapin')).toBeVisible()
+  await expect(rep.getByText('Italiana (Giuoco Piano)')).toBeVisible()
+  log.check()
+})
 
 interface Game { id: string; san: string; stops: { at: number; ask?: true }[] }
 const load = (id: string) => JSON.parse(readFileSync(`src/content/guides/${id}.json`, 'utf8')) as { color: string; lines: Line[]; games: Game[] }

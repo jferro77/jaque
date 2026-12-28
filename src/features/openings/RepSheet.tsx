@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { guidesInside } from '../../content/guideIndex'
 import { startOfRep } from '../../content/openingIndex'
 import type { Color } from '../../lib/chess'
 import { fenAfterSans, prefix, sansOf } from '../../lib/guide'
@@ -10,6 +11,7 @@ import { HeroCard } from '../../ui/kit'
 import Notice from '../../ui/Notice'
 import MiniBoard from '../board/MiniBoard'
 import { plyLabel } from './explorerData'
+import { GuideCard } from './GuideCards'
 import { PartList, Share } from './GuideParts'
 import { useGuideProgress } from './guideStore'
 import { parseRecall, recallPart, SURPRISE_PART, usePractice, useReplies, useYourGames, type LineState } from './openingPractice'
@@ -28,6 +30,7 @@ export default function RepSheet({
   onExit,
   onPlay,
   onGame,
+  onGuide,
 }: {
   id: string
   /** Lo que se practica: una línea de memoria (`recallPart`) o «sorpresa»; sin él, la ficha. */
@@ -39,6 +42,8 @@ export default function RepSheet({
   onExit: () => void
   onPlay: (fen: string, color: Color, title: string) => void
   onGame: (id: string, ply: number) => void
+  /** Abrir la guía a fondo de una parte del repertorio. */
+  onGuide: (id: string) => void
 }) {
   const practice = usePractice(id)
   const progress = useGuideProgress(id)
@@ -73,6 +78,7 @@ export default function RepSheet({
   const recall = part ? parseRecall(part, guide.lines) : null
   if (recall) return <RecallRun key={part} practice={practice} {...recall} lines={practice.lines} onExit={() => onPart()} onLine={open} onPlay={play} />
 
+  const deeper = guidesInside(guide.color, guide.lines)
   const mine = practice.lines.some((l) => l.since !== undefined)
   return (
     <div className="space-y-5" data-testid="rep-sheet">
@@ -109,6 +115,16 @@ export default function RepSheet({
       </HeroCard>
       {mine && <MasteryCard lines={practice.lines} onLine={open} onSurprise={() => onPart(SURPRISE_PART)} />}
       <YourGamesCard games={games} practice={practice} onPractice={(line, from) => onPart(recallPart(line, from))} onGame={onGame} />
+      {deeper.length > 0 && (
+        <section className="space-y-3" aria-labelledby="deeper-title">
+          <h2 id="deeper-title" className="text-xl">
+            {t('Una parte, a fondo')}
+          </h2>
+          {deeper.map((g) => (
+            <GuideCard key={g.id} g={g} onOpen={onGuide} />
+          ))}
+        </section>
+      )}
       <section className="space-y-3" aria-labelledby="replies-title">
         <h2 id="replies-title" className="text-xl">
           {t('¿Y si me juega esto?')}

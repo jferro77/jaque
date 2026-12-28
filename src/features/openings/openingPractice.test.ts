@@ -1,5 +1,6 @@
 import 'fake-indexeddb/auto'
 import { beforeEach, describe, expect, it } from 'vitest'
+import alapin from '../../content/guides/alapin.json'
 import danes from '../../content/guides/danes.json'
 import { db } from '../../lib/db'
 import type { Guide } from '../../lib/guide'
@@ -25,6 +26,16 @@ describe('dónde te saliste en una partida', () => {
     expect(await slipOfGame(game('d4 d5 c4 e6'))).toBeNull()
     expect(await slipOfGame(game('e4 e5 d4 exd4 c3 dxc3 h3', 'black'))).toBeNull()
     expect(await slipOfGame(game(guide.lines[0].san))).toBeNull()
+  })
+  it('en la Alapin: con la guía, y con el repertorio que ya la traía', async () => {
+    const g = alapin as unknown as Guide
+    const slip = game('e4 c5 c3 d5 exd5 Qxd5 Nf3 Nc6')
+    await startRep('n1-w-italiana')
+    expect(await slipOfGame(slip)).toMatchObject({ repId: 'n1-w-italiana', slip: { ply: 6, played: 'Nf3', move: { san: 'd4' } } })
+    await learnGuideLine(g, g.lines.find((l) => l.id === 'd5')!, new Set())
+    expect(await slipOfGame(slip)).toMatchObject({ slip: { ply: 6, played: 'Nf3', move: { san: 'd4' } } })
+    await db.repertoire.where('id').noneOf((await db.repertoire.toArray()).filter((l) => l.repId === 'g:alapin').map((l) => l.id)).delete()
+    expect(await slipOfGame(slip)).toMatchObject({ repId: 'g:alapin', slip: { ply: 6, played: 'Nf3', move: { san: 'd4' } } })
   })
   it('en un repertorio del curso', async () => {
     await startRep('n1-w-italiana')

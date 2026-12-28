@@ -652,6 +652,7 @@ export default function App() {
             key={view.line}
             lineId={view.line}
             onLesson={openLesson}
+            onGuide={(guide) => go({ name: 'openings', guide })}
             onExit={() => go(view.back ?? { name: 'openings' })}
             onPlay={(fen, color, title) => go({ name: 'play', fen, color, title, back: view.back ?? { name: 'openings' } })}
           />
@@ -680,6 +681,7 @@ export default function App() {
             onExit={() => go({ name: 'openings' })}
             onPlay={(fen, color, title) => go({ name: 'play', fen, color, title, back: view })}
             onGame={openGame}
+            onGuide={(guide) => go({ name: 'openings', guide })}
           />
         )}
         {view.name === 'openings' && !view.line && !view.guide && !view.rep && view.find && (

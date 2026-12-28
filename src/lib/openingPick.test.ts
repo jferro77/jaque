@@ -65,6 +65,12 @@ describe('recomendar', () => {
     expect(recommend({ style: 'tranquilo', give: false, board: 'cerrado', study: 'normal' }, 2, 'white', ALL)[0]).toMatchObject({ entry: { id: 'londres' }, reason: 'tranquilo' })
   })
 
+  it('la Alapin sale al preguntar y al buscar por lo que quieres', () => {
+    const white = ALL.filter((c) => c.entry.slot === 'white')
+    expect(tastes.filter((taste) => recommend(taste, 2, 'white', ALL).slice(0, 3).some((p) => p.entry.id === 'alapin')).length).toBeGreaterThan(0)
+    expect(GOALS.filter((goal) => ids(rankByGoal(goal, white)).includes('alapin'))).toContain('tranquilo')
+  })
+
   it('no dice que una apertura es de trampas si no destaca en eso', () => {
     const [first] = recommend({ style: 'trampas', give: false, board: 'cerrado', study: 'mucho' }, 1, 'vsD4', ALL)
     expect(first.reason).toBe('cerca')

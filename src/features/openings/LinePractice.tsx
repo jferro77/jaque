@@ -13,11 +13,13 @@ export default function LinePractice({
   onExit,
   onPlay,
   onLesson,
+  onGuide,
 }: {
   lineId: string
   onExit: () => void
   onPlay: (fen: string, color: Color, title: string) => void
   onLesson?: (id: string) => void
+  onGuide?: (id: string) => void
 }) {
   const [found, setFound] = useState<Awaited<ReturnType<typeof findLine>>>()
   const [level, setLevel] = useState(1)
@@ -41,6 +43,7 @@ export default function LinePractice({
       free={!own}
       dataLevel={lineLevel(line, level)}
       onLesson={onLesson}
+      onGuide={onGuide}
       onExit={onExit}
       onPlay={(fen) => onPlay(fen, line.color, line.name.split(' — ')[0])}
     />

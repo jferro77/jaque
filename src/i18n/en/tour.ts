@@ -67,7 +67,7 @@ export default {
   'Vuelves a la posición donde fallaste y buscas la buena.': 'You go back to the position where you slipped and look for the right move.',
   'Varias jugadas y solo una es segura. Ideal para dejar de regalar piezas.': 'Several moves and only one is safe. Perfect to stop giving pieces away.',
   'Partidas que ibas ganando y se escaparon: aprende a cerrarlas.': 'Games you were winning that slipped away: learn to finish them.',
-  'Tus aperturas. Aprendes cada línea y la repasas justo antes de olvidarla. Con «Practicar esta apertura» ves cómo la llevas y dónde te saliste en tus partidas.': "Your openings. You learn each line and review it just before you forget it. With “Practise this opening” you see how it's going and where you left it in your games.",
+  'Tus aperturas. Aprendes cada línea y la repasas justo antes de olvidarla. Con «Practicar esta apertura» ves cómo la llevas, dónde te saliste en tus partidas y si tiene guía a fondo.': "Your openings. You learn each line and review it just before you forget it. With “Practise this opening” you see how it's going, where you left it in your games and whether it has an in-depth guide.",
   'Cuando ya sepas alguna línea, aparecerá este juego: el rival se sale de lo esperado y tú respondes.': 'Once you know a line, this game appears: the opponent leaves the expected path and you respond.',
   'Invita con un enlace': 'Invite with a link',
   'Entra con tu cuenta y pulsa «Invitar a un amigo». Quien abra el enlace y acepte ya sale en tu lista, y tú en la suya.': 'Sign in and tap “Invite a friend”. Whoever opens the link and accepts appears on your list, and you on theirs.',

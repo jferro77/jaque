@@ -29,7 +29,7 @@ import { ecoForLine, loadOpenings } from './openingsData'
 import { moveIdea } from '../../lib/moveIdea'
 import { LESSONS } from '../../content/lessons'
 import WhyWrong, { type WrongMove } from '../engine/WhyWrong'
-import { t } from '../../i18n'
+import { getLang, t } from '../../i18n'
 import { CoachSays, GlyphTile, HeroCard } from '../../ui/kit'
 import { pillarSoft as soft } from '../lessons/look'
 import { coverage, repertoireGaps, repLimit, replyStatus, type ReplyRecord, type ReplyStatus } from '../../lib/deviations'
@@ -39,7 +39,7 @@ import { gradablePlies } from './guideStore'
 import { FindEntry, GoalResults } from './FindEntry'
 import { GuideCards, GuideResults } from './GuideCards'
 import { findGoals, type Goal } from '../../lib/openingPick'
-import { findGuides, guideOfRep } from '../../content/guideIndex'
+import { findGuides, guideOfRep, guidesInside } from '../../content/guideIndex'
 import { loadGuide, type LoadedGuide } from '../../content/guides'
 import { CoverageRing, GapAnswer, GapList } from './RepGaps'
 import { lineLevel, plyLabel, useExplorer } from './explorerData'
@@ -131,6 +131,7 @@ export default function OpeningTrainer({ onChooseRepertoire, onLesson, onDefend,
         learn={session.learn}
         dataLevel={lineLevel(session.line, level)}
         onLesson={onLesson}
+        onGuide={onGuide}
         onExit={() => {
           setSession(null)
           reload()
@@ -459,6 +460,7 @@ export function TrainSession({
   dataLevel,
   onExit,
   onLesson,
+  onGuide,
 }: {
   line: RepertoireLine
   learn: boolean
@@ -469,6 +471,8 @@ export function TrainSession({
   dataLevel: number
   onExit: () => void
   onLesson?: (id: string) => void
+  /** Abrir la guía a fondo de esta línea. */
+  onGuide?: (id: string) => void
 }) {
   const human = useExplorer([dataLevel]).get(dataLevel)
   const [steps] = useState<LineStep[]>(() => lineSteps(line.uci, line.color))
@@ -479,6 +483,8 @@ export function TrainSession({
   /** Línea de una guía: el porqué de cada jugada está allí. */
   const [guide, setGuide] = useState<LoadedGuide | null>(null)
   const guideId = guideOfRep(line.repId)?.id
+  /** Línea de un repertorio con guía a fondo: se ofrece como la lección. */
+  const [deeper] = useState(() => (guideId || !line.repId ? undefined : guidesInside(line.color, [{ san: steps.map((s) => s.san).join(' ') }])[0]))
   useEffect(() => {
     if (guideId) loadGuide(guideId).then(setGuide, () => {})
   }, [guideId])
@@ -622,6 +628,13 @@ export function TrainSession({
           <button className="flex w-full items-center gap-3 rounded-[16px] p-2 text-left font-semibold hover:bg-gray-800" onClick={() => onLesson(lesson.id)}>
             <GlyphTile icon="lessons" color="var(--color-brand)" size={36} />
             <span className="min-w-0 flex-1">{t('Lección de esta apertura: {title}', { title: lesson.title })}</span>
+            <Icon name="arrow" size={18} />
+          </button>
+        )}
+        {deeper && onGuide && (learn || done) && (
+          <button className="flex w-full items-center gap-3 rounded-[16px] p-2 text-left font-semibold hover:bg-gray-800" onClick={() => onGuide(deeper.id)} data-testid="line-guide">
+            <GlyphTile icon="openings" color="var(--color-openings)" size={36} />
+            <span className="min-w-0 flex-1">{t('Guía a fondo: {name}', { name: getLang() === 'en' ? deeper.nameEn : deeper.name })}</span>
             <Icon name="arrow" size={18} />
           </button>
         )}

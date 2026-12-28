@@ -15,8 +15,10 @@ import {
   type Guide,
   type GuideLine,
   type GuidePart,
+  type GuideProgress,
   type GuideStats,
 } from '../../lib/guide'
+import type { Mastery } from '../../lib/openingBook'
 import { localSan } from '../../lib/openings'
 import { newSessionId, nextCombo, type SessionResult } from '../../lib/session'
 import { openingXp } from '../../lib/xp'
@@ -32,11 +34,16 @@ import MiniBoard from '../board/MiniBoard'
 import SessionEnd from '../gamification/SessionEnd'
 import { award } from '../gamification/store'
 import { pillarSoft as soft } from '../lessons/look'
-import { AvoidRun, LineRun, PlanRun, RunFrame } from './GuideRun'
+import { EndFrame, PartList, Share } from './GuideParts'
+import { AvoidRun, LineRun, PlanRun } from './GuideRun'
 import { plyLabel } from './explorerData'
 import { LEVELS } from './guideLevels'
 import HonestCard from './HonestCard'
 import { learnGuideLine, markGuidePart, repLine, setGuideDepth, useGuideProgress } from './guideStore'
+import { parseRecall, recallPart, SURPRISE_PART, usePractice, useYourGames, type LineState } from './openingPractice'
+import { MasteryCard, YourGamesCard } from './PracticeCards'
+import RecallRun from './RecallRun'
+import SurpriseRun from './SurpriseRun'
 
 /*
  * Guía a fondo de una apertura (docs/plan-aperturas.md): eliges cómo de en serio vas y juegas tú las jugadas mientras
@@ -50,20 +57,20 @@ const PUNISH_MAX = 6
 
 const partTitle = (p: GuidePart) => (p.kind === 'line' ? p.line.name : p.kind === 'plan' ? p.plan.title : p.avoid.title)
 
-export default function OpeningGuide({
-  id,
-  part,
-  onPart,
-  onExit,
-  onPlay,
-}: {
-  id: string
-  /** Lo que se está estudiando (clave de `guideParts` o «castigo»); sin él, la portada de la guía. */
+interface Nav {
+  /** Lo que se está estudiando (clave de `guideParts`, «castigo», «sorpresa» o `recallPart`); sin él, la portada de la guía. */
   part?: string
+  /** Nivel del usuario: el del rival que se sale del guion. */
+  level: number
   onPart: (part?: string) => void
   onExit: () => void
   onPlay: (fen: string, color: Color, title: string) => void
-}) {
+  /** Abrir una de tus partidas por una jugada. */
+  onGame: (id: string, ply: number) => void
+}
+
+export default function OpeningGuide({ id, ...nav }: Nav & { id: string }) {
+  const { onExit } = nav
   const [data, setData] = useState<LoadedGuide | null>()
   const [failed, setFailed] = useState(false)
   const [attempt, setAttempt] = useState(0)
@@ -95,8 +102,21 @@ export default function OpeningGuide({
       </Notice>
     )
 
-  const { guide, stats } = data
+  return <Loaded {...data} progress={progress} {...nav} />
+}
+
+function Loaded({ guide, stats, progress, part, level, onPart, onExit, onPlay, onGame }: LoadedGuide & Nav & { progress: GuideProgress }) {
+  const practice = usePractice(guide)
+  const games = useYourGames(practice?.book)
   const depth = (progress.depth || 1) as Depth
+  if (!practice) return <p className="text-gray-400">{t('Cargando…')}</p>
+  const play = (fen: string) => onPlay(fen, guide.color, guide.name)
+  const lines = practice.lines.filter((l) => l.line.depth <= depth)
+  const openLine = (l: LineState) => onPart(l.state === 'new' ? `l:${l.line.id}` : recallPart(l.line, l.line.from))
+  if (part === SURPRISE_PART)
+    return <SurpriseRun practice={practice} stats={stats} seen={progress.done} level={level} onExit={() => onPart()} onPlay={play} onLearn={(line) => onPart(`l:${line.id}`)} />
+  const recall = part ? parseRecall(part, guide.lines) : null
+  if (recall) return <RecallRun key={part} practice={practice} {...recall} lines={lines} onExit={() => onPart()} onLine={openLine} onPlay={play} />
   if (part === PUNISH) return <PunishRun guide={guide} depth={depth} done={progress.done} onExit={() => onPart()} />
   const all = guideParts(guide, 3)
   const current = part ? all.find((p) => p.key === part) : undefined
@@ -111,11 +131,16 @@ export default function OpeningGuide({
         part={current}
         next={nextPart(parts, { ...progress.done, [current.key]: 1 })}
         onPart={onPart}
-        onPlay={(san) => onPlay(fenAfterSans(san), guide.color, guide.name)}
+        onPlay={(san) => play(fenAfterSans(san))}
       />
     )
   }
-  return <Home guide={guide} stats={stats} chosen={progress.depth} done={progress.done} onPart={onPart} onExit={onExit} />
+  return (
+    <Home guide={guide} stats={stats} chosen={progress.depth} done={progress.done} stateOf={practice.stateOf} onPart={onPart} onExit={onExit}>
+      {progress.depth > 0 && <MasteryCard lines={lines} onLine={openLine} onSurprise={() => onPart(SURPRISE_PART)} />}
+      <YourGamesCard games={games} practice={practice} onPractice={(line, from) => onPart(recallPart(line, from))} onGame={onGame} />
+    </Home>
+  )
 }
 
 // ── Portada ────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -127,15 +152,20 @@ function Home({
   stats,
   chosen,
   done,
+  stateOf,
   onPart,
   onExit,
+  children,
 }: {
   guide: Guide
   stats: GuideStats
   chosen: Depth | 0
   done: Record<string, number>
+  stateOf: (line: GuideLine) => Mastery
   onPart: (part: string) => void
   onExit: () => void
+  /** Qué dominas y tus partidas. */
+  children: ReactNode
 }) {
   const depth = (chosen || 1) as Depth
   const parts = guideParts(guide, depth)
@@ -224,10 +254,12 @@ function Home({
         <p className="mt-2 text-center text-sm text-gray-400 sm:hidden">{chosen ? LEVELS[depth].hint : t('Puedes subir de nivel cuando quieras: lo hecho se queda.')}</p>
       </section>
 
+      {children}
+
       {chosen > 0 && (
         <section className="space-y-4">
           <IconTabs items={tabs} active={tab} onPick={setTab} color={OPENINGS} label={t('Partes de la guía')} />
-          {tab === 'if' && <Replies guide={guide} stats={stats} depth={depth} done={done} onPart={onPart} />}
+          {tab === 'if' && <Replies guide={guide} stats={stats} depth={depth} stateOf={stateOf} onPart={onPart} />}
           {tab === 'punish' && (
             <div className="space-y-3">
               <div className="card flex flex-wrap items-center gap-4">
@@ -240,7 +272,7 @@ function Home({
                   <Icon name="swords" size={18} /> {t('Jugar una tanda')}
                 </button>
               </div>
-              <PartList items={mistakes.map((l) => ({ key: `l:${l.id}`, title: l.name, fen: fenAfterSans(prefix(l.san, l.mistake! + 1)), mark: plyLabel(l.mistake!, sansOf(l.san)[l.mistake!]) }))} guide={guide} done={done} onPart={onPart} />
+              <PartList items={mistakes.map((l) => ({ key: `l:${l.id}`, title: l.name, fen: fenAfterSans(prefix(l.san, l.mistake! + 1)), mark: plyLabel(l.mistake!, sansOf(l.san)[l.mistake!]), state: stateOf(l) }))} guide={guide} done={done} onPart={onPart} />
             </div>
           )}
           {tab === 'plan' && <PartList items={guide.plans.filter((p) => p.depth <= depth).map((p) => ({ key: `p:${p.id}`, title: p.title, fen: fenAfterSans(p.after) }))} guide={guide} done={done} onPart={onPart} />}
@@ -259,57 +291,8 @@ function Home({
   )
 }
 
-interface Item {
-  key: string
-  title: string
-  fen: string
-  /** Jugada que la distingue. */
-  mark?: string
-  bad?: boolean
-  extra?: ReactNode
-}
-
-function PartList({ items, guide, done, onPart }: { items: Item[]; guide: Guide; done: Record<string, number>; onPart: (key: string) => void }) {
-  return (
-    <ul className="grid gap-2 sm:grid-cols-2">
-      {items.map((it) => (
-        <li key={it.key}>
-          <button
-            className="flex h-full w-full items-center gap-3 rounded-[14px] bg-gray-800 p-2.5 text-left ring-1 ring-inset ring-gray-700 transition-transform active:scale-[0.99]"
-            onClick={() => onPart(it.key)}
-            data-testid={`part-${it.key}`}
-          >
-            <MiniBoard fen={it.fen} orientation={guide.color} size={72} />
-            <span className="min-w-0 flex-1">
-              {it.mark && <span className={`figure block text-lg leading-tight ${it.bad ? 'text-coral' : 'text-gray-100'}`}>{it.mark}</span>}
-              <span className="block text-[15px] font-semibold leading-snug">{it.title}</span>
-              {it.extra}
-            </span>
-            {done[it.key] ? <RichIcon name="check" size={24} label={t('Hecha')} /> : <Icon name="arrow" size={18} className="text-gray-400" />}
-          </button>
-        </li>
-      ))}
-    </ul>
-  )
-}
-
-/** Cuántos rivales la juegan, en una barra. */
-function Share({ stats, line }: { stats: GuideStats; line: GuideLine }) {
-  const s = replyShare(stats, line)
-  if (!s) return null
-  return (
-    <span className="mt-1 flex items-center gap-2 text-sm text-gray-400">
-      <span className="h-1.5 w-14 shrink-0 overflow-hidden rounded-full bg-gray-700" aria-hidden="true">
-        <span className="block h-full rounded-full bg-openings" style={{ width: `${s.pct}%` }} />
-      </span>
-      {s.pct < 1 ? t('Muy rara') : t('{n} de cada 100', { n: s.pct })}
-      {s.of < FEW_GAMES && s.pct >= 1 && <span>· {t('pocos datos')}</span>}
-    </span>
-  )
-}
-
 /** «¿Y si me juega esto?»: las respuestas del rival, por grupos y de la más a la menos vista. */
-function Replies({ guide, stats, depth, done, onPart }: { guide: Guide; stats: GuideStats; depth: Depth; done: Record<string, number>; onPart: (key: string) => void }) {
+function Replies({ guide, stats, depth, stateOf, onPart }: { guide: Guide; stats: GuideStats; depth: Depth; stateOf: (line: GuideLine) => Mastery; onPart: (key: string) => void }) {
   const groups = useMemo(
     () =>
       guide.groups
@@ -324,12 +307,13 @@ function Replies({ guide, stats, depth, done, onPart }: { guide: Guide; stats: G
             title: l.name,
             fen: fenAfterSans(l.from ? prefix(l.san, l.from + 1) : l.san),
             mark: l.from ? plyLabel(l.from, sansOf(l.san)[l.from]) : undefined,
-            extra: <Share stats={stats} line={l} />,
+            extra: <Share share={replyShare(stats, l)} />,
+            state: stateOf(l),
           }))
           return { ...g, lines, items }
         })
         .filter((g) => g.lines.length),
-    [guide, stats, depth],
+    [guide, stats, depth, stateOf],
   )
   const [open, setOpen] = useState<string | null>(groups[0]?.id ?? null)
   const more = guide.lines.filter((l) => l.depth > depth).length
@@ -343,7 +327,7 @@ function Replies({ guide, stats, depth, done, onPart }: { guide: Guide; stats: G
             <button className="flex min-h-14 w-full items-center gap-3 p-4 text-left" aria-expanded={on} onClick={() => setOpen(on ? null : g.id)} data-testid={`group-${g.id}`}>
               <span className="min-w-0 flex-1 font-display text-lg font-bold leading-tight">{g.name}</span>
               <span className="figure text-sm text-gray-400">
-                {g.lines.filter((l) => done[`l:${l.id}`]).length}/{g.lines.length}
+                {g.lines.filter((l) => stateOf(l) !== 'new').length}/{g.lines.length}
               </span>
               <span className={`text-gray-400 transition-transform ${on ? 'rotate-90' : ''}`}>
                 <Icon name="arrow" size={18} />
@@ -354,7 +338,6 @@ function Replies({ guide, stats, depth, done, onPart }: { guide: Guide; stats: G
                 <PartList
                   items={g.items}
                   guide={guide}
-                  done={done}
                   onPart={onPart}
                 />
               </div>
@@ -388,10 +371,13 @@ function PartRun({
   const [phase, setPhase] = useState<'learn' | 'ready' | 'recall' | 'done'>('learn')
   const [score, setScore] = useState<{ ok: number; total: number } | null>(null)
   const exit = () => onPart()
-  const finish = () => {
+  const finish = (saved?: Promise<void>) => {
     setPhase('done')
     juice('level')
-    void markGuidePart(guide.id, part.key)
+    // Una línea solo cuenta como hecha cuando ya está en el repertorio.
+    void Promise.resolve(saved)
+      .then(() => markGuidePart(guide.id, part.key))
+      .catch((e) => console.error('[jaque] Guía:', e))
   }
 
   if (part.kind === 'line' && phase !== 'done') {
@@ -431,10 +417,10 @@ function PartRun({
           if (phase === 'learn') return setPhase('ready')
           const total = sansOf(line.san).filter((_, i) => i >= line.from && (i % 2 === 0) === (guide.color === 'white')).length
           setScore({ ok: total - errors.size, total })
-          void learnGuideLine(guide, line, errors).catch((e) => console.error('[jaque] Guía:', e))
+          const saved = learnGuideLine(guide, line, errors)
           // Repetir la misma línea el mismo día no vuelve a dar XP.
           void award('opening', openingXp(total - errors.size), repLine(guide, line).id, { oncePerDay: true })
-          finish()
+          finish(saved)
         }}
       />
     )
@@ -486,16 +472,6 @@ function PartRun({
         </button>
       </div>
     </EndFrame>
-  )
-}
-
-/** Posición final con lo que toca después. */
-function EndFrame({ title, san, guide, onExit, children }: { title: string; san: string; guide: Guide; onExit: () => void; children: ReactNode }) {
-  const fen = useMemo(() => fenAfterSans(san), [san])
-  return (
-    <RunFrame title={title} progress={1} onExit={onExit} board={<MiniBoard fen={fen} orientation={guide.color} size={240} className="mx-auto" />}>
-      {children}
-    </RunFrame>
   )
 }
 

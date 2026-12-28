@@ -2,11 +2,12 @@ import { friendlyError } from '../../lib/format'
 import { Chess } from '../../lib/chessjs'
 import { useSyncExternalStore } from 'react'
 import { analyzeWithEvals } from '../../lib/analyzeGame'
-import { sanLineToUci } from '../../lib/chess'
+import { sanLineToUci, uciLineToSan } from '../../lib/chess'
 import { db, getSetting, gradeCard } from '../../lib/db'
 import { refreshGameStats } from '../../lib/gameStatsCache'
 import { fetchJson } from '../../lib/fetchJson'
-import { findDeviation } from '../../lib/deviations'
+import { findDeviation, isOpeningChoice } from '../../lib/deviations'
+import { startOfRep } from '../../content/openingIndex'
 import { recordReplies } from '../openings/replyStore'
 import { mistakePuzzles } from '../../lib/insights'
 import { openingCardId } from '../../lib/openings'
@@ -464,7 +465,11 @@ export async function saveReview(gameId: string, review: GameReview, evals: Posi
   try {
     const lines = await db.repertoire.toArray()
     const dev = findDeviation(sanLineToUci(new Chess().fen(), g.moves.slice(0, 30)), g.userColor, lines)
-    if (dev) await gradeCard('opening', openingCardId(dev.lineId, dev.ply), dev.lineId, Rating.Again)
+    // Jugar otra apertura no es olvidar esta: solo cuenta lo que pasa dentro de ella.
+    const line = dev && lines.find((l) => l.id === dev.lineId)
+    const start = startOfRep(line?.repId ?? '')
+    const chose = !!dev && !!line && !!start && isOpeningChoice(uciLineToSan(new Chess().fen(), line.uci), dev.ply, start)
+    if (dev && !chose) await gradeCard('opening', openingCardId(dev.lineId, dev.ply), dev.lineId, Rating.Again)
   } catch {
     /* partida con jugadas raras: se ignora */
   }

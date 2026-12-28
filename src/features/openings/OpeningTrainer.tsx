@@ -76,7 +76,7 @@ function CoachTip({ text, mood = 'explica', testId }: { text: string; mood?: Coa
 type LineWithDue = RepertoireLine & { due: number; total: number; learned: boolean; /** Diversión F6: peor salud de sus jugadas (0–1). */ health: number }
 
 /** Entrenador de aperturas tipo MoveTrainer: aprender una línea y repasarla con FSRS. */
-export default function OpeningTrainer({ onChooseRepertoire, onLesson, onDefend, onGuide, onFind }: { /** Encontrar tu apertura: preguntas o por lo que quieres. */ onFind?: (find: 'preguntas' | Goal) => void; onChooseRepertoire?: () => void; /** Abrir la guía de una apertura. */ onGuide?: (id: string) => void; onLesson?: (id: string) => void; /** Diversión F6: «defiende tu repertorio». */ onDefend?: () => void } = {}) {
+export default function OpeningTrainer({ onChooseRepertoire, onLesson, onDefend, onGuide, onRep, onFind }: { /** Abrir la ficha de un repertorio. */ onRep?: (id: string) => void; /** Encontrar tu apertura: preguntas o por lo que quieres. */ onFind?: (find: 'preguntas' | Goal) => void; onChooseRepertoire?: () => void; /** Abrir la guía de una apertura. */ onGuide?: (id: string) => void; onLesson?: (id: string) => void; /** Diversión F6: «defiende tu repertorio». */ onDefend?: () => void } = {}) {
   const [lines, setLines] = useState<LineWithDue[]>([])
   const [session, setSession] = useState<{ line: RepertoireLine; learn: boolean } | null>(null)
   /** Libro de aperturas, para el ECO de cada línea de repertorio (las guardadas antes llevan el de la opción). */
@@ -262,6 +262,20 @@ export default function OpeningTrainer({ onChooseRepertoire, onLesson, onDefend,
                       <Icon name="arrow" size={18} />
                     </span>
                   </summary>
+                  {(() => {
+                    // Su ficha: qué dominas, el rival que se sale del guion y tus partidas.
+                    const guide = guideOfRep(group[0].repId)
+                    const open = guide ? onGuide && (() => onGuide(guide.id)) : group[0].repId && onRep && REPERTOIRES.some((r) => r.id === group[0].repId) ? () => onRep(group[0].repId!) : undefined
+                    return (
+                      open && (
+                        <div className="border-t border-gray-700 px-4 py-3">
+                          <button className="btn min-h-11 w-full" onClick={open} data-testid="open-sheet">
+                            <Icon name="target" size={18} /> {t('Practicar esta apertura')}
+                          </button>
+                        </div>
+                      )
+                    )
+                  })()}
                   <ul className="divide-y divide-gray-700 border-t border-gray-700">
                     {group.map((l) => (
                       <li key={l.id} className="flex gap-3 px-4 py-3">

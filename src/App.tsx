@@ -49,6 +49,7 @@ const MistakeTrainer = lazy(() => import('./features/review/MistakeTrainer'))
 const SafeMoveGame = lazy(() => import('./features/review/SafeMoveGame'))
 const ConvertPage = lazy(() => import('./features/review/ConvertPage'))
 const OpeningGuide = lazy(() => import('./features/openings/OpeningGuide'))
+const RepSheet = lazy(() => import('./features/openings/RepSheet'))
 const FindOpening = lazy(() => import('./features/openings/FindOpening'))
 const LinePractice = lazy(() => import('./features/openings/LinePractice'))
 const PlayVsEngine = lazy(() => import('./features/review/PlayVsEngine'))
@@ -579,6 +580,7 @@ export default function App() {
               onRetry={(gameId) => go({ name: 'mistakes', gameId })}
               onPlay={(fen, color, ply, title) => go({ name: 'play', fen, color, title, back: { ...view, ply } })}
               onLine={(line, ply) => go({ name: 'openings', line, back: { ...view, ply } })}
+              onSlip={(repId, part, ply) => go({ name: 'openings', ...(repId.startsWith('g:') ? { guide: repId.slice(2) } : { rep: repId }), part, back: { ...view, ply } })}
               onPractice={practice}
               onScout={(rival, site) => go({ name: 'review', tab: 'scout', rival, site })}
             />
@@ -659,22 +661,37 @@ export default function App() {
             key={view.guide}
             id={view.guide}
             part={view.part}
-            onPart={(part) => go({ name: 'openings', guide: view.guide, part })}
+            level={level}
+            onPart={(part) => go(!part && view.back ? view.back : { name: 'openings', guide: view.guide, part })}
             onExit={() => go({ name: 'openings' })}
             onPlay={(fen, color, title) => go({ name: 'play', fen, color, title, back: view })}
+            onGame={openGame}
           />
         )}
-        {view.name === 'openings' && !view.line && !view.guide && view.find && (
+        {view.name === 'openings' && !view.line && !view.guide && view.rep && (
+          <RepSheet
+            key={view.rep}
+            id={view.rep}
+            part={view.part}
+            level={level}
+            onPart={(part) => go(!part && view.back ? view.back : { name: 'openings', rep: view.rep, part })}
+            onLine={(line) => go({ name: 'openings', line, back: { name: 'openings', rep: view.rep } })}
+            onExit={() => go({ name: 'openings' })}
+            onPlay={(fen, color, title) => go({ name: 'play', fen, color, title, back: view })}
+            onGame={openGame}
+          />
+        )}
+        {view.name === 'openings' && !view.line && !view.guide && !view.rep && view.find && (
           <FindOpening
             key={view.find}
             find={view.find}
             level={level}
             onGuide={(guide) => go({ name: 'openings', guide })}
-            onLine={(line) => go({ name: 'openings', line })}
+            onLine={(line, rep) => go({ name: 'openings', line, back: { name: 'openings', rep } })}
             onExit={() => go({ name: 'openings' })}
           />
         )}
-        {view.name === 'openings' && !view.line && !view.guide && !view.find && <OpeningTrainer onFind={(find) => go({ name: 'openings', find })} onGuide={(guide) => go({ name: 'openings', guide })} onChooseRepertoire={() => go({ name: 'repertoire' })} onLesson={openLesson} onDefend={() => go({ name: 'defend' })} />}
+        {view.name === 'openings' && !view.line && !view.guide && !view.rep && !view.find && <OpeningTrainer onRep={(rep) => go({ name: 'openings', rep })} onFind={(find) => go({ name: 'openings', find })} onGuide={(guide) => go({ name: 'openings', guide })} onChooseRepertoire={() => go({ name: 'repertoire' })} onLesson={openLesson} onDefend={() => go({ name: 'defend' })} />}
         {view.name === 'record' && <RecordGame v960={!!view.v960} onSaved={(id) => go({ name: 'review', gameId: id }, true)} />}
         {view.name === 'analysis' && <AnalysisPage onSaved={openGame} onPlay={(fen, color) => go({ name: 'play', fen, color, back: { name: 'analysis' } })} />}
         {view.name === 'account' && <AccountPage onGuide={() => go({ name: 'guide' })} onPrivacy={() => go({ name: 'privacy' })} />}

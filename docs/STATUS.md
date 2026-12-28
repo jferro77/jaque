@@ -2884,3 +2884,19 @@ Pendiente: revisar a mano 10 partidas del usuario. Instalado en el móvil (ver a
   son pequeñas.
 - La primera carga casi no cambia; la pantalla nueva pesa 17 KB sin comprimir y se descarga al abrirla.
 - Tutorial: paso nuevo «Encuentra tu apertura»; retocados «Añadir una línea» y «Elegir repertorio». No instalado en el móvil (toca en la fase 9).
+
+### Aperturas a fondo, fase 4: practicar y mantener (2026-12-28)
+- **«Lo que ya dominas»** en cada apertura: dominadas, flojas y sin ver, con un botón para la que toca. Sin árbol ni mapa.
+- **«El rival se sale del guion»**: tandas de 3. Juegas tu apertura y el rival contesta lo que contesta la gente: algo que ya sabes, un error
+  común o una jugada rara. Si no está en tus líneas, sigues 4 jugadas y el ordenador dice si la tuya vale y por qué. Hace falta haber
+  aprendido una línea.
+- **«En tus partidas»**: dónde te saliste, junto si se repite, con «Practicar» desde esa jugada y «Ver la partida». También sale un aviso dentro de
+  la partida.
+- **Ficha para los 30 repertorios** (`/?v=openings&rep=<id>`, `RepSheet.tsx`): se abre con «Practicar esta apertura» en «Mi repertorio».
+- **Cambio en los repasos**: al analizar una partida, elegir otra apertura ya no cuenta como haber olvidado la tuya. Salirse dentro de ella, sí.
+- Una línea de guía solo se marca como hecha cuando ya está guardada en el repertorio (antes, cerrar en ese instante la dejaba hecha sin repasos).
+- Progreso y sincronización como estaban: mismas tarjetas y mismo ajuste `guide:<id>`. Supabase no cambia.
+- Primera carga: 995 → 1.003 KB (318 → 321 KB comprimida). Recorrer 3.000 partidas cuesta unos 0,2 s de cálculo en PC, a trozos.
+- Tutorial: paso nuevo «Practica como en una partida»; retocados «Practica tu apertura» y «Mi repertorio».
+- Límites: en inglés, la ficha de un repertorio enseña solo el nombre y las jugadas (sus textos siguen en español). Fuera del guion hace falta
+  que el motor funcione. No probado en un móvil de verdad ni instalado en él (toca en la fase 9).

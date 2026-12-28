@@ -152,3 +152,15 @@ it('rehacer un análisis no vuelve a castigar las desviaciones de tu repertorio'
   await saveReview('g', review('g', 9), EVALS)
   expect(await db.cards.where('kind').equals('opening').toArray()).toEqual(cards)
 })
+
+it('jugar otra apertura no cuenta como olvidar la tuya; salirte dentro de ella, sí', async () => {
+  // El danés es 1.e4 e5 2.d4 exd4 3.c3: 2.Dh5 es otra apertura; 4.Cf3, salirse.
+  const uci = ['e2e4', 'e7e5', 'd2d4', 'e5d4', 'c2c3', 'd4c3', 'f1c4']
+  await db.repertoire.put({ id: 'w:d', name: 'Danés', eco: '', color: 'white', uci, repId: 'g:danes', addedAt: 1 })
+  await db.games.put({ ...game('otra'), userColor: 'white' })
+  await saveReview('otra', review('otra'), EVALS)
+  expect(await db.cards.where('kind').equals('opening').count()).toBe(0)
+  await db.games.put({ ...game('dentro'), userColor: 'white', moves: ['e4', 'e5', 'd4', 'exd4', 'c3', 'dxc3', 'Nf3', 'd6'] })
+  await saveReview('dentro', review('dentro'), EVALS)
+  expect((await db.cards.where('kind').equals('opening').toArray()).map((c) => c.id)).toEqual(['opening:w:d#6'])
+})

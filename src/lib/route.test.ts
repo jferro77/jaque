@@ -29,6 +29,8 @@ describe('rutas', () => {
     expect(roundTrip({ name: 'openings', find: 'nada' as never })).toEqual({ name: 'openings' })
     expect(roundTrip({ name: 'openings', guide: 'danes' })).toEqual({ name: 'openings', guide: 'danes' })
     expect(roundTrip({ name: 'openings', guide: 'danes', part: 'l:bb4-toma' })).toEqual({ name: 'openings', guide: 'danes', part: 'l:bb4-toma' })
+    expect(roundTrip({ name: 'openings', rep: 'n1-w-italiana' })).toEqual({ name: 'openings', rep: 'n1-w-italiana' })
+    expect(roundTrip({ name: 'openings', rep: 'n1-w-italiana', part: 'm:0@6' })).toEqual({ name: 'openings', rep: 'n1-w-italiana', part: 'm:0@6' })
     expect(roundTrip({ name: 'progress' })).toEqual({ name: 'progress' })
     expect(roundTrip({ name: 'achievements' })).toEqual({ name: 'achievements' })
     expect(viewToSearch({ name: 'privacy' })).toBe('v=privacy')

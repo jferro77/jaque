@@ -38,7 +38,7 @@ const riskName = (risk: Risk) => (risk === 1 ? '' : risk === 2 ? t('Riesgo medio
 /** Abrir una apertura: su guía, o su repertorio con la línea principal delante. */
 interface Open {
   onGuide: (id: string) => void
-  onLine: (id: string) => void
+  onLine: (id: string, rep: string) => void
 }
 
 export default function FindOpening({ find, level, onExit, ...open }: Open & { find: 'preguntas' | Goal; level: number; onExit: () => void }) {
@@ -62,7 +62,7 @@ function useStart({ onGuide, onLine }: Open) {
     setBusy(true)
     setFailed(false)
     try {
-      onLine(await startRep(e.reps![rep]))
+      onLine(await startRep(e.reps![rep]), e.reps![rep])
     } catch (err) {
       console.error('[jaque] Empezar apertura:', err)
       setBusy(false)

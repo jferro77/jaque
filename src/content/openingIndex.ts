@@ -47,3 +47,6 @@ export const OPENINGS: OpeningEntry[] = [
   { id: 'indiarey', name: 'India de Rey', nameEn: 'King’s Indian Defense', slot: 'vsD4', start: 'd4 Nf6 c4 g6 Nc3 Bg7', reps: ['n5-d4-indiarey'] },
   { id: 'grunfeld', name: 'Grünfeld', nameEn: 'Grünfeld Defense', slot: 'vsD4', start: 'd4 Nf6 c4 g6 Nc3 d5', reps: ['n5-d4-grunfeld'] },
 ]
+
+/** Jugadas que definen la apertura de una guía o un repertorio, por el `repId` de sus líneas. */
+export const startOfRep = (repId: string): string | undefined => OPENINGS.find((o) => (o.guide ? `g:${o.guide}` === repId : o.reps?.includes(repId)))?.start

@@ -32,3 +32,22 @@ export async function typeMove(page: Page, move: string) {
   await input.fill(move)
   await input.press('Enter')
 }
+
+export type Seed = { id: string; moves: string; userColor?: 'white' | 'black'; source?: string; opening?: string }
+
+/** Mete partidas sin analizar en la base de datos de la app (ya abierta). */
+export async function seedGames(page: Page, games: Seed[]) {
+  await page.evaluate(async (games) => {
+    const db = await new Promise<IDBDatabase>((ok, ko) => {
+      const r = indexedDB.open('jaque')
+      r.onsuccess = () => ok(r.result)
+      r.onerror = () => ko(r.error)
+    })
+    const tx = db.transaction('games', 'readwrite')
+    games.forEach((g, i) =>
+      tx.objectStore('games').put({ source: 'chesscom', speed: 'rapid', white: 'Ana', black: 'Luis', whiteRating: 1500, blackRating: 1500, userColor: 'white', result: '1-0', playedAt: 1.7e12 - i, ...g, moves: g.moves.split(' ') }),
+    )
+    await new Promise((ok) => (tx.oncomplete = ok))
+    db.close()
+  }, games)
+}

@@ -778,7 +778,7 @@ export const THREATS: Idea['kind'][] = ['threatMate', 'fork', 'discover', 'attac
 const PLANS: Idea['kind'][] = ['castle', 'passed', 'trade', 'develop', 'file', 'break', 'luft', 'center', 'king', 'seventh', 'pin',
   'escape', 'blockade', 'outpost', 'swap', 'damage', 'capture', 'double', 'behind', 'ready', 'deny', 'opposition', 'shelter', 'open', 'press', 'connect', 'active', 'guard', 'space', 'check', 'offer']
 
-const lastTakeOf = (prev?: PrevMove) => (prev?.san.includes('x') ? (prev.uci.slice(2, 4) as Square) : undefined)
+const lastTakeOf = (prev?: Pick<PrevMove, 'san' | 'uci'>) => (prev?.san.includes('x') ? (prev.uci.slice(2, 4) as Square) : undefined)
 
 /** Ideas que ya lo dicen todo: no hace falta añadir otra. */
 const SETTLED: Idea['kind'][] = ['mate', 'win', 'promote', 'threatMate', 'fork', 'checks']
@@ -813,7 +813,7 @@ function betterMove(m: MoveReview, mine: boolean, prev?: PrevMove): { text: stri
 }
 
 /** Para qué sirve la jugada hecha, como frase: «Desarrolla el caballo.»; vacío si no hay una idea concreta. */
-function ownIdea(m: MoveReview, prev?: PrevMove): string {
+export function ownIdea(m: Pick<MoveReview, 'fenBefore' | 'uci' | 'replyPv'>, prev?: Pick<PrevMove, 'san' | 'uci'>): string {
   let idea = moveIdea(m.fenBefore, [m.uci, ...m.replyPv], lastTakeOf(prev))
   // Lo que se gana muchas jugadas después no es mérito de esta: se dice lo que hace ella.
   if (idea && idea.plies > 3 && idea.kind !== 'mate' && idea.kind !== 'checks') idea = moveIdea(m.fenBefore, [m.uci, ...m.replyPv.slice(0, 1)], lastTakeOf(prev))

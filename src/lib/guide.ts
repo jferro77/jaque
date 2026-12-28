@@ -83,6 +83,8 @@ export interface Guide {
   notes: Record<string, GuideNote>
   plans: GuidePlan[]
   avoid: GuideAvoid[]
+  /** Solo en un repertorio del curso puesto con forma de guía (`repAsGuide`): su id. */
+  repId?: string
 }
 
 /** Qué responden las personas: por jugadas hechas, partidas en las que contestó y [jugada sin jaques, partidas, victorias blancas]. */

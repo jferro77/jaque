@@ -16,7 +16,8 @@ export type View =
   /** `line`: practicar esa línea (`lineId`) sin pasar por el repertorio; `back`, de dónde se viene. */
   /** `guide`: la guía de una apertura; `part`, lo que se está estudiando de ella (`lib/guide.ts`). */
   /** `find`: encontrar tu apertura, con preguntas o por lo que quieres hacer (`lib/openingPick.ts`). */
-  | { name: 'openings'; line?: string; guide?: string; part?: string; find?: 'preguntas' | Goal; back?: View }
+  /** `rep`: la ficha de un repertorio del curso; también con `part`. */
+  | { name: 'openings'; line?: string; guide?: string; rep?: string; part?: string; find?: 'preguntas' | Goal; back?: View }
   | { name: 'lessons'; lessonId?: string; tab?: 'practices' | 'masters'; practice?: string; master?: string; boss?: string; list?: boolean }
   /** `lessonId`: solo los ejercicios de esa lección (una lección «agrietada» del mapa). */
   | { name: 'lessonReview'; lessonId?: string }
@@ -82,7 +83,8 @@ export function viewToSearch(v: View): string {
     case 'openings':
       if (v.line) p.set('linea', v.line)
       if (v.guide) p.set('guia', v.guide)
-      if (v.guide && v.part) p.set('parte', v.part)
+      if (v.rep) p.set('rep', v.rep)
+      if ((v.guide || v.rep) && v.part) p.set('parte', v.part)
       if (v.find) p.set('buscar', v.find)
       break
     case 'lessonReview':
@@ -148,7 +150,7 @@ export function viewFromSearch(search: string): View {
       }
     case 'openings': {
       const find = opt('buscar')
-      return { name, ...(find && (find === 'preguntas' || isGoal(find)) && { find }), ...(opt('linea') && { line: opt('linea') }), ...(opt('guia') && { guide: opt('guia'), ...(opt('parte') && { part: opt('parte') }) }) }
+      return { name, ...(find && (find === 'preguntas' || isGoal(find)) && { find }), ...(opt('linea') && { line: opt('linea') }), ...((opt('guia') || opt('rep')) && { ...(opt('guia') ? { guide: opt('guia') } : { rep: opt('rep') }), ...(opt('parte') && { part: opt('parte') }) }) }
     }
     case 'lessonReview':
       return { name, ...(opt('id') && { lessonId: opt('id') }) }

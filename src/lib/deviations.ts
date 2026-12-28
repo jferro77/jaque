@@ -145,3 +145,9 @@ export const REP_LIMITS: Record<number, { lines: number; ply: number }> = {
 }
 
 export const repLimit = (level: number) => REP_LIMITS[level] ?? REP_LIMITS[1]
+
+/** ¿Jugar otra cosa en esta media jugada era elegir otra apertura? (`line`, la que se enseña, y `start`, en SAN). */
+export function isOpeningChoice(line: string[], ply: number, start: string): boolean {
+  const s = start.split(' ')
+  return ply < s.length && s.slice(0, ply + 1).every((m, i) => m === line[i])
+}

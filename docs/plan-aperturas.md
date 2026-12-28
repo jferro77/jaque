@@ -61,7 +61,7 @@ pequeña: decirlo así. No prometer que un gambito «gana solo».
    danés entero. El buscador lleva a la guía cuando existe. Es el molde de las demás: cuidar que el formato sirva para blancas y negras.
 2. ✅ **Alien y Smith-Morra, con su ficha sincera** (9, parte de 10). Alien: también qué hacer si no juegan 5…h6 (la mitad de las veces).
 3. ✅ **Encontrar tu apertura** (7, 8).
-4. **Practicar y mantener** (11, 12, 13).
+4. ✅ **Practicar y mantener** (11, 12, 13).
 5. **Los demás gambitos, cómo defenderse de ellos y partidas modelo** (10, 14). Si no cabe con calidad, partir en 5a y 5b.
 6. **Los 30 repertorios con la misma profundidad.** Partir en tandas (6a, 6b…) antes que bajar la calidad; empezar por lo más jugado a nivel
    1000–1800: contra la Siciliana con blancas, y 1.e4 e5 con negras frente a 2.Ac4 y 2.Cc3.
@@ -162,3 +162,20 @@ el danés salieron así varias frases falsas (una pieza clavada que «ataca», q
 - `startRep` (`repertoireStore.ts`) mete un repertorio entero sin quitar nada; `OPENINGS` da el nombre corto en los dos idiomas.
 - «Lo que ya dominas» va en la ficha de cada apertura. Los repertorios aún no tienen ficha propia: hoy se abre su línea principal.
 - Al acabar la línea principal de un repertorio recomendado, el resto de sus líneas esperan en «Mi repertorio», «por aprender».
+
+## Lo que deja la fase 4 (practicar y mantener)
+- **Lógica**: `src/lib/openingBook.ts`. `openingBook(guide, start, extra)` junta todas las líneas por posición; con él se sabe qué dominas
+  (`lineMastery`), qué puede jugar el rival fuera del guion (`surprises`, `pickSurprise`) y dónde te saliste en una partida (`followBook`,
+  `groupSlips`). Un repertorio del curso se trata como una guía con `repAsGuide`.
+- **Dominada**: todas las jugadas de la línea recordadas al menos dos veces, estabilidad FSRS de 7 días o más y sin estar olvidándose. En la
+  práctica, hay que acertarla otro día. **Floja**: aprendida, pero aún no. **Sin ver**: le faltan tarjetas.
+- **El rival que se sale del guion**: sale de las frecuencias (`guide-stats/` o `public/data/explorer/`); si la respuesta no está en las líneas,
+  el motor juzga tus 4 jugadas siguientes en el momento (`src/lib/offScript.ts`) y el porqué sale de `moveWhy`. No hay datos que generar.
+- Las sorpresas ya vistas se guardan en el ajuste `guide:<id>` con la clave `s:…`: se sincroniza como lo demás y Supabase no cambia.
+
+**Para la fase 5 (los demás gambitos, defenderse y partidas modelo)**
+- Una guía nueva tiene todo esto sin hacer nada más: basta su JSON, su `guide-stats/` y su entrada en `OPENINGS`. Esa entrada (`start`) hace
+  falta: con ella se sabe si en una partida te saliste de la apertura o elegiste otra.
+- Con negras funciona igual (tests con la Caro-Kann), pero aún no hay ninguna guía con negras: mirar sus pantallas.
+- Cambiar los `id` de las líneas de una guía rompe los enlaces `parte=m:<línea>`; cambiar sus jugadas hace que la línea vuelva a «sin ver».
+- Los repertorios siguen escritos en español. Su ficha en inglés enseña el nombre de la apertura y las jugadas, sin la idea; se resuelve en la fase 6.

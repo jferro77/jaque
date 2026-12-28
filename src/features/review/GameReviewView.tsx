@@ -42,6 +42,7 @@ import { moveLabel, variationArrows } from './variationLook'
 import { branchPoint, branchesAt, continuation, pathTo } from '../../lib/variationTree'
 
 const ClassGuide = lazy(() => import('./ClassGuide'))
+const GameSlipBar = lazy(() => import('../openings/GameSlipBar'))
 
 export interface ReviewNav {
   onBack: () => void
@@ -49,6 +50,8 @@ export interface ReviewNav {
   onPlay: (fen: string, color: 'white' | 'black', ply: number, title?: string) => void
   /** Practicar una línea de apertura (`lineId`). */
   onLine: (line: string, ply: number) => void
+  /** Practicar la jugada en la que te saliste de tu apertura (`repId` y parte de su ficha). */
+  onSlip: (repId: string, part: string, ply: number) => void
   onPractice: (theme: string) => void
   onScout: (rival: string, site: 'lichess' | 'chesscom') => void
 }
@@ -399,6 +402,11 @@ export default function GameReviewView({ gameId, initialPly, level, ...nav }: { 
         {game.source === 'pgn' && <RemovePasted id={game.id} onDone={nav.onBack} />}
       </div>
       {!game.startFen && <GameOpeningBar game={game} level={level} onPlay={(f, title) => nav.onPlay(f, game.userColor, ply, title)} onLine={(id) => nav.onLine(id, ply)} />}
+      {!game.startFen && (
+        <Suspense fallback={null}>
+          <GameSlipBar game={game} onSee={go} onPractice={(repId, part) => nav.onSlip(repId, part, ply)} />
+        </Suspense>
+      )}
 
       {/* En PC y tableta: tablero a la izquierda (a la altura de la ventana) y la ficha de la jugada al lado. */}
       <div className="grid gap-4 md:grid-cols-[auto_minmax(0,1fr)] md:items-start">

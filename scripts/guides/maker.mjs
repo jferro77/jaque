@@ -15,7 +15,7 @@ export function maker(abbr) {
   const X = (s) => abbr.reduce((a, [k, v]) => a.replace(new RegExp(`^${k}\\b`), v), s)
   const plies = (s) => X(s).split(' ').length
   const [lines, notes, plans, avoid, games] = [[], {}, [], [], []]
-  return {
+  const api = {
     /** Nota de una posición. `x`: flecha («c4f7») o { arrow, cost }. */
     n(k, es, e, x = {}) {
       k = X(k)
@@ -29,6 +29,16 @@ export function maker(abbr) {
         ...(mistake && { mistake: plies(mistake) - 1 }),
         ...(also && { also: Object.fromEntries(Object.entries(also).map(([k, v]) => [X(k), v])) }),
       })
+    },
+    /**
+     * Línea y sus notas a la vez: `moves` = jugadas desde `base`, cada una «Nf3» (sin nota, o ya contada en otra línea) o
+     * [jugada, es, en, flecha o { arrow, cost }]. `from` y `mistake`: cuál de ellas (desde 0) le da nombre y cuál es el error.
+     */
+    S(id, depth, group, es, e, base, moves, { from = 0, mistake, also } = {}) {
+      const sans = moves.map((m) => (typeof m === 'string' ? m : m[0]))
+      const at = (i) => [base, ...sans.slice(0, i + 1)].filter(Boolean).join(' ')
+      moves.forEach((m, i) => typeof m !== 'string' && api.n(at(i), ...m.slice(1)))
+      api.L(id, depth, group, es, e, at(sans.length - 1), base && at(from), mistake !== undefined && at(mistake), also)
     },
     /** Plan: `steps` = [jugada, es, en]. */
     P(id, depth, es, e, after, steps, endEs, endEn) {
@@ -52,4 +62,5 @@ export function maker(abbr) {
       console.log(`${g.id}: ${lines.length} líneas (${[1, 2, 3].map((d) => lines.filter((l) => l.depth === d).length)}), ${lines.filter((l) => l.mistake).length} castigos, ${Object.keys(notes).length} notas`)
     },
   }
+  return api
 }

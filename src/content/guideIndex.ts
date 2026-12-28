@@ -1,10 +1,12 @@
 import type { Guide } from '../lib/guide.ts'
 
 /** Lo mínimo de cada guía, siempre cargado: para el buscador y la tarjeta de Aperturas. El resto se carga al abrirla. */
-export interface GuideEntry extends Pick<Guide, 'id' | 'name' | 'eco' | 'color' | 'start' | 'against'> {
+export interface GuideEntry extends Pick<Guide, 'id' | 'name' | 'eco' | 'color' | 'start' | 'against' | 'met'> {
   nameEn: string
   /** Da material a cambio de ataque: van aparte en Aperturas, y cada una tiene su defensa (`against`). */
   gambit?: true
+  /** Guías que siguen donde esta acaba, o que te tocan con la misma primera jugada. */
+  see?: string[]
   /** Otras formas de buscarla, sin tildes y en minúsculas. */
   alias: string[]
 }
@@ -19,6 +21,9 @@ export const GUIDES: GuideEntry[] = [
   { id: 'rey', gambit: true, name: 'Gambito de Rey', nameEn: 'King’s Gambit', eco: 'C30', color: 'white', start: 'e4 e5 f4', alias: ['gambito del rey', 'kings gambit', 'king\'s gambit', 'falkbeer', 'kieseritzky', 'c31', 'c33', 'c34', 'c36', 'c37', 'c39'] },
   { id: 'viena', gambit: true, name: 'Gambito Viena', nameEn: 'Vienna Gambit', eco: 'C29', color: 'white', start: 'e4 e5 Nc3 Nf6 f4', alias: ['apertura viena', 'vienesa', 'vienna game', 'c25', 'c26', 'c27', 'c28'] },
   { id: 'alapin', name: 'Siciliana Alapin', nameEn: 'Sicilian Alapin', eco: 'B22', color: 'white', start: 'e4 c5 c3', alias: ['anti-siciliana', 'antisiciliana', 'anti-sicilian', 'c3'] },
+  // No se eligen: te las juegan cuando contestas 1.e4 con 1…e5.
+  { id: 'contra-alfil', met: true, see: ['contra-vienesa'], name: 'Contra la apertura del Alfil', nameEn: 'Against the Bishop’s Opening', eco: 'C24', color: 'black', start: 'e4 e5 Bc4', alias: ['ac4', 'bc4', 'bishops opening', 'bishop\'s opening', 'c23'] },
+  { id: 'contra-vienesa', met: true, see: ['contra-viena', 'contra-alfil'], name: 'Contra la Vienesa', nameEn: 'Against the Vienna Game', eco: 'C26', color: 'black', start: 'e4 e5 Nc3', alias: ['cc3', 'nc3', 'apertura viena', 'cuatro caballos', 'four knights', 'c25', 'c27', 'c47', 'c48', 'c49'] },
   // Defensas: el mismo gambito desde el otro lado.
   { id: 'contra-danes', against: 'danes', name: 'Contra el gambito danés', nameEn: 'Against the Danish Gambit', eco: 'C21', color: 'black', start: 'e4 e5 d4 exd4 c3', alias: ['danesa', 'danish', 'defensa', 'defence', 'gambito nordico', 'nordic'] },
   { id: 'contra-morra', against: 'morra', name: 'Contra el Smith-Morra', nameEn: 'Against the Smith-Morra', eco: 'B21', color: 'black', start: 'e4 c5 d4 cxd4 c3', alias: ['gambito', 'gambit', 'defensa', 'defence', 'siciliana', 'sicilian'] },
@@ -27,7 +32,7 @@ export const GUIDES: GuideEntry[] = [
   { id: 'contra-evans', against: 'evans', name: 'Contra el gambito Evans', nameEn: 'Against the Evans Gambit', eco: 'C52', color: 'black', start: 'e4 e5 Nf3 Nc6 Bc4 Bc5 b4', alias: ['defensa', 'defence', 'italiana', 'italian', 'giuoco piano', 'c51'] },
   { id: 'contra-escoces', against: 'escoces', name: 'Contra el gambito escocés', nameEn: 'Against the Scotch Gambit', eco: 'C44', color: 'black', start: 'e4 e5 Nf3 Nc6 d4 exd4 Bc4', alias: ['defensa', 'defence', 'escocesa', 'scotch', 'dos caballos', 'two knights', 'c56'] },
   { id: 'contra-rey', against: 'rey', name: 'Contra el gambito de Rey', nameEn: 'Against the King’s Gambit', eco: 'C36', color: 'black', start: 'e4 e5 f4', alias: ['gambito del rey', 'kings gambit', 'king\'s gambit', 'defensa', 'defence', 'moderna', 'c33', 'c34'] },
-  { id: 'contra-viena', name: 'Contra el gambito Viena', nameEn: 'Against the Vienna Gambit', eco: 'C29', color: 'black', start: 'e4 e5 Nc3 Nf6 f4', against: 'viena', alias: ['apertura viena', 'vienesa', 'vienna game', 'defensa', 'defence', 'c25', 'c26', 'c27', 'c28'] },
+  { id: 'contra-viena', name: 'Contra el gambito Viena', nameEn: 'Against the Vienna Gambit', eco: 'C29', color: 'black', start: 'e4 e5 Nc3 Nf6 f4', against: 'viena', see: ['contra-vienesa'], alias: ['apertura viena', 'vienesa', 'vienna game', 'defensa', 'defence', 'c25', 'c26', 'c27', 'c28'] },
 ]
 
 /** Guía de defensa de un gambito, si la hay. */
@@ -53,6 +58,13 @@ export function findGuides(query: string, list: GuideEntry[] = GUIDES): GuideEnt
 /** Guías que explican a fondo parte de un repertorio del curso: las de su color cuyo comienzo sale en alguna línea. */
 export const guidesInside = (color: GuideEntry['color'], lines: { san: string }[]): GuideEntry[] =>
   GUIDES.filter((g) => !g.against && g.color === color && lines.some((l) => l.san.startsWith(`${g.start} `)))
+
+/** Lo que también te pueden jugar si contestas así: guías de tu color que se desvían un turno antes («1.e4 e5» y ahora 2.Ac4). */
+export const guidesMet = (color: GuideEntry['color'], lines: { san: string }[]): GuideEntry[] =>
+  GUIDES.filter((g) => g.met && g.color === color && lines.some((l) => l.san.startsWith(g.start.slice(0, g.start.lastIndexOf(' ') + 1))))
+
+/** Guías que se enseñan al final de otra. */
+export const guidesAfter = (id: string): GuideEntry[] => GUIDES.find((g) => g.id === id)?.see?.flatMap((x) => GUIDES.find((g) => g.id === x) ?? []) ?? []
 
 export const GUIDE_REP = 'g:'
 /** Guía de la que viene una línea del repertorio, si viene de una (`repId`). */

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
-import { defenceOf } from '../../content/guideIndex'
+import { defenceOf, guidesAfter } from '../../content/guideIndex'
 import { loadGuide, type LoadedGuide } from '../../content/guides'
 import type { Color } from '../../lib/chess'
 import {
@@ -38,6 +38,7 @@ import SessionEnd from '../gamification/SessionEnd'
 import { award } from '../gamification/store'
 import { pillarSoft as soft } from '../lessons/look'
 import { EndFrame, PartList, Share } from './GuideParts'
+import { GuideCard } from './GuideCards'
 import { AvoidRun, LineRun, PlanRun } from './GuideRun'
 import { plyLabel } from './explorerData'
 import { LEVELS } from './guideLevels'
@@ -198,6 +199,7 @@ function Home({
   const fen = useMemo(() => fenAfterSans(guide.start), [guide.start])
   const mistakes = mistakeLines(guide, depth)
   const other = guide.against ?? defenceOf(guide.id)?.id
+  const after = guidesAfter(guide.id)
   const up = depth < 3 ? ((depth + 1) as Depth) : null
   const tabs: TabItem<Tab>[] = [
     { id: 'if', label: t('¿Y si juega…?'), icon: 'branches' },
@@ -337,6 +339,16 @@ function Home({
           </span>
           <Icon name="arrow" size={20} />
         </button>
+      )}
+      {after.length > 0 && (
+        <section className="space-y-3" aria-labelledby="after-title" data-testid="guide-after">
+          <h2 id="after-title" className="text-xl">
+            {t('También te puede tocar')}
+          </h2>
+          {after.map((g) => (
+            <GuideCard key={g.id} g={g} onOpen={onGuide} />
+          ))}
+        </section>
       )}
       <HonestCard guide={guide} />
     </div>

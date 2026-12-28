@@ -127,7 +127,7 @@ export default function HonestCard({ guide }: { guide: Guide }) {
         <div className="flex items-center gap-3">
           <RichIcon name="swords" size={34} />
           <p className="text-sm text-gray-400">
-            <span className="block text-[15px] font-extrabold text-gray-100">{guide.against ? t('Te lo juegan {n} de cada 100', { n: f.reach }) : t('Te dejan jugarla {n} de cada 100', { n: f.reach })}</span>
+            <span className="block text-[15px] font-extrabold text-gray-100">{guide.against || guide.met ? t('Te lo juegan {n} de cada 100', { n: f.reach }) : t('Te dejan jugarla {n} de cada 100', { n: f.reach })}</span>
             {t('cuando empieza {moves}', { moves: begins })}
           </p>
         </div>

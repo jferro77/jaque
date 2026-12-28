@@ -138,8 +138,8 @@ describe('las guías publicadas', () => {
   })
   it('el índice dice lo mismo que cada guía, y todas tienen ficha', () => {
     for (const [i, { g, en }] of ALL.entries()) {
-      const { name, nameEn, eco, color, start, against } = GUIDES[i]
-      expect({ name, nameEn, eco, color, start, against }).toEqual({ name: g.name, nameEn: en[g.name], eco: g.eco, color: g.color, start: g.start, against: g.against })
+      const { name, nameEn, eco, color, start, against, met } = GUIDES[i]
+      expect({ name, nameEn, eco, color, start, against, met }).toEqual({ name: g.name, nameEn: en[g.name], eco: g.eco, color: g.color, start: g.start, against: g.against, met: g.met })
     }
     expect(Object.keys(GUIDE_FACTS).sort()).toEqual(GUIDES.map((x) => x.id).sort())
   })
@@ -226,6 +226,9 @@ describe('buscador de guías', () => {
     for (const q of ['alien', 'Gambito Alien', 'caro-kann', 'caro kann', 'b15']) expect(findGuides(q).map((g) => g.id)).toEqual(['alien', 'contra-alien'])
     for (const q of ['morra', 'smith-morra', 'smith morra', 'siciliana', 'sicilian', 'b21']) expect(findGuides(q).map((g) => g.id)).toEqual(q === 'b21' || q.includes('morra') ? ['morra', 'contra-morra'] : ['morra', 'alapin', 'contra-morra'])
     for (const q of ['stafford', 'petrov', 'rusa', 'c42']) expect(findGuides(q).map((g) => g.id)).toEqual(['stafford', 'contra-stafford'])
+    for (const q of ['alfil', 'apertura del alfil', 'bishop', 'ac4', 'c24']) expect(findGuides(q).map((g) => g.id)).toEqual(['contra-alfil'])
+    for (const q of ['vienesa', 'vienna']) expect(findGuides(q).map((g) => g.id)).toEqual(['viena', 'contra-vienesa', 'contra-viena'])
+    for (const q of ['cuatro caballos', 'four knights', 'cc3']) expect(findGuides(q).map((g) => g.id)).toEqual(['contra-vienesa'])
     expect(findGuides('defensa').map((g) => g.id)).toEqual(GUIDES.filter((g) => g.against).map((g) => g.id))
     for (const q of ['alapin', 'anti-siciliana', 'b22']) expect(findGuides(q).map((g) => g.id)).toEqual(['alapin'])
     expect(findGuides('gambito').map((g) => g.id)).toEqual(GUIDES.filter((g) => g.gambit || g.against).map((g) => g.id))

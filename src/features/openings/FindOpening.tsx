@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { GUIDE_FACTS } from '../../content/guideFacts'
+import { guidesMet } from '../../content/guideIndex'
 import { OPENING_FACTS } from '../../content/openingFacts'
 import { OPENINGS, type OpeningEntry } from '../../content/openingIndex'
 import { SLOT_NAMES } from '../../content/repertoires'
@@ -86,6 +87,24 @@ function Chips({ c, rep, level }: { c: Candidate; rep: number; level: number }) 
       {level < from && <span className="chip">{t('Nivel {n}', { n: from })}</span>}
       <span className="chip">{t('{n} jugadas', { n: c.facts.study[rep] })}</span>
     </span>
+  )
+}
+
+/** Si juegas esta apertura, lo que te pueden jugar antes de llegar a ella. */
+function AlsoMet({ e, onGuide }: { e: OpeningEntry; onGuide: (id: string) => void }) {
+  const met = guidesMet(SLOT_COLOR[e.slot], [{ san: e.start }])
+  if (!met.length) return null
+  return (
+    <div data-testid="also-met">
+      <p className="mb-1.5 text-sm text-gray-400">{t('También te puede tocar')}</p>
+      <div className="flex flex-wrap gap-2">
+        {met.map((g) => (
+          <button key={g.id} className="btn min-h-11 flex-1" onClick={() => onGuide(g.id)}>
+            {getLang() === 'en' ? g.nameEn : g.name}
+          </button>
+        ))}
+      </div>
+    </div>
   )
 }
 
@@ -265,6 +284,7 @@ function PickCard({ slot, picks, taste, level, ...open }: Open & { slot: RepSlot
           </button>
         )}
       </div>
+      <AlsoMet e={e} onGuide={open.onGuide} />
     </section>
   )
 }
@@ -328,10 +348,11 @@ function GoalList({ goal, level, ...open }: Open & { goal: Goal; level: number }
                       </span>
                     </button>
                     {shown === c.entry.id && (
-                      <div className="animate-rise px-3 pb-3">
+                      <div className="animate-rise space-y-3 px-3 pb-3">
                         <button className="btn btn-primary min-h-11 w-full" disabled={busy} onClick={() => start(c.entry, rep)}>
                           <Icon name="play" size={16} /> {c.entry.guide ? t('Ver la guía') : t('Aprenderla')}
                         </button>
+                        <AlsoMet e={c.entry} onGuide={open.onGuide} />
                       </div>
                     )}
                   </li>

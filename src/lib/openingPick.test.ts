@@ -20,7 +20,7 @@ const tastes: Taste[] = (['trampas', 'ataque', 'tranquilo'] as const).flatMap((s
 
 describe('el índice de aperturas y sus cifras', () => {
   it('están todos los gambitos y todos los repertorios, una vez cada uno', () => {
-    expect(OPENINGS.flatMap((o) => o.guide ?? []).sort()).toEqual(GUIDES.filter((g) => !g.against).map((g) => g.id).sort())
+    expect(OPENINGS.flatMap((o) => o.guide ?? []).sort()).toEqual(GUIDES.filter((g) => !g.against && !g.met).map((g) => g.id).sort())
     const reps = readdirSync('src/content/repertoires').map((f) => f.replace('.json', ''))
     expect([...OPENINGS.flatMap((o) => o.reps ?? []), ...NOT_CHOSEN].sort()).toEqual(reps.sort())
     expect(Object.keys(FACTS)).toEqual(OPENINGS.map((o) => o.id))

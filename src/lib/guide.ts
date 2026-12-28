@@ -114,6 +114,8 @@ export interface Guide {
   games?: ModelGame[]
   /** Solo en las guías de defensa: la guía del gambito que se contesta. */
   against?: string
+  /** No la eliges, te la encuentras (2.Ac4 o 2.Cc3 cuando juegas 1…e5): se contesta, pero no se recomienda. */
+  met?: true
   /** Medias jugadas desde las que se cuenta en la ficha a cuántos rivales te la encuentras (2 si no se dice). */
   reachFrom?: number
   /** Solo en un repertorio del curso puesto con forma de guía (`repAsGuide`): su id. */
@@ -459,7 +461,7 @@ export function uncovered(g: Guide, stats: GuideStats, minShare = 0.005, minPct 
       const k = at(prefix(l.san, i))
       after.set(k, (after.get(k) ?? new Set()).add(normSan(s)))
     })
-  // En una defensa solo se contesta el gambito: lo de antes es otra apertura.
+  // De lo que te encuentras solo se contesta eso: lo de antes es otra apertura.
   const inside = (k: string) => (k + ' ').startsWith(g.start + ' ')
   const all = Math.max(...Object.values(stats.pos).map((p) => p.n))
   const start = stats.pos[g.start]?.n ?? all
@@ -467,7 +469,7 @@ export function uncovered(g: Guide, stats: GuideStats, minShare = 0.005, minPct 
   for (const [k, p] of Object.entries(stats.pos)) {
     const have = after.get(at(k))
     const min = minShare * (inside(k) ? start : all)
-    if (!have || (g.against && !inside(k))) continue
+    if (!have || ((g.against || g.met) && !inside(k))) continue
     for (const [san, n] of p.moves)
       if (n >= min && (100 * n) / p.n >= minPct && !have.has(san) && !known.has(at(`${k} ${san}`))) out.push(`${k}: ${san} ${Math.round((100 * n) / p.n)} % (${n} partidas)`)
   }

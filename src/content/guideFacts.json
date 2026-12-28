@@ -8,6 +8,8 @@
   "rey": {"results":[15160,884,12580],"band":[1000,1900],"reach":100,"gives":"p","worst":-84,"traps":7,"parts":[23,52,70]},
   "viena": {"results":[1887,100,1258],"band":[1000,1900],"reach":28,"gives":"p","worst":-22,"traps":36,"parts":[16,41,58]},
   "alapin": {"results":[4838,399,4685],"band":[1000,1900],"reach":100,"gives":"","worst":1,"traps":11,"parts":[20,81,140]},
+  "contra-alfil": {"results":[26263,2204,29212],"band":[1000,1900],"reach":11,"gives":"","worst":-31,"traps":13,"parts":[25,62,107]},
+  "contra-vienesa": {"results":[15571,1353,17792],"band":[1000,1900],"reach":7,"gives":"","worst":-22,"traps":3,"parts":[16,37,78]},
   "contra-danes": {"results":[3031,232,3891],"band":[1000,1900],"reach":33,"gives":"","worst":0,"traps":9,"parts":[5,21,24]},
   "contra-morra": {"results":[2004,147,2283],"band":[1000,1900],"reach":40,"gives":"","worst":-25,"traps":20,"parts":[7,18,24]},
   "contra-alien": {"results":[868,52,1118],"band":[1000,2300],"reach":2,"gives":"","worst":0,"traps":0,"parts":[7,23,29]},

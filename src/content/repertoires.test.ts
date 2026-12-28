@@ -6,7 +6,7 @@ import type { Guide } from '../lib/guide'
 import { lineId } from '../lib/openings'
 import { SLOT_COLOR } from '../lib/repertoire'
 import { repLineHash } from '../../scripts/lib/repLineHash'
-import { GUIDES, guidesInside } from './guideIndex'
+import { GUIDES, guidesInside, guidesMet } from './guideIndex'
 import { REPERTOIRES } from './repertoireData'
 import KNOWN from './repertoireLines.json'
 
@@ -48,6 +48,28 @@ describe('guías a fondo de una parte de un repertorio', () => {
             c.move(san)
           }
         }
+      }
+  })
+
+  it('lo que te puedes encontrar con 1…e5 sale en los repertorios que lo juegan, también en el nivel 1', () => {
+    const of = REPERTOIRES.filter((r) => guidesMet(SLOT_COLOR[r.slot], r.lines).length)
+    expect(of.length).toBeGreaterThan(0)
+    for (const r of REPERTOIRES) {
+      const e5 = SLOT_COLOR[r.slot] === 'black' && r.lines.some((l) => l.san.startsWith('e4 e5 '))
+      expect(guidesMet(SLOT_COLOR[r.slot], r.lines).map((g) => g.id), r.id).toEqual(e5 ? ['contra-alfil', 'contra-vienesa'] : [])
+    }
+    expect(of.map((r) => r.id)).toContain('n1-e4-doscaballos')
+  })
+
+  it('contra 2.Ac4 y 2.Cc3 se enseña lo mismo por cualquier orden, y lo mismo que en las otras guías de negras', () => {
+    const seen = new Map<string, string>()
+    // La Petrov del Stafford y las defensas de otras aperturas también se miran: la misma posición, la misma jugada.
+    const all = GUIDES.filter((g) => g.color === 'black').sort((a, b) => Number(!!b.met) - Number(!!a.met))
+    for (const g of all)
+      for (const p of guidePositions(guides[`./guides/${g.id}.json`])) {
+        const was = seen.get(pos(p.fen))
+        if (was && was.split(' ')[0] !== g.id) expect(p.san, `${g.id} / ${was}: ${p.fen}`).toBe(was.split(' ')[1])
+        else if (g.met) seen.set(pos(p.fen), `${g.id} ${p.san}`)
       }
   })
 

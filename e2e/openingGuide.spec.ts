@@ -214,6 +214,32 @@ test('con negras: la guía del Stafford de principio a fin y un castigo', async 
   log.check()
 })
 
+test('lo que te encuentras con 1…e5: de la búsqueda y del repertorio a su guía, y de una a otra', async ({ page }) => {
+  const log = watchErrors(page)
+  await page.goto('/?v=openings')
+  await settled(page)
+  await page.getByLabel('Buscar apertura').fill('apertura del alfil')
+  await page.getByTestId('guide-results').getByTestId('guide-contra-alfil').click()
+  await expect(page.getByRole('heading', { name: 'Contra la apertura del Alfil' })).toBeVisible()
+  await page.getByTestId('depth-1').click()
+  await expect(page.getByTestId('honest-card')).toContainText('Te lo juegan 11 de cada 100')
+  await page.getByTestId('guide-after').getByTestId('guide-contra-vienesa').click()
+  await expect(page).toHaveURL(/guia=contra-vienesa/)
+  await page.getByTestId('depth-1').click()
+  await expect(page.getByTestId('guide-after').getByTestId('guide-contra-viena')).toBeVisible()
+  // La línea principal de cada una, con negras.
+  for (const id of ['contra-alfil', 'contra-vienesa']) {
+    const l = load(id).lines[0]
+    await page.goto(`/?v=openings&guia=${id}&parte=l:${l.id}`)
+    await expect(page.locator('.cg-wrap.orientation-black')).toHaveCount(1)
+    await learn(page, { ...l, from: -1 })
+  }
+  await page.goto('/?v=openings&rep=n1-e4-doscaballos')
+  await expect(page.getByTestId('rep-sheet').getByTestId('guide-contra-alfil')).toBeVisible()
+  await expect(page.getByTestId('rep-sheet').getByTestId('guide-contra-vienesa')).toBeVisible()
+  log.check()
+})
+
 test('defenderse: del gambito a su defensa y vuelta, y se aprende la respuesta', async ({ page }) => {
   const log = watchErrors(page)
   await page.goto('/?v=openings')

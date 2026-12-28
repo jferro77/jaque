@@ -110,7 +110,6 @@ export default {
   "Añadir una línea": "Add a line",
   "Busca cualquier apertura por nombre o código ECO.": "Search any opening by name or ECO code.",
   "Buscar apertura": "Search opening",
-  "Siciliana, Caro-Kann, B12…": "Sicilian, Caro-Kann, B12…",
   "Color": "Color",
   "Color: automático": "Color: automatic",
   "Blancas": "White",

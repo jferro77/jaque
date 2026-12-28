@@ -68,8 +68,6 @@ export default {
   'Varias jugadas y solo una es segura. Ideal para dejar de regalar piezas.': 'Several moves and only one is safe. Perfect to stop giving pieces away.',
   'Partidas que ibas ganando y se escaparon: aprende a cerrarlas.': 'Games you were winning that slipped away: learn to finish them.',
   'Tus aperturas. Primero aprendes cada línea y luego la repasas justo antes de olvidarla.': 'Your openings. First you learn each line, then you review it just before you forget it.',
-  '¿No sabes qué jugar? Aquí tienes opciones sanas para tu nivel, con blancas y con negras.': 'Not sure what to play? Here are sound options for your level, with White and Black.',
-  'Busca cualquier apertura por su nombre y métela en tu repertorio.': 'Search for any opening by name and add it to your repertoire.',
   'Cuando ya sepas alguna línea, aparecerá este juego: el rival se sale de lo esperado y tú respondes.': 'Once you know a line, this game appears: the opponent leaves the expected path and you respond.',
   'Invita con un enlace': 'Invite with a link',
   'Entra con tu cuenta y pulsa «Invitar a un amigo». Quien abra el enlace y acepte ya sale en tu lista, y tú en la suya.': 'Sign in and tap “Invite a friend”. Whoever opens the link and accepts appears on your list, and you on theirs.',

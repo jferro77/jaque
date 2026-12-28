@@ -12,7 +12,8 @@ import Icon from '../../ui/Icon'
 import KingChip from '../../ui/KingChip'
 import { CoachSays, GlyphTile, IconTabs } from '../../ui/kit'
 import { LEVEL_LOOK } from './levelLook'
-import { ecoForLine, loadOpenings } from '../openings/openingsData'
+import { loadOpenings } from '../openings/openingsData'
+import { addRepLines } from '../openings/repertoireStore'
 import { t } from '../../i18n'
 
 type Choice = Partial<Record<RepSlot, string>>
@@ -74,14 +75,7 @@ export default function RepertoireChooser({ level: initialLevel, onDone, onboard
         const old = await db.repertoire.filter((l) => l.repId === prev.id).primaryKeys()
         await db.repertoire.bulkDelete([...old, lineId(color, toUci(prev.san))])
       }
-      if (next) {
-        for (const [i, line] of next.lines.entries()) {
-          const uci = toUci(line.san)
-          const id = lineId(color, uci)
-          if (!(await db.repertoire.get(id)))
-            await db.repertoire.put({ id, name: `${next.name} — ${line.name}`, eco: ecoForLine(book, uci, next.eco), color, uci, addedAt: now + i, repId: next.id })
-        }
-      }
+      if (next) await addRepLines(next, book, now)
     }
     await setSetting('repertoireChoice', picked)
     setChoice(picked)

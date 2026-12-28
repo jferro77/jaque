@@ -36,7 +36,9 @@ import { coverage, repertoireGaps, repLimit, replyStatus, type ReplyRecord, type
 import { currentLevel } from '../plan/level'
 import { addRepertoireLine, backfillReplies } from './replyStore'
 import { gradablePlies } from './guideStore'
+import { FindEntry, GoalResults } from './FindEntry'
 import { GuideCards, GuideResults } from './GuideCards'
+import { findGoals, type Goal } from '../../lib/openingPick'
 import { findGuides, guideOfRep } from '../../content/guideIndex'
 import { loadGuide, type LoadedGuide } from '../../content/guides'
 import { CoverageRing, GapAnswer, GapList } from './RepGaps'
@@ -74,7 +76,7 @@ function CoachTip({ text, mood = 'explica', testId }: { text: string; mood?: Coa
 type LineWithDue = RepertoireLine & { due: number; total: number; learned: boolean; /** Diversión F6: peor salud de sus jugadas (0–1). */ health: number }
 
 /** Entrenador de aperturas tipo MoveTrainer: aprender una línea y repasarla con FSRS. */
-export default function OpeningTrainer({ onChooseRepertoire, onLesson, onDefend, onGuide }: { onChooseRepertoire?: () => void; /** Abrir la guía de una apertura. */ onGuide?: (id: string) => void; onLesson?: (id: string) => void; /** Diversión F6: «defiende tu repertorio». */ onDefend?: () => void } = {}) {
+export default function OpeningTrainer({ onChooseRepertoire, onLesson, onDefend, onGuide, onFind }: { /** Encontrar tu apertura: preguntas o por lo que quieres. */ onFind?: (find: 'preguntas' | Goal) => void; onChooseRepertoire?: () => void; /** Abrir la guía de una apertura. */ onGuide?: (id: string) => void; onLesson?: (id: string) => void; /** Diversión F6: «defiende tu repertorio». */ onDefend?: () => void } = {}) {
   const [lines, setLines] = useState<LineWithDue[]>([])
   const [session, setSession] = useState<{ line: RepertoireLine; learn: boolean } | null>(null)
   /** Libro de aperturas, para el ECO de cada línea de repertorio (las guardadas antes llevan el de la opción). */
@@ -223,6 +225,7 @@ export default function OpeningTrainer({ onChooseRepertoire, onLesson, onDefend,
         </CoachSays>
       )}
       {gaps.length > 0 && <GapList gaps={gaps} dataFor={(g) => explorer.get(gapLevel(g))} locked={lines.filter((l) => !guideOfRep(l.repId)).length >= limit.lines} limit={limit.lines} onAnswer={setAnswering} />}
+      {onFind && <FindEntry main={lines.length === 0} onFind={onFind} />}
       {onGuide && <GuideCards onOpen={onGuide} />}
       <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <section aria-labelledby="rep-title" data-tour="opening-mine">
@@ -234,7 +237,7 @@ export default function OpeningTrainer({ onChooseRepertoire, onLesson, onDefend,
               <Coach mood="explica" size={72} />
               <p className="min-w-[60%] flex-1 font-semibold text-gray-200 sm:min-w-0">{t('Aún no tienes líneas. Elige un repertorio para tu nivel o busca una apertura suelta.')}</p>
               {onChooseRepertoire && (
-                <button className="btn btn-primary" onClick={onChooseRepertoire}>
+                <button className={`btn ${onFind ? '' : 'btn-primary'}`} onClick={onChooseRepertoire}>
                   {t('Elegir repertorio')}
                 </button>
               )}
@@ -322,7 +325,7 @@ export default function OpeningTrainer({ onChooseRepertoire, onLesson, onDefend,
             })}
           </div>
         </section>
-        <AddLine onAdded={reload} onGuide={onGuide} />
+        <AddLine onAdded={reload} onGuide={onGuide} onFind={onFind} />
       </div>
     </div>
   )
@@ -356,7 +359,7 @@ function groupLines(lines: LineWithDue[]): [string, LineWithDue[]][] {
 /** Las defensas y contragambitos se estudian con negras; el resto, con blancas. */
 const defaultColor = (name: string): Color => (/Defen[cs]e|Countergambit|Declined/.test(name) ? 'black' : 'white')
 
-function AddLine({ onAdded, onGuide }: { onAdded: () => void; onGuide?: (id: string) => void }) {
+function AddLine({ onAdded, onGuide, onFind }: { onAdded: () => void; onGuide?: (id: string) => void; onFind?: (goal: Goal) => void }) {
   const [all, setAll] = useState<Opening[]>([])
   const [q, setQ] = useState('')
   /** null: cada resultado usa el color que le corresponde (defensas con negras). */
@@ -387,7 +390,7 @@ function AddLine({ onAdded, onGuide }: { onAdded: () => void; onGuide?: (id: str
           className="input min-w-40 flex-1"
           aria-label={t('Buscar apertura')}
           type="search"
-          placeholder={t('Siciliana, Caro-Kann, B12…')}
+          placeholder={t('Siciliana, B12, trampas…')}
           value={q}
           onChange={(e) => setQ(e.target.value)}
         />
@@ -403,9 +406,10 @@ function AddLine({ onAdded, onGuide }: { onAdded: () => void; onGuide?: (id: str
         </Notice>
       )}
       {q.length >= 2 && all.length === 0 && !loadError && <p className="text-gray-400">{t('Cargando aperturas…')}</p>}
-      {q.length >= 2 && all.length > 0 && results.length === 0 && findGuides(q).length === 0 && (
+      {q.length >= 2 && all.length > 0 && results.length === 0 && findGuides(q).length === 0 && findGoals(q).length === 0 && (
         <p className="text-gray-400">{t('No hay ninguna apertura con «{q}». Prueba con otro nombre o un código ECO (B12).', { q })}</p>
       )}
+      {onFind && <GoalResults goals={findGoals(q)} onFind={onFind} />}
       {onGuide && q.length >= 2 && <GuideResults guides={findGuides(q)} onOpen={onGuide} />}
       <ul className="max-h-[60vh] space-y-1 overflow-y-auto">
         {results.map((o) => {

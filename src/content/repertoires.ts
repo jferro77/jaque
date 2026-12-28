@@ -1,5 +1,4 @@
-import type { Color } from '../lib/chess.ts'
-import type { RepOption, RepSlot } from '../lib/repertoire.ts'
+import { SLOT_COLOR, type RepOption, type RepSlot } from '../lib/repertoire.ts'
 import { t } from '../i18n/index.ts'
 
 /**
@@ -11,7 +10,7 @@ import { t } from '../i18n/index.ts'
 
 export type { RepOption, RepSlot }
 export const SLOT_NAMES: Record<RepSlot, string> = { white: t('Con blancas'), vsE4: t('Contra 1.e4'), vsD4: t('Contra 1.d4') }
-export const SLOT_COLOR: Record<RepSlot, Color> = { white: 'white', vsE4: 'black', vsD4: 'black' }
+export { SLOT_COLOR }
 
 /** Los datos van aparte (repertoireData.ts) para no cargarlos al abrir la app. */
 export const loadRepertoires = () => import('./repertoireData.ts').then((m) => m.REPERTOIRES)

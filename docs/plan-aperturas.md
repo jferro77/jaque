@@ -60,7 +60,7 @@ pequeña: decirlo así. No prometer que un gambito «gana solo».
 1. ✅ **El danés completo, como modelo** (1–6). Formato de datos de una «guía» y su validador, pantalla de la apertura con los tres niveles, y el
    danés entero. El buscador lleva a la guía cuando existe. Es el molde de las demás: cuidar que el formato sirva para blancas y negras.
 2. ✅ **Alien y Smith-Morra, con su ficha sincera** (9, parte de 10). Alien: también qué hacer si no juegan 5…h6 (la mitad de las veces).
-3. **Encontrar tu apertura** (7, 8).
+3. ✅ **Encontrar tu apertura** (7, 8).
 4. **Practicar y mantener** (11, 12, 13).
 5. **Los demás gambitos, cómo defenderse de ellos y partidas modelo** (10, 14). Si no cabe con calidad, partir en 5a y 5b.
 6. **Los 30 repertorios con la misma profundidad.** Partir en tandas (6a, 6b…) antes que bajar la calidad; empezar por lo más jugado a nivel
@@ -134,3 +134,31 @@ el danés salieron así varias frases falsas (una pieza clavada que «ataca», q
 - Solo hay tres guías, todas gambitos con blancas. Los 30 repertorios no tienen ficha: calcularles los mismos datos (frecuencias y motor) o
   decir que son recomendaciones sin ficha. No inventar cifras.
 - `traps` y `results` son de aficionados y no prometen nada: `results` cuenta a quien ya elige esa apertura, sepa o no jugarla.
+
+**Añadido en la fase 3 (encontrar tu apertura)**
+- `src/content/openingIndex.ts`: las 24 aperturas que se pueden aprender (3 guías y los repertorios, agrupados por apertura). **Al hacer una guía
+  o un repertorio nuevo hay que apuntarlo aquí** y ejecutar `node scripts/opening-facts.ts`; si falta, falla Vitest.
+- `src/content/openingFacts.json` se genera, y todas las aperturas se miden igual: muestra de Lichess, media 1000–1900, tres tramos de nivel con el
+  mismo peso (si no, una apertura parece distinta solo por quién la juega).
+
+| Dato | Qué es | Para qué |
+|---|---|---|
+| `first` | De cada 100 partidas, quién comete el primer error grave (dos peones o más) en 12 jugadas: rival, nadie o tú | Trampas y tranquilo |
+| `mates` | De cada 100, las que ganas con mate en 25 jugadas o menos | Atacar al rey |
+| `pawns` | Peones cambiados en la jugada 12 | Abierto o cerrado |
+| `worst`, `win` | Como en la ficha sincera | Riesgo |
+| `study` | Jugadas tuyas distintas que se enseñan, en cada repertorio o en la guía hasta «Saber defenderme» | Estudiar poco |
+
+- Nada está clasificado a mano. «Jugar tranquilo» pide además riesgo bajo y no entregar nada (`fitsGoal`): sin eso salía la Najdorf.
+- `first` no es `traps` de la ficha: `traps` cuenta solo los errores que la guía enseña a castigar.
+- Recomendar: `recommend` en `src/lib/openingPick.ts`. Los pesos de cada respuesta sí son una decisión nuestra; las cifras, no. Si ninguna apertura
+  destaca en lo que se pide (contra 1.d4 no hay ninguna de trampas), se dice.
+- Rehacerlo: `extract` tarda unos 3 minutos y el motor 6 la primera vez (luego usa `.cache/openings/`). `n4-w-nimzo` no se recomienda: no eliges
+  tú que te la jueguen.
+
+**Para la fase 4 (practicar y mantener)**
+- Las líneas de cada partida medida están en `.cache/openings/<id>.txt` (30 medias jugadas), pero para el «rival que se sale del guion» valen más
+  las frecuencias por posición: `guide-stats/<id>.json` en las guías y `public/data/explorer/` en los repertorios.
+- `startRep` (`repertoireStore.ts`) mete un repertorio entero sin quitar nada; `OPENINGS` da el nombre corto en los dos idiomas.
+- «Lo que ya dominas» va en la ficha de cada apertura. Los repertorios aún no tienen ficha propia: hoy se abre su línea principal.
+- Al acabar la línea principal de un repertorio recomendado, el resto de sus líneas esperan en «Mi repertorio», «por aprender».

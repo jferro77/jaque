@@ -1,3 +1,4 @@
+import type { Color } from './chess.ts'
 import { Chess } from './chessjs.ts'
 import { WIN_SCORE } from './lesson.ts'
 
@@ -7,6 +8,7 @@ import { WIN_SCORE } from './lesson.ts'
  */
 
 export type RepSlot = 'white' | 'vsE4' | 'vsD4'
+export const SLOT_COLOR: Record<RepSlot, Color> = { white: 'white', vsE4: 'black', vsD4: 'black' }
 
 export interface RepLine {
   /** Nombre corto de la línea ("Principal", "4.Cg5: Fried Liver"…). */

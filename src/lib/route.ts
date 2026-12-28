@@ -1,4 +1,5 @@
 import type { Color } from './chess.ts'
+import { isGoal, type Goal } from './openingPick.ts'
 import { readClock } from './pace.ts'
 import type { RunMode } from './rush.ts'
 
@@ -14,7 +15,8 @@ export type View =
   | { name: 'puzzles'; theme?: string; review?: boolean; /** Diversión F5: puzzles del bloque (tarea del plan). */ count?: number }
   /** `line`: practicar esa línea (`lineId`) sin pasar por el repertorio; `back`, de dónde se viene. */
   /** `guide`: la guía de una apertura; `part`, lo que se está estudiando de ella (`lib/guide.ts`). */
-  | { name: 'openings'; line?: string; guide?: string; part?: string; back?: View }
+  /** `find`: encontrar tu apertura, con preguntas o por lo que quieres hacer (`lib/openingPick.ts`). */
+  | { name: 'openings'; line?: string; guide?: string; part?: string; find?: 'preguntas' | Goal; back?: View }
   | { name: 'lessons'; lessonId?: string; tab?: 'practices' | 'masters'; practice?: string; master?: string; boss?: string; list?: boolean }
   /** `lessonId`: solo los ejercicios de esa lección (una lección «agrietada» del mapa). */
   | { name: 'lessonReview'; lessonId?: string }
@@ -81,6 +83,7 @@ export function viewToSearch(v: View): string {
       if (v.line) p.set('linea', v.line)
       if (v.guide) p.set('guia', v.guide)
       if (v.guide && v.part) p.set('parte', v.part)
+      if (v.find) p.set('buscar', v.find)
       break
     case 'lessonReview':
       if (v.lessonId) p.set('id', v.lessonId)
@@ -143,8 +146,10 @@ export function viewFromSearch(search: string): View {
         ...(opt('jefe') && { boss: opt('jefe') }),
         ...(p.get('vista') === 'lista' && { list: true }),
       }
-    case 'openings':
-      return { name, ...(opt('linea') && { line: opt('linea') }), ...(opt('guia') && { guide: opt('guia'), ...(opt('parte') && { part: opt('parte') }) }) }
+    case 'openings': {
+      const find = opt('buscar')
+      return { name, ...(find && (find === 'preguntas' || isGoal(find)) && { find }), ...(opt('linea') && { line: opt('linea') }), ...(opt('guia') && { guide: opt('guia'), ...(opt('parte') && { part: opt('parte') }) }) }
+    }
     case 'lessonReview':
       return { name, ...(opt('id') && { lessonId: opt('id') }) }
     case 'review': {

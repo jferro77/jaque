@@ -9,18 +9,13 @@ import { CoachSays } from '../../ui/kit'
 import RichIcon, { type RichIconName } from '../../ui/RichIcon'
 import { locale, t } from '../../i18n'
 import { plyLabel } from './explorerData'
-import { LEVELS } from './guideLevels'
+import { LEVELS, RISK } from './guideLevels'
 
 /*
  * La ficha sincera (docs/plan-aperturas.md, propuesta 9): lo que arriesgas y lo que ganas con esta apertura, de un vistazo.
  * Todas las cifras salen de src/content/guideFacts.json.
  */
 
-const RISK: Record<Risk, { word: string; color: string }> = {
-  1: { word: t('Poco'), color: 'var(--color-ok)' },
-  2: { word: t('Medio'), color: 'var(--color-gold)' },
-  3: { word: t('Alto'), color: 'var(--color-coral)' },
-}
 const PIECE: Record<string, { icon: RichIconName; names: string[] }> = {
   q: { icon: 'queen', names: [t('Una dama')] },
   r: { icon: 'rook', names: [t('Una torre')] },

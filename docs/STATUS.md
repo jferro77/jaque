@@ -2872,3 +2872,15 @@ Pendiente: revisar a mano 10 partidas del usuario. Instalado en el móvil (ver a
 - Cada guía pesa 13–15 KB comprimida (26–28 en inglés) y se descarga al abrirla; «Descargar todo» las incluye.
 - Pendiente de vigilar: la prueba de «Descargar todo» sin conexión falló una vez con el equipo muy cargado (Playwright y Vitest a la vez). No
   se ha repetido en los 24 intentos siguientes, 5 de ellos dentro de la batería completa; no se conoce la causa.
+
+### Aperturas a fondo, fase 3: encontrar tu apertura (2026-12-28)
+- **«¿Cómo te gusta jugar?»** (`/?v=openings&buscar=preguntas`, `FindOpening.tsx`): cuatro preguntas con dibujos y sale una apertura con blancas,
+  una contra 1.e4 y otra contra 1.d4, con el porqué en una frase y «Otra» para ver dos más. Se guardan las respuestas (ajuste `openingTaste`).
+- **Por lo que quieres hacer** (`buscar=trampas|ataque|tranquilo|poco`): desde Aperturas o escribiéndolo en el buscador, en los dos idiomas.
+- «Aprenderla» suma el repertorio a lo que ya tienes, sin quitar nada, y abre su línea principal; las guías se abren tal cual.
+- Las cifras son medidas, no puestas a mano: 24 aperturas, hasta 6.000 partidas de cada una y hasta 450 revisadas con el motor en sus 12
+  primeras jugadas. «Atacar al rey» se mide por los mates en 25 jugadas o menos. Detalle y límites en `docs/plan-aperturas.md`.
+- Límites: de la Catalana (181) y la India de Dama (278) hay pocas partidas y la lista lo avisa; entre las defensas contra 1.d4 las diferencias
+  son pequeñas.
+- La primera carga casi no cambia; la pantalla nueva pesa 17 KB sin comprimir y se descarga al abrirla.
+- Tutorial: paso nuevo «Encuentra tu apertura»; retocados «Añadir una línea» y «Elegir repertorio». No instalado en el móvil (toca en la fase 9).

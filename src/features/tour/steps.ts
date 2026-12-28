@@ -101,12 +101,13 @@ export const CHAPTERS: Chapter[] = [
     { id: 'games-convert', view: { name: 'convert' }, target: ['match'], mood: 'acierto', title: t('Remata tu ventaja'), text: t('Partidas que ibas ganando y se escaparon: aprende a cerrarlas.') },
   ]),
   chapter('openings', t('Aperturas'), 'book', 'var(--color-openings)', [
+    { id: 'openings-find', view: { name: 'openings' }, target: ['opening-find', 'openings'], mood: 'pista', title: t('Encuentra tu apertura'), text: t('Cuatro preguntas con dibujos y te decimos qué jugar con blancas y con negras. También puedes elegir por lo que quieres hacer.') },
     { id: 'openings-guide', view: { name: 'openings' }, target: ['opening-guides', 'openings'], mood: 'celebra', title: t('Aprende una a fondo'), text: t('Tres gambitos jugada a jugada: el danés, el Smith-Morra y el Alien. Qué busca cada jugada y cómo castigar los errores del rival.') },
     { id: 'openings-honest', view: { name: 'openings', guide: 'alien' }, target: ['guide-honest', 'openings'], mood: 'explica', title: t('La ficha sincera'), text: t('Lo que arriesgas y lo que ganas, con datos de partidas reales y del ordenador. Mírala antes de elegir apertura.') },
     { id: 'openings-depth', view: { name: 'openings', guide: 'danes' }, target: ['guide-depth', 'openings'], mood: 'pista', title: t('¿Cómo de en serio vas?'), text: t('Empieza por la idea y sube de nivel cuando quieras. Lo que aprendes entra solo en tu repertorio y en tus repasos.') },
     { id: 'openings-mine', view: { name: 'openings' }, target: ['opening-mine', 'openings'], mood: 'explica', title: t('Mi repertorio'), text: t('Tus aperturas. Primero aprendes cada línea y luego la repasas justo antes de olvidarla.') },
-    { id: 'openings-choose', view: { name: 'repertoire' }, target: ['home'], mood: 'pista', title: t('Elegir repertorio'), text: t('¿No sabes qué jugar? Aquí tienes opciones sanas para tu nivel, con blancas y con negras.') },
-    { id: 'openings-add', view: { name: 'openings' }, target: ['opening-add', 'openings'], mood: 'piensa', title: t('Añadir una línea'), text: t('Busca cualquier apertura por su nombre y métela en tu repertorio.') },
+    { id: 'openings-choose', view: { name: 'repertoire' }, target: ['home'], mood: 'pista', title: t('Elegir repertorio'), text: t('Todas las opciones sanas para tu nivel, con blancas y con negras, para elegirlas a mano.') },
+    { id: 'openings-add', view: { name: 'openings' }, target: ['opening-add', 'openings'], mood: 'piensa', title: t('Añadir una línea'), text: t('Busca por su nombre o por lo que quieres hacer («trampas») y métela en tu repertorio.') },
     { id: 'openings-defend', view: { name: 'openings' }, target: ['openings'], mood: 'anima', title: t('Defiende tu repertorio'), text: t('Cuando ya sepas alguna línea, aparecerá este juego: el rival se sale de lo esperado y tú respondes.') },
   ]),
   chapter('friends', t('Amigos'), 'friends', 'var(--color-sky)', [

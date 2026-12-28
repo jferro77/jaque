@@ -24,10 +24,11 @@ export const offlineDownloadedAt = (): number | null => Number(localStorage.getI
 /** Descarga lecciones, repertorios, motor, rival humano y datos pequeños; `onProgress(hechos, total)`. Lanza si algo falla. */
 export async function downloadAll(onProgress: (done: number, total: number) => void): Promise<void> {
   if (!navigator.serviceWorker.controller) throw new Error(t('Recarga la página y vuelve a intentarlo: el modo sin conexión aún no está activo.'))
-  const { loaders } = await import('../../content/lessonLoaders')
+  const [{ loaders }, { guideDownloads }] = await Promise.all([import('../../content/lessonLoaders'), import('../../content/guides')])
   const tasks: (() => Promise<unknown>)[] = [
     ...Object.values(loaders),
     () => import('../../content/repertoireData'),
+    ...guideDownloads(),
     ...[...ENGINE.map((f) => `engine/${f}`), ...DATA, ...MAIA].map((f) => async () => {
       const r = await fetch(`${import.meta.env.BASE_URL}${f}`)
       if (!r.ok) throw new Error(`HTTP ${r.status}`)

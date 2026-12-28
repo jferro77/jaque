@@ -2838,3 +2838,19 @@ Pendiente: revisar a mano 10 partidas del usuario. Instalado en el móvil (ver a
   hace en cada dispositivo.
 - Publicado en la web e instalado en el Poco F3 con `adb install -r` (commit 61222c1), con copia previa; datos intactos (2026-12-27). En el
   móvil se ha abierto la pantalla de apuntar, sin guardar ninguna partida.
+
+### Aperturas a fondo, fase 1: el gambito danés (2026-12-28)
+- **Guía de apertura** (`/?v=openings&guia=danes`, `OpeningGuide.tsx` y `GuideRun.tsx`): eliges «La idea», «Saber defenderme» o «Dominarla»
+  (8, 42 y 83 partes) y juegas tú; el entrenador cuenta qué busca cada jugada. Subir de nivel conserva lo hecho.
+- Cuatro pestañas: «¿Y si me juega esto?» (respuestas por frecuencia), «Castiga el error» (tandas de 6), «¿Y ahora qué?» y «Evita esto».
+- **El danés entero**: 72 líneas (aceptado con dos peones y con uno, rechazado y sin llegar a él), 5 planes y 6 fallos propios. Frecuencias de
+  33.225 partidas de Lichess (media 1000–1900). Las 199 jugadas y los 29 errores, comprobados con Stockfish a profundidad 16. Las dos entregas
+  de peón dicen lo que cuestan (0,4 cada una).
+- Lo aprendido entra en «Mi repertorio» y en el repaso (`repId` `g:danes`). Las jugadas comunes solo se repasan en la línea principal, no en
+  las 72. No cuenta para el tope de líneas. Lo que ya se tenía no cambia.
+- Progreso en el ajuste `guide:danes`: se sincroniza y se suma entre dispositivos. Supabase no cambia.
+- Buscar «danés», «danish» o «C21» en Aperturas enseña primero la guía. Dos pasos nuevos en el tutorial.
+- La guía pesa 14 KB comprimida (27 en inglés) y se descarga al abrirla; la primera carga de la app sube 1 KB. Va en «Descargar todo».
+- No instalado en el móvil (toca en la fase 9). Formato y cómo hacer otra guía: `docs/plan-aperturas.md`.
+- El validador vacía la memoria del motor antes de cada lección: N2-EST-03 fallaba o no según lo validado antes. Para ir más rápido se puede
+  repartir en procesos a la vez: `--level=1` … `--level=5`, `--masters`, `--repertoires` y `--guides`.

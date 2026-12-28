@@ -46,7 +46,7 @@ export interface StudyInput {
   attempts: PuzzleAttempt[]
   lessons: LessonProgress[]
   cards: Pick<SrsCard, 'id' | 'kind' | 'card'>[]
-  repertoire: Pick<RepertoireLine, 'id' | 'color' | 'uci'>[]
+  repertoire: Pick<RepertoireLine, 'id' | 'color' | 'uci' | 'repId'>[]
   path: PathSave | null
   masters: Record<string, number>
   cups: Tournament[]
@@ -138,8 +138,9 @@ export function studyFeats(x: StudyInput): StudyFeats {
     mastersPoints: Object.values(x.masters).reduce((a, n) => a + n, 0),
     solidCards: x.cards.filter((c) => c.card.stability >= SOLID_DAYS).length,
     solidMistakes: x.cards.filter((c) => c.kind === 'mistake' && c.card.stability >= FIXED_DAYS).length,
+    // En las líneas de una guía, las jugadas comunes solo se repasan en la principal: cuentan las que tienen tarjeta.
     solidLines: x.repertoire.filter((l) => {
-      const mine = l.uci.map((_, i) => i).filter((i) => (i % 2 === 0) === (l.color === 'white'))
+      const mine = l.uci.map((_, i) => i).filter((i) => (i % 2 === 0) === (l.color === 'white') && (!l.repId?.startsWith('g:') || stability.has(openingCardId(l.id, i))))
       return mine.length > 0 && mine.every((i) => (stability.get(openingCardId(l.id, i)) ?? 0) >= FIXED_DAYS)
     }).length,
     prepDays: new Set(x.cups.flatMap((c) => c.done)).size,

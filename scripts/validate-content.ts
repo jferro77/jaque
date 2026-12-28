@@ -9,14 +9,17 @@
 // También aplica las reglas pedagógicas de src/lib/lessonRules.ts (auditoría 14-12-2026): A-01 (la correcta
 // de un quiz no puede ser >1,3× la siguiente opción) y A-04 (mínimo de práctica en N3–N5). Por defecto avisan.
 // Uso: node scripts/validate-content.ts [--depth=14] [--tolerance=60] [--only=N1-TAC] [--level=3] [--strict]
-//        [--strict-rules] [--no-engine] [--repertoires | --no-repertoires | --masters] [--rep-depth=12] [--rep-tolerance=80] [--fast]
+//        [--strict-rules] [--no-engine] [--repertoires | --no-repertoires | --masters | --guides | --no-guides] [--rep-depth=12] [--rep-tolerance=80] [--fast]
 //   --strict convierte todos los avisos en errores; --strict-rules, solo los de las reglas pedagógicas.
 //   --only filtra lecciones por prefijo y omite los repertorios; --level=N equivale a --only=NN.
 //   --no-engine omite Stockfish con las lecciones (solo estructura y reglas: segundos en vez de minutos).
+//   --guides valida solo las guías de apertura (src/content/guides/), con --guide-depth=16; --no-guides las omite.
 //   --repertoires valida solo los repertorios; --fast no usa el motor con los repertorios.
 
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { fork } from 'node:child_process'
 import { createRequire } from 'node:module'
+import { availableParallelism, tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { Chess, validateFen } from 'chess.js'
 import { glossaryErrors, type GlossaryTerm } from '../src/lib/glossary.ts'
@@ -26,8 +29,10 @@ import { keyIdeas, masterErrors, masterPlies, type MasterGame } from '../src/lib
 import { assessGuessMove, assessPlayStart, engineScore, guessUserPositions, MATE_SCORE, unknownThemes, validateLesson } from '../src/lib/lesson.ts'
 import { parseInfo } from '../src/lib/uci.ts'
 import { practiceWarnings, quizLengthStats, quizLengthWarnings } from '../src/lib/lessonRules.ts'
-import { translationErrors } from '../src/lib/lessonI18n.ts'
+import { badMoveMarks, translationErrors } from '../src/lib/lessonI18n.ts'
 import type { Lesson } from '../src/content/schema.ts'
+import { assessGuideMove, checkGuide, guideTexts, uncovered, type Guide, type GuideStats } from '../src/lib/guide.ts'
+import { GUIDES } from '../src/content/guideIndex.ts'
 import { assessRepMove, checkRepertoire, unknownLessons, type RepOption, type UserMove } from '../src/lib/repertoire.ts'
 
 const opt = (k: string) => process.argv.find((a) => a.startsWith(`--${k}=`))?.split('=')[1]
@@ -44,7 +49,11 @@ const ENGINE = !flag('no-engine')
 const REP_ONLY = flag('repertoires')
 /** --masters valida solo «Adivina la jugada del maestro». */
 const MA_ONLY = flag('masters')
-const DO_REPS = REP_ONLY || (!ONLY && !MA_ONLY && !flag('no-repertoires'))
+/** --guides valida solo las guías de apertura. */
+const GU_ONLY = flag('guides')
+const DO_REPS = REP_ONLY || (!ONLY && !MA_ONLY && !GU_ONLY && !flag('no-repertoires'))
+const DO_GUIDES = GU_ONLY || (!ONLY && !MA_ONLY && !REP_ONLY && !flag('no-guides'))
+const GUIDE_DEPTH = Number(opt('guide-depth') ?? 16)
 const REP_DEPTH = Number(opt('rep-depth') ?? 12)
 /** Profundidad para comprobar que el objetivo de un paso `play` es alcanzable (los mates largos piden más). */
 const PLAY_DEPTH = Number(opt('play-depth') ?? 24)
@@ -116,8 +125,10 @@ let warned = 0
 /** Avisos de las reglas pedagógicas por nivel y regla, para el resumen final. */
 const ruleCount = new Map<number, { a01: number; a04: number }>()
 const loaded: Lesson[] = []
-const files = REP_ONLY || MA_ONLY ? [] : readdirSync(DIR).filter((f) => f.endsWith('.json') && (!ONLY || f.startsWith(ONLY)))
+const files = REP_ONLY || MA_ONLY || GU_ONLY ? [] : readdirSync(DIR).filter((f) => f.endsWith('.json') && (!ONLY || f.startsWith(ONLY)))
 for (const f of files) {
+  // Cada lección, con el motor limpio: su resultado no depende de las que se hayan validado antes.
+  engine.processCommand('ucinewgame')
   const lesson = JSON.parse(readFileSync(join(DIR, f), 'utf8')) as Lesson
   const errs = validateLesson(lesson)
   const warns: string[] = []
@@ -167,12 +178,13 @@ if (files.length) {
     )
   }
 }
-const trFailed = REP_ONLY || MA_ONLY ? 0 : validateTranslations()
-const glFailed = REP_ONLY || MA_ONLY ? 0 : validateGlossary()
-const maFailed = REP_ONLY || ONLY ? 0 : await validateMasters()
+const trFailed = REP_ONLY || MA_ONLY || GU_ONLY ? 0 : validateTranslations()
+const glFailed = REP_ONLY || MA_ONLY || GU_ONLY ? 0 : validateGlossary()
+const maFailed = REP_ONLY || GU_ONLY || ONLY ? 0 : await validateMasters()
 const repFailed = DO_REPS ? await validateRepertoires() : 0
+const guFailed = DO_GUIDES ? await validateGuides() : 0
 engine.terminate()
-process.exit(failed || trFailed || glFailed || maFailed || repFailed ? 1 : 0)
+process.exit(failed || trFailed || glFailed || maFailed || repFailed || guFailed ? 1 : 0)
 
 /**
  * Traducciones (src/content/lessons-<idioma>/<id>.json, Fase 6d): cada una debe tener su lección española y
@@ -310,4 +322,105 @@ async function validateRepertoires() {
   const lines = options.reduce((a, o) => a + o.lines.length, 0)
   console.log(`${options.length - bad}/${options.length} repertorios válidos (${lines} líneas, ${moves.length} jugadas del alumno)`)
   return errs.size
+}
+
+/**
+ * Guías de apertura (src/content/guides/<id>.json): estructura (`checkGuide`), índice, frecuencias, traducción inglesa
+ * completa y, con el motor, que cada jugada enseñada sea sana (o diga lo que cuesta), que los errores del rival y los
+ * del alumno lo sean de verdad y que los castigos ganen algo. Devuelve los fallos.
+ */
+async function validateGuides() {
+  const read = (...p: string[]) => JSON.parse(readFileSync(join(ROOT, 'src', 'content', ...p), 'utf8'))
+  const ids = readdirSync(join(ROOT, 'src', 'content', 'guides')).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5))
+  const cacheFile = join(ROOT, '.cache', 'guide-eval.json')
+  const cache: Record<string, { uci: string; score: number }[] | number> = existsSync(cacheFile) ? JSON.parse(readFileSync(cacheFile, 'utf8')) : {}
+  const pos = (fen: string) => fen.split(' ').slice(0, 4).join(' ')
+  const bestKey = (fen: string) => `${GUIDE_DEPTH}|${pos(fen)}`
+  const playKey = (fen: string, san: string) => `${bestKey(fen)}|${san}`
+  // Cada posición empieza de cero: el resultado no depende de las anteriores ni del reparto.
+  const evaluate = async (fen: string, san?: string) => {
+    engine.processCommand('ucinewgame')
+    return san ? (await scoreMove(fen, san, GUIDE_DEPTH)).played : analyseAt(fen, GUIDE_DEPTH)
+  }
+  const best = (fen: string) => cache[bestKey(fen)] as { uci: string; score: number }[]
+  const play = (fen: string, san: string) => cache[playKey(fen, san)] as number
+  // Proceso ayudante: evalúa su parte de la lista y la deja en un fichero.
+  const job = opt('guide-job')
+  if (job) {
+    const list = JSON.parse(readFileSync(job, 'utf8')) as [string, string | null][]
+    const out: typeof cache = {}
+    for (const [fen, san] of list) out[san ? playKey(fen, san) : bestKey(fen)] = await evaluate(fen, san ?? undefined)
+    writeFileSync(job, JSON.stringify(out))
+    return 0
+  }
+  /** Evalúa lo que falte repartiéndolo en varios procesos (cada uno con su motor). */
+  const fill = async (wanted: [string, string | null][]) => {
+    const todo = [...new Map(wanted.map((w) => [w[1] ? playKey(w[0], w[1]) : bestKey(w[0]), w])).entries()].filter(([k]) => !(k in cache)).map(([, w]) => w)
+    const n = Math.min(8, Math.max(1, availableParallelism() >> 1), todo.length)
+    const tmp = mkdtempSync(join(tmpdir(), 'jaque-guias-'))
+    await Promise.all(
+      Array.from({ length: n }, async (_, i) => {
+        const file = join(tmp, `${i}.json`)
+        writeFileSync(file, JSON.stringify(todo.filter((_, k) => k % n === i)))
+        const code = await new Promise((ok) => fork(import.meta.filename, ['--guides', `--guide-job=${file}`, `--guide-depth=${GUIDE_DEPTH}`]).once('exit', ok))
+        if (code !== 0) throw new Error('un proceso del motor ha fallado')
+        Object.assign(cache, JSON.parse(readFileSync(file, 'utf8')))
+      }),
+    )
+    rmSync(tmp, { recursive: true })
+    mkdirSync(join(ROOT, '.cache'), { recursive: true })
+    writeFileSync(cacheFile, JSON.stringify(cache))
+  }
+  let bad = 0
+  for (const x of GUIDES) if (!ids.includes(x.id)) {
+    bad++
+    console.error(`✗ guía ${x.id}: está en el índice y no hay fichero`)
+  }
+  for (const id of ids) {
+    const g = read('guides', `${id}.json`) as Guide
+    const { errors, moves, faults } = checkGuide(g)
+    const warnings: string[] = []
+    const entry = GUIDES.find((x) => x.id === id)
+    if (g.id !== id) errors.push(`el fichero debe llamarse ${g.id}.json`)
+    if (!entry) errors.push('falta en src/content/guideIndex.ts')
+    else for (const k of ['name', 'eco', 'color', 'start'] as const) if (entry[k] !== g[k]) errors.push(`${k} no coincide con src/content/guideIndex.ts`)
+    if (existsSync(join(ROOT, 'src', 'content', 'guide-stats', `${id}.json`))) {
+      const stats = read('guide-stats', `${id}.json`) as GuideStats
+      for (const l of g.lines)
+        if (l.from && !stats.pos[l.san.split(' ').slice(0, l.from).join(' ')]) errors.push(`${l.id}: sin frecuencias (node scripts/guide-stats.ts write ${id})`)
+      for (const u of uncovered(g, stats)) errors.push(`respuesta frecuente sin contestar: ${u}`)
+    } else errors.push(`faltan las frecuencias: node scripts/guide-stats.ts write ${id}`)
+    const dict: Record<string, string> = existsSync(join(ROOT, 'src', 'content', 'guides-en', `${id}.json`)) ? read('guides-en', `${id}.json`) : {}
+    const texts = guideTexts(g)
+    const marks = (s: string) => [...s.matchAll(/\{[^}]+\}/g)].map((m) => m[0]).sort().join(' ')
+    for (const s of texts) {
+      if (!dict[s]) errors.push(`sin inglés: «${s}»`)
+      else if (marks(s) !== marks(dict[s])) warnings.push(`el inglés no nombra las mismas jugadas: «${s}»`)
+      if (dict[s]) for (const m of badMoveMarks(dict[s])) errors.push(`inglés: ${m} no es una jugada («${dict[s]}»)`)
+    }
+    for (const s of Object.keys(dict)) if (!texts.includes(s)) errors.push(`traducción sin usar: «${s}»`)
+    if (!errors.length && !flag('fast') && ENGINE) {
+      await fill([
+        ...moves.flatMap((m): [string, string | null][] => [[m.fen, null], ...[m.san, ...m.also].map((s): [string, string] => [m.fen, s])]),
+        ...faults.flatMap((f): [string, string | null][] => [[f.fen, f.good ?? null], [f.fen, f.san]]),
+      ])
+      for (const m of moves) {
+        const r = assessGuideMove(m, best(m.fen), play(m.fen, m.san), m.also.map((san) => ({ san, played: play(m.fen, san) })))
+        errors.push(...r.errors.map((e) => `${m.where}: ${e} (${m.fen})`))
+        warnings.push(...r.warnings.map((e) => `${m.where}: ${e} (${m.fen})`))
+      }
+      for (const f of faults) {
+        const loss = (f.good ? play(f.fen, f.good) : (best(f.fen)[0]?.score ?? 0)) - play(f.fen, f.san)
+        if (loss < 50) errors.push(`${f.where}: ${f.san} no es un error (solo pierde ${loss}) (${f.fen})`)
+      }
+    }
+    warned += warnings.length
+    if (warnings.length) console.warn(`! guía ${id}\n  ${warnings.join('\n  ')}`)
+    if (errors.length) {
+      bad++
+      console.error(`✗ guía ${id}\n  ${errors.join('\n  ')}`)
+    } else console.log(`✓ guía ${id}: ${g.lines.length} líneas, ${moves.length} jugadas del alumno, ${faults.length} errores comprobados`)
+  }
+  if (flag('strict') && warned) bad++
+  return bad
 }

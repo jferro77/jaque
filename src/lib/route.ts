@@ -13,7 +13,8 @@ export type View =
   | { name: 'home' }
   | { name: 'puzzles'; theme?: string; review?: boolean; /** Diversión F5: puzzles del bloque (tarea del plan). */ count?: number }
   /** `line`: practicar esa línea (`lineId`) sin pasar por el repertorio; `back`, de dónde se viene. */
-  | { name: 'openings'; line?: string; back?: View }
+  /** `guide`: la guía de una apertura; `part`, lo que se está estudiando de ella (`lib/guide.ts`). */
+  | { name: 'openings'; line?: string; guide?: string; part?: string; back?: View }
   | { name: 'lessons'; lessonId?: string; tab?: 'practices' | 'masters'; practice?: string; master?: string; boss?: string; list?: boolean }
   /** `lessonId`: solo los ejercicios de esa lección (una lección «agrietada» del mapa). */
   | { name: 'lessonReview'; lessonId?: string }
@@ -78,6 +79,8 @@ export function viewToSearch(v: View): string {
       break
     case 'openings':
       if (v.line) p.set('linea', v.line)
+      if (v.guide) p.set('guia', v.guide)
+      if (v.guide && v.part) p.set('parte', v.part)
       break
     case 'lessonReview':
       if (v.lessonId) p.set('id', v.lessonId)
@@ -141,7 +144,7 @@ export function viewFromSearch(search: string): View {
         ...(p.get('vista') === 'lista' && { list: true }),
       }
     case 'openings':
-      return { name, ...(opt('linea') && { line: opt('linea') }) }
+      return { name, ...(opt('linea') && { line: opt('linea') }), ...(opt('guia') && { guide: opt('guia'), ...(opt('parte') && { part: opt('parte') }) }) }
     case 'lessonReview':
       return { name, ...(opt('id') && { lessonId: opt('id') }) }
     case 'review': {

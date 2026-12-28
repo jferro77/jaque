@@ -50,7 +50,7 @@ pequeña: decirlo así. No prometer que un gambito «gana solo».
 14. **Partidas modelo**: 2 o 3 por apertura, históricas y comprobadas, con comentarios propios.
 
 ## Fases
-1. **El danés completo, como modelo** (1–6). Formato de datos de una «guía» y su validador, pantalla de la apertura con los tres niveles, y el
+1. ✅ **El danés completo, como modelo** (1–6). Formato de datos de una «guía» y su validador, pantalla de la apertura con los tres niveles, y el
    danés entero. El buscador lleva a la guía cuando existe. Es el molde de las demás: cuidar que el formato sirva para blancas y negras.
 2. **Alien y Smith-Morra, con su ficha sincera** (9, parte de 10). Alien: también qué hacer si no juegan 5…h6 (la mitad de las veces).
 3. **Encontrar tu apertura** (7, 8).
@@ -66,3 +66,41 @@ pequeña: decirlo así. No prometer que un gambito «gana solo».
 **Hecho cuando** (cada fase): tipos, lint, Vitest, `validate:content`, build y Playwright pasan; mirado en móvil a 375 px en los dos temas y modos;
 textos en inglés; sin regresiones; paso de tutorial provisional si la función ya se ve; `docs/STATUS.md` al día; commit y push (la web se publica
 sola), comprobando que la web sirve la versión nueva.
+
+## Cómo se hace una guía (hecho en la fase 1)
+Una guía son tres JSON y una línea; las pantallas no se tocan.
+
+| Fichero | Qué es |
+|---|---|
+| `src/content/guides/<id>.json` | La guía en español. Tipos y comprobaciones: `src/lib/guide.ts` (`Guide`, `checkGuide`) |
+| `src/content/guides-en/<id>.json` | Diccionario «texto español → inglés», completo y sin sobras |
+| `src/content/guide-stats/<id>.json` | Frecuencias. **Se genera**, no se escribe |
+| `src/content/guideIndex.ts` | Una entrada: nombre en los dos idiomas, color, ECO, inicio y otras formas de buscarla |
+
+**Pasos**
+1. `node scripts/guide-stats.ts extract alien="e4 c6 d4 d5 …" morra="e4 c5 d4"` (≈1 min; varias aperturas a la vez). Pide la muestra de `.cache/`.
+   La raíz debe ser la posición más temprana de la que salga alguna línea (en el danés, `e4 e5 d4`).
+2. `node scripts/guide-stats.ts at <id> "e4 c5 d4 …" --min=5`: qué responden ahí y cómo les va. Suma los órdenes de jugadas distintos.
+3. `node scripts/probe-position.ts "moves:…"` para elegir las respuestas. Escribir la guía.
+4. `node scripts/guide-stats.ts write <id>` cada vez que cambien las líneas; después `npm run validate:content -- --guides` (≈2 min la primera
+   vez; luego solo lo nuevo).
+
+**El formato**
+- `lines`: la primera es la principal (`depth` 1, `from` 0). Las demás llevan en `from` la media jugada del rival que les da nombre y acaban en
+  jugada del alumno. `mistake`: la media jugada en la que el rival falla (`from` o posterior); así entra en «Castiga el error».
+- `also`: otras jugadas buenas en una posición. Se aceptan sin contarlas como fallo. Ponerlas sobre todo en los castigos.
+- `notes`: una por posición (jugadas hechas hasta ahí), compartida por todas las líneas que pasan por ella. Obligatoria en cada jugada del alumno
+  desde `from` y en la respuesta del rival. `arrow`: lo que ataca o adonde va la pieza que está en la primera casilla. Máximo 170 caracteres.
+- `cost`: lo que pierde la jugada según el motor. Obligatorio si pierde más de 60; la app lo enseña. Es lo que marca «gambito» sin aflojar el resto.
+- `plans`: el rival no mueve mientras se colocan las piezas; ninguna puede dar jaque. `avoid`: el fallo, su castigo y la jugada buena (la misma
+  que enseñan las líneas).
+- Las jugadas dentro de un texto van entre llaves, en inglés: `{Nf3}`. Las columnas, sin llaves: «columna d».
+- En una posición solo se enseña una jugada: el validador avisa si dos líneas se contradicen, aunque lleguen por distinto orden.
+- Vale para negras: `color: "black"`. Probado con una guía de prueba (`guide.test.ts`), aún con ninguna de verdad.
+
+**Lo que comprueba el validador**: todo lo anterior, que las respuestas frecuentes (una de cada 200 partidas de la apertura) tienen línea, que cada
+castigo gana algo y que cada error lo es. **Lo que no comprueba**: que el texto diga la verdad. Releer cada nota con la posición delante; en
+el danés salieron así varias frases falsas (una pieza clavada que «ataca», quién recupera qué).
+
+**Para la fase 2**: la ficha sincera puede salir de `honest`, `cost` y las frecuencias; hoy `honest` es una sola frase. Con el Alien habrá pocas
+partidas: por debajo de 50 en una posición la app ya dice «pocos datos» (`FEW_GAMES`).

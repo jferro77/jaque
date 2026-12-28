@@ -121,6 +121,8 @@ export default defineConfig({
           // Un trozo por lección: N1-TAC-03-<hash>.js
           'assets/N[0-9]-*.js',
           'assets/repertoireData-*.js',
+          // Una guía de apertura con sus frecuencias, y su inglés: guia-danes-<hash>.js, guia-en-danes-<hash>.js
+          'assets/guia-*.js',
           'assets/supabase-*.js',
           // Solo las fuentes latinas: las demás las pide el navegador si hacen falta (unicode-range).
           'assets/*-{latin-ext,cyrillic,cyrillic-ext,greek,greek-ext,vietnamese,thai}-*.woff2',
@@ -213,6 +215,12 @@ export default defineConfig({
             { name: 'dexie', test: /node_modules[\\/]dexie[\\/]/ },
             // Se carga con import() (src/lib/supabase.ts); el nombre fijo deja sacarlo del precache.
             { name: 'supabase', test: /node_modules[\\/]@supabase[\\/]/ },
+            // Cada guía de apertura, en un trozo con nombre propio (fuera del precache: se guarda al abrirla).
+            {
+              debugName: 'guias',
+              name: (id: string) => id.replace(/^.*[\\/]content[\\/]guides?(-en)?(?:-stats)?[\\/](.+)\.json.*$/, 'guia$1-$2'),
+              test: /[\\/]src[\\/]content[\\/]guides?(-en|-stats)?[\\/].+\.json/,
+            },
           ],
         },
       },

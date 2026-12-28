@@ -35,6 +35,10 @@ import { pillarSoft as soft } from '../lessons/look'
 import { coverage, repertoireGaps, repLimit, replyStatus, type ReplyRecord, type ReplyStatus } from '../../lib/deviations'
 import { currentLevel } from '../plan/level'
 import { addRepertoireLine, backfillReplies } from './replyStore'
+import { gradablePlies } from './guideStore'
+import { GuideCards, GuideResults } from './GuideCards'
+import { findGuides, guideOfRep } from '../../content/guideIndex'
+import { loadGuide, type LoadedGuide } from '../../content/guides'
 import { CoverageRing, GapAnswer, GapList } from './RepGaps'
 import { lineLevel, plyLabel, useExplorer } from './explorerData'
 import { moveStat } from '../../lib/explorer'
@@ -70,7 +74,7 @@ function CoachTip({ text, mood = 'explica', testId }: { text: string; mood?: Coa
 type LineWithDue = RepertoireLine & { due: number; total: number; learned: boolean; /** Diversión F6: peor salud de sus jugadas (0–1). */ health: number }
 
 /** Entrenador de aperturas tipo MoveTrainer: aprender una línea y repasarla con FSRS. */
-export default function OpeningTrainer({ onChooseRepertoire, onLesson, onDefend }: { onChooseRepertoire?: () => void; onLesson?: (id: string) => void; /** Diversión F6: «defiende tu repertorio». */ onDefend?: () => void } = {}) {
+export default function OpeningTrainer({ onChooseRepertoire, onLesson, onDefend, onGuide }: { onChooseRepertoire?: () => void; /** Abrir la guía de una apertura. */ onGuide?: (id: string) => void; onLesson?: (id: string) => void; /** Diversión F6: «defiende tu repertorio». */ onDefend?: () => void } = {}) {
   const [lines, setLines] = useState<LineWithDue[]>([])
   const [session, setSession] = useState<{ line: RepertoireLine; learn: boolean } | null>(null)
   /** Libro de aperturas, para el ECO de cada línea de repertorio (las guardadas antes llevan el de la opción). */
@@ -218,7 +222,8 @@ export default function OpeningTrainer({ onChooseRepertoire, onLesson, onDefend 
           </div>
         </CoachSays>
       )}
-      {gaps.length > 0 && <GapList gaps={gaps} dataFor={(g) => explorer.get(gapLevel(g))} locked={lines.length >= limit.lines} limit={limit.lines} onAnswer={setAnswering} />}
+      {gaps.length > 0 && <GapList gaps={gaps} dataFor={(g) => explorer.get(gapLevel(g))} locked={lines.filter((l) => !guideOfRep(l.repId)).length >= limit.lines} limit={limit.lines} onAnswer={setAnswering} />}
+      {onGuide && <GuideCards onOpen={onGuide} />}
       <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <section aria-labelledby="rep-title" data-tour="opening-mine">
           <h2 id="rep-title" className="mb-3 text-xl">
@@ -317,7 +322,7 @@ export default function OpeningTrainer({ onChooseRepertoire, onLesson, onDefend 
             })}
           </div>
         </section>
-        <AddLine onAdded={reload} />
+        <AddLine onAdded={reload} onGuide={onGuide} />
       </div>
     </div>
   )
@@ -326,21 +331,32 @@ export default function OpeningTrainer({ onChooseRepertoire, onLesson, onDefend 
 /** Agrupa las líneas por opción de repertorio del curso; las líneas sueltas, al final. */
 function groupLines(lines: LineWithDue[]): [string, LineWithDue[]][] {
   const groups = new Map<number, LineWithDue[]>()
+  const guided = new Map<string, LineWithDue[]>()
   for (const l of [...lines].sort((x, y) => x.addedAt - y.addedAt)) {
+    const g = guideOfRep(l.repId)
+    if (g) {
+      guided.set(g.id, [...(guided.get(g.id) ?? []), l])
+      continue
+    }
     const i = REPERTOIRES.findIndex((r) => r.id === l.repId)
     // Orden del curso (nivel y casilla: blancas, 1.e4, 1.d4); las líneas sueltas, al final.
     const k = i < 0 ? REPERTOIRES.length : i
     groups.set(k, [...(groups.get(k) ?? []), l])
   }
-  return [...groups]
-    .sort(([a], [b]) => a - b)
-    .map(([k, g]): [string, LineWithDue[]] => [REPERTOIRES[k]?.name ?? t('Otras líneas'), g])
+  const loose = groups.get(REPERTOIRES.length)
+  groups.delete(REPERTOIRES.length)
+  return [
+    ...[...groups].sort(([a], [b]) => a - b).map(([k, g]): [string, LineWithDue[]] => [REPERTOIRES[k].name, g]),
+    // Las guías, con el nombre con que se guardaron sus líneas (en el idioma de entonces).
+    ...[...guided.values()].map((g): [string, LineWithDue[]] => [g[0].name.split(' — ')[0], g]),
+    ...(loose ? [[t('Otras líneas'), loose] as [string, LineWithDue[]]] : []),
+  ]
 }
 
 /** Las defensas y contragambitos se estudian con negras; el resto, con blancas. */
 const defaultColor = (name: string): Color => (/Defen[cs]e|Countergambit|Declined/.test(name) ? 'black' : 'white')
 
-function AddLine({ onAdded }: { onAdded: () => void }) {
+function AddLine({ onAdded, onGuide }: { onAdded: () => void; onGuide?: (id: string) => void }) {
   const [all, setAll] = useState<Opening[]>([])
   const [q, setQ] = useState('')
   /** null: cada resultado usa el color que le corresponde (defensas con negras). */
@@ -387,9 +403,10 @@ function AddLine({ onAdded }: { onAdded: () => void }) {
         </Notice>
       )}
       {q.length >= 2 && all.length === 0 && !loadError && <p className="text-gray-400">{t('Cargando aperturas…')}</p>}
-      {q.length >= 2 && all.length > 0 && results.length === 0 && (
+      {q.length >= 2 && all.length > 0 && results.length === 0 && findGuides(q).length === 0 && (
         <p className="text-gray-400">{t('No hay ninguna apertura con «{q}». Prueba con otro nombre o un código ECO (B12).', { q })}</p>
       )}
+      {onGuide && q.length >= 2 && <GuideResults guides={findGuides(q)} onOpen={onGuide} />}
       <ul className="max-h-[60vh] space-y-1 overflow-y-auto">
         {results.map((o) => {
           const side = color ?? defaultColor(o.name)
@@ -441,7 +458,16 @@ export function TrainSession({
   const [lesson] = useState(() => lineLesson(line))
   /** Nota del autor para la jugada `i` (JQ-003), si la tiene; si no, se explica con `moveIdea`. */
   const [rep] = useState(() => REPERTOIRES.find((r) => r.id === line.repId))
-  const keyNote = (i: number) => moveNote(rep, steps.slice(0, i + 1).map((x) => x.san))
+  /** Línea de una guía: el porqué de cada jugada está allí. */
+  const [guide, setGuide] = useState<LoadedGuide | null>(null)
+  const guideId = guideOfRep(line.repId)?.id
+  useEffect(() => {
+    if (guideId) loadGuide(guideId).then(setGuide, () => {})
+  }, [guideId])
+  const keyNote = (i: number) => {
+    const sans = steps.slice(0, i + 1).map((x) => x.san)
+    return guide?.guide.notes[sans.join(' ')]?.text ?? moveNote(rep, sans)
+  }
   /** Idea de la última jugada tuya (M-07): se cuenta en el momento de jugarla. */
   const [idea, setIdea] = useState<string | null>(null)
   /** Jugada fuera del repertorio (A-03): si pierde algo, se dice qué. */
@@ -475,7 +501,8 @@ export function TrainSession({
   const [inRepertoire, setInRepertoire] = useState(!free)
 
   async function saveCards() {
-    for (const s of steps.filter((x) => x.byUser)) {
+    const plies = new Set(await gradablePlies(line, steps.filter((x) => x.byUser).map((x) => x.ply)))
+    for (const s of steps.filter((x) => plies.has(x.ply))) {
       const wrong = errors.has(s.ply)
       const grade = wrong
         ? Rating.Again

@@ -8,6 +8,7 @@ import { openingCardId, localSan } from '../../lib/openings'
 import { openingXp } from '../../lib/xp'
 import { cardHealth, isRescue } from '../../lib/memory'
 import { DEFEND_ROUNDS, endedLine, expectedMoves, lineUrgency, liveLines, rivalMove, roundColor, userTurn } from '../../lib/defend'
+import { gradablePlies } from './guideStore'
 import { newSessionId, nextCombo, type SessionResult } from '../../lib/session'
 import { award } from '../gamification/store'
 import SessionEnd from '../gamification/SessionEnd'
@@ -91,10 +92,10 @@ export default function DefendRun({ onExit, onOpenings }: { onExit: () => void; 
     const rescue = clean && pool.rescue.has(line.id)
     setEnded({ line, clean, rescue })
     const userPlies = line.uci.map((_, i) => i).filter((i) => userTurn(line.color, i))
-    for (const i of userPlies) {
-      const grade = errs.has(i) ? Rating.Again : gradeFromResult({ correct: true, ms: times.current[i] })
-      void gradeCard('opening', openingCardId(line.id, i), line.id, grade)
-    }
+    const ms = { ...times.current }
+    void gradablePlies(line, userPlies).then(async (plies) => {
+      for (const i of plies) await gradeCard('opening', openingCardId(line.id, i), line.id, errs.has(i) ? Rating.Again : gradeFromResult({ correct: true, ms: ms[i] }))
+    })
     const xp = openingXp(userPlies.length - [...errs].filter((i) => userPlies.includes(i)).length)
     // Diversión F9: una línea ya premiada hoy no vuelve a dar XP (el contador se corrige al saberlo).
     void award('opening', xp, line.id, { oncePerDay: true }).then((a) => {

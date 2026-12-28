@@ -48,6 +48,7 @@ const GameReviewView = lazy(() => import('./features/review/GameReviewView'))
 const MistakeTrainer = lazy(() => import('./features/review/MistakeTrainer'))
 const SafeMoveGame = lazy(() => import('./features/review/SafeMoveGame'))
 const ConvertPage = lazy(() => import('./features/review/ConvertPage'))
+const OpeningGuide = lazy(() => import('./features/openings/OpeningGuide'))
 const LinePractice = lazy(() => import('./features/openings/LinePractice'))
 const PlayVsEngine = lazy(() => import('./features/review/PlayVsEngine'))
 const PlayPage = lazy(() => import('./features/play/PlayPage'))
@@ -652,7 +653,17 @@ export default function App() {
             onPlay={(fen, color, title) => go({ name: 'play', fen, color, title, back: view.back ?? { name: 'openings' } })}
           />
         )}
-        {view.name === 'openings' && !view.line && <OpeningTrainer onChooseRepertoire={() => go({ name: 'repertoire' })} onLesson={openLesson} onDefend={() => go({ name: 'defend' })} />}
+        {view.name === 'openings' && !view.line && view.guide && (
+          <OpeningGuide
+            key={view.guide}
+            id={view.guide}
+            part={view.part}
+            onPart={(part) => go({ name: 'openings', guide: view.guide, part })}
+            onExit={() => go({ name: 'openings' })}
+            onPlay={(fen, color, title) => go({ name: 'play', fen, color, title, back: view })}
+          />
+        )}
+        {view.name === 'openings' && !view.line && !view.guide && <OpeningTrainer onGuide={(guide) => go({ name: 'openings', guide })} onChooseRepertoire={() => go({ name: 'repertoire' })} onLesson={openLesson} onDefend={() => go({ name: 'defend' })} />}
         {view.name === 'record' && <RecordGame v960={!!view.v960} onSaved={(id) => go({ name: 'review', gameId: id }, true)} />}
         {view.name === 'analysis' && <AnalysisPage onSaved={openGame} onPlay={(fen, color) => go({ name: 'play', fen, color, back: { name: 'analysis' } })} />}
         {view.name === 'account' && <AccountPage onGuide={() => go({ name: 'guide' })} onPrivacy={() => go({ name: 'privacy' })} />}

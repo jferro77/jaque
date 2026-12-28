@@ -3,6 +3,7 @@ import { reviveCard, type SrsCard } from './srs'
 import { mergePath, type PathSave } from './lessonPath'
 import { mergeMarks, type DayMarks } from './missions'
 import { mergeCollection, reviveCollection } from './collection'
+import { GUIDE_KEY, mergeGuideProgress, reviveGuideProgress } from './guideProgress'
 
 /**
  * Qué tablas se sincronizan y cómo (ver `sync.ts`), y el registro de cambios pendientes.
@@ -121,6 +122,9 @@ export function mergeSetting(a: Rec, b: Rec): Rec | null {
     if (!a.value || !b.value) return null
     return { key: 'collection', value: mergeCollection(reviveCollection(a.value), reviveCollection(b.value)), updatedAt: Math.max(num(a.updatedAt), num(b.updatedAt)) }
   }
+  // Guías de apertura: lo aprendido en cualquiera de los dos lados y el nivel más alto.
+  if (typeof a.key === 'string' && a.key.startsWith(GUIDE_KEY) && a.key === b.key)
+    return { key: a.key, value: mergeGuideProgress(reviveGuideProgress(a.value), reviveGuideProgress(b.value)), updatedAt: Math.max(num(a.updatedAt), num(b.updatedAt)) }
   if (a.key === 'dailyMissions' && b.key === 'dailyMissions') {
     const va = a.value as { day?: unknown; at?: unknown } | null
     const vb = b.value as { day?: unknown; at?: unknown } | null

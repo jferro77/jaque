@@ -1,0 +1,130 @@
+import { readFileSync } from 'node:fs'
+import { expect, test, type Page } from '@playwright/test'
+import { settled, skipOnboarding, typeMove, watchErrors } from './helpers.ts'
+
+interface Line { id: string; depth: number; name: string; san: string; from: number; mistake?: number }
+const guide = JSON.parse(readFileSync('src/content/guides/danes.json', 'utf8')) as { lines: Line[] }
+/** Jugada en español, como la escribe la gente (sin jaques ni capturas ambiguas: el campo las acepta). */
+const es = (san: string) => san.replace(/[KQRBN]/g, (c) => ({ K: 'R', Q: 'D', R: 'T', B: 'A', N: 'C' })[c]!)
+const line = (id: string) => guide.lines.find((l) => l.id === id)!
+const mine = (l: Line, start: number) => l.san.split(' ').filter((_, i) => i > start && i % 2 === 0)
+
+test.use({ viewport: { width: 375, height: 812 } })
+test.beforeEach(async ({ page }) => skipOnboarding(page))
+
+const follow = (page: Page) => page.getByRole('button', { name: 'Seguir', exact: true })
+
+/** Juega una línea guiada y luego de memoria. */
+async function learn(page: Page, l: Line) {
+  for (const san of mine(l, l.from)) {
+    await typeMove(page, es(san))
+    await follow(page).click()
+  }
+  await page.getByRole('button', { name: '¡Vamos!' }).click()
+  for (const san of mine(l, l.from)) await typeMove(page, es(san))
+  await expect(page.getByTestId('part-done')).toBeVisible()
+}
+
+test('buscar «danés» lleva a la guía; se elige nivel, se aprende una respuesta y se sube sin perder nada', async ({ page }) => {
+  const log = watchErrors(page)
+  await page.goto('/?v=openings')
+  await settled(page)
+  await page.getByLabel('Buscar apertura').fill('danés')
+  await page.getByTestId('guide-results').getByTestId('guide-danes').click()
+  await expect(page).toHaveURL(/guia=danes/)
+  await expect(page.getByTestId('guide-next')).toHaveCount(0)
+  await page.getByTestId('depth-2').click()
+  await expect(page.getByTestId('guide-progress')).toHaveText(/^0 de /)
+
+  // La clavada 6…Ag4: castigo sin ayuda, pista y de memoria.
+  await page.getByTestId('part-l:d6-bg4').click()
+  await expect(page.getByText('¡Ag4 es un error! ¿Cómo lo castigas?')).toBeVisible()
+  await learn(page, line('d6-bg4'))
+  await expect(page.getByTestId('part-done')).toContainText('Siguiente')
+  await page.getByRole('button', { name: 'Volver a la guía' }).click()
+  await expect(page.getByTestId('guide-progress')).toHaveText(/^1 de /)
+
+  await page.getByTestId('depth-3').click()
+  await expect(page.getByTestId('guide-progress')).toHaveText(/^1 de /)
+
+  // Está en el repertorio y el repaso de siempre cuenta el porqué de la guía.
+  await page.goto('/?v=openings')
+  await settled(page)
+  const rep = page.locator('[data-tour="opening-mine"]')
+  await expect(rep.getByText('Gambito danés')).toBeVisible()
+  await rep.getByRole('button', { name: 'Aprender', exact: true }).click()
+  await expect(page.getByTestId('move-note')).toContainText('Ocupas el centro')
+  log.check()
+})
+
+test('la línea principal, el plan y lo que no debes hacer', async ({ page }) => {
+  const log = watchErrors(page)
+  await page.goto('/?v=openings&guia=danes')
+  await page.getByTestId('depth-1').click()
+  await page.getByRole('button', { name: 'Empezar' }).click()
+  const main = guide.lines[0]
+  // Desde el principio: la primera jugada también es tuya.
+  await expect(page.getByText('Juega e4')).toBeVisible()
+  for (const san of mine(main, -1)) {
+    await typeMove(page, es(san))
+    if (san === 'c3') await expect(page.getByText('Según el ordenador, te cuesta 0,4 de peón.')).toBeVisible()
+    await follow(page).click()
+  }
+  await page.getByRole('button', { name: '¡Vamos!' }).click()
+  for (const san of mine(main, -1)) await typeMove(page, es(san))
+  await expect(page.getByTestId('part-done')).toBeVisible()
+
+  await page.goto('/?v=openings&guia=danes&parte=p:dos')
+  for (const m of ['Cd5', 'Cg3', 'Tad1', 'Tfe1']) {
+    await expect(page.getByText(`Juega ${m}`)).toBeVisible()
+    await typeMove(page, m)
+    await follow(page).click()
+  }
+  await page.getByRole('button', { name: 'Juégalo contra el entrenador' }).click()
+  await expect(page).toHaveURL(/v=play/)
+  await page.goBack()
+
+  await page.goto('/?v=openings&guia=danes&parte=a:mate')
+  await page.getByRole('button', { name: 'Jugar la buena' }).click()
+  await typeMove(page, 'Df3')
+  await expect(page.getByText('Esa es la que no. Prueba con la flecha.')).toBeVisible()
+  await typeMove(page, 'Cxc3')
+  await follow(page).click()
+  await expect(page.getByTestId('part-done')).toBeVisible()
+  log.check()
+})
+
+test('«Castiga el error»: una tanda completa', async ({ page }) => {
+  const log = watchErrors(page)
+  const wrong = guide.lines.filter((l) => l.mistake !== undefined)
+  await page.goto('/?v=openings&guia=danes')
+  await page.getByTestId('depth-2').click()
+  await page.getByRole('tab', { name: 'Castiga' }).click()
+  await page.getByTestId('punish-start').click()
+  await expect(page.getByTestId('guide-run')).toContainText('1 de 6')
+  // No se sabe qué errores tocan: se falla a propósito y se juega la que dice el entrenador, hasta el final de la tanda.
+  const hint = page.getByRole('button', { name: 'Pista' })
+  const end = page.getByTestId('punish-again')
+  for (let k = 0; k < 40; k++) {
+    await expect(hint.or(end)).toBeVisible()
+    if (await end.isVisible()) break
+    await typeMove(page, 'a3')
+    const say = page.getByText(/(Aquí se juega|es buena\. Aquí seguimos con) .+/)
+    await expect(say).toBeVisible()
+    await typeMove(page, /(?:se juega|seguimos con) (\S+?)\. ?/.exec(`${await say.textContent()} `)![1])
+    await expect(say).toHaveCount(0)
+  }
+  expect(wrong.length).toBeGreaterThan(6)
+  await expect(end).toBeVisible()
+  log.check()
+})
+
+test('en inglés, la guía entera sale en inglés', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('jaque:lang', 'en'))
+  await page.goto('/?v=openings&guia=danes')
+  await expect(page.getByRole('heading', { name: 'Danish Gambit' })).toBeVisible()
+  await page.getByTestId('depth-3').click()
+  await expect(page.getByText('They take both pawns')).toBeVisible()
+  await page.goto('/?v=openings&guia=no-existe')
+  await expect(page.getByText('That guide does not exist')).toBeVisible()
+})

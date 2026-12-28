@@ -225,6 +225,9 @@ describe('sync', () => {
     expect(mergeSetting(dp('2026-01-02', 1), dp('2026-01-03', 0))).toEqual(dp('2026-01-03', 0))
     expect(mergeSetting(dp('2026-01-03', 0), dp('2026-01-02', 1))).toEqual(dp('2026-01-03', 0))
     expect(mergeSetting(dp('2026-01-02', 7, 'a'), dp('2026-01-02', 7, 'b'))).toEqual(mergeSetting(dp('2026-01-02', 7, 'b'), dp('2026-01-02', 7, 'a')))
+    // Guías de apertura: se suma lo aprendido en los dos dispositivos y queda el nivel más alto.
+    const gu = (depth: number, done: Record<string, number>, updatedAt: number) => ({ key: 'guide:danes', value: { depth, done }, updatedAt })
+    expect(mergeSetting(gu(1, { 'l:a': 5 }, 9), gu(2, { 'l:b': 7 }, 3))).toEqual(gu(2, { 'l:a': 5, 'l:b': 7 }, 9))
     expect(mergeSetting({ key: 'dailyGoal', value: 1, updatedAt: 1 }, { key: 'dailyGoal', value: 2, updatedAt: 2 })).toBeNull()
   })
 

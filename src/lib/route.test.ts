@@ -24,6 +24,8 @@ describe('rutas', () => {
     expect(roundTrip({ name: 'mistakes', mode: 'safe' })).toEqual({ name: 'mistakes', gameId: undefined, mode: 'safe' })
     expect(roundTrip({ name: 'openings' })).toEqual({ name: 'openings' })
     expect(roundTrip({ name: 'openings', line: 'w:e2e4 e7e5' })).toEqual({ name: 'openings', line: 'w:e2e4 e7e5' })
+    expect(roundTrip({ name: 'openings', guide: 'danes' })).toEqual({ name: 'openings', guide: 'danes' })
+    expect(roundTrip({ name: 'openings', guide: 'danes', part: 'l:bb4-toma' })).toEqual({ name: 'openings', guide: 'danes', part: 'l:bb4-toma' })
     expect(roundTrip({ name: 'progress' })).toEqual({ name: 'progress' })
     expect(roundTrip({ name: 'achievements' })).toEqual({ name: 'achievements' })
     expect(viewToSearch({ name: 'privacy' })).toBe('v=privacy')

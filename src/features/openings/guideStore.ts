@@ -1,0 +1,60 @@
+import { liveQuery } from 'dexie'
+import { useEffect, useState } from 'react'
+import { GUIDE_REP } from '../../content/guideIndex'
+import { sanLineToUci } from '../../lib/chess'
+import { Chess } from '../../lib/chessjs'
+import { db, getSetting, gradeCard, setSetting, type JaqueDB, type RepertoireLine } from '../../lib/db'
+import { GUIDE_KEY, guideTurn, NO_PROGRESS, reviveGuideProgress, sansOf, type Depth, type Guide, type GuideLine, type GuideProgress } from '../../lib/guide'
+import { lineId, openingCardId } from '../../lib/openings'
+import { Rating } from '../../lib/srs'
+
+const read = async (id: string, d: JaqueDB = db) => reviveGuideProgress(await getSetting<unknown>(GUIDE_KEY + id, null, d))
+
+/** Progreso de una guía, al día aunque cambie en otra pestaña o al sincronizar; undefined mientras se lee. */
+export function useGuideProgress(id: string): GuideProgress | undefined {
+  const [p, setP] = useState<{ id: string; value: GuideProgress }>()
+  useEffect(() => {
+    const sub = liveQuery(() => read(id)).subscribe({
+      next: (value) => setP({ id, value }),
+      error: (e) => {
+        console.error('[jaque] Guía:', e)
+        setP({ id, value: NO_PROGRESS })
+      },
+    })
+    return () => sub.unsubscribe()
+  }, [id])
+  return p?.id === id ? p.value : undefined
+}
+
+async function update(id: string, f: (p: GuideProgress) => GuideProgress, d: JaqueDB) {
+  await d.transaction('rw', d.settings, d.syncMeta, async () => setSetting(GUIDE_KEY + id, f(await read(id, d)), d))
+}
+
+/** Cambia de nivel sin perder nada de lo hecho. */
+export const setGuideDepth = (id: string, depth: Depth, d: JaqueDB = db) => update(id, (p) => ({ ...p, depth }), d)
+
+export const markGuidePart = (id: string, key: string, d: JaqueDB = db) => update(id, (p) => ({ ...p, done: { ...p.done, [key]: p.done[key] ?? Date.now() } }), d)
+
+/** Línea del repertorio que sale de una línea de la guía. */
+export function repLine(g: Guide, l: GuideLine): Omit<RepertoireLine, 'addedAt'> {
+  const uci = sanLineToUci(new Chess().fen(), sansOf(l.san))
+  return { id: lineId(g.color, uci), name: `${g.name} — ${l.name}`, eco: g.eco, color: g.color, uci, repId: GUIDE_REP + g.id }
+}
+
+/**
+ * Línea aprendida: entra en el repertorio (si ya estaba, se queda como estaba) y sus jugadas pasan al repaso. Las
+ * jugadas anteriores a la desviación ya se repasan en la línea principal: no se repiten en cada una.
+ */
+export async function learnGuideLine(g: Guide, l: GuideLine, errors: ReadonlySet<number>, d: JaqueDB = db): Promise<void> {
+  const line = repLine(g, l)
+  if (!(await d.repertoire.get(line.id))) await d.repertoire.put({ ...line, addedAt: Date.now() })
+  for (let i = l.from; i < line.uci.length; i++)
+    if (guideTurn(g.color, i)) await gradeCard('opening', openingCardId(line.id, i), line.id, errors.has(i) ? Rating.Again : Rating.Good, d)
+}
+
+/** Medias jugadas de una línea que se repasan: todas, salvo en las de guía ya aprendidas (solo las que tienen tarjeta). */
+export async function gradablePlies(line: Pick<RepertoireLine, 'id' | 'repId'>, plies: number[]): Promise<number[]> {
+  if (!line.repId?.startsWith(GUIDE_REP)) return plies
+  const have = new Set((await db.cards.where('ref').equals(line.id).toArray()).map((c) => c.id))
+  return have.size ? plies.filter((i) => have.has(openingCardId(line.id, i))) : plies
+}

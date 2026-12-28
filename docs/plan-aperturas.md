@@ -62,10 +62,10 @@ pequeña: decirlo así. No prometer que un gambito «gana solo».
 2. ✅ **Alien y Smith-Morra, con su ficha sincera** (9, parte de 10). Alien: también qué hacer si no juegan 5…h6 (la mitad de las veces).
 3. ✅ **Encontrar tu apertura** (7, 8).
 4. ✅ **Practicar y mantener** (11, 12, 13).
-5. **Los demás gambitos, cómo defenderse de ellos y partidas modelo** (10, 14). Partida en dos para no bajar la calidad:
+5. ✅ **Los demás gambitos, cómo defenderse de ellos y partidas modelo** (10, 14). Partida en dos para no bajar la calidad:
    - 5a. ✅ **Stafford** (primera guía con negras), **las defensas** contra el danés, el Alien, el Smith-Morra y el Stafford, y **12 partidas
      comentadas** repartidas entre las 8 guías.
-   - 5b. **Evans, escocés, de Rey y Viena**: cada uno con su guía, su defensa y sus partidas, con el mismo molde. Pendiente.
+   - 5b. ✅ **Evans, escocés, de Rey y Viena**: cada uno con su guía, su defensa y tres partidas comentadas.
 6. **Los 30 repertorios con la misma profundidad.** Partir en tandas (6a, 6b…) antes que bajar la calidad; empezar por lo más jugado a nivel
    1000–1800: contra la Siciliana con blancas, y 1.e4 e5 con negras frente a 2.Ac4 y 2.Cc3.
 7. **Revisar todo** (ver también «Pendientes para la fase 7»): que nada falla y que no se ha roto nada de lo anterior (repaso, repertorios guardados, sincronización, copia, análisis,
@@ -125,7 +125,7 @@ el danés salieron así varias frases falsas (una pieza clavada que «ataca», q
 |---|---|
 | `results` | Partidas reales que llegaron a la apertura: ganadas, tablas y perdidas, desde tu lado |
 | `reach` | De cada 100 rivales, cuántos te dejan llegar a ella tras la primera jugada de cada uno |
-| `gives` | Lo que te falta de material al acabar la línea principal |
+| `gives` | Lo que entregas en la línea principal: lo que te falta durante al menos dos jugadas tuyas seguidas, aunque luego lo recuperes |
 | `worst` | Motor a profundidad 20: lo peor que te queda siguiendo la guía si el rival acierta siempre |
 | `traps` | De cada 100 rivales que entran, cuántos caen en un error que la guía castiga |
 | `parts` | Partes que hay que estudiar en cada nivel |
@@ -139,7 +139,7 @@ el danés salieron así varias frases falsas (una pieza clavada que «ataca», q
 - `traps` y `results` son de aficionados y no prometen nada: `results` cuenta a quien ya elige esa apertura, sepa o no jugarla.
 
 **Añadido en la fase 3 (encontrar tu apertura)**
-- `src/content/openingIndex.ts`: las 25 aperturas que se pueden aprender (4 guías y los repertorios, agrupados por apertura). **Al hacer una guía
+- `src/content/openingIndex.ts`: las 29 aperturas que se pueden aprender (8 guías y los repertorios, agrupados por apertura). **Al hacer una guía
   o un repertorio nuevo hay que apuntarlo aquí** y ejecutar `node scripts/opening-facts.ts`; si falta, falla Vitest.
 - `src/content/openingFacts.json` se genera, y todas las aperturas se miden igual: muestra de Lichess, media 1000–1900, tres tramos de nivel con el
   mismo peso (si no, una apertura parece distinta solo por quién la juega).
@@ -205,7 +205,39 @@ Wikipedia. El enlace va en `source` y se ve en la app. Los comentarios son nuest
 - Textos que dicen cuántos gambitos hay: paso `openings-guide` del tutorial (`steps.ts`) y su traducción.
 - Al releer, lo que más falló: «pieza de más» sin contar los peones, «está seguro» en casillas que sí se atacan y flechas tapadas por otra pieza.
 
+## Lo que deja la fase 5b (Evans, escocés, de Rey y Viena)
+- 16 guías en total: 8 gambitos y sus 8 defensas, 744 líneas y 24 partidas comentadas. Ya no quedan gambitos pendientes.
+- `givenUp` (`guideFactsBuild.ts`) miraba solo el final de la línea principal: el Gambito de Rey decía que no das «nada» y el Viena, «dos peones».
+  Ahora cuenta lo que falta un rato, no un instante. En las defensas sale siempre vacío, y hay prueba.
+- Lista de Aperturas: los gambitos van en rejilla de dos columnas, como las defensas (`GuideTile`). La tarjeta ancha queda para el buscador.
+- Orden que funciona al añadir: `guide-stats.ts write` → validador → `guide-facts.ts` → `opening-facts.ts`. Con las fichas al revés, falla.
+- Al releer, lo que más falló aquí: «gana la dama» cuando el rival podía tapar, «sin ningún riesgo» y «sus piezas siguen en casa» con una ya fuera.
+
+**Para la fase 6 (los 30 repertorios)**
+- Una guía de gambito tiene unas 60 líneas y un repertorio, 17 de media, con notas solo en español. Son unas 500 líneas: no caben en una sesión.
+- Decidir primero, en la 6a, cómo se unen las dos cosas. Propuesta: que un repertorio pase a ser una guía (mismo formato, validador, ficha, inglés
+  y pantallas) sin perder el progreso guardado: las tarjetas van por `repId`, así que hay que conservar los ids o migrarlos con prueba.
+- Varios repertorios son la misma apertura en niveles seguidos (Italiana 1, 2 y 3; Dos Caballos 1, 2 y 3; Gambito de Dama Rehusado 1, 2 y 3): una
+  sola guía con sus tres niveles los sustituye y ahorra trabajo.
+- Tandas, de lo más jugado a lo menos (media 1000–1800):
+
+| Tanda | Qué | Por qué |
+|---|---|---|
+| 6a | Con blancas contra la Siciliana | Es la respuesta más común que hoy va más corta: 1 línea en el nivel 1, 2 en el 2 y 5 en el 3 |
+| 6b | Con negras, 1.e4 e5 frente a 2.Ac4 y 2.Cc3 | Hoy hay una línea de cada una, y ninguna en el nivel 1. Enlazar con `contra-viena`, que ya cubre 2.Cc3 Cf6 3.f4 |
+| 6c | Italiana y Dos Caballos (blancas y negras) | Las que más se recomiendan al empezar |
+| 6d | Gambito de Dama Rehusado y Londres | Lo básico contra 1.d4 y con 1.d4 |
+| 6e | Caro-Kann, Escandinava y Escocesa | |
+| 6f | Española y Berlinesa | La Española es la más larga: 94 líneas |
+| 6g | Sicilianas con negras: Kan, Taimanov, Dragón, Najdorf | |
+| 6h | Eslava, Nimzoindia, India de Dama, India de Rey, Grünfeld, Cambio y Catalana | Lo menos jugado a este nivel |
+
+- Muestra: `guide-stats.ts extract` con la raíz más temprana (`e4 c5` para la 6a; `e4 e5` para la 6b, que ya está extraída como `contra-rey` en
+  `.cache/guides/`).
+- «Encuentra tu apertura» recomienda por ficha: al convertir un repertorio, comprobar que `openingFacts.json` y `study` siguen cuadrando.
+
 **Pendientes para la fase 7 (revisar todo)**
+- El buscador de aperturas queda muy abajo en la pantalla (debajo de los 8 gambitos, las 8 defensas y el repertorio). Pensar si sube arriba.
 - La web publicada bloquea tres letras incrustadas por su regla de seguridad (`font-src 'self'` en `public/_headers`): salen avisos en la consola.
 - En inglés, la ficha de los repertorios antiguos solo enseña el nombre y las jugadas: sus textos siguen en español.
 - No se han leído todas las explicaciones del rival que se sale del guion: se escriben solas y son muchas.

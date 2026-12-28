@@ -5,7 +5,7 @@
   "color": "black",
   "reachFrom": 2,
   "start": "e4 e5 f4",
-  "name": "Contra el Gambito de Rey",
+  "name": "Contra el gambito de Rey",
   "lead": "Toma en {f4} y contesta a casi todo con {d5}.",
   "honest": "Quedas igual o un poco mejor sin aprenderte ataques: devuelves el peón y sacas las piezas antes.",
   "groups": [
@@ -23,7 +23,7 @@
       "id": "principal",
       "depth": 1,
       "group": "nf3",
-      "name": "Contra el Gambito de Rey, de principio a fin",
+      "name": "Contra el gambito de Rey, de principio a fin",
       "san": "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 Bc4 Nxd5 O-O Be7 d4 O-O",
       "from": 0
     },

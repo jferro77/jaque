@@ -2916,3 +2916,18 @@ Pendiente: revisar a mano 10 partidas del usuario. Instalado en el móvil (ver a
 - Primera carga: 1.003 → 1.005 KB (321 KB comprimida, igual). Las guías nuevas pesan 4–10 KB comprimidas y se descargan al abrirlas.
 - Pruebas: 1.181 de Vitest, validador completo y las de Playwright, en verde.
 - Límites: el Alien es raro (2 de cada 100) y su defensa tiene pocas partidas. No probado en un móvil de verdad ni instalado (toca en la fase 9).
+
+### Aperturas a fondo, fase 5b: Evans, escocés, de Rey y Viena (2026-12-28)
+- **Cuatro gambitos nuevos con blancas** (`evans`, `escoces`, `rey`, `viena`) y **cómo defenderse de cada uno** (`contra-…`): 346 líneas, en español
+  y en inglés, con sus tres niveles y su ficha sincera. Cada gambito enlaza con su defensa y al revés. Con esto se cierra la fase 5.
+- **12 partidas comentadas más**, reales y con enlace a su fuente (24 en total). Entre ellas, la Inmortal y la Siempreviva.
+- Las 751 jugadas y los 98 errores de las ocho guías nuevas, comprobados con Stockfish, incluidas las preguntas de las partidas.
+- Salen en el buscador, en las preguntas y en la búsqueda por lo que quieres hacer. **Cambio**: a quien quiere trampas y se la juega se le
+  recomienda ahora el Viena (el rival falla primero en 51 de cada 100 partidas; en el danés, 42).
+- **Corregido «Lo que das» en la ficha**: ahora cuenta el peón entregado aunque luego se recupere.
+- Lista de gambitos en dos columnas: con ocho, la pantalla se hacía muy larga.
+- Tutorial: retocado «Aprende una a fondo» (ocho gambitos).
+- Primera carga: 1.005 → 1.007 KB. Las guías nuevas se descargan al abrirlas (7–10 KB comprimidas; más con el inglés).
+- Pruebas: 1.201 de Vitest, validador completo y 122 de Playwright, en verde. Mirado a 375 px en los dos temas y modos.
+- Límites: las partidas no se han contrastado con una segunda fuente. No probado en un móvil de verdad ni instalado (toca en la fase 9).
+- **Siguiente: fase 6**, los 30 repertorios, partida en tandas en `docs/plan-aperturas.md`.

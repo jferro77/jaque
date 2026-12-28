@@ -132,6 +132,10 @@ test('en inglés, la guía entera sale en inglés', async ({ page }) => {
 for (const [query, id, name, risk] of [
   ['caro-kann', 'alien', 'Alien Gambit', 'Alto'],
   ['sicilian', 'morra', 'Gambito Smith-Morra', 'Poco'],
+  ['evans', 'evans', 'Gambito Evans', 'Poco'],
+  ['scotch', 'escoces', 'Gambito escocés', 'Poco'],
+  ['c33', 'rey', 'Gambito de Rey', 'Medio'],
+  ['vienesa', 'viena', 'Gambito Viena', 'Poco'],
 ] as const)
   test(`buscar «${query}» lleva a la guía ${id}, con su ficha sincera y su línea principal`, async ({ page }) => {
     const log = watchErrors(page)
@@ -208,12 +212,12 @@ test('defenderse: del gambito a su defensa y vuelta, y se aprende la respuesta',
   log.check()
 })
 
-test('una partida comentada: se ve, se busca la jugada clave y queda hecha', async ({ page }) => {
+for (const id of ['morra', 'contra-viena']) test(`una partida comentada (${id}): se ve, se busca la jugada clave y queda hecha`, async ({ page }) => {
   const log = watchErrors(page)
-  const g = load('morra')
+  const g = load(id)
   const game = g.games.find((x) => x.stops.some((s) => s.ask))!
   const sans = game.san.split(' ')
-  await page.goto('/?v=openings&guia=morra')
+  await page.goto(`/?v=openings&guia=${id}`)
   await page.getByTestId('depth-1').click()
   await page.getByRole('tab', { name: 'Partidas' }).click()
   await page.getByTestId(`part-j:${game.id}`).click()
@@ -228,7 +232,7 @@ test('una partida comentada: se ve, se busca la jugada clave y queda hecha', asy
       if (!(await hint.isVisible())) await follow(page).click()
       await expect(hint).toBeVisible()
       if (first) {
-        await typeMove(page, 'a3')
+        await typeMove(page, g.color === 'white' ? 'a3' : 'a6')
         await expect(page.getByText(/En la partida se jugó/)).toBeVisible()
         first = false
       }

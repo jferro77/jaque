@@ -66,8 +66,10 @@ export function Share({ share }: { share: { pct: number; of: number } | null }) 
       <span className="h-1.5 w-14 shrink-0 overflow-hidden rounded-full bg-gray-700" aria-hidden="true">
         <span className="block h-full rounded-full bg-openings" style={{ width: `${share.pct}%` }} />
       </span>
-      {share.pct < 1 ? t('Muy rara') : t('{n} de cada 100', { n: share.pct })}
-      {share.of < FEW_GAMES && share.pct >= 1 && <span>· {t('pocos datos')}</span>}
+      <span>
+        {share.pct < 1 ? t('Muy rara') : t('{n} de cada 100', { n: share.pct })}
+        {share.of < FEW_GAMES && share.pct >= 1 && ` · ${t('pocos datos')}`}
+      </span>
     </span>
   )
 }

@@ -761,7 +761,7 @@
       "text": "A casa."
     },
     "e4 e5 Nc3 Nf6 f4 Nc6 fxe5 Nxe5 d4 Nc6 e5 Ng8 Nf3": {
-      "text": "Tus peones mandan y sus piezas siguen en casa. Casi ganado."
+      "text": "Tus peones mandan y te sobran jugadas. Casi ganado."
     },
     "e4 e5 Nc3 Nf6 f4 Nc6 fxe5 Nxe5 d4 Ng6": {
       "text": "Se va al otro lado."
@@ -823,7 +823,7 @@
       "arrow": "g5f4"
     },
     "e4 e5 Nc3 Nc6 f4 exf4 Nf3 g5 g3": {
-      "text": "Rompes la cadena sin regalar nada.",
+      "text": "Rompes su cadena de peones.",
       "arrow": "g3f4"
     },
     "e4 e5 Nc3 Nc6 f4 exf4 Nf3 g5 g3 g4": {
@@ -891,7 +891,7 @@
       "arrow": "c3a4"
     },
     "e4 e5 Nc3 Bc5": {
-      "text": "Apunta a {f2}: ahora {f4} sería un error.",
+      "text": "Apunta a {f2}: ahora {f4} sería arriesgado.",
       "arrow": "c5f2"
     },
     "e4 e5 Nc3 Bc5 Nf3": {
@@ -910,7 +910,7 @@
       "text": "Toma."
     },
     "e4 e5 Nc3 Bc5 Nf3 d6 d4 exd4 Nxd4": {
-      "text": "Más sitio y sin ningún riesgo."
+      "text": "Más sitio y una posición cómoda."
     },
     "e4 e5 Nc3 Bc5 Nf3 Nc6": {
       "text": "Defiende {e5}.",
@@ -1130,7 +1130,7 @@
           "text": "Rey a salvo y torre en el centro."
         }
       ],
-      "end": "Su caballo ha vuelto a casa: tienes tres piezas de ventaja en la carrera. Abre el juego."
+      "end": "Su caballo ha vuelto a casa: vas muy por delante en la carrera. Abre el juego."
     },
     {
       "id": "plan-ataque",

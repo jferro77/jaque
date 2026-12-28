@@ -3,6 +3,7 @@
 // 1. Extraer (lento, una vez por apertura): guarda en .cache/guides/<id>.txt las partidas de la muestra de Lichess
 //    (.cache/, la baja build-explorer.ts) que pasan por la posición de partida de la guía.
 //      node scripts/guide-stats.ts extract danes="e4 e5 d4 exd4 c3" [otra="…"]      (varias en una sola pasada)
+//    Si una apertura casi no se ve, con --wide entra más gente: media 1000–2300 y también partidas rápidas (alien).
 // 2. Consultar (al momento): respuestas en cada posición, sumando las que llegan por otro orden de jugadas.
 //      node scripts/guide-stats.ts at danes "e4 e5 d4 exd4 c3" ["…"] [--min=3]
 // 3. Escribir las frecuencias que enseña la app (src/content/guide-stats/<id>.json), tras cambiar las líneas de una guía:
@@ -13,6 +14,7 @@
 import { createReadStream, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { createInterface } from 'node:readline'
 import { createZstdDecompress } from 'node:zlib'
+import { availableParallelism } from 'node:os'
 import { PassThrough } from 'node:stream'
 import { isMainThread, parentPort, Worker, workerData } from 'node:worker_threads'
 import { normSan, parseMovetext } from './lib/explorer.ts'
@@ -22,6 +24,8 @@ import { guideReplies, mergeReplies, readGuideGames, type Replies } from './lib/
 const MONTH = '2026-11'
 const PLIES = 30
 const [LO, HI] = [1000, 1900]
+const WIDE = { ids: ['alien'], hi: 2300 } // guías con la muestra ampliada
+const wide = process.argv.includes('--wide')
 const args = process.argv.slice(3).filter((a) => !a.startsWith('--'))
 
 async function extract() {
@@ -48,7 +52,7 @@ async function extract() {
     h = {}
     const avg = (Number(WhiteElo) + Number(BlackElo)) / 2
     const r = Result === '1-0' ? 'w' : Result === '0-1' ? 'b' : Result === '1/2-1/2' ? 'd' : ''
-    if (!r || !(avg >= LO && avg < HI) || !/\b(Blitz|Rapid|Classical)\b/.test(Event)) continue
+    if (!r || !(avg >= LO && avg < (wide ? WIDE.hi : HI)) || !(wide ? /\b(Bullet|Blitz|Rapid|Classical)\b/ : /\b(Blitz|Rapid|Classical)\b/).test(Event)) continue
     games++
     const cut = PLIES * 40
     let sans: string[] | undefined
@@ -66,7 +70,7 @@ async function extract() {
 
 /** Cuenta repartiendo las partidas entre varios hilos (seguir el tablero de cada una es lo lento). */
 async function count(id: string, lines: string[][]) {
-  const parts = 6
+  const parts = Math.max(4, Math.min(12, availableParallelism() - 2))
   return mergeReplies(
     await Promise.all(
       Array.from({ length: parts }, (_, part) =>
@@ -93,14 +97,18 @@ async function write() {
   for (const id of args) {
     const g = JSON.parse(readFileSync(`src/content/guides/${id}.json`, 'utf8')) as Guide
     const at = new Set(g.lines.flatMap((l) => sansOf(l.san).flatMap((_, i) => (i > 0 && !guideTurn(g.color, i) ? [prefix(l.san, i)] : []))))
+    const named = new Set(g.lines.filter((l) => l.from).map((l) => prefix(l.san, l.from))) // van siempre, aunque no se haya visto ninguna
     const pos: GuideStats['pos'] = {}
-    for (const [k, r] of await count(id, [...at].map((k) => k.split(' ')))) {
+    const seen = await count(id, [...new Set([...at, g.start])].map((k) => k.split(' ')))
+    const all = seen.get(g.start)!
+    if (!at.has(g.start)) seen.delete(g.start)
+    for (const [k, r] of seen) {
       // Las raras se quedan fuera, salvo las que la guía contesta.
       const taught = new Set(g.lines.filter((l) => l.san.startsWith(k + ' ')).map((l) => normSan(sansOf(l.san)[k.split(' ').length])))
-      if (r.moved) pos[k] = { n: r.moved, moves: r.moves.filter((m) => taught.has(m.san) || (m.n >= 3 && m.n * 100 >= r.moved)).map((m) => [m.san, m.n, m.white]) }
+      if (r.moved || named.has(k)) pos[k] = { n: r.moved, moves: r.moves.filter((m) => taught.has(m.san) || (m.n >= 3 && m.n * 100 >= r.moved)).map((m) => [m.san, m.n, m.white]) }
     }
     mkdirSync('src/content/guide-stats', { recursive: true })
-    const stats: GuideStats = { source: `lichess ${MONTH}`, band: [LO, HI], pos }
+    const stats: GuideStats = { source: `lichess ${MONTH}`, band: [LO, WIDE.ids.includes(id) ? WIDE.hi : HI], results: [all.white, all.draws, all.n - all.white - all.draws], pos }
     writeFileSync(`src/content/guide-stats/${id}.json`, JSON.stringify(stats) + '\n')
     console.log(`${id}: ${Object.keys(pos).length} posiciones`)
   }

@@ -89,6 +89,8 @@ export interface Guide {
 export interface GuideStats {
   source: string
   band: [number, number]
+  /** Cómo acabaron las partidas que llegaron a la apertura: ganan blancas, tablas, ganan negras. */
+  results: [number, number, number]
   pos: Record<string, { n: number; moves: [string, number, number][] }>
 }
 
@@ -376,13 +378,16 @@ export function assessGuideMove(
 /**
  * Respuestas del rival que hay que contestar y ninguna línea contesta: las que salen en una de cada doscientas partidas de la
  * apertura (o, antes de llegar a ella, de la posición de la que se desvían) y en al menos `minPct` de cada cien aquí.
+ * Si solo cambian el orden y llevan a una posición que ya se enseña, están contestadas.
  */
 export function uncovered(g: Guide, stats: GuideStats, minShare = 0.005, minPct = 4): string[] {
   const at = (san: string) => fenAfterSans(san).split(' ').slice(0, 4).join(' ')
   const after = new Map<string, Set<string>>()
+  const known = new Set<string>()
   for (const l of g.lines)
     sansOf(l.san).forEach((s, i) => {
       if (guideTurn(g.color, i)) return
+      if (i + 1 < sansOf(l.san).length) known.add(at(prefix(l.san, i + 1)))
       const k = at(prefix(l.san, i))
       after.set(k, (after.get(k) ?? new Set()).add(normSan(s)))
     })
@@ -394,7 +399,7 @@ export function uncovered(g: Guide, stats: GuideStats, minShare = 0.005, minPct 
     const min = minShare * ((k + ' ').startsWith(g.start + ' ') ? start : all)
     if (!have) continue
     for (const [san, n] of p.moves)
-      if (n >= min && (100 * n) / p.n >= minPct && !have.has(san)) out.push(`${k}: ${san} ${Math.round((100 * n) / p.n)} % (${n} partidas)`)
+      if (n >= min && (100 * n) / p.n >= minPct && !have.has(san) && !known.has(at(`${k} ${san}`))) out.push(`${k}: ${san} ${Math.round((100 * n) / p.n)} % (${n} partidas)`)
   }
   return out
 }

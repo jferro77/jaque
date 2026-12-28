@@ -9,6 +9,8 @@ export interface GuideEntry extends Pick<Guide, 'id' | 'name' | 'eco' | 'color' 
 
 export const GUIDES: GuideEntry[] = [
   { id: 'danes', name: 'Gambito danés', nameEn: 'Danish Gambit', eco: 'C21', color: 'white', start: 'e4 e5 d4 exd4 c3', alias: ['danesa', 'danish', 'gambito nordico', 'nordic'] },
+  { id: 'alien', name: 'Alien Gambit', nameEn: 'Alien Gambit', eco: 'B15', color: 'white', start: 'e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nf6 Ng5', alias: ['gambito alien', 'alienigena', 'caro-kann', 'caro kann'] },
+  { id: 'morra', name: 'Gambito Smith-Morra', nameEn: 'Smith-Morra Gambit', eco: 'B21', color: 'white', start: 'e4 c5 d4 cxd4 c3', alias: ['morra', 'smith morra', 'siciliana', 'sicilian'] },
 ]
 
 const norm = (s: string) =>

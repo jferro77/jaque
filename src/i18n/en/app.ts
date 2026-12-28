@@ -185,6 +185,7 @@ export default {
   "Escribe": "Type",
   "para confirmar": "to confirm",
   "Un momento…": "One moment…",
+  "Poniendo la app al día…": "Getting the app up to date…",
   "Algo ha fallado en esta pantalla": "Something went wrong on this screen",
   "Tu progreso está a salvo. Vuelve a Inicio o recarga la página para intentarlo de nuevo.": "Your progress is safe. Go back Home or reload the page to try again.",
   "Volver a Inicio": "Back to Home",

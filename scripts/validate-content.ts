@@ -33,6 +33,8 @@ import { badMoveMarks, translationErrors } from '../src/lib/lessonI18n.ts'
 import type { Lesson } from '../src/content/schema.ts'
 import { assessGuideMove, checkGuide, guideTexts, uncovered, type Guide, type GuideStats } from '../src/lib/guide.ts'
 import { GUIDES } from '../src/content/guideIndex.ts'
+import type { GuideFacts } from '../src/lib/guideFacts.ts'
+import { guideFacts, guidePositions } from '../src/lib/guideFactsBuild.ts'
 import { assessRepMove, checkRepertoire, unknownLessons, type RepOption, type UserMove } from '../src/lib/repertoire.ts'
 
 const opt = (k: string) => process.argv.find((a) => a.startsWith(`--${k}=`))?.split('=')[1]
@@ -371,6 +373,7 @@ async function validateGuides() {
     mkdirSync(join(ROOT, '.cache'), { recursive: true })
     writeFileSync(cacheFile, JSON.stringify(cache))
   }
+  const facts = read('guideFacts.json') as Record<string, GuideFacts>
   let bad = 0
   for (const x of GUIDES) if (!ids.includes(x.id)) {
     bad++
@@ -388,6 +391,7 @@ async function validateGuides() {
       const stats = read('guide-stats', `${id}.json`) as GuideStats
       for (const l of g.lines)
         if (l.from && !stats.pos[l.san.split(' ').slice(0, l.from).join(' ')]) errors.push(`${l.id}: sin frecuencias (node scripts/guide-stats.ts write ${id})`)
+      if (JSON.stringify(guideFacts(g, stats, facts[id]?.worst)) !== JSON.stringify(facts[id])) warnings.push('la ficha sincera está anticuada: node scripts/guide-facts.ts')
       for (const u of uncovered(g, stats)) errors.push(`respuesta frecuente sin contestar: ${u}`)
     } else errors.push(`faltan las frecuencias: node scripts/guide-stats.ts write ${id}`)
     const dict: Record<string, string> = existsSync(join(ROOT, 'src', 'content', 'guides-en', `${id}.json`)) ? read('guides-en', `${id}.json`) : {}
@@ -413,6 +417,10 @@ async function validateGuides() {
         const loss = (f.good ? play(f.fen, f.good) : (best(f.fen)[0]?.score ?? 0)) - play(f.fen, f.san)
         if (loss < 50) errors.push(`${f.where}: ${f.san} no es un error (solo pierde ${loss}) (${f.fen})`)
       }
+      // La ficha sincera se miró más a fondo, pero tiene que decir más o menos lo mismo que aquí.
+      const low = Math.min(...guidePositions(g).map((p) => play(p.fen, p.san)))
+      const said = facts[id]?.worst
+      if (said === undefined || Math.abs(low - said) > 70) errors.push(`ficha: el motor da ${low} en el peor caso, no ${said} (node scripts/guide-facts.ts)`)
     }
     warned += warnings.length
     if (warnings.length) console.warn(`! guía ${id}\n  ${warnings.join('\n  ')}`)

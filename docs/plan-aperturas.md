@@ -21,6 +21,13 @@ no sabe de aperturas encuentre la suya por cómo le gusta jugar.
 | Danés, dos peones (5.Axb2) | 1.131 | 56 % | Ab4+ 26, Cf6 19, Cc6 14, d6 14, De7 6, d5 6 |
 | Alien, 5.Cg5 | 428 | 53 % | h6 48, Af5 17, e6 9, c5 9, Ag4 7, Ae6 2 |
 
+Medido en la fase 2, desde blancas. El Alien, con muestra ampliada (media 1000–2300 y también partidas rápidas):
+| Posición | Partidas | Ganan blancas | Lo que responden |
+|---|---|---|---|
+| Alien, 5.Cg5 | 2.038 | 55 % | h6 47, Af5 18, e6 12, c5 8, Ag4 6 |
+| Alien, tras 7.Cf3 | 743 | 57 % | c5 30 (ahí las blancas solo ganan el 46 %) |
+| Smith-Morra, 3.c3 | 4.434 | 51 % | toman el peón 70 |
+
 Motor (prof. 20): danés con dos peones, negras +0,7 con 5…d5; Alien tras 6.Cxf7 Rxf7 7.Cf3, negras +2,2 con 7…c5. La muestra del Alien es
 pequeña: decirlo así. No prometer que un gambito «gana solo».
 
@@ -52,7 +59,7 @@ pequeña: decirlo así. No prometer que un gambito «gana solo».
 ## Fases
 1. ✅ **El danés completo, como modelo** (1–6). Formato de datos de una «guía» y su validador, pantalla de la apertura con los tres niveles, y el
    danés entero. El buscador lleva a la guía cuando existe. Es el molde de las demás: cuidar que el formato sirva para blancas y negras.
-2. **Alien y Smith-Morra, con su ficha sincera** (9, parte de 10). Alien: también qué hacer si no juegan 5…h6 (la mitad de las veces).
+2. ✅ **Alien y Smith-Morra, con su ficha sincera** (9, parte de 10). Alien: también qué hacer si no juegan 5…h6 (la mitad de las veces).
 3. **Encontrar tu apertura** (7, 8).
 4. **Practicar y mantener** (11, 12, 13).
 5. **Los demás gambitos, cómo defenderse de ellos y partidas modelo** (10, 14). Si no cabe con calidad, partir en 5a y 5b.
@@ -102,5 +109,28 @@ Una guía son tres JSON y una línea; las pantallas no se tocan.
 castigo gana algo y que cada error lo es. **Lo que no comprueba**: que el texto diga la verdad. Releer cada nota con la posición delante; en
 el danés salieron así varias frases falsas (una pieza clavada que «ataca», quién recupera qué).
 
-**Para la fase 2**: la ficha sincera puede salir de `honest`, `cost` y las frecuencias; hoy `honest` es una sola frase. Con el Alien habrá pocas
-partidas: por debajo de 50 en una posición la app ya dice «pocos datos» (`FEW_GAMES`).
+**Añadido en la fase 2**
+- **Muestra pequeña**: `guide-stats.ts extract --wide …` admite media 1000–2300 y partidas muy rápidas. Hay que apuntar el id en `WIDE` (mismo
+  fichero) para que la banda guardada sea la de verdad. Solo lo usa el Alien.
+- **Trasposiciones**: si la respuesta del rival lleva a una posición que ya se enseña por otro orden, `uncovered` la da por contestada.
+- `cost` de 100 o más se lee «te cuesta 1,8 peones».
+- **Orden al cambiar una guía**: frecuencias (`guide-stats.ts write <id>`), validador (`--guides`) y ficha (`node scripts/guide-facts.ts`, menos de
+  un minuto). Si la ficha se queda vieja, avisa el validador y falla Vitest.
+
+**La ficha sincera** (`src/content/guideFacts.json`, se genera; tipos en `src/lib/guideFacts.ts`, cálculo en `guideFactsBuild.ts`)
+| Dato | De dónde sale |
+|---|---|
+| `results` | Partidas reales que llegaron a la apertura: ganadas, tablas y perdidas, desde tu lado |
+| `reach` | De cada 100 rivales, cuántos te dejan llegar a ella tras la primera jugada de cada uno |
+| `gives` | Lo que te falta de material al acabar la línea principal |
+| `worst` | Motor a profundidad 20: lo peor que te queda siguiendo la guía si el rival acierta siempre |
+| `traps` | De cada 100 rivales que entran, cuántos caen en un error que la guía castiga |
+| `parts` | Partes que hay que estudiar en cada nivel |
+
+**Para la fase 3 (encontrar tu apertura)**
+- `GUIDE_FACTS` (`src/content/guideFacts.ts`) pesa menos de 1 KB: sirve para buscar y recomendar sin abrir las guías. `riskOf` da el riesgo (1 a 3).
+- «Poner trampas» → `traps`; «jugar tranquilo» → `riskOf` y `gives`; «estudiar poco» → `parts`. «Atacar al rey» no sale de ningún dato:
+  habrá que añadirlo a `guideIndex.ts` a mano y justificarlo.
+- Solo hay tres guías, todas gambitos con blancas. Los 30 repertorios no tienen ficha: calcularles los mismos datos (frecuencias y motor) o
+  decir que son recomendaciones sin ficha. No inventar cifras.
+- `traps` y `results` son de aficionados y no prometen nada: `results` cuenta a quien ya elige esa apertura, sepa o no jugarla.

@@ -2854,3 +2854,21 @@ Pendiente: revisar a mano 10 partidas del usuario. Instalado en el móvil (ver a
 - No instalado en el móvil (toca en la fase 9). Formato y cómo hacer otra guía: `docs/plan-aperturas.md`.
 - El validador vacía la memoria del motor antes de cada lección: N2-EST-03 fallaba o no según lo validado antes. Para ir más rápido se puede
   repartir en procesos a la vez: `--level=1` … `--level=5`, `--masters`, `--repertoires` y `--guides`.
+
+### Aperturas a fondo, fase 2: Alien, Smith-Morra y ficha sincera (2026-12-28)
+- **Alien Gambit** (`guia=alien`): 82 líneas, con qué hacer si no juegan 5…h6, si no toman en f7 o si devuelven material, y las respuestas
+  tras 7.Cf3. Dice claro que es una apuesta: si el rival acierta, acabas entre dos y tres peones por debajo. Frecuencias de una muestra
+  ampliada (2.038 partidas, media 1000–2300 y también rápidas); siguen siendo pocas y la ficha lo avisa.
+- **Smith-Morra** (`guia=morra`): 102 líneas; aceptado, rechazado con …d3, …Cf6, …d5, …Cc6 y …e5, y los errores comunes (4.434 partidas).
+- Las 604 jugadas y los 86 errores de las tres guías, comprobados con Stockfish a profundidad 16.
+- **La ficha sincera** (`HonestCard.tsx`) al final de cada guía (y justo bajo los niveles si aún no has elegido): riesgo, lo que das, trampas,
+  motor, resultados y estudio. Ninguna cifra está puesta a mano: `node scripts/guide-facts.ts` las calcula y el validador avisa si envejecen.
+- Se encuentran buscando «alien», «caro-kann», «morra», «siciliana», «sicilian», «B15» o «B21».
+- **Pantalla rota tras publicar**: pasaba de verdad. Con la app abierta (o con la versión antigua guardada), Aperturas pedía un fichero que ya
+  no estaba en el servidor, y recargar no lo arreglaba. Ahora la app se pone al día sola y vuelve a la misma pantalla (`lib/staleApp.ts`), solo
+  cuando la pantalla, la lección o la guía no se puede abrir, y nunca en bucle. Probado con dos versiones y su service worker.
+  Quien tenga abierta una versión anterior a esta puede verla rota una última vez: «Actualizar» lo arregla.
+- Tutorial: paso nuevo de la ficha y texto de las guías al día. No instalado en el móvil (toca en la fase 9).
+- Cada guía pesa 13–15 KB comprimida (26–28 en inglés) y se descarga al abrirla; «Descargar todo» las incluye.
+- Pendiente de vigilar: la prueba de «Descargar todo» sin conexión falló una vez con el equipo muy cargado (Playwright y Vitest a la vez). No
+  se ha repetido en los 24 intentos siguientes, 5 de ellos dentro de la batería completa; no se conoce la causa.

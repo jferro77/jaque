@@ -128,3 +128,33 @@ test('en inglés, la guía entera sale en inglés', async ({ page }) => {
   await page.goto('/?v=openings&guia=no-existe')
   await expect(page.getByText('That guide does not exist')).toBeVisible()
 })
+
+for (const [query, id, name, risk] of [
+  ['caro-kann', 'alien', 'Alien Gambit', 'Alto'],
+  ['sicilian', 'morra', 'Gambito Smith-Morra', 'Poco'],
+] as const)
+  test(`buscar «${query}» lleva a la guía ${id}, con su ficha sincera y su línea principal`, async ({ page }) => {
+    const log = watchErrors(page)
+    await page.goto('/?v=openings')
+    await settled(page)
+    await expect(page.locator(`[data-testid="guide-${id}"]`).first()).toBeVisible()
+    await page.getByLabel('Buscar apertura').fill(query)
+    await page.getByTestId('guide-results').getByTestId(`guide-${id}`).click()
+    await expect(page.getByRole('heading', { name })).toBeVisible()
+    await page.getByTestId('depth-1').click()
+    const card = page.getByTestId('honest-card')
+    await expect(card).toContainText(risk)
+    await expect(card).toContainText('partidas reales')
+
+    const g = JSON.parse(readFileSync(`src/content/guides/${id}.json`, 'utf8')) as { lines: Line[] }
+    await page.getByRole('button', { name: 'Empezar' }).click()
+    for (const san of mine(g.lines[0], -1)) {
+      await typeMove(page, es(san))
+      if (id === 'alien' && san === 'Nxf7') await expect(page.getByText(/te cuesta 1,\d peones\./)).toBeVisible()
+      await follow(page).click()
+    }
+    await page.getByRole('button', { name: '¡Vamos!' }).click()
+    for (const san of mine(g.lines[0], -1)) await typeMove(page, es(san))
+    await expect(page.getByTestId('part-done')).toBeVisible()
+    log.check()
+  })

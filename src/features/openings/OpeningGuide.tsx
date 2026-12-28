@@ -25,7 +25,8 @@ import Icon from '../../ui/Icon'
 import { juice } from '../../ui/juice'
 import { CoachSays, HeroCard, IconTabs, type TabItem } from '../../ui/kit'
 import Notice from '../../ui/Notice'
-import RichIcon, { type RichIconName } from '../../ui/RichIcon'
+import RichIcon from '../../ui/RichIcon'
+import { recoverPart } from '../../lib/staleApp'
 import { t } from '../../i18n'
 import MiniBoard from '../board/MiniBoard'
 import SessionEnd from '../gamification/SessionEnd'
@@ -33,6 +34,8 @@ import { award } from '../gamification/store'
 import { pillarSoft as soft } from '../lessons/look'
 import { AvoidRun, LineRun, PlanRun, RunFrame } from './GuideRun'
 import { plyLabel } from './explorerData'
+import { LEVELS } from './guideLevels'
+import HonestCard from './HonestCard'
 import { learnGuideLine, markGuidePart, repLine, setGuideDepth, useGuideProgress } from './guideStore'
 
 /*
@@ -44,12 +47,6 @@ const OPENINGS = 'var(--color-openings)'
 /** Parte especial de la dirección: la tanda de castigos. */
 const PUNISH = 'castigo'
 const PUNISH_MAX = 6
-
-const LEVELS: Record<Depth, { name: string; hint: string; icon: RichIconName; color: string }> = {
-  1: { name: t('La idea'), hint: t('Lo justo para jugarla hoy'), icon: 'bulb', color: 'var(--color-openings)' },
-  2: { name: t('Saber defenderme'), hint: t('Todo lo que te suelen jugar'), icon: 'castle', color: 'var(--color-strategy)' },
-  3: { name: t('Dominarla'), hint: t('También las respuestas raras'), icon: 'crown', color: 'var(--color-gold)' },
-}
 
 const partTitle = (p: GuidePart) => (p.kind === 'line' ? p.line.name : p.kind === 'plan' ? p.plan.title : p.avoid.title)
 
@@ -74,7 +71,7 @@ export default function OpeningGuide({
   useEffect(() => {
     loadGuide(id).then(setData, (e) => {
       console.error('[jaque] Guía:', e)
-      setFailed(true)
+      if (!recoverPart(e)) setFailed(true)
     })
   }, [id, attempt])
 
@@ -257,9 +254,7 @@ function Home({
           )}
         </section>
       )}
-      <CoachSays mood="explica" size={44}>
-        <p>{guide.honest}</p>
-      </CoachSays>
+      <HonestCard guide={guide} />
     </div>
   )
 }

@@ -2,6 +2,13 @@ import { describe, expect, it } from 'vitest'
 import danes from '../content/guides/danes.json'
 import danesEn from '../content/guides-en/danes.json'
 import danesStats from '../content/guide-stats/danes.json'
+import alien from '../content/guides/alien.json'
+import alienEn from '../content/guides-en/alien.json'
+import alienStats from '../content/guide-stats/alien.json'
+import morra from '../content/guides/morra.json'
+import morraEn from '../content/guides-en/morra.json'
+import morraStats from '../content/guide-stats/morra.json'
+import { GUIDE_FACTS } from '../content/guideFacts'
 import { findGuides, guideOfRep, GUIDES } from '../content/guideIndex'
 import {
   arrowOk,
@@ -19,6 +26,8 @@ import {
   type Guide,
   type GuideStats,
 } from './guide'
+import { resultShares, riskOf } from './guideFacts'
+import { givenUp, guideFacts, trapOdds } from './guideFactsBuild'
 
 /** Guía mínima con negras: el formato no puede depender de que el alumno lleve blancas. */
 const black = (): Guide => ({
@@ -115,14 +124,50 @@ it('arrowOk: la pieza ataca la casilla o puede ir', () => {
   expect(arrowOk(fen, 'd4d5')).toBe(false)
 })
 
+const ALL = Object.entries({
+  danes: { g: danes, en: danesEn, stats: danesStats },
+  alien: { g: alien, en: alienEn, stats: alienStats },
+  morra: { g: morra, en: morraEn, stats: morraStats },
+}).map(([id, x]) => ({ id, g: x.g as unknown as Guide, en: x.en as Record<string, string>, stats: x.stats as unknown as GuideStats }))
+
+describe('las guías publicadas', () => {
+  it.each(ALL)('$id: bien formada, traducida y con las respuestas frecuentes contestadas', ({ g, en, stats }) => {
+    expect(checkGuide(g).errors).toEqual([])
+    expect(guideTexts(g).filter((s) => !en[s])).toEqual([])
+    expect(uncovered(g, stats)).toEqual([])
+  })
+  it.each(ALL)('$id: la ficha sincera sale de la guía y de sus partidas de ahora', ({ id, g, stats }) => {
+    expect(guideFacts(g, stats, GUIDE_FACTS[id].worst)).toEqual(GUIDE_FACTS[id])
+  })
+  it('todas las del índice tienen ficha y prueba', () => {
+    expect(ALL.map((x) => x.id).sort()).toEqual(GUIDES.map((x) => x.id).sort())
+    expect(Object.keys(GUIDE_FACTS).sort()).toEqual(GUIDES.map((x) => x.id).sort())
+  })
+})
+
+describe('ficha sincera', () => {
+  it('el riesgo sale de lo que dice el motor', () => {
+    expect([-268, -73, -52, 10].map((worst) => riskOf({ worst }))).toEqual([3, 2, 1, 1])
+  })
+  it('los porcentajes suman 100', () => {
+    expect(resultShares({ results: [1, 1, 1] })).toEqual([33, 34, 33])
+    expect(resultShares({ results: [0, 0, 0] }).reduce((a, b) => a + b)).toBe(100)
+  })
+  it('cuenta los rivales que caen, sin contar dos veces la misma partida', () => {
+    const g = black()
+    // Tras 1.e4 d5, 5 de cada 20 rivales juegan el error 2.Cc3; otra línea con el mismo error no suma.
+    g.lines.push({ ...g.lines[2], id: 'colgada-2', san: 'e4 d5 Nc3 dxe4 Nxe4 Qd5', mistake: 4 })
+    const stats = { band: [1000, 1900], results: [50, 10, 40], pos: { 'e4 d5': { n: 20, moves: [['exd5', 15], ['Nc3', 5]] }, 'e4 d5 Nc3 dxe4': { n: 4, moves: [['Nxe4', 4]] } } } as unknown as GuideStats
+    expect(trapOdds(g, stats)).toBe(25)
+  })
+  it('lo que das: una pieza en el Alien, dos peones en el danés', () => {
+    expect(ALL.map((x) => givenUp(x.g))).toEqual(['pp', 'n', 'p'])
+  })
+})
+
 describe('el danés', () => {
   const g = danes as unknown as Guide
   const stats = danesStats as unknown as GuideStats
-  it('bien formado, traducido y con las respuestas frecuentes contestadas', () => {
-    expect(checkGuide(g).errors).toEqual([])
-    expect(guideTexts(g).filter((s) => !(danesEn as Record<string, string>)[s])).toEqual([])
-    expect(uncovered(g, stats)).toEqual([])
-  })
   it('las frecuencias salen de la muestra', () => {
     const l = g.lines.find((x) => x.id === 'no-nc6')!
     expect(replyShare(stats, l)).toMatchObject({ pct: 11 })
@@ -137,9 +182,12 @@ describe('el danés', () => {
 })
 
 describe('buscador de guías', () => {
-  it('encuentra el danés por nombre, inglés o código', () => {
+  it('encuentra cada guía por nombre, inglés, apertura o código', () => {
     for (const q of ['danés', 'danes', 'Gambito dan', 'danish', 'c21']) expect(findGuides(q).map((g) => g.id)).toEqual(['danes'])
-    expect(findGuides('siciliana')).toEqual([])
+    for (const q of ['alien', 'Gambito Alien', 'caro-kann', 'caro kann', 'b15']) expect(findGuides(q).map((g) => g.id)).toEqual(['alien'])
+    for (const q of ['morra', 'smith-morra', 'smith morra', 'siciliana', 'sicilian', 'b21']) expect(findGuides(q).map((g) => g.id)).toEqual(['morra'])
+    expect(findGuides('gambito').length).toBe(GUIDES.length)
+    expect(findGuides('francesa')).toEqual([])
     expect(findGuides(' ')).toEqual([])
   })
   it('reconoce las líneas que vienen de una guía', () => {

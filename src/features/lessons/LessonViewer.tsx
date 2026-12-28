@@ -17,6 +17,7 @@ import { GlossaryScope } from '../glossary/Glossary'
 import { PILLAR_NAMES } from './look'
 import type { PlanTask } from '../../lib/plan'
 import { nextPlanTask } from '../plan/todayPlan'
+import { recoverPart } from '../../lib/staleApp'
 import { t } from '../../i18n'
 import { useHotkeys } from '../../ui/hotkeys'
 import { lessonStars } from '../../lib/lessonPath'
@@ -48,6 +49,7 @@ export default function LessonViewer({ lessonId, ...props }: ViewerProps & { les
       (lesson) => live && setState({ id: lessonId, lesson }),
       (e) => {
         console.error('[jaque] Lección:', e)
+        if (live && recoverPart(e)) return
         if (live) setState({ id: lessonId, lesson: null, error: true })
       },
     )

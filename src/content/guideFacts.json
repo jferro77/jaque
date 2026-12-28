@@ -1,0 +1,5 @@
+{
+  "danes": {"results":[3891,232,3031],"band":[1000,1900],"reach":66,"gives":"pp","worst":-73,"traps":13,"parts":[8,42,83]},
+  "alien": {"results":[1118,52,868],"band":[1000,2300],"reach":38,"gives":"n","worst":-268,"traps":10,"parts":[10,53,92]},
+  "morra": {"results":[2283,147,2004],"band":[1000,1900],"reach":81,"gives":"p","worst":-52,"traps":11,"parts":[9,70,113]}
+}

@@ -200,7 +200,7 @@ export function LineRun({
         {(bubble.text || wrong || (told && lastNote?.cost)) && (
           <>
             {bubble.text && <p>{bubble.text}</p>}
-            {told && !!lastNote?.cost && <p className="text-sm font-semibold text-gray-300">{t('Según el ordenador, te cuesta {n} de peón.', { n: pawns(lastNote.cost) })}</p>}
+            {told && !!lastNote?.cost && <p className="text-sm font-semibold text-gray-300">{lastNote.cost < 100 ? t('Según el ordenador, te cuesta {n} de peón.', { n: pawns(lastNote.cost) }) : t('Según el ordenador, te cuesta {n} peones.', { n: pawns(lastNote.cost) })}</p>}
             {wrong && <WhyWrong move={wrong} showIdea={false} />}
           </>
         )}

@@ -33,6 +33,12 @@ export function givenUp(g: Guide): string {
   const diff: Record<string, number> = { q: 0, r: 0, b: 0, n: 0, p: 0 }
   for (const row of new Chess(fenAfterSans(g.lines[0].san)).board())
     for (const sq of row) if (sq && sq.type !== 'k') diff[sq.type] += (sq.color === 'w') === (g.color === 'white') ? 1 : -1
+  // Alfil por caballo es un cambio, no algo que des.
+  if (diff.b * diff.n < 0) {
+    const swap = Math.sign(diff.b) * Math.min(Math.abs(diff.b), Math.abs(diff.n))
+    diff.b -= swap
+    diff.n += swap
+  }
   return Object.entries(diff)
     .map(([k, n]) => k.repeat(Math.max(0, -n)))
     .join('')
@@ -56,11 +62,10 @@ export function guidePositions(g: Guide): { fen: string; san: string }[] {
 
 export function guideFacts(g: Guide, stats: GuideStats, worst: number): GuideFacts {
   const [w, d, b] = stats.results
-  const first = g.color === 'white' ? 2 : 1
   return {
     results: g.color === 'white' ? [w, d, b] : [b, d, w],
     band: stats.band,
-    reach: Math.round(100 * rivalOdds(g, stats, g.start, first, sansOf(g.start).length - 1)),
+    reach: Math.round(100 * rivalOdds(g, stats, g.start, g.reachFrom ?? 2, sansOf(g.start).length - 1)),
     gives: givenUp(g),
     worst,
     traps: Math.round(trapOdds(g, stats)),

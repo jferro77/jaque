@@ -9,6 +9,8 @@ const VIEWS = [
   '/?v=openings',
   '/?v=openings&guia=danes',
   '/?v=openings&guia=danes&parte=l:principal',
+  '/?v=openings&guia=contra-stafford',
+  '/?v=openings&guia=morra&parte=j:ONtar2Jk',
   '/?v=lessons',
   '/?v=lessons&id=N1-TAC-01',
   '/?v=lessonReview',

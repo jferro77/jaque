@@ -68,7 +68,11 @@ export default function HonestCard({ guide }: { guide: Guide }) {
   const [win, draw, loss] = resultShares(f)
   const games = totalGames(f)
   const mine = 100 * winProb({ cp: f.worst })
-  const [one, two] = sansOf(guide.start)
+  // «1.e4 e5 2.Cf3 Cf6»: desde ahí se cuenta a cuántos te lo encuentras.
+  const begins = sansOf(guide.start)
+    .slice(0, guide.reachFrom ?? 2)
+    .map((san, i) => (i % 2 ? localSan(san) : plyLabel(i, san)))
+    .join(' ')
   return (
     <section className="card space-y-5" aria-labelledby="honest-title" data-testid="honest-card" data-tour="guide-honest">
       <h2 id="honest-title" className="text-xl">
@@ -101,7 +105,7 @@ export default function HonestCard({ guide }: { guide: Guide }) {
           <span>{t('Tú')}</span>
           <span>{t('Rival')}</span>
         </p>
-        <p>{f.worst <= -20 ? t('El ordenador te ve {n} peones por debajo.', { n: decimal(-f.worst / 100) }) : t('El ordenador lo ve igualado.')}</p>
+        <p>{f.worst <= -20 ? t('El ordenador te ve {n} peones por debajo.', { n: decimal(-f.worst / 100) }) : f.worst >= 60 ? t('El ordenador te ve {n} peones por encima.', { n: decimal(f.worst / 100) }) : t('El ordenador lo ve igualado.')}</p>
       </Split>
 
       <Split
@@ -123,8 +127,8 @@ export default function HonestCard({ guide }: { guide: Guide }) {
         <div className="flex items-center gap-3">
           <RichIcon name="swords" size={34} />
           <p className="text-sm text-gray-400">
-            <span className="block text-[15px] font-extrabold text-gray-100">{t('Te dejan jugarla {n} de cada 100', { n: f.reach })}</span>
-            {t('cuando empieza {moves}', { moves: `${plyLabel(0, one)} ${localSan(two)}` })}
+            <span className="block text-[15px] font-extrabold text-gray-100">{guide.against ? t('Te lo juegan {n} de cada 100', { n: f.reach }) : t('Te dejan jugarla {n} de cada 100', { n: f.reach })}</span>
+            {t('cuando empieza {moves}', { moves: begins })}
           </p>
         </div>
         <div>

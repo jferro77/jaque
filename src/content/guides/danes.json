@@ -1938,5 +1938,144 @@
    "good": "Nc3",
    "why": "En {c3} el caballo hace más: mira a {d5} y defiende {e4}."
   }
+ ],
+ "games": [
+  {
+   "id": "Zpze1MCu",
+   "white": "Leonid Kritz",
+   "black": "Kim Pilgaard",
+   "place": "Budapest",
+   "year": 2000,
+   "result": "1-0",
+   "lead": "El danés entero: dos peones, dos alfiles y un rey negro que no llega a casa.",
+   "san": "e4 e5 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2 d5 Bxd5 Nf6 Bxf7+ Kxf7 Qxd8 Bb4+ Qd2 Bxd2+ Nxd2 Re8 Ngf3 c5 Ne5+ Kg8 f4 Nbd7 O-O Nxe5 Bxe5 b6 Rf3 Bb7 Rg3 Kf7 Nc4 Rad8 Bxf6 gxf6 e5 Re7 Nd6+ Ke6 Re1 fxe5 Rxe5+ Kxd6 Rd3+ Kc6 Rxd8",
+   "stops": [
+    {
+     "at": 8,
+     "text": "Pilgaard acepta los dos peones."
+    },
+    {
+     "at": 9,
+     "text": "Los dos alfiles miran a su rey: para eso eran los peones.",
+     "arrow": "b2g7"
+    },
+    {
+     "at": 12,
+     "text": "Ha devuelto un peón y ataca tu alfil. ¿Ves el golpe?",
+     "arrow": "f6d5",
+     "ask": true
+    },
+    {
+     "at": 13,
+     "text": "Jaque, y se abre la columna: si el rey toma, tu dama se come la suya.",
+     "arrow": "d1d8"
+    },
+    {
+     "at": 16,
+     "text": "Él también tiene truco: con este jaque recupera la dama.",
+     "arrow": "b4e1"
+    },
+    {
+     "at": 19,
+     "text": "Sin damas y cinco peones cada uno. Pero su rey ya no puede enrocar."
+    },
+    {
+     "at": 39,
+     "text": "Kritz rompe hacia el rey, que se ha quedado en el centro.",
+     "arrow": "e5f6"
+    },
+    {
+     "at": 44,
+     "text": "Se come el peón y abre la puerta. ¿Cómo entras?",
+     "bad": true,
+     "ask": true
+    },
+    {
+     "at": 45,
+     "text": "Jaque: el peón de {f4} protege la torre. El caballo de {d6} es el cebo.",
+     "arrow": "e5e6"
+    },
+    {
+     "at": 46,
+     "text": "Se come el caballo. ¿Y ahora?",
+     "ask": true
+    },
+    {
+     "at": 47,
+     "text": "La otra torre, con jaque. Detrás del rey está la torre de {d8}.",
+     "arrow": "d3d6"
+    },
+    {
+     "at": 49,
+     "text": "Torre ganada y fin de la partida."
+    }
+   ],
+   "source": "https://explorer.lichess.ovh/masters/pgn/Zpze1MCu"
+  },
+  {
+   "id": "82NmojSe",
+   "white": "Sergey Arkhipov",
+   "black": "László Barczay",
+   "place": "Kecskemét, Hungría",
+   "year": 1990,
+   "result": "1-0",
+   "lead": "Con un solo peón de regalo: sin damas también se ataca.",
+   "san": "e4 e5 d4 exd4 c3 dxc3 Nxc3 Nc6 Bc4 Bb4 Nf3 Nf6 e5 d5 exf6 dxc4 fxg7 Rg8 Bh6 Qxd1+ Rxd1 Bf5 O-O Bd3 Rfe1+ Kd7 Ng5 Rae8 Rxe8 Kxe8 Nd5 Be7 Nxh7",
+   "stops": [
+    {
+     "at": 7,
+     "text": "Arkhipov da solo un peón y ya saca un caballo.",
+     "arrow": "c3d5"
+    },
+    {
+     "at": 13,
+     "text": "Ataca antes de que las negras enroquen.",
+     "arrow": "e5f6"
+    },
+    {
+     "at": 16,
+     "text": "Cada uno se come una pieza."
+    },
+    {
+     "at": 21,
+     "text": "Damas fuera, pero la torre ya tiene su columna abierta.",
+     "arrow": "d1d8"
+    },
+    {
+     "at": 24,
+     "text": "Ataca la torre de {f1} y se olvida de su propio rey.",
+     "arrow": "d3f1",
+     "bad": true,
+     "ask": true
+    },
+    {
+     "at": 25,
+     "text": "La torre atacada se va… ¡con jaque!",
+     "arrow": "e1e8"
+    },
+    {
+     "at": 28,
+     "text": "Ofrece cambiar torres. ¿Qué se le ha escapado?",
+     "bad": true,
+     "ask": true
+    },
+    {
+     "at": 29,
+     "text": "Si su torre de {g8} toma, tu peón de {g7} corona.",
+     "arrow": "e8g8"
+    },
+    {
+     "at": 31,
+     "text": "El caballo amenaza un tenedor en {f6}: rey y torre.",
+     "arrow": "d5f6"
+    },
+    {
+     "at": 33,
+     "text": "Otro caballo hacia {f6}. No hay manera de pararlos.",
+     "arrow": "h7f6"
+    }
+   ],
+   "source": "https://explorer.lichess.ovh/masters/pgn/82NmojSe"
+  }
  ]
 }

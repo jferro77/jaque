@@ -2661,5 +2661,162 @@
       "good": "Qe2",
       "why": "Primero dama a {e2} y torre a {d1}. Entonces {e5} sí hace daño."
     }
+  ],
+  "games": [
+    {
+      "id": "ONtar2Jk",
+      "white": "Mark Esserman",
+      "black": "Loek van Wely",
+      "place": "Orlando",
+      "year": 2011,
+      "result": "1-0",
+      "lead": "Esserman gana con el Morra a un gran maestro con 230 puntos más.",
+      "san": "e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 e6 Bc4 a6 O-O Nge7 Bg5 f6 Be3 Ng6 Bb3 b5 Nd5 exd5 exd5 Nce5 d6 Bb7 Nxe5 fxe5 f4 Qf6 fxe5 Qxe5 Bg5 Be7 Bf7+ Kd8 dxe7+ Nxe7 Qd2 Kc8 Rac1+ Nc6 Rfd1 Qf5 Bf4 Qxf7 Qd6 Kd8 Rxc6 Bxc6 Qxc6",
+      "stops": [
+        {
+          "at": 7,
+          "text": "Un peón por piezas activas: el trato de siempre.",
+          "arrow": "c3d5"
+        },
+        {
+          "at": 17,
+          "text": "El alfil ha obligado a jugar {f6}: la diagonal hacia su rey queda floja.",
+          "arrow": "c4e6"
+        },
+        {
+          "at": 21,
+          "text": "Ofrece el caballo para abrir líneas contra el rey del centro.",
+          "arrow": "d5b6"
+        },
+        {
+          "at": 22,
+          "text": "Van Wely lo acepta."
+        },
+        {
+          "at": 23,
+          "text": "El peón retoma y ataca el caballo.",
+          "arrow": "d5c6"
+        },
+        {
+          "at": 24,
+          "text": "El caballo se va al centro.",
+          "arrow": "e5f3"
+        },
+        {
+          "at": 25,
+          "text": "El peón avanza: el alfil llega hasta {g8} y el rey no puede enrocar.",
+          "arrow": "b3g8"
+        },
+        {
+          "at": 30,
+          "text": "La dama se pone en la columna de tu torre. ¿Qué haces?",
+          "bad": true,
+          "ask": true
+        },
+        {
+          "at": 31,
+          "text": "Se abre la columna y la torre ataca la dama.",
+          "arrow": "f1f6"
+        },
+        {
+          "at": 34,
+          "text": "Tapa con el alfil. Busca el jaque.",
+          "ask": true
+        },
+        {
+          "at": 35,
+          "text": "El rey se mueve y ya no enrocará nunca.",
+          "arrow": "f7e8"
+        },
+        {
+          "at": 46,
+          "text": "Se ha comido el alfil. ¿Cómo rematas?",
+          "ask": true
+        },
+        {
+          "at": 47,
+          "text": "Amenaza mate en {c7}: la dama entra y el alfil la protege desde lejos.",
+          "arrow": "d6c7"
+        },
+        {
+          "at": 51,
+          "text": "Cae también el último defensor, y la torre de {a8} está perdida.",
+          "arrow": "c6a8"
+        }
+      ],
+      "source": "https://explorer.lichess.ovh/masters/pgn/ONtar2Jk"
+    },
+    {
+      "id": "1DHXOCxn",
+      "white": "Lev Milman",
+      "black": "Jaan Ehlvest",
+      "place": "Nueva York",
+      "year": 2003,
+      "result": "1-0",
+      "lead": "Veintiuna jugadas para ganar a un gran maestro.",
+      "san": "e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 e6 Bc4 Qc7 O-O Nf6 Nb5 Qb8 e5 Ng4 Nd6+ Bxd6 exd6 b5 Bb3 O-O h3 Nf6 Re1 a5 Bg5 a4 Bxf6 gxf6 Bc2 Nb4 Bb1 Nd5 Nh4 Qxd6 Qg4+ Kh8 Nf5",
+      "stops": [
+        {
+          "at": 12,
+          "text": "La dama sale pronto a {c7}."
+        },
+        {
+          "at": 15,
+          "text": "Milman la molesta enseguida.",
+          "arrow": "b5c7"
+        },
+        {
+          "at": 17,
+          "text": "Ataca el caballo y prepara un salto a {d6}.",
+          "arrow": "b5d6"
+        },
+        {
+          "at": 19,
+          "text": "Jaque: le obliga a cambiar su alfil de casillas negras.",
+          "arrow": "d6e8"
+        },
+        {
+          "at": 21,
+          "text": "Este peón encierra al alfil de {c8} para mucho tiempo."
+        },
+        {
+          "at": 33,
+          "text": "Ya no queda ningún caballo cuidando al rey negro.",
+          "arrow": "c2h7"
+        },
+        {
+          "at": 34,
+          "text": "El caballo se va al otro lado del tablero, lejos de su rey.",
+          "bad": true
+        },
+        {
+          "at": 37,
+          "text": "Los tuyos van al revés: hacia el rey.",
+          "arrow": "h4f5"
+        },
+        {
+          "at": 38,
+          "text": "Se come el peón. ¿Cómo empiezas el ataque?",
+          "bad": true,
+          "ask": true
+        },
+        {
+          "at": 39,
+          "text": "Jaque: el rey solo puede ir a la esquina.",
+          "arrow": "g4g8"
+        },
+        {
+          "at": 40,
+          "text": "¿Y el golpe final?",
+          "ask": true
+        },
+        {
+          "at": 41,
+          "text": "Ataca la dama y amenaza mate en {g7}. Las dos cosas no se pueden parar.",
+          "arrow": "f5d6"
+        }
+      ],
+      "source": "https://explorer.lichess.ovh/masters/pgn/1DHXOCxn"
+    }
   ]
 }

@@ -1,10 +1,13 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
+import { defenceOf } from '../../content/guideIndex'
 import { loadGuide, type LoadedGuide } from '../../content/guides'
 import type { Color } from '../../lib/chess'
 import {
   DEPTHS,
   FEW_GAMES,
   fenAfterSans,
+  gameKey,
+  gameTitle,
   guideParts,
   mistakeLines,
   nextPart,
@@ -39,6 +42,7 @@ import { AvoidRun, LineRun, PlanRun } from './GuideRun'
 import { plyLabel } from './explorerData'
 import { LEVELS } from './guideLevels'
 import HonestCard from './HonestCard'
+import ModelGameRun from './ModelGameRun'
 import { learnGuideLine, markGuidePart, repLine, setGuideDepth, useGuideProgress } from './guideStore'
 import { parseRecall, recallPart, SURPRISE_PART, usePractice, useYourGames, type LineState } from './openingPractice'
 import { MasteryCard, YourGamesCard } from './PracticeCards'
@@ -64,6 +68,8 @@ interface Nav {
   level: number
   onPart: (part?: string) => void
   onExit: () => void
+  /** Abrir otra guía: la defensa de este gambito o el gambito que se defiende. */
+  onGuide: (id: string) => void
   onPlay: (fen: string, color: Color, title: string) => void
   /** Abrir una de tus partidas por una jugada. */
   onGame: (id: string, ply: number) => void
@@ -105,7 +111,7 @@ export default function OpeningGuide({ id, ...nav }: Nav & { id: string }) {
   return <Loaded {...data} progress={progress} {...nav} />
 }
 
-function Loaded({ guide, stats, progress, part, level, onPart, onExit, onPlay, onGame }: LoadedGuide & Nav & { progress: GuideProgress }) {
+function Loaded({ guide, stats, progress, part, level, onPart, onExit, onGuide, onPlay, onGame }: LoadedGuide & Nav & { progress: GuideProgress }) {
   const practice = usePractice(guide)
   const games = useYourGames(practice?.book)
   const depth = (progress.depth || 1) as Depth
@@ -118,6 +124,21 @@ function Loaded({ guide, stats, progress, part, level, onPart, onExit, onPlay, o
   const recall = part ? parseRecall(part, guide.lines) : null
   if (recall) return <RecallRun key={part} practice={practice} {...recall} lines={lines} onExit={() => onPart()} onLine={openLine} onPlay={play} />
   if (part === PUNISH) return <PunishRun guide={guide} depth={depth} done={progress.done} onExit={() => onPart()} />
+  const gameAt = guide.games?.findIndex((g) => gameKey(g) === part) ?? -1
+  if (gameAt >= 0) {
+    const game = guide.games![gameAt]
+    const more = guide.games![gameAt + 1]
+    return (
+      <ModelGameRun
+        key={part}
+        guide={guide}
+        game={game}
+        more={more && { title: gameTitle(more), onOpen: () => onPart(gameKey(more)) }}
+        onExit={() => onPart()}
+        onDone={() => void markGuidePart(guide.id, gameKey(game)).catch((e) => console.error('[jaque] Guía:', e))}
+      />
+    )
+  }
   const all = guideParts(guide, 3)
   const current = part ? all.find((p) => p.key === part) : undefined
   if (current) {
@@ -136,7 +157,7 @@ function Loaded({ guide, stats, progress, part, level, onPart, onExit, onPlay, o
     )
   }
   return (
-    <Home guide={guide} stats={stats} chosen={progress.depth} done={progress.done} stateOf={practice.stateOf} onPart={onPart} onExit={onExit}>
+    <Home guide={guide} stats={stats} chosen={progress.depth} done={progress.done} stateOf={practice.stateOf} onPart={onPart} onExit={onExit} onGuide={onGuide}>
       {progress.depth > 0 && <MasteryCard lines={lines} onLine={openLine} onSurprise={() => onPart(SURPRISE_PART)} />}
       <YourGamesCard games={games} practice={practice} onPractice={(line, from) => onPart(recallPart(line, from))} onGame={onGame} />
     </Home>
@@ -145,7 +166,7 @@ function Loaded({ guide, stats, progress, part, level, onPart, onExit, onPlay, o
 
 // ── Portada ────────────────────────────────────────────────────────────────────────────────────────────────────
 
-type Tab = 'if' | 'punish' | 'plan' | 'avoid'
+type Tab = 'if' | 'punish' | 'plan' | 'avoid' | 'model'
 
 function Home({
   guide,
@@ -155,6 +176,7 @@ function Home({
   stateOf,
   onPart,
   onExit,
+  onGuide,
   children,
 }: {
   guide: Guide
@@ -164,6 +186,7 @@ function Home({
   stateOf: (line: GuideLine) => Mastery
   onPart: (part: string) => void
   onExit: () => void
+  onGuide: (id: string) => void
   /** Qué dominas y tus partidas. */
   children: ReactNode
 }) {
@@ -174,12 +197,14 @@ function Home({
   const [tab, setTab] = useState<Tab>('if')
   const fen = useMemo(() => fenAfterSans(guide.start), [guide.start])
   const mistakes = mistakeLines(guide, depth)
+  const other = guide.against ?? defenceOf(guide.id)?.id
   const up = depth < 3 ? ((depth + 1) as Depth) : null
   const tabs: TabItem<Tab>[] = [
     { id: 'if', label: t('¿Y si juega…?'), icon: 'branches' },
     ...(mistakes.length ? [{ id: 'punish' as const, label: t('Castiga'), icon: 'bolt' as const }] : []),
     { id: 'plan', label: t('¿Y ahora qué?'), icon: 'target' },
     { id: 'avoid', label: t('Evita esto'), icon: 'close' },
+    ...(guide.games ? [{ id: 'model' as const, label: t('Partidas'), icon: 'trophy' as const }] : []),
   ]
   return (
     <div className="space-y-5" data-testid="opening-guide">
@@ -284,7 +309,34 @@ function Home({
               onPart={onPart}
             />
           )}
+          {tab === 'model' && guide.games && (
+            <PartList
+              items={guide.games.map((g) => ({
+                key: gameKey(g),
+                title: gameTitle(g),
+                fen: fenAfterSans(g.san),
+                extra: (
+                  <span className="mt-0.5 block text-sm text-gray-400">
+                    {g.place}, {g.year}
+                  </span>
+                ),
+              }))}
+              guide={guide}
+              done={done}
+              onPart={onPart}
+            />
+          )}
         </section>
+      )}
+      {other && (
+        <button className="card flex w-full items-center gap-4 text-left transition-transform active:scale-[0.99]" onClick={() => onGuide(other)} data-testid="guide-other-side">
+          <RichIcon name={guide.against ? 'swords' : 'castle'} size={44} />
+          <span className="min-w-0 flex-1">
+            <span className="block font-display text-lg font-bold leading-tight">{guide.against ? t('¿Y jugarlo tú?') : t('¿Y si te lo juegan a ti?')}</span>
+            <span className="mt-0.5 block text-sm text-gray-400">{guide.against ? t('El mismo gambito, desde el otro lado') : t('Aprende a defenderte de este gambito')}</span>
+          </span>
+          <Icon name="arrow" size={20} />
+        </button>
       )}
       <HonestCard guide={guide} />
     </div>

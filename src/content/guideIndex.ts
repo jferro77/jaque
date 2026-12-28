@@ -1,7 +1,7 @@
 import type { Guide } from '../lib/guide.ts'
 
 /** Lo mínimo de cada guía, siempre cargado: para el buscador y la tarjeta de Aperturas. El resto se carga al abrirla. */
-export interface GuideEntry extends Pick<Guide, 'id' | 'name' | 'eco' | 'color' | 'start'> {
+export interface GuideEntry extends Pick<Guide, 'id' | 'name' | 'eco' | 'color' | 'start' | 'against'> {
   nameEn: string
   /** Otras formas de buscarla, sin tildes y en minúsculas. */
   alias: string[]
@@ -11,7 +11,16 @@ export const GUIDES: GuideEntry[] = [
   { id: 'danes', name: 'Gambito danés', nameEn: 'Danish Gambit', eco: 'C21', color: 'white', start: 'e4 e5 d4 exd4 c3', alias: ['danesa', 'danish', 'gambito nordico', 'nordic'] },
   { id: 'alien', name: 'Alien Gambit', nameEn: 'Alien Gambit', eco: 'B15', color: 'white', start: 'e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nf6 Ng5', alias: ['gambito alien', 'alienigena', 'caro-kann', 'caro kann'] },
   { id: 'morra', name: 'Gambito Smith-Morra', nameEn: 'Smith-Morra Gambit', eco: 'B21', color: 'white', start: 'e4 c5 d4 cxd4 c3', alias: ['morra', 'smith morra', 'siciliana', 'sicilian'] },
+  { id: 'stafford', name: 'Gambito Stafford', nameEn: 'Stafford Gambit', eco: 'C42', color: 'black', start: 'e4 e5 Nf3 Nf6 Nxe5 Nc6', alias: ['staford', 'petrov', 'petroff', 'rusa', 'russian'] },
+  // Defensas: el mismo gambito desde el otro lado.
+  { id: 'contra-danes', against: 'danes', name: 'Contra el gambito danés', nameEn: 'Against the Danish Gambit', eco: 'C21', color: 'black', start: 'e4 e5 d4 exd4 c3', alias: ['danesa', 'danish', 'defensa', 'defence', 'gambito nordico', 'nordic'] },
+  { id: 'contra-morra', against: 'morra', name: 'Contra el Smith-Morra', nameEn: 'Against the Smith-Morra', eco: 'B21', color: 'black', start: 'e4 c5 d4 cxd4 c3', alias: ['gambito', 'gambit', 'defensa', 'defence', 'siciliana', 'sicilian'] },
+  { id: 'contra-alien', against: 'alien', name: 'Contra el Alien Gambit', nameEn: 'Against the Alien Gambit', eco: 'B15', color: 'black', start: 'e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nf6 Ng5', alias: ['gambito alien', 'alienigena', 'defensa', 'defence', 'caro-kann', 'caro kann'] },
+  { id: 'contra-stafford', against: 'stafford', name: 'Contra el Stafford', nameEn: 'Against the Stafford', eco: 'C42', color: 'white', start: 'e4 e5 Nf3 Nf6 Nxe5 Nc6', alias: ['gambito', 'gambit', 'staford', 'defensa', 'defence', 'petrov', 'petroff', 'rusa', 'russian'] },
 ]
+
+/** Guía de defensa de un gambito, si la hay. */
+export const defenceOf = (id: string): GuideEntry | undefined => GUIDES.find((g) => g.against === id)
 
 const norm = (s: string) =>
   s

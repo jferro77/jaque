@@ -386,7 +386,7 @@ async function validateGuides() {
     const entry = GUIDES.find((x) => x.id === id)
     if (g.id !== id) errors.push(`el fichero debe llamarse ${g.id}.json`)
     if (!entry) errors.push('falta en src/content/guideIndex.ts')
-    else for (const k of ['name', 'eco', 'color', 'start'] as const) if (entry[k] !== g[k]) errors.push(`${k} no coincide con src/content/guideIndex.ts`)
+    else for (const k of ['name', 'eco', 'color', 'start', 'against'] as const) if (entry[k] !== g[k]) errors.push(`${k} no coincide con src/content/guideIndex.ts`)
     if (existsSync(join(ROOT, 'src', 'content', 'guide-stats', `${id}.json`))) {
       const stats = read('guide-stats', `${id}.json`) as GuideStats
       for (const l of g.lines)

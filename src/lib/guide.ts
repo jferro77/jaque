@@ -64,6 +64,33 @@ export interface GuideAvoid {
   why: string
 }
 
+/** Una parada de una partida comentada: qué se cuenta tras `at` medias jugadas. */
+export interface GameStop {
+  at: number
+  text: string
+  arrow?: string
+  /** La siguiente jugada la busca el alumno (y se explica en la parada de después). */
+  ask?: true
+  /** La jugada que se acaba de hacer es un error (lo confirma el motor). */
+  bad?: true
+}
+
+/** Partida real y publicada, contada con palabras propias. La gana quien juega con el color de la guía. */
+export interface ModelGame {
+  id: string
+  white: string
+  black: string
+  place: string
+  year: number
+  result: '1-0' | '0-1'
+  /** Qué enseña, en una frase. */
+  lead: string
+  san: string
+  stops: GameStop[]
+  /** Dónde se puede comprobar. */
+  source: string
+}
+
 export interface Guide {
   id: string
   name: string
@@ -83,6 +110,12 @@ export interface Guide {
   notes: Record<string, GuideNote>
   plans: GuidePlan[]
   avoid: GuideAvoid[]
+  /** Partidas modelo comentadas. */
+  games?: ModelGame[]
+  /** Solo en las guías de defensa: la guía del gambito que se contesta. */
+  against?: string
+  /** Medias jugadas desde las que se cuenta en la ficha a cuántos rivales te la encuentras (2 si no se dice). */
+  reachFrom?: number
   /** Solo en un repertorio del curso puesto con forma de guía (`repAsGuide`): su id. */
   repId?: string
 }
@@ -140,6 +173,11 @@ export type GuidePart =
   | { key: string; kind: 'plan'; depth: Depth; plan: GuidePlan }
   | { key: string; kind: 'avoid'; depth: Depth; avoid: GuideAvoid }
 
+/** Clave de una partida comentada en la dirección y en lo hecho. No cuenta como parte: se ven cuando apetece. */
+export const gameKey = (game: Pick<ModelGame, 'id'>) => `j:${game.id}`
+/** «Rival (blancas) – rival (negras), año». */
+export const gameTitle = (g: Pick<ModelGame, 'white' | 'black'>) => `${g.white} – ${g.black}`
+
 /** Partes de la guía hasta un nivel, en el orden en que se estudian. Las claves no cambian al subir de nivel. */
 export function guideParts(g: Guide, depth: Depth): GuidePart[] {
   return DEPTHS.filter((d) => d <= depth).flatMap((d) => [
@@ -157,7 +195,7 @@ export const nextPart = (parts: GuidePart[], done: Record<string, number>) => pa
 
 // ── Idioma ─────────────────────────────────────────────────────────────────────────────────────────────────────
 
-const TEXT_KEYS = new Set(['name', 'lead', 'honest', 'text', 'title', 'end', 'why'])
+const TEXT_KEYS = new Set(['name', 'lead', 'honest', 'text', 'title', 'end', 'why', 'place'])
 
 function mapTexts(v: unknown, f: (s: string) => string, key = ''): unknown {
   if (typeof v === 'string') return TEXT_KEYS.has(key) ? f(v) : v
@@ -188,6 +226,8 @@ export interface GuideMove {
   cost?: number
   /** Es el castigo de un error: tiene que ganar algo de verdad. */
   punish?: boolean
+  /** Se pregunta en una partida comentada: tiene que ser la única buena. */
+  ask?: boolean
   /** Otras aceptadas aquí. */
   also: string[]
 }
@@ -342,20 +382,44 @@ export function checkGuide(g: Guide): { errors: string[]; moves: GuideMove[]; fa
     if (!taught) errors.push(`${where}: after no sale en ninguna línea`)
     else if (taught.san !== a.good) errors.push(`${where}: la buena es ${a.good}, pero ${taught.where} enseña ${taught.san}`)
   }
-  return { errors, moves: [...moves.values()], faults }
+  const asked: GuideMove[] = []
+  if (new Set(g.games?.map((x) => x.id)).size !== (g.games?.length ?? 0)) errors.push('partidas: hay repetidas')
+  for (const game of g.games ?? []) {
+    const where = `${g.id}/${gameKey(game)}`
+    if ((game.result === '1-0') !== (g.color === 'white')) errors.push(`${where}: no gana el color de la guía`)
+    if (!game.source.startsWith('https://')) errors.push(`${where}: falta dónde comprobarla`)
+    const stops = new Map(game.stops.map((s) => [s.at, s]))
+    const ats = game.stops.map((s) => s.at)
+    if (!ats.length || ats.some((at, i) => at <= (ats[i - 1] ?? 0))) errors.push(`${where}: las paradas van en orden y sin repetir`)
+    const sans = replay(where, game.san, (i, before, m, after) => {
+      const [here, prev] = [stops.get(i + 1), stops.get(i)]
+      if (here?.arrow && !arrowOk(after, here.arrow)) errors.push(`${where}: la flecha ${here.arrow} no vale tras ${prefix(game.san, i + 1)}`)
+      if (here?.bad) faults.push({ where, fen: before, san: m.san })
+      if (!prev?.ask) return
+      if (!guideTurn(g.color, i)) errors.push(`${where}: en la parada ${i} no le toca al alumno`)
+      if (!here) errors.push(`${where}: falta explicar ${m.san}, que la busca el alumno`)
+      asked.push({ where, fen: before, san: m.san, uci: m.uci, ask: true, also: [] })
+    })
+    if (!sans) continue
+    if (ats.at(-1) !== sans.length) errors.push(`${where}: la última parada tiene que ser el final (${sans.length})`)
+    if (stops.get(sans.length)?.ask) errors.push(`${where}: no queda jugada que buscar`)
+  }
+  return { errors, moves: [...moves.values(), ...asked], faults }
 }
 
 /** Lo que puede perder una jugada del alumno sin avisar de su precio (centipeones; igual que las lecciones). */
 export const GUIDE_TOLERANCE = 60
 /** Lo mínimo que tiene que valer un castigo, desde el lado del alumno. */
 export const PUNISH_MIN = 60
+/** Lo que tiene que sacar a la segunda una jugada que se pregunta. */
+export const ASK_GAP = 40
 
 /**
  * Qué dice el motor de una jugada enseñada: `top`, las mejores de la posición; `played`, lo que vale la enseñada;
  * `also`, las otras que se aceptan. Todo desde el lado del alumno.
  */
 export function assessGuideMove(
-  m: Pick<GuideMove, 'san' | 'uci' | 'cost' | 'punish'>,
+  m: Pick<GuideMove, 'san' | 'uci' | 'cost' | 'punish' | 'ask'>,
   top: { uci: string; score: number }[],
   played: number,
   also: { san: string; played: number }[] = [],
@@ -371,6 +435,8 @@ export function assessGuideMove(
   if (m.cost === undefined) {
     if (loss > GUIDE_TOLERANCE && !winning) errors.push(`${m.san} pierde ${loss} frente a ${top[0]?.uci}: cámbiala o di lo que cuesta (cost)`)
   } else if (Math.abs(loss - m.cost) > 35) errors.push(`${m.san} cuesta ${loss}, no ${m.cost}`)
+  const other = top.find((x) => x.uci !== m.uci)
+  if (m.ask && other && best - other.score < ASK_GAP) errors.push(`${other.uci} vale casi lo mismo que ${m.san}: no se puede preguntar`)
   if (m.punish && played < PUNISH_MIN) errors.push(`${m.san} no castiga nada (vale ${played})`)
   for (const a of also) if (best - a.played > GUIDE_TOLERANCE && a.played < 200) errors.push(`also ${a.san} pierde ${best - a.played}`)
   if (m.punish && top[0] && top[0].uci !== m.uci && loss > 30 && !also.some((a) => a.played >= top[0].score - 30)) warnings.push(`${top[0].uci} (${top[0].score}) castiga más que ${m.san} (${played})`)
@@ -393,13 +459,15 @@ export function uncovered(g: Guide, stats: GuideStats, minShare = 0.005, minPct 
       const k = at(prefix(l.san, i))
       after.set(k, (after.get(k) ?? new Set()).add(normSan(s)))
     })
+  // En una defensa solo se contesta el gambito: lo de antes es otra apertura.
+  const inside = (k: string) => (k + ' ').startsWith(g.start + ' ')
   const all = Math.max(...Object.values(stats.pos).map((p) => p.n))
   const start = stats.pos[g.start]?.n ?? all
   const out: string[] = []
   for (const [k, p] of Object.entries(stats.pos)) {
     const have = after.get(at(k))
-    const min = minShare * ((k + ' ').startsWith(g.start + ' ') ? start : all)
-    if (!have) continue
+    const min = minShare * (inside(k) ? start : all)
+    if (!have || (g.against && !inside(k))) continue
     for (const [san, n] of p.moves)
       if (n >= min && (100 * n) / p.n >= minPct && !have.has(san) && !known.has(at(`${k} ${san}`))) out.push(`${k}: ${san} ${Math.round((100 * n) / p.n)} % (${n} partidas)`)
   }

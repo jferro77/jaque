@@ -19,8 +19,8 @@ const tastes: Taste[] = (['trampas', 'ataque', 'tranquilo'] as const).flatMap((s
 )
 
 describe('el índice de aperturas y sus cifras', () => {
-  it('están todas las guías y todos los repertorios, una vez cada uno', () => {
-    expect(OPENINGS.flatMap((o) => o.guide ?? []).sort()).toEqual(GUIDES.map((g) => g.id).sort())
+  it('están todos los gambitos y todos los repertorios, una vez cada uno', () => {
+    expect(OPENINGS.flatMap((o) => o.guide ?? []).sort()).toEqual(GUIDES.filter((g) => !g.against).map((g) => g.id).sort())
     const reps = readdirSync('src/content/repertoires').map((f) => f.replace('.json', ''))
     expect([...OPENINGS.flatMap((o) => o.reps ?? []), ...NOT_CHOSEN].sort()).toEqual(reps.sort())
     expect(Object.keys(FACTS)).toEqual(OPENINGS.map((o) => o.id))
@@ -85,11 +85,12 @@ describe('recomendar', () => {
 
 describe('por lo que quieres hacer', () => {
   it('ordena por la cifra, y para jugar tranquilo quita las arriesgadas y las que entregan algo', () => {
-    expect(ids(rankByGoal('trampas', ALL))[0]).toBe('danes')
+    expect(ids(rankByGoal('trampas', ALL))[0]).toBe('stafford')
+    expect(ids(rankByGoal('trampas', ALL.filter((c) => c.entry.slot === 'white')))[0]).toBe('danes')
     const study = rankByGoal('poco', ALL).map((c) => c.facts.study[0])
     expect(study).toEqual([...study].sort((a, b) => a - b))
     const calm = ids(rankByGoal('tranquilo', ALL))
-    for (const id of ['danes', 'alien', 'morra', 'najdorf', 'dragon']) expect(calm).not.toContain(id)
+    for (const id of ['danes', 'alien', 'morra', 'stafford', 'najdorf', 'dragon']) expect(calm).not.toContain(id)
     for (const goal of GOALS) for (const slot of SLOTS) expect(rankByGoal(goal, ALL.filter((c) => c.entry.slot === slot)).length).toBeGreaterThanOrEqual(3)
   })
 

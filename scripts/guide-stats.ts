@@ -24,7 +24,7 @@ import { guideReplies, mergeReplies, readGuideGames, type Replies } from './lib/
 const MONTH = '2026-11'
 const PLIES = 30
 const [LO, HI] = [1000, 1900]
-const WIDE = { ids: ['alien'], hi: 2300 } // guías con la muestra ampliada
+const WIDE = { ids: ['alien', 'contra-alien'], hi: 2300 } // guías con la muestra ampliada
 const wide = process.argv.includes('--wide')
 const args = process.argv.slice(3).filter((a) => !a.startsWith('--'))
 

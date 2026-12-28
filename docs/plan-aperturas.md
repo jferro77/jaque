@@ -62,10 +62,13 @@ pequeña: decirlo así. No prometer que un gambito «gana solo».
 2. ✅ **Alien y Smith-Morra, con su ficha sincera** (9, parte de 10). Alien: también qué hacer si no juegan 5…h6 (la mitad de las veces).
 3. ✅ **Encontrar tu apertura** (7, 8).
 4. ✅ **Practicar y mantener** (11, 12, 13).
-5. **Los demás gambitos, cómo defenderse de ellos y partidas modelo** (10, 14). Si no cabe con calidad, partir en 5a y 5b.
+5. **Los demás gambitos, cómo defenderse de ellos y partidas modelo** (10, 14). Partida en dos para no bajar la calidad:
+   - 5a. ✅ **Stafford** (primera guía con negras), **las defensas** contra el danés, el Alien, el Smith-Morra y el Stafford, y **12 partidas
+     comentadas** repartidas entre las 8 guías.
+   - 5b. **Evans, escocés, de Rey y Viena**: cada uno con su guía, su defensa y sus partidas, con el mismo molde. Pendiente.
 6. **Los 30 repertorios con la misma profundidad.** Partir en tandas (6a, 6b…) antes que bajar la calidad; empezar por lo más jugado a nivel
    1000–1800: contra la Siciliana con blancas, y 1.e4 e5 con negras frente a 2.Ac4 y 2.Cc3.
-7. **Revisar todo**: que nada falla y que no se ha roto nada de lo anterior (repaso, repertorios guardados, sincronización, copia, análisis,
+7. **Revisar todo** (ver también «Pendientes para la fase 7»): que nada falla y que no se ha roto nada de lo anterior (repaso, repertorios guardados, sincronización, copia, análisis,
    torneos, sin conexión, inglés, 4 combinaciones de tema, 375 px). Leer las guías con ojos críticos y contrastar cada afirmación.
 8. **Optimizar**: tamaño de datos y de la app, carga bajo demanda, fluidez en móviles modestos, código duplicado.
 9. **Tutorial e instalación**: que la gente sepa que existe y cómo funciona; publicar y, si el móvil está conectado, instalar con copia previa.
@@ -103,7 +106,7 @@ Una guía son tres JSON y una línea; las pantallas no se tocan.
   que enseñan las líneas).
 - Las jugadas dentro de un texto van entre llaves, en inglés: `{Nf3}`. Las columnas, sin llaves: «columna d».
 - En una posición solo se enseña una jugada: el validador avisa si dos líneas se contradicen, aunque lleguen por distinto orden.
-- Vale para negras: `color: "black"`. Probado con una guía de prueba (`guide.test.ts`), aún con ninguna de verdad.
+- Vale para negras: `color: "black"`. Con negras están el Stafford y tres defensas (fase 5a).
 
 **Lo que comprueba el validador**: todo lo anterior, que las respuestas frecuentes (una de cada 200 partidas de la apertura) tienen línea, que cada
 castigo gana algo y que cada error lo es. **Lo que no comprueba**: que el texto diga la verdad. Releer cada nota con la posición delante; en
@@ -136,7 +139,7 @@ el danés salieron así varias frases falsas (una pieza clavada que «ataca», q
 - `traps` y `results` son de aficionados y no prometen nada: `results` cuenta a quien ya elige esa apertura, sepa o no jugarla.
 
 **Añadido en la fase 3 (encontrar tu apertura)**
-- `src/content/openingIndex.ts`: las 24 aperturas que se pueden aprender (3 guías y los repertorios, agrupados por apertura). **Al hacer una guía
+- `src/content/openingIndex.ts`: las 25 aperturas que se pueden aprender (4 guías y los repertorios, agrupados por apertura). **Al hacer una guía
   o un repertorio nuevo hay que apuntarlo aquí** y ejecutar `node scripts/opening-facts.ts`; si falta, falla Vitest.
 - `src/content/openingFacts.json` se genera, y todas las aperturas se miden igual: muestra de Lichess, media 1000–1900, tres tramos de nivel con el
   mismo peso (si no, una apertura parece distinta solo por quién la juega).
@@ -179,3 +182,31 @@ el danés salieron así varias frases falsas (una pieza clavada que «ataca», q
 - Con negras funciona igual (tests con la Caro-Kann), pero aún no hay ninguna guía con negras: mirar sus pantallas.
 - Cambiar los `id` de las líneas de una guía rompe los enlaces `parte=m:<línea>`; cambiar sus jugadas hace que la línea vuelva a «sin ver».
 - Los repertorios siguen escritos en español. Su ficha en inglés enseña el nombre de la apertura y las jugadas, sin la idea; se resuelve en la fase 6.
+
+## Lo que deja la fase 5a (Stafford, defensas y partidas comentadas)
+**Campos nuevos de una guía** (`src/lib/guide.ts`)
+- `against`: el id del gambito que se defiende. Con él, la guía sale en «¿Te juegan un gambito?», enlaza con el gambito (y al revés) y no entra en
+  `OPENINGS`: una defensa no se elige, te la encuentras. Apuntarlo también en `guideIndex.ts`.
+- `reachFrom`: desde qué media jugada se cuenta «te lo juegan N de cada 100» (2 si no se dice). 4 en el Stafford y en las defensas del danés,
+  el Smith-Morra y el Stafford.
+- `games`: partidas comentadas. `stops` son las paradas: `at` (medias jugadas hechas), `text`, `arrow`; `ask` pide la jugada siguiente al alumno y
+  exige otra parada justo después que la explique; `bad` marca un error que el motor debe confirmar. La última parada es el final.
+- El validador exige que lo preguntado tenga **una sola respuesta buena** (la segunda, al menos 40 centésimas peor). Si no, no se pregunta.
+- Las partidas no cuentan como parte del nivel: se marcan como vistas (`j:<id>` en `guide:<id>`), sin tarjetas de repaso. Pantalla: `ModelGameRun.tsx`.
+
+**De dónde salen las partidas**: de la base de maestros de Lichess (`explorer.lichess.ovh/masters/pgn/<id>`) y, la que dio nombre al Stafford, de
+Wikipedia. El enlace va en `source` y se ve en la app. Los comentarios son nuestros. No usar chessgames.com (rechaza las consultas automáticas).
+
+**Para la fase 5b (Evans, escocés, de Rey y Viena)**
+- Son 4 guías, 4 defensas y unas 8 partidas. Si no caben, hacer parejas completas (gambito, defensa y partidas), no mitades.
+- Guías con blancas: raíz de `guide-stats.ts extract` en la posición más temprana. La misma muestra (`.cache/guides/<id>.txt`) sirve para la defensa,
+  copiándola con el otro id.
+- Al añadir un gambito: su entrada en `OPENINGS`, `opening-facts.ts extract` y `opening-facts.ts` (≈10 min en total). Las defensas no lo necesitan.
+- Textos que dicen cuántos gambitos hay: paso `openings-guide` del tutorial (`steps.ts`) y su traducción.
+- Al releer, lo que más falló: «pieza de más» sin contar los peones, «está seguro» en casillas que sí se atacan y flechas tapadas por otra pieza.
+
+**Pendientes para la fase 7 (revisar todo)**
+- La web publicada bloquea tres letras incrustadas por su regla de seguridad (`font-src 'self'` en `public/_headers`): salen avisos en la consola.
+- En inglés, la ficha de los repertorios antiguos solo enseña el nombre y las jugadas: sus textos siguen en español.
+- No se han leído todas las explicaciones del rival que se sale del guion: se escriben solas y son muchas.
+- Las partidas comentadas no se han contrastado con una segunda fuente: jugadas, nombres, lugar y resultado son los de la base de maestros.

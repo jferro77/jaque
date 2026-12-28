@@ -29,6 +29,24 @@ function GuideCard({ g, onOpen }: { g: GuideEntry; onOpen: (id: string) => void 
   )
 }
 
+/** Defensa: el tablero desde tu lado y el nombre. */
+function DefenceCard({ g, onOpen }: { g: GuideEntry; onOpen: (id: string) => void }) {
+  const progress = useGuideProgress(g.id)
+  const fen = useMemo(() => fenAfterSans(g.start), [g.start])
+  const n = Object.keys(progress?.done ?? {}).length
+  return (
+    <button className="card flex h-full w-full flex-col items-center gap-2 p-3 text-center transition-transform active:scale-[0.99] sm:p-3" onClick={() => onOpen(g.id)} data-testid={`guide-${g.id}`}>
+      <MiniBoard fen={fen} orientation={g.color} size={104} />
+      <span className="font-display text-base font-bold leading-tight">{getLang() === 'en' ? g.nameEn : g.name}</span>
+      {n > 0 && (
+        <span className="mt-auto flex items-center gap-1 text-sm font-bold text-gray-200">
+          <RichIcon name="check" size={16} /> {n === 1 ? t('1 parte hecha') : t('{n} partes hechas', { n })}
+        </span>
+      )}
+    </button>
+  )
+}
+
 export function GuideCards({ onOpen }: { onOpen: (id: string) => void }) {
   return (
     <section aria-labelledby="guides-title" data-tour="opening-guides">
@@ -36,9 +54,19 @@ export function GuideCards({ onOpen }: { onOpen: (id: string) => void }) {
         {t('Aprende una a fondo')}
       </h2>
       <div className="grid gap-3 sm:grid-cols-2">
-        {GUIDES.map((g) => (
+        {GUIDES.filter((g) => !g.against).map((g) => (
           <GuideCard key={g.id} g={g} onOpen={onOpen} />
         ))}
+      </div>
+      <div data-tour="opening-defences">
+        <h2 className="mb-3 mt-5 text-xl">{t('¿Te juegan un gambito?')}</h2>
+        <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+          {GUIDES.filter((g) => g.against).map((g) => (
+            <li key={g.id}>
+              <DefenceCard g={g} onOpen={onOpen} />
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )

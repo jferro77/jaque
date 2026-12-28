@@ -61,7 +61,7 @@ export function RunFrame({
   )
 }
 
-const HintButton = ({ onClick }: { onClick: () => void }) => (
+export const HintButton = ({ onClick }: { onClick: () => void }) => (
   <button className="btn" onClick={onClick}>
     <Icon name="bulb" size={18} /> {t('Pista')}
   </button>

@@ -2033,5 +2033,86 @@
       "good": "O-O-O",
       "why": "Primero la torre a {d1}. Luego recuperarás el peón."
     }
+  ],
+  "games": [
+    {
+      "id": "rF7gefFf",
+      "white": "Gadir Guseinov",
+      "black": "Viktoria Chernyak",
+      "place": "Tallin",
+      "year": 2019,
+      "result": "1-0",
+      "lead": "Los maestros casi nunca se sacrifican en la jugada 6. Aquí el golpe llega en la 12, y gana.",
+      "san": "e4 c6 d4 d5 Nd2 dxe4 Nxe4 Nf6 Ng5 Bf5 c3 e6 Bd3 Bxd3 Qxd3 Be7 N1f3 Nbd7 O-O Qc7 Re1 Rd8 Nxf7 Kxf7 Ng5+ Ke8 Nxe6 Qd6 Bf4 Nc5 Nxg7+ Kf7 Bxd6 Nxd3 Rxe7+ Kg6 Ba3 Rhg8 Rd1 Nf4 Ne6 Nxe6 Rxe6 Kf5 Re5+ Kf4 Rd3 Nd5 h3",
+      "stops": [
+        {
+          "at": 9,
+          "text": "El caballo del Alien llega a {g5}.",
+          "arrow": "g5f7"
+        },
+        {
+          "at": 10,
+          "text": "Chernyak saca el alfil en vez de echar al caballo.",
+          "arrow": "f5c2"
+        },
+        {
+          "at": 15,
+          "text": "Guseinov cambia los alfiles y espera su momento."
+        },
+        {
+          "at": 21,
+          "text": "La torre mira a {e6}, y el rey negro sigue en el centro.",
+          "arrow": "e1e6"
+        },
+        {
+          "at": 22,
+          "text": "Una jugada de más sin enrocar. ¡Es el momento!",
+          "bad": true,
+          "ask": true
+        },
+        {
+          "at": 23,
+          "text": "El golpe del Alien, esta vez con todas las piezas listas.",
+          "arrow": "f7d8"
+        },
+        {
+          "at": 24,
+          "text": "El rey toma. ¿Cómo sigues?",
+          "ask": true
+        },
+        {
+          "at": 25,
+          "text": "El otro caballo, con jaque, camino de {e6}.",
+          "arrow": "g5e6"
+        },
+        {
+          "at": 26,
+          "text": "El rey vuelve a casa. ¿Qué te comes?",
+          "bad": true,
+          "ask": true
+        },
+        {
+          "at": 27,
+          "text": "Este caballo ataca la dama y la torre a la vez.",
+          "arrow": "e6c7"
+        },
+        {
+          "at": 34,
+          "text": "Se han comido las damas. ¿Retomas o hay algo mejor?",
+          "arrow": "d3e1",
+          "ask": true
+        },
+        {
+          "at": 35,
+          "text": "La torre entra con jaque, y el alfil la protege.",
+          "arrow": "e7f7"
+        },
+        {
+          "at": 49,
+          "text": "El rey ha acabado en {f4}, rodeado: el mate ya no se para."
+        }
+      ],
+      "source": "https://explorer.lichess.ovh/masters/pgn/rF7gefFf"
+    }
   ]
 }

@@ -2900,3 +2900,19 @@ Pendiente: revisar a mano 10 partidas del usuario. Instalado en el móvil (ver a
 - Tutorial: paso nuevo «Practica como en una partida»; retocados «Practica tu apertura» y «Mi repertorio».
 - Límites: en inglés, la ficha de un repertorio enseña solo el nombre y las jugadas (sus textos siguen en español). Fuera del guion hace falta
   que el motor funcione. No probado en un móvil de verdad ni instalado en él (toca en la fase 9).
+
+### Aperturas a fondo, fase 5a: Stafford, defensas y partidas comentadas (2026-12-28)
+- La fase 5 se ha partido. **Queda la 5b**: Evans, escocés, de Rey y Viena, cada uno con su guía, su defensa y sus partidas.
+- **Gambito Stafford** (`guia=stafford`): primera guía con negras. 68 líneas y 3.126 partidas. La ficha dice claro que es arriesgado: si el rival
+  acierta siempre, unos tres peones por debajo.
+- **«¿Te juegan un gambito?»**: cuatro defensas, vistas desde tu lado (`contra-danes`, `contra-morra`, `contra-alien`, `contra-stafford`), 74 líneas.
+  Cada gambito enlaza con su defensa y al revés.
+- **Partidas comentadas** (pestaña «Partidas» de cada guía): 12 partidas reales de maestros, con enlace a su fuente. Pasan solas hasta cada parada, y
+  en los momentos clave la jugada la buscas tú.
+- Las 899 jugadas y los 144 errores de las 8 guías, comprobados con Stockfish, incluidas las preguntas de las partidas.
+- El Stafford entra también en «Encuentra tu apertura». Es la que más partidas gana con mate rápido de las 25 medidas.
+- La ficha sincera ya no cuenta cambiar alfil por caballo como «algo que das».
+- Tutorial: pasos nuevos «¿Te juegan un gambito?» y «Partidas de verdad»; retocado «Aprende una a fondo».
+- Primera carga: 1.003 → 1.005 KB (321 KB comprimida, igual). Las guías nuevas pesan 4–10 KB comprimidas y se descargan al abrirlas.
+- Pruebas: 1.181 de Vitest, validador completo y las de Playwright, en verde.
+- Límites: el Alien es raro (2 de cada 100) y su defensa tiene pocas partidas. No probado en un móvil de verdad ni instalado (toca en la fase 9).

@@ -664,6 +664,7 @@ export default function App() {
             level={level}
             onPart={(part) => go(!part && view.back ? view.back : { name: 'openings', guide: view.guide, part })}
             onExit={() => go({ name: 'openings' })}
+            onGuide={(guide) => go({ name: 'openings', guide })}
             onPlay={(fen, color, title) => go({ name: 'play', fen, color, title, back: view })}
             onGame={openGame}
           />

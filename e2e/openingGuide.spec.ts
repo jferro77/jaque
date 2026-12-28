@@ -158,3 +158,91 @@ for (const [query, id, name, risk] of [
     await expect(page.getByTestId('part-done')).toBeVisible()
     log.check()
   })
+
+interface Game { id: string; san: string; stops: { at: number; ask?: true }[] }
+const load = (id: string) => JSON.parse(readFileSync(`src/content/guides/${id}.json`, 'utf8')) as { color: string; lines: Line[]; games: Game[] }
+
+test('con negras: la guía del Stafford de principio a fin y un castigo', async ({ page }) => {
+  const log = watchErrors(page)
+  const g = load('stafford')
+  const black = (san: string, from: number) => san.split(' ').filter((_, i) => i >= from && i % 2 === 1)
+  await page.goto('/?v=openings&guia=stafford')
+  await page.getByTestId('depth-1').click()
+  await expect(page.getByTestId('honest-card')).toContainText('Alto')
+  for (const l of [g.lines[0], g.lines.find((x) => x.mistake !== undefined && x.depth === 1)!]) {
+    await page.goto(`/?v=openings&guia=stafford&parte=l:${l.id}`)
+    await expect(page.locator('cg-container').first()).toBeVisible()
+    await expect(page.locator('.cg-wrap.orientation-black')).toHaveCount(1)
+    for (const san of black(l.san, l.from)) {
+      await typeMove(page, es(san))
+      await follow(page).click()
+    }
+    await page.getByRole('button', { name: '¡Vamos!' }).click()
+    for (const san of black(l.san, l.from)) await typeMove(page, es(san))
+    await expect(page.getByTestId('part-done')).toBeVisible()
+  }
+  log.check()
+})
+
+test('defenderse: del gambito a su defensa y vuelta, y se aprende la respuesta', async ({ page }) => {
+  const log = watchErrors(page)
+  await page.goto('/?v=openings')
+  await settled(page)
+  await expect(page.locator('[data-tour="opening-defences"] li')).toHaveCount(4)
+  await page.goto('/?v=openings&guia=alien')
+  await page.getByTestId('depth-1').click()
+  await page.getByTestId('guide-other-side').click()
+  await expect(page).toHaveURL(/guia=contra-alien/)
+  await expect(page.getByRole('heading', { name: 'Contra el Alien Gambit' })).toBeVisible()
+  await page.getByTestId('depth-1').click()
+  await expect(page.getByTestId('honest-card')).toContainText('Te lo juegan')
+  await expect(page.getByTestId('guide-other-side')).toContainText('¿Y jugarlo tú?')
+
+  // Con blancas también: contra el Stafford.
+  const l = load('contra-stafford').lines[0]
+  await page.goto(`/?v=openings&guia=contra-stafford&parte=l:${l.id}`)
+  await learn(page, { ...l, from: -1 })
+  await page.goto('/?v=openings')
+  await settled(page)
+  await expect(page.locator('[data-tour="opening-mine"]').getByText('Contra el Stafford', { exact: true })).toBeVisible()
+  log.check()
+})
+
+test('una partida comentada: se ve, se busca la jugada clave y queda hecha', async ({ page }) => {
+  const log = watchErrors(page)
+  const g = load('morra')
+  const game = g.games.find((x) => x.stops.some((s) => s.ask))!
+  const sans = game.san.split(' ')
+  await page.goto('/?v=openings&guia=morra')
+  await page.getByTestId('depth-1').click()
+  await page.getByRole('tab', { name: 'Partidas' }).click()
+  await page.getByTestId(`part-j:${game.id}`).click()
+  await expect(page.getByTestId('game-where')).toBeVisible()
+  let first = true
+  await page.getByRole('button', { name: 'Ver la partida' }).click()
+  for (const s of game.stops) {
+    // Un segundo toque adelanta hasta la parada.
+    if (s.ask) {
+      const hint = page.getByRole('button', { name: 'Pista' })
+      await expect(hint.or(follow(page))).toBeVisible()
+      if (!(await hint.isVisible())) await follow(page).click()
+      await expect(hint).toBeVisible()
+      if (first) {
+        await typeMove(page, 'a3')
+        await expect(page.getByText(/En la partida se jugó/)).toBeVisible()
+        first = false
+      }
+      await typeMove(page, es(sans[s.at]))
+    } else if (s !== game.stops.at(-1)) {
+      if (!game.stops.some((x) => x.ask && x.at === s.at - 1)) await follow(page).click()
+      await expect(page.getByRole('button', { name: 'Atrás', exact: true })).toBeVisible()
+      await follow(page).click()
+    }
+  }
+  if (!(await page.getByTestId('game-done').isVisible())) await follow(page).click()
+  await expect(page.getByTestId('game-done')).toBeVisible()
+  await page.getByRole('button', { name: 'Volver a la guía' }).first().click()
+  await page.getByRole('tab', { name: 'Partidas' }).click()
+  await expect(page.getByTestId(`part-j:${game.id}`).getByRole('img', { name: 'Hecha' })).toBeVisible()
+  log.check()
+})

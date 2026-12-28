@@ -229,7 +229,7 @@ Wikipedia. El enlace va en `source` y se ve en la app. Los comentarios son nuest
 | 6a ✅ | Con blancas contra la Siciliana | Es la respuesta más común que hoy va más corta: 1 línea en el nivel 1, 2 en el 2 y 5 en el 3 |
 | 6b ✅ | Con negras, 1.e4 e5 frente a 2.Ac4 y 2.Cc3 | Hoy hay una línea de cada una, y ninguna en el nivel 1. Enlazar con `contra-viena`, que ya cubre 2.Cc3 Cf6 3.f4 |
 | 6c ✅ | Italiana y Dos Caballos (blancas y negras) | Las que más se recomiendan al empezar |
-| 6d | Gambito de Dama Rehusado y Londres | Lo básico contra 1.d4 y con 1.d4 |
+| 6d (a medias, en `wip/aperturas-6d`) | Gambito de Dama Rehusado y Londres | Lo básico contra 1.d4 y con 1.d4 |
 | 6e | Caro-Kann, Escandinava y Escocesa | |
 | 6f | Española y Berlinesa | La Española es la más larga: 94 líneas |
 | 6g | Sicilianas con negras: Kan, Taimanov, Dragón, Najdorf. **Y la Siciliana abierta con blancas de `n5-w-espanola`** (20 líneas de nivel 5) | Son las mismas posiciones desde los dos lados: se analizan una vez |
@@ -298,6 +298,15 @@ Todo desde la raíz del repositorio. Plantilla: `scripts/guides/alapin.mjs`; con
   se cuentan dos veces. La buena para 1.e4 e5 completo es `negra.txt` (521.367 partidas).
 - Al releer, lo que falló aquí: «error» en jugadas que solo eran flojas (4.h3), un aviso que no lo era (tomar en c3 con el caballo) y un mate perdido por los
   dos en una partida relámpago, que se cuenta tal cual.
+
+**La 6d está a medias (2026-12-29)**: se paró a petición del usuario. En `main` no hay nada de ella.
+- **Dónde está**: rama local `wip/aperturas-6d` (sin publicar). Empezar por su `docs/notas-6d.md`: qué falla, qué falta y las jugadas ya decididas.
+- **Hecho**: una guía puede tener varios órdenes de jugadas (`starts`), y la guía del Londres entera (218 líneas, español e inglés, tres partidas).
+- **Falla**: 3 pruebas. El alias «gambito de dama» del Londres sale al buscar «gambito»; una prueba nueva usa un nombre de campo que no existe; y la ficha
+  del Londres está anticuada (se arregla con `node scripts/guide-facts.ts`).
+- **Falta**: arreglar eso y volver a validar el Londres con Stockfish, escribir la guía del Rehusado (jugadas y partidas ya elegidas), más pruebas, y las fases
+  finales: revisar todo, optimizar, tutorial, documentos, publicar y comprobar la web.
+- **Seguir**: `git switch wip/aperturas-6d`, terminar ahí y pasarlo a `main` cuando todo esté en verde.
 
 **Para la 6d (Gambito de Dama Rehusado y Londres)**
 - **Londres** (blancas): `n2-w-londres`, 10 líneas desde 1.d4 d5 2.Cf3 Cf6 3.Af4, y también contra 1…Cf6, 1…d6, 1…f5 y 1…c5. Su orden es Cf3 antes que Af4.

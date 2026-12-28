@@ -2988,4 +2988,4 @@ Pendiente: revisar a mano 10 partidas del usuario. Instalado en el móvil (ver a
 - Pruebas en verde: 1.263 de Vitest, validador completo con Stockfish (lecciones, partidas, repertorios y las 22 guías) y 127 de Playwright. Mirado a 375 px en
   los dos temas y modos, en español y en inglés.
 - Límites: las partidas no se han contrastado con una segunda fuente. No probado en un móvil de verdad ni instalado (toca en la fase 9).
-- **Siguiente: 6d**, Gambito de Dama Rehusado y Londres.
+- **Siguiente: 6d**, Gambito de Dama Rehusado y Londres. A medias en la rama local `wip/aperturas-6d`: ver «La 6d está a medias» en `docs/plan-aperturas.md`.

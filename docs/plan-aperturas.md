@@ -299,5 +299,3 @@ Todo desde la raíz del repositorio. Plantilla: `scripts/guides/alapin.mjs`; con
 - Las partidas comentadas no se han contrastado con una segunda fuente: jugadas, nombres, lugar y resultado son los de la base de maestros.
 - **404 al publicar, en la 6b**: en el primer segundo tras el cambio de versión, una pestaña nueva (de cuatro) recibió 404 en seis ficheros
   (`App-….js` entre ellos). Se recuperó sola en unos 2 s. No se llegó a mirar qué ve quien ya tenía la app abierta en ese momento.
-- **Letras bloqueadas**: la web avisa en consola de que tres letras pequeñas incrustadas (`data:`) no se cargan, porque `font-src 'self'` en
-  `public/_headers` no las deja. No viene de la 6b (ya pasaba en la versión anterior). Mirar si falta algún carácter; bastaría con no incrustarlas.

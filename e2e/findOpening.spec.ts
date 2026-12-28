@@ -32,6 +32,11 @@ test('las preguntas acaban en una apertura para cada caso, se recuerdan y se emp
   await white.getByRole('button', { name: 'Ver la guía' }).click()
   await expect(page).toHaveURL(/guia=viena/)
   await page.goBack()
+  // Con 1…e5 también te pueden jugar 2.Ac4 o 2.Cc3: ahí mismo están sus guías. Con blancas, no.
+  await expect(white.getByTestId('also-met')).toHaveCount(0)
+  await page.getByTestId('pick-vsE4').getByRole('button', { name: 'Contra la Vienesa' }).click()
+  await expect(page).toHaveURL(/guia=contra-vienesa/)
+  await page.goBack()
 
   await page.getByTestId('pick-vsD4').getByRole('button', { name: 'Aprenderla' }).click()
   await expect(page).toHaveURL(/linea=/)

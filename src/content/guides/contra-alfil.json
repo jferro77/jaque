@@ -5,7 +5,7 @@
   "met": true,
   "start": "e4 e5 Bc4",
   "name": "Contra la apertura del Alfil",
-  "lead": "Saca el alfil antes que el caballo. Tú contestas {Nf6}: atacas {e4} y ya manda tu plan.",
+  "lead": "Saca el alfil antes que el caballo. Tú contestas {Nf6}: atacas {e4} y ahora le toca defenderse.",
   "honest": "Con {Nf6} estás igualado desde el primer momento. Solo ganas algo si se equivoca, y aquí pasa mucho.",
   "groups": [
     {

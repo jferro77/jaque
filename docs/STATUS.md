@@ -2951,3 +2951,23 @@ Pendiente: revisar a mano 10 partidas del usuario. Instalado en el móvil (ver a
 - Límites: la Siciliana abierta de `n5-w-espanola` queda para la 6g. Los textos de los repertorios siguen solo en español. Las partidas no se han
   contrastado con una segunda fuente. No probado en un móvil de verdad ni instalado (toca en la fase 9).
 - **Siguiente: 6b**, con negras tras 1.e4 e5, frente a 2.Ac4 y 2.Cc3.
+
+### Aperturas a fondo, fase 6b: con negras, 1.e4 e5 frente a 2.Ac4 y 2.Cc3 (2026-12-28)
+- **Dos guías nuevas**, en español y en inglés, vistas desde las negras: `contra-alfil` (98 líneas, 32 errores del rival con su castigo) y
+  `contra-vienesa` (71 líneas, 10 castigos). Tres niveles, planes, lo que no hay que hacer, ficha sincera y seis partidas reales comentadas
+  (Aronian – Anand, Ahmed – Ivanchuk, Conquest – Howell, Ionica – Muzychuk, So – Mamedyarov, Motylev – Karjakin).
+- Contestan todo lo que sale al menos en 4 de cada 100 partidas de esa posición (y en 1 de cada 200 de la apertura). Las 364 jugadas y los 60 errores,
+  comprobados con Stockfish.
+- El Gambito Viena (3.f4) no se repite: se enlaza `contra-viena`. Al final de cada guía, «También te puede tocar» lleva a las otras.
+- **Dónde salen**: buscador («alfil», «vienesa», «cuatro caballos», «c24»…), «Aprende una a fondo», la ficha de todos los repertorios de 1…e5 (también
+  los de nivel 1) y «Encuentra tu apertura» (en las preguntas y en lo que quieres hacer, junto a las aperturas de 1…e5).
+- No se recomiendan como apertura: te las encuentras. Campo nuevo `met` (detalle en `docs/plan-aperturas.md`).
+- **Los repertorios y el progreso no cambian.** La prueba de la 6a sigue en verde, y otra nueva impide que dos guías de negras contesten distinto a la
+  misma posición.
+- Tutorial: retocado «Aprende una a fondo».
+- Primera carga: +0,9 KB. Las guías se descargan al abrirlas.
+- Pruebas en verde: 1.251 de Vitest, validador con Stockfish de todas las guías y repertorios, y 125 de Playwright. Las lecciones, que no han
+  cambiado, se validaron sin motor. Mirado a 375 px en los dos temas y modos, en español y en inglés.
+- Límites: contra 4.d3 en los Dos Caballos, `n5-e4-berlinesa` juega 4…Ac5 y la guía 4…Ae7 (las dos son buenas); se decide en la 6c. Las partidas no se
+  han contrastado con una segunda fuente. No probado en un móvil de verdad ni instalado (toca en la fase 9).
+- **Siguiente: 6c**, Italiana y Dos Caballos, con blancas y con negras.

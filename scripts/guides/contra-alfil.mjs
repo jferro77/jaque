@@ -612,7 +612,7 @@ J('SjkpxX9X', 'https://explorer.lichess.ovh/masters/pgn/SjkpxX9X',
 save(
   {
     id: 'contra-alfil', eco: 'C24', color: 'black', met: true, start: 'e4 e5 Bc4', name: ['Contra la apertura del Alfil', 'Against the Bishop’s Opening'],
-    lead: ['Saca el alfil antes que el caballo. Tú contestas {Nf6}: atacas {e4} y ya manda tu plan.', 'They bring the bishop before the knight. You answer {Nf6}: you hit {e4} and set the pace.'],
+    lead: ['Saca el alfil antes que el caballo. Tú contestas {Nf6}: atacas {e4} y ahora le toca defenderse.', 'They bring the bishop before the knight. You answer {Nf6}: you hit {e4} and now they must defend.'],
     honest: ['Con {Nf6} estás igualado desde el primer momento. Solo ganas algo si se equivoca, y aquí pasa mucho.', 'With {Nf6} you are equal right away. You only win something if they slip, and here they often do.'],
   },
   [['d3', 'Defiende con {d3}', 'Defends with {d3}'], ['nf3', 'Saca el caballo a {f3}', 'Brings the knight to {f3}'], ['nc3', 'Saca el caballo a {c3}: la horquilla', 'Brings the knight to {c3}: the fork'], ['qf3', 'Saca la dama a {f3}', 'Brings the queen to {f3}'], ['d4', 'Rompe con {d4}', 'Opens with {d4}'], ['otras', 'Otras jugadas', 'Other moves']],

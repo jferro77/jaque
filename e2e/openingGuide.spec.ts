@@ -227,13 +227,18 @@ test('lo que te encuentras con 1…e5: de la búsqueda y del repertorio a su gu�
   await expect(page).toHaveURL(/guia=contra-vienesa/)
   await page.getByTestId('depth-1').click()
   await expect(page.getByTestId('guide-after').getByTestId('guide-contra-viena')).toBeVisible()
-  // La línea principal de cada una, con negras.
-  for (const id of ['contra-alfil', 'contra-vienesa']) {
-    const l = load(id).lines[0]
-    await page.goto(`/?v=openings&guia=${id}&parte=l:${l.id}`)
-    await expect(page.locator('.cg-wrap.orientation-black')).toHaveCount(1)
-    await learn(page, { ...l, from: -1 })
+  // Un castigo, con negras: la horquilla y el peón de g2.
+  const l = load('contra-alfil').lines.find((x) => x.id === 'fork-nc3')!
+  await page.goto(`/?v=openings&guia=contra-alfil&parte=l:${l.id}`)
+  await expect(page.locator('.cg-wrap.orientation-black')).toHaveCount(1)
+  const black = l.san.split(' ').filter((_, i) => i >= l.from && i % 2 === 1)
+  for (const san of black) {
+    await typeMove(page, es(san))
+    await follow(page).click()
   }
+  await page.getByRole('button', { name: '¡Vamos!' }).click()
+  for (const san of black) await typeMove(page, es(san))
+  await expect(page.getByTestId('part-done')).toBeVisible()
   await page.goto('/?v=openings&rep=n1-e4-doscaballos')
   await expect(page.getByTestId('rep-sheet').getByTestId('guide-contra-alfil')).toBeVisible()
   await expect(page.getByTestId('rep-sheet').getByTestId('guide-contra-vienesa')).toBeVisible()

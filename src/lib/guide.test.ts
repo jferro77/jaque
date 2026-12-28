@@ -138,8 +138,8 @@ describe('las guías publicadas', () => {
   })
   it('el índice dice lo mismo que cada guía, y todas tienen ficha', () => {
     for (const [i, { g, en }] of ALL.entries()) {
-      const { name, nameEn, eco, color, start, against, met } = GUIDES[i]
-      expect({ name, nameEn, eco, color, start, against, met }).toEqual({ name: g.name, nameEn: en[g.name], eco: g.eco, color: g.color, start: g.start, against: g.against, met: g.met })
+      const { name, nameEn, eco, color, start, starts, against, met } = GUIDES[i]
+      expect({ name, nameEn, eco, color, start, starts, against, met }).toEqual({ name: g.name, nameEn: en[g.name], eco: g.eco, color: g.color, start: g.start, starts: g.starts, against: g.against, met: g.met })
     }
     expect(Object.keys(GUIDE_FACTS).sort()).toEqual(GUIDES.map((x) => x.id).sort())
   })

@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { OPENINGS, startOfRep } from '../content/openingIndex'
+import { OPENINGS, startOfRep, startsOfRep } from '../content/openingIndex'
 import { isOpeningChoice } from './deviations'
 import type { ExplorerData } from './explorer'
 import { Chess } from './chessjs'
@@ -15,7 +15,7 @@ const REPS = readdirSync(DIR).map((f) => read<RepOption>(`${DIR}/${f}`))
 const rep = (id: string) => REPS.find((r) => r.id === id)!
 const danes = read<Guide>('src/content/guides/danes.json')
 const stats = read<GuideStats>('src/content/guide-stats/danes.json')
-const bookOfRep = (id: string) => openingBook(repAsGuide(rep(id)), startOfRep(id))
+const bookOfRep = (id: string) => openingBook(repAsGuide(rep(id)), startsOfRep(id))
 const game = (moves: string, userColor: 'white' | 'black' = 'white', id = 'g', playedAt = 1) => ({ id, moves: moves.split(' '), userColor, playedAt })
 
 describe('el libro de una apertura', () => {
@@ -31,6 +31,25 @@ describe('el libro de una apertura', () => {
       if (OPENINGS.some((o) => o.reps?.includes(r.id))) expect(startOfRep(r.id)).toBeTruthy()
     }
     expect(startOfRep('g:danes')).toBe(danes.start)
+  })
+})
+
+describe('una apertura con varios órdenes de jugadas', () => {
+  const londres = read<Guide>('src/content/guides/londres.json')
+  const book = openingBook(londres)
+  it('todos sus principios cuentan como la misma apertura', () => {
+    expect(startsOfRep('g:londres')).toEqual([londres.start, ...londres.starts!])
+    expect(book.roots.size).toBe(1 + londres.starts!.length)
+    for (const s of [londres.start, ...londres.starts!]) expect(followBook(book, game(s)), s).toEqual({})
+  })
+  it('reconoce el Londres con 2.Af4 y con e3 antes del caballo', () => {
+    for (const s of ['d4 d5 Bf4 Nf6 Nf3 e6', 'd4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Nbd2', 'd4 Nf6 Bf4 g6 Nf3 Bg7 e3', 'd4 Nf6 Bf4 e6 e3 d5 Nf3 c5 c3']) expect(followBook(book, game(s)), s).toEqual({})
+  })
+  it('elegir otra apertura con 1.d4 no es salirse del guion', () => {
+    for (const s of ['d4 d5 c4 e6 Nc3 Nf6', 'd4 Nf6 c4 g6 Nc3', 'd4 d5 Nf3 Nf6 c4 e6', 'd4 Nf6 Nf3 g6 g3 Bg7']) expect(followBook(book, game(s)), s).toBeNull()
+  })
+  it('el despiste se ve llegues por donde llegues', () => {
+    expect(followBook(book, game('d4 d5 Bf4 Nf6 Nf3 e6 e3 Bd6 Bxd6 Qxd6'))?.slip).toMatchObject({ expected: 'Bg3', played: 'Bxd6' })
   })
 })
 
@@ -114,7 +133,7 @@ describe('el rival se sale del guion', () => {
   it('una respuesta que ya añadió el usuario no es una sorpresa', () => {
     const s = list.find((x) => !x.line)!
     const c = new Chess(fenAfterSans(`${s.before} ${s.reply}`))
-    const mine = openingBook(danes, danes.start, [`${s.before} ${s.reply} ${c.moves()[0]}`])
+    const mine = openingBook(danes, [danes.start], [`${s.before} ${s.reply} ${c.moves()[0]}`])
     expect(surprises(mine, replies, danes.lines).some((x) => x.key === s.key)).toBe(false)
   })
 })

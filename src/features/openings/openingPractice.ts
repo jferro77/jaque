@@ -1,12 +1,12 @@
 import { liveQuery } from 'dexie'
 import { useEffect, useMemo, useState } from 'react'
-import { OPENINGS, startOfRep } from '../../content/openingIndex'
+import { OPENINGS, startsOfRep } from '../../content/openingIndex'
 import { REPERTOIRES } from '../../content/repertoireData'
 import { getLang, t } from '../../i18n'
 import { uciLineToSan } from '../../lib/chess'
 import { Chess } from '../../lib/chessjs'
 import { db, type RepertoireLine } from '../../lib/db'
-import { guideTurn, sansOf, type Guide, type GuideLine, type GuideStats } from '../../lib/guide'
+import { guideTurn, sansOf, startsOf, type Guide, type GuideLine, type GuideStats } from '../../lib/guide'
 import {
   englishLineName,
   explorerReplies,
@@ -83,7 +83,7 @@ const repIdOf = (g: Guide) => g.repId ?? `g:${g.id}`
 function bookOf(guide: Guide, mine: RepertoireLine[]): Book {
   const have = new Set(guide.lines.map((l) => l.san))
   const extra = guide.repId ? [] : mine.filter((l) => l.repId === repIdOf(guide)).map(sanOf)
-  return openingBook(guide, guide.start || startOfRep(repIdOf(guide)), extra.filter((s) => !have.has(s)))
+  return openingBook(guide, guide.start ? startsOf(guide) : startsOfRep(repIdOf(guide)), extra.filter((s) => !have.has(s)))
 }
 
 async function readPractice(guide: Guide, mine: RepertoireLine[]): Promise<Practice> {

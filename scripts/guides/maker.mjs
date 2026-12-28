@@ -54,7 +54,7 @@ export function maker(abbr) {
     },
     save(head, groups) {
       const g = {
-        ...head, start: X(head.start), name: T(...head.name), lead: T(...head.lead), honest: T(...head.honest),
+        ...head, start: X(head.start), ...(head.starts && { starts: head.starts.map(X) }), name: T(...head.name), lead: T(...head.lead), honest: T(...head.honest),
         groups: groups.map(([id, a, b]) => ({ id, name: T(a, b) })), lines, notes, plans, avoid, ...(games.length && { games }),
       }
       if (bad.length) throw new Error(bad.join('\n'))

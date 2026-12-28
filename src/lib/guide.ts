@@ -1,6 +1,6 @@
 import { Chess } from './chessjs.ts'
 import type { Color } from './chess.ts'
-import { DEPTHS, type Depth } from './guideProgress.ts'
+import { DEPTHS, inOpening, startsOf, type Depth } from './guideProgress.ts'
 import { badMoveMarks, renderMoves } from './lessonI18n.ts'
 
 export * from './guideProgress.ts'
@@ -98,6 +98,8 @@ export interface Guide {
   color: Color
   /** Jugadas que definen la apertura (la posición de su ficha y la que reconoce el buscador). */
   start: string
+  /** Otros comienzos que también son esta apertura: el Londres es 3.Af4 tanto tras 1…d5 como tras 1…Cf6 y …g6. */
+  starts?: string[]
   /** De qué va, en una frase. */
   lead: string
   /** Lo que cuesta de verdad: sin promesas. */
@@ -351,7 +353,7 @@ export function checkGuide(g: Guide): { errors: string[]; moves: GuideMove[]; fa
   for (const a of g.lines)
     for (const b of g.lines) if (a !== b && (b.san + ' ').startsWith(a.san + ' ')) errors.push(`${g.id}/${a.id} es el principio de ${b.id} (sobra)`)
   for (const k of Object.keys(g.notes)) if (!usedNotes.has(k)) errors.push(`${g.id}: nota "${k}" sin usar`)
-  if (!g.lines.some((l) => (l.san + ' ').startsWith(g.start + ' '))) errors.push(`${g.id}: start no es el principio de ninguna línea`)
+  for (const s of startsOf(g)) if (!g.lines.some((l) => (l.san + ' ').startsWith(s + ' '))) errors.push(`${g.id}: ${s === g.start ? 'start' : `starts «${s}»`} no es el principio de ninguna línea`)
 
   for (const p of g.plans) {
     const where = `${g.id}/${p.id}`
@@ -462,9 +464,9 @@ export function uncovered(g: Guide, stats: GuideStats, minShare = 0.005, minPct 
       after.set(k, (after.get(k) ?? new Set()).add(normSan(s)))
     })
   // De lo que te encuentras solo se contesta eso: lo de antes es otra apertura.
-  const inside = (k: string) => (k + ' ').startsWith(g.start + ' ')
+  const inside = (k: string) => inOpening(g, k)
   const all = Math.max(...Object.values(stats.pos).map((p) => p.n))
-  const start = stats.pos[g.start]?.n ?? all
+  const start = startsOf(g).reduce((sum, s) => sum + (stats.pos[s]?.n ?? 0), 0) || all
   const out: string[] = []
   for (const [k, p] of Object.entries(stats.pos)) {
     const have = after.get(at(k))

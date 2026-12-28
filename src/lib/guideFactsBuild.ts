@@ -1,5 +1,5 @@
 import { Chess } from './chessjs.ts'
-import { guideParts, guideTurn, prefix, sansOf, type Guide, type GuideStats } from './guide.ts'
+import { guideParts, guideTurn, inOpening, prefix, sansOf, startsOf, type Guide, type GuideStats } from './guide.ts'
 import type { GuideFacts } from './guideFacts.ts'
 import { DEPTHS } from './guideProgress.ts'
 
@@ -21,8 +21,16 @@ function rivalOdds(g: Guide, stats: GuideStats, san: string, from: number, to: n
 
 /** De cada 100 rivales que entran en la apertura, cuántos caen en un error que la guía castiga. */
 export function trapOdds(g: Guide, stats: GuideStats): number {
-  const start = sansOf(g.start).length
-  const falls = new Set(g.lines.filter((l) => l.mistake !== undefined && l.mistake >= start && `${l.san} `.startsWith(`${g.start} `)).map((l) => prefix(l.san, l.mistake! + 1)))
+  const starts = startsOf(g)
+  if (starts.length === 1) return trapsFrom(g, stats, g.start)
+  // Con varios comienzos, cada uno pesa lo que se ve.
+  const seen = starts.map((s) => rivalOdds(g, stats, s, g.reachFrom ?? 2, sansOf(s).length - 1))
+  return starts.reduce((sum, s, i) => sum + seen[i] * trapsFrom(g, stats, s), 0) / (seen.reduce((a, b) => a + b, 0) || 1)
+}
+
+function trapsFrom(g: Guide, stats: GuideStats, from: string): number {
+  const start = sansOf(from).length
+  const falls = new Set(g.lines.filter((l) => l.mistake !== undefined && l.mistake >= start && `${l.san} `.startsWith(`${from} `)).map((l) => prefix(l.san, l.mistake! + 1)))
   // Tras un error ya contado, el siguiente de la misma partida no suma.
   const first = [...falls].filter((k) => ![...falls].some((o) => o !== k && k.startsWith(`${o} `)))
   return 100 * first.reduce((sum, k) => sum + rivalOdds(g, stats, k, start, sansOf(k).length - 1), 0)
@@ -67,10 +75,10 @@ export function givenUp(g: Guide): string {
 
 /** Posiciones con tus jugadas de la guía, desde la que define la apertura: de ellas sale `worst`. */
 export function guidePositions(g: Guide): { fen: string; san: string }[] {
-  const start = sansOf(g.start).length
   const out = new Map<string, { fen: string; san: string }>()
   for (const l of g.lines) {
-    if (!`${l.san} `.startsWith(`${g.start} `)) continue
+    if (!inOpening(g, l.san)) continue
+    const start = sansOf(startsOf(g).find((s) => `${l.san} `.startsWith(`${s} `))!).length
     const c = new Chess()
     for (const [i, san] of sansOf(l.san).entries()) {
       const fen = c.fen()
@@ -86,7 +94,7 @@ export function guideFacts(g: Guide, stats: GuideStats, worst: number): GuideFac
   return {
     results: g.color === 'white' ? [w, d, b] : [b, d, w],
     band: stats.band,
-    reach: Math.round(100 * rivalOdds(g, stats, g.start, g.reachFrom ?? 2, sansOf(g.start).length - 1)),
+    reach: Math.round(100 * startsOf(g).reduce((sum, s) => sum + rivalOdds(g, stats, s, g.reachFrom ?? 2, sansOf(s).length - 1), 0)),
     gives: givenUp(g),
     worst,
     traps: Math.round(trapOdds(g, stats)),

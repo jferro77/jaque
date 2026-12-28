@@ -18,7 +18,7 @@ import { availableParallelism } from 'node:os'
 import { PassThrough } from 'node:stream'
 import { isMainThread, parentPort, Worker, workerData } from 'node:worker_threads'
 import { normSan, parseMovetext } from './lib/explorer.ts'
-import { guideTurn, prefix, sansOf, type Guide, type GuideStats } from '../src/lib/guide.ts'
+import { fenAfterSans, guideTurn, prefix, sansOf, startsOf, type Guide, type GuideStats } from '../src/lib/guide.ts'
 import { guideReplies, mergeReplies, readGuideGames, type Replies } from './lib/guideStats.ts'
 
 const MONTH = '2026-11'
@@ -99,16 +99,19 @@ async function write() {
     const at = new Set(g.lines.flatMap((l) => sansOf(l.san).flatMap((_, i) => (i > 0 && !guideTurn(g.color, i) ? [prefix(l.san, i)] : []))))
     const named = new Set(g.lines.filter((l) => l.from).map((l) => prefix(l.san, l.from))) // van siempre, aunque no se haya visto ninguna
     const pos: GuideStats['pos'] = {}
-    const seen = await count(id, [...new Set([...at, g.start])].map((k) => k.split(' ')))
-    const all = seen.get(g.start)!
-    if (!at.has(g.start)) seen.delete(g.start)
+    const seen = await count(id, [...new Set([...at, ...startsOf(g)])].map((k) => k.split(' ')))
+    // Partidas que llegaron a la apertura por cualquiera de sus comienzos (dos que acaban en la misma posición son uno).
+    const begun = new Map(startsOf(g).map((s) => [fenAfterSans(s).split(' ').slice(0, 4).join(' '), seen.get(s)!]))
+    const sum = (f: (r: Replies) => number) => [...begun.values()].reduce((a, r) => a + f(r), 0)
+    const [white, draws, n] = [sum((r) => r.white), sum((r) => r.draws), sum((r) => r.n)]
+    for (const s of startsOf(g)) if (!at.has(s)) seen.delete(s)
     for (const [k, r] of seen) {
       // Las raras se quedan fuera, salvo las que la guía contesta.
       const taught = new Set(g.lines.filter((l) => l.san.startsWith(k + ' ')).map((l) => normSan(sansOf(l.san)[k.split(' ').length])))
       if (r.moved || named.has(k)) pos[k] = { n: r.moved, moves: r.moves.filter((m) => taught.has(m.san) || (m.n >= 3 && m.n * 100 >= r.moved)).map((m) => [m.san, m.n, m.white]) }
     }
     mkdirSync('src/content/guide-stats', { recursive: true })
-    const stats: GuideStats = { source: `lichess ${MONTH}`, band: [LO, WIDE.ids.includes(id) ? WIDE.hi : HI], results: [all.white, all.draws, all.n - all.white - all.draws], pos }
+    const stats: GuideStats = { source: `lichess ${MONTH}`, band: [LO, WIDE.ids.includes(id) ? WIDE.hi : HI], results: [white, draws, n - white - draws], pos }
     writeFileSync(`src/content/guide-stats/${id}.json`, JSON.stringify(stats) + '\n')
     console.log(`${id}: ${Object.keys(pos).length} posiciones`)
   }

@@ -1,7 +1,8 @@
 import type { Guide } from '../lib/guide.ts'
+import { inOpening, startsOf } from '../lib/guideProgress.ts'
 
 /** Lo mínimo de cada guía, siempre cargado: para el buscador y la tarjeta de Aperturas. El resto se carga al abrirla. */
-export interface GuideEntry extends Pick<Guide, 'id' | 'name' | 'eco' | 'color' | 'start' | 'against' | 'met'> {
+export interface GuideEntry extends Pick<Guide, 'id' | 'name' | 'eco' | 'color' | 'start' | 'starts' | 'against' | 'met'> {
   nameEn: string
   /** Da material a cambio de ataque: van aparte en Aperturas, y cada una tiene su defensa (`against`). */
   gambit?: true
@@ -24,6 +25,12 @@ export const GUIDES: GuideEntry[] = [
   { id: 'italiana', see: ['evans', 'escoces'], name: 'Italiana', nameEn: 'Italian Game', eco: 'C50', color: 'white', start: 'e4 e5 Nf3 Nc6 Bc4', alias: ['giuoco piano', 'giuoco pianissimo', 'pianissimo', 'italian', 'dos caballos', 'two knights', 'c53', 'c54', 'c55'] },
   { id: 'doscaballos', see: ['contra-alfil', 'contra-vienesa', 'contra-escoces'], name: 'Dos Caballos', nameEn: 'Two Knights Defense', eco: 'C55', color: 'black', start: 'e4 e5 Nf3 Nc6 Bc4 Nf6', alias: ['italiana', 'italian', 'contra la italiana', 'against the italian', 'fried liver', 'higado frito', 'prusiana', 'c56', 'c57', 'c58', 'c59'] },
   { id: 'piano', see: ['contra-evans', 'contra-alfil', 'contra-vienesa'], name: 'Giuoco Piano', nameEn: 'Giuoco Piano', eco: 'C53', color: 'black', start: 'e4 e5 Nf3 Nc6 Bc4 Bc5', alias: ['italiana', 'italian', 'contra la italiana', 'against the italian', 'pianissimo', 'c50', 'c54'] },
+  // Con 1.d4 se llega por varios caminos: `starts` son los otros.
+  {
+    id: 'londres', name: 'Sistema Londres', nameEn: 'London System', eco: 'D02', color: 'white', start: 'd4 d5 Nf3 Nf6 Bf4',
+    starts: ['d4 d5 Nf3 Nc6 Bf4', 'd4 d5 Nf3 e6 Bf4', 'd4 d5 Nf3 Bf5 Bf4', 'd4 d5 Nf3 c6 Bf4', 'd4 Nf6 Nf3 g6 Bf4', 'd4 Nf6 Nf3 e6 Bf4', 'd4 Nf6 Nf3 d6 Bf4'],
+    alias: ['london', 'gambito de dama', 'peon de dama', 'queen pawn', 'af4', 'bf4', 'd00', 'a45', 'a46', 'a48'],
+  },
   // No se eligen: te las juegan cuando contestas 1.e4 con 1…e5.
   { id: 'contra-alfil', met: true, see: ['contra-vienesa', 'doscaballos'], name: 'Contra la apertura del Alfil', nameEn: 'Against the Bishop’s Opening', eco: 'C24', color: 'black', start: 'e4 e5 Bc4', alias: ['ac4', 'bc4', 'bishops opening', 'bishop\'s opening', 'c23'] },
   { id: 'contra-vienesa', met: true, see: ['contra-viena', 'contra-alfil', 'doscaballos'], name: 'Contra la Vienesa', nameEn: 'Against the Vienna Game', eco: 'C26', color: 'black', start: 'e4 e5 Nc3', alias: ['cc3', 'nc3', 'apertura viena', 'cuatro caballos', 'four knights', 'c25', 'c27', 'c47', 'c48', 'c49'] },
@@ -60,7 +67,7 @@ export function findGuides(query: string, list: GuideEntry[] = GUIDES): GuideEnt
 
 /** Guías que explican a fondo parte de un repertorio del curso: las de su color cuyo comienzo sale en alguna línea. */
 export const guidesInside = (color: GuideEntry['color'], lines: { san: string }[]): GuideEntry[] =>
-  GUIDES.filter((g) => !g.against && g.color === color && lines.some((l) => l.san.startsWith(`${g.start} `)))
+  GUIDES.filter((g) => !g.against && g.color === color && lines.some((l) => !startsOf(g).includes(l.san) && inOpening(g, l.san)))
 
 /** Lo que también te pueden jugar si contestas así: guías de tu color que se desvían un turno antes («1.e4 e5» y ahora 2.Ac4). */
 export const guidesMet = (color: GuideEntry['color'], lines: { san: string }[]): GuideEntry[] =>

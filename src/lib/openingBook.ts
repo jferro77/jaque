@@ -1,7 +1,7 @@
 import type { Color } from './chess.ts'
 import { Chess } from './chessjs.ts'
 import type { MoveTuple } from './explorer.ts'
-import { guideTurn, prefix, sansOf, type Guide, type GuideLine, type GuideStats } from './guide.ts'
+import { guideTurn, prefix, sansOf, startsOf, type Guide, type GuideLine, type GuideStats } from './guide.ts'
 import { cardHealth, healthTone } from './memory.ts'
 import { fenKey, SLOT_COLOR, type RepLine, type RepOption } from './repertoire.ts'
 import type { SrsCard } from './srs.ts'
@@ -62,8 +62,8 @@ export interface Book {
   also: Map<string, Set<string>>
   /** Posiciones de camino a la apertura: jugar ahí otra cosa es elegir otra apertura, no salirse de esta. */
   way: Set<string>
-  /** Posición a la que se llega con las jugadas que definen la apertura. */
-  root: string
+  /** Posiciones a las que se llega con las jugadas que definen la apertura. */
+  roots: Set<string>
   /** Medias jugadas de la línea más larga. */
   plies: number
 }
@@ -95,14 +95,14 @@ function walk(san: string, each: (key: string, san: string, ply: number) => void
   return key
 }
 
-/** `start`: las jugadas que definen la apertura. `extra`: respuestas que ha añadido el usuario (SAN). */
-export function openingBook(guide: Guide, start = guide.start, extra: string[] = []): Book {
-  const book: Book = { guide, color: guide.color, moves: new Map(), extra: new Set(), also: new Map(), way: new Set(), root: '', plies: 0 }
+/** `starts`: las jugadas que definen la apertura, en todos sus órdenes. `extra`: respuestas que ha añadido el usuario (SAN). */
+export function openingBook(guide: Guide, starts: string[] = startsOf(guide), extra: string[] = []): Book {
+  const book: Book = { guide, color: guide.color, moves: new Map(), extra: new Set(), also: new Map(), way: new Set(), roots: new Set(), plies: 0 }
   // Sin nada escrito, lo que comparten todas las líneas.
   const first = sansOf(guide.lines[0].san)
   let shared = first.findIndex((s, i) => guide.lines.some((l) => sansOf(l.san)[i] !== s))
   if (shared < 0) shared = first.length
-  book.root = walk(start || first.slice(0, shared).join(' '), (key) => book.way.add(key))
+  for (const s of starts.some(Boolean) ? starts : [first.slice(0, shared).join(' ')]) book.roots.add(walk(s, (key) => book.way.add(key)))
   for (const line of guide.lines) {
     book.plies = Math.max(book.plies, sansOf(line.san).length)
     walk(line.san, (key, san, ply) => {
@@ -275,7 +275,7 @@ export function followBook(book: Book, game: GameLike, others?: (at: string, san
   let key = fenKey(chess.fen())
   let reached = false
   for (const [ply, san] of game.moves.slice(0, book.plies + 2).entries()) {
-    reached ||= key === book.root || (book.moves.has(key) && !book.way.has(key))
+    reached ||= book.roots.has(key) || (book.moves.has(key) && !book.way.has(key))
     if (guideTurn(book.color, ply)) {
       const move = book.moves.get(key)
       if (move && !book.way.has(key) && normSan(move.san) !== normSan(san)) {
@@ -297,7 +297,7 @@ export function followBook(book: Book, game: GameLike, others?: (at: string, san
       cache.set(path, key)
     } else key = known
   }
-  return reached || key === book.root ? {} : null
+  return reached || book.roots.has(key) ? {} : null
 }
 
 export interface SlipGroup {

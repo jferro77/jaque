@@ -1,4 +1,5 @@
 import type { RepSlot } from '../lib/repertoire.ts'
+import { startsOf } from '../lib/guideProgress.ts'
 import { GUIDES } from './guideIndex.ts'
 
 /**
@@ -33,7 +34,7 @@ export const OPENINGS: OpeningEntry[] = [
   { id: 'alapin', name: 'Siciliana Alapin', nameEn: 'Sicilian Alapin', slot: 'white', start: 'e4 c5 c3', guide: 'alapin' },
   { id: 'italiana', name: 'Italiana', nameEn: 'Italian Game', slot: 'white', start: 'e4 e5 Nf3 Nc6 Bc4', guide: 'italiana', reps: ['n1-w-italiana', 'n2-w-pianissimo', 'n3-w-pianissimo'] },
   { id: 'escocesa', name: 'Escocesa', nameEn: 'Scotch Game', slot: 'white', start: 'e4 e5 Nf3 Nc6 d4', reps: ['n1-w-escocesa'] },
-  { id: 'londres', name: 'Sistema Londres', nameEn: 'London System', slot: 'white', start: 'd4 d5 Nf3 Nf6 Bf4', reps: ['n2-w-londres'] },
+  { id: 'londres', name: 'Sistema Londres', nameEn: 'London System', slot: 'white', start: 'd4 d5 Nf3 Nf6 Bf4', guide: 'londres', reps: ['n2-w-londres'] },
   { id: 'cambio', name: 'Gambito de Dama: Cambio', nameEn: 'Queen’s Gambit: Exchange', slot: 'white', start: 'd4 d5 c4 e6 Nc3 Nf6 cxd5', reps: ['n3-w-qgd-cambio'] },
   { id: 'espanola', name: 'Española', nameEn: 'Ruy Lopez', slot: 'white', start: 'e4 e5 Nf3 Nc6 Bb5', reps: ['n4-w-espanola', 'n5-w-espanola'] },
   { id: 'catalana', name: 'Catalana', nameEn: 'Catalan', slot: 'white', start: 'd4 Nf6 c4 e6 g3', reps: ['n5-w-catalana'] },
@@ -56,5 +57,11 @@ export const OPENINGS: OpeningEntry[] = [
 ]
 
 /** Jugadas que definen la apertura de una guía o un repertorio, por el `repId` de sus líneas. */
-export const startOfRep = (repId: string): string | undefined =>
-  OPENINGS.find((o) => o.reps?.includes(repId))?.start ?? GUIDES.find((g) => `g:${g.id}` === repId)?.start
+export const startOfRep = (repId: string): string | undefined => startsOfRep(repId)[0]
+
+/** Lo mismo con todos los órdenes de jugadas que llevan a ella; vacío si no se sabe. */
+export function startsOfRep(repId: string): string[] {
+  const o = OPENINGS.find((x) => x.reps?.includes(repId))
+  const g = GUIDES.find((x) => (o ? x.id === o.guide : `g:${x.id}` === repId))
+  return o ? [o.start, ...(g?.starts ?? [])] : g ? startsOf(g) : []
+}

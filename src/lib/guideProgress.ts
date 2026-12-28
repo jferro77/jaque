@@ -27,3 +27,13 @@ export function mergeGuideProgress(a: GuideProgress, b: GuideProgress): GuidePro
   for (const [k, t] of Object.entries(b.done)) done[k] = Math.min(done[k] ?? t, t)
   return { depth: Math.max(a.depth, b.depth) as Depth | 0, done }
 }
+
+/** Con qué jugadas empieza una apertura (`Guide`). Aquí, y no en `guide.ts`, porque el índice de guías va siempre cargado. */
+interface Begins {
+  start: string
+  starts?: string[]
+}
+/** Todos los comienzos de una guía; el primero es el de su ficha. */
+export const startsOf = (g: Begins): string[] => [g.start, ...(g.starts ?? [])]
+/** ¿Se llega a la apertura con estas jugadas (o ya se está dentro)? */
+export const inOpening = (g: Begins, san: string): boolean => startsOf(g).some((s) => `${san} `.startsWith(`${s} `))

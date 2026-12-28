@@ -7,7 +7,7 @@ import { db, getSetting, gradeCard } from '../../lib/db'
 import { refreshGameStats } from '../../lib/gameStatsCache'
 import { fetchJson } from '../../lib/fetchJson'
 import { findDeviation, isOpeningChoice } from '../../lib/deviations'
-import { startOfRep } from '../../content/openingIndex'
+import { startsOfRep } from '../../content/openingIndex'
 import { recordReplies } from '../openings/replyStore'
 import { mistakePuzzles } from '../../lib/insights'
 import { openingCardId } from '../../lib/openings'
@@ -467,8 +467,7 @@ export async function saveReview(gameId: string, review: GameReview, evals: Posi
     const dev = findDeviation(sanLineToUci(new Chess().fen(), g.moves.slice(0, 30)), g.userColor, lines)
     // Jugar otra apertura no es olvidar esta: solo cuenta lo que pasa dentro de ella.
     const line = dev && lines.find((l) => l.id === dev.lineId)
-    const start = startOfRep(line?.repId ?? '')
-    const chose = !!dev && !!line && !!start && isOpeningChoice(uciLineToSan(new Chess().fen(), line.uci), dev.ply, start)
+    const chose = !!dev && !!line && startsOfRep(line.repId ?? '').some((start) => isOpeningChoice(uciLineToSan(new Chess().fen(), line.uci), dev.ply, start))
     if (dev && !chose) await gradeCard('opening', openingCardId(dev.lineId, dev.ply), dev.lineId, Rating.Again)
   } catch {
     /* partida con jugadas raras: se ignora */

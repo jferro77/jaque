@@ -18,7 +18,7 @@ export const GUIDES: GuideEntry[] = [
   { id: 'escoces', gambit: true, name: 'Gambito escocés', nameEn: 'Scotch Gambit', eco: 'C44', color: 'white', start: 'e4 e5 Nf3 Nc6 d4 exd4 Bc4', alias: ['escocesa', 'scotch', 'goring', 'c45'] },
   { id: 'rey', gambit: true, name: 'Gambito de Rey', nameEn: 'King’s Gambit', eco: 'C30', color: 'white', start: 'e4 e5 f4', alias: ['gambito del rey', 'kings gambit', 'king\'s gambit', 'falkbeer', 'kieseritzky', 'c31', 'c33', 'c34', 'c36', 'c37', 'c39'] },
   { id: 'viena', gambit: true, name: 'Gambito Viena', nameEn: 'Vienna Gambit', eco: 'C29', color: 'white', start: 'e4 e5 Nc3 Nf6 f4', alias: ['apertura viena', 'vienesa', 'vienna game', 'c25', 'c26', 'c27', 'c28'] },
-  { id: 'alapin', name: 'Siciliana Alapin', nameEn: 'Sicilian Alapin', eco: 'B22', color: 'white', start: 'e4 c5 c3', alias: ['alapin', 'siciliana', 'sicilian', 'anti-siciliana', 'antisiciliana', 'anti-sicilian', 'c3 siciliana', 'c3 sicilian'] },
+  { id: 'alapin', name: 'Siciliana Alapin', nameEn: 'Sicilian Alapin', eco: 'B22', color: 'white', start: 'e4 c5 c3', alias: ['anti-siciliana', 'antisiciliana', 'anti-sicilian', 'c3'] },
   // Defensas: el mismo gambito desde el otro lado.
   { id: 'contra-danes', against: 'danes', name: 'Contra el gambito danés', nameEn: 'Against the Danish Gambit', eco: 'C21', color: 'black', start: 'e4 e5 d4 exd4 c3', alias: ['danesa', 'danish', 'defensa', 'defence', 'gambito nordico', 'nordic'] },
   { id: 'contra-morra', against: 'morra', name: 'Contra el Smith-Morra', nameEn: 'Against the Smith-Morra', eco: 'B21', color: 'black', start: 'e4 c5 d4 cxd4 c3', alias: ['gambito', 'gambit', 'defensa', 'defence', 'siciliana', 'sicilian'] },

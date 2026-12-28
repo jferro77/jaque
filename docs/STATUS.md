@@ -2931,3 +2931,23 @@ Pendiente: revisar a mano 10 partidas del usuario. Instalado en el móvil (ver a
 - Pruebas: 1.201 de Vitest, validador completo y 122 de Playwright, en verde. Mirado a 375 px en los dos temas y modos.
 - Límites: las partidas no se han contrastado con una segunda fuente. No probado en un móvil de verdad ni instalado (toca en la fase 9).
 - **Siguiente: fase 6**, los 30 repertorios, partida en tandas en `docs/plan-aperturas.md`.
+
+### Aperturas a fondo, fase 6a: contra la Siciliana con blancas (2026-12-28)
+- **Guía nueva `alapin`** (1.e4 c5 2.c3), en español y en inglés: 128 líneas en tres niveles, 20 errores del rival con su castigo, planes, lo que no
+  hay que hacer, ficha sincera y 3 partidas reales comentadas (Deep Blue – Kaspárov 1996, Tal, Karpov – Polgár). Contesta todo lo que sale al menos en
+  4 de cada 100 partidas de esa posición (y en 50 o más de la muestra: 9.922 partidas).
+- Las 264 jugadas y los 32 errores, comprobados con Stockfish.
+- **Los repertorios no cambian.** Los cinco que juegan la Alapin (`n1-w-italiana`, `n1-w-escocesa`, `n2-w-pianissimo`, `n3-w-pianissimo`,
+  `n4-w-espanola`) la ofrecen en su ficha («Una parte, a fondo») y al practicar esa línea. La guía nunca manda otra jugada que el repertorio.
+- **Progreso**: nada que migrar. Hay prueba de que las líneas, sus repasos y el repertorio elegido siguen igual al aprender la guía entera, y de que
+  llegan a otro dispositivo. Otra prueba impide que en las próximas tandas desaparezca alguna de las 499 líneas publicadas.
+- Sale en el buscador («siciliana», «alapin», «b22»), en las preguntas y al buscar «Jugar tranquilo». Funciona con «el rival se sale del guion», «lo que ya
+  dominas» y «en tus partidas» sin hacer nada más.
+- En Aperturas, los gambitos tienen ahora su propio título, aparte de «Aprende una a fondo».
+- **Para las siguientes tandas**: herramientas y plantilla en `scripts/guides/`, y los pasos en `docs/plan-aperturas.md` («Cómo se hace una guía»).
+- Tutorial: retocados «Aprende una a fondo» y «Mi repertorio».
+- Primera carga: +0,6 KB. La guía se descarga al abrirla (14 KB comprimida; otros 14 el inglés).
+- Pruebas: 1.242 de Vitest, validador completo y 124 de Playwright, en verde. Mirado a 375 px en los dos temas y modos.
+- Límites: la Siciliana abierta de `n5-w-espanola` queda para la 6g. Los textos de los repertorios siguen solo en español. Las partidas no se han
+  contrastado con una segunda fuente. No probado en un móvil de verdad ni instalado (toca en la fase 9).
+- **Siguiente: 6b**, con negras tras 1.e4 e5, frente a 2.Ac4 y 2.Cc3.

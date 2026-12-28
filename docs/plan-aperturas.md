@@ -68,6 +68,7 @@ pequeña: decirlo así. No prometer que un gambito «gana solo».
    - 5b. ✅ **Evans, escocés, de Rey y Viena**: cada uno con su guía, su defensa y tres partidas comentadas.
 6. **Los 30 repertorios con la misma profundidad.** Partir en tandas (6a, 6b…) antes que bajar la calidad; empezar por lo más jugado a nivel
    1000–1800: contra la Siciliana con blancas, y 1.e4 e5 con negras frente a 2.Ac4 y 2.Cc3.
+   - 6a. ✅ **Contra la Siciliana con blancas** (Alapin). Ver «Lo que deja la fase 6a» y «Cómo se hace una guía».
 7. **Revisar todo** (ver también «Pendientes para la fase 7»): que nada falla y que no se ha roto nada de lo anterior (repaso, repertorios guardados, sincronización, copia, análisis,
    torneos, sin conexión, inglés, 4 combinaciones de tema, 375 px). Leer las guías con ojos críticos y contrastar cada afirmación.
 8. **Optimizar**: tamaño de datos y de la app, carga bajo demanda, fluidez en móviles modestos, código duplicado.
@@ -223,21 +224,60 @@ Wikipedia. El enlace va en `source` y se ve en la app. Los comentarios son nuest
 
 | Tanda | Qué | Por qué |
 |---|---|---|
-| 6a | Con blancas contra la Siciliana | Es la respuesta más común que hoy va más corta: 1 línea en el nivel 1, 2 en el 2 y 5 en el 3 |
+| 6a ✅ | Con blancas contra la Siciliana | Es la respuesta más común que hoy va más corta: 1 línea en el nivel 1, 2 en el 2 y 5 en el 3 |
 | 6b | Con negras, 1.e4 e5 frente a 2.Ac4 y 2.Cc3 | Hoy hay una línea de cada una, y ninguna en el nivel 1. Enlazar con `contra-viena`, que ya cubre 2.Cc3 Cf6 3.f4 |
 | 6c | Italiana y Dos Caballos (blancas y negras) | Las que más se recomiendan al empezar |
 | 6d | Gambito de Dama Rehusado y Londres | Lo básico contra 1.d4 y con 1.d4 |
 | 6e | Caro-Kann, Escandinava y Escocesa | |
 | 6f | Española y Berlinesa | La Española es la más larga: 94 líneas |
-| 6g | Sicilianas con negras: Kan, Taimanov, Dragón, Najdorf | |
+| 6g | Sicilianas con negras: Kan, Taimanov, Dragón, Najdorf. **Y la Siciliana abierta con blancas de `n5-w-espanola`** (20 líneas de nivel 5) | Son las mismas posiciones desde los dos lados: se analizan una vez |
 | 6h | Eslava, Nimzoindia, India de Dama, India de Rey, Grünfeld, Cambio y Catalana | Lo menos jugado a este nivel |
 
 - Muestra: `guide-stats.ts extract` con la raíz más temprana (`e4 c5` para la 6a; `e4 e5` para la 6b, que ya está extraída como `contra-rey` en
   `.cache/guides/`).
 - «Encuentra tu apertura» recomienda por ficha: al convertir un repertorio, comprobar que `openingFacts.json` y `study` siguen cuadrando.
 
+## Lo que deja la fase 6a (contra la Siciliana con blancas)
+- **Guía `alapin`** (1.e4 c5 2.c3): 128 líneas (14, 55 y 59 por nivel), 20 errores del rival con su castigo, 6 planes, 6 avisos y 3 partidas comentadas.
+  Es lo que ya enseñaban contra 1…c5 los repertorios `n1-w-italiana`, `n1-w-escocesa`, `n2-w-pianissimo`, `n3-w-pianissimo` y `n4-w-espanola`.
+- La Siciliana abierta de `n5-w-espanola` no entró: pasa a la 6g.
+- **Decisión: los repertorios no se tocan ni se convierten.** La guía va al lado y el repertorio la ofrece. Así las líneas y sus tarjetas siguen
+  igual y no hay nada que migrar. Una línea con las mismas jugadas en los dos sitios es la misma línea, con el mismo repaso.
+- El enlace sale solo: `guidesInside` (`guideIndex.ts`) busca las guías de ese color cuyo `start` está en alguna línea del repertorio. Se ve en la
+  ficha del repertorio («Una parte, a fondo») y al practicar una línea.
+- **Pruebas que valen para todas las tandas sin tocarlas:** `guideProgress.test.ts` (el progreso anterior no cambia y llega a otro dispositivo),
+  `repertoires.test.ts` (ninguna línea publicada desaparece, y la guía nunca manda otra jugada que el repertorio). En esta última solo hay que
+  actualizar la lista de repertorios de la Alapin si se añade otro.
+- `gambit: true` en `guideIndex.ts` separa los gambitos de las demás aperturas en la lista. Las guías de la fase 6 van sin él.
+
+## Cómo se hace una guía (6b en adelante)
+Todo desde la raíz del repositorio. Plantilla: `scripts/guides/alapin.mjs`; constructor: `scripts/guides/maker.mjs`.
+1. **Partidas**: `guide-stats.ts extract` con la raíz más temprana → `.cache/guides/<id>.txt`.
+2. **Qué responden**: `node scripts/guides/tree.ts <id> <color> "<jugadas>"`, una llamada por rama y varias a la vez (`--procs=3`).
+3. **Qué jugar**: primero lo que ya enseña el repertorio (la prueba lo exige). Las dudas, en un fichero y `node scripts/guides/probe.ts`.
+4. **Partidas modelo**: `node scripts/guides/games.ts <id de maestros>` dice qué momentos se pueden preguntar.
+5. **Escribir** `scripts/guides/<id>.mjs` en los dos idiomas a la vez y ejecutarlo. `node scripts/guides/check.ts <id>` avisa en un segundo.
+6. **Apuntarla** en `GUIDES` y en `OPENINGS` (las defensas, solo en `GUIDES`). Si la apertura ya está en `OPENINGS` con `reps`, decidir ahí mismo
+   si pasa a `guide` o si conviven: hoy una entrada solo admite una de las dos cosas.
+7. **Datos, en este orden**: `guide-stats.ts write <id>` → `validate-content.ts --guides --guide=<id>` (la primera vez falla solo por la ficha) →
+   `guide-facts.ts` → `opening-facts.ts extract` y `opening-facts.ts` (unos 3 min, en segundo plano) → otra vez el validador.
+8. **Releer cada nota contra su posición.** Es donde salen los fallos. En la 6a: contar mal los peones entregados,
+   «lo mejor para él es…» sin preguntar al motor, «nadie defiende h7» con la torre en h8, «caerá después» cuando la pieza podía
+   irse y «no puede moverse» cuando podía con jaque.
+9. Si se añaden líneas a un repertorio: `node scripts/guides/repertoire-lines.ts`. Quitar o cambiar una no está permitido sin migrar sus tarjetas.
+10. Tutorial (`openings-guide` en `steps.ts` y su inglés) si cambia lo que dice, y las pantallas a 375 px.
+
+**Para la 6b (con negras, 1.e4 e5 frente a 2.Ac4 y 2.Cc3)**
+- La muestra ya está: `.cache/guides/contra-rey.txt` (raíz `e4 e5`). Si no está en ese equipo, sacarla otra vez.
+- Son dos comienzos distintos, así que dos guías: Alfil (`e4 e5 Bc4`) y Vienesa (`e4 e5 Nc3`), con negras. `contra-viena` ya cubre 2.Cc3 Cf6 3.f4:
+  no repetir esas líneas, enlazarla. No puede haber dos respuestas distintas en la misma posición.
+- No son defensas de un gambito nuestro: van sin `against` ni `gambit`. Pero tampoco se eligen (te las encuentras), y `openingPick.test.ts` pide
+  que toda guía sin `against` esté en `OPENINGS`. Decidir: un campo nuevo para «te la encuentras» o ampliar `against`.
+- Hoy cada una tiene una sola línea en los repertorios de Dos Caballos y ninguna en el nivel 1: `guidesInside` no las ofrecerá en el nivel 1
+  si no se añade allí una línea.
+
 **Pendientes para la fase 7 (revisar todo)**
-- El buscador de aperturas queda muy abajo en la pantalla (debajo de los 8 gambitos, las 8 defensas y el repertorio). Pensar si sube arriba.
+- El buscador de aperturas queda muy abajo en la pantalla (debajo de la Alapin, los 8 gambitos, las 8 defensas y el repertorio). Pensar si sube arriba.
 - La web publicada bloquea tres letras incrustadas por su regla de seguridad (`font-src 'self'` en `public/_headers`): salen avisos en la consola.
 - En inglés, la ficha de los repertorios antiguos solo enseña el nombre y las jugadas: sus textos siguen en español.
 - No se han leído todas las explicaciones del rival que se sale del guion: se escriben solas y son muchas.

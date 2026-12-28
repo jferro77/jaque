@@ -51,8 +51,9 @@
   },
   {
    "name": "3.Ac4: Dos Caballos 4.d3",
-   "san": "e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Bc5 c3 d6 O-O a6 a4 Ba7 Re1 O-O h3 h6 Nbd2 Re8",
-   "note": "Contra la Italiana lenta, …Ac5, …a6 (casilla a7 para el alfil) y …h6; plan …Ae6 o …Ce7–g6."
+   "san": "e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Be7 O-O O-O Re1 d6 c3 Na5 Bb5 a6 Ba4 b5 Bc2 c5",
+   "note": "Contra la Italiana lenta, …Ae7, enroque y …Ca5 para echar al alfil al rincón; luego …c5 y el caballo vuelve por c6.",
+   "was": ["e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Bc5 c3 d6 O-O a6 a4 Ba7 Re1 O-O h3 h6 Nbd2 Re8"]
   },
   {
    "name": "3.Ac4 4.Cg5",

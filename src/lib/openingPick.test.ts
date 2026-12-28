@@ -31,13 +31,13 @@ describe('el índice de aperturas y sus cifras', () => {
     for (const s of o.start.split(' ')) expect(c.move(s).san).toBe(s)
     const color = SLOT_COLOR[o.slot]
     const f = FACTS[o.id]
-    const taught = o.guide
-      ? [read<Guide>(`guides/${o.guide}.json`).lines.filter((l) => l.depth <= 2)]
-      : o.reps!.map((r) => {
+    const taught = o.reps
+      ? o.reps.map((r) => {
           const rep = read<RepOption>(`repertoires/${r}.json`)
           expect(rep.slot).toBe(o.slot)
           return rep.lines
         })
+      : [read<Guide>(`guides/${o.guide}.json`).lines.filter((l) => l.depth <= 2)]
     // Lo que se enseña pasa por la posición que se ha medido.
     for (const lines of taught) expect(lines.some((l) => l.san.startsWith(o.start))).toBe(true)
     expect(f.study).toEqual(taught.map((lines) => movesToLearn(lines, color)))

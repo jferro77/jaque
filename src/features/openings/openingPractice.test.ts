@@ -3,8 +3,12 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import alapin from '../../content/guides/alapin.json'
 import alfil from '../../content/guides/contra-alfil.json'
 import danes from '../../content/guides/danes.json'
+import { REPERTOIRES } from '../../content/repertoireData'
+import { sanLineToUci } from '../../lib/chess'
+import { Chess } from '../../lib/chessjs'
 import { db } from '../../lib/db'
 import type { Guide } from '../../lib/guide'
+import { lineId } from '../../lib/openings'
 import { learnGuideLine } from './guideStore'
 import { parseRecall, recallPart, slipOfGame } from './openingPractice'
 import { startRep } from './repertoireStore'
@@ -43,6 +47,17 @@ describe('dónde te saliste en una partida', () => {
     await learnGuideLine(g, g.lines[0], new Set())
     expect(await slipOfGame(game('e4 e5 Bc4 Nf6 d3 h6 Nf3', 'black'))).toMatchObject({ repId: 'g:contra-alfil', slip: { ply: 5, played: 'h6', move: { san: 'Bc5' } } })
     expect(await slipOfGame(game('e4 e5 Bc4 Nf6 d3 h6 Nf3'))).toBeNull()
+  })
+  it('una línea que cambió: quien tenía la de antes sigue con ella', async () => {
+    const line = REPERTOIRES.find((r) => r.id === 'n5-e4-berlinesa')!.lines.find((l) => l.was)!
+    const uci = sanLineToUci(new Chess().fen(), line.was![0].split(' '))
+    await db.repertoire.put({ id: lineId('black', uci), name: `Berlinesa — ${line.name}`, eco: 'C55', color: 'black', uci, addedAt: 7, repId: 'n5-e4-berlinesa' })
+    await startRep('n5-e4-berlinesa')
+    expect(await slipOfGame(game(line.was![0], 'black'))).toBeNull()
+    expect(await slipOfGame(game('e4 e5 Nf3 Nc6 Bc4 Nf6 d3 h6 O-O', 'black'))).toMatchObject({ slip: { played: 'h6', move: { san: 'Bc5' } } })
+    await db.repertoire.clear()
+    await startRep('n5-e4-berlinesa')
+    expect(await slipOfGame(game('e4 e5 Nf3 Nc6 Bc4 Nf6 d3 h6 O-O', 'black'))).toMatchObject({ slip: { played: 'h6', move: { san: 'Be7' } } })
   })
   it('en un repertorio del curso', async () => {
     await startRep('n1-w-italiana')

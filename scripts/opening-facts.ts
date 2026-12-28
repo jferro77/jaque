@@ -38,11 +38,11 @@ const MAX = 2000
 /** Se mira hasta la jugada 12. */
 const PLIES = 24
 const read = (f: string) => JSON.parse(readFileSync(f, 'utf8'))
-/** Líneas que enseña Jaque: las de cada repertorio o las de la guía hasta «Saber defenderme». */
+/** Líneas con las que se empieza: las de cada repertorio o, si no hay, las de la guía hasta «Saber defenderme». */
 const taught = (o: OpeningEntry): { san: string }[][] =>
-  o.guide
-    ? [(read(`src/content/guides/${o.guide}.json`) as Guide).lines.filter((l) => l.depth <= 2)]
-    : o.reps!.map((r) => (read(`src/content/repertoires/${r}.json`) as RepOption).lines)
+  o.reps
+    ? o.reps.map((r) => (read(`src/content/repertoires/${r}.json`) as RepOption).lines)
+    : [(read(`src/content/guides/${o.guide}.json`) as Guide).lines.filter((l) => l.depth <= 2)]
 const epd = (c: Chess) => c.fen().split(' ').slice(0, 4).join(' ')
 
 async function extract() {

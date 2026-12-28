@@ -219,7 +219,7 @@ S('t-d3', 1, 'nf3', '{Nf3} y defiende con {d3}', '{Nf3} and {d3} defends', 'A', 
   ['Be7', 'Dejas listo el enroque.', 'You get ready to castle.'],
   'O-O',
   ['O-O', 'Rey a salvo. Sigues con {d6}.', 'King safe. {d6} is next.'],
-], { also: { 'A Nf3': ['Nxe4'] } })
+], { also: { 'A Nf3': ['Nxe4'], 'A Nf3 Nc6 d3': ['Bc5'] } })
 S('t-ng5', 1, 'nf3', '{Nf3} y salta a {g5}', '{Nf3} and a jump to {g5}', 'T', [
   ['Ng5', 'Dos piezas contra {f7}. Aquí tu alfil no ha salido: no llegas a enrocar.', 'Two pieces against {f7}. Your bishop is still home, so you cannot castle in time.', 'g5f7'],
   ['d5', 'Cortas el camino del alfil.', 'You cut the bishop off.', 'd5c4'],

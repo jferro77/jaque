@@ -343,7 +343,7 @@ function Home({
       {after.length > 0 && (
         <section className="space-y-3" aria-labelledby="after-title" data-testid="guide-after">
           <h2 id="after-title" className="text-xl">
-            {t('También te puede tocar')}
+            {after.every((g) => g.gambit) ? t('¿Prefieres un gambito?') : t('También te puede tocar')}
           </h2>
           {after.map((g) => (
             <GuideCard key={g.id} g={g} onOpen={onGuide} />

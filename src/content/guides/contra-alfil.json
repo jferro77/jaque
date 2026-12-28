@@ -276,6 +276,9 @@
       "also": {
         "e4 e5 Bc4 Nf6 Nf3": [
           "Nxe4"
+        ],
+        "e4 e5 Bc4 Nf6 Nf3 Nc6 d3": [
+          "Bc5"
         ]
       }
     },

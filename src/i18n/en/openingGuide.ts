@@ -76,6 +76,7 @@ const en: Record<string, string> = {
   '{n} respuestas más al subir de nivel': '{n} more replies on higher levels',
   '¡Dominada! Otra ronda de castigos': 'Mastered! Another punishing round',
   'También te puede tocar': 'You may also face',
+  '¿Prefieres un gambito?': 'Would you rather play a gambit?',
   '¡Vamos!': 'Let’s go!',
   '¡Nivel completo!': 'Level complete!',
   '¡{move} es un error! ¿Cómo lo castigas?': '{move} is a mistake! How do you punish it?',

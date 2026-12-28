@@ -1,6 +1,6 @@
 import type { RepSlot } from '../../content/repertoires'
 import { REPERTOIRES } from '../../content/repertoireData'
-import { SLOT_COLOR, type RepOption } from '../../lib/repertoire'
+import { lineAsSaved, SLOT_COLOR, type RepOption } from '../../lib/repertoire'
 import { Chess } from '../../lib/chessjs'
 import { sanLineToUci } from '../../lib/chess'
 import { db, getSetting, setSetting, type JaqueDB } from '../../lib/db'
@@ -11,8 +11,11 @@ import { ecoForLine, loadOpenings } from './openingsData'
 export async function addRepLines(rep: RepOption, book: Opening[], now = Date.now(), d: JaqueDB = db): Promise<string[]> {
   const color = SLOT_COLOR[rep.slot]
   const ids: string[] = []
-  for (const [i, line] of rep.lines.entries()) {
-    const uci = sanLineToUci(new Chess().fen(), line.san.split(' '))
+  const uciOf = (san: string) => sanLineToUci(new Chess().fen(), san.split(' '))
+  const saved = new Set(await d.repertoire.toCollection().primaryKeys())
+  for (const [i, next] of rep.lines.entries()) {
+    const line = lineAsSaved(next, (san) => saved.has(lineId(color, uciOf(san))))
+    const uci = uciOf(line.san)
     const id = lineId(color, uci)
     ids.push(id)
     if (!(await d.repertoire.get(id)))

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { sanLineToUci } from '../lib/chess'
 import { Chess } from '../lib/chessjs'
 import { guidePositions } from '../lib/guideFactsBuild'
-import type { Guide } from '../lib/guide'
+import { fenAfterSans, type Guide } from '../lib/guide'
 import { lineId } from '../lib/openings'
 import { SLOT_COLOR } from '../lib/repertoire'
 import { repLineHash } from '../../scripts/lib/repLineHash'
@@ -12,13 +12,16 @@ import KNOWN from './repertoireLines.json'
 
 /**
  * El progreso de cada línea se guarda con sus jugadas: si una cambia, quien la estaba aprendiendo la pierde. Se pueden
- * añadir líneas (`node scripts/guides/repertoire-lines.ts`), pero no quitar ni cambiar una sin mover antes sus repasos.
+ * añadir líneas (`node scripts/guides/repertoire-lines.ts`), pero no quitar ninguna; si una cambia, las jugadas de antes van en
+ * su `was` y quien las tenía las conserva.
  */
 describe('las líneas publicadas de los repertorios no cambian', () => {
   it.each(Object.entries(KNOWN))('%s', (id, hashes) => {
     const rep = REPERTOIRES.find((r) => r.id === id)
     expect(rep).toBeDefined()
-    const now = rep!.lines.map((l) => repLineHash(lineId(SLOT_COLOR[rep!.slot], sanLineToUci(new Chess().fen(), l.san.split(' ')))))
+    const now = rep!.lines
+      .flatMap((l) => [l.san, ...(l.was ?? [])])
+      .map((san) => repLineHash(lineId(SLOT_COLOR[rep!.slot], sanLineToUci(new Chess().fen(), san.split(' ')))))
     expect(hashes.split(' ').filter((h) => !now.includes(h))).toEqual([])
     expect(now.length, 'hay líneas nuevas: node scripts/guides/repertoire-lines.ts').toBe(hashes.split(' ').length)
   })
@@ -27,6 +30,7 @@ describe('las líneas publicadas de los repertorios no cambian', () => {
 
 describe('guías a fondo de una parte de un repertorio', () => {
   const guides = import.meta.glob<Guide>('./guides/*.json', { eager: true, import: 'default' })
+  const ITALIAN = fenAfterSans('e4 e5 Nf3 Nc6 Bc4').split(' ').slice(0, 4).join(' ')
   const pos = (fen: string) => fen.split(' ').slice(0, 4).join(' ')
 
   it('la Alapin sale en los cinco repertorios que la juegan, y en ninguno más', () => {
@@ -38,13 +42,15 @@ describe('guías a fondo de una parte de un repertorio', () => {
   it('la guía nunca manda jugar otra cosa que el repertorio', () => {
     for (const r of REPERTOIRES)
       for (const g of guidesInside(SLOT_COLOR[r.slot], r.lines)) {
-        const taught = new Map(guidePositions(guides[`./guides/${g.id}.json`]).map((p) => [pos(p.fen), p.san]))
+        const guide = guides[`./guides/${g.id}.json`]
+        const taught = new Map(guidePositions(guide).map((p) => [pos(p.fen), [p.san]]))
+        for (const l of guide.lines) for (const [at, sans] of Object.entries(l.also ?? {})) taught.get(pos(fenAfterSans(at)))?.push(...sans)
         for (const l of r.lines.filter((x) => x.san.startsWith(`${g.start} `))) {
           const c = new Chess()
           for (const san of l.san.split(' ')) {
             const mine = (c.turn() === 'w') === (g.color === 'white')
             const said = taught.get(pos(c.fen()))
-            if (mine && said) expect(said, `${r.id} / ${g.id}: ${l.san}`).toBe(san)
+            if (mine && said) expect(said, `${r.id} / ${g.id}: ${l.san}`).toContain(san)
             c.move(san)
           }
         }
@@ -61,15 +67,18 @@ describe('guías a fondo de una parte de un repertorio', () => {
     expect(of.map((r) => r.id)).toContain('n1-e4-doscaballos')
   })
 
-  it('contra 2.Ac4 y 2.Cc3 se enseña lo mismo por cualquier orden, y lo mismo que en las otras guías de negras', () => {
+  it('contra 2.Ac4, 2.Cc3 y la Italiana se enseña lo mismo por cualquier orden, y lo mismo que en las otras guías de negras', () => {
     const seen = new Map<string, string>()
     // La Petrov del Stafford y las defensas de otras aperturas también se miran: la misma posición, la misma jugada.
-    const all = GUIDES.filter((g) => g.color === 'black').sort((a, b) => Number(!!b.met) - Number(!!a.met))
+    const main = (g: (typeof GUIDES)[number]) => Number(!!g.met) * 2 + Number(g.id === 'doscaballos' || g.id === 'piano')
+    const all = GUIDES.filter((g) => g.color === 'black').sort((a, b) => main(b) - main(a))
     for (const g of all)
       for (const p of guidePositions(guides[`./guides/${g.id}.json`])) {
         const was = seen.get(pos(p.fen))
+        // Tras 3.Ac4 se puede elegir: …Cf6 (Dos Caballos) o …Ac5 (Giuoco Piano, y el Evans que sale de ahí).
+        if (pos(p.fen) === ITALIAN) continue
         if (was && was.split(' ')[0] !== g.id) expect(p.san, `${g.id} / ${was}: ${p.fen}`).toBe(was.split(' ')[1])
-        else if (g.met) seen.set(pos(p.fen), `${g.id} ${p.san}`)
+        else if (g.met || g.id === 'doscaballos' || g.id === 'piano') seen.set(pos(p.fen), `${g.id} ${p.san}`)
       }
   })
 

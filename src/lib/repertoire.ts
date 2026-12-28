@@ -17,6 +17,14 @@ export interface RepLine {
   san: string
   /** Idea de la línea, en español (se muestra en el entrenador). */
   note?: string
+  /** Jugadas que tuvo antes esta línea: quien ya las guardó las sigue viendo, con su progreso, en lugar de las nuevas. */
+  was?: string[]
+}
+
+/** La línea tal como la tiene el usuario: la de antes si la guardó, y si no la de ahora. `has` dice si tiene esas jugadas. */
+export function lineAsSaved<T extends RepLine>(line: T, has: (san: string) => boolean): T {
+  const old = has(line.san) ? undefined : line.was?.find(has)
+  return old ? { ...line, san: old, note: undefined } : line
 }
 
 export interface RepOption {

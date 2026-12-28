@@ -13,9 +13,9 @@ export interface OpeningEntry {
   slot: RepSlot
   /** Jugadas que la definen: desde esa posición se cuentan las partidas. */
   start: string
-  /** Se estudia con una guía… */
+  /** Se estudia a fondo con una guía… */
   guide?: string
-  /** …o con un repertorio del curso, por nivel de menos a más. */
+  /** …o con un repertorio del curso, por nivel de menos a más. Si tiene los dos, se empieza por el repertorio, que es corto. */
   reps?: string[]
 }
 
@@ -31,15 +31,15 @@ export const OPENINGS: OpeningEntry[] = [
   { id: 'rey', name: 'Gambito de Rey', nameEn: 'King’s Gambit', slot: 'white', start: 'e4 e5 f4', guide: 'rey' },
   { id: 'viena', name: 'Gambito Viena', nameEn: 'Vienna Gambit', slot: 'white', start: 'e4 e5 Nc3 Nf6 f4', guide: 'viena' },
   { id: 'alapin', name: 'Siciliana Alapin', nameEn: 'Sicilian Alapin', slot: 'white', start: 'e4 c5 c3', guide: 'alapin' },
-  { id: 'italiana', name: 'Italiana', nameEn: 'Italian Game', slot: 'white', start: 'e4 e5 Nf3 Nc6 Bc4', reps: ['n1-w-italiana', 'n2-w-pianissimo', 'n3-w-pianissimo'] },
+  { id: 'italiana', name: 'Italiana', nameEn: 'Italian Game', slot: 'white', start: 'e4 e5 Nf3 Nc6 Bc4', guide: 'italiana', reps: ['n1-w-italiana', 'n2-w-pianissimo', 'n3-w-pianissimo'] },
   { id: 'escocesa', name: 'Escocesa', nameEn: 'Scotch Game', slot: 'white', start: 'e4 e5 Nf3 Nc6 d4', reps: ['n1-w-escocesa'] },
   { id: 'londres', name: 'Sistema Londres', nameEn: 'London System', slot: 'white', start: 'd4 d5 Nf3 Nf6 Bf4', reps: ['n2-w-londres'] },
   { id: 'cambio', name: 'Gambito de Dama: Cambio', nameEn: 'Queen’s Gambit: Exchange', slot: 'white', start: 'd4 d5 c4 e6 Nc3 Nf6 cxd5', reps: ['n3-w-qgd-cambio'] },
   { id: 'espanola', name: 'Española', nameEn: 'Ruy Lopez', slot: 'white', start: 'e4 e5 Nf3 Nc6 Bb5', reps: ['n4-w-espanola', 'n5-w-espanola'] },
   { id: 'catalana', name: 'Catalana', nameEn: 'Catalan', slot: 'white', start: 'd4 Nf6 c4 e6 g3', reps: ['n5-w-catalana'] },
   { id: 'stafford', name: 'Gambito Stafford', nameEn: 'Stafford Gambit', slot: 'vsE4', start: 'e4 e5 Nf3 Nf6 Nxe5 Nc6', guide: 'stafford' },
-  { id: 'doscaballos', name: 'Dos Caballos', nameEn: 'Two Knights Defense', slot: 'vsE4', start: 'e4 e5 Nf3 Nc6 Bc4 Nf6', reps: ['n1-e4-doscaballos', 'n2-e4-doscaballos', 'n3-e4-doscaballos'] },
-  { id: 'piano', name: 'Giuoco Piano', nameEn: 'Giuoco Piano', slot: 'vsE4', start: 'e4 e5 Nf3 Nc6 Bc4 Bc5', reps: ['n1-e4-piano'] },
+  { id: 'doscaballos', name: 'Dos Caballos', nameEn: 'Two Knights Defense', slot: 'vsE4', start: 'e4 e5 Nf3 Nc6 Bc4 Nf6', guide: 'doscaballos', reps: ['n1-e4-doscaballos', 'n2-e4-doscaballos', 'n3-e4-doscaballos'] },
+  { id: 'piano', name: 'Giuoco Piano', nameEn: 'Giuoco Piano', slot: 'vsE4', start: 'e4 e5 Nf3 Nc6 Bc4 Bc5', guide: 'piano', reps: ['n1-e4-piano'] },
   { id: 'escandinava', name: 'Escandinava', nameEn: 'Scandinavian Defense', slot: 'vsE4', start: 'e4 d5', reps: ['n2-e4-escandinava'] },
   { id: 'caro', name: 'Caro-Kann', nameEn: 'Caro-Kann Defense', slot: 'vsE4', start: 'e4 c6', reps: ['n3-e4-caro', 'n4-e4-caro'] },
   { id: 'kan', name: 'Siciliana Kan', nameEn: 'Sicilian Kan', slot: 'vsE4', start: 'e4 c5 Nf3 e6 d4 cxd4 Nxd4 a6', reps: ['n4-e4-kan'] },

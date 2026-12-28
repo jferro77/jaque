@@ -10,10 +10,10 @@ const OUT = 'src/content/repertoireLines.json'
 const old: Record<string, string> = existsSync(OUT) ? JSON.parse(readFileSync(OUT, 'utf8')) : {}
 const out: Record<string, string> = {}
 for (const f of readdirSync('src/content/repertoires').sort()) {
-  const r = JSON.parse(readFileSync(`src/content/repertoires/${f}`, 'utf8')) as RepOption & { lines: { san: string }[] }
-  const now = r.lines.map((l) => {
+  const r = JSON.parse(readFileSync(`src/content/repertoires/${f}`, 'utf8')) as RepOption & { lines: { san: string; was?: string[] }[] }
+  const now = r.lines.flatMap((l) => [l.san, ...(l.was ?? [])]).map((san) => {
     const c = new Chess()
-    return repLineHash(lineId(SLOT_COLOR[r.slot], l.san.split(' ').map((s) => c.move(s)).map((m) => m.from + m.to + (m.promotion ?? ''))))
+    return repLineHash(lineId(SLOT_COLOR[r.slot], san.split(' ').map((s) => c.move(s)).map((m) => m.from + m.to + (m.promotion ?? ''))))
   })
   const before = old[r.id]?.split(' ') ?? []
   const lost = before.filter((h) => !now.includes(h))

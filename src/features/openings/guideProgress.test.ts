@@ -46,7 +46,7 @@ describe('el progreso de antes se conserva', () => {
     expect(await claimDevice('u1', a)).toBe('ok')
     await sync(remote, a, t0 + 4 * 86_400_000)
     const before = await all(a)
-    expect(before.cards.length).toBeGreaterThan(20)
+    expect(before.cards.length).toBeGreaterThan(10) // el repertorio más corto (Giuoco Piano del nivel 1) tiene 18
 
     // Ahora: aprende la guía entera.
     for (const l of g.lines) {

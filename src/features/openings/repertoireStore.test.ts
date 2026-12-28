@@ -2,6 +2,9 @@ import 'fake-indexeddb/auto'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { REPERTOIRES } from '../../content/repertoireData'
 import { getSetting, JaqueDB, setSetting } from '../../lib/db'
+import { sanLineToUci } from '../../lib/chess'
+import { Chess } from '../../lib/chessjs'
+import { lineId } from '../../lib/openings'
 import { startRep } from './repertoireStore'
 
 vi.mock('./openingsData', async (load) => ({ ...(await load<object>()), loadOpenings: async () => [] }))
@@ -30,5 +33,28 @@ describe('empezar una apertura recomendada', () => {
     expect(await d.repertoire.count()).toBe(linesOf('n1-w-italiana') + linesOf('n2-w-londres'))
     expect((await d.repertoire.get(main))?.addedAt).toBe(7)
     expect(await getSetting('repertoireChoice', {}, d)).toEqual({ white: 'n1-w-italiana' })
+  })
+})
+
+describe('una línea que cambió de jugadas', () => {
+  const rep = REPERTOIRES.find((r) => r.id === 'n5-e4-berlinesa')!
+  const line = rep.lines.find((l) => l.was)!
+  const idOf = (san: string) => lineId('black', sanLineToUci(new Chess().fen(), san.split(' ')))
+
+  it('quien empieza ahora aprende la nueva', async () => {
+    await startRep(rep.id, d)
+    expect(await d.repertoire.get(idOf(line.san))).toBeDefined()
+    expect(await d.repertoire.get(idOf(line.was![0]))).toBeUndefined()
+    expect(await d.repertoire.count()).toBe(rep.lines.length)
+  })
+
+  it('quien tenía la de antes la conserva, y no se le añade la nueva', async () => {
+    const old = idOf(line.was![0])
+    await d.repertoire.put({ id: old, name: `${rep.name} — ${line.name}`, eco: 'C55', color: 'black', uci: old.slice(2).split(' '), addedAt: 7, repId: rep.id })
+    await startRep(rep.id, d)
+    await startRep(rep.id, d)
+    expect((await d.repertoire.get(old))?.addedAt).toBe(7)
+    expect(await d.repertoire.get(idOf(line.san))).toBeUndefined()
+    expect(await d.repertoire.count()).toBe(rep.lines.length)
   })
 })

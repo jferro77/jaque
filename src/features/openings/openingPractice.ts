@@ -23,7 +23,7 @@ import {
   type Slip,
   type SlipGroup,
 } from '../../lib/openingBook'
-import { fenKey } from '../../lib/repertoire'
+import { fenKey, lineAsSaved } from '../../lib/repertoire'
 import { openingCardId } from '../../lib/openings'
 import { loadExplorer, plyLabel } from './explorerData'
 import { repLine } from './guideStore'
@@ -63,14 +63,16 @@ function lineName({ name, from, san }: GuideLine): string {
 function repGuide(id: string, mine: RepertoireLine[]): Guide | null {
   const rep = REPERTOIRES.find((r) => r.id === id)
   if (!rep) return null
-  const have = new Set(rep.lines.map((l) => l.san))
   const added = mine.filter((l) => l.repId === id).map((l) => ({ id: l.id, name: shortName(l), san: sanOf(l) }))
+  const saved = new Set(added.map((l) => l.san))
+  const lines = rep.lines.map((l) => lineAsSaved(l, (san) => saved.has(san)))
+  const have = new Set(lines.map((l) => l.san))
   const es = getLang() === 'es'
   const guide = repAsGuide({
     ...rep,
     name: es ? rep.name : (OPENINGS.find((o) => o.reps?.includes(id))?.nameEn ?? rep.name),
     idea: es ? rep.idea : '',
-    lines: [...rep.lines, ...added.filter((l) => !have.has(l.san))],
+    lines: [...lines, ...added.filter((l) => !have.has(l.san))],
   })
   return { ...guide, lines: guide.lines.map((l) => ({ ...l, name: lineName(l) })) }
 }

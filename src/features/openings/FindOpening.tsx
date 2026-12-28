@@ -58,12 +58,12 @@ function useStart({ onGuide, onLine }: Open) {
   const [busy, setBusy] = useState(false)
   const [failed, setFailed] = useState(false)
   const start = async (e: OpeningEntry, rep: number) => {
-    if (e.guide) return onGuide(e.guide)
+    if (!e.reps) return onGuide(e.guide!)
     if (busy) return
     setBusy(true)
     setFailed(false)
     try {
-      onLine(await startRep(e.reps![rep]), e.reps![rep])
+      onLine(await startRep(e.reps[rep]), e.reps[rep])
     } catch (err) {
       console.error('[jaque] Empezar apertura:', err)
       setBusy(false)
@@ -87,6 +87,16 @@ function Chips({ c, rep, level }: { c: Candidate; rep: number; level: number }) 
       {level < from && <span className="chip">{t('Nivel {n}', { n: from })}</span>}
       <span className="chip">{t('{n} jugadas', { n: c.facts.study[rep] })}</span>
     </span>
+  )
+}
+
+/** La guía a fondo de una apertura que se empieza por su repertorio. */
+function InDepth({ e, onGuide }: { e: OpeningEntry; onGuide: (id: string) => void }) {
+  if (!e.reps || !e.guide) return null
+  return (
+    <button className="btn min-h-11 w-full" onClick={() => onGuide(e.guide!)} data-testid="in-depth">
+      <Icon name="book" size={16} /> {t('Ver la guía')}
+    </button>
   )
 }
 
@@ -276,7 +286,7 @@ function PickCard({ slot, picks, taste, level, ...open }: Open & { slot: RepSlot
       {failed && <p className="text-sm font-semibold text-coral">{t('No se pudo guardar. Inténtalo de nuevo.')}</p>}
       <div className="flex gap-2">
         <button className="btn btn-primary min-h-11 flex-1" disabled={busy} onClick={() => start(e, p.rep)}>
-          <Icon name="play" size={16} /> {e.guide ? t('Ver la guía') : mine ? t('Practicar') : t('Aprenderla')}
+          <Icon name="play" size={16} /> {!e.reps ? t('Ver la guía') : mine ? t('Practicar') : t('Aprenderla')}
         </button>
         {picks.length > 1 && (
           <button className="btn min-h-11" onClick={() => setI((i + 1) % picks.length)}>
@@ -284,6 +294,7 @@ function PickCard({ slot, picks, taste, level, ...open }: Open & { slot: RepSlot
           </button>
         )}
       </div>
+      <InDepth e={e} onGuide={open.onGuide} />
       <AlsoMet e={e} onGuide={open.onGuide} />
     </section>
   )
@@ -350,8 +361,9 @@ function GoalList({ goal, level, ...open }: Open & { goal: Goal; level: number }
                     {shown === c.entry.id && (
                       <div className="animate-rise space-y-3 px-3 pb-3">
                         <button className="btn btn-primary min-h-11 w-full" disabled={busy} onClick={() => start(c.entry, rep)}>
-                          <Icon name="play" size={16} /> {c.entry.guide ? t('Ver la guía') : t('Aprenderla')}
+                          <Icon name="play" size={16} /> {c.entry.reps ? t('Aprenderla') : t('Ver la guía')}
                         </button>
+                        <InDepth e={c.entry} onGuide={open.onGuide} />
                         <AlsoMet e={c.entry} onGuide={open.onGuide} />
                       </div>
                     )}

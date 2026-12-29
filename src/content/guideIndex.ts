@@ -25,6 +25,7 @@ export const GUIDES: GuideEntry[] = [
   { id: 'italiana', see: ['evans', 'escoces'], name: 'Italiana', nameEn: 'Italian Game', eco: 'C50', color: 'white', start: 'e4 e5 Nf3 Nc6 Bc4', alias: ['giuoco piano', 'giuoco pianissimo', 'pianissimo', 'italian', 'dos caballos', 'two knights', 'c53', 'c54', 'c55'] },
   { id: 'doscaballos', see: ['contra-alfil', 'contra-vienesa', 'contra-escoces'], name: 'Dos Caballos', nameEn: 'Two Knights Defense', eco: 'C55', color: 'black', start: 'e4 e5 Nf3 Nc6 Bc4 Nf6', alias: ['italiana', 'italian', 'contra la italiana', 'against the italian', 'fried liver', 'higado frito', 'prusiana', 'c56', 'c57', 'c58', 'c59'] },
   { id: 'piano', see: ['contra-evans', 'contra-alfil', 'contra-vienesa'], name: 'Giuoco Piano', nameEn: 'Giuoco Piano', eco: 'C53', color: 'black', start: 'e4 e5 Nf3 Nc6 Bc4 Bc5', alias: ['italiana', 'italian', 'contra la italiana', 'against the italian', 'pianissimo', 'c50', 'c54'] },
+  { id: 'caro', see: ['contra-alien'], name: 'Caro-Kann', nameEn: 'Caro-Kann Defense', eco: 'B10', color: 'black', start: 'e4 c6', alias: ['caro kann', 'contra e4', 'against e4', 'avance', 'advance', 'panov', 'fantasia', 'b11', 'b12', 'b13', 'b14', 'b18', 'b19'] },
   // Con 1.d4 se llega por varios caminos: `starts` son los otros.
   {
     id: 'londres', name: 'Sistema Londres', nameEn: 'London System', eco: 'D02', color: 'white', start: 'd4 d5 Nf3 Nf6 Bf4',
@@ -41,7 +42,7 @@ export const GUIDES: GuideEntry[] = [
   // Defensas: el mismo gambito desde el otro lado.
   { id: 'contra-danes', against: 'danes', name: 'Contra el gambito danés', nameEn: 'Against the Danish Gambit', eco: 'C21', color: 'black', start: 'e4 e5 d4 exd4 c3', alias: ['danesa', 'danish', 'defensa', 'defence', 'gambito nordico', 'nordic'] },
   { id: 'contra-morra', against: 'morra', name: 'Contra el Smith-Morra', nameEn: 'Against the Smith-Morra', eco: 'B21', color: 'black', start: 'e4 c5 d4 cxd4 c3', alias: ['gambito', 'gambit', 'defensa', 'defence', 'siciliana', 'sicilian'] },
-  { id: 'contra-alien', against: 'alien', name: 'Contra el Alien Gambit', nameEn: 'Against the Alien Gambit', eco: 'B15', color: 'black', start: 'e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nf6 Ng5', alias: ['gambito alien', 'alienigena', 'defensa', 'defence', 'caro-kann', 'caro kann'] },
+  { id: 'contra-alien', against: 'alien', name: 'Contra el Alien Gambit', nameEn: 'Against the Alien Gambit', eco: 'B15', color: 'black', start: 'e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nf6 Ng5', alias: ['gambito alien', 'alienigena', 'defensa', 'defence', 'caro-kann', 'caro kann'], see: ['caro'] },
   { id: 'contra-stafford', against: 'stafford', name: 'Contra el Stafford', nameEn: 'Against the Stafford', eco: 'C42', color: 'white', start: 'e4 e5 Nf3 Nf6 Nxe5 Nc6', alias: ['gambito', 'gambit', 'staford', 'defensa', 'defence', 'petrov', 'petroff', 'rusa', 'russian'] },
   { id: 'contra-evans', against: 'evans', name: 'Contra el gambito Evans', nameEn: 'Against the Evans Gambit', eco: 'C52', color: 'black', start: 'e4 e5 Nf3 Nc6 Bc4 Bc5 b4', alias: ['defensa', 'defence', 'italiana', 'italian', 'giuoco piano', 'c51'] },
   { id: 'contra-escoces', against: 'escoces', name: 'Contra el gambito escocés', nameEn: 'Against the Scotch Gambit', eco: 'C44', color: 'black', start: 'e4 e5 Nf3 Nc6 d4 exd4 Bc4', alias: ['defensa', 'defence', 'escocesa', 'scotch', 'dos caballos', 'two knights', 'c56'] },

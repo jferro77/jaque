@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react'
 import { GUIDE_FACTS } from '../../content/guideFacts'
 import { guidesMet } from '../../content/guideIndex'
 import { OPENING_FACTS } from '../../content/openingFacts'
@@ -27,6 +27,9 @@ import { startRep } from './repertoireStore'
  * para lo que quieres hacer. Las cifras salen de src/content/openingFacts.json; aquí no se escribe ninguna.
  */
 
+/** Las trampas de todas las guías: solo se cargan si se buscan. */
+const TrapPicks = lazy(() => import('./TrapPicks'))
+
 const COLOR = 'var(--color-openings)'
 /** Ajuste sincronizado con las respuestas. */
 const TASTE_KEY = 'openingTaste'
@@ -42,13 +45,13 @@ interface Open {
   onLine: (id: string, rep: string) => void
 }
 
-export default function FindOpening({ find, level, onExit, ...open }: Open & { find: 'preguntas' | Goal; level: number; onExit: () => void }) {
+export default function FindOpening({ find, level, onExit, onTrap, ...open }: Open & { find: 'preguntas' | Goal; level: number; onExit: () => void; onTrap: (guide: string, part: string) => void }) {
   return (
     <div className="mx-auto max-w-3xl space-y-5">
       <button className="btn btn-ghost -ml-2 min-h-11 text-gray-400" onClick={onExit}>
         <Icon name="back" size={18} /> {t('Aperturas')}
       </button>
-      {isGoal(find) ? <GoalList goal={find} level={level} {...open} /> : <Quiz level={level} {...open} />}
+      {isGoal(find) ? <GoalList goal={find} level={level} onTrap={onTrap} {...open} /> : <Quiz level={level} {...open} />}
     </div>
   )
 }
@@ -309,7 +312,7 @@ const MEASURE: Record<Goal, { hint: string; value: (n: number) => string }> = {
   poco: { hint: t('Cuántas jugadas hay que aprender para empezar.'), value: (n) => t('{n} jugadas', { n }) },
 }
 
-function GoalList({ goal, level, ...open }: Open & { goal: Goal; level: number }) {
+function GoalList({ goal, level, onTrap, ...open }: Open & { goal: Goal; level: number; onTrap: (guide: string, part: string) => void }) {
   const { start, busy, failed } = useStart(open)
   /** La apertura tocada: enseña su botón. Mirar la lista no mete nada en el repertorio. */
   const [shown, setShown] = useState('')
@@ -318,6 +321,12 @@ function GoalList({ goal, level, ...open }: Open & { goal: Goal; level: number }
   return (
     <div className="space-y-5" data-testid="goal-list">
       <ScreenTitle icon={look.icon} color={look.color} title={look.name} />
+      {goal === 'trampas' && (
+        <Suspense fallback={<p className="text-gray-400">{t('Cargando…')}</p>}>
+          <TrapPicks onTrap={onTrap} />
+        </Suspense>
+      )}
+      {goal === 'trampas' && <h2 className="text-xl">{t('Aperturas donde el rival falla más')}</h2>}
       <CoachSays mood="explica" size={44}>
         <p>{MEASURE[goal].hint}</p>
       </CoachSays>

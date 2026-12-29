@@ -691,6 +691,7 @@ export default function App() {
             level={level}
             onGuide={(guide) => go({ name: 'openings', guide })}
             onLine={(line, rep) => go({ name: 'openings', line, back: { name: 'openings', rep } })}
+            onTrap={(guide, part) => go({ name: 'openings', guide, part, back: view })}
             onExit={() => go({ name: 'openings' })}
           />
         )}

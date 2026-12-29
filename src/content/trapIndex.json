@@ -1,0 +1,494 @@
+[
+ {
+  "guide": "rey",
+  "color": "white",
+  "part": "t:f6-dh5",
+  "title": "El peón de {f6} no defiende",
+  "titleEn": "The {f6} pawn does not defend",
+  "fen": "rnbqkbnr/pppp2pp/5p2/4P3/4P3/8/PPPP2PP/RNBQKBNR b KQkq - 0 3",
+  "bait": "fxe5",
+  "ply": 4,
+  "cost": 45,
+  "share": {
+   "pct": 89,
+   "of": 102
+  }
+ },
+ {
+  "guide": "italiana",
+  "color": "white",
+  "part": "t:nxe5-dh5",
+  "title": "Cambios que cuestan un peón",
+  "titleEn": "Trades that cost a pawn",
+  "fen": "r1bqk1nr/ppp1bppp/2np4/4P3/2B1P3/5N2/PPP2PPP/RNBQK2R b KQkq - 0 5",
+  "bait": "dxe5",
+  "ply": 8,
+  "cost": 30,
+  "share": {
+   "pct": 59,
+   "of": 92
+  }
+ },
+ {
+  "guide": "danes",
+  "color": "white",
+  "part": "t:bb4-torre",
+  "title": "El alfil que se queda mirando",
+  "titleEn": "The bishop left staring",
+  "fen": "rnbqk1nr/pppp1ppp/8/8/1bB1P3/2P5/P4PPP/RNBQK1NR b KQkq - 0 5",
+  "bait": "bxc3",
+  "ply": 8,
+  "cost": 15,
+  "share": {
+   "pct": 51,
+   "of": 74
+  }
+ },
+ {
+  "guide": "contra-rey",
+  "color": "black",
+  "part": "t:rey-paseo",
+  "title": "El rey sale de paseo",
+  "titleEn": "The king goes for a walk",
+  "fen": "rnbqkbnr/ppp2ppp/8/3p4/3PPp2/8/PPP3PP/RNBQKBNR w KQkq - 0 4",
+  "bait": "d5",
+  "ply": 5,
+  "cost": 15,
+  "share": {
+   "pct": 49,
+   "of": 68
+  }
+ },
+ {
+  "guide": "escocesa",
+  "color": "white",
+  "part": "t:ac5-dama",
+  "title": "Defender el caballo de {e4}",
+  "titleEn": "Saving the {e4} knight",
+  "fen": "r1bqkb1r/pppp1ppp/2n5/4P3/2B1n3/5N2/PPP2PPP/RNBQK2R b KQkq - 1 5",
+  "bait": "Bc4",
+  "ply": 8,
+  "cost": 20,
+  "share": {
+   "pct": 46,
+   "of": 279
+  }
+ },
+ {
+  "guide": "contra-stafford",
+  "color": "white",
+  "part": "t:cg4-e5",
+  "title": "El caballo que se queda solo",
+  "titleEn": "The knight left on its own",
+  "fen": "r1bqkb1r/ppp2ppp/2p2n2/4P3/8/8/PPPP1PPP/RNBQKB1R b KQkq - 0 5",
+  "bait": "e5",
+  "ply": 8,
+  "cost": 110,
+  "share": {
+   "pct": 44,
+   "of": 419
+  }
+ },
+ {
+  "guide": "stafford",
+  "color": "black",
+  "part": "t:cxf2-dama",
+  "title": "El caballo en {f2}",
+  "titleEn": "The knight on {f2}",
+  "fen": "r1b1k2r/ppp2ppp/2p5/2b5/2B1P2q/2N4P/PPPP1nP1/R1BQ1RK1 w kq - 0 9",
+  "bait": "Nxf2",
+  "ply": 15,
+  "cost": 25,
+  "share": {
+   "pct": 43,
+   "of": 86
+  }
+ },
+ {
+  "guide": "berlinesa",
+  "color": "black",
+  "part": "t:peon-e5",
+  "title": "El peón de {e5} suelto",
+  "titleEn": "The loose {e5} pawn",
+  "fen": "r1bqk2r/ppp2ppp/2p2n2/2b1p3/4P3/3P1N2/PPP2PPP/RNBQK2R w KQkq - 1 6",
+  "bait": "Bc5",
+  "ply": 9,
+  "cost": 25,
+  "share": {
+   "pct": 37,
+   "of": 263
+  }
+ },
+ {
+  "guide": "rey",
+  "color": "white",
+  "part": "t:g5-caballo",
+  "title": "Defender {f4} con {g5}",
+  "titleEn": "Holding {f4} with {g5}",
+  "fen": "rnbqkbnr/pppp2pp/5p2/8/2B1Pp2/5N2/PPPP2PP/RNBQK2R b KQkq - 1 4",
+  "bait": "Bc4",
+  "ply": 6,
+  "cost": 60,
+  "share": {
+   "pct": 35,
+   "of": 102
+  }
+ },
+ {
+  "guide": "escocesa",
+  "color": "white",
+  "part": "t:cd4-e5",
+  "title": "El caballo que salta a {d4}",
+  "titleEn": "The knight that jumps to {d4}",
+  "fen": "r1bqkb1r/pppp1ppp/2n2n2/3Pp3/4P3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 4",
+  "bait": "d5",
+  "ply": 6,
+  "cost": 0,
+  "share": {
+   "pct": 30,
+   "of": 596
+  }
+ },
+ {
+  "guide": "qgd",
+  "color": "black",
+  "part": "t:elefante",
+  "title": "La trampa del elefante",
+  "titleEn": "The Elephant Trap",
+  "fen": "r1bqkb1r/pppn1ppp/4pn2/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR w KQkq - 4 5",
+  "bait": "Nbd7",
+  "ply": 7,
+  "cost": 10,
+  "share": {
+   "pct": 26,
+   "of": 70
+  }
+ },
+ {
+  "guide": "escocesa",
+  "color": "white",
+  "part": "t:f6-dh5",
+  "title": "El peón de {f6} no defiende",
+  "titleEn": "The {f6} pawn does not defend",
+  "fen": "r1bqkbnr/pppp2pp/2n2p2/4P3/4P3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 4",
+  "bait": "dxe5",
+  "ply": 6,
+  "cost": 10,
+  "share": {
+   "pct": 25,
+   "of": 401
+  }
+ },
+ {
+  "guide": "alapin",
+  "color": "white",
+  "part": "t:cc3-d5",
+  "title": "Echa a la dama… y avanza",
+  "titleEn": "Kick the queen… and push",
+  "fen": "r3kbnr/pp2pppp/2n5/3q4/3P2b1/2N2N2/PP3PPP/R1BQKB1R b KQkq - 3 7",
+  "bait": "Nc3",
+  "ply": 12,
+  "cost": 0,
+  "share": {
+   "pct": 24,
+   "of": 110
+  }
+ },
+ {
+  "guide": "escandinava",
+  "color": "black",
+  "part": "t:dh5-e5",
+  "title": "La dama que ataca sola",
+  "titleEn": "The queen that attacks alone",
+  "fen": "rnb1kbnr/ppp1pppp/8/3qN3/4p3/8/PPPP1PPP/RNBQKB1R w KQkq - 2 4",
+  "bait": "Qd5",
+  "ply": 5,
+  "cost": 75,
+  "share": {
+   "pct": 24,
+   "of": 218
+  }
+ },
+ {
+  "guide": "antisiciliana",
+  "color": "black",
+  "part": "t:f4-e5",
+  "title": "El peón que abre {h4}",
+  "titleEn": "The pawn that opens {h4}",
+  "fen": "rnbqkbnr/pp1p1ppp/8/2p1p3/4PP2/8/PPPP2PP/RNBQKBNR w KQkq - 0 3",
+  "bait": "e5",
+  "ply": 3,
+  "cost": 35,
+  "share": {
+   "pct": 21,
+   "of": 91
+  }
+ },
+ {
+  "guide": "londres",
+  "color": "white",
+  "part": "t:f6-dh5",
+  "title": "El alfil que parece perdido",
+  "titleEn": "The bishop that looks lost",
+  "fen": "rnbqkbnr/ppp3pp/4pp2/3p4/3P1B2/4PN2/PPP2PPP/RN1QKB1R b KQkq - 0 4",
+  "bait": "e3",
+  "ply": 6,
+  "cost": 30,
+  "share": {
+   "pct": 20,
+   "of": 131
+  }
+ },
+ {
+  "guide": "piano",
+  "color": "black",
+  "part": "t:cg5-f7",
+  "title": "Dejar que coman en {f7}",
+  "titleEn": "Let them take on {f7}",
+  "fen": "r1bq1rk1/pppp1pp1/2n2n1p/2b1p1N1/2B1P3/3P4/PPP2PPP/RNBQ1RK1 w - - 0 7",
+  "bait": "h6",
+  "ply": 11,
+  "cost": 35,
+  "share": {
+   "pct": 19,
+   "of": 146
+  }
+ },
+ {
+  "guide": "escoces",
+  "color": "white",
+  "part": "t:cg5-ce5",
+  "title": "Defender {f7} a la ligera",
+  "titleEn": "A careless defence of {f7}",
+  "fen": "r1bqk1nr/pppp1ppp/2n5/2b3N1/2BpP3/8/PPP2PPP/RNBQK2R b KQkq - 3 5",
+  "bait": "Ng5",
+  "ply": 8,
+  "cost": 25,
+  "share": {
+   "pct": 18,
+   "of": 678
+  }
+ },
+ {
+  "guide": "caro",
+  "color": "black",
+  "part": "t:cg5-f7",
+  "title": "El sacrificio que no funciona",
+  "titleEn": "The sacrifice that does not work",
+  "fen": "rn1qkb1r/pp2pppp/2p2n2/5bN1/3P4/8/PPP2PPP/R1BQKBNR w KQkq - 3 6",
+  "bait": "Nf6",
+  "ply": 9,
+  "cost": 15,
+  "share": {
+   "pct": 16,
+   "of": 235
+  }
+ },
+ {
+  "guide": "italiana",
+  "color": "white",
+  "part": "t:ac5-f7",
+  "title": "Otra vez {f7}",
+  "titleEn": "{f7} again",
+  "fen": "r1bqkbnr/pppp1ppp/8/8/2BpP3/3P4/PPP2PPP/RNBQK2R b KQkq - 0 5",
+  "bait": "d3",
+  "ply": 8,
+  "cost": 0,
+  "share": {
+   "pct": 15,
+   "of": 519
+  }
+ },
+ {
+  "guide": "doscaballos",
+  "color": "black",
+  "part": "t:cxg5-clavada",
+  "title": "El sacrificio en {g5}",
+  "titleEn": "The {g5} sacrifice",
+  "fen": "r1bqk2r/pppp1p2/2n2n1p/2b1p1p1/2B1P2B/3P1N2/PPP2PPP/RN1QK2R w KQkq - 0 7",
+  "bait": "g5",
+  "ply": 11,
+  "cost": 5,
+  "share": {
+   "pct": 15,
+   "of": 159
+  }
+ },
+ {
+  "guide": "espanola",
+  "color": "white",
+  "part": "t:ac5-f7",
+  "title": "El alfil a {c5} sin mirar",
+  "titleEn": "Bishop to {c5} without looking",
+  "fen": "r1bqkbnr/pppp1ppp/8/8/2BpP3/8/PPPP1PPP/RNBQK2R b KQkq - 1 5",
+  "bait": "Bc4",
+  "ply": 8,
+  "cost": 20,
+  "share": {
+   "pct": 15,
+   "of": 73
+  }
+ },
+ {
+  "guide": "contra-alfil",
+  "color": "black",
+  "part": "t:cf3-d5",
+  "title": "Come tú también",
+  "titleEn": "Take one yourself",
+  "fen": "rnbqkb1r/ppp2ppp/8/3pN3/2B1n3/8/PPPP1PPP/RNBQK2R w KQkq - 0 5",
+  "bait": "d5",
+  "ply": 7,
+  "cost": 0,
+  "share": {
+   "pct": 13,
+   "of": 192
+  }
+ },
+ {
+  "guide": "escoces",
+  "color": "white",
+  "part": "t:ab4-be7",
+  "title": "El alfil que vuelve a casa",
+  "titleEn": "The bishop that goes home",
+  "fen": "r1bqk1nr/pppp1ppp/2n5/8/1bB1P3/2P2N2/P4PPP/RNBQK2R b KQkq - 0 6",
+  "bait": "bxc3",
+  "ply": 10,
+  "cost": 10,
+  "share": {
+   "pct": 13,
+   "of": 376
+  }
+ },
+ {
+  "guide": "alien",
+  "color": "white",
+  "part": "t:peon-d5",
+  "title": "El peón que avanza",
+  "titleEn": "The pawn that marches on",
+  "fen": "rnbq1b1r/pp2pkp1/7p/2pP4/6n1/3B1N2/PPP2PPP/R1BQK2R b KQ - 0 9",
+  "bait": "d5",
+  "ply": 16,
+  "cost": 0,
+  "share": null
+ },
+ {
+  "guide": "espanola",
+  "color": "white",
+  "part": "t:d5-ce5",
+  "title": "El contragolpe en {d5}",
+  "titleEn": "The {d5} counterpunch",
+  "fen": "r1bqkbnr/ppp2ppp/2n5/1B1pN3/4P3/8/PPPP1PPP/RNBQK2R b KQkq - 0 4",
+  "bait": "Nxe5",
+  "ply": 6,
+  "cost": 0,
+  "share": {
+   "pct": 23,
+   "of": 44
+  }
+ },
+ {
+  "guide": "londres",
+  "color": "white",
+  "part": "t:cb5-c7",
+  "title": "El peón de {b2} envenenado",
+  "titleEn": "The poisoned {b2} pawn",
+  "fen": "rnb1kb1r/pp2pppp/1q3n2/2pp4/3P1B2/2N1PN2/PPP2PPP/R2QKB1R b KQkq - 2 5",
+  "bait": "Nc3",
+  "ply": 8,
+  "cost": 0,
+  "share": {
+   "pct": 40,
+   "of": 10
+  }
+ },
+ {
+  "guide": "viena",
+  "color": "white",
+  "part": "t:ce7-cg5",
+  "title": "El caballo que tapa a su rey",
+  "titleEn": "The knight that smothers its king",
+  "fen": "r1bqk1nr/pppp1ppp/6n1/4P3/1bBP4/2N2N2/PPP3PP/R1BQK2R b KQkq - 4 8",
+  "bait": "Bc4",
+  "ply": 14,
+  "cost": 15,
+  "share": {
+   "pct": 43,
+   "of": 21
+  }
+ },
+ {
+  "guide": "alien",
+  "color": "white",
+  "part": "t:dama-ne5",
+  "title": "El caballo que destapa {d4}",
+  "titleEn": "The knight uncovers {d4}",
+  "fen": "rnbq1rk1/pp2bppp/2p1pn2/4N1N1/3P4/3B4/PPP2PPP/R1BQK2R b KQ - 5 8",
+  "bait": "Ne5",
+  "ply": 14,
+  "cost": 35,
+  "share": {
+   "pct": 0,
+   "of": 14
+  }
+ },
+ {
+  "guide": "antisiciliana",
+  "color": "black",
+  "part": "t:clavar-dama",
+  "title": "La dama clavada",
+  "titleEn": "The pinned queen",
+  "fen": "r1bqkbnr/pp1p1ppp/2n5/4p3/4P3/2Q5/PPP2PPP/RNB1KBNR w KQkq - 0 5",
+  "bait": "e5",
+  "ply": 7,
+  "cost": 35,
+  "share": {
+   "pct": 32,
+   "of": 44
+  }
+ },
+ {
+  "guide": "evans",
+  "color": "white",
+  "part": "t:ae7-dd5",
+  "title": "El peón de {c3} envenenado",
+  "titleEn": "The poisoned {c3} pawn",
+  "fen": "r1bqk1nr/ppppbppp/2n5/8/2BpP3/2P2N2/P4PPP/RNBQ1RK1 b kq - 1 7",
+  "bait": "O-O",
+  "ply": 12,
+  "cost": 60,
+  "share": {
+   "pct": 32,
+   "of": 19
+  }
+ },
+ {
+  "guide": "alapin",
+  "color": "white",
+  "part": "t:jaque-b5",
+  "title": "El peón de {d4} cuesta la dama",
+  "titleEn": "The {d4} pawn costs a queen",
+  "fen": "r1b1kbnr/pp3ppp/1qn1p3/3pP3/3P4/3B1N2/PP3PPP/RNBQK2R b KQkq - 2 7",
+  "bait": "Bd3",
+  "ply": 12,
+  "cost": 75,
+  "share": {
+   "pct": 20,
+   "of": 5
+  }
+ },
+ {
+  "guide": "alien",
+  "color": "white",
+  "part": "t:dama-d4",
+  "title": "La dama que come gratis",
+  "titleEn": "The queen grabs a free pawn",
+  "fen": "rnbq1b1r/pp2pkp1/2p2n1p/8/3P4/3B4/PPP2PPP/R1BQK1NR b KQ - 1 7",
+  "bait": "Bd3",
+  "ply": 12,
+  "cost": 100,
+  "share": {
+   "pct": 0,
+   "of": 18
+  }
+ }
+]

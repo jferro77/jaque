@@ -60,3 +60,17 @@ test('una trampa que te ponen: se aprende a no picar', async ({ page }) => {
   await expect(page.getByTestId('trap-look')).toHaveCount(0)
   log.check()
 })
+
+test('«Poner trampas» en el buscador lleva a la trampa de su guía, y se vuelve a la lista', async ({ page }) => {
+  const log = watchErrors(page)
+  await page.goto('/?v=openings&buscar=trampas')
+  const picks = page.getByTestId('trap-picks')
+  await expect(picks.locator('li')).toHaveCount(6)
+  await picks.getByRole('button', { name: /^Ver las \d+$/ }).first().click()
+  await picks.getByTestId('trap-alien-t:dama-d4').click()
+  await expect(page).toHaveURL(/guia=alien.*parte=t(:|%3A)dama-d4/)
+  await expect(page.getByTestId('trap-cost')).toBeVisible()
+  await page.goBack()
+  await expect(picks).toBeVisible()
+  log.check()
+})

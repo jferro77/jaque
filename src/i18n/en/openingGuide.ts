@@ -151,5 +151,10 @@ const en: Record<string, string> = {
   'Cuánto hay que estudiar': 'How much there is to study',
   '{n} partes': '{n} parts',
   'Según el ordenador, te cuesta {n} peones.': 'According to the computer, it costs you {n} pawns.',
+  'Trampas para poner': 'Traps to set',
+  'Con blancas': 'With White',
+  'Con negras': 'With Black',
+  'Ver las {n}': 'See all {n}',
+  'Aperturas donde el rival falla más': 'Openings where opponents slip most',
 }
 export default en

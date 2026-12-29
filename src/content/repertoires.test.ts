@@ -34,6 +34,8 @@ describe('guías a fondo de una parte de un repertorio', () => {
   const pos = (fen: string) => fen.split(' ').slice(0, 4).join(' ')
   const ITALIAN = pos(fenAfterSans('e4 e5 Nf3 Nc6 Bc4'))
   const SPANISH = pos(fenAfterSans('e4 e5 Nf3 Nc6 Bb5'))
+  /** Donde la Kan (…a6) y la Taimanov (…Cc6) se separan. */
+  const E6_SICILIANS = ['e4 c5 Nf3 e6 d4 cxd4 Nxd4', 'e4 c5 Nf3 e6 Nc3'].map((l) => pos(fenAfterSans(l)))
   /** Lo que enseña cada guía en cada posición; se recorre una sola vez, que son miles de jugadas. */
   const memo = new Map<string, Map<string, string[]>>()
   const taughtBy = (id: string) => {
@@ -89,30 +91,31 @@ describe('guías a fondo de una parte de un repertorio', () => {
     }
   })
 
-  it('lo que te puedes encontrar con 1…e5 sale en los repertorios que lo juegan, también en el nivel 1', () => {
+  it('lo que te puedes encontrar con 1…e5 y con la Siciliana sale en los repertorios que lo juegan, también en el nivel 1', () => {
     const of = REPERTOIRES.filter((r) => guidesMet(SLOT_COLOR[r.slot], r.lines).length)
     expect(of.length).toBeGreaterThan(0)
     for (const r of REPERTOIRES) {
-      const e5 = SLOT_COLOR[r.slot] === 'black' && r.lines.some((l) => l.san.startsWith('e4 e5 '))
-      expect(guidesMet(SLOT_COLOR[r.slot], r.lines).map((g) => g.id), r.id).toEqual(e5 ? ['contra-alfil', 'contra-vienesa'] : [])
+      const plays = (start: string) => SLOT_COLOR[r.slot] === 'black' && r.lines.some((l) => l.san.startsWith(`${start} `))
+      const met = [...(plays('e4 e5') ? ['contra-alfil', 'contra-vienesa'] : []), ...(plays('e4 c5') ? ['antisiciliana'] : [])]
+      expect(guidesMet(SLOT_COLOR[r.slot], r.lines).map((g) => g.id), r.id).toEqual(met)
     }
-    expect(of.map((r) => r.id)).toContain('n1-e4-doscaballos')
+    expect(of.map((r) => r.id)).toEqual(expect.arrayContaining(['n1-e4-doscaballos', 'n4-e4-kan', 'n4-e4-taimanov', 'n5-e4-dragon', 'n5-e4-najdorf']))
   })
 
-  it('contra 2.Ac4, 2.Cc3, la Italiana y la Española se enseña lo mismo por cualquier orden, y lo mismo que en las otras guías de negras', () => {
+  it('contra 2.Ac4, 2.Cc3, la Italiana, la Española y la Siciliana se enseña lo mismo por cualquier orden, y lo mismo que en las otras guías de negras', () => {
     const seen = new Map<string, string>()
     // La Petrov del Stafford y las defensas de otras aperturas también se miran: la misma posición, la misma jugada.
-    const e5 = ['doscaballos', 'piano', 'berlinesa']
-    const main = (g: (typeof GUIDES)[number]) => Number(!!g.met) * 2 + Number(e5.includes(g.id))
+    const own = ['doscaballos', 'piano', 'berlinesa', 'kan', 'taimanov']
+    const main = (g: (typeof GUIDES)[number]) => Number(!!g.met) * 2 + Number(own.includes(g.id))
     const all = GUIDES.filter((g) => g.color === 'black').sort((a, b) => main(b) - main(a))
     for (const g of all)
       for (const p of guidePositions(guides[`./guides/${g.id}.json`])) {
         const was = seen.get(pos(p.fen))
         // Tras 3.Ac4 se puede elegir: …Cf6 (Dos Caballos) o …Ac5 (Giuoco Piano, y el Evans que sale de ahí).
         // Tras 3.Ab5, también: …Cf6 (Berlinesa) o …a6 (lo corto que enseñan las otras dos).
-        if (pos(p.fen) === ITALIAN || pos(p.fen) === SPANISH) continue
+        if (pos(p.fen) === ITALIAN || pos(p.fen) === SPANISH || E6_SICILIANS.includes(pos(p.fen))) continue
         if (was && was.split(' ')[0] !== g.id) expect(p.san, `${g.id} / ${was}: ${p.fen}`).toBe(was.split(' ')[1])
-        else if (g.met || e5.includes(g.id)) seen.set(pos(p.fen), `${g.id} ${p.san}`)
+        else if (g.met || own.includes(g.id)) seen.set(pos(p.fen), `${g.id} ${p.san}`)
       }
   })
 

@@ -28,6 +28,8 @@ export const GUIDES: GuideEntry[] = [
   { id: 'doscaballos', see: ['contra-alfil', 'contra-vienesa', 'contra-escoces', 'berlinesa'], name: 'Dos Caballos', nameEn: 'Two Knights Defense', eco: 'C55', color: 'black', start: 'e4 e5 Nf3 Nc6 Bc4 Nf6', alias: ['italiana', 'italian', 'contra la italiana', 'against the italian', 'fried liver', 'higado frito', 'prusiana', 'c56', 'c57', 'c58', 'c59'] },
   { id: 'piano', see: ['contra-evans', 'contra-alfil', 'contra-vienesa', 'berlinesa'], name: 'Giuoco Piano', nameEn: 'Giuoco Piano', eco: 'C53', color: 'black', start: 'e4 e5 Nf3 Nc6 Bc4 Bc5', alias: ['italiana', 'italian', 'contra la italiana', 'against the italian', 'pianissimo', 'c50', 'c54'] },
   { id: 'berlinesa', see: ['doscaballos', 'contra-vienesa', 'contra-alfil', 'contra-escoces'], name: 'Española: Berlinesa', nameEn: 'Ruy Lopez: Berlin', eco: 'C65', color: 'black', start: 'e4 e5 Nf3 Nc6 Bb5 Nf6', alias: ['berlin', 'muro de berlin', 'berlin wall', 'espanola', 'ruy lopez', 'spanish', 'contra la espanola', 'against the ruy lopez', 'c66', 'c67'] },
+  { id: 'kan', see: ['antisiciliana', 'contra-morra'], name: 'Siciliana Kan', nameEn: 'Sicilian Kan', eco: 'B41', color: 'black', start: 'e4 c5 Nf3 e6 d4 cxd4 Nxd4 a6', alias: ['siciliana', 'sicilian', 'paulsen', 'erizo', 'hedgehog', 'contra e4', 'against e4', 'siciliana abierta', 'open sicilian', 'cerrada', 'closed sicilian', 'b23', 'b40', 'b42', 'b43'] },
+  { id: 'taimanov', see: ['antisiciliana', 'contra-morra'], name: 'Siciliana Taimanov', nameEn: 'Sicilian Taimanov', eco: 'B46', color: 'black', start: 'e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6', alias: ['siciliana', 'sicilian', 'paulsen', 'contra e4', 'against e4', 'siciliana abierta', 'open sicilian', 'cerrada', 'closed sicilian', 'b23', 'b40', 'b44', 'b45', 'b47', 'b48', 'b49'] },
   { id: 'caro', see: ['contra-alien'], name: 'Caro-Kann', nameEn: 'Caro-Kann Defense', eco: 'B10', color: 'black', start: 'e4 c6', alias: ['caro kann', 'contra e4', 'against e4', 'avance', 'advance', 'panov', 'fantasia', 'b11', 'b12', 'b13', 'b14', 'b18', 'b19'] },
   { id: 'escandinava', see: ['caro'], name: 'Escandinava', nameEn: 'Scandinavian Defense', eco: 'B01', color: 'black', start: 'e4 d5', alias: ['scandinavian', 'escandinavo', 'center counter', 'central', 'contra e4', 'against e4', 'tennison', 'blackmar'] },
   // Con 1.d4 se llega por varios caminos: `starts` son los otros.
@@ -43,6 +45,12 @@ export const GUIDES: GuideEntry[] = [
   // No se eligen: te las juegan cuando contestas 1.e4 con 1…e5.
   { id: 'contra-alfil', met: true, see: ['contra-vienesa', 'doscaballos'], name: 'Contra la apertura del Alfil', nameEn: 'Against the Bishop’s Opening', eco: 'C24', color: 'black', start: 'e4 e5 Bc4', alias: ['ac4', 'bc4', 'bishops opening', 'bishop\'s opening', 'c23'] },
   { id: 'contra-vienesa', met: true, see: ['contra-viena', 'contra-alfil', 'doscaballos'], name: 'Contra la Vienesa', nameEn: 'Against the Vienna Game', eco: 'C26', color: 'black', start: 'e4 e5 Nc3', alias: ['cc3', 'nc3', 'apertura viena', 'cuatro caballos', 'four knights', 'c25', 'c27', 'c47', 'c48', 'c49'] },
+  // Con la Siciliana, lo que te encuentras cuando el rival no entra en la abierta. Vale para las cuatro del curso.
+  {
+    id: 'antisiciliana', met: true, see: ['contra-morra'], name: 'Contra las antisicilianas', nameEn: 'Against the Anti-Sicilians', eco: 'B20', color: 'black', start: 'e4 c5 Bc4',
+    starts: ['e4 c5 c3', 'e4 c5 d4 cxd4 Qxd4', 'e4 c5 d4 cxd4 Bc4', 'e4 c5 d4 cxd4 e5', 'e4 c5 f4', 'e4 c5 d3', 'e4 c5 c4', 'e4 c5 b4', 'e4 c5 e5', 'e4 c5 Qf3', 'e4 c5 a3', 'e4 c5 Qh5', 'e4 c5 b3', 'e4 c5 g3', 'e4 c5 Bb5'],
+    alias: ['siciliana', 'sicilian', 'anti-siciliana', 'anti-sicilian', 'alapin', 'grand prix', 'c3', 'f4', 'ac4', 'bc4', 'gambito del ala', 'wing gambit', 'dh5', 'qh5', 'b21', 'b22'],
+  },
   // Defensas: el mismo gambito desde el otro lado.
   { id: 'contra-danes', against: 'danes', name: 'Contra el gambito danés', nameEn: 'Against the Danish Gambit', eco: 'C21', color: 'black', start: 'e4 e5 d4 exd4 c3', alias: ['danesa', 'danish', 'defensa', 'defence', 'gambito nordico', 'nordic'] },
   { id: 'contra-morra', against: 'morra', name: 'Contra el Smith-Morra', nameEn: 'Against the Smith-Morra', eco: 'B21', color: 'black', start: 'e4 c5 d4 cxd4 c3', alias: ['gambito', 'gambit', 'defensa', 'defence', 'siciliana', 'sicilian'] },

@@ -43,17 +43,29 @@
   },
   {
    "name": "2.c3: Alapin",
-   "san": "e4 c5 c3 d5 exd5 Qxd5 d4 Nf6 Nf3 e6 Be2 Nc6 O-O cxd4 cxd4 Be7",
-   "note": "Contra la Alapin, …d5 libera el juego y la dama está bien en d5 mientras no haya Cc3."
+   "san": "e4 c5 c3 Nf6 e5 Nd5 d4 cxd4 Nf3 Nc6 cxd4 d6 Bc4 Nb6 Bb5 dxe5 Nxe5 Bd7 Nxd7 Qxd7",
+   "note": "Contra la Alapin, …Cf6 ataca e4 enseguida; tras e5, el caballo va a d5 y b6.",
+   "was": ["e4 c5 c3 d5 exd5 Qxd5 d4 Nf6 Nf3 e6 Be2 Nc6 O-O cxd4 cxd4 Be7"]
   },
   {
    "name": "2.Cf3 3.c3",
-   "san": "e4 c5 Nf3 e6 c3 d5 exd5 Qxd5 d4 Nf6 Be2 Nc6 O-O cxd4 cxd4 Be7"
+   "san": "e4 c5 Nf3 e6 c3 Nf6 e5 Nd5 d4 cxd4 cxd4 d6 Bc4 Nc6 O-O Be7",
+   "was": ["e4 c5 Nf3 e6 c3 d5 exd5 Qxd5 d4 Nf6 Be2 Nc6 O-O cxd4 cxd4 Be7"]
   },
   {
    "name": "2.d4: Smith-Morra",
-   "san": "e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 d6 Bc4 e6 O-O Nf6 Qe2 Be7 Rd1 e5",
-   "note": "Acepta el peón: desarrollo prudente (…d6, …e6, …Ae7) y …e5 para frenar las columnas abiertas."
+   "san": "e4 c5 d4 cxd4 c3 Nf6 e5 Nd5 Nf3 Nc6 cxd4 d6 Bc4 Nb6 Bb5 dxe5 Nxe5 Bd7 Nxd7 Qxd7",
+   "note": "Contra el Smith-Morra, …Cf6 transpone a la Alapin y evita el gambito.",
+   "was": ["e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 d6 Bc4 e6 O-O Nf6 Qe2 Be7 Rd1 e5"]
+  },
+  {
+   "name": "2.Ac4",
+   "san": "e4 c5 Bc4 e6 Nf3 d5 exd5 exd5 Bb5+ Nc6 O-O Bd6 Re1+ Ne7",
+   "note": "Contra 2.Ac4, …e6 cierra la diagonal del alfil y …d5 lo ataca ganando tiempo."
+  },
+  {
+   "name": "3.Ac4",
+   "san": "e4 c5 Nf3 e6 Bc4 d5 exd5 exd5 Bb5+ Nc6 O-O Bd6"
   },
   {
    "name": "2.Cc3",
@@ -92,10 +104,8 @@
     "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6 Nc3 a6 Be2 Qc7": "La dama vigila e5 y prepara el contraataque en el flanco de dama.",
     "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6 Nc3 a6 Be3 Qc7 Qd2 Nf6 O-O-O Bb4": "Clava el caballo de c3 y presiona e4 justo cuando el blanco ha enrocado largo.",
     "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6 Nc3 a6 Nxc6 bxc6": "Recaptura hacia el centro: el peón de c6 apoyará …d5.",
-    "e4 c5 c3 d5": "Ataca e4 enseguida: con el peón en c3, el blanco no tiene Cc3 para defenderlo.",
-    "e4 c5 c3 d5 exd5 Qxd5": "La dama está a salvo en d5: el peón de c3 quita al blanco el Cc3 que la echaría.",
-    "e4 c5 d4 cxd4 c3 dxc3": "Acepta el Smith-Morra: tienes un peón de más a cambio de algo de desarrollo. Saca las piezas con cuidado.",
-    "e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 d6 Bc4 e6": "…e6 cierra la diagonal del alfil de c4 hacia f7 antes de sacar el caballo de g8.",
+    "e4 c5 c3 Nf6": "Contra la Alapin, ataca e4: si avanza a e5, el caballo saltará a d5.",
+    "e4 c5 d4 cxd4 c3 Nf6": "Contra el Smith-Morra, la misma jugada que contra la Alapin: ataca e4.",
     "e4 c5 f4 d5": "Contra el Grand Prix, golpea el centro con …d5 antes de que el blanco prepare el ataque."
   }
 }

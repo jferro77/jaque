@@ -87,6 +87,11 @@
    "note": "Contra el Smith-Morra, …Cf6 transpone a la Alapin y evita el gambito."
   },
   {
+   "name": "2.Ac4",
+   "san": "e4 c5 Bc4 e6 Nf3 d5 exd5 exd5 Bb5+ Nc6 O-O Bd6 Re1+ Ne7",
+   "note": "Contra 2.Ac4, …e6 cierra la diagonal del alfil y …d5 lo ataca ganando tiempo."
+  },
+  {
    "name": "2.Cc3",
    "san": "e4 c5 Nc3 d6 Nf3 Nf6 d4 cxd4 Nxd4 a6"
   },

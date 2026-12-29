@@ -1,0 +1,94 @@
+Q g3 Ba6 b3 Bb4+ Bd2 Be7 Bg2 c6 Bc3 d5 Ne5 Nfd7 Nxd7 Nxd7 Nd2 O-O
+Q g3 Ba6 b3 Bb4+ Bd2 Be7 Bg2 c6 O-O d5
+Q g3 Ba6 b3 Bb4+ Bd2 Be7 Bg2 c6 Nc3 d5
+Q g3 Ba6 b3 Bb4+ Bd2 Be7 Nc3 d5 cxd5 exd5
+Q g3 Ba6 b3 Bb4+ Nbd2 O-O
+Q g3 Ba6 Bg2 Bxc4
+Q g3 Ba6 Nc3 Bxc4 Ne5 Ba6
+Q g3 Ba6 Nc3 Bxc4 e4 Bxf1
+Q g3 Ba6 Qa4 c5 Bg2 Bb7 dxc5 bxc5 O-O Be7 Nc3 O-O
+Q g3 Ba6 Qa4 Bb7 Bg2 c5
+Q g3 Ba6 Qc2 c5 d5 exd5 cxd5 Bb7
+Q g3 Ba6 Qb3 Nc6
+Q g3 Ba6 Nbd2 Bb7 Bg2 c5 e4 cxd4
+Q g3 Ba6 Nbd2 Bb7 Bg2 c5 O-O cxd4
+Q g3 Ba6 Nbd2 Bb7 Bg2 c5 dxc5 Bxc5
+Q g3 Ba6 e3 d5
+Q g3 Ba6 e4 Nxe4
+Q g3 Ba6 d5 exd5
+Q g3 Ba6 Nfd2 d5
+Q g3 Ba6 Bg5 Bxc4
+Q g3 Ba6 Bf4 Bxc4
+Q Nc3 Bb4 Bg5 Bb7 e3 h6 Bh4 g5 Bg3 Ne4 Qc2 Bxc3+ bxc3 d6
+Q Nc3 Bb4 Bg5 Bb7 e3 h6 Bh4 g5 Bg3 Ne4 Rc1 Bxc3+ bxc3 d6
+Q Nc3 Bb4 Bg5 Bb7 e3 h6 Bxf6 Bxc3+ bxc3 Qxf6
+Q Nc3 Bb4 Bg5 Bb7 Qc2 h6
+Q Nc3 Bb4 Bg5 Bb7 Bxf6 Qxf6
+Q Nc3 Bb4 Bg5 Bb7 a3 Bxc3+ bxc3 h6
+Q Nc3 Bb4 e3 Bb7 Bd3 O-O O-O d5
+Q Nc3 Bb4 e3 Bb7 Bd2 O-O
+Q Nc3 Bb4 e3 Bb7 Qc2 O-O
+Q Nc3 Bb4 e3 Bb7 a3 Bxc3+
+Q Nc3 Bb4 e3 Bb7 Be2 O-O O-O d5
+Q Nc3 Bb4 Qc2 Bb7 a3 Bxc3+ Qxc3 O-O
+Q Nc3 Bb4 Qc2 Bb7 Bg5 h6
+Q Nc3 Bb4 Qc2 Bb7 e3 O-O
+Q Nc3 Bb4 Qb3 c5
+Q Nc3 Bb4 Bd2 Bb7 e3 O-O
+Q Nc3 Bb4 Bd2 Bb7 a3 Bxc3 Bxc3 Ne4
+Q Nc3 Bb4 Bd2 Bb7 g3 O-O
+Q Nc3 Bb4 a3 Bxc3+ bxc3 Bb7
+Q Nc3 Bb4 a3 Bxc3+ bxc3 Bb7 e3 O-O
+Q Nc3 Bb4 a3 Bxc3+ bxc3 Bb7 Bg5 d6
+Q Nc3 Bb4 g3 Bb7 Bg2 O-O
+Q Nc3 Bb4 Bf4 Bb7 e3 O-O
+Q Nc3 Bb4 d5 exd5
+Q Nc3 Bb4 e4 Bxc3+ bxc3 Nxe4
+Q Nc3 Bb4 Qa4 Bxc3+
+Q Bg5 Bb7 e3 Be7 Nc3 h6
+Q Bg5 Bb7 e3 Be7 Bd3 h6
+Q Bg5 Bb7 Nc3 Be7 e3 h6 Bh4 O-O
+Q Bg5 Bb7 Nc3 Be7 Bxf6 Bxf6
+Q Bg5 Bb7 Bxf6 Qxf6
+Q Bg5 Bb7 Nbd2 Be7
+Q e3 Bb7 Bd3 d5 O-O Bd6 Nc3 O-O
+Q e3 Bb7 Bd3 d5 O-O Bd6 b3 O-O
+Q e3 Bb7 Bd3 d5 O-O Bd6 cxd5 exd5
+Q e3 Bb7 Bd3 d5 cxd5 exd5
+Q e3 Bb7 Bd3 d5 Nc3 Bd6
+Q e3 Bb7 Nc3 d5 cxd5 exd5
+Q e3 Bb7 Nc3 d5 Bd3 Bd6
+Q e3 Bb7 Be2 d5 O-O Bd6
+Q e3 Bb7 a3 d5
+Q e3 Bb7 b3 d5
+Q a3 Bb7 Nc3 d5 cxd5 Nxd5 Qc2 Nxc3 bxc3 Be7 e4 O-O Bd3 c5
+Q a3 Bb7 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bxe4
+Q a3 Bb7 Nc3 d5 cxd5 Nxd5 e3 Nxc3 bxc3 Be7
+Q a3 Bb7 Nc3 d5 cxd5 Nxd5 Bd2 Nxc3 Bxc3 Be7
+Q a3 Bb7 Nc3 d5 cxd5 Nxd5 Nxd5 Qxd5
+Q a3 Bb7 Nc3 d5 Bg5 Be7
+Q a3 Bb7 Nc3 d5 e3 Be7
+Q a3 Bb7 Nc3 d5 Bf4 Bd6
+Q a3 Bb7 Nc3 d5 Qa4+ Nbd7
+Q a3 Bb7 e3 d5
+Q a3 Bb7 g3 Be7
+Q a3 Bb7 Bg5 Be7
+Q a3 Bb7 Bf4 d5
+Q Bf4 Bb7 e3 Be7 h3 O-O Nc3 d5
+Q Bf4 Bb7 e3 Be7 Nc3 O-O Bd3 Nh5
+Q Bf4 Bb7 e3 Be7 Bd3 O-O
+Q Bf4 Bb7 Nc3 Be7 e3 O-O
+Q Bf4 Bb7 h3 Be7
+Q b3 Bb7
+Q Nbd2 Bb7
+Q d5 Bb7
+Q h3 Bb7
+Q Bd2 Bb7
+Q Qc2 Bb7
+Q e4 Nxe4
+Q Ne5 Bb7
+D Nf3 e6 g3 b6 Bg2 Bb7 O-O Be7 c4 O-O Nc3 Ne4
+D Nf3 e6 g3 b6 Bg2 Bb7 O-O Be7 Nc3 O-O
+D Nf3 e6 g3 b6 Bg2 Bb7 O-O Be7 Bg5 O-O
+D Nf3 e6 g3 b6 Bg2 Bb7 c4 Be7 O-O O-O d5 exd5
+D Nf3 e6 c4 b6

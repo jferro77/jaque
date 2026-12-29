@@ -1,0 +1,227 @@
+# fam|id|nombre|color|tamaño C completa, c corta, d defensa|inicios ;|opciones: g gambito, t trampa conocida, met, vs=id del otro lado, dep=ids, x=notas
+FR|francesa|Francesa|b|C|e4 e6|vs=contra-francesa
+FR|contra-francesa|Contra la Francesa: Avance|w|C|e4 e6 d4 d5 e5|vs=francesa
+FR|francesa-cc3|Francesa con 3.Cc3|w|C|e4 e6 d4 d5 Nc3|vs=winawer
+FR|winawer|Francesa: Winawer|b|C|e4 e6 d4 d5 Nc3 Bb4|vs=francesa-cc3|dep=francesa
+FR|francesa-tarrasch|Francesa: Tarrasch|w|C|e4 e6 d4 d5 Nd2|vs=francesa
+FR|francesa-rubinstein|Francesa: Rubinstein|b|c|e4 e6 d4 d5 Nc3 dxe4;e4 e6 d4 d5 Nd2 dxe4|vs=francesa-cc3|dep=francesa
+FR|francesa-cambio|Francesa: Cambio|w|c|e4 e6 d4 d5 exd5|vs=francesa
+FR|milner-barry|Gambito Milner-Barry|w|c|e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 Bd3|g|t|vs=francesa|dep=contra-francesa
+FR|ala-francesa|Gambito del Ala contra la Francesa|w|c|e4 e6 Nf3 d5 e5 c5 b4|g|vs=francesa
+FR|alapin-francesa|Gambito Alapin contra la Francesa|w|c|e4 e6 d4 d5 Be3|g|t|vs=francesa
+FR|diemer-duhm|Gambito Diemer-Duhm|w|c|e4 e6 d4 d5 c4|g|vs=francesa
+PM|pirc|Pirc|b|C|e4 d6 d4 Nf6|vs=contra-pirc
+PM|moderna|Moderna|b|C|e4 g6;d4 g6|vs=contra-pirc
+PM|contra-pirc|Contra la Pirc y la Moderna|w|C|e4 d6;e4 g6|vs=pirc,moderna,pirc-checa,hipopotamo,leon
+PM|austriaco|Ataque Austriaco|w|c|e4 d6 d4 Nf6 Nc3 g6 f4;e4 g6 d4 Bg7 Nc3 d6 f4|vs=pirc,moderna|dep=contra-pirc
+PM|pirc-checa|Defensa Checa (Pirc con …c6)|b|c|e4 d6 d4 Nf6 Nc3 c6|vs=contra-pirc|dep=pirc
+PM|hipopotamo|Hipopótamo|b|c|e4 g6 d4 Bg7 Nf3 d6 Nc3 e6;e4 g6 d4 Bg7 Nf3 e6;e4 g6 d4 Bg7 Nc3 d6 Nf3 a6;e4 g6 d4 Bg7 Nf3 d6 Bc4 e6;e4 g6 d4 Bg7 Nf3 d6 Bd3 e6|vs=contra-pirc|dep=moderna
+PM|pterodactilo|Pterodáctilo (…g6, …c5 y …Da5)|b|c|e4 g6 d4 Bg7 Nc3 c5;d4 g6 c4 Bg7 Nc3 c5;e4 g6 d4 Bg7 Nf3 c5;d4 g6 c4 Bg7 e4 c5;e4 g6 d4 Bg7 f4 c5|vs=contra-pirc|dep=moderna
+PM|leon|Defensa del León|b|c|e4 d6 d4 Nf6 Nc3 Nbd7|vs=contra-pirc|dep=philidor
+PH|philidor|Philidor|b|C|e4 e5 Nf3 d6;e4 d6 d4 e5|vs=contra-philidor
+PH|contra-philidor|Contra la Philidor|w|C|e4 e5 Nf3 d6 d4|vs=philidor
+PH|contragambito-philidor|Contragambito Philidor|b|c|e4 e5 Nf3 d6 d4 f5;e4 e5 Nf3 d6 Bc4 f5|g|t|vs=contra-philidor|dep=philidor
+PE|petrov|Petrov|b|C|e4 e5 Nf3 Nf6|vs=contra-petrov
+PE|contra-petrov|Contra la Petrov|w|C|e4 e5 Nf3 Nf6 Nxe5|vs=petrov
+PE|cochrane|Gambito Cochrane|w|c|e4 e5 Nf3 Nf6 Nxe5 d6 Nxf7|g|t|vs=petrov
+AL|alekhine|Alekhine|b|C|e4 Nf6|vs=contra-alekhine
+AL|contra-alekhine|Contra la Alekhine|w|C|e4 Nf6 e5|vs=alekhine
+N1|nimzowitsch|Defensa Nimzowitsch (1…Cc6)|b|C|e4 Nc6|vs=contra-raras-e4
+N1|owen|Defensa Owen (1…b6)|b|C|e4 b6|vs=contra-raras-e4
+N1|san-jorge|Defensa San Jorge (1…a6)|b|c|e4 a6|vs=contra-raras-e4
+N1|borg|Defensa Borg (1…g5)|b|c|e4 g5;d4 g5|t|vs=contra-raras-e4
+N1|duras|Gambito Duras (1…f5)|b|c|e4 f5|g|t|vs=contra-raras-e4
+N1|contra-raras-e4|Contra las defensas raras a 1.e4|w|C|e4 Nc6;e4 b6;e4 a6;e4 g5;e4 f5;e4 h6;e4 a5;e4 f6;e4 Nh6;e4 Na6;e4 h5;e4 b5;d4 e6 e4 d6|met|vs=nimzowitsch,owen,san-jorge,borg,duras
+ES|contra-escandinava|Contra la Escandinava|w|C|e4 d5 exd5|vs=escandinava,escandinava-cf6,islandes,gambito-blackburne
+ES|escandinava-cf6|Escandinava moderna (2…Cf6)|b|C|e4 d5 exd5 Nf6|vs=contra-escandinava|dep=escandinava
+ES|islandes|Gambito Islandés y Portugués|b|c|e4 d5 exd5 Nf6 c4 e6;e4 d5 exd5 Nf6 d4 Bg4|g|t|vs=contra-escandinava|dep=escandinava-cf6
+ES|gambito-blackburne|Gambito Blackburne de la Escandinava (2…c6)|b|c|e4 d5 exd5 c6|g|vs=contra-escandinava
+ES|tennison|Gambito Tennison|w|c|e4 d5 Nf3;Nf3 d5 e4|g|t|vs=escandinava
+CK|contra-caro|Contra la Caro-Kann: Avance|w|C|e4 c6 d4 d5 e5|vs=caro
+CK|caro-clasica|Caro-Kann clásica con blancas (3.Cc3)|w|C|e4 c6 d4 d5 Nc3|vs=caro
+CK|panov|Ataque Panov|w|C|e4 c6 d4 d5 exd5 cxd5 c4;e4 c6 c4|vs=caro
+CK|fantasia|Caro-Kann: Fantasía (3.f3)|w|c|e4 c6 d4 d5 f3|t|vs=caro
+CK|caro-cambio|Caro-Kann: Cambio con Ad3|w|c|e4 c6 d4 d5 exd5 cxd5 Bd3|vs=caro
+CK|caro-dos-caballos|Caro-Kann: Dos Caballos|w|c|e4 c6 Nf3 d5 Nc3|vs=caro
+CK|von-hennig|Gambito Von Hennig|w|c|e4 c6 d4 d5 Nc3 dxe4 Bc4|g|t|vs=caro
+CK|rasa-studier|Gambito Rasa-Studier|w|c|e4 c6 d4 d5 Nc3 dxe4 f3|g|t|vs=caro
+CK|hillbilly|Ataque Hillbilly (2.Ac4)|w|c|e4 c6 Bc4|t|vs=caro
+CK|caro-c5|Caro-Kann con 3…c5 contra el Avance|b|c|e4 c6 d4 d5 e5 c5|vs=contra-caro
+CK|caro-tartakower|Caro-Kann: Tartakower (5…exf6)|b|c|e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nf6 Nxf6 exf6|vs=caro-clasica
+CK|bronstein-larsen|Caro-Kann: Bronstein-Larsen (5…gxf6)|b|c|e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nf6 Nxf6 gxf6|vs=caro-clasica
+SI|sveshnikov|Siciliana Sveshnikov|b|C|e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e5|vs=abierta
+SI|kalashnikov|Siciliana Kalashnikov|b|C|e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 e5|vs=abierta
+SI|lowenthal|Siciliana Löwenthal|b|c|e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 e5 Nb5 a6|vs=abierta|dep=kalashnikov
+SI|scheveningen|Siciliana Scheveningen|b|C|e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 e6|vs=abierta
+SI|siciliana-clasica|Siciliana clásica|b|C|e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 Nc6|vs=abierta
+SI|dragon-acelerado|Dragón acelerado|b|C|e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6;e4 c5 Nf3 g6|vs=abierta
+SI|siciliana-cuatro-caballos|Siciliana de los Cuatro Caballos|b|c|e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nf6 Nc3 Nc6|vs=abierta
+SI|siciliana-clavada|Siciliana: variante de la Clavada|b|c|e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nf6 Nc3 Bb4|t|vs=abierta
+SI|okelly|Siciliana O’Kelly (2…a6)|b|c|e4 c5 Nf3 a6|t|vs=abierta
+SI|siciliana-nimzowitsch|Siciliana Nimzowitsch (2…Cf6)|b|c|e4 c5 Nf3 Nf6|vs=abierta
+AS|cerrada|Siciliana Cerrada|w|C|e4 c5 Nc3|vs=contra-cerrada
+AS|grand-prix|Ataque Grand Prix|w|C|e4 c5 f4;e4 c5 Nc3 Nc6 f4;e4 c5 Nc3 d6 f4;e4 c5 Nc3 e6 f4;e4 c5 Nc3 g6 f4|vs=contra-cerrada
+AS|contra-cerrada|Contra la Cerrada y el Grand Prix|b|C|e4 c5 Nc3|met|vs=cerrada,grand-prix
+AS|rossolimo|Rossolimo y Moscú (3.Ab5)|w|C|e4 c5 Nf3 Nc6 Bb5;e4 c5 Nf3 d6 Bb5|vs=contra-rossolimo
+AS|contra-rossolimo|Contra la Rossolimo y la Moscú|b|c|e4 c5 Nf3 Nc6 Bb5;e4 c5 Nf3 d6 Bb5|met|vs=rossolimo
+AS|bowdler|Ataque Bowdler (2.Ac4)|w|c|e4 c5 Bc4|vs=antisiciliana
+AS|ala-siciliana|Gambito del Ala contra la Siciliana|w|c|e4 c5 b4|g|t|vs=antisiciliana
+AS|chekhover|Siciliana Chekhover (4.Dxd4)|w|c|e4 c5 Nf3 d6 d4 cxd4 Qxd4|vs=najdorf,dragon
+AS|siciliana-b3|Siciliana con 2.b3|w|c|e4 c5 b3|vs=antisiciliana
+E2|vienesa|Vienesa (con 3.Ac4)|w|C|e4 e5 Nc3|vs=contra-vienesa
+E2|vienesa-g3|Vienesa: Mieses (con 3.g3)|w|c|e4 e5 Nc3 Nf6 g3;e4 e5 Nc3 Nc6 g3|vs=contra-vienesa|dep=vienesa
+E2|frankenstein|Frankenstein-Drácula|b|c|e4 e5 Nc3 Nf6 Bc4 Nxe4|t|vs=vienesa|dep=vienesa
+E2|alfil|Apertura del Alfil|w|C|e4 e5 Bc4|vs=contra-alfil
+E2|urusov|Gambito Urusov|w|c|e4 e5 Bc4 Nf6 d4|g|t|vs=contra-alfil
+E2|calabres|Contragambito Calabrés|b|c|e4 e5 Bc4 f5|g|t|vs=alfil|dep=alfil
+E2|centro|Apertura del Centro|w|c|e4 e5 d4 exd4 Qxd4|vs=contra-centro
+E2|contra-centro|Contra la Apertura del Centro|b|c|e4 e5 d4|met|vs=centro
+E2|pastor|Ataque del Pastor (2.Dh5)|w|c|e4 e5 Qh5|t|vs=contra-pastor
+E2|napoleon|Ataque Napoleón (2.Df3)|w|c|e4 e5 Qf3|t|vs=contra-pastor
+E2|contra-pastor|Contra la dama temprana (2.Dh5 y 2.Df3)|b|c|e4 e5 Qh5;e4 e5 Qf3|met|vs=pastor,napoleon
+E2|contra-raras-e5|Contra las segundas jugadas raras de blancas|b|c|e4 e5 d3;e4 e5 c3;e4 e5 c4;e4 e5 f3;e4 e5 Bb5;e4 e5 Ne2;e4 e5 a3;e4 e5 h3;e4 e5 Bd3;e4 e5 Qe2;e4 e5 g3;e4 e5 b3;e4 e5 Ke2;e4 e5 Be2;e4 e5 Qg4;e4 e5 b4;e4 e5 h4|met|vs=
+RE|rey-alfil|Gambito de Rey del Alfil (3.Ac4)|w|c|e4 e5 f4 exf4 Bc4|g|t|vs=contra-rey
+RE|muzio|Gambito Muzio|w|c|e4 e5 f4 exf4 Nf3 g5 Bc4|g|t|vs=contra-rey
+RE|allgaier|Gambito Allgaier|w|c|e4 e5 f4 exf4 Nf3 g5 h4 g4 Ng5|g|t|vs=contra-rey
+RE|falkbeer|Contragambito Falkbeer|b|c|e4 e5 f4 d5|g|t|vs=rey
+RE|hamppe|Vienesa: Gambito Hamppe-Muzio|w|c|e4 e5 Nc3 Nc6 f4|g|t|vs=contra-vienesa
+R3|leton|Gambito Letón|b|c|e4 e5 Nf3 f5|g|t|vs=contra-leton
+R3|contra-leton|Contra el Gambito Letón|w|d|e4 e5 Nf3 f5|vs=leton
+R3|elefante|Gambito Elefante|b|c|e4 e5 Nf3 d5|g|t|vs=contra-elefante
+R3|contra-elefante|Contra el Gambito Elefante|w|d|e4 e5 Nf3 d5|vs=elefante
+R3|contra-raras-cf3|Contra las segundas jugadas raras de negras|w|c|e4 e5 Nf3 f6;e4 e5 Nf3 Qf6;e4 e5 Nf3 Bc5;e4 e5 Nf3 Qe7;e4 e5 Nf3 c6;e4 e5 Nf3 c5;e4 e5 Nf3 h6;e4 e5 Nf3 a6;e4 e5 Nf3 g6;e4 e5 Nf3 b6;e4 e5 Nf3 Bd6|met|vs=
+PO|ponziani|Ponziani|w|c|e4 e5 Nf3 Nc6 c3|t|vs=contra-ponziani
+PO|contra-ponziani|Contra la Ponziani|b|d|e4 e5 Nf3 Nc6 c3|met|vs=ponziani
+PO|goring|Gambito Göring|w|c|e4 e5 Nf3 Nc6 d4 exd4 c3|g|t|vs=contra-goring
+PO|contra-goring|Contra el Gambito Göring|b|d|e4 e5 Nf3 Nc6 d4 exd4 c3|vs=goring
+PO|contra-escocesa|Contra la Escocesa|b|C|e4 e5 Nf3 Nc6 d4|met|vs=escocesa
+4C|cuatro-caballos|Cuatro Caballos: Española|w|C|e4 e5 Nf3 Nc6 Nc3|vs=contra-cuatro-caballos
+4C|cuatro-caballos-escocesa|Cuatro Caballos: Escocesa|w|c|e4 e5 Nf3 Nc6 Nc3 Nf6 d4|vs=contra-cuatro-caballos
+4C|belgrado|Gambito Belgrado|w|c|e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nd5|g|t|vs=contra-cuatro-caballos|dep=cuatro-caballos-escocesa
+4C|glek|Cuatro Caballos: Glek (4.g3)|w|c|e4 e5 Nf3 Nc6 Nc3 Nf6 g3|vs=contra-cuatro-caballos
+4C|halloween|Gambito Halloween|w|c|e4 e5 Nf3 Nc6 Nc3 Nf6 Nxe5|g|t|vs=contra-halloween
+4C|contra-halloween|Contra el Gambito Halloween|b|d|e4 e5 Nf3 Nc6 Nc3 Nf6 Nxe5|vs=halloween
+4C|contra-cuatro-caballos|Contra los Cuatro Caballos|b|C|e4 e5 Nf3 Nc6 Nc3|met|vs=cuatro-caballos,cuatro-caballos-escocesa
+4C|irlandes|Gambito Irlandés|w|c|e4 e5 Nf3 Nc6 Nxe5|g|t|vs=doscaballos
+IT|fegatello|Ataque Fegatello (4.Cg5)|w|C|e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5|t|vs=doscaballos
+IT|traxler|Contraataque Traxler|b|c|e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 Bc5|g|t|vs=fegatello
+IT|fritz|Dos Caballos: Fritz (5…Cd4)|b|c|e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nd4|t|vs=fegatello
+IT|ulvestad|Dos Caballos: Ulvestad (5…b5)|b|c|e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 b5|t|vs=fegatello
+IT|max-lange|Ataque Max Lange|w|c|e4 e5 Nf3 Nc6 Bc4 Nf6 d4 exd4 O-O|g|t|vs=contra-escoces
+IT|shilling|Gambito Blackburne-Shilling|b|c|e4 e5 Nf3 Nc6 Bc4 Nd4|g|t|vs=italiana
+IT|rousseau|Gambito Rousseau|b|c|e4 e5 Nf3 Nc6 Bc4 f5|g|t|vs=italiana
+IT|jerome|Gambito Jerome|w|c|e4 e5 Nf3 Nc6 Bc4 Bc5 Bxf7|g|t|vs=piano
+IT|hungara|Defensa Húngara (3…Ae7)|b|c|e4 e5 Nf3 Nc6 Bc4 Be7|vs=italiana
+IT|paris|Defensa París (3…d6)|b|c|e4 e5 Nf3 Nc6 Bc4 d6|vs=italiana
+EP|espanola-cerrada|Española cerrada con negras|b|C|e4 e5 Nf3 Nc6 Bb5 a6|vs=espanola
+EP|espanola-abierta|Española abierta|b|c|e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4|vs=espanola|dep=espanola-cerrada
+EP|marshall|Gambito Marshall|b|c|e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O|g|t|vs=espanola|dep=espanola-cerrada
+EP|arcangel|Española: Arcángel (5…b5)|b|c|e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O b5|vs=espanola|dep=espanola-cerrada
+EP|moller|Española: Møller (5…Ac5)|b|c|e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Bc5|vs=espanola|dep=espanola-cerrada
+EP|steinitz|Española: Steinitz (…d6)|b|C|e4 e5 Nf3 Nc6 Bb5 d6;e4 e5 Nf3 Nc6 Bb5 a6 Ba4 d6|vs=espanola
+EP|espanola-clasica|Española clásica (3…Ac5)|b|c|e4 e5 Nf3 Nc6 Bb5 Bc5|vs=espanola
+EP|schliemann|Gambito Schliemann (Jaenisch)|b|c|e4 e5 Nf3 Nc6 Bb5 f5|g|t|vs=espanola
+EP|bird-espanola|Española: Bird (3…Cd4)|b|c|e4 e5 Nf3 Nc6 Bb5 Nd4|t|vs=espanola
+EP|cozio|Española: Cozio (3…Cge7)|b|c|e4 e5 Nf3 Nc6 Bb5 Nge7|vs=espanola
+EP|smyslov-espanola|Española: Smyslov (3…g6)|b|c|e4 e5 Nf3 Nc6 Bb5 g6|vs=espanola
+EP|espanola-cambio|Española: Cambio|w|c|e4 e5 Nf3 Nc6 Bb5 a6 Bxc6|vs=espanola-cerrada
+GD|aceptado|Gambito de Dama Aceptado|b|C|d4 d5 c4 dxc4|vs=contra-aceptado
+GD|contra-aceptado|Contra el Gambito de Dama Aceptado|w|C|d4 d5 c4 dxc4|vs=aceptado
+GD|contra-eslava|Contra la Eslava|w|C|d4 d5 c4 c6|vs=eslava|dep=eslava
+GD|semieslava|Semieslava|b|C|d4 d5 c4 e6 Nc3 c6;d4 d5 c4 c6 Nf3 Nf6 Nc3 e6;d4 d5 c4 c6 Nc3 Nf6 Nf3 e6;d4 d5 c4 c6 Nf3 Nf6 e3 e6;d4 d5 c4 c6 Nc3 Nf6 e3 e6|vs=contra-semieslava|dep=eslava
+GD|contra-semieslava|Contra la Semieslava|w|C|d4 d5 c4 e6 Nc3 c6;d4 d5 c4 c6 Nf3 Nf6 Nc3 e6;d4 d5 c4 c6 Nc3 Nf6 Nf3 e6;d4 d5 c4 c6 Nc3 Nf6 e3 e6|vs=semieslava|dep=contra-eslava
+GD|noteboom|Noteboom (Triángulo)|b|c|d4 d5 c4 e6 Nc3 c6 Nf3 dxc4|vs=contra-semieslava|dep=semieslava
+GD|chebanenko|Eslava Chebanenko (…a6)|b|c|d4 d5 c4 c6 Nf3 Nf6 Nc3 a6;d4 d5 c4 c6 Nc3 Nf6 Nf3 a6|vs=contra-eslava|dep=eslava
+GD|gambito-geller|Gambito Geller y Gambito Eslavo|w|c|d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 e4;d4 d5 c4 c6 Nc3 dxc4 e4|g|t|vs=eslava|dep=contra-eslava
+GD|gambito-marshall-gd|Gambito Marshall contra la Semieslava|w|c|d4 d5 c4 e6 Nc3 c6 e4|g|t|vs=semieslava|dep=contra-semieslava
+GD|winawer-eslava|Contragambito Winawer (Eslava)|b|c|d4 d5 c4 c6 Nc3 e5|g|t|vs=contra-eslava|dep=contra-eslava
+G2|tarrasch|Defensa Tarrasch|b|C|d4 d5 c4 e6 Nc3 c5;d4 d5 c4 e6 Nf3 c5|vs=contra-tarrasch
+G2|contra-tarrasch|Contra la Tarrasch y la Semi-Tarrasch|w|c|d4 d5 c4 e6 Nc3 c5|vs=tarrasch
+G2|schara|Gambito Schara|b|c|d4 d5 c4 e6 Nc3 c5 cxd5 cxd4|g|t|vs=contra-tarrasch|dep=tarrasch
+G2|semi-tarrasch|Semi-Tarrasch|b|c|d4 d5 c4 e6 Nc3 Nf6 Nf3 c5|vs=contra-tarrasch
+G2|ragozin|Defensa Ragozin|b|c|d4 d5 c4 e6 Nc3 Nf6 Nf3 Bb4|vs=cambio|dep=nimzo
+G2|viena-dama|Gambito de Dama: Viena|b|c|d4 d5 c4 e6 Nc3 Nf6 Nf3 dxc4|vs=cambio
+G2|harrwitz|Gambito de Dama con Af4 (Harrwitz)|w|c|d4 d5 c4 e6 Nc3 Nf6 Bf4;d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 Bf4;d4 d5 c4 e6 Nf3 Nf6 Bf4|vs=qgd|dep=cambio
+G2|contra-catalana|Contra la Catalana|b|c|d4 Nf6 c4 e6 g3;d4 d5 c4 e6 g3;d4 d5 c4 e6 Nf3 Nf6 g3|met|vs=catalana|dep=catalana
+G2|cambridge-springs|Cambridge Springs|b|c|d4 d5 c4 e6 Nc3 Nf6 Bg5 Nbd7|t|vs=cambio
+G3|albin|Contragambito Albin|b|c|d4 d5 c4 e5|g|t|vs=contra-albin
+G3|contra-albin|Contra el Albin|w|d|d4 d5 c4 e5|vs=albin
+G3|chigorin|Defensa Chigorin|b|c|d4 d5 c4 Nc6|vs=contra-raras-gd
+G3|baltica|Defensa Báltica (2…Af5)|b|c|d4 d5 c4 Bf5|vs=contra-raras-gd
+G3|austriaca|Defensa Austriaca (2…c5)|b|c|d4 d5 c4 c5|vs=contra-raras-gd
+G3|contra-raras-gd|Contra las respuestas raras al Gambito de Dama|w|C|d4 d5 c4 Nf6;d4 d5 c4 Nc6;d4 d5 c4 Bf5;d4 d5 c4 c5;d4 d5 c4 f5;d4 d5 c4 b6;d4 d5 c4 g6;d4 d5 c4 a6;d4 d5 c4 b5;d4 d5 c4 h6|met|vs=chigorin,baltica,austriaca
+SD|contra-londres|Contra el Londres|b|C|d4 d5 Bf4;d4 d5 Nf3 Nf6 Bf4;d4 d5 Nf3 Nc6 Bf4;d4 d5 Nf3 e6 Bf4;d4 d5 Nf3 Bf5 Bf4|met|vs=londres
+SD|jobava|Jobava-Londres|w|C|d4 d5 Nc3 Nf6 Bf4;d4 d5 Nc3 e6 Bf4;d4 d5 Nc3 Bf5 Bf4;d4 d5 Nc3 Nc6 Bf4;d4 d5 Nc3 c6 Bf4;d4 Nf6 Nc3 g6 Bf4|t|vs=contra-jobava
+SD|contra-jobava|Contra el Jobava y la Veresov|b|c|d4 d5 Nc3|met|vs=jobava,veresov
+SD|veresov|Veresov|w|c|d4 d5 Nc3 Nf6 Bg5|vs=contra-jobava
+SD|colle|Colle|w|C|d4 d5 Nf3 Nf6 e3;d4 Nf6 Nf3 e6 e3;d4 d5 Nf3 e6 e3;d4 d5 e3|vs=contra-colle
+SD|contra-colle|Contra el Colle, el Stonewall y otros sistemas con 1…d5|b|C|d4 d5 e3;d4 d5 Qd3;d4 d5 c3;d4 d5 a3;d4 d5 h3;d4 d5 g4;d4 d5 g3;d4 d5 b3;d4 d5 f4;d4 d5 f3;d4 d5 Nf3 Nf6 g3;d4 d5 Nf3 Nf6 e3|met|vs=colle,colle-zukertort,stonewall
+SD|colle-zukertort|Colle-Zukertort (con b3)|w|c|d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 b3|vs=contra-colle|dep=colle
+SD|stonewall|Ataque Stonewall|w|c|d4 d5 e3 Nf6 Bd3;d4 d5 f4|t|vs=contra-colle
+SD|torre|Ataque Torre|w|C|d4 d5 Nf3 Nf6 Bg5;d4 Nf6 Nf3 e6 Bg5;d4 Nf6 Nf3 g6 Bg5|vs=contra-trompowsky
+SD|trompowsky|Trompowsky|w|C|d4 Nf6 Bg5;d4 d5 Bg5|vs=contra-trompowsky
+SD|contra-trompowsky|Contra la Trompowsky y el Torre|b|c|d4 Nf6 Bg5;d4 d5 Bg5;d4 Nf6 Nf3 e6 Bg5;d4 Nf6 Nf3 g6 Bg5;d4 d5 Nf3 Nf6 Bg5|met|vs=trompowsky,torre
+SD|blackmar-diemer|Gambito Blackmar-Diemer|w|c|d4 d5 e4;d4 Nf6 Nc3 d5 e4;d4 Nf6 f3 d5 e4|g|t|vs=contra-blackmar
+SD|contra-blackmar|Contra el Blackmar-Diemer|b|d|d4 d5 e4;d4 Nf6 Nc3 d5 e4|vs=blackmar-diemer
+SD|omega|Gambito Omega|w|c|d4 Nf6 e4|g|t|vs=contra-sistemas-cf6
+SD|barry|Ataque Barry|w|c|d4 Nf6 Nf3 g6 Nc3|t|vs=contra-sistemas-cf6
+SD|contra-sistemas-cf6|Contra el Londres y los sistemas sin c4, con 1…Cf6|b|C|d4 Nf6 e4;d4 Nf6 d5;d4 Nf6 f4;d4 Nf6 g3;d4 Nf6 b3;d4 Nf6 f3;d4 Nf6 g4;d4 Nf6 c3;d4 Nf6 e3;d4 Nf6 Nd2;d4 Nf6 Nc3;d4 Nf6 Bf4;d4 Nf6 Nf3 g6 Bf4;d4 Nf6 Nf3 g6 e3;d4 Nf6 Nf3 g6 Nc3;d4 Nf6 Nf3 g6 g3|met|vs=londres,barry,colle|dep=indiarey,grunfeld
+HO|holandesa|Holandesa: Leningrado|b|C|d4 f5|vs=contra-holandesa
+HO|holandesa-stonewall|Holandesa: Stonewall|b|C|d4 f5 c4 e6;d4 f5 c4 Nf6 g3 e6;d4 f5 c4 Nf6 Nc3 e6;d4 f5 g3 Nf6 Bg2 e6;d4 f5 Nf3 Nf6 g3 e6;d4 e6 c4 f5|vs=contra-holandesa
+HO|holandesa-clasica|Holandesa clásica (con …d6)|b|c|d4 f5 c4 Nf6 g3 e6 Bg2 Be7 Nf3 O-O O-O d6;d4 f5 c4 e6 Nc3 Nf6 Nf3 Be7;d4 f5 c4 e6 Nf3 Nf6 Nc3 Be7|vs=contra-holandesa|dep=holandesa-stonewall
+HO|contra-holandesa|Contra la Holandesa|w|C|d4 f5|vs=holandesa,holandesa-stonewall
+HO|staunton|Gambito Staunton|w|c|d4 f5 e4|g|t|vs=holandesa
+HO|hopton|Ataque Hopton (2.Ag5)|w|c|d4 f5 Bg5|t|vs=holandesa
+EG|englund|Gambito Englund|b|c|d4 e5|g|t|vs=contra-englund
+EG|hartlaub|Gambito Hartlaub-Charlick (Englund con …d6)|b|c|d4 e5 dxe5 d6|g|t|vs=contra-englund
+EG|soller|Gambito Soller (Englund con …f6)|b|c|d4 e5 dxe5 f6|g|t|vs=contra-englund
+EG|contra-englund|Contra el Gambito Englund|w|c|d4 e5 dxe5|vs=englund,hartlaub,soller
+BU|budapest|Gambito Budapest|b|c|d4 Nf6 c4 e5|g|t|vs=contra-budapest
+BU|fajarowicz|Gambito Fajarowicz|b|c|d4 Nf6 c4 e5 dxe5 Ne4|g|t|vs=contra-budapest
+BU|contra-budapest|Contra el Budapest|w|d|d4 Nf6 c4 e5|vs=budapest,fajarowicz
+BE|benoni|Benoni moderna|b|C|d4 Nf6 c4 c5 d5 e6;d4 Nf6 c4 e6 Nf3 c5 d5;d4 Nf6 c4 e6 Nc3 c5 d5|vs=contra-benoni
+BE|contra-benoni|Contra las Benoni|w|C|d4 c5 d5;d4 Nf6 c4 c5 d5|vs=benoni,benoni-antigua,benoni-checa
+BE|benoni-antigua|Benoni antigua (1…c5)|b|c|d4 c5|vs=contra-benoni
+BE|benoni-checa|Benoni checa|b|c|d4 Nf6 c4 c5 d5 e5;d4 c5 d5 e5|vs=contra-benoni
+BE|benoni-serpiente|Benoni de la Serpiente|b|c|d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 Bd6|vs=contra-benoni|dep=benoni
+BE|benko|Gambito Benko|b|C|d4 Nf6 c4 c5 d5 b5;d4 Nf6 Nf3 c5 d5 b5|g|vs=contra-benko
+BE|contra-benko|Contra el Gambito Benko|w|c|d4 Nf6 c4 c5 d5 b5|vs=benko
+BE|blumenfeld|Gambito Blumenfeld|b|c|d4 Nf6 c4 e6 Nf3 c5 d5 b5|g|t|vs=contra-benoni
+IN|contra-nimzo|Contra la Nimzoindia|w|C|d4 Nf6 c4 e6 Nc3 Bb4|vs=nimzo|dep=nimzo
+IN|contra-india-dama|Contra la India de Dama y la Bogoindia|w|C|d4 Nf6 c4 e6 Nf3 b6;d4 Nf6 c4 e6 Nf3 Bb4|vs=indiadama,bogoindia|dep=indiadama
+IN|bogoindia|Bogoindia|b|c|d4 Nf6 c4 e6 Nf3 Bb4;d4 Nf6 c4 e6 g3 Bb4|vs=contra-india-dama|dep=indiadama
+IG|contra-indiarey|Contra la India de Rey|w|C|d4 Nf6 c4 g6 Nc3 Bg7 e4|vs=indiarey|dep=indiarey
+IG|samisch|India de Rey: Sämisch|w|c|d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3|vs=indiarey|dep=contra-indiarey
+IG|cuatro-peones|India de Rey: Cuatro Peones|w|c|d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f4|t|vs=indiarey|dep=contra-indiarey
+IG|contra-grunfeld|Contra la Grünfeld|w|C|d4 Nf6 c4 g6 Nc3 d5|vs=grunfeld|dep=grunfeld
+IG|india-antigua|India Antigua|b|c|d4 Nf6 c4 d6;d4 d6 c4 e5|vs=contra-raras-d4
+D1|defensa-inglesa|Defensa Inglesa (…b6)|b|c|d4 b6;d4 e6 c4 b6;c4 b6|vs=contra-raras-d4
+D1|tango|Tango y Mikenas (…Cc6 contra 1.d4)|b|c|d4 Nc6;d4 Nf6 c4 Nc6|vs=contra-raras-d4
+D1|wade|Defensa Wade (…d6 y …Ag4)|b|c|d4 d6 Nf3 Bg4;Nf3 d6 e4 Bg4;d4 d6|vs=contra-raras-d4
+D1|defensa-polaca|Defensa Polaca (1…b5)|b|c|d4 b5;d4 Nf6 Nf3 b5|g|vs=contra-raras-d4
+D1|canguro|Defensa Canguro|b|c|d4 e6 c4 Bb4|vs=contra-raras-d4
+D1|contra-raras-d4|Contra las defensas raras a 1.d4|w|C|d4 b6;d4 Nc6;d4 d6;d4 g6;d4 b5;d4 g5;d4 a6;d4 h6;d4 c6;d4 f6;d4 a5;d4 Nh6;d4 Na6;d4 h5;d4 Nf6 c4 d6;d4 Nf6 c4 Nc6;d4 e6 c4 Bb4;d4 e6 c4 b6|met|vs=defensa-inglesa,tango,wade,defensa-polaca,canguro,india-antigua
+FL|inglesa|Inglesa|w|C|c4|vs=contra-inglesa
+FL|contra-inglesa|Contra la Inglesa|b|C|c4|vs=inglesa,mikenas-inglesa
+FL|inglesa-simetrica|Inglesa simétrica|w|c|c4 c5|vs=contra-inglesa|dep=inglesa
+FL|mikenas-inglesa|Inglesa: Ataque Mikenas|w|c|c4 Nf6 Nc3 e6 e4|t|vs=contra-inglesa|dep=inglesa
+RT|reti|Réti|w|C|Nf3 d5 c4|vs=contra-reti
+RT|ataque-indio-rey|Ataque Indio de Rey|w|C|Nf3 d5 g3;e4 e6 d3;Nf3 Nf6 g3;e4 e6 Nf3 d5 d3;e4 c5 Nf3 e6 d3;e4 c5 Nf3 d6 g3|vs=contra-reti
+RT|contra-reti|Contra 1.Cf3 (Réti e Indio de Rey)|b|C|Nf3|met|vs=reti,ataque-indio-rey,lisitsyn
+RT|lisitsyn|Gambito Lisitsyn|w|c|Nf3 f5 e4|g|t|vs=contra-reti
+RT|fianchetto-rey|Apertura Benko o Húngara (1.g3)|w|c|g3|vs=contra-raras-1
+LA|larsen|Nimzo-Larsen (1.b3)|w|C|b3|vs=contra-larsen
+LA|contra-larsen|Contra 1.b3|b|c|b3|met|vs=larsen
+LA|polaca|Apertura Polaca u Orangután (1.b4)|w|c|b4|t|vs=contra-polaca
+LA|contra-polaca|Contra 1.b4|b|d|b4|met|vs=polaca
+BI|bird|Bird (1.f4)|w|C|f4|vs=contra-bird
+BI|contra-bird|Contra la Bird|b|c|f4|met|vs=bird
+BI|from|Gambito From|b|c|f4 e5|g|t|vs=contra-from
+BI|contra-from|Contra el Gambito From|w|d|f4 e5|vs=from|dep=bird
+A0|van-geet|Van Geet (1.Cc3)|w|c|Nc3|t|vs=contra-raras-1
+A0|grob|Grob (1.g4)|w|c|g4|g|t|vs=contra-raras-1
+A0|contra-raras-1|Contra las primeras jugadas raras|b|C|e3;d3;c3;a3;h3;h4;a4;Na3;Nh3;f3;g3;Nc3;g4|met|vs=van-geet,grob,fianchetto-rey
+CK|ulises|Gambito Ulises|w|c|e4 c6 d4 d5 Nf3 dxe4 Ng5;e4 c6 Nf3 d5 d4 dxe4 Ng5|g|t|vs=caro
+E2|halasz|Gambito Halász-McDonnell|w|c|e4 e5 d4 exd4 f4|g|t|vs=contra-centro
+ES|leonhardt|Gambito Leonhardt|w|c|e4 d5 exd5 Qxd5 Nc3 Qa5 b4|g|t|vs=escandinava
+BI|williams|Gambito Williams|w|c|f4 d5 e4|g|t|vs=contra-bird

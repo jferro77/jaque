@@ -49,7 +49,7 @@ describe('una apertura con varios órdenes de jugadas', () => {
     for (const s of ['d4 d5 c4 e6 Nc3 Nf6', 'd4 Nf6 c4 g6 Nc3', 'd4 d5 Nf3 Nf6 c4 e6', 'd4 Nf6 Nf3 g6 g3 Bg7']) expect(followBook(book, game(s)), s).toBeNull()
   })
   it('el despiste se ve llegues por donde llegues', () => {
-    expect(followBook(book, game('d4 d5 Bf4 Nf6 Nf3 e6 e3 Bd6 Bxd6 Qxd6'))?.slip).toMatchObject({ expected: 'Bg3', played: 'Bxd6' })
+    expect(followBook(book, game('d4 d5 Bf4 Nf6 Nf3 e6 e3 Bd6 Bxd6 Qxd6'))?.slip).toMatchObject({ played: 'Bxd6', move: { san: 'Bg3' } })
   })
 })
 

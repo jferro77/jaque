@@ -29,7 +29,7 @@ export const GUIDES: GuideEntry[] = [
   {
     id: 'londres', name: 'Sistema Londres', nameEn: 'London System', eco: 'D02', color: 'white', start: 'd4 d5 Nf3 Nf6 Bf4',
     starts: ['d4 d5 Nf3 Nc6 Bf4', 'd4 d5 Nf3 e6 Bf4', 'd4 d5 Nf3 Bf5 Bf4', 'd4 d5 Nf3 c6 Bf4', 'd4 Nf6 Nf3 g6 Bf4', 'd4 Nf6 Nf3 e6 Bf4', 'd4 Nf6 Nf3 d6 Bf4'],
-    alias: ['london', 'gambito de dama', 'peon de dama', 'queen pawn', 'af4', 'bf4', 'd00', 'a45', 'a46', 'a48'],
+    alias: ['london', 'peon de dama', 'queen pawn', 'af4', 'bf4', 'd00', 'a45', 'a46', 'a48'],
   },
   // No se eligen: te las juegan cuando contestas 1.e4 con 1…e5.
   { id: 'contra-alfil', met: true, see: ['contra-vienesa', 'doscaballos'], name: 'Contra la apertura del Alfil', nameEn: 'Against the Bishop’s Opening', eco: 'C24', color: 'black', start: 'e4 e5 Bc4', alias: ['ac4', 'bc4', 'bishops opening', 'bishop\'s opening', 'c23'] },

@@ -1,20 +1,32 @@
 // Lo que te pueden jugar con 1.e4 e5 antes de llegar a la Italiana: la primera respuesta, igual en las dos guías de negras (Dos Caballos y Giuoco Piano).
-export function beforeItalian({ S }, g) {
+export function beforeItalian(api, g) {
+  const { S } = api
   S('a-bb5', 1, g, 'La Española: {Bb5}', 'The Ruy Lopez: {Bb5}', 'e4 e5 Nf3 Nc6', [
     ['Bb5', 'La Española: ataca al caballo que defiende {e5}.', 'The Ruy Lopez: it hits the knight that defends {e5}.', 'b5c6'],
     ['a6', 'Le preguntas: ¿cambias o te vas?', 'You ask: trade or leave?', 'a6b5'],
     ['Ba4', 'Se queda mirando al caballo.', 'It keeps an eye on the knight.', 'a4c6'],
     ['Nf6', 'Sacas pieza y atacas {e4}. {b5} lo echará cuando quieras.', 'You develop and hit {e4}. {b5} will kick it whenever you like.', 'f6e4'],
-  ])
+  ], { also: { 'e4 e5 Nf3 Nc6 Bb5': ['Nf6'] } })
   S('a-bb5-bxc6', 2, g, 'La Española y cambia en {c6}', 'The Ruy Lopez, trading on {c6}', 'e4 e5 Nf3 Nc6 Bb5 a6', [
     ['Bxc6', 'Te da el alfil por el caballo.', 'They give the bishop for the knight.'],
     ['dxc6', 'Con el peón d: abres paso a tu alfil y a tu dama. {e5} no se pierde: {Qd4} lo recupera.', 'With the d-pawn: you open the way for bishop and queen. {e5} is not lost: {Qd4} wins it back.', 'd8d4'],
   ])
+  beforeSpanish(api, g)
+}
+
+// Lo mismo sin la Española: lo usa también la Berlinesa. `scotch` sigue la Escocesa un poco más.
+export function beforeSpanish({ S }, g, scotch = false) {
   S('a-d4', 1, g, 'La Escocesa: {d4}', 'The Scotch: {d4}', 'e4 e5 Nf3 Nc6', [
     ['d4', 'La Escocesa: abre el centro.', 'The Scotch: they open the centre.', 'd4e5'],
     ['exd4', 'Tomas.', 'You take.'],
     ['Nxd4', 'Retoma.', 'They take back.', 'd4c6'],
     ['Nf6', 'Sacas pieza y atacas {e4}.', 'You develop and hit {e4}.', 'f6e4'],
+    ...(scotch
+      ? [
+          ['Nc3', 'Defiende {e4}.', 'It defends {e4}.', 'c3e4'],
+          ['Bb4', 'Clavas al defensor.', 'You pin the defender.', 'b4c3'],
+        ]
+      : []),
   ])
   S('a-d4-bc4', 2, g, '{d4} y deja el peón: {Bc4}', '{d4} and leaves the pawn: {Bc4}', 'e4 e5 Nf3 Nc6 d4 exd4', [
     ['Bc4', 'El gambito escocés: no recupera el peón todavía.', 'The Scotch Gambit: they do not take the pawn back yet.', 'c4f7'],

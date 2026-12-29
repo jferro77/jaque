@@ -643,7 +643,12 @@
       "group": "antes",
       "name": "La Española: {Bb5}",
       "san": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6",
-      "from": 4
+      "from": 4,
+      "also": {
+        "e4 e5 Nf3 Nc6 Bb5": [
+          "Nf6"
+        ]
+      }
     },
     {
       "id": "a-bb5-bxc6",

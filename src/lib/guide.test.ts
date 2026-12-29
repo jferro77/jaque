@@ -242,6 +242,11 @@ describe('buscador de guías', () => {
     for (const q of ['pianissimo', 'c54']) expect(findGuides(q).map((g) => g.id)).toEqual(['italiana', 'piano'])
     expect(findGuides('dos caballos').map((g) => g.id)).toEqual(['doscaballos', 'italiana', 'contra-escoces'])
     expect(findGuides('two knights').map((g) => g.id)).toEqual(['italiana', 'doscaballos', 'contra-escoces'])
+    for (const q of ['española', 'espanola', 'ruy lopez', 'spanish', 'berlin']) expect(findGuides(q).map((g) => g.id).sort()).toEqual(['berlinesa', 'espanola'])
+    expect(findGuides('española')[0].id).toBe('espanola')
+    expect(findGuides('berlinesa')[0].id).toBe('berlinesa')
+    for (const q of ['marshall', 'breyer', 'c84']) expect(findGuides(q).map((g) => g.id)).toEqual(['espanola'])
+    for (const q of ['muro de berlín', 'berlin wall', 'c67']) expect(findGuides(q).map((g) => g.id)).toEqual(['berlinesa'])
     for (const q of ['alapin', 'anti-siciliana', 'b22']) expect(findGuides(q).map((g) => g.id)).toEqual(['alapin'])
     // El Rehusado no es un gambito, pero se llama así.
     expect(findGuides('gambito').map((g) => g.id)).toEqual(GUIDES.filter((g) => g.gambit || g.against || g.id === 'qgd').map((g) => g.id))

@@ -1,6 +1,6 @@
 // Escocesa (1.e4 e5 2.Cf3 Cc6 3.d4), con blancas. node scripts/guides/escocesa.mjs
 import { maker } from './maker.mjs'
-import { withoutNc6 } from './sin-cc6.mjs'
+import { againstStafford, withoutNc6 } from './sin-cc6.mjs'
 const { S, P, V, J, save } = maker([
   // Las que se apoyan en otra van antes que ella.
   ['ND', 'N d6 Nc3'],
@@ -553,12 +553,7 @@ S('no-d6-nf6-dxe5', 2, 'antes', 'Segunda jugada {d6}, {Nf6} y retoma: error', 'S
   'Kxd8',
   ['Nxe5', 'Peón, y atacas {f7}.', 'A pawn, and you hit {f7}.', 'e5f7'],
 ], bad)
-S('no-stafford', 2, 'antes', 'La Petrov y el Gambito Stafford', 'The Petrov and the Stafford Gambit', 'e4 e5 Nf3 Nf6 Nxe5', [
-  ['Nc6', 'El Gambito Stafford: ofrece un peón a cambio de trampas.', 'The Stafford Gambit: a pawn in exchange for traps.', 'c6e5'],
-  ['Nxc6', 'Acepta: cambias caballos y te quedas el peón.', 'Accept: you trade knights and keep the pawn.', 'c6d8'],
-  ['dxc6', 'Abre paso a sus piezas.', 'It opens the way for their pieces.', 'c6d5'],
-  ['d3', 'Defiendes {e4} y no abres nada. La guía contra el Stafford te enseña el resto.', 'You defend {e4} and open nothing. The guide against the Stafford shows you the rest.', 'd3e4'],
-])
+againstStafford({ S }, 'antes')
 S('no-bc5', 1, 'antes', 'No defiende {e5} y saca {Bc5}: error', 'Leaves {e5} and plays {Bc5}: a mistake', 'e4 e5 Nf3', [
   ['Bc5', 'Desarrolla sin defender {e5}.', 'They develop without defending {e5}.', 'c5f2'],
   ['Nxe5', 'Peón gratis.', 'A free pawn.', 'e5f7'],

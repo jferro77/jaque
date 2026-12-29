@@ -6,16 +6,35 @@ import { normSan } from './explorer.ts'
 export type GuideGame = { result: string; sans: string[] }
 export type Replies = { n: number; /** Partidas en las que hubo otra jugada. */ moved: number; white: number; draws: number; moves: { san: string; n: number; white: number }[] }
 
-export function readGuideGames(id: string): GuideGame[] | null {
+/** Con `part`, solo ese trozo de las partidas en orden alfabético: las parecidas caen juntas y se cuentan mucho antes. */
+export function readGuideGames(id: string, part = 0, parts = 1): GuideGame[] | null {
   const file = `.cache/guides/${id}.txt`
   if (!existsSync(file)) return null
-  return parseGuideGames(readFileSync(file, 'utf8'))
+  const text = readFileSync(file, 'utf8')
+  if (parts === 1) return parseGuideGames(text)
+  const lines = text.split('\n').filter(Boolean).map((l) => l.slice(2) + '|' + l[0]).sort()
+  const at = (i: number) => Math.floor((lines.length * i) / parts)
+  return parseGuideGames(lines.slice(at(part), at(part + 1)).map((l) => `${l.at(-1)} ${l.slice(0, -2)}`).join('\n'))
 }
 
 export const parseGuideGames = (text: string): GuideGame[] =>
   text.split('\n').filter(Boolean).map((l) => ({ result: l[0], sans: l.slice(2).split(' ').filter(Boolean) }))
 
 const key = (c: Chess) => c.fen().split(' ').slice(0, 4).join(' ')
+
+/** Lo que no tiene vuelta atrás: los peones que siguen en casa (un bit cada uno) y cuántas piezas quedan. */
+function past(k: string) {
+  const rows = k.slice(0, k.indexOf(' ')).split('/')
+  let home = 0
+  for (const [row, pawn, from] of [[rows[6], 'P', 0], [rows[1], 'p', 8]] as const) {
+    let file = 0
+    for (const ch of row) {
+      if (ch === pawn) home |= 1 << (from + file)
+      file += Number(ch) || 1
+    }
+  }
+  return { home, left: rows.join('').replace(/\d/g, '').length }
+}
 
 /** Qué se jugó en cada posición pedida (jugadas desde el inicio), aunque se llegara por otro orden. */
 export function guideReplies(games: GuideGame[] | null, lines: string[][]): Map<string, Replies> {
@@ -31,27 +50,46 @@ export function guideReplies(games: GuideGame[] | null, lines: string[][]): Map<
     out.set(sans.join(' '), wanted.get(k)!)
     deepest = Math.max(deepest, sans.length)
   }
-  // Los prefijos se repiten mucho: cada uno se juega una sola vez.
-  const keyOf = new Map<string, string>([['', key(new Chess())]])
-  for (const g of games) {
-    const c = new Chess()
-    let path = ''
+  // Los prefijos se repiten mucho: con las partidas en orden alfabético, de una a la siguiente solo se deshace lo que cambia
+  // (guardar cada prefijo visto se comía 10 GB en las aperturas con medio millón de partidas).
+  const c = new Chess()
+  const keys = [key(c)]
+  // Si desde aquí ya no se puede llegar a ninguna posición pedida, el resto de la partida sobra.
+  const goals = [...wanted.keys()].map(past)
+  const alive = new Map<string, boolean>()
+  const canReach = (k: string) => {
+    const { home, left } = past(k)
+    const id = `${home} ${left}`
+    let yes = alive.get(id)
+    if (yes === undefined) alive.set(id, (yes = goals.some((g) => (g.home & home) === g.home && g.left <= left)))
+    return yes
+  }
+  const done: string[] = [] // jugadas hechas en `c`
+  const order = games.map((g) => ({ g, path: g.sans.join(' ') })).sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0))
+  for (const { g } of order) {
     const max = Math.min(g.sans.length, deepest)
-    let at = 0 // jugadas ya hechas en `c`
+    let same = 0
+    while (same < done.length && same < max && done[same] === g.sans[same]) same++
+    while (done.length > same) {
+      c.undo()
+      done.pop()
+    }
     for (let i = 0; i <= max; i++) {
-      if (i > 0) path += (i > 1 ? ' ' : '') + g.sans[i - 1]
-      let k = keyOf.get(path)
-      if (k === undefined) {
+      if (i > done.length) {
         try {
-          while (at < i) c.move(g.sans[at++])
+          c.move(g.sans[i - 1])
         } catch {
           break
         }
-        k = key(c)
-        keyOf.set(path, k)
+        done.push(g.sans[i - 1])
+        keys[i] = key(c)
       }
+      const k = keys[i]
       const r = wanted.get(k)
-      if (!r) continue
+      if (!r) {
+        if (!canReach(k)) break
+        continue
+      }
       r.n++
       if (g.result === 'w') r.white++
       if (g.result === 'd') r.draws++

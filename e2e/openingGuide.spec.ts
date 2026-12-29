@@ -268,12 +268,14 @@ test('con 1.d4: el Rehusado se encuentra buscando «gambito de dama»', async ({
   log.check()
 })
 
-test('Caro-Kann, Escandinava y Escocesa: buscar su nombre las pone primero, y enlazan las suyas', async ({ page }) => {
+test('Caro-Kann, Escandinava, Escocesa, Española y Berlinesa: buscar su nombre las pone primero, y enlazan las suyas', async ({ page }) => {
   const log = watchErrors(page)
   for (const [query, id, name, also] of [
     ['caro kann', 'caro', 'Caro-Kann', 'contra-alien'],
     ['escandinava', 'escandinava', 'Escandinava', 'caro'],
     ['escocesa', 'escocesa', 'Escocesa', 'escoces'],
+    ['española', 'espanola', 'Española', 'italiana'],
+    ['berlinesa', 'berlinesa', 'Española: Berlinesa', 'doscaballos'],
   ] as const) {
     await page.goto('/?v=openings')
     await settled(page)
@@ -293,6 +295,7 @@ for (const [id, rep, black] of [
   ['italiana', 'n1-w-italiana', false], ['doscaballos', 'n3-e4-doscaballos', true], ['piano', 'n1-e4-piano', true],
   ['londres', 'n2-w-londres', false], ['qgd', 'n1-d4-qgd', true],
   ['caro', 'n3-e4-caro', true], ['escandinava', 'n2-e4-escandinava', true], ['escocesa', 'n1-w-escocesa', false],
+  ['espanola', 'n4-w-espanola', false], ['berlinesa', 'n5-e4-berlinesa', true],
 ] as const)
   test(`${id}: se aprende su línea principal, con su color, y está unida a su repertorio`, async ({ page }) => {
     const log = watchErrors(page)

@@ -24,8 +24,10 @@ export const GUIDES: GuideEntry[] = [
   { id: 'alapin', name: 'Siciliana Alapin', nameEn: 'Sicilian Alapin', eco: 'B22', color: 'white', start: 'e4 c5 c3', alias: ['anti-siciliana', 'antisiciliana', 'anti-sicilian', 'c3'] },
   { id: 'italiana', see: ['evans', 'escoces'], name: 'Italiana', nameEn: 'Italian Game', eco: 'C50', color: 'white', start: 'e4 e5 Nf3 Nc6 Bc4', alias: ['giuoco piano', 'giuoco pianissimo', 'pianissimo', 'italian', 'dos caballos', 'two knights', 'c53', 'c54', 'c55'] },
   { id: 'escocesa', see: ['escoces'], name: 'Escocesa', nameEn: 'Scotch Game', eco: 'C45', color: 'white', start: 'e4 e5 Nf3 Nc6 d4', alias: ['scotch', 'escoces', 'apertura escocesa', 'c44'] },
-  { id: 'doscaballos', see: ['contra-alfil', 'contra-vienesa', 'contra-escoces'], name: 'Dos Caballos', nameEn: 'Two Knights Defense', eco: 'C55', color: 'black', start: 'e4 e5 Nf3 Nc6 Bc4 Nf6', alias: ['italiana', 'italian', 'contra la italiana', 'against the italian', 'fried liver', 'higado frito', 'prusiana', 'c56', 'c57', 'c58', 'c59'] },
-  { id: 'piano', see: ['contra-evans', 'contra-alfil', 'contra-vienesa'], name: 'Giuoco Piano', nameEn: 'Giuoco Piano', eco: 'C53', color: 'black', start: 'e4 e5 Nf3 Nc6 Bc4 Bc5', alias: ['italiana', 'italian', 'contra la italiana', 'against the italian', 'pianissimo', 'c50', 'c54'] },
+  { id: 'espanola', see: ['italiana', 'escocesa', 'contra-stafford'], name: 'Española', nameEn: 'Ruy Lopez', eco: 'C60', color: 'white', start: 'e4 e5 Nf3 Nc6 Bb5', alias: ['ruy lopez', 'ruy', 'spanish', 'apertura espanola', 'ab5', 'bb5', 'berlinesa', 'berlin', 'marshall', 'breyer', 'zaitsev', 'steinitz', 'schliemann', 'c61', 'c62', 'c63', 'c64', 'c65', 'c68', 'c70', 'c77', 'c78', 'c80', 'c84', 'c88', 'c89', 'c92', 'c95'] },
+  { id: 'doscaballos', see: ['contra-alfil', 'contra-vienesa', 'contra-escoces', 'berlinesa'], name: 'Dos Caballos', nameEn: 'Two Knights Defense', eco: 'C55', color: 'black', start: 'e4 e5 Nf3 Nc6 Bc4 Nf6', alias: ['italiana', 'italian', 'contra la italiana', 'against the italian', 'fried liver', 'higado frito', 'prusiana', 'c56', 'c57', 'c58', 'c59'] },
+  { id: 'piano', see: ['contra-evans', 'contra-alfil', 'contra-vienesa', 'berlinesa'], name: 'Giuoco Piano', nameEn: 'Giuoco Piano', eco: 'C53', color: 'black', start: 'e4 e5 Nf3 Nc6 Bc4 Bc5', alias: ['italiana', 'italian', 'contra la italiana', 'against the italian', 'pianissimo', 'c50', 'c54'] },
+  { id: 'berlinesa', see: ['doscaballos', 'contra-vienesa', 'contra-alfil', 'contra-escoces'], name: 'Española: Berlinesa', nameEn: 'Ruy Lopez: Berlin', eco: 'C65', color: 'black', start: 'e4 e5 Nf3 Nc6 Bb5 Nf6', alias: ['berlin', 'muro de berlin', 'berlin wall', 'espanola', 'ruy lopez', 'spanish', 'contra la espanola', 'against the ruy lopez', 'c66', 'c67'] },
   { id: 'caro', see: ['contra-alien'], name: 'Caro-Kann', nameEn: 'Caro-Kann Defense', eco: 'B10', color: 'black', start: 'e4 c6', alias: ['caro kann', 'contra e4', 'against e4', 'avance', 'advance', 'panov', 'fantasia', 'b11', 'b12', 'b13', 'b14', 'b18', 'b19'] },
   { id: 'escandinava', see: ['caro'], name: 'Escandinava', nameEn: 'Scandinavian Defense', eco: 'B01', color: 'black', start: 'e4 d5', alias: ['scandinavian', 'escandinavo', 'center counter', 'central', 'contra e4', 'against e4', 'tennison', 'blackmar'] },
   // Con 1.d4 se llega por varios caminos: `starts` son los otros.
@@ -67,7 +69,7 @@ export function findGuides(query: string, list: GuideEntry[] = GUIDES): GuideEnt
   const words = norm(query).split(/\s+/).filter(Boolean)
   if (!words.length) return []
   const plain = (s: string) => norm(s).replace(/[-\s]+/g, ' ')
-  const exact = (g: GuideEntry) => Number([g.name, g.nameEn].some((n) => plain(n) === plain(query)))
+  const exact = (g: GuideEntry) => Number([g.name, g.nameEn].some((n) => [n, n.split(': ')[1] ?? n].some((x) => plain(x) === plain(query)))) // «Española: Berlinesa» también es «Berlinesa»
   return list
     .filter((g) => {
       const hay = norm([g.name, g.nameEn, g.eco, ...g.alias].join(' '))

@@ -31,8 +31,9 @@ describe('las líneas publicadas de los repertorios no cambian', () => {
 
 describe('guías a fondo de una parte de un repertorio', () => {
   const guides = import.meta.glob<Guide>('./guides/*.json', { eager: true, import: 'default' })
-  const ITALIAN = fenAfterSans('e4 e5 Nf3 Nc6 Bc4').split(' ').slice(0, 4).join(' ')
   const pos = (fen: string) => fen.split(' ').slice(0, 4).join(' ')
+  const ITALIAN = pos(fenAfterSans('e4 e5 Nf3 Nc6 Bc4'))
+  const SPANISH = pos(fenAfterSans('e4 e5 Nf3 Nc6 Bb5'))
 
   it('la Alapin sale en los cinco repertorios que la juegan, y en ninguno más', () => {
     expect(REPERTOIRES.filter((r) => guidesInside(SLOT_COLOR[r.slot], r.lines).some((g) => g.id === 'alapin')).map((r) => r.id).sort()).toEqual(
@@ -90,18 +91,20 @@ describe('guías a fondo de una parte de un repertorio', () => {
     expect(of.map((r) => r.id)).toContain('n1-e4-doscaballos')
   })
 
-  it('contra 2.Ac4, 2.Cc3 y la Italiana se enseña lo mismo por cualquier orden, y lo mismo que en las otras guías de negras', () => {
+  it('contra 2.Ac4, 2.Cc3, la Italiana y la Española se enseña lo mismo por cualquier orden, y lo mismo que en las otras guías de negras', () => {
     const seen = new Map<string, string>()
     // La Petrov del Stafford y las defensas de otras aperturas también se miran: la misma posición, la misma jugada.
-    const main = (g: (typeof GUIDES)[number]) => Number(!!g.met) * 2 + Number(g.id === 'doscaballos' || g.id === 'piano')
+    const e5 = ['doscaballos', 'piano', 'berlinesa']
+    const main = (g: (typeof GUIDES)[number]) => Number(!!g.met) * 2 + Number(e5.includes(g.id))
     const all = GUIDES.filter((g) => g.color === 'black').sort((a, b) => main(b) - main(a))
     for (const g of all)
       for (const p of guidePositions(guides[`./guides/${g.id}.json`])) {
         const was = seen.get(pos(p.fen))
         // Tras 3.Ac4 se puede elegir: …Cf6 (Dos Caballos) o …Ac5 (Giuoco Piano, y el Evans que sale de ahí).
-        if (pos(p.fen) === ITALIAN) continue
+        // Tras 3.Ab5, también: …Cf6 (Berlinesa) o …a6 (lo corto que enseñan las otras dos).
+        if (pos(p.fen) === ITALIAN || pos(p.fen) === SPANISH) continue
         if (was && was.split(' ')[0] !== g.id) expect(p.san, `${g.id} / ${was}: ${p.fen}`).toBe(was.split(' ')[1])
-        else if (g.met || g.id === 'doscaballos' || g.id === 'piano') seen.set(pos(p.fen), `${g.id} ${p.san}`)
+        else if (g.met || e5.includes(g.id)) seen.set(pos(p.fen), `${g.id} ${p.san}`)
       }
   })
 

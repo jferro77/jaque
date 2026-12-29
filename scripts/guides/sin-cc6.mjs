@@ -29,3 +29,13 @@ export function withoutNc6({ S }, g) {
     ['Qe2', 'Atacas el caballo. Si se va, {Nc6+} destapa un jaque y cae su dama.', 'You hit the knight. If it leaves, {Nc6+} uncovers a check and wins the queen.', 'e2e4'],
   ])
 }
+
+// La Petrov que más se ve entre aficionados: el Gambito Stafford.
+export function againstStafford({ S }, g) {
+  S('no-stafford', 2, g, 'La Petrov y el Gambito Stafford', 'The Petrov and the Stafford Gambit', 'e4 e5 Nf3 Nf6 Nxe5', [
+    ['Nc6', 'El Gambito Stafford: ofrece un peón a cambio de trampas.', 'The Stafford Gambit: a pawn in exchange for traps.', 'c6e5'],
+    ['Nxc6', 'Acepta: cambias caballos y te quedas el peón.', 'Accept: you trade knights and keep the pawn.', 'c6d8'],
+    ['dxc6', 'Abre paso a sus piezas.', 'It opens the way for their pieces.', 'c6d5'],
+    ['d3', 'Defiendes {e4} y no abres nada. La guía contra el Stafford te enseña el resto.', 'You defend {e4} and open nothing. The guide against the Stafford shows you the rest.', 'd3e4'],
+  ])
+}

@@ -119,7 +119,7 @@ async function write() {
 
 if (!isMainThread) {
   const { id, lines, part, parts } = workerData as { id: string; lines: string[][]; part: number; parts: number }
-  parentPort!.postMessage(guideReplies(readGuideGames(id)?.filter((_, i) => i % parts === part) ?? null, lines))
+  parentPort!.postMessage(guideReplies(readGuideGames(id, part, parts), lines))
 } else if (process.argv[2] === 'extract') await extract()
 else if (process.argv[2] === 'at') await at()
 else if (process.argv[2] === 'write') await write()

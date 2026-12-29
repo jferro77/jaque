@@ -130,7 +130,7 @@ test('en inglés, la guía entera sale en inglés', async ({ page }) => {
 })
 
 for (const [query, id, name, risk] of [
-  ['caro-kann', 'alien', 'Alien Gambit', 'Alto'],
+  ['alien', 'alien', 'Alien Gambit', 'Alto'],
   ['sicilian', 'morra', 'Gambito Smith-Morra', 'Poco'],
   ['evans', 'evans', 'Gambito Evans', 'Poco'],
   ['scotch', 'escoces', 'Gambito escocés', 'Poco'],
@@ -268,10 +268,31 @@ test('con 1.d4: el Rehusado se encuentra buscando «gambito de dama»', async ({
   log.check()
 })
 
+test('Caro-Kann, Escandinava y Escocesa: buscar su nombre las pone primero, y enlazan las suyas', async ({ page }) => {
+  const log = watchErrors(page)
+  for (const [query, id, name, also] of [
+    ['caro kann', 'caro', 'Caro-Kann', 'contra-alien'],
+    ['escandinava', 'escandinava', 'Escandinava', 'caro'],
+    ['escocesa', 'escocesa', 'Escocesa', 'escoces'],
+  ] as const) {
+    await page.goto('/?v=openings')
+    await settled(page)
+    await page.getByLabel('Buscar apertura').fill(query)
+    const first = page.getByTestId('guide-results').locator('[data-testid^="guide-"]').first()
+    await expect(first).toHaveAttribute('data-testid', `guide-${id}`)
+    await first.click()
+    await expect(page.getByRole('heading', { name, exact: true })).toBeVisible()
+    await page.getByTestId('depth-1').click()
+    await expect(page.getByTestId('guide-after').getByTestId(`guide-${also}`)).toBeVisible()
+  }
+  log.check()
+})
+
 // Una prueba por guía: aprender la línea entera es lento, y así van a la vez.
 for (const [id, rep, black] of [
   ['italiana', 'n1-w-italiana', false], ['doscaballos', 'n3-e4-doscaballos', true], ['piano', 'n1-e4-piano', true],
   ['londres', 'n2-w-londres', false], ['qgd', 'n1-d4-qgd', true],
+  ['caro', 'n3-e4-caro', true], ['escandinava', 'n2-e4-escandinava', true], ['escocesa', 'n1-w-escocesa', false],
 ] as const)
   test(`${id}: se aprende su línea principal, con su color, y está unida a su repertorio`, async ({ page }) => {
     const log = watchErrors(page)

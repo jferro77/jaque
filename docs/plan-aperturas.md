@@ -72,6 +72,12 @@ pequeña: decirlo así. No prometer que un gambito «gana solo».
    - 6b. ✅ **Con negras, 1.e4 e5 frente a 2.Ac4 y 2.Cc3**. Ver «Lo que deja la fase 6b».
    - 6c. ✅ **Italiana y Dos Caballos**, con blancas y con negras. Ver «Lo que deja la fase 6c».
    - 6d. ✅ **Londres y Gambito de Dama Rehusado**, las primeras de 1.d4. Ver «Lo que deja la fase 6d».
+   - 6e. ✅ **Caro-Kann, Escandinava y Escocesa**. Ver «Lo que deja la fase 6e».
+   - 6f, 6g y 6h: pendientes (tabla de tandas, más abajo).
+
+> **Entre la 6h y la fase 7 va un bloque nuevo: «Que abrir la app dé ganas».** Tendrá su propio plan y se hará en otras sesiones. La revisión final, la
+> optimización y el tutorial (fases 7, 8 y 9) se hacen **después** de ese bloque y lo incluyen.
+
 7. **Revisar todo** (ver también «Pendientes para la fase 7»): que nada falla y que no se ha roto nada de lo anterior (repaso, repertorios guardados, sincronización, copia, análisis,
    torneos, sin conexión, inglés, 4 combinaciones de tema, 375 px). Leer las guías con ojos críticos y contrastar cada afirmación.
 8. **Optimizar**: tamaño de datos y de la app, carga bajo demanda, fluidez en móviles modestos, código duplicado.
@@ -231,7 +237,7 @@ Wikipedia. El enlace va en `source` y se ve en la app. Los comentarios son nuest
 | 6b ✅ | Con negras, 1.e4 e5 frente a 2.Ac4 y 2.Cc3 | Hoy hay una línea de cada una, y ninguna en el nivel 1. Enlazar con `contra-viena`, que ya cubre 2.Cc3 Cf6 3.f4 |
 | 6c ✅ | Italiana y Dos Caballos (blancas y negras) | Las que más se recomiendan al empezar |
 | 6d ✅ | Gambito de Dama Rehusado y Londres | Lo básico contra 1.d4 y con 1.d4 |
-| 6e | Caro-Kann, Escandinava y Escocesa | |
+| 6e ✅ | Caro-Kann, Escandinava y Escocesa | Las defensas más jugadas contra 1.e4 tras …e5 y la Siciliana, y la otra gran apertura abierta |
 | 6f | Española y Berlinesa | La Española es la más larga: 94 líneas |
 | 6g | Sicilianas con negras: Kan, Taimanov, Dragón, Najdorf. **Y la Siciliana abierta con blancas de `n5-w-espanola`** (20 líneas de nivel 5) | Son las mismas posiciones desde los dos lados: se analizan una vez |
 | 6h | Eslava, Nimzoindia, India de Dama, India de Rey, Grünfeld, Cambio y Catalana | Lo menos jugado a este nivel |
@@ -252,11 +258,11 @@ Wikipedia. El enlace va en `source` y se ve en la app. Los comentarios son nuest
   actualizar la lista de repertorios de la Alapin si se añade otro.
 - `gambit: true` en `guideIndex.ts` separa los gambitos de las demás aperturas en la lista. Las guías de la fase 6 van sin él.
 
-## Cómo se hace una guía (6e en adelante)
+## Cómo se hace una guía (6f en adelante)
 Todo desde la raíz del repositorio. Plantilla: `scripts/guides/alapin.mjs`; constructor: `scripts/guides/maker.mjs`.
 1. **Partidas**: `guide-stats.ts extract` con la raíz más temprana → `.cache/guides/<id>.txt`.
 2. **Qué responden**: `node scripts/guides/tree.ts <id> <color> "<jugadas>"`, una llamada por rama y varias a la vez (`--procs=3`).
-3. **Qué jugar**: primero lo que ya enseña el repertorio (la prueba lo exige). Las dudas, en un fichero y `node scripts/guides/probe.ts`.
+3. **Qué jugar**: primero lo que ya enseña el repertorio (la prueba lo exige). El borrador, por `node scripts/guides/draft.ts`. Las dudas, en un fichero y `node scripts/guides/probe.ts`.
 4. **Partidas modelo**: `node scripts/guides/games.ts <id de maestros>` dice qué momentos se pueden preguntar.
 5. **Escribir** `scripts/guides/<id>.mjs` en los dos idiomas a la vez y ejecutarlo. `node scripts/guides/check.ts <id>` avisa en un segundo.
 6. **Apuntarla** en `GUIDES` y en `OPENINGS` (las defensas y las `met`, solo en `GUIDES`). Si la apertura ya está en `OPENINGS` con `reps`, decidir ahí mismo
@@ -314,18 +320,34 @@ Todo desde la raíz del repositorio. Plantilla: `scripts/guides/alapin.mjs`; con
   posición de antes), flechas que repiten una captura (la pieza ya no está) y una amenaza inventada, que se cazó preguntando al motor.
 - Datos en `.cache/guides/`: `londres.txt` y `qgd.txt` (441.711 partidas de 1.d4 d5).
 
-**Para la 6e (Caro-Kann, Escandinava y Escocesa)**
-- **Escocesa** (blancas): `n1-w-escocesa`, desde 1.e4 e5 2.Cf3 Cc6 3.d4. El gambito escocés (4.Ac4) ya tiene guía (`escoces`): enlazarlo con `see`, no repetirlo.
-  Antes de 3.d4 comparte jugadas con la Italiana: la prueba de «misma posición» se salta ahí a propósito, porque se elige.
-- **Escandinava** (negras): `n2-e4-escandinava`. **Caro-Kann** (negras): `n3-e4-caro` y `n4-e4-caro`. El Alien es un gambito de blancas contra la Caro-Kann:
-  hay `alien` y `contra-alien`; esta última es la que debe enlazar la Caro.
-- Las tres ya están en `OPENINGS` con `reps`: basta añadir `guide`. Cuidado con los alias («caro-kann» sale hoy en las guías del Alien; ver `guide.test.ts`).
-- Contra la Caro y la Escandinava se llega casi siempre por el mismo orden: probablemente no hagan falta `starts`. Mirar 1.d4 c6 y 2.d4 en la Escandinava.
-- Muestras: raíz `e4 c6` y `e4 d5`; para la Escocesa sirve `negra.txt` (1.e4 e5 completo).
+## Lo que deja la fase 6e (Caro-Kann, Escandinava y Escocesa)
+- **Tres guías**: `caro` (negras, 1…c6: 181 líneas, 58, 69 y 54 por nivel), `escandinava` (negras, 1…d5: 160; 61, 55 y 44) y `escocesa` (blancas, 3.d4: 115;
+  44, 47 y 24), con tres partidas comentadas cada una.
+- **Los repertorios no se han tocado**: las guías juegan lo mismo que ellos. Con negras, la Caro y la Escandinava solo se separan en la primera jugada, donde se elige.
+- **No se repite**: la Caro enlaza `contra-alien`; la Escandinava, `caro`; la Escocesa y el gambito escocés se enlazan la una a la otra. El Stafford se
+  contesta con una línea y se remite a su guía.
+- **Fichas**: la Escandinava es honesta con su precio (hasta un peón de desventaja si el rival acierta siempre); la Caro queda en medio peón; la Escocesa, igualada.
+- **El buscador pone primero la guía que se llama justo así** (`findGuides`): «caro-kann» daba antes el Alien Gambit.
+- Herramientas nuevas:
+  - `node scripts/guides/draft.ts <muestra> <white|black> <líneas.txt> --procs=12`: repasa un borrador en 30 s, antes de escribir textos (dice qué respuestas
+    faltan, qué jugadas pierden demasiado y dónde hay dos jugadas para la misma posición). **Empezar por aquí ahorra casi todos los errores del validador.**
+  - `tree.ts --reps`: enseña qué juega ya el repertorio en cada rama.
+  - `scripts/guides/sin-cc6.mjs`: la Philidor y la Petrov con blancas, compartidas por la Italiana y la Escocesa.
+- `guide-facts.ts` va siempre **después** del validador: aprovecha lo que este ya calculó.
+- Al releer, lo que falló aquí: «todo fuera» con un alfil aún en casa, «pieza sin apoyo» cuando la defendía un caballo, flechas que atraviesan una pieza y
+  preguntar en una partida una jugada que no era la única buena.
+- Datos en `.cache/guides/`: `escocesa.txt` es 1.e4 e5 completo.
+
+**Para la 6f (Española y Berlinesa)**
+- **Española** (blancas): `n4-w-espanola` y `n5-w-espanola`. **Berlinesa** (negras): `n5-e4-berlinesa`. Ya están en `OPENINGS` con `reps`: basta añadir `guide`.
+- La Siciliana abierta de `n5-w-espanola` va en la 6g; lo de 1…c5 con 2.c3 ya es de la `alapin`.
+- Con blancas, si el rival no llega (2…d6, 2…Cf6): reutilizar `sin-cc6.mjs`. Con negras, si no llega a la Española: reutilizar `antes.mjs`.
+- La Berlinesa comparte la Italiana y 4.d3 …Ae7 con `doscaballos`: enlazarla con `see`. Ojo: contra la Española, las guías de 1…e5
+  (`antes.mjs`) contestan 3…a6 y la Berlinesa juega 3…Cf6: son dos elecciones buenas; decidir cómo se presentan y tenerlo en cuenta en la prueba de «misma posición».
+- Muestra: `escocesa.txt` o `negra.txt` (1.e4 e5 completo). Es la tanda más larga: escribir primero el borrador y pasarlo por `draft.ts`.
 
 **Pendientes para la fase 7 (revisar todo)**
-- **Flecha «NaN», muy de vez en cuando**: «line attribute x1: Expected length, NaN» en la consola al abrir un tablero con flecha (visto una vez en
-  `improve.spec.ts` NEW-009). Parece que se dibuja cuando el tablero todavía mide 0. No se ve nada raro en pantalla.
+- ~~Flecha «NaN» en la consola~~: arreglada en la 6e (`Board.tsx`). Se dibujaba al quitar el tablero de la pantalla, no al abrirlo.
 - El buscador de aperturas queda muy abajo en la pantalla (debajo de la Alapin, los 8 gambitos, las 8 defensas y el repertorio). Pensar si sube arriba.
 - La web publicada bloquea tres letras incrustadas por su regla de seguridad (`font-src 'self'` en `public/_headers`): salen avisos en la consola.
 - En inglés, la ficha de los repertorios antiguos solo enseña el nombre y las jugadas: sus textos siguen en español.

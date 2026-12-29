@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Chess, type Square } from '../../lib/chessjs'
 import { Chessground } from 'chessground'
 import type { Api } from 'chessground/api'
@@ -118,6 +118,11 @@ export default function Board(props: BoardProps) {
     })
     Object.assign(api.current.state.drawable.brushes, REVIEW_BRUSHES)
     return () => api.current?.destroy()
+  }, [])
+  // Al quitar el tablero puede quedar un dibujo pendiente; ya fuera de la página mide 0 y las flechas saldrían «NaN».
+  // En `useLayoutEffect` porque el de arriba se limpia más tarde, cuando ya se ha dibujado.
+  useLayoutEffect(() => () => {
+    if (api.current) api.current.state.drawable.autoShapes = []
   }, [])
 
   const { fen: propFen, orientation = 'white', movable: propMovable = 'none', lastMove: propLast, arrows, highlights, redArrows, blueArrows, brushArrows } = props

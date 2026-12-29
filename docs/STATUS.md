@@ -3005,4 +3005,20 @@ Pendiente: revisar a mano 10 partidas del usuario. Instalado en el móvil (ver a
   `improve.spec.ts` NEW-009, falló una vez por un aviso esporádico de una flecha y pasó en las 6 repeticiones). Mirado a 375 px en
   los dos temas y modos, en español y en inglés.
 - Límites: las partidas no se han contrastado con una segunda fuente. No probado en un móvil de verdad ni instalado (toca en la fase 9).
-- **Siguiente: 6e**, Caro-Kann, Escandinava y Escocesa: ver «Para la 6e» en `docs/plan-aperturas.md`.
+- Siguiente: 6e (hecha, abajo).
+
+### Aperturas a fondo, fase 6e: Caro-Kann, Escandinava y Escocesa (2026-12-29)
+- **Tres guías nuevas**, en español y en inglés: `caro` (negras, 181 líneas), `escandinava` (negras, 160) y `escocesa` (blancas, 115). Tres niveles, planes, lo que
+  no hay que hacer, ficha sincera y nueve partidas reales comentadas (Shirov – Anand, Gashimov – Karpov, Rapport – Gukesh; Poetsch – Rapport, Anand – Mamedyarov,
+  Popov – Grischuk; Carlsen – Leko, Nepomniachtchi – Aronian, Karjakin – Malinin).
+- Contestan todo lo que sale al menos en 4 de cada 100 partidas de esa posición (y en 1 de cada 200 de la apertura). Jugadas y errores, con Stockfish.
+- Los repertorios no cambian, ni el progreso guardado (la prueba de la 6a sigue en verde).
+- **Dónde salen**: buscador, la ficha de sus repertorios y «Encuentra tu apertura». Al buscar, la que se llama justo así va primero.
+- **Arreglado** el aviso esporádico de la flecha «NaN»: se dibujaba con el tablero ya quitado de la pantalla (`Board.tsx`). Fallaba hasta 1 de cada 3 veces en
+  `improve.spec.ts` NEW-009; tras el arreglo, 100 de 100.
+- Tutorial: retocado «Aprende una a fondo».
+- Primera carga: 1.011 KB (+1 KB). Las guías se descargan al abrirlas.
+- Pruebas en verde: 1.283 de Vitest, validador completo con Stockfish (lecciones, partidas, repertorios y las 27 guías) y 137 de Playwright. Mirado a 375 px en
+  los dos temas y modos; cada idioma, en dos de las cuatro combinaciones.
+- Límites: las partidas no se han contrastado con una segunda fuente. No probado en un móvil de verdad ni instalado (toca en la fase 9).
+- **Siguiente: 6f**, Española y Berlinesa: ver «Para la 6f» en `docs/plan-aperturas.md`. Después de la 6h, antes de la fase 7, va el bloque «Que abrir la app dé ganas».

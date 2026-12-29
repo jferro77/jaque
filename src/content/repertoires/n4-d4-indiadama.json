@@ -4,7 +4,7 @@
  "slot": "vsD4",
  "name": "India de Dama",
  "eco": "E12",
- "idea": "Control de e4 con el fianchetto de dama; contra 3.Cc3, Nimzoindia con …b6.",
+ "idea": "Control de e4 con el fianchetto de dama; contra 3.Cc3, Nimzoindia.",
  "lines": [
   {
    "name": "Principal: 4.g3",
@@ -42,7 +42,8 @@
   },
   {
    "name": "Principal: 4.e3",
-   "san": "d4 Nf6 c4 e6 Nc3 Bb4 e3 b6 Bd3 Bb7 Nf3 O-O O-O d5",
+   "san": "d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Bd3 d5 Nf3 c5",
+   "was": ["d4 Nf6 c4 e6 Nc3 Bb4 e3 b6 Bd3 Bb7 Nf3 O-O O-O d5"],
    "note": "La clavada en c3 lucha por e4; si el blanco juega a3, cambia en c3 y deja peones doblados."
   },
   {
@@ -68,7 +69,8 @@
   },
   {
    "name": "4.Cf3",
-   "san": "d4 Nf6 c4 e6 Nc3 Bb4 Nf3 b6"
+   "san": "d4 Nf6 c4 e6 Nc3 Bb4 Nf3 c5",
+   "was": ["d4 Nf6 c4 e6 Nc3 Bb4 Nf3 b6"]
   },
   {
    "name": "3.g3",
@@ -97,7 +99,8 @@
   },
   {
    "name": "2.Cc3",
-   "san": "d4 Nf6 Nc3 d5 Bg5 Nbd7 Nf3 h6 Bh4 e6 e3 Be7"
+   "san": "d4 Nf6 Nc3 d5 Bg5 e6 Nf3 Be7 e3 h6 Bh4 O-O",
+   "was": ["d4 Nf6 Nc3 d5 Bg5 Nbd7 Nf3 h6 Bh4 e6 e3 Be7"]
   }
  ],
  "lessons": [
@@ -106,7 +109,7 @@
   "notes": {
     "d4 Nf6 c4 e6 Nc3 Bb4": "Si el blanco juega 3.Cc3, la Nimzoindia: clava el caballo que vigila e4.",
     "d4 Nf6 c4 e6 Nc3 Bb4 a3 Bxc3+": "Contra la Sämisch das la pareja de alfiles, pero dejas al blanco peones doblados en c.",
-    "d4 Nf6 c4 e6 Nc3 Bb4 e3 b6": "Contra e3, el fianchetto de dama completa tu control de e4.",
+    "d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O": "Contra e3, enroca y golpea después en el centro con …d5 y …c5.",
     "d4 Nf6 c4 e6 Nf3 b6": "Fianchetto de dama: el alfil de b7 vigilará e4, la casilla central que el blanco quiere ocupar.",
     "d4 Nf6 c4 e6 Nf3 b6 Nc3 Bb4": "Con el caballo en c3, la clavada de la Nimzoindia: sigues luchando por e4.",
     "d4 Nf6 c4 e6 Nf3 b6 a3 Bb7": "a3 evita …Ab4: el alfil va a b7 a vigilar e4.",

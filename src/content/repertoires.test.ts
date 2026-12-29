@@ -41,6 +41,8 @@ describe('guías a fondo de una parte de un repertorio', () => {
     if (!seenIn.has(id)) seenIn.set(id, guidePositions(guides[`./guides/${id}.json`]))
     return seenIn.get(id)!
   }
+  /** Con 1.d4 Cf6 y …e6: …Ab4+ (Nimzoindia) o …b6 (India de Dama) tras 3.Cf3, y …d5 o …b6 tras 2.Cf3 y 3.g3. */
+  const INDIANS = ['d4 Nf6 c4 e6 Nf3', 'd4 Nf6 Nf3 e6 g3'].map((l) => pos(fenAfterSans(l)))
   /** Lo que enseña cada guía en cada posición; se recorre una sola vez, que son miles de jugadas. */
   const memo = new Map<string, Map<string, string[]>>()
   const taughtBy = (id: string) => {
@@ -73,7 +75,7 @@ describe('guías a fondo de una parte de un repertorio', () => {
           }
         }
       }
-  })
+  }, 20_000)
 
   it('el repertorio corto de una apertura juega lo mismo que su guía, por cualquier orden de jugadas', () => {
     for (const o of OPENINGS.filter((x) => x.guide && x.reps?.length)) {
@@ -101,7 +103,8 @@ describe('guías a fondo de una parte de un repertorio', () => {
     expect(of.length).toBeGreaterThan(0)
     for (const r of REPERTOIRES) {
       const plays = (start: string) => SLOT_COLOR[r.slot] === 'black' && r.lines.some((l) => l.san.startsWith(`${start} `))
-      const met = [...(plays('e4 e5') ? ['contra-alfil', 'contra-vienesa'] : []), ...(plays('e4 c5') ? ['antisiciliana'] : [])]
+      const nimzo = r.slot === 'white' && r.lines.some((l) => l.san.startsWith('d4 Nf6 c4 e6 Nc3 '))
+      const met = [...(plays('e4 e5') ? ['contra-alfil', 'contra-vienesa'] : []), ...(plays('e4 c5') ? ['antisiciliana'] : []), ...(nimzo ? ['contra-nimzo'] : [])]
       expect(guidesMet(SLOT_COLOR[r.slot], r.lines).map((g) => g.id), r.id).toEqual(met)
     }
     expect(of.map((r) => r.id)).toEqual(expect.arrayContaining(['n1-e4-doscaballos', 'n4-e4-kan', 'n4-e4-taimanov', 'n5-e4-dragon', 'n5-e4-najdorf']))
@@ -110,7 +113,7 @@ describe('guías a fondo de una parte de un repertorio', () => {
   it('contra 2.Ac4, 2.Cc3, la Italiana, la Española y la Siciliana se enseña lo mismo por cualquier orden, y lo mismo que en las otras guías de negras', () => {
     const seen = new Map<string, string>()
     // La Petrov del Stafford y las defensas de otras aperturas también se miran: la misma posición, la misma jugada.
-    const own = ['doscaballos', 'piano', 'berlinesa', 'kan', 'taimanov', 'dragon', 'najdorf']
+    const own = ['doscaballos', 'piano', 'berlinesa', 'kan', 'taimanov', 'dragon', 'najdorf', 'nimzo', 'indiadama']
     const main = (g: (typeof GUIDES)[number]) => Number(!!g.met) * 2 + Number(own.includes(g.id))
     const all = GUIDES.filter((g) => g.color === 'black').sort((a, b) => main(b) - main(a))
     for (const g of all)
@@ -118,13 +121,16 @@ describe('guías a fondo de una parte de un repertorio', () => {
         const was = seen.get(pos(p.fen))
         // Tras 3.Ac4 se puede elegir: …Cf6 (Dos Caballos) o …Ac5 (Giuoco Piano, y el Evans que sale de ahí).
         // Tras 3.Ab5, también: …Cf6 (Berlinesa) o …a6 (lo corto que enseñan las otras dos).
-        if (pos(p.fen) === ITALIAN || pos(p.fen) === SPANISH || SICILIANS.includes(pos(p.fen))) continue
+        if (pos(p.fen) === ITALIAN || pos(p.fen) === SPANISH || SICILIANS.includes(pos(p.fen)) || INDIANS.includes(pos(p.fen))) continue
         if (was && was.split(' ')[0] !== g.id) expect(p.san, `${g.id} / ${was}: ${p.fen}`).toBe(was.split(' ')[1])
         else if (g.met || own.includes(g.id)) seen.set(pos(p.fen), `${g.id} ${p.san}`)
       }
   })
 
-  it('la Siciliana, vista desde los dos lados: la abierta contesta lo que enseñan las cuatro de negras, y ninguna juega lo que otra da por error', () => {
+  it.each([
+    ['la Siciliana', 'abierta', ['kan', 'taimanov', 'dragon', 'najdorf']],
+    ['la Nimzoindia', 'contra-nimzo', ['nimzo', 'indiadama']],
+  ])('%s, vista desde los dos lados: %s contesta lo que enseñan las de negras, y ninguna juega lo que otra da por error', (_, own, others) => {
     /** Lo que se juega en cada posición, y lo que se marca como error. */
     const walk = (g: Guide) => {
       const played = new Map<string, Set<string>>()
@@ -140,24 +146,37 @@ describe('guías a fondo de una parte de un repertorio', () => {
       }
       return { played, wrong }
     }
-    const white = walk(guides['./guides/abierta.json'])
-    for (const id of ['kan', 'taimanov', 'dragon', 'najdorf']) {
+    const white = walk(guides[`./guides/${own}.json`])
+    for (const id of others) {
       const black = walk(guides[`./guides/${id}.json`])
       let shared = 0
       for (const [p, replies] of white.played) {
         if (p.split(' ')[1] !== 'b') continue
         for (const san of black.played.get(p) ?? []) {
           shared++
-          expect([...replies], `${id} enseña ${san} y la abierta no lo contesta: ${p}`).toContain(san)
+          expect([...replies], `${id} enseña ${san} y ${own} no lo contesta: ${p}`).toContain(san)
           expect(white.wrong.get(`${p} ${san}`), `${id} enseña un error: ${san}`).toBeUndefined()
         }
       }
       expect(shared, id).toBeGreaterThan(3)
       for (const [key, line] of black.wrong) {
         const cut = key.lastIndexOf(' ')
-        if (key.split(' ')[1] === 'w') expect(white.played.get(key.slice(0, cut))?.has(key.slice(cut + 1)) ?? false, `la abierta enseña ${line}`).toBe(false)
+        if (key.split(' ')[1] === 'w') expect(white.played.get(key.slice(0, cut))?.has(key.slice(cut + 1)) ?? false, `${own} enseña ${line}`).toBe(false)
       }
     }
+  })
+
+  it('contra la Nimzoindia, la guía de blancas juega lo mismo que los repertorios que se la encuentran', () => {
+    const taught = taughtBy('contra-nimzo')
+    for (const r of REPERTOIRES.filter((x) => guidesMet(SLOT_COLOR[x.slot], x.lines).some((g) => g.id === 'contra-nimzo')))
+      for (const l of r.lines) {
+        const c = new Chess()
+        for (const san of l.san.split(' ')) {
+          const said = c.turn() === 'w' && l.san.startsWith('d4 Nf6 c4 e6 Nc3') ? taught.get(pos(c.fen())) : undefined
+          if (said) expect(said, `${r.id}: ${l.san}`).toContain(san)
+          c.move(san)
+        }
+      }
   })
 
   it('las defensas no se ofrecen: contestan a un gambito, no a tu repertorio', () => {

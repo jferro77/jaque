@@ -1,0 +1,39 @@
+contra-leton|Contra el Gambito Letón|contra-raras-cf3|te lo juega el rival: es un apartado más|e4 e5 Nf3 f5
+contra-elefante|Contra el Gambito Elefante|contra-raras-cf3|te lo juega el rival: es un apartado más|e4 e5 Nf3 d5
+contra-albin|Contra el Albin|contra-raras-gd|te lo juega el rival: es un apartado más|d4 d5 c4 e5
+contra-halloween|Contra el Gambito Halloween|contra-cuatro-caballos|te lo juega el rival: es un apartado más|e4 e5 Nf3 Nc6 Nc3 Nf6 Nxe5
+contra-ponziani|Contra la Ponziani|contra-cuatro-caballos|te lo juega el rival: es un apartado más|e4 e5 Nf3 Nc6 c3
+contra-goring|Contra el Gambito Göring|contra-escocesa|te lo juega el rival: es un apartado más|e4 e5 Nf3 Nc6 d4 exd4 c3
+contra-from|Contra el Gambito From|bird|te lo juega el rival: es un apartado más|f4 e5
+contra-polaca|Contra 1.b4|contra-raras-1|te lo juega el rival: es un apartado más|b4
+contra-larsen|Contra 1.b3|contra-raras-1|te lo juega el rival: es un apartado más|b3
+contra-colle|Contra el Colle, el Stonewall y otros sistemas con 1…d5|contra-londres|te lo juega el rival: es un apartado más|d4 d5 e3;d4 d5 Qd3;d4 d5 c3;d4 d5 a3;d4 d5 h3;d4 d5 g4;d4 d5 g3;d4 d5 b3;d4 d5 f4;d4 d5 f3;d4 d5 Nf3 Nf6 g3;d4 d5 Nf3 Nf6 e3
+contra-blackmar|Contra el Blackmar-Diemer|contra-londres|te lo juega el rival: es un apartado más|d4 d5 e4;d4 Nf6 Nc3 d5 e4
+contra-jobava|Contra el Jobava y la Veresov|contra-londres|te lo juega el rival: es un apartado más|d4 d5 Nc3
+contra-trompowsky|Contra la Trompowsky y el Torre|contra-sistemas-cf6|te lo juega el rival: es un apartado más|d4 Nf6 Bg5;d4 d5 Bg5;d4 Nf6 Nf3 e6 Bg5;d4 Nf6 Nf3 g6 Bg5;d4 d5 Nf3 Nf6 Bg5
+contra-budapest|Contra el Budapest|contra-englund|te lo juega el rival: es un apartado más|d4 Nf6 c4 e5
+contra-pastor|Contra la dama temprana (2.Dh5 y 2.Df3)|contra-raras-e5|te lo juega el rival: es un apartado más|e4 e5 Qh5;e4 e5 Qf3
+contra-centro|Contra la Apertura del Centro|contra-raras-e5|te lo juega el rival: es un apartado más|e4 e5 d4
+contra-semieslava|Contra la Semieslava|contra-eslava|te lo juega el rival: es un apartado más|d4 d5 c4 e6 Nc3 c6;d4 d5 c4 c6 Nf3 Nf6 Nc3 e6;d4 d5 c4 c6 Nc3 Nf6 Nf3 e6;d4 d5 c4 c6 Nc3 Nf6 e3 e6
+contra-tarrasch|Contra la Tarrasch y la Semi-Tarrasch|contra-raras-gd|te lo juega el rival: es un apartado más|d4 d5 c4 e6 Nc3 c5
+contra-benko|Contra el Gambito Benko|contra-benoni|te lo juega el rival: es un apartado más|d4 Nf6 c4 c5 d5 b5
+contra-catalana|Contra la Catalana|qgd|la guía del Rehusado ya la contesta con pocas líneas; se amplía ahí|d4 Nf6 c4 e6 g3;d4 d5 c4 e6 g3;d4 d5 c4 e6 Nf3 Nf6 g3
+inglesa-simetrica|Inglesa simétrica|inglesa|te lo juega el rival: es un apartado más|c4 c5
+hamppe|Vienesa: Gambito Hamppe-Muzio|viena|la guía del Gambito Viena ya juega 3.f4 contra 2…Cc6; se amplía ahí|e4 e5 Nc3 Nc6 f4
+ulvestad|Dos Caballos: Ulvestad (5…b5)|fritz|misma idea o mismas posiciones por otro orden|e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 b5
+hungara|Defensa Húngara (3…Ae7)|paris|misma idea o mismas posiciones por otro orden|e4 e5 Nf3 Nc6 Bc4 Be7
+smyslov-espanola|Española: Smyslov (3…g6)|cozio|misma idea o mismas posiciones por otro orden|e4 e5 Nf3 Nc6 Bb5 g6
+rasa-studier|Gambito Rasa-Studier|blackmar-diemer|misma idea o mismas posiciones por otro orden|e4 c6 d4 d5 Nc3 dxe4 f3
+glek|Cuatro Caballos: Glek (4.g3)|vienesa-g3|misma idea o mismas posiciones por otro orden|e4 e5 Nf3 Nc6 Nc3 Nf6 g3
+fianchetto-rey|Apertura Benko o Húngara (1.g3)|ataque-indio-rey|misma idea o mismas posiciones por otro orden|g3
+canguro|Defensa Canguro|bogoindia|misma idea o mismas posiciones por otro orden|d4 e6 c4 Bb4
+napoleon|Ataque Napoleón (2.Df3)|pastor|misma idea o mismas posiciones por otro orden|e4 e5 Qf3
+lowenthal|Siciliana Löwenthal|kalashnikov|menos de 200 partidas y sale del mismo sitio: se da como alternativa|e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 e5 Nb5 a6
+bronstein-larsen|Caro-Kann: Bronstein-Larsen (5…gxf6)|caro-tartakower|menos de 200 partidas y sale del mismo sitio: se da como alternativa|e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nf6 Nxf6 gxf6
+holandesa-clasica|Holandesa clásica (con …d6)|holandesa-stonewall|menos de 200 partidas y sale del mismo sitio: se da como alternativa|d4 f5 c4 Nf6 g3 e6 Bg2 Be7 Nf3 O-O O-O d6;d4 f5 c4 e6 Nc3 Nf6 Nf3 Be7;d4 f5 c4 e6 Nf3 Nf6 Nc3 Be7
+belgrado|Gambito Belgrado|cuatro-caballos-escocesa|menos de 200 partidas y sale del mismo sitio: se da como alternativa|e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nd5
+benoni-serpiente|Benoni de la Serpiente|contra-benoni|menos de 100 partidas: no hay datos para una guía; se enseña desde el otro lado|d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 Bd6
+winawer-eslava|Contragambito Winawer (Eslava)|contra-eslava|menos de 100 partidas: no hay datos para una guía; se enseña desde el otro lado|d4 d5 c4 c6 Nc3 e5
+schara|Gambito Schara|contra-raras-gd|menos de 100 partidas: no hay datos para una guía; se enseña desde el otro lado|d4 d5 c4 e6 Nc3 c5 cxd5 cxd4
+blumenfeld|Gambito Blumenfeld|contra-benoni|menos de 100 partidas: no hay datos para una guía; se enseña desde el otro lado|d4 Nf6 c4 e6 Nf3 c5 d5 b5
+allgaier|Gambito Allgaier|contra-rey|menos de 100 partidas: no hay datos para una guía; se enseña desde el otro lado|e4 e5 f4 exf4 Nf3 g5 h4 g4 Ng5

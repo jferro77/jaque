@@ -1,0 +1,47 @@
+Francesa|francesa contra-francesa francesa-cambio milner-barry
+Escandinava|contra-escandinava escandinava-cf6 gambito-blackburne islandes
+Pirc y Moderna|pirc moderna contra-pirc
+Philidor|philidor contra-philidor contragambito-philidor leon
+Contra lo raro tras 1.e4 e5|contra-raras-e5 contra-raras-cf3 pastor
+Contra la Escocesa, los Cuatro Caballos y la Ponziani|contra-escocesa contra-cuatro-caballos ponziani
+Alfil, Vienesa y Centro|alfil vienesa centro urusov
+Petrov|petrov contra-petrov cochrane
+Contra la Caro-Kann|contra-caro caro-clasica panov
+Cuatro Caballos y Fegatello|cuatro-caballos fegatello cuatro-caballos-escocesa halloween
+Contra el Londres y los sistemas sin c4|contra-londres contra-sistemas-cf6 blackmar-diemer
+Colle, Jobava y Stonewall|colle jobava stonewall veresov
+Englund y defensas raras a 1.d4|contra-raras-d4 contra-englund englund hartlaub soller
+Gambito de Dama Aceptado|aceptado contra-aceptado
+Albin, Chigorin y respuestas raras|contra-raras-gd albin chigorin baltica austriaca
+Contra la Eslava y Semieslava|contra-eslava semieslava
+Inglesa|inglesa contra-inglesa mikenas-inglesa
+Réti, Indio de Rey y 1.g3|ataque-indio-rey reti contra-reti
+Contra las primeras jugadas raras|contra-raras-1 polaca van-geet grob
+Bird y 1.b3|bird larsen contra-bird from williams
+Defensas raras a 1.e4|contra-raras-e4 owen nimzowitsch
+Cerrada y Grand Prix|cerrada grand-prix contra-cerrada
+Rossolimo y Bowdler|bowdler rossolimo contra-rossolimo chekhover
+Alekhine|alekhine contra-alekhine
+Española con negras|espanola-cerrada steinitz espanola-clasica
+Respuestas poco comunes a la Italiana y la Española|paris shilling rousseau bird-espanola cozio
+Benoni|benoni-antigua contra-benoni benoni
+Holandesa|holandesa contra-holandesa staunton hopton
+Contra la Nimzoindia y la India de Dama|contra-nimzo contra-india-dama bogoindia
+Contra la India de Rey y la Grünfeld|contra-indiarey contra-grunfeld samisch cuatro-peones
+Dragón acelerado y Kalashnikov|dragon-acelerado kalashnikov
+Caro-Kann: más variantes|caro-dos-caballos caro-cambio caro-tartakower caro-c5 fantasia hillbilly
+Sorpresas en 1.e4|tennison leonhardt von-hennig ulises san-jorge borg duras
+Francesa con 3.Cc3|francesa-cc3 winawer francesa-rubinstein
+Francesa Tarrasch y gambitos|francesa-tarrasch alapin-francesa diemer-duhm ala-francesa
+Pirc e India Antigua: más variantes|austriaco pirc-checa hipopotamo pterodactilo india-antigua wade
+Gambitos en 1.e4 e5|elefante leton goring halasz calabres frankenstein
+Gambito de Rey y Vienesa: más variantes|falkbeer rey-alfil muzio vienesa-g3 irlandes
+Italiana y Dos Caballos: más variantes|traxler fritz max-lange jerome schliemann espanola-cambio
+Española con negras: más variantes|espanola-abierta marshall arcangel moller
+Sveshnikov y clásica|sveshnikov siciliana-clasica siciliana-cuatro-caballos
+Scheveningen y sicilianas raras|scheveningen okelly siciliana-nimzowitsch siciliana-clavada ala-siciliana siciliana-b3
+Eslava y Rehusado: más variantes|harrwitz noteboom chebanenko gambito-geller gambito-marshall-gd
+Tarrasch, Ragozin y Viena|tarrasch semi-tarrasch ragozin viena-dama cambridge-springs
+Holandesa Stonewall y …b6|holandesa-stonewall defensa-inglesa tango defensa-polaca lisitsyn
+Trompowsky y Torre|trompowsky torre barry omega colle-zukertort
+Benko y Budapest|benko benoni-checa budapest fajarowicz

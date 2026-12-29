@@ -17,8 +17,9 @@
   },
   {
    "name": "6.Ag5",
-   "san": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bg5 e6 f4 Be7 Qf3 Qc7 O-O-O Nbd7 g4 b5 Bxf6 Nxf6 g5 Nd7 f5 Nc5",
-   "note": "Contra 6.Ag5, …e6 sólido y contraataque con …b5 y …Cc5."
+   "san": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bg5 e6 f4 Be7 Qf3 Qc7 O-O-O Nbd7 g4 b5 Bxf6 Nxf6 g5 Nd7 f5 O-O",
+   "note": "Contra 6.Ag5, …e6 sólido y contraataque con …b5. El peón de g5 no se toma: se enroca, y luego …Cc5.",
+   "was": ["e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bg5 e6 f4 Be7 Qf3 Qc7 O-O-O Nbd7 g4 b5 Bxf6 Nxf6 g5 Nd7 f5 Nc5"]
   },
   {
    "name": "6.Ag5 7.Df3",

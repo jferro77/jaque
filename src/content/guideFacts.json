@@ -16,6 +16,8 @@
   "berlinesa": {"results":[3519,351,4109],"band":[1000,1900],"reach":12,"gives":"","worst":-28,"traps":6,"parts":[28,80,123]},
   "kan": {"results":[716,50,641],"band":[1000,1900],"reach":19,"gives":"","worst":-87,"traps":9,"parts":[39,98,144]},
   "taimanov": {"results":[1300,150,1346],"band":[1000,1900],"reach":19,"gives":"","worst":-66,"traps":2,"parts":[36,95,151]},
+  "dragon": {"results":[504,33,478],"band":[1000,1900],"reach":16,"gives":"","worst":-96,"traps":3,"parts":[45,128,214]},
+  "najdorf": {"results":[1235,110,1206],"band":[1000,1900],"reach":16,"gives":"","worst":-52,"traps":0,"parts":[53,124,208]},
   "caro": {"results":[44882,3740,44360],"band":[1000,1900],"reach":100,"gives":"","worst":-57,"traps":3,"parts":[63,135,189]},
   "escandinava": {"results":[56219,4752,58907],"band":[1000,1900],"reach":100,"gives":"","worst":-104,"traps":4,"parts":[65,124,168]},
   "londres": {"results":[13779,1268,11955],"band":[1000,1900],"reach":50,"gives":"","worst":-23,"traps":1,"parts":[69,166,228]},

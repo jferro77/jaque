@@ -3,12 +3,9 @@
 export const SEE = ['Sigue en «Contra las antisicilianas».', 'It goes on in “Against the Anti-Sicilians”.']
 const bad = { mistake: 0 }
 
-/** Grupos `cerrada` (con Cc3) y `noabre`. */
-export function notOpenE6({ S }) {
+/** Segundas jugadas raras: las mismas en las cuatro Sicilianas. */
+export function secondMoves({ S }) {
   const c5 = 'e4 c5'
-  const e6 = 'e4 c5 Nf3 e6'
-  const nc3 = 'e4 c5 Nc3 e6'
-  // Segundas jugadas
   S('x-bc4', 1, 'noabre', 'El alfil enseguida: {Bc4}', 'The bishop at once: {Bc4}', c5, [
     ['Bc4', 'Lo más habitual cuando no juega {Nf3}.', 'The most common choice when they skip {Nf3}.', 'c4f7'],
     ['e6', `Le cierras la diagonal, y luego {d5}. ${SEE[0]}`, `You close its diagonal, and {d5} comes next. ${SEE[1]}`, 'd7d5'],
@@ -31,6 +28,15 @@ export function notOpenE6({ S }) {
     ['Qxd4', 'La dama sale muy pronto.', 'The queen comes out very early.', 'd4g7'],
     ['Nc6', `Ganas un turno. ${SEE[0]}`, `You gain a move. ${SEE[1]}`, 'c6d4'],
   ])
+}
+
+/** Grupos `cerrada` (con Cc3) y `noabre`. */
+export function notOpenE6(api) {
+  secondMoves(api)
+  const { S } = api
+  const c5 = 'e4 c5'
+  const e6 = 'e4 c5 Nf3 e6'
+  const nc3 = 'e4 c5 Nc3 e6'
   // Terceras jugadas tras 2.Cf3 e6
   S('y-bc4-bb5', 1, 'noabre', '{Nf3} y luego {Bc4}', '{Nf3} and then {Bc4}', e6, [
     ['Bc4', 'Muy frecuente, y choca con tu peón de {e6}.', 'Very common, and it runs into your {e6} pawn.', 'c4e6'],

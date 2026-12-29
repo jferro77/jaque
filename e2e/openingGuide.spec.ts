@@ -245,7 +245,7 @@ test('lo que te encuentras con 1…e5: de la búsqueda y del repertorio a su gu�
   log.check()
 })
 
-test('la Italiana con blancas y con negras: se encuentra, se aprende y está unida a su repertorio', async ({ page }) => {
+test('la Italiana con blancas y con negras se encuentra y enlaza las demás', async ({ page }) => {
   const log = watchErrors(page)
   await page.goto('/?v=openings')
   await settled(page)
@@ -255,42 +255,37 @@ test('la Italiana con blancas y con negras: se encuentra, se aprende y está uni
   await expect(page.getByRole('heading', { name: 'Dos Caballos', exact: true })).toBeVisible()
   await page.getByTestId('depth-1').click()
   await expect(page.getByTestId('guide-after').getByTestId('guide-contra-alfil')).toBeVisible()
-  // La línea principal de cada una, con su color.
-  for (const id of ['italiana', 'doscaballos', 'piano']) {
-    const l = load(id).lines[0]
-    await page.goto(`/?v=openings&guia=${id}&parte=l:${l.id}`)
-    await expect(page.locator(`.cg-wrap.orientation-${id === 'italiana' ? 'white' : 'black'}`)).toHaveCount(1)
-    await learn(page, { ...l, from: -1 }, id !== 'italiana')
-  }
-  for (const [rep, id] of [['n1-w-italiana', 'italiana'], ['n3-e4-doscaballos', 'doscaballos'], ['n1-e4-piano', 'piano']]) {
-    await page.goto(`/?v=openings&rep=${rep}`)
-    await expect(page.getByTestId('rep-sheet').getByTestId(`guide-${id}`)).toBeVisible()
-  }
   log.check()
 })
 
-test('con 1.d4: el Londres y el Rehusado se encuentran, se aprenden y están unidos a su repertorio', async ({ page }) => {
+test('con 1.d4: el Rehusado se encuentra buscando «gambito de dama»', async ({ page }) => {
   const log = watchErrors(page)
   await page.goto('/?v=openings')
   await settled(page)
   await page.getByLabel('Buscar apertura').fill('gambito de dama')
   await page.getByTestId('guide-results').getByTestId('guide-qgd').click()
   await expect(page.getByRole('heading', { name: 'Gambito de Dama Rehusado', exact: true })).toBeVisible()
-  for (const id of ['londres', 'qgd']) {
+  log.check()
+})
+
+// Una prueba por guía: aprender la línea entera es lento, y así van a la vez.
+for (const [id, rep, black] of [
+  ['italiana', 'n1-w-italiana', false], ['doscaballos', 'n3-e4-doscaballos', true], ['piano', 'n1-e4-piano', true],
+  ['londres', 'n2-w-londres', false], ['qgd', 'n1-d4-qgd', true],
+] as const)
+  test(`${id}: se aprende su línea principal, con su color, y está unida a su repertorio`, async ({ page }) => {
+    const log = watchErrors(page)
     await page.goto(`/?v=openings&guia=${id}`)
     await page.getByTestId('depth-1').click()
     await expect(page.getByTestId('honest-card')).toBeVisible()
     const l = load(id).lines[0]
     await page.goto(`/?v=openings&guia=${id}&parte=l:${l.id}`)
-    await expect(page.locator(`.cg-wrap.orientation-${id === 'londres' ? 'white' : 'black'}`)).toHaveCount(1)
-    await learn(page, { ...l, from: -1 }, id !== 'londres')
-  }
-  for (const [rep, id] of [['n2-w-londres', 'londres'], ['n1-d4-qgd', 'qgd']]) {
+    await expect(page.locator(`.cg-wrap.orientation-${black ? 'black' : 'white'}`)).toHaveCount(1)
+    await learn(page, { ...l, from: -1 }, black)
     await page.goto(`/?v=openings&rep=${rep}`)
     await expect(page.getByTestId('rep-sheet').getByTestId(`guide-${id}`)).toBeVisible()
-  }
-  log.check()
-})
+    log.check()
+  })
 
 test('defenderse: del gambito a su defensa y vuelta, y se aprende la respuesta', async ({ page }) => {
   const log = watchErrors(page)

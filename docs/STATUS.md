@@ -2988,4 +2988,21 @@ Pendiente: revisar a mano 10 partidas del usuario. Instalado en el móvil (ver a
 - Pruebas en verde: 1.263 de Vitest, validador completo con Stockfish (lecciones, partidas, repertorios y las 22 guías) y 127 de Playwright. Mirado a 375 px en
   los dos temas y modos, en español y en inglés.
 - Límites: las partidas no se han contrastado con una segunda fuente. No probado en un móvil de verdad ni instalado (toca en la fase 9).
-- **Siguiente: 6d**, Gambito de Dama Rehusado y Londres. A medias en la rama local `wip/aperturas-6d`: ver «La 6d está a medias» en `docs/plan-aperturas.md`.
+- Siguiente: 6d (hecha, abajo).
+
+### Aperturas a fondo, fase 6d: Londres y Gambito de Dama Rehusado (2026-12-29)
+- **Dos guías nuevas**, las primeras de 1.d4, en español y en inglés: `londres` (blancas, 218 líneas) y `qgd` (negras, 167). Tres niveles, planes, lo que
+  no hay que hacer, ficha sincera y seis partidas reales comentadas (tres de Carlsen con el Londres; Salgado – Granda, Caruana – Nakamura y Harikrishna –
+  Caruana con el Rehusado).
+- **El orden de jugadas da igual**: una apertura puede tener varios inicios (`starts`), y el rival fuera del guion, «lo que dominas» y «en tus partidas» la
+  reconocen aunque llegues por otro camino. Hay pruebas.
+- Contestan todo lo que sale al menos en 4 de cada 100 partidas de esa posición (y en 1 de cada 200 de la apertura). Jugadas y errores, con Stockfish.
+- Los repertorios no cambian, ni el progreso guardado. Una prueba nueva impide que un repertorio corto y su guía digan cosas distintas.
+- **Dónde salen**: buscador («londres», «rehusado», «gambito de dama», «colle», «catalana»…), la ficha de sus repertorios y «Encuentra tu apertura».
+- Tutorial: retocado «Aprende una a fondo».
+- Primera carga: 1.010 KB (+1 KB). Las guías se descargan al abrirlas.
+- Pruebas en verde: 1.274 de Vitest, validador completo con Stockfish (lecciones, partidas, repertorios y las 24 guías) y 133 de Playwright (una,
+  `improve.spec.ts` NEW-009, falló una vez por un aviso esporádico de una flecha y pasó en las 6 repeticiones). Mirado a 375 px en
+  los dos temas y modos, en español y en inglés.
+- Límites: las partidas no se han contrastado con una segunda fuente. No probado en un móvil de verdad ni instalado (toca en la fase 9).
+- **Siguiente: 6e**, Caro-Kann, Escandinava y Escocesa: ver «Para la 6e» en `docs/plan-aperturas.md`.

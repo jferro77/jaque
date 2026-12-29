@@ -71,6 +71,7 @@ pequeña: decirlo así. No prometer que un gambito «gana solo».
    - 6a. ✅ **Contra la Siciliana con blancas** (Alapin). Ver «Lo que deja la fase 6a» y «Cómo se hace una guía».
    - 6b. ✅ **Con negras, 1.e4 e5 frente a 2.Ac4 y 2.Cc3**. Ver «Lo que deja la fase 6b».
    - 6c. ✅ **Italiana y Dos Caballos**, con blancas y con negras. Ver «Lo que deja la fase 6c».
+   - 6d. ✅ **Londres y Gambito de Dama Rehusado**, las primeras de 1.d4. Ver «Lo que deja la fase 6d».
 7. **Revisar todo** (ver también «Pendientes para la fase 7»): que nada falla y que no se ha roto nada de lo anterior (repaso, repertorios guardados, sincronización, copia, análisis,
    torneos, sin conexión, inglés, 4 combinaciones de tema, 375 px). Leer las guías con ojos críticos y contrastar cada afirmación.
 8. **Optimizar**: tamaño de datos y de la app, carga bajo demanda, fluidez en móviles modestos, código duplicado.
@@ -229,7 +230,7 @@ Wikipedia. El enlace va en `source` y se ve en la app. Los comentarios son nuest
 | 6a ✅ | Con blancas contra la Siciliana | Es la respuesta más común que hoy va más corta: 1 línea en el nivel 1, 2 en el 2 y 5 en el 3 |
 | 6b ✅ | Con negras, 1.e4 e5 frente a 2.Ac4 y 2.Cc3 | Hoy hay una línea de cada una, y ninguna en el nivel 1. Enlazar con `contra-viena`, que ya cubre 2.Cc3 Cf6 3.f4 |
 | 6c ✅ | Italiana y Dos Caballos (blancas y negras) | Las que más se recomiendan al empezar |
-| 6d (a medias, en `wip/aperturas-6d`) | Gambito de Dama Rehusado y Londres | Lo básico contra 1.d4 y con 1.d4 |
+| 6d ✅ | Gambito de Dama Rehusado y Londres | Lo básico contra 1.d4 y con 1.d4 |
 | 6e | Caro-Kann, Escandinava y Escocesa | |
 | 6f | Española y Berlinesa | La Española es la más larga: 94 líneas |
 | 6g | Sicilianas con negras: Kan, Taimanov, Dragón, Najdorf. **Y la Siciliana abierta con blancas de `n5-w-espanola`** (20 líneas de nivel 5) | Son las mismas posiciones desde los dos lados: se analizan una vez |
@@ -251,7 +252,7 @@ Wikipedia. El enlace va en `source` y se ve en la app. Los comentarios son nuest
   actualizar la lista de repertorios de la Alapin si se añade otro.
 - `gambit: true` en `guideIndex.ts` separa los gambitos de las demás aperturas en la lista. Las guías de la fase 6 van sin él.
 
-## Cómo se hace una guía (6d en adelante)
+## Cómo se hace una guía (6e en adelante)
 Todo desde la raíz del repositorio. Plantilla: `scripts/guides/alapin.mjs`; constructor: `scripts/guides/maker.mjs`.
 1. **Partidas**: `guide-stats.ts extract` con la raíz más temprana → `.cache/guides/<id>.txt`.
 2. **Qué responden**: `node scripts/guides/tree.ts <id> <color> "<jugadas>"`, una llamada por rama y varias a la vez (`--procs=3`).
@@ -299,25 +300,32 @@ Todo desde la raíz del repositorio. Plantilla: `scripts/guides/alapin.mjs`; con
 - Al releer, lo que falló aquí: «error» en jugadas que solo eran flojas (4.h3), un aviso que no lo era (tomar en c3 con el caballo) y un mate perdido por los
   dos en una partida relámpago, que se cuenta tal cual.
 
-**La 6d está a medias (2026-12-29)**: se paró a petición del usuario. En `main` no hay nada de ella.
-- **Dónde está**: rama local `wip/aperturas-6d` (sin publicar). Empezar por su `docs/notas-6d.md`: qué falla, qué falta y las jugadas ya decididas.
-- **Hecho**: una guía puede tener varios órdenes de jugadas (`starts`), y la guía del Londres entera (218 líneas, español e inglés, tres partidas).
-- **Falla**: 3 pruebas. El alias «gambito de dama» del Londres sale al buscar «gambito»; una prueba nueva usa un nombre de campo que no existe; y la ficha
-  del Londres está anticuada (se arregla con `node scripts/guide-facts.ts`).
-- **Falta**: arreglar eso y volver a validar el Londres con Stockfish, escribir la guía del Rehusado (jugadas y partidas ya elegidas), más pruebas, y las fases
-  finales: revisar todo, optimizar, tutorial, documentos, publicar y comprobar la web.
-- **Seguir**: `git switch wip/aperturas-6d`, terminar ahí y pasarlo a `main` cuando todo esté en verde.
+## Lo que deja la fase 6d (Londres y Gambito de Dama Rehusado)
+- **Dos guías**: `londres` (blancas, 218 líneas: 64, 92 y 62 por nivel) y `qgd` (negras, 167: 45, 75 y 47), con tres partidas comentadas cada una.
+  El Rehusado contesta a todo 1.d4 d5: también al Londres, al Colle, a 2.Cc3 y al gambito con e4.
+- **`starts`: varios órdenes de jugadas para la misma apertura.** En la guía (`save({ start, starts })`) y, repetido, en `GUIDES`. `start` es el normal y
+  `starts` los demás. Lo entienden la ficha, las frecuencias, el rival fuera del guion, «lo que dominas» y «en tus partidas» (`startsOf` e `inOpening` en
+  `lib/guideProgress.ts`, `startsOfRep` en `openingIndex.ts`). No hace falta listar todos los órdenes: se reconoce la posición, venga por donde venga.
+- **Qué se enseña con negras, siempre igual**: …d5, …e6, …Cf6, …Ae7 y enroque; en d5 se retoma con el peón e; …dxc4 cuando el alfil de f1 ya se ha movido; y
+  sin c4 del rival, golpe con …c5. Contra Af4 y Cc3 sin c4, …a6 (quita b5).
+- **Los repertorios no se han tocado.** Una prueba nueva exige que cada repertorio corto juegue lo mismo que su guía, por cualquier orden.
+- El alias «gambito de dama» es del Rehusado. Al buscar «gambito» sale, porque se llama así, aunque no lo sea.
+- Al releer, lo que falló aquí: llamar «error» a jugadas que el motor no castiga (22 veces entre las dos guías; se marca solo si pierde 60 o más frente a la
+  posición de antes), flechas que repiten una captura (la pieza ya no está) y una amenaza inventada, que se cazó preguntando al motor.
+- Datos en `.cache/guides/`: `londres.txt` y `qgd.txt` (441.711 partidas de 1.d4 d5).
 
-**Para la 6d (Gambito de Dama Rehusado y Londres)**
-- **Londres** (blancas): `n2-w-londres`, 10 líneas desde 1.d4 d5 2.Cf3 Cf6 3.Af4, y también contra 1…Cf6, 1…d6, 1…f5 y 1…c5. Su orden es Cf3 antes que Af4.
-- **Rehusado** (negras): `n1`, `n2` y `n3-d4-qgd`, 4, 10 y 11 líneas. Ya contestan al Londres (…e6, …c5, …Cc6, …Ad6): la guía del Londres y la del Rehusado se
-  cruzan en esas posiciones, una por cada lado. Analizarlas una vez.
-- `n3-w-qgd-cambio` juega el Cambio con blancas contra el Rehusado: va en la 6h, pero sus posiciones salen aquí.
-- Hacen falta partidas nuevas: ningún fichero de `.cache/guides/` empieza por 1.d4. Extraer con raíz `d4` (o `d4 d5` y `d4 Cf6` por separado).
-- `londres` y `qgd` ya están en `OPENINGS` con `reps`: basta añadir `guide`.
-- No todo el mundo llega por el mismo orden: usar `also` y comprobar transposiciones, que en 1.d4 son muchas más.
+**Para la 6e (Caro-Kann, Escandinava y Escocesa)**
+- **Escocesa** (blancas): `n1-w-escocesa`, desde 1.e4 e5 2.Cf3 Cc6 3.d4. El gambito escocés (4.Ac4) ya tiene guía (`escoces`): enlazarlo con `see`, no repetirlo.
+  Antes de 3.d4 comparte jugadas con la Italiana: la prueba de «misma posición» se salta ahí a propósito, porque se elige.
+- **Escandinava** (negras): `n2-e4-escandinava`. **Caro-Kann** (negras): `n3-e4-caro` y `n4-e4-caro`. El Alien es un gambito de blancas contra la Caro-Kann:
+  hay `alien` y `contra-alien`; esta última es la que debe enlazar la Caro.
+- Las tres ya están en `OPENINGS` con `reps`: basta añadir `guide`. Cuidado con los alias («caro-kann» sale hoy en las guías del Alien; ver `guide.test.ts`).
+- Contra la Caro y la Escandinava se llega casi siempre por el mismo orden: probablemente no hagan falta `starts`. Mirar 1.d4 c6 y 2.d4 en la Escandinava.
+- Muestras: raíz `e4 c6` y `e4 d5`; para la Escocesa sirve `negra.txt` (1.e4 e5 completo).
 
 **Pendientes para la fase 7 (revisar todo)**
+- **Flecha «NaN», muy de vez en cuando**: «line attribute x1: Expected length, NaN» en la consola al abrir un tablero con flecha (visto una vez en
+  `improve.spec.ts` NEW-009). Parece que se dibuja cuando el tablero todavía mide 0. No se ve nada raro en pantalla.
 - El buscador de aperturas queda muy abajo en la pantalla (debajo de la Alapin, los 8 gambitos, las 8 defensas y el repertorio). Pensar si sube arriba.
 - La web publicada bloquea tres letras incrustadas por su regla de seguridad (`font-src 'self'` en `public/_headers`): salen avisos en la consola.
 - En inglés, la ficha de los repertorios antiguos solo enseña el nombre y las jugadas: sus textos siguen en español.

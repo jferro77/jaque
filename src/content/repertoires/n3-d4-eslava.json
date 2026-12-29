@@ -42,11 +42,13 @@
   },
   {
    "name": "2.Cf3 3.Af4: Londres",
-   "san": "d4 d5 Nf3 Nf6 Bf4 c5 e3 Nc6 c3 e6 Nbd2 Bd6"
+   "san": "d4 d5 Nf3 Nf6 Bf4 e6 e3 c5 c3 Nc6 Nbd2 Bd6",
+   "was": ["d4 d5 Nf3 Nf6 Bf4 c5 e3 Nc6 c3 e6 Nbd2 Bd6"]
   },
   {
    "name": "2.Af4: Londres",
-   "san": "d4 d5 Bf4 Nf6 e3 c5 c3 Nc6 Nd2 e6 Ngf3 Bd6"
+   "san": "d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Nbd2 Bd6",
+   "was": ["d4 d5 Bf4 Nf6 e3 c5 c3 Nc6 Nd2 e6 Ngf3 Bd6"]
   },
   {
    "name": "2.Cf3 3.e3",
@@ -65,6 +67,6 @@
     "d4 d5 c4 c6 Nf3 Nf6 e3 Bf5": "Contra 4.e3 el alfil sale antes de que la cadena e3–d4 lo encierre.",
     "d4 d5 c4 c6 Nf3 Nf6 e3 Bf5 Nc3 e6 Nh4 Bg6": "Retírate a g6: si Cxg6, retomas con el peón de h y la columna h se abre para tu torre.",
     "d4 d5 c4 c6 cxd5 cxd5": "Estructura simétrica: la columna c queda abierta para las dos torres. Copia el desarrollo con cuidado.",
-    "d4 d5 Bf4 Nf6 e3 c5": "Contra la Londres, …c5 ataca d4 antes de que el blanco complete el triángulo c3–d4–e3."
+    "d4 d5 Bf4 Nf6 e3 e6 Nf3 c5": "Contra la Londres, …c5 ataca d4 antes de que el blanco complete el triángulo c3–d4–e3."
   }
 }

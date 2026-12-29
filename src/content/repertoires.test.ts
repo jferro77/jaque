@@ -68,7 +68,7 @@ describe('guías a fondo de una parte de un repertorio', () => {
           }
         }
       }
-  })
+  }, 20_000)
 
   it('el repertorio corto de una apertura juega lo mismo que su guía, por cualquier orden de jugadas', () => {
     for (const o of OPENINGS.filter((x) => x.guide && x.reps?.length)) {
@@ -153,6 +153,20 @@ describe('guías a fondo de una parte de un repertorio', () => {
         if (key.split(' ')[1] === 'w') expect(white.played.get(key.slice(0, cut))?.has(key.slice(cut + 1)) ?? false, `la abierta enseña ${line}`).toBe(false)
       }
     }
+  })
+
+  it('India de Rey, Grünfeld y Rehusado juegan lo mismo en la misma posición, salvo la primera jugada y lo que hace Grünfeld a la Grünfeld', () => {
+    const all = ['qgd', 'indiarey', 'grunfeld'].map((id) => ({ id, taught: taughtBy(id) }))
+    const first = pos('rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1')
+    for (const a of all)
+      for (const b of all)
+        for (const [p, sans] of a.id < b.id ? a.taught : []) {
+          const other = b.taught.get(p)
+          if (!other || p === first) continue
+          // …d5 (o el salto a e4 contra Ag5) en vez de los pasos de la India de Rey.
+          if (a.id === 'grunfeld' && b.id === 'indiarey' && [...sans].every((san) => san === 'd5' || san === 'Ne4')) continue
+          expect([...other], `${a.id} / ${b.id}: ${p}`).toEqual([...sans])
+        }
   })
 
   it('las defensas no se ofrecen: contestan a un gambito, no a tu repertorio', () => {

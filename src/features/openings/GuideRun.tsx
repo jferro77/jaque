@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { playUci } from '../../lib/chess'
 import { Chess } from '../../lib/chessjs'
-import { fenAfterSans, passTurn, prefix, sansOf, type Guide, type GuideAvoid, type GuideLine, type GuideNote, type GuidePlan } from '../../lib/guide'
+import { baitOf, fenAfterSans, passTurn, prefix, sansOf, type Guide, type GuideAvoid, type GuideLine, type GuideNote, type GuidePlan } from '../../lib/guide'
 import { lineSteps, localSan, type LineStep } from '../../lib/openings'
 import type { CoachMood } from '../../ui/coachPrefs'
 import { GameButton, GlowBar } from '../../ui/game'
@@ -25,6 +25,8 @@ const OPENINGS = 'var(--color-openings)'
 const RIVAL_MS = 600
 
 const pawns = (cp: number) => (cp / 100).toLocaleString(locale(), { minimumFractionDigits: 1, maximumFractionDigits: 1 })
+/** Lo que pierde una jugada tuya, en peones. */
+export const costText = (cp: number) => (cp < 100 ? t('Según el ordenador, te cuesta {n} de peón.', { n: pawns(cp) }) : t('Según el ordenador, te cuesta {n} peones.', { n: pawns(cp) }))
 
 export function RunFrame({
   title,
@@ -148,6 +150,18 @@ export function LineRun({
       setWrong(null)
       return
     }
+    if (line.trap && ply === line.from + 1) {
+      // En una trampa, la jugada buena de siempre no es un fallo: es que aquí toca el cebo.
+      setMsg(t('Aquí el cebo es {move}. Juégalo para seguir.', { move: localSan(step.san) }))
+      setWrong(null)
+      return
+    }
+    const bait = baitOf(guide, step.fen, san)
+    if (bait) {
+      setMsg(t('¡Eso es una trampa de esta guía! La tienes en «Trampas». Aquí seguimos con {best}.', { best: localSan(step.san) }))
+      setWrong(null)
+      return
+    }
     juice('wrong')
     setErrors(new Set(errors).add(ply))
     setMsg(t('Aquí se juega {move}. Juégala para seguir.', { move: localSan(step.san) }))
@@ -171,7 +185,7 @@ export function LineRun({
   let bubble: { mood: CoachMood; tone?: 'ok' | 'bad' | 'brand'; title: string; text?: string }
   if (told && last) bubble = { mood: 'acierto', tone: 'ok', title: plyLabel(last.ply, last.san), text: lastNote?.text }
   else if (msg) bubble = { mood: wrong ? 'corrige' : 'pista', tone: wrong ? 'bad' : 'brand', title: msg }
-  else if (punish) bubble = { mood: 'anima', tone: 'brand', title: t('¡{move} es un error! ¿Cómo lo castigas?', { move: last ? localSan(last.san) : '' }), text: mode === 'learn' ? lastNote?.text : undefined }
+  else if (punish) bubble = { mood: 'anima', tone: 'brand', title: line.trap ? t('¡Ha picado con {move}! ¿Cómo lo castigas?', { move: last ? localSan(last.san) : '' }) : t('¡{move} es un error! ¿Cómo lo castigas?', { move: last ? localSan(last.san) : '' }), text: mode === 'learn' ? lastNote?.text : undefined }
   else if (yours && mode === 'learn') bubble = { mood: 'explica', title: t('Juega {move}', { move: localSan(step.san) }), text: last && ply > start ? lastNote?.text : undefined }
   else if (yours) bubble = { mood: 'piensa', title: last && !last.byUser ? t('Te juega {move}. ¿Qué haces?', { move: localSan(last.san) }) : t('Empiezas tú. ¿Qué juegas?') }
   else bubble = { mood: 'piensa', title: over ? t('¡Eso es!') : t('El rival piensa…') }
@@ -200,7 +214,7 @@ export function LineRun({
         {(bubble.text || wrong || (told && lastNote?.cost)) && (
           <>
             {bubble.text && <p>{bubble.text}</p>}
-            {told && !!lastNote?.cost && <p className="text-sm font-semibold text-gray-300">{lastNote.cost < 100 ? t('Según el ordenador, te cuesta {n} de peón.', { n: pawns(lastNote.cost) }) : t('Según el ordenador, te cuesta {n} peones.', { n: pawns(lastNote.cost) })}</p>}
+            {told && !!lastNote?.cost && <p className="text-sm font-semibold text-gray-300">{costText(lastNote.cost)}</p>}
             {wrong && <WhyWrong move={wrong} showIdea={false} />}
           </>
         )}

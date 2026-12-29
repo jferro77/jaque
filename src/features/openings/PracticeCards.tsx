@@ -86,6 +86,12 @@ export function YourGamesCard({ games, practice, onPractice, onGame }: { games: 
         {games.reached === 1 ? t('Has llegado a esta apertura en 1 partida.') : t('Has llegado a esta apertura en {n} partidas.', { n: games.reached })}{' '}
         <b>{out === 0 ? t('Nunca te saliste de ella.') : out === 1 ? t('Te saliste en 1.') : t('Te saliste en {n}.', { n: out })}</b>
       </p>
+      {games.traps.set > 0 && (
+        <p className="flex items-center gap-2 text-gray-300" data-testid="your-traps">
+          <RichIcon name="target" color="var(--color-ok)" size={24} />
+          {games.traps.set === 1 ? t('Pusiste 1 trampa.') : t('Pusiste {n} trampas.', { n: games.traps.set })} <b>{games.traps.fell === 1 ? t('El rival picó 1 vez.') : t('El rival picó {n} veces.', { n: games.traps.fell })}</b>
+        </p>
+      )}
       <ul className="space-y-2">
         {slips.slice(0, all ? undefined : FEW).map((g) => {
           const { line, ply, san } = g.move

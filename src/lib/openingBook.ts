@@ -1,7 +1,7 @@
 import type { Color } from './chess.ts'
 import { Chess } from './chessjs.ts'
 import type { MoveTuple } from './explorer.ts'
-import { guideTurn, prefix, sansOf, startsOf, type Guide, type GuideLine, type GuideStats } from './guide.ts'
+import { guideTurn, prefix, sansOf, startsOf, type Guide, type GuideLine, type GuideStats, type GuideTrap } from './guide.ts'
 import { cardHealth, healthTone } from './memory.ts'
 import { fenKey, SLOT_COLOR, type RepLine, type RepOption } from './repertoire.ts'
 import type { SrsCard } from './srs.ts'
@@ -60,6 +60,8 @@ export interface Book {
   extra: Set<string>
   /** Otras que también valen. */
   also: Map<string, Set<string>>
+  /** Los cebos de tus trampas, por posición: jugarlos no es salirse. */
+  baits: Map<string, GuideTrap[]>
   /** Posiciones de camino a la apertura: jugar ahí otra cosa es elegir otra apertura, no salirse de esta. */
   way: Set<string>
   /** Posiciones a las que se llega con las jugadas que definen la apertura. */
@@ -97,7 +99,7 @@ function walk(san: string, each: (key: string, san: string, ply: number) => void
 
 /** `starts`: las jugadas que definen la apertura, en todos sus órdenes. `extra`: respuestas que ha añadido el usuario (SAN). */
 export function openingBook(guide: Guide, starts: string[] = startsOf(guide), extra: string[] = []): Book {
-  const book: Book = { guide, color: guide.color, moves: new Map(), extra: new Set(), also: new Map(), way: new Set(), roots: new Set(), plies: 0 }
+  const book: Book = { guide, color: guide.color, moves: new Map(), extra: new Set(), also: new Map(), baits: new Map(), way: new Set(), roots: new Set(), plies: 0 }
   // Sin nada escrito, lo que comparten todas las líneas.
   const first = sansOf(guide.lines[0].san)
   let shared = first.findIndex((s, i) => guide.lines.some((l) => sansOf(l.san)[i] !== s))
@@ -109,6 +111,11 @@ export function openingBook(guide: Guide, starts: string[] = startsOf(guide), ex
       if (guideTurn(guide.color, ply) && !book.moves.has(key)) book.moves.set(key, { san, line, ply })
       for (const a of line.also?.[prefix(line.san, ply)] ?? []) book.also.set(key, (book.also.get(key) ?? new Set()).add(normSan(a)))
     })
+  }
+  for (const trap of guide.traps ?? []) {
+    if (trap.theirs) continue
+    const key = walk(trap.after, () => {})
+    book.baits.set(key, [...(book.baits.get(key) ?? []), trap])
   }
   for (const san of extra) walk(san, (key, _san, ply) => guideTurn(guide.color, ply) && !book.moves.has(key) && book.extra.add(key))
   return book
@@ -262,12 +269,23 @@ export interface Slip {
   move: BookMove
 }
 
+/** Una trampa de la guía puesta en una partida. */
+export interface TrapHit {
+  trap: GuideTrap
+  /** Media jugada del cebo. */
+  ply: number
+  /** El rival picó. */
+  fell: boolean
+}
+
+export const trapHit = (trap: GuideTrap, moves: string[], ply: number): TrapHit => ({ trap, ply, fell: normSan(moves[ply + 1] ?? '') === normSan(sansOf(trap.fall)[0]) })
+
 /**
- * Cómo se siguió la apertura en una partida: null si no llegó a ella. `slip`: tu primera jugada distinta de la que se
+ * Cómo se siguió la apertura en una partida: null si no llegó a ella. `trap`: pusiste una de sus trampas. `slip`: tu primera jugada distinta de la que se
  * enseña, salvo que también valga o la enseñe otra de tus aperturas (`others`).
  * `cache`: posiciones ya calculadas (jugadas → clave), para no repetir las de otras partidas.
  */
-export function followBook(book: Book, game: GameLike, others?: (at: string, san: string) => boolean, cache = new Map<string, string>()): { slip?: Slip } | null {
+export function followBook(book: Book, game: GameLike, others?: (at: string, san: string) => boolean, cache = new Map<string, string>()): { slip?: Slip; trap?: TrapHit } | null {
   if (game.userColor !== book.color || game.startFen) return null
   let chess: Chess | null = new Chess()
   let done = 0
@@ -277,6 +295,8 @@ export function followBook(book: Book, game: GameLike, others?: (at: string, san
   for (const [ply, san] of game.moves.slice(0, book.plies + 2).entries()) {
     reached ||= book.roots.has(key) || (book.moves.has(key) && !book.way.has(key))
     if (guideTurn(book.color, ply)) {
+      const trap = book.baits.get(key)?.find((t) => normSan(t.bait) === normSan(san))
+      if (trap) return { trap: trapHit(trap, game.moves, ply) }
       const move = book.moves.get(key)
       if (move && !book.way.has(key) && normSan(move.san) !== normSan(san)) {
         const fine = book.also.get(key)?.has(normSan(san)) || others?.(key, normSan(san))

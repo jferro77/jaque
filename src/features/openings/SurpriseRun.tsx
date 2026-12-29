@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { botFor, chooseBotMove, lineScore } from '../../lib/bot'
 import { playUci, sanLineToUci } from '../../lib/chess'
 import { Chess } from '../../lib/chessjs'
-import { fenAfterSans, FEW_GAMES, guideTurn, prefix, sansOf, type Guide, type GuideLine, type GuideStats } from '../../lib/guide'
+import { baitOf, fenAfterSans, FEW_GAMES, guideTurn, prefix, sansOf, type Guide, type GuideLine, type GuideStats } from '../../lib/guide'
 import { goodEnough, rivalSlipped, tellMove, type Shown } from '../../lib/offScript'
 import { pickSurprise, surprises, type Surprise } from '../../lib/openingBook'
 import { localSan } from '../../lib/openings'
@@ -343,7 +343,9 @@ function OffScript({ guide, surprise, level, title, chip, onExit, onDone }: { gu
         if (value === null) return
       }
     }
-    if (!goodEnough(lineScore(best), value)) {
+    // Un cebo de la guía no es lo mejor, pero lo has puesto a propósito.
+    const bait = baitOf(guide, turn.fen, m.san)
+    if (!bait && !goodEnough(lineScore(best), value)) {
       juice('wrong')
       setScore((s) => ({ ...s, missed: true }))
       setHint(true)
@@ -352,7 +354,7 @@ function OffScript({ guide, surprise, level, title, chip, onExit, onDone }: { gu
     }
     juice('correct')
     const move = { san: m.san, uci }
-    const text = tellMove(turn.fen, uci, pv ?? [], turn.rival, score.total === 0)
+    const text = bait?.text ?? tellMove(turn.fen, uci, pv ?? [], turn.rival, score.total === 0)
     // Lo que hay que recordar contra la sorpresa.
     if (score.total === 0) setAnswer({ answer: plyLabel(ply0 + 1, m.san), why: text })
     setScore((s) => ({ ok: s.ok + (s.missed ? 0 : 1), total: s.total + 1, missed: false }))

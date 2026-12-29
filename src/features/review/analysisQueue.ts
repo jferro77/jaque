@@ -7,6 +7,8 @@ import { db, getSetting, gradeCard } from '../../lib/db'
 import { refreshGameStats } from '../../lib/gameStatsCache'
 import { fetchJson } from '../../lib/fetchJson'
 import { findDeviation, isOpeningChoice } from '../../lib/deviations'
+import { findBait } from '../../content/baits'
+import { isTrapRep } from '../../content/guideIndex'
 import { startsOfRep } from '../../content/openingIndex'
 import { recordReplies } from '../openings/replyStore'
 import { mistakePuzzles } from '../../lib/insights'
@@ -464,11 +466,15 @@ export async function saveReview(gameId: string, review: GameReview, evals: Posi
   // Desviaciones de tu repertorio → la jugada vuelve a repaso.
   try {
     const lines = await db.repertoire.toArray()
+    // Las trampas, al final: si la partida se sale de todas, lo que se olvidó es la línea buena.
+    lines.sort((a, b) => Number(isTrapRep(a.repId)) - Number(isTrapRep(b.repId)))
     const dev = findDeviation(sanLineToUci(new Chess().fen(), g.moves.slice(0, 30)), g.userColor, lines)
     // Jugar otra apertura no es olvidar esta: solo cuenta lo que pasa dentro de ella.
     const line = dev && lines.find((l) => l.id === dev.lineId)
     const chose = !!dev && !!line && startsOfRep(line.repId ?? '').some((start) => isOpeningChoice(uciLineToSan(new Chess().fen(), line.uci), dev.ply, start))
-    if (dev && !chose) await gradeCard('opening', openingCardId(dev.lineId, dev.ply), dev.lineId, Rating.Again)
+    // Poner una trampa de una guía tampoco es olvidarla; y no poner la que tienes aprendida, menos.
+    const trap = !!dev && !chose && ((await findBait(g.userColor, g.moves.slice(0, dev.ply), g.moves[dev.ply])) !== null || (isTrapRep(line?.repId) && !(await db.cards.get(openingCardId(dev.lineId, dev.ply - 2)))))
+    if (dev && !chose && !trap) await gradeCard('opening', openingCardId(dev.lineId, dev.ply), dev.lineId, Rating.Again)
   } catch {
     /* partida con jugadas raras: se ignora */
   }

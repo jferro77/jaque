@@ -1,7 +1,9 @@
 import { liveQuery } from 'dexie'
 import { useEffect, useMemo, useState } from 'react'
+import { findBait } from '../../content/baits'
 import { OPENINGS, startsOfRep } from '../../content/openingIndex'
 import { REPERTOIRES } from '../../content/repertoireData'
+import { isTrapRep, TRAP_REP } from '../../content/guideIndex'
 import { getLang, t } from '../../i18n'
 import { uciLineToSan } from '../../lib/chess'
 import { Chess } from '../../lib/chessjs'
@@ -17,11 +19,13 @@ import {
   openingBook,
   repAsGuide,
   reviewedPlies,
+  trapHit,
   type Book,
   type Mastery,
   type Replies,
   type Slip,
   type SlipGroup,
+  type TrapHit,
 } from '../../lib/openingBook'
 import { fenKey, lineAsSaved } from '../../lib/repertoire'
 import { openingCardId } from '../../lib/openings'
@@ -161,6 +165,14 @@ export interface YourGames {
   /** Partidas en las que llegaste a la apertura. */
   reached: number
   slips: SlipGroup[]
+  /** Partidas en las que pusiste una trampa de la guía, y en cuántas picaron. */
+  traps: { set: number; fell: number }
+}
+
+/** Si lo que parece una salida es el cebo de una trampa de cualquiera de las guías, no lo es. */
+async function baitAt(game: Parameters<typeof followBook>[1], slip: Slip): Promise<{ guide: Guide; hit: TrapHit } | null> {
+  const found = await findBait(game.userColor, game.moves.slice(0, slip.ply), slip.played)
+  return found && { guide: found.guide, hit: trapHit(found.trap, game.moves, slip.ply) }
 }
 
 /** Dónde te saliste de esta apertura en tus partidas; undefined mientras se mira. */
@@ -178,17 +190,22 @@ export function useYourGames(book: Book | undefined): YourGames | undefined {
       if (positions.size > MAX_POSITIONS) positions.clear()
       const slips: { game: (typeof games)[number]; slip: Slip }[] = []
       let reached = 0
+      const traps = { set: 0, fell: 0 }
       let since = performance.now()
       for (const game of games) {
         const f = followBook(stable, game, others, positions)
         if (f) reached++
-        if (f?.slip) slips.push({ game, slip: f.slip })
+        const hit = f?.trap ?? (f?.slip && (await baitAt(game, f.slip))?.hit)
+        if (hit) {
+          traps.set++
+          if (hit.fell) traps.fell++
+        } else if (f?.slip) slips.push({ game, slip: f.slip })
         if (performance.now() - since < SLICE_MS) continue
         await new Promise((ok) => setTimeout(ok))
         if (!live) return
         since = performance.now()
       }
-      if (live) setFound({ reached, slips: groupSlips(slips) })
+      if (live) setFound({ reached, slips: groupSlips(slips), traps })
     })().catch((e) => console.error('[jaque] Partidas de la apertura:', e))
     return () => {
       live = false
@@ -197,32 +214,34 @@ export function useYourGames(book: Book | undefined): YourGames | undefined {
   return found
 }
 
-/** Dónde te saliste en una partida de una apertura que tienes en tu repertorio. */
-export interface GameSlip {
+/** Dónde te saliste en una partida de una apertura que tienes en tu repertorio, o la trampa que pusiste. */
+export type GameSlip = {
   /** `g:<guía>` o el id del repertorio. */
   repId: string
   name: string
-  slip: Slip
-}
+} & ({ slip: Slip; trap?: undefined } | { trap: TrapHit; slip?: undefined })
 
 export async function slipOfGame(game: Parameters<typeof followBook>[1]): Promise<GameSlip | null> {
   const mine = await db.repertoire.where('id').startsWith(`${game.userColor[0]}:`).toArray()
-  const ids = [...new Set(mine.flatMap((l) => l.repId ?? []))]
+  const ids = [...new Set(mine.flatMap((l) => (l.repId ? (isTrapRep(l.repId) ? l.repId.slice(0, -TRAP_REP.length) : l.repId) : [])))]
   if (!ids.length) return null
   const known = taught(mine)
-  let best: GameSlip | null = null
+  let best: { repId: string; name: string; slip: Slip } | null = null
   for (const id of ids) {
     let guide: Guide | null | undefined
     if (id.startsWith('g:')) guide = (await import('../../content/guides').then((m) => m.loadGuide(id.slice(2))).catch(() => null))?.guide
     else guide = repGuide(id, mine)
     if (!guide) continue
     const book = bookOf(guide, mine)
-    const slip = followBook(book, game, known, positions)?.slip
+    const f = followBook(book, game, known, positions)
+    if (f?.trap) return { repId: id, name: guide.name, trap: f.trap }
+    const slip = f?.slip
     // Solo si esa línea la tienes tú; de varias aperturas, la que más lejos siguió la partida.
     const own = slip && mine.some((l) => l.id === repLine(book.guide, slip.move.line).id)
     if (slip && own && (!best || slip.ply > best.slip.ply)) best = { repId: id, name: guide.name, slip }
   }
-  return best
+  const bait = best && (await baitAt(game, best.slip))
+  return bait ? { repId: `g:${bait.guide.id}`, name: bait.guide.name, trap: bait.hit } : best
 }
 
 /** Parte de la dirección: jugar una línea de memoria desde una media jugada. */

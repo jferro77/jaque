@@ -8,6 +8,8 @@
 //      node scripts/guide-stats.ts at danes "e4 e5 d4 exd4 c3" ["…"] [--min=3]
 // 3. Escribir las frecuencias que enseña la app (src/content/guide-stats/<id>.json), tras cambiar las líneas de una guía:
 //      node scripts/guide-stats.ts write danes
+//    Solo las de las trampas, sin tocar las demás:
+//      node scripts/guide-stats.ts traps danes
 //
 // Solo media 1000–1900 y ritmos de 3 minutos o más: es para quien está aprendiendo.
 
@@ -18,7 +20,7 @@ import { availableParallelism } from 'node:os'
 import { PassThrough } from 'node:stream'
 import { isMainThread, parentPort, Worker, workerData } from 'node:worker_threads'
 import { normSan, parseMovetext } from './lib/explorer.ts'
-import { fenAfterSans, guideTurn, prefix, sansOf, startsOf, type Guide, type GuideStats } from '../src/lib/guide.ts'
+import { fenAfterSans, guideTurn, prefix, sansOf, startsOf, trapSan, type Guide, type GuideStats } from '../src/lib/guide.ts'
 import { guideReplies, mergeReplies, readGuideGames, type Replies } from './lib/guideStats.ts'
 
 const MONTH = '2026-11'
@@ -92,6 +94,32 @@ async function at() {
   }
 }
 
+/** Qué contestan a los cebos. La jugada que pica va siempre, aunque no se haya visto. */
+async function trapPos(id: string, g: Guide): Promise<GuideStats['pos']> {
+  const traps = g.traps ?? []
+  if (!traps.length) return {}
+  const seen = await count(id, traps.map((t) => trapSan(t).split(' ')))
+  return Object.fromEntries(
+    traps.map((t) => {
+      const r = seen.get(trapSan(t))!
+      const falls = new Set(traps.filter((x) => trapSan(x) === trapSan(t)).map((x) => normSan(sansOf(x.fall)[0])))
+      return [trapSan(t), { n: r.moved, moves: r.moves.filter((m) => falls.has(m.san) || (m.n >= 3 && m.n * 100 >= r.moved)).map((m) => [m.san, m.n, m.white]) }]
+    }),
+  )
+}
+
+async function writeTraps() {
+  for (const id of args) {
+    const g = JSON.parse(readFileSync(`src/content/guides/${id}.json`, 'utf8')) as Guide
+    const file = `src/content/guide-stats/${id}.json`
+    const stats = JSON.parse(readFileSync(file, 'utf8')) as GuideStats
+    // Las que ya cuentan las líneas se quedan como están.
+    stats.pos = { ...(await trapPos(id, g)), ...stats.pos }
+    writeFileSync(file, JSON.stringify({ ...stats, pos: Object.fromEntries(Object.entries(stats.pos)) }) + '\n')
+    console.log(`${id}: ${(g.traps ?? []).map((t) => { const p = stats.pos[trapSan(t)]; return `${t.id} ${p.moves.find((m) => m[0] === normSan(sansOf(t.fall)[0]))?.[1] ?? 0}/${p.n}` }).join(' · ')}`)
+  }
+}
+
 /** Solo las posiciones en que mueve el rival, que es lo que se enseña. */
 async function write() {
   for (const id of args) {
@@ -111,6 +139,7 @@ async function write() {
       if (r.moved || named.has(k)) pos[k] = { n: r.moved, moves: r.moves.filter((m) => taught.has(m.san) || (m.n >= 3 && m.n * 100 >= r.moved)).map((m) => [m.san, m.n, m.white]) }
     }
     mkdirSync('src/content/guide-stats', { recursive: true })
+    for (const [k, p] of Object.entries(await trapPos(id, g))) pos[k] ??= p
     const stats: GuideStats = { source: `lichess ${MONTH}`, band: [LO, WIDE.ids.includes(id) ? WIDE.hi : HI], results: [white, draws, n - white - draws], pos }
     writeFileSync(`src/content/guide-stats/${id}.json`, JSON.stringify(stats) + '\n')
     console.log(`${id}: ${Object.keys(pos).length} posiciones`)
@@ -123,4 +152,5 @@ if (!isMainThread) {
 } else if (process.argv[2] === 'extract') await extract()
 else if (process.argv[2] === 'at') await at()
 else if (process.argv[2] === 'write') await write()
+else if (process.argv[2] === 'traps') await writeTraps()
 else console.log('Uso: ver la cabecera de scripts/guide-stats.ts')

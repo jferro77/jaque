@@ -70,7 +70,7 @@ describe('guías a fondo de una parte de un repertorio', () => {
           }
         }
       }
-  })
+  }, 20_000)
 
   it('el repertorio corto de una apertura juega lo mismo que su guía, por cualquier orden de jugadas', () => {
     for (const o of OPENINGS.filter((x) => x.guide && x.reps?.length)) {

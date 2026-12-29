@@ -1,35 +1,45 @@
-# Tanda 6h-b: Nimzoindia e India de Dama (EN PAUSA, a medias)
+# Tanda 6h-b: Nimzoindia e India de Dama (TERMINADA)
 
-**Estado:** solo hay investigación y borrador de líneas. Falta escribir todas las guías. No se ha tocado ningún repertorio, índice ni código común.
+Tres guías en español e inglés, validadas con motor, con tres partidas comentadas cada una:
 
-## Decisiones tomadas
-- Tres guías: `nimzo` (negras), `indiadama` (negras) y `contra-nimzo` (blancas, `met: true`, inicio `d4 Nf6 c4 e6 Nc3 Bb4`, con 4.e3 como `n4-w-nimzo`).
-- Lo común a las dos de negras (segundas jugadas sin c4 y terceras raras) va en un módulo, `scripts/guides/sin-c4-e6.mjs`, como `sin-abierta-e6.mjs`.
-  No una guía `met`: `guidesMet` la ofrecería también a quien juega …g6.
-- Donde se llega al Rehusado (3.e3, 3.a3, 3.g3, 2.Cc3 d5) se juega lo mismo que `qgd` y se enlaza.
-- Tras 3.Cf3 se elige: …Ab4+ en la Nimzoindia (como su repertorio) y …b6 en la India de Dama. También 2.Cf3 e6 3.g3: …d5 o …b6.
-- 4.Cf3 contra la Nimzoindia: …c5, como el repertorio. 4.Ad2 (17 %, no está en el repertorio): …O-O.
+| Guía | Lado | Líneas | Peor caso (motor) | Partidas |
+|---|---|---|---|---|
+| `nimzo` | negras | 171 | −0,43 | 2.665 |
+| `indiadama` | negras | 163 | −0,58 | **263** (la ficha lo dice) |
+| `contra-nimzo` | blancas, `met: true` | 78 | −0,01 | las de la Nimzoindia |
 
-## Repertorios que hay que cambiar, con `was`
-- `n4-d4-indiadama`: 4.e3 b6 pasa a …O-O y 4.Cf3 b6 pasa a …c5, para jugar la Nimzoindia igual en los dos.
-- `n4-d4-indiadama` y `n4-d4-nimzo`: 2.Cc3 d5 3.Ag5 Cbd7 pasa a …e6, como `qgd`.
-- Después, `node scripts/guides/repertoire-lines.ts`.
+## Lo que tiene que hacer quien junta
+1. **Regenerar las fichas**: `node scripts/guide-facts.ts` y después `node scripts/opening-facts.ts`. No están en los commits. Sin ellas fallan el
+   validador («ficha…») y dos casos de `openingPick.test.ts` (`nimzo` e `indiadama`). Aquí se regeneraron para comprobar y pasó todo Vitest.
+2. `node scripts/guides/repertoire-lines.ts` si chocan las líneas de `repertoireLines.json` (nunca quita ninguna).
+3. Build completo y Playwright: aquí no se han pasado.
+4. STATUS, plan y tutorial: sin tocar.
 
-## Datos medidos (media 1000–1900)
-- 1.d4 Cf6: 65.086 partidas. Las blancas siguen con c4 33 %, Af4 20, Cf3 17, Cc3 11, e3 8, Ag5 4. Por eso pesa tanto la parte sin c4.
-- Nimzoindia: 2.665 partidas. 4.Ag5 18 %, Cf3 18, Ad2 17, Dc2 14, a3 12, e3 9, Db3 3, f3 3, Af4 3, e4 2.
-- India de Dama: solo **263**. Decirlo en la ficha.
+## Decisiones
+- Lo común a las dos de negras (2.Af4, 2.Cf3, 2.Cc3, 2.e3, 2.Ag5 y terceras raras) está en `scripts/guides/sin-c4-e6.mjs`. No choca con `sin-c4.mjs` de la 6h-a,
+  que es tras 1…d5: donde se llega al Rehusado se juega lo mismo que `qgd` y se enlaza.
+- Se elige, y las guías lo dicen: tras 3.Cf3, …Ab4+ (Nimzoindia) o …b6 (India de Dama); tras 2.Cf3 e6 3.g3, …d5 o …b6.
+- `contra-nimzo` solo enseña 4.e3, como `n4-w-nimzo`. Incluye qué hacer si no hay …Ab4 (…d5, …b6, …c5, …Ae7). Sale en `n4-w-nimzo` y `n3-w-qgd-cambio`.
+- `nimzo` e `indiadama` cubren 1.d4 Cf6 entero; `contra-nimzo` no: lo demás de 1.d4 con blancas es del Cambio y la Catalana (6h-a).
 
-## Borrador (`6h-b-borrador/`, borrar al terminar)
-- `*.src`: líneas. Primera letra: `D` = 1.d4 Cf6, `E` = `D c4 e6`, `N` = `E Nc3 Bb4`, `Q` = `E Nf3 b6`, `W` = `N e3`, `F` = `E` (blancas).
-  `nz` + `pre` + `bogo` = Nimzoindia; `qi` = India de Dama (más `pre`); `w` = blancas.
-- `p1.out` y `p2.out`: las tres mejores jugadas del motor en unas 180 posiciones.
-- `sub.mjs`: separa la muestra por ramas (tras `guide-stats.ts extract d4nf6="d4 Nf6" d4e6="d4 e6" c4="c4"`).
-- En esta copia siguen en `.cache/guides/`: `nimzo`, `indiadama` y `contra-nimzo` (muestra completa) y las ramas `nz`, `qi`, `qinc`, `e6nc`, `e6nf`, `sinc4`.
+## Repertorios cambiados (el progreso se conserva con `was`)
+- `n4-d4-nimzo` y `n4-d4-indiadama`: 2.Cc3 d5 3.Ag5 Cbd7 pasa a …e6, como `qgd`.
+- `n4-d4-indiadama`: contra la Nimzoindia, 4.e3 b6 pasa a …O-O y 4.Cf3 b6 pasa a …c5.
 
-## Cómo seguir
-1. Pasar los borradores por `draft.ts`. Se paró a medias, sin resultado: tardaba más de 2 minutos con 3 motores. Partirlo por ramas y con su muestra pequeña.
-2. Elegir partidas con `games.ts`. Candidatas, aún sin mirar: Nimzo `cOKsoa1P`, `kbl44UlT`, `tFSF4kUK`, `qLPsN9s9`; India de Dama `40qUCzab`, `UE8Dpf7X`,
-   `9knh66m7`; blancas `bddAqsI0`.
-3. Escribir el módulo común y las tres guías en los dos idiomas, y seguir los pasos de «Cómo se hace una guía».
-4. Repertorios, índices, pruebas (saltar las posiciones donde se elige; blancas contra negras) y completar esta nota para quien junta.
+## Código común tocado
+- Solo `src/content/repertoires.test.ts`: las dos posiciones donde se elige (`INDIANS`), las guías nuevas en `own`, «vista desde los dos lados» vale ahora para
+  varias parejas (`it.each`: añadir ahí las de la 6h-a), una prueba de `contra-nimzo` contra los repertorios, y más tiempo (20 s) para la prueba lenta de repertorios.
+- `guideIndex.ts` y `openingIndex.ts`: solo las entradas de estas guías.
+
+## Pruebas de búsqueda que conviene añadir en `guide.test.ts`
+- «nimzoindia» → `nimzo`, `contra-nimzo`; «india de dama» y «e12» → `indiadama`; «bogoindia» y «e20» → `nimzo`; «rubinstein» → `contra-nimzo`;
+  «india» → `indiadama`, `nimzo`, `contra-nimzo`; «contra d4» → `qgd`, `nimzo`, `indiadama`.
+- «nimzo» da también `abierta`, por la Siciliana Nimzowitsch.
+
+## Frase para el tutorial
+«Contra 1.d4 ya tienes la pareja completa: la Nimzoindia si saca el caballo a c3 y la India de Dama si no. Y con blancas, qué hacer cuando te la juegan.»
+
+## Límites
+- India de Dama: 263 partidas. Pasada la cuarta jugada hay pocas por posición: ahí manda más el motor que las cifras.
+- En la India de Dama, tras 4.g3 Aa6 5.Cbd2 Ab7 6.Ag2 c5 7.e4 cxd4 (línea que ya estaba en el repertorio) quedas algo peor; es lo peor de la guía.
+- `contra-nimzo` no enseña 4.Dc2 ni otras cuartas jugadas.

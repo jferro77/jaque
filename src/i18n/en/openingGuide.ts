@@ -24,7 +24,7 @@ const en: Record<string, string> = {
   'Castiga el error': 'Punish the mistake',
   'Coloca tus piezas. El rival se queda quieto para que veas el plan.': 'Place your pieces. Your opponent stands still so you can see the plan.',
   'Dominarla': 'Master it',
-  'La Italiana, la Española, la Escocesa, el Londres, la Caro-Kann y muchas más: jugada a jugada. Búscala por su nombre. Aunque te cambien el orden, sigue valiendo. Si es larga, empieza por su repertorio corto.': 'The Italian, the Ruy Lopez, the Scotch, the London, the Caro-Kann and many more: move by move. Search for it by name. It still works if they change the move order. If one is long, start with its short repertoire.',
+  'La Italiana, la Española, la Escocesa, el Londres, la Caro-Kann, la Siciliana y muchas más: jugada a jugada. Búscala por su nombre. Aunque te cambien el orden, sigue valiendo. Si es larga, empieza por su repertorio corto; y si el rival la evita, al final tienes la respuesta.': 'The Italian, the Ruy Lopez, the Scotch, the London, the Caro-Kann, the Sicilian and many more: move by move. Search for it by name. It still works if they change the move order. If one is long, start with its short repertoire; and if they avoid it, the answer is at the end.',
   Gambitos: 'Gambits',
   'Una parte, a fondo': 'One part, in depth',
   'Guía a fondo: {name}': 'In-depth guide: {name}',

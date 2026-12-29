@@ -49,7 +49,7 @@ export const GUIDES: GuideEntry[] = [
   {
     id: 'antisiciliana', met: true, see: ['contra-morra'], name: 'Contra las antisicilianas', nameEn: 'Against the Anti-Sicilians', eco: 'B20', color: 'black', start: 'e4 c5 Bc4',
     starts: ['e4 c5 c3', 'e4 c5 d4 cxd4 Qxd4', 'e4 c5 d4 cxd4 Bc4', 'e4 c5 d4 cxd4 e5', 'e4 c5 f4', 'e4 c5 d3', 'e4 c5 c4', 'e4 c5 b4', 'e4 c5 e5', 'e4 c5 Qf3', 'e4 c5 a3', 'e4 c5 Qh5', 'e4 c5 b3', 'e4 c5 g3', 'e4 c5 Bb5'],
-    alias: ['siciliana', 'sicilian', 'anti-siciliana', 'anti-sicilian', 'alapin', 'grand prix', 'c3', 'f4', 'ac4', 'bc4', 'gambito del ala', 'wing gambit', 'dh5', 'qh5', 'b21', 'b22'],
+    alias: ['siciliana', 'sicilian', 'anti-siciliana', 'anti-sicilian', 'alapin', 'grand prix', 'ataque del ala', 'wing', 'b21', 'b22'],
   },
   // Defensas: el mismo gambito desde el otro lado.
   { id: 'contra-danes', against: 'danes', name: 'Contra el gambito danés', nameEn: 'Against the Danish Gambit', eco: 'C21', color: 'black', start: 'e4 e5 d4 exd4 c3', alias: ['danesa', 'danish', 'defensa', 'defence', 'gambito nordico', 'nordic'] },
@@ -72,18 +72,20 @@ const norm = (s: string) =>
     .toLowerCase()
     .trim()
 
-/** Guías que casan con lo escrito en el buscador (nombre en los dos idiomas, otras formas o código ECO). La que se llama justo así, primero. */
+/** Guías que casan con lo escrito en el buscador (nombre en los dos idiomas, otras formas o código ECO). La que se llama justo así, primero; luego, las que lo llevan en el nombre. */
 export function findGuides(query: string, list: GuideEntry[] = GUIDES): GuideEntry[] {
   const words = norm(query).split(/\s+/).filter(Boolean)
   if (!words.length) return []
   const plain = (s: string) => norm(s).replace(/[-\s]+/g, ' ')
+  // «siciliana» o «kan»: antes las que lo llevan en el nombre como palabra que las que solo lo contienen («Caro-Kann»)
+  const named = (g: GuideEntry) => Number(!g.against && !g.met && [g.name, g.nameEn].some((n) => ` ${plain(n).replace(/:/g, '')} `.includes(` ${plain(query).trim()} `)))
   const exact = (g: GuideEntry) => Number([g.name, g.nameEn].some((n) => [n, n.split(': ')[1] ?? n].some((x) => plain(x) === plain(query)))) // «Española: Berlinesa» también es «Berlinesa»
   return list
     .filter((g) => {
       const hay = norm([g.name, g.nameEn, g.eco, ...g.alias].join(' '))
       return words.every((w) => hay.includes(w))
     })
-    .sort((a, b) => exact(b) - exact(a))
+    .sort((a, b) => exact(b) - exact(a) || named(b) - named(a))
 }
 
 /** Guías que explican a fondo parte de un repertorio del curso: las de su color cuyo comienzo sale en alguna línea. */

@@ -3,8 +3,8 @@
 export const SEE = ['Sigue en «Contra las antisicilianas».', 'It goes on in “Against the Anti-Sicilians”.']
 const bad = { mistake: 0 }
 
-/** Grupos `cerrada` (con Cc3) y `noabre`. `mine`: tu jugada tras 2.Cf3 e6 3.Cc3, «a6» en la Kan y «Nc6» en la Taimanov. */
-export function notOpenE6({ S }, mine) {
+/** Grupos `cerrada` (con Cc3) y `noabre`. */
+export function notOpenE6({ S }) {
   const c5 = 'e4 c5'
   const e6 = 'e4 c5 Nf3 e6'
   const nc3 = 'e4 c5 Nc3 e6'

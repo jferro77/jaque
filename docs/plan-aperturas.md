@@ -74,7 +74,8 @@ pequeña: decirlo así. No prometer que un gambito «gana solo».
    - 6d. ✅ **Londres y Gambito de Dama Rehusado**, las primeras de 1.d4. Ver «Lo que deja la fase 6d».
    - 6e. ✅ **Caro-Kann, Escandinava y Escocesa**. Ver «Lo que deja la fase 6e».
    - 6f. ✅ **Española y Berlinesa**. Ver «Lo que deja la fase 6f».
-   - 6g y 6h: pendientes (tabla de tandas, más abajo).
+   - 6g. ✅ **Sicilianas con negras, primera parte: contra las antisicilianas, Kan y Taimanov**. Ver «Lo que deja la fase 6g».
+   - 6g-2 (Najdorf, Dragón y la abierta con blancas) y 6h: pendientes (tabla de tandas, más abajo).
 
 > **Entre la 6h y la fase 7 va un bloque nuevo: «Que abrir la app dé ganas».** Tendrá su propio plan y se hará en otras sesiones. La revisión final, la
 > optimización y el tutorial (fases 7, 8 y 9) se hacen **después** de ese bloque y lo incluyen.
@@ -240,7 +241,8 @@ Wikipedia. El enlace va en `source` y se ve en la app. Los comentarios son nuest
 | 6d ✅ | Gambito de Dama Rehusado y Londres | Lo básico contra 1.d4 y con 1.d4 |
 | 6e ✅ | Caro-Kann, Escandinava y Escocesa | Las defensas más jugadas contra 1.e4 tras …e5 y la Siciliana, y la otra gran apertura abierta |
 | 6f ✅ | Española y Berlinesa | La Española es la más larga: 94 líneas |
-| 6g | Sicilianas con negras: Kan, Taimanov, Dragón, Najdorf. **Y la Siciliana abierta con blancas de `n5-w-espanola`** (20 líneas de nivel 5) | Son las mismas posiciones desde los dos lados: se analizan una vez |
+| 6g ✅ | Lo común a las cuatro Sicilianas con negras (cuando el rival no entra en la abierta), Kan y Taimanov | Se partió para no bajar la calidad |
+| 6g-2 | Dragón y Najdorf con negras. **Y la Siciliana abierta con blancas de `n5-w-espanola`** (20 líneas de nivel 5) | Son las mismas posiciones desde los dos lados: se analizan una vez |
 | 6h | Eslava, Nimzoindia, India de Dama, India de Rey, Grünfeld, Cambio y Catalana | Lo menos jugado a este nivel |
 
 - Muestra: `guide-stats.ts extract` con la raíz más temprana (`e4 c5` para la 6a; `e4 e5` para la 6b).
@@ -249,7 +251,7 @@ Wikipedia. El enlace va en `source` y se ve en la app. Los comentarios son nuest
 ## Lo que deja la fase 6a (contra la Siciliana con blancas)
 - **Guía `alapin`** (1.e4 c5 2.c3): 128 líneas (14, 55 y 59 por nivel), 20 errores del rival con su castigo, 6 planes, 6 avisos y 3 partidas comentadas.
   Es lo que ya enseñaban contra 1…c5 los repertorios `n1-w-italiana`, `n1-w-escocesa`, `n2-w-pianissimo`, `n3-w-pianissimo` y `n4-w-espanola`.
-- La Siciliana abierta de `n5-w-espanola` no entró: pasa a la 6g.
+- La Siciliana abierta de `n5-w-espanola` no entró: pasa a la 6g-2.
 - **Decisión: los repertorios no se tocan ni se convierten.** La guía va al lado y el repertorio la ofrece. Así las líneas y sus tarjetas siguen
   igual y no hay nada que migrar. Una línea con las mismas jugadas en los dos sitios es la misma línea, con el mismo repaso.
 - El enlace sale solo: `guidesInside` (`guideIndex.ts`) busca las guías de ese color cuyo `start` está en alguna línea del repertorio. Se ve en la
@@ -259,7 +261,7 @@ Wikipedia. El enlace va en `source` y se ve en la app. Los comentarios son nuest
   actualizar la lista de repertorios de la Alapin si se añade otro.
 - `gambit: true` en `guideIndex.ts` separa los gambitos de las demás aperturas en la lista. Las guías de la fase 6 van sin él.
 
-## Cómo se hace una guía (6g en adelante)
+## Cómo se hace una guía (6g-2 en adelante)
 Todo desde la raíz del repositorio. Plantilla: `scripts/guides/alapin.mjs`; constructor: `scripts/guides/maker.mjs`.
 1. **Partidas**: `guide-stats.ts extract` con la raíz más temprana → `.cache/guides/<id>.txt`.
 2. **Qué responden**: `node scripts/guides/tree.ts <id> <color> "<jugadas>"`, una llamada por rama y varias a la vez (`--procs=3`).
@@ -357,13 +359,29 @@ Todo desde la raíz del repositorio. Plantilla: `scripts/guides/alapin.mjs`; con
   `espanola.txt` (521.367 partidas, 30 medias jugadas).
 - Al releer, lo que falló aquí: «clavas» con un peón en medio (…Ab4 con el peón aún en d2), flechas que atraviesan una pieza y otra vez «error» en jugadas flojas (8).
 
-**Para la 6g (Sicilianas)**
-- Con negras, en `OPENINGS` con `reps`: Kan, Taimanov, Dragón y Najdorf. Basta añadir `guide`. **Con blancas, la Siciliana abierta de `n5-w-espanola`** (20 líneas).
-- Se analiza una vez y se escribe desde los dos lados: comprobar que blancas y negras no se contradicen en las notas.
-- Con negras, si el rival no juega la abierta (2.c3, 2.Ac4, el Smith-Morra…): hacer un fichero compartido como `antes.mjs` para las cuatro, y enlazar `contra-morra`.
-  La Alapin ya está hecha con blancas (`alapin`): sus datos sirven.
-- La posición tras 1.e4 c5 2.Cf3 (y tras 3.d4 cxd4 4.Cxd4) se contesta distinto en cada Siciliana: saltarla en la prueba de «misma posición», como `SPANISH`.
-- Muestra: `guide-stats.ts extract` con raíz `e4 c5`; mirar antes que ninguna rama esté recortada (contar las medias jugadas).
+## Lo que deja la fase 6g (contra las antisicilianas, Kan y Taimanov)
+- **Tres guías con negras**: `antisiciliana` (125 líneas: 32, 54 y 39 por nivel), `kan` (136: 35, 55 y 46) y `taimanov` (145: 33, 56 y 56), con tres partidas
+  comentadas cada una.
+- **`antisiciliana` es lo común a las cuatro Sicilianas** (`met`, como `contra-alfil`): 2.Ac4, 2.c3, 2.d4 sin entrar en la abierta, 2.f4 y las raras. Vale igual
+  para el Dragón y la Najdorf y ya sale en sus repertorios. No lleva 2.Cc3: tras …e6 y tras …d6 se juega distinto.
+- `scripts/guides/sin-abierta-e6.mjs` (`notOpenE6`): 2.Cc3 e6, y 2.Cf3 e6 sin 3.d4 (o con 4.Dxd4, 4.Ac4…). Lo comparten Kan y Taimanov. Solo se separan tras 3.Cc3 (…a6 o …Cc6).
+- **Una sola respuesta a la Alapin y al Smith-Morra en las cuatro: …Cf6.** La Kan y la Taimanov enseñaban …d5 y …dxc3; el Dragón, la Najdorf y `contra-morra`,
+  …Cf6. Entre aficionados se gana lo mismo (…d5 y …Cf6, a menos de 2 puntos) y así se aprende una vez y vale siempre. Cambiadas tres líneas en cada uno de los
+  dos repertorios con `was`: quien las tenía conserva sus jugadas y su progreso. …d5 y …dxc3 se dan por buenas (`also`).
+- **2.Ac4 no estaba en ningún repertorio de Siciliana** y es lo segundo más jugado (13 de cada 100): añadida una línea en los cuatro, y 3.Ac4 en Kan y Taimanov.
+- El buscador pone antes las que llevan lo escrito en el nombre («kan» daba antes la Caro-Kann).
+- Pruebas: `repertoires.test.ts` exige la guía `met` en las cuatro Sicilianas y vigila que Kan, Taimanov y las demás no se contradigan (salta la posición tras
+  4.Cxd4 y tras 3.Cc3, donde se elige).
+- Al releer, lo que falló aquí: flechas que atraviesan una pieza (12), «dos damas» cuando solo había una, dos avisos que el motor no confirmaba (quitados) y una partida
+  repetida en otra guía (lo caza `guide.test.ts`).
+- Datos en `.cache/guides/`: `siciliana.txt` es 1.e4 c5 completo (158.490 partidas, 30 medias jugadas, sin ramas recortadas). Tarda más de un minuto en repasarse
+  entera: hacer antes una muestra por rama y pasar varias a la vez.
+
+**Para la 6g-2 (Dragón, Najdorf y la abierta con blancas)**
+- Basta añadir `guide` a `dragon` y `najdorf` en `OPENINGS` y `see: ['antisiciliana', 'contra-morra']` en `GUIDES`.
+- Falta su fichero compartido, como `sin-abierta-e6.mjs` pero con …d6: 2.Cc3 d6 (f4, g3, Ac4), 3.Ab5+, 3.c3, 3.Ac4, 3.Cc3, 3.d3 y 4.Dxd4. Las segundas jugadas se enlazan.
+- En `repertoires.test.ts`, añadirlas a `own` y saltar 1.e4 c5 2.Cf3, 2.Cc3 (…e6 o …d6) y 5.Cc3 (…g6 o …a6).
+- **Con blancas**: al escribir contra Kan y Taimanov, mirar `kan` y `taimanov` para no contradecirlas: contra la Kan la más exigente es 5.Ad3; 5.Cxc6 contra la Taimanov ayuda al negro.
 - Orden que ha ido bien: borrador de líneas → `draft.ts` → escribir → `check.ts` → frecuencias → validador → ficha → releer.
 
 **Pendientes para la fase 7 (revisar todo)**

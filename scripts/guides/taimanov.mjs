@@ -398,7 +398,7 @@ S('trasp-d4', 1, 'noabre', '{d4} primero y {Nf3} después', '{d4} first and {Nf3
   'Nxd4',
   ['Nc6', 'Y ya estás en la Taimanov.', 'And you are in the Taimanov.', 'c6d4'],
 ])
-notOpenE6(api, 'Nc6')
+notOpenE6(api)
 S('o-nf3', 1, 'cerrada', '{Nc3} y {Nf3}: la abierta con otro orden', '{Nc3} and {Nf3}: the open by another order', 'e4 c5 Nc3 e6', [
   ['Nf3', 'Todavía puede jugar {d4}.', 'They can still play {d4}.', 'f3d4'],
   ['Nc6', 'La jugada de la Taimanov, también aquí.', 'The Taimanov move, here too.', 'c6d4'],

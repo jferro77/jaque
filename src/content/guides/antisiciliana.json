@@ -2893,58 +2893,82 @@
       "source": "https://explorer.lichess.ovh/masters/pgn/f3LCTmPV"
     },
     {
-      "id": "9BZYKT04",
-      "white": "Vladimir Potkin",
-      "black": "Ian Nepomniachtchi",
-      "place": "Moscú (Rusia)",
-      "year": 2018,
+      "id": "CXekI4rp",
+      "white": "Herbert Gohlke",
+      "black": "Matthias Wahls",
+      "place": "Berlín (Alemania)",
+      "year": 1994,
       "result": "0-1",
-      "lead": "El peón de {d4} se queda solo y las piezas negras mandan.",
-      "san": "e4 c5 c3 Nf6 e5 Nd5 d4 cxd4 Nf3 Nc6 cxd4 d6 Bc4 Nb6 Bb5 Bd7 exd6 e6 Bg5 f6 Be3 Bxd6 Nc3 Nb4 Be2 N4d5 O-O O-O Bd3 Rc8 Rc1 Be8 Nxd5 Nxd5 Rxc8 Qxc8 Qb1 f5 Bd2 Bc6 Re1 Nb4 Bxb4 Bxb4 Rc1 Qd8 a3 Bd6 Qa2 Bxf3 Qxe6+ Kh8",
+      "lead": "Contra el Grand Prix: quien quería atacar acaba con el rey solo.",
+      "san": "e4 c5 f4 d5 e5 Nc6 Nf3 Bg4 h3 Bxf3 Qxf3 e6 c3 g5 Bb5 gxf4 O-O Bh6 d3 Qh4 Bxf4 Bxf4 Qxf4 Qxf4 Rxf4 Ne7 d4 O-O Bxc6 bxc6 dxc5 Ng6 Rg4 Kh8 Rg5 h6 Rh5 Kh7 g3 f6 exf6 Rxf6 Nd2 Rg8 Rf1 Nf4 Rh4 Rxg3+ Kh1 e5 c4 Rd3 Nf3 Ng6 Ng5+ Kg7 Ne6+ Rxe6 cxd5 cxd5 Ra4 a6 Rb4 Nf4 Rb6 Rxh3+ Kg1 Rg3+ Kh1 Reg6 Rxg6+ Kxg6 c6 Kf5 a4 a5 Rc1 Rg8 Rc5 d4",
       "stops": [
         {
-          "at": 6,
-          "text": "El caballo, a {d5}: como en la guía.",
-          "arrow": "d5c3"
+          "at": 4,
+          "text": "El golpe en el centro contra {f4}.",
+          "arrow": "d5e4"
+        },
+        {
+          "at": 8,
+          "text": "Hasta aquí, tu línea: el alfil sale antes de {e6}.",
+          "arrow": "g4f3"
         },
         {
           "at": 16,
-          "text": "Aquí juega {Bd7} antes de cambiar en {e5}: también es buena.",
-          "arrow": "d7c6"
+          "text": "El peón de {f4} ha caído: su ataque se queda sin base."
         },
         {
-          "at": 26,
-          "text": "Un caballo delante del peón solo: así no avanza nunca.",
-          "arrow": "d5e3"
+          "at": 24,
+          "text": "Sin damas ya no hay ataque.",
+          "arrow": "f4e5"
         },
         {
-          "at": 38,
-          "text": "Gana espacio en el flanco de rey.",
-          "arrow": "f5e4"
+          "at": 36,
+          "text": "Ataca la torre, que se aleja sola.",
+          "arrow": "h6g5"
         },
         {
           "at": 44,
-          "text": "Cambia y se queda con los dos alfiles.",
-          "arrow": "b4e1"
+          "text": "Torre frente a su rey. Solo la tapa el caballo, y puede saltar.",
+          "arrow": "g6f4"
         },
         {
-          "at": 49,
-          "text": "La dama va a por {e6}. ¿Qué responde Nepomniachtchi?",
+          "at": 45,
+          "text": "La torre sale a {f1} y deja pasar un golpe. ¿Lo ves?",
           "bad": true,
           "ask": true
         },
         {
-          "at": 50,
-          "text": "Quita el caballo que defendía a su rey. El jaque no importa.",
-          "arrow": "f3e2"
+          "at": 46,
+          "text": "El caballo ataca la torre de {h5}, y el peón de {g3} no puede tomarlo: está clavado.",
+          "arrow": "f4h5"
         },
         {
-          "at": 52,
-          "text": "Se aparta y las blancas se rinden: si {gxf3}, {Qg5+} gana la torre.",
-          "arrow": "f3g2"
+          "at": 47,
+          "text": "La torre se salva. ¿Y ahora?",
+          "ask": true
+        },
+        {
+          "at": 48,
+          "text": "Peón y jaque.",
+          "arrow": "g3g1"
+        },
+        {
+          "at": 58,
+          "text": "Se come el caballo que lo atacaba.",
+          "arrow": "e6e5"
+        },
+        {
+          "at": 66,
+          "text": "Otro peón con jaque.",
+          "arrow": "h3h1"
+        },
+        {
+          "at": 80,
+          "text": "Los peones negros avanzan y el rey blanco no puede salir. Las blancas se rinden.",
+          "arrow": "d4d3"
         }
       ],
-      "source": "https://explorer.lichess.ovh/masters/pgn/9BZYKT04"
+      "source": "https://explorer.lichess.ovh/masters/pgn/CXekI4rp"
     }
   ]
 }

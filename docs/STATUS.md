@@ -3038,4 +3038,21 @@ Pendiente: revisar a mano 10 partidas del usuario. Instalado en el móvil (ver a
 - Pruebas en verde: 1.289 de Vitest, validador completo con Stockfish (lecciones, partidas, repertorios y las 29 guías) y 139 de Playwright. Mirado a 375 px en
   los dos temas y modos; cada idioma, en dos de las cuatro combinaciones.
 - Límites: las partidas no se han contrastado con una segunda fuente. No probado en un móvil de verdad ni instalado (toca en la fase 9).
-- **Siguiente: 6g**, las Sicilianas: ver «Para la 6g» en `docs/plan-aperturas.md`. Después de la 6h, antes de la fase 7, va el bloque «Que abrir la app dé ganas».
+- Siguiente: 6g (hecha en parte, abajo).
+
+### Aperturas a fondo, fase 6g: contra las antisicilianas, Kan y Taimanov (2026-12-29)
+- **Quedan para la 6g-2**: Najdorf, Dragón y la Siciliana abierta con blancas (`n5-w-espanola`). Se partió para no bajar la calidad.
+- **Tres guías nuevas** con negras, en español y en inglés: `antisiciliana` (125 líneas), `kan` (136) y `taimanov` (145). Tres niveles, planes, lo que no hay que hacer,
+  ficha sincera y nueve partidas reales comentadas (Jones – Anand, Popadic – Sedlak, Gohlke – Wahls; Karjakin – Smirin, Saric – Fedorchuk, Felgaer – Rublevsky;
+  Akopian – Giri, Liang – Carlsen, Karjakin – Ivanchuk).
+- `antisiciliana` enseña una vez, para las cuatro Sicilianas, qué hacer si el rival no entra en la abierta. Es lo que más le pasa a un aficionado.
+- **Repertorios**: contra la Alapin y el Smith-Morra, la Kan y la Taimanov juegan ahora …Cf6, como las otras dos. Quien ya tenía las líneas de antes las conserva con su
+  progreso (`was`). Añadida 2.Ac4 en las cuatro, que no estaba.
+- Contestan todo lo que sale al menos en 4 de cada 100 partidas de esa posición (y en 1 de cada 200 de la apertura). Jugadas y errores, con Stockfish.
+- **Dónde salen**: buscador («siciliana», «kan», «taimanov», «alapin», «grand prix», «cerrada», «erizo»…), la ficha de sus repertorios y «Encuentra tu apertura».
+- Tutorial: retocado «Aprende una a fondo».
+- Primera carga: 1.013 KB (+1 KB). Las guías se descargan al abrirlas.
+- Pruebas en verde: 1.298 de Vitest, validador completo con Stockfish (lecciones, partidas, repertorios y las 32 guías) y 141 de Playwright. Mirado a 375 px en
+  los dos temas y modos; cada idioma, en dos de las cuatro combinaciones.
+- Límites: las partidas no se han contrastado con una segunda fuente. No probado en un móvil de verdad ni instalado (toca en la fase 9).
+- **Siguiente: 6g-2**: ver «Para la 6g-2» en `docs/plan-aperturas.md`. Después de la 6h, antes de la fase 7, va el bloque «Que abrir la app dé ganas».

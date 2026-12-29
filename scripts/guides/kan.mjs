@@ -356,7 +356,7 @@ S('trasp-d4', 1, 'noabre', '{d4} primero y {Nf3} después', '{d4} first and {Nf3
   'Nxd4',
   ['a6', 'Y ya estás en la Kan.', 'And you are in the Kan.', 'b7b5'],
 ])
-notOpenE6(api, 'a6')
+notOpenE6(api)
 S('n-nf3', 1, 'cerrada', '{Nc3} y {Nf3}: la abierta con otro orden', '{Nc3} and {Nf3}: the open by another order', 'e4 c5 Nc3 e6', [
   ['Nf3', 'Todavía puede jugar {d4}.', 'They can still play {d4}.', 'f3d4'],
   ['a6', 'La jugada de la Kan, también aquí.', 'The Kan move, here too.', 'b7b5'],

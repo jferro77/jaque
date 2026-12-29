@@ -58,9 +58,9 @@ export function goalValue(goal: Goal, f: OpeningFacts): number {
 
 /**
  * Para jugar tranquilo no basta con que la gente falle poco: tampoco puede entregar nada ni dejarte mal si el rival acierta
- * (la Najdorf, por ejemplo, tiene pocos errores y mucho riesgo).
+ * (la Kan, por ejemplo, tiene pocos errores y algo de riesgo), ni ser una carrera entre dos ataques (la Najdorf y el Dragón).
  */
-export const fitsGoal = (goal: Goal, c: Candidate) => goal !== 'tranquilo' || (riskOf(c.facts) === 1 && !c.gives)
+export const fitsGoal = (goal: Goal, c: Candidate) => goal !== 'tranquilo' || (riskOf(c.facts) === 1 && !c.gives && !c.facts.race)
 
 /** De más a menos adecuada para lo que quieres. */
 export function rankByGoal(goal: Goal, list: Candidate[]): Candidate[] {

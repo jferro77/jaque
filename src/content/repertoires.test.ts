@@ -119,6 +119,42 @@ describe('guías a fondo de una parte de un repertorio', () => {
       }
   })
 
+  it('la Siciliana, vista desde los dos lados: la abierta contesta lo que enseñan las cuatro de negras, y ninguna juega lo que otra da por error', () => {
+    /** Lo que se juega en cada posición, y lo que se marca como error. */
+    const walk = (g: Guide) => {
+      const played = new Map<string, Set<string>>()
+      const wrong = new Map<string, string>()
+      for (const l of g.lines) {
+        const c = new Chess()
+        l.san.split(' ').forEach((san, i) => {
+          const p = pos(c.fen())
+          if (l.mistake === i) wrong.set(`${p} ${san}`, `${g.id}/${l.id}`)
+          played.set(p, (played.get(p) ?? new Set()).add(san))
+          c.move(san)
+        })
+      }
+      return { played, wrong }
+    }
+    const white = walk(guides['./guides/abierta.json'])
+    for (const id of ['kan', 'taimanov', 'dragon', 'najdorf']) {
+      const black = walk(guides[`./guides/${id}.json`])
+      let shared = 0
+      for (const [p, replies] of white.played) {
+        if (p.split(' ')[1] !== 'b') continue
+        for (const san of black.played.get(p) ?? []) {
+          shared++
+          expect([...replies], `${id} enseña ${san} y la abierta no lo contesta: ${p}`).toContain(san)
+          expect(white.wrong.get(`${p} ${san}`), `${id} enseña un error: ${san}`).toBeUndefined()
+        }
+      }
+      expect(shared, id).toBeGreaterThan(3)
+      for (const [key, line] of black.wrong) {
+        const cut = key.lastIndexOf(' ')
+        if (key.split(' ')[1] === 'w') expect(white.played.get(key.slice(0, cut))?.has(key.slice(cut + 1)) ?? false, `la abierta enseña ${line}`).toBe(false)
+      }
+    }
+  })
+
   it('las defensas no se ofrecen: contestan a un gambito, no a tu repertorio', () => {
     for (const g of GUIDES.filter((x) => x.against)) expect(guidesInside(g.color, [{ san: `${g.start} Nf6` }]).some((x) => x.id === g.id)).toBe(false)
   })

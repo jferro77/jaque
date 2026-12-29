@@ -211,7 +211,7 @@
     },
     {
       "id": "gf-e5",
-      "depth": 1,
+      "depth": 2,
       "group": "ag5",
       "name": "{Bg5}, {f4} y {e5}",
       "san": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bg5 e6 f4 Be7 e5 dxe5",
@@ -379,7 +379,7 @@
     },
     {
       "id": "g-bxf6",
-      "depth": 1,
+      "depth": 2,
       "group": "ag5",
       "name": "{Bg5} y cambia en {f6}",
       "san": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bg5 e6 Bxf6 Qxf6",
@@ -507,7 +507,7 @@
     },
     {
       "id": "c-be3",
-      "depth": 1,
+      "depth": 2,
       "group": "ac4",
       "name": "{Bc4} y {Be3}",
       "san": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bc4 e6 Be3 b5 Bb3 Be7",
@@ -652,7 +652,7 @@
     },
     {
       "id": "k-nf5",
-      "depth": 1,
+      "depth": 2,
       "group": "ae2",
       "name": "{Be2} y el caballo a {f5}",
       "san": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be2 e5 Nf5 d5 exd5 Bxf5",
@@ -684,7 +684,7 @@
     },
     {
       "id": "bd3-nf5",
-      "depth": 1,
+      "depth": 2,
       "group": "otras",
       "name": "{Bd3} y el caballo a {f5}",
       "san": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bd3 e5 Nf5 Bxf5",
@@ -844,7 +844,7 @@
     },
     {
       "id": "bf4",
-      "depth": 1,
+      "depth": 2,
       "group": "otras",
       "name": "{Bf4}: una horquilla",
       "san": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bf4 e5",

@@ -268,18 +268,25 @@ test('con 1.d4: el Rehusado se encuentra buscando «gambito de dama»', async ({
   log.check()
 })
 
-test('Caro-Kann, Escandinava, Escocesa, Española, Berlinesa, Kan y Taimanov: buscar su nombre las pone primero, y enlazan las suyas', async ({ page }) => {
-  const log = watchErrors(page)
-  for (const [query, id, name, also] of [
+for (const [title, list] of [
+  ['Caro-Kann, Escandinava, Escocesa, Española y Berlinesa', [
     ['caro kann', 'caro', 'Caro-Kann', 'contra-alien'],
     ['escandinava', 'escandinava', 'Escandinava', 'caro'],
     ['escocesa', 'escocesa', 'Escocesa', 'escoces'],
     ['española', 'espanola', 'Española', 'italiana'],
     ['berlinesa', 'berlinesa', 'Española: Berlinesa', 'doscaballos'],
+  ]],
+  ['las Sicilianas, con blancas y con negras', [
     ['kan', 'kan', 'Siciliana Kan', 'antisiciliana'],
     ['taimanov', 'taimanov', 'Siciliana Taimanov', 'antisiciliana'],
+    ['dragón', 'dragon', 'Siciliana Dragón', 'antisiciliana'],
+    ['najdorf', 'najdorf', 'Siciliana Najdorf', 'antisiciliana'],
+    ['siciliana abierta', 'abierta', 'Siciliana abierta', 'alapin'],
     ['antisicilianas', 'antisiciliana', 'Contra las antisicilianas', 'contra-morra'],
-  ] as const) {
+  ]],
+] as const) test(`${title}: buscar su nombre las pone primero, y enlazan las suyas`, async ({ page }) => {
+  const log = watchErrors(page)
+  for (const [query, id, name, also] of list) {
     await page.goto('/?v=openings')
     await settled(page)
     await page.getByLabel('Buscar apertura').fill(query)
@@ -300,6 +307,7 @@ for (const [id, rep, black] of [
   ['caro', 'n3-e4-caro', true], ['escandinava', 'n2-e4-escandinava', true], ['escocesa', 'n1-w-escocesa', false],
   ['espanola', 'n4-w-espanola', false], ['berlinesa', 'n5-e4-berlinesa', true],
   ['kan', 'n4-e4-kan', true], ['taimanov', 'n4-e4-taimanov', true],
+  ['dragon', 'n5-e4-dragon', true], ['najdorf', 'n5-e4-najdorf', true], ['abierta', 'n5-w-espanola', false],
 ] as const)
   test(`${id}: se aprende su línea principal, con su color, y está unida a su repertorio`, async ({ page }) => {
     const log = watchErrors(page)
@@ -311,8 +319,9 @@ for (const [id, rep, black] of [
     await expect(page.locator(`.cg-wrap.orientation-${black ? 'black' : 'white'}`)).toHaveCount(1)
     await learn(page, { ...l, from: -1 }, black)
     await page.goto(`/?v=openings&rep=${rep}`)
-    // La guía de su propia apertura va la primera.
-    await expect(page.getByTestId('rep-sheet').getByTestId(/^guide-/).first()).toHaveAttribute('data-testid', `guide-${id}`)
+    // La guía de su propia apertura va la primera (la abierta comparte repertorio con la Española).
+    if (id === 'abierta') await expect(page.getByTestId('rep-sheet').getByTestId('guide-abierta')).toBeVisible()
+    else await expect(page.getByTestId('rep-sheet').getByTestId(/^guide-/).first()).toHaveAttribute('data-testid', `guide-${id}`)
     log.check()
   })
 

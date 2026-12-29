@@ -160,7 +160,7 @@ S('gf-bd3-tarde', 2, 'ag5', '{Bg5}, {f4}, enroque largo y {Bd3}', '{Bg5}, {f4}, 
   ['Bd3', 'Todas sus piezas en juego.', 'All their pieces are out.', 'd3e4'],
   ['b5', 'No esperes: tus peones salen ya.', 'Do not wait: your pawns go now.', 'b5b4'],
 ])
-S('gf-e5', 1, 'ag5', '{Bg5}, {f4} y {e5}', '{Bg5}, {f4} and {e5}', 'GF', [
+S('gf-e5', 2, 'ag5', '{Bg5}, {f4} y {e5}', '{Bg5}, {f4} and {e5}', 'GF', [
   ['e5', 'Demasiado pronto.', 'Too early.', 'e5f6'],
   ['dxe5', 'Tomas y atacas el caballo.', 'You take and hit the knight.', 'e5d4'],
 ])
@@ -258,7 +258,7 @@ S('g-qf3-bc4', 3, 'ag5', '{Bg5}, {Qf3} y {Bc4}', '{Bg5}, {Qf3} and {Bc4}', 'G Qf
   ['Bc4', 'Dama y alfil al alcance de un salto.', 'Queen and bishop within one jump.', 'c4e6'],
   ['Ne5', 'Horquilla.', 'A fork.', 'e5f3'],
 ])
-S('g-bxf6', 1, 'ag5', '{Bg5} y cambia en {f6}', '{Bg5} and trades on {f6}', 'G', [
+S('g-bxf6', 2, 'ag5', '{Bg5} y cambia en {f6}', '{Bg5} and trades on {f6}', 'G', [
   ['Bxf6', 'Cambia enseguida.', 'They trade at once.', 'f6d8'],
   ['Qxf6', 'Con la dama: no estropeas tus peones y miras a {d4}.', 'With the queen: your pawns stay healthy and you eye {d4}.', 'f6d4'],
 ])
@@ -336,7 +336,7 @@ S('co-bxb5', 2, 'ac4', '{Bc4}, enroque y sacrificio en {b5}', '{Bc4}, castling a
   ['Bxb5+', 'Da un alfil por dos peones.', 'A bishop for two pawns.', 'b5e8'],
   ['axb5', 'Tómalo: tienes tiempo para defenderte.', 'Take it: you have time to defend.'],
 ])
-S('c-be3', 1, 'ac4', '{Bc4} y {Be3}', '{Bc4} and {Be3}', 'C', [
+S('c-be3', 2, 'ac4', '{Bc4} y {Be3}', '{Bc4} and {Be3}', 'C', [
   ['Be3', 'Apoya {d4}.', 'They back up {d4}.', 'e3d4'],
   ['b5', 'Echas al alfil.', 'You kick the bishop.', 'b5c4'],
   'Bb3',
@@ -424,7 +424,7 @@ S('k-nf3-bg5', 3, 'ae2', '{Be2}, {Nf3} y {Bg5}', '{Be2}, {Nf3} and {Bg5}', 'K Nf
   ['Bg5', 'Quiere cambiar tu caballo.', 'They want to trade your knight.', 'g5f6'],
   ['Be6', 'Otro guardián para {d5}.', 'Another guard for {d5}.', 'e6d5'],
 ])
-S('k-nf5', 1, 'ae2', '{Be2} y el caballo a {f5}', '{Be2} and the knight to {f5}', 'K', [
+S('k-nf5', 2, 'ae2', '{Be2} y el caballo a {f5}', '{Be2} and the knight to {f5}', 'K', [
   ['Nf5', 'Otra vez la casilla mala.', 'The bad square again.', 'f5g7'],
   ['d5', '¡Rompe!', 'Break!', 'd5e4'],
   'exd5',
@@ -446,7 +446,7 @@ S('bd3-nb3', 1, 'otras', '{Bd3} y el caballo a {b3}', '{Bd3} and the knight to {
   'Nb3',
   ['Be7', 'Y enroque. Su alfil choca con su propio peón.', 'Then castle. Their bishop bumps into its own pawn.'],
 ])
-S('bd3-nf5', 1, 'otras', '{Bd3} y el caballo a {f5}', '{Bd3} and the knight to {f5}', 'N Bd3 e5', [
+S('bd3-nf5', 2, 'otras', '{Bd3} y el caballo a {f5}', '{Bd3} and the knight to {f5}', 'N Bd3 e5', [
   ['Nf5', 'Aquí lo defiende el peón.', 'Here the pawn defends it.', 'f5g7'],
   ['Bxf5', 'Cámbialo. Después, prepara {d5}.', 'Trade it. Then prepare {d5}.', 'd6d5'],
 ])
@@ -554,7 +554,7 @@ S('a3-nf3', 3, 'otras', '{a3} y el caballo a {f3}', '{a3} and the knight to {f3}
   ['Nf3', 'Vuelve a casa.', 'It goes home.', 'f3e5'],
   ['Be7', 'Desarrollas.', 'You develop.'],
 ])
-S('bf4', 1, 'otras', '{Bf4}: una horquilla', '{Bf4}: a fork', 'N', [
+S('bf4', 2, 'otras', '{Bf4}: una horquilla', '{Bf4}: a fork', 'N', [
   ['Bf4', 'Alfil y caballo en la misma fila.', 'Bishop and knight on the same rank.', 'f4d6'],
   ['e5', 'Los atacas a los dos con un peón.', 'You hit both with a pawn.', 'e5f4'],
 ])

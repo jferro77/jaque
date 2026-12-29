@@ -5,7 +5,7 @@ import { NOT_CHOSEN, OPENINGS } from '../content/openingIndex'
 import { Chess } from './chessjs'
 import type { Guide } from './guide'
 import type { GuideFacts } from './guideFacts'
-import { movesToLearn, type OpeningFacts } from './openingFacts'
+import { kingsApart, movesToLearn, type OpeningFacts } from './openingFacts'
 import { findGoals, GOALS, rankByGoal, recommend, repIndex, reviveTaste, SLOTS, type Candidate, type Taste } from './openingPick'
 import { SLOT_COLOR, type RepOption } from './repertoire'
 
@@ -42,6 +42,7 @@ describe('el índice de aperturas y sus cifras', () => {
     for (const lines of taught) expect(lines.some((l) => l.san.startsWith(o.start))).toBe(true)
     expect(f.study).toEqual(taught.map((lines) => movesToLearn(lines, color)))
     expect(f.first.reduce((a, b) => a + b)).toBe(100)
+    expect(!!f.race).toBe(kingsApart(taught[0][0].san))
     if (o.guide) expect(f.worst).toBe(GUIDE[o.guide].worst)
   })
 })
@@ -96,7 +97,7 @@ describe('por lo que quieres hacer', () => {
     const study = rankByGoal('poco', ALL).map((c) => c.facts.study[0])
     expect(study).toEqual([...study].sort((a, b) => a - b))
     const calm = ids(rankByGoal('tranquilo', ALL))
-    for (const id of ['danes', 'alien', 'morra', 'stafford', 'evans', 'escoces', 'rey', 'viena', 'najdorf', 'dragon']) expect(calm).not.toContain(id)
+    for (const id of ['danes', 'alien', 'morra', 'stafford', 'evans', 'escoces', 'rey', 'viena', 'kan', 'najdorf', 'dragon', 'abierta']) expect(calm).not.toContain(id)
     for (const goal of GOALS) for (const slot of SLOTS) expect(rankByGoal(goal, ALL.filter((c) => c.entry.slot === slot)).length).toBeGreaterThanOrEqual(3)
   })
 

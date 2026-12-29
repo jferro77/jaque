@@ -15,7 +15,7 @@ import { OPENINGS, type OpeningEntry } from '../src/content/openingIndex.ts'
 import type { Guide } from '../src/lib/guide.ts'
 import { resultShares, type GuideFacts } from '../src/lib/guideFacts.ts'
 import { guidePositions } from '../src/lib/guideFactsBuild.ts'
-import { movesToLearn, type OpeningFacts } from '../src/lib/openingFacts.ts'
+import { kingsApart, movesToLearn, type OpeningFacts } from '../src/lib/openingFacts.ts'
 import { SLOT_COLOR, type RepOption } from '../src/lib/repertoire.ts'
 import { normSan, parseMovetext } from './lib/explorer.ts'
 import { cachedEngine } from './lib/engine.ts'
@@ -229,6 +229,7 @@ else {
       pawns: even(gs, pawnsOff, 1),
       worst: worst[k],
       study: taught(o).map((lines) => movesToLearn(lines, SLOT_COLOR[o.slot])),
+      ...(kingsApart(taught(o)[0][0].san) && { race: true as const }),
     }
     console.log(o.id, JSON.stringify(out[o.id]))
   }

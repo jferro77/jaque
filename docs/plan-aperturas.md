@@ -75,7 +75,8 @@ pequeña: decirlo así. No prometer que un gambito «gana solo».
    - 6e. ✅ **Caro-Kann, Escandinava y Escocesa**. Ver «Lo que deja la fase 6e».
    - 6f. ✅ **Española y Berlinesa**. Ver «Lo que deja la fase 6f».
    - 6g. ✅ **Sicilianas con negras, primera parte: contra las antisicilianas, Kan y Taimanov**. Ver «Lo que deja la fase 6g».
-   - 6g-2 (Najdorf, Dragón y la abierta con blancas) y 6h: pendientes (tabla de tandas, más abajo).
+   - 6g-2. ✅ **Dragón, Najdorf y la Siciliana abierta con blancas**. La 6g entera está hecha. Ver «Lo que deja la fase 6g-2».
+   - 6h: pendiente (tabla de tandas, más abajo).
 
 > **Entre la 6h y la fase 7 va un bloque nuevo: «Que abrir la app dé ganas».** Tendrá su propio plan y se hará en otras sesiones. La revisión final, la
 > optimización y el tutorial (fases 7, 8 y 9) se hacen **después** de ese bloque y lo incluyen.
@@ -242,7 +243,7 @@ Wikipedia. El enlace va en `source` y se ve en la app. Los comentarios son nuest
 | 6e ✅ | Caro-Kann, Escandinava y Escocesa | Las defensas más jugadas contra 1.e4 tras …e5 y la Siciliana, y la otra gran apertura abierta |
 | 6f ✅ | Española y Berlinesa | La Española es la más larga: 94 líneas |
 | 6g ✅ | Lo común a las cuatro Sicilianas con negras (cuando el rival no entra en la abierta), Kan y Taimanov | Se partió para no bajar la calidad |
-| 6g-2 | Dragón y Najdorf con negras. **Y la Siciliana abierta con blancas de `n5-w-espanola`** (20 líneas de nivel 5) | Son las mismas posiciones desde los dos lados: se analizan una vez |
+| 6g-2 ✅ | Dragón y Najdorf con negras. **Y la Siciliana abierta con blancas de `n5-w-espanola`** (20 líneas de nivel 5) | Son las mismas posiciones desde los dos lados: se analizan una vez |
 | 6h | Eslava, Nimzoindia, India de Dama, India de Rey, Grünfeld, Cambio y Catalana | Lo menos jugado a este nivel |
 
 - Muestra: `guide-stats.ts extract` con la raíz más temprana (`e4 c5` para la 6a; `e4 e5` para la 6b).
@@ -261,7 +262,7 @@ Wikipedia. El enlace va en `source` y se ve en la app. Los comentarios son nuest
   actualizar la lista de repertorios de la Alapin si se añade otro.
 - `gambit: true` en `guideIndex.ts` separa los gambitos de las demás aperturas en la lista. Las guías de la fase 6 van sin él.
 
-## Cómo se hace una guía (6g-2 en adelante)
+## Cómo se hace una guía (6h en adelante)
 Todo desde la raíz del repositorio. Plantilla: `scripts/guides/alapin.mjs`; constructor: `scripts/guides/maker.mjs`.
 1. **Partidas**: `guide-stats.ts extract` con la raíz más temprana → `.cache/guides/<id>.txt`.
 2. **Qué responden**: `node scripts/guides/tree.ts <id> <color> "<jugadas>"`, una llamada por rama y varias a la vez (`--procs=3`).
@@ -377,12 +378,36 @@ Todo desde la raíz del repositorio. Plantilla: `scripts/guides/alapin.mjs`; con
 - Datos en `.cache/guides/`: `siciliana.txt` es 1.e4 c5 completo (158.490 partidas, 30 medias jugadas, sin ramas recortadas). Tarda más de un minuto en repasarse
   entera: hacer antes una muestra por rama y pasar varias a la vez.
 
-**Para la 6g-2 (Dragón, Najdorf y la abierta con blancas)**
+**Para la 6g-2 (hecha)**
 - Basta añadir `guide` a `dragon` y `najdorf` en `OPENINGS` y `see: ['antisiciliana', 'contra-morra']` en `GUIDES`.
 - Falta su fichero compartido, como `sin-abierta-e6.mjs` pero con …d6: 2.Cc3 d6 (f4, g3, Ac4), 3.Ab5+, 3.c3, 3.Ac4, 3.Cc3, 3.d3 y 4.Dxd4. Las segundas jugadas se enlazan.
 - En `repertoires.test.ts`, añadirlas a `own` y saltar 1.e4 c5 2.Cf3, 2.Cc3 (…e6 o …d6) y 5.Cc3 (…g6 o …a6).
 - **Con blancas**: al escribir contra Kan y Taimanov, mirar `kan` y `taimanov` para no contradecirlas: contra la Kan la más exigente es 5.Ad3; 5.Cxc6 contra la Taimanov ayuda al negro.
 - Orden que ha ido bien: borrador de líneas → `draft.ts` → escribir → `check.ts` → frecuencias → validador → ficha → releer.
+
+## Lo que deja la fase 6g-2 (Dragón, Najdorf y la abierta con blancas)
+- **Tres guías**: `dragon` (206 líneas: 41, 79 y 86 por nivel) y `najdorf` (200: 43, 75 y 82) con negras, y `abierta` (262: 41, 102 y 119) con blancas, con tres
+  partidas comentadas cada una. **Con esto la 6g entera está hecha.**
+- **La abierta va por la respuesta del rival**: contra …d6, un solo plan (Ae3, f3, Dd2, enroque largo y g4); contra …Cc6, según siga (…e5, …g6, …Cf6, …d6); contra …e6, la
+  Kan (5.Ad3), la Taimanov (Cc3 y Ae3) y …Cf6; y las raras (…a6, …Cf6, …d5, …b6, …g6, …e5). La ficha dice para quién es: la que más promete y la que más estudio pide.
+  La `alapin` sigue siendo la sencilla, y cada una enlaza la otra (`see`).
+- **Blancas contra negras**: una prueba nueva (`repertoires.test.ts`) exige que la abierta conteste todo lo que enseñan Kan, Taimanov, Dragón y Najdorf en las posiciones que
+  comparten, y que ninguna juegue lo que otra marca como error.
+- **`scripts/guides/sin-abierta-d6.mjs`** (`notOpenD6`) es lo común al Dragón y la Najdorf cuando el rival no entra; las segundas jugadas se enlazan a `antisiciliana`.
+- **Dos líneas de repertorio cambiadas, con `was`** (se conservan las jugadas de antes y su progreso): en el Dragón, contra 6.f4 ahora …Cc6; en la Najdorf, 13…O-O en vez de
+  13…Cc5. Las dos, por el motor.
+- La abierta comparte repertorio con la Española (`n5-w-espanola`): en `OPENINGS` va solo con su guía, sin `reps`.
+- Al releer, lo que falló aquí: «nadie cuida b6» cuando la cuidaba la dama, «su rey tiene que moverse» cuando un alfil podía tomar, flechas que atraviesan una pieza,
+  nombres de línea repetidos y avisos que el motor no confirmaba (quitados).
+
+**Para la 6h (Eslava, Nimzoindia, India de Dama, India de Rey, Grünfeld, Cambio y Catalana)**
+- Son siete: partirla si hace falta, como la 6g. Una agrupación natural: Eslava, Cambio y Catalana (…d5); Nimzoindia e India de Dama (…e6); India de Rey y Grünfeld (…g6).
+- **Lo que se comparte, una vez**: qué hacer si el rival no juega c4 (Londres, Cf3 y g3, Trompowsky). Mirar antes lo que ya enseñan `qgd` y `londres`, y seguir el modelo de
+  `antisiciliana` (`met`) o de `sin-abierta-*.mjs`.
+- Nimzoindia e India de Dama se reparten la misma primera parte (3.Cc3 o 3.Cf3): enlazarlas entre sí.
+- Cambio y Catalana son de blancas: comprobar que no contradicen a `qgd`, y ampliar a ellas la prueba «vista desde los dos lados».
+- Las entradas ya están en `OPENINGS` con `reps`: decidir en cada una si pasa a `guide` o conviven.
+- Muestras: `qgd.txt` es solo 1.d4 d5 (vale para Eslava y Cambio); falta sacar 1.d4 Cf6 (`guide-stats.ts extract` con esa raíz).
 
 **Pendientes para la fase 7 (revisar todo)**
 - ~~Flecha «NaN» en la consola~~: arreglada en la 6e (`Board.tsx`). Se dibujaba al quitar el tablero de la pantalla, no al abrirlo.

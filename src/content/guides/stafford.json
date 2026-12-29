@@ -1645,5 +1645,21 @@
       ],
       "source": "https://explorer.lichess.ovh/masters/pgn/YiHFyvbB"
     }
+  ],
+  "traps": [
+    {
+      "id": "cxf2-dama",
+      "title": "El caballo en {f2}",
+      "after": "e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 Nc3 Bc5 Bc4 Ng4 O-O Qh4 h3",
+      "bait": "Nxf2",
+      "best": "Bxf2+",
+      "cost": 25,
+      "text": "Entras con el caballo y atacas su dama. Moverla parece lo único que importa.",
+      "arrow": "d1f3",
+      "fall": "Qf3 Nxh3+ Kh1 Nf2+ Kg1 Qh1#",
+      "win": "Jaque doble tras jaque doble, y mate en el rincón.",
+      "dodge": "Bxf7+ Kf8 Qh5 Nxe4+",
+      "safe": "Si defienden bien, quedas peor… como en todo el Stafford, pero sigues atacando."
+    }
   ]
 }

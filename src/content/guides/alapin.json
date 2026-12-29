@@ -3205,5 +3205,35 @@
       ],
       "source": "https://explorer.lichess.ovh/masters/pgn/HJqTNB75"
     }
+  ],
+  "traps": [
+    {
+      "id": "cc3-d5",
+      "title": "Echa a la dama… y avanza",
+      "after": "e4 c5 c3 Nc6 d4 cxd4 cxd4 d5 exd5 Qxd5 Nf3 Bg4",
+      "bait": "Nc3",
+      "best": "Be2",
+      "cost": 0,
+      "text": "Atacas a la dama y dejas {f3} sin arreglar. Lo natural es llevarla a casa.",
+      "arrow": "c3d5",
+      "fall": "Qd8 d5 Ne5 Nxe5 Bxd1 Bb5+ Qd7 Bxd7+",
+      "win": "Si el caballo salta a {e5}, entregas la dama con jaque y sales con una pieza de más.",
+      "dodge": "Bxf3 gxf3 Qxd4 Qxd4 Nxd4 Nb5",
+      "safe": "Cambiáis damas y tu caballo salta a {b5}: hay juego de sobra."
+    },
+    {
+      "id": "jaque-b5",
+      "title": "El peón de {d4} cuesta la dama",
+      "after": "e4 c5 c3 e6 d4 d5 e5 Nc6 Nf3 cxd4 cxd4 Qb6",
+      "bait": "Bd3",
+      "best": "a3",
+      "cost": 75,
+      "text": "Dejas {d4} atacado dos veces y defendido una. Pero el alfil esconde un jaque.",
+      "arrow": "b6d4",
+      "fall": "Nxd4 Nxd4 Qxd4 Bb5+",
+      "win": "Jaque a la descubierta: tu dama se come la suya.",
+      "dodge": "Bd7 Be2",
+      "safe": "Ahora sí amenaza {d4}: retiras el alfil y sigues bien."
+    }
   ]
 }

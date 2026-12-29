@@ -652,5 +652,17 @@
   "Olvida {e4}: {Nf3}": "Forgets {e4}: {Nf3}",
   "Defiende con {Nc3}": "Defends with {Nc3}",
   "Los peones {d4} y {d3}": "The pawn moves {d4} and {d3}",
-  "Otras segundas jugadas": "Other second moves"
+  "Otras segundas jugadas": "Other second moves",
+  "La dama que ataca sola": "The queen that attacks alone",
+  "Atacas al caballo y dejas que su dama sueñe con el mate en {f7}.": "You hit the knight and let their queen dream of mate on {f7}.",
+  "Un peón frena todo el ataque, y el caballo de {e5} cae.": "One pawn stops the whole attack, and the {e5} knight falls.",
+  "Sigues con un peón de más y todo por desarrollar.": "You are still fine and ready to develop.",
+  "Clavar… a la dama": "Pinning… the queen",
+  "Atacar la dama con {Bg4} parece ganar tiempo. Ella mira a {b7}.": "Hitting the queen with {Bg4} seems to win time. She is looking at {b7}.",
+  "Al salir el alfil, {b7} se queda solo y tu torre también.": "With the bishop gone, {b7} is alone and so is your rook.",
+  "Primero el caballo. Después, el alfil sí ataca a la dama.": "The knight first. Then the bishop really does hit the queen.",
+  "Echar al caballo con {f6}": "Kicking the knight with {f6}",
+  "El caballo de {e5} molesta, y {f6} parece echarlo.": "The {e5} knight is annoying, and {f6} seems to kick it out.",
+  "Abres la diagonal de tu rey y pierdes la torre.": "You open the diagonal to your king and lose the rook.",
+  "Le ofreces el cambio y sigues con tu peón de más.": "You offer a trade and stay a pawn up."
 }

@@ -133,5 +133,13 @@
   "El ordenador te da casi por ganador, pero hay que saberse las primeras jugadas: un paso en falso con el rey y se acaba.": "The computer says you are almost winning, but you must know the first moves: one false step with the king and it is over.",
   "Se sacrifica y sigue con {Nf3}": "Sacrifices and goes on with {Nf3}",
   "Se sacrifica y sigue de otra manera": "Sacrifices and goes on another way",
-  "No se sacrifica": "Does not sacrifice"
+  "No se sacrifica": "Does not sacrifice",
+  "¿Clavar el caballo?": "Pin the knight?",
+  "Apetece clavar el caballo con {Bg4}. Es justo lo que esperan.": "Pinning the knight with {Bg4} is tempting. It is exactly what they are waiting for.",
+  "El caballo salta con jaque y se come tu alfil.": "The knight jumps with check and takes your bishop.",
+  "Rompes en el centro y sigues con una pieza de más.": "You strike in the centre and stay a piece up.",
+  "El peón de {d4} tiene truco": "The {d4} pawn is poisoned",
+  "El peón de {d4} parece gratis. Mira qué hay detrás del alfil: su dama.": "The {d4} pawn looks free. Look behind the bishop: their queen.",
+  "Jaque con el alfil y pierdes la dama.": "A bishop check and you lose your queen.",
+  "Atacas el centro en vez de comer: sigues con una pieza de más.": "Hit the centre instead of grabbing: you stay a piece up."
 }

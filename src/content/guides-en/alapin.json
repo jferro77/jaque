@@ -600,5 +600,13 @@
   "Es sana y tranquila: no das nada y no hay sustos. A cambio, si el rival la conoce, la partida queda igualada.": "It is sound and calm: you give nothing up and nothing blows up. In return, a rival who knows it gets an equal game.",
   "Saca el caballo a {c6}": "Brings the knight to {c6}",
   "Se queda detrás: {d6} o {g6}": "Stays back: {d6} or {g6}",
-  "Otras respuestas": "Other replies"
+  "Otras respuestas": "Other replies",
+  "Echa a la dama… y avanza": "Kick the queen… and push",
+  "Atacas a la dama y dejas {f3} sin arreglar. Lo natural es llevarla a casa.": "You hit the queen and leave {f3} loose. Taking her home is the natural reply.",
+  "Si el caballo salta a {e5}, entregas la dama con jaque y sales con una pieza de más.": "If the knight jumps to {e5}, you give up your queen with check to follow and come out a piece ahead.",
+  "Cambiáis damas y tu caballo salta a {b5}: hay juego de sobra.": "Queens come off and your knight jumps to {b5}: plenty of play.",
+  "El peón de {d4} cuesta la dama": "The {d4} pawn costs a queen",
+  "Dejas {d4} atacado dos veces y defendido una. Pero el alfil esconde un jaque.": "You leave {d4} attacked twice and defended once. But the bishop hides a check.",
+  "Jaque a la descubierta: tu dama se come la suya.": "Discovered check: your queen takes theirs.",
+  "Ahora sí amenaza {d4}: retiras el alfil y sigues bien.": "Now {d4} really is hanging: drop the bishop back and you are fine."
 }

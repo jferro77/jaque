@@ -328,5 +328,9 @@
   "Se retira a {e7}": "Retreats to {e7}",
   "Otras jugadas": "Other moves",
   "No acepta el peón": "Declines the pawn",
-  "No llega al Evans": "Never reaches the Evans"
+  "No llega al Evans": "Never reaches the Evans",
+  "El peón de {c3} envenenado": "The poisoned {c3} pawn",
+  "Otro peón de regalo. Si se lo comen, tu dama entra por {d5}.": "Another free pawn. If they take it, your queen comes in on {d5}.",
+  "Mate en {f7} a la vista: solo lo paran entregando una pieza.": "Mate on {f7} is coming: they can only stop it by giving up a piece.",
+  "Tienes dos peones menos y todas las piezas listas: ataca.": "You are down pawns with every piece ready: attack."
 }

@@ -495,5 +495,17 @@
   "Caballo a {f6}": "Knight to {f6}",
   "Otras cuartas jugadas": "Other fourth moves",
   "No toma en {d4}": "Does not take on {d4}",
-  "No llega a la Escocesa": "Never reaches the Scotch"
+  "No llega a la Escocesa": "Never reaches the Scotch",
+  "El caballo que salta a {d4}": "The knight that jumps to {d4}",
+  "Echas al caballo. El centro de {d4} le llama… y deja {e5} suelto.": "You kick the knight. The {d4} square calls it… and {e5} is left loose.",
+  "Su caballo de {d4} no tiene quien lo defienda: tú sí comes gratis.": "Their {d4} knight has nobody to defend it: you are the one taking for free.",
+  "También te llevas {e5}: un peón de más.": "You still take {e5}: a pawn up.",
+  "Defender el caballo de {e4}": "Saving the {e4} knight",
+  "Dejas que ataquen {f2} con el alfil. Tu dama llega antes.": "You let their bishop hit {f2}. Your queen gets there first.",
+  "Mate en {f7} y caballo de {e4} a la vez: algo cae.": "Mate on {f7} and the {e4} knight at once: something falls.",
+  "Otro jaque doble te devuelve el caballo y mandas tú.": "Another double hit wins the knight back and you are in charge.",
+  "El peón de {f6} no defiende": "The {f6} pawn does not defend",
+  "Cambias en el centro. Comer con el caballo parece lo más natural.": "You trade in the centre. Taking with the knight looks most natural.",
+  "El jaque llega por la diagonal abierta y te llevas el peón y la torre de {h8}.": "The check comes through the open diagonal and you win the pawn and the {h8} rook.",
+  "Su rey ya no puede enrocar tranquilo. Sigues mejor.": "Their king can no longer castle in peace. You are still better."
 }

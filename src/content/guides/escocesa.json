@@ -2628,5 +2628,49 @@
       ],
       "source": "https://explorer.lichess.ovh/masters/pgn/uk4cXCIh"
     }
+  ],
+  "traps": [
+    {
+      "id": "cd4-e5",
+      "title": "El caballo que salta a {d4}",
+      "after": "e4 e5 Nf3 Nc6 d4 Nf6",
+      "bait": "d5",
+      "best": "dxe5",
+      "cost": 0,
+      "text": "Echas al caballo. El centro de {d4} le llama… y deja {e5} suelto.",
+      "arrow": "c6d4",
+      "fall": "Nd4 Nxe5",
+      "win": "Su caballo de {d4} no tiene quien lo defienda: tú sí comes gratis.",
+      "dodge": "Ne7 Nxe5",
+      "safe": "También te llevas {e5}: un peón de más."
+    },
+    {
+      "id": "ac5-dama",
+      "title": "Defender el caballo de {e4}",
+      "after": "e4 e5 Nf3 Nc6 d4 Nf6 dxe5 Nxe4",
+      "bait": "Bc4",
+      "best": "Qd5",
+      "cost": 20,
+      "text": "Dejas que ataquen {f2} con el alfil. Tu dama llega antes.",
+      "arrow": "d1d5",
+      "fall": "Bc5 Qd5",
+      "win": "Mate en {f7} y caballo de {e4} a la vez: algo cae.",
+      "dodge": "d6 Bxf7+ Kxf7 Qd5+",
+      "safe": "Otro jaque doble te devuelve el caballo y mandas tú."
+    },
+    {
+      "id": "f6-dh5",
+      "title": "El peón de {f6} no defiende",
+      "after": "e4 e5 Nf3 Nc6 d4 f6",
+      "bait": "dxe5",
+      "best": "Bc4",
+      "cost": 10,
+      "text": "Cambias en el centro. Comer con el caballo parece lo más natural.",
+      "arrow": "c6e5",
+      "fall": "Nxe5 Nxe5 fxe5 Qh5+ g6 Qxe5+",
+      "win": "El jaque llega por la diagonal abierta y te llevas el peón y la torre de {h8}.",
+      "dodge": "fxe5 Bc4",
+      "safe": "Su rey ya no puede enrocar tranquilo. Sigues mejor."
+    }
   ]
 }

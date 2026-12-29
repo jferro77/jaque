@@ -4737,5 +4737,35 @@
       ],
       "source": "https://explorer.lichess.ovh/masters/pgn/igoizkyc"
     }
+  ],
+  "traps": [
+    {
+      "id": "cb5-c7",
+      "title": "El peón de {b2} envenenado",
+      "after": "d4 d5 Nf3 Nf6 Bf4 c5 e3 Qb6",
+      "bait": "Nc3",
+      "best": "Qc1",
+      "cost": 0,
+      "text": "Dejas {b2} sin defender. Tu caballo ya piensa en {b5} y {c7}.",
+      "arrow": "b6b2",
+      "fall": "Qxb2 Nb5",
+      "win": "Amenazas {Nc7+} con tenedor, y su dama está lejos y en peligro.",
+      "dodge": "a6 dxc5 Qxc5 a3",
+      "safe": "Tienes las piezas fuera y ninguna debilidad."
+    },
+    {
+      "id": "f6-dh5",
+      "title": "El alfil que parece perdido",
+      "after": "d4 d5 Nf3 e6 Bf4 f6",
+      "bait": "e3",
+      "best": "c4",
+      "cost": 30,
+      "text": "Con {g5} creen que cazan tu alfil. Tu dama tiene la diagonal abierta.",
+      "arrow": "g7g5",
+      "fall": "g5 Nxg5 fxg5 Qh5+",
+      "win": "Jaque: su rey sale de casa y tu alfil salta a {e5}.",
+      "dodge": "c5 c4",
+      "safe": "Nada ha cambiado: desarrollas y él ha debilitado su rey."
+    }
   ]
 }

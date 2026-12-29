@@ -1,5 +1,5 @@
 import { useMemo, useState, type ReactNode } from 'react'
-import { FEW_GAMES, fenAfterSans, sansOf, trapKey, trapLines, trapSan, trapShare, type Guide, type GuideStats, type GuideTrap } from '../../lib/guide'
+import { FEW_GAMES, fenAfterSans, sansOf, trapBite, trapKey, trapLines, trapSan, trapShare, type Guide, type GuideStats, type GuideTrap } from '../../lib/guide'
 import { openingXp } from '../../lib/xp'
 import { t } from '../../i18n'
 import { GameButton } from '../../ui/game'
@@ -39,7 +39,7 @@ export function Bites({ share, theirs }: { share: { pct: number; of: number } | 
 
 export function TrapList({ guide, stats, done, onPart }: { guide: Guide; stats: GuideStats; done: Record<string, number>; onPart: (key: string) => void }) {
   const groups = [
-    { theirs: false, title: t('Las que pones tú'), hint: t('Un cebo no es la mejor jugada: mira lo que cuesta si no pican.') },
+    { theirs: false, title: t('Las que pones tú'), hint: t('Un cebo no suele ser la mejor jugada: mira lo que cuesta si no pican.') },
     { theirs: true, title: t('Las que te ponen a ti'), hint: '' },
   ]
   return (
@@ -97,6 +97,7 @@ export function TrapRun({ guide, stats, trap, next, onExit, onPart, onPlay }: { 
   const at = sansOf(base).length
   const [fall, dodge] = [sansOf(trap.fall), sansOf(trap.dodge)]
   const share = trapShare(stats, trap)
+  const bite = trapBite(trap)
   const finish = (saved?: Promise<unknown>) => {
     setPhase('done')
     juice('level')
@@ -119,7 +120,7 @@ export function TrapRun({ guide, stats, trap, next, onExit, onPart, onPlay }: { 
           <Scene icon="trap" color={GOLD} label={trap.theirs ? t('Su cebo') : t('El cebo')} move={plyLabel(at - 1, trap.bait)} fen={fenAfterSans(base)} guide={guide}>
             {trap.text}
           </Scene>
-          <Scene icon={trap.theirs ? 'crack' : 'party'} color={trap.theirs ? BAD : OK} label={trap.theirs ? t('Si picas') : t('Si pica')} move={plyLabel(at, fall[0])} fen={fenAfterSans(`${base} ${trap.fall}`)} guide={guide}>
+          <Scene icon={trap.theirs ? 'crack' : 'party'} color={trap.theirs ? BAD : OK} label={trap.theirs ? t('Si picas') : t('Si pica')} move={plyLabel(bite.ply, bite.move)} fen={fenAfterSans(`${base} ${trap.fall}`)} guide={guide}>
             {trap.win}
             <Bites share={share} theirs={trap.theirs} />
           </Scene>
@@ -129,7 +130,8 @@ export function TrapRun({ guide, stats, trap, next, onExit, onPart, onPlay }: { 
         </ol>
         {!trap.theirs && (
           <p className="rounded-[14px] bg-gray-700/40 px-3 py-2 text-sm text-gray-300" data-testid="trap-cost">
-            {t('Lo mejor aquí es {move}.', { move: plyLabel(at - 1, trap.best!) })} {trap.cost! < 10 ? t('El cebo vale casi lo mismo.') : costText(trap.cost!)}
+            {trap.best === trap.bait ? t('Esta vez el cebo es también la mejor jugada.') : t('Lo mejor aquí es {move}.', { move: plyLabel(at - 1, trap.best!) })}{' '}
+            {trap.best === trap.bait ? '' : trap.cost! < 10 ? t('El cebo vale casi lo mismo.') : costText(trap.cost!)}
           </p>
         )}
         <GameButton icon="bolt" className="w-full" onClick={() => setPhase('fall')}>

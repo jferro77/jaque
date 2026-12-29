@@ -1364,5 +1364,21 @@
       ],
       "source": "https://explorer.lichess.ovh/masters/pgn/OiJhsEZD"
     }
+  ],
+  "traps": [
+    {
+      "id": "ce7-cg5",
+      "title": "El caballo que tapa a su rey",
+      "after": "e4 e5 Nc3 Nf6 f4 Nc6 fxe5 Nxe5 d4 Ng6 e5 Ng8 Nf3 Bb4",
+      "bait": "Bc4",
+      "best": "h4",
+      "cost": 15,
+      "text": "Desarrollas mirando a {f7}. Ellos aún tienen los caballos en casa y sacan uno a {e7}.",
+      "arrow": "c4f7",
+      "fall": "N8e7 Ng5",
+      "win": "Dos piezas contra {f7} y el caballo de {e7} estorba: no hay buena defensa.",
+      "dodge": "d5 Bd3 N8e7 O-O",
+      "safe": "Tienes más centro y tu rey ya está seguro."
+    }
   ]
 }

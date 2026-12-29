@@ -340,5 +340,9 @@
   "Ataca con {e5}": "Attacks with {e5}",
   "Otras jugadas": "Other moves",
   "No cambia los caballos": "Does not swap the knights",
-  "No se come el peón": "Does not take the pawn"
+  "No se come el peón": "Does not take the pawn",
+  "El caballo en {f2}": "The knight on {f2}",
+  "Entras con el caballo y atacas su dama. Moverla parece lo único que importa.": "Your knight breaks in and hits the queen. Moving her seems to be all that matters.",
+  "Jaque doble tras jaque doble, y mate en el rincón.": "Double check after double check, and mate in the corner.",
+  "Si defienden bien, quedas peor… como en todo el Stafford, pero sigues atacando.": "If they defend well you are worse… as always in the Stafford, but still attacking."
 }

@@ -32,7 +32,7 @@ import { parseInfo } from '../src/lib/uci.ts'
 import { practiceWarnings, quizLengthStats, quizLengthWarnings } from '../src/lib/lessonRules.ts'
 import { badMoveMarks, translationErrors } from '../src/lib/lessonI18n.ts'
 import type { Lesson } from '../src/content/schema.ts'
-import { assessGuideMove, assessTrap, checkGuide, guideTexts, trapSan, uncovered, type Guide, type GuideStats } from '../src/lib/guide.ts'
+import { assessGuideMove, assessTrap, checkGuide, guideTexts, trapBite, uncovered, type Guide, type GuideStats } from '../src/lib/guide.ts'
 import { GUIDES } from '../src/content/guideIndex.ts'
 import type { GuideFacts } from '../src/lib/guideFacts.ts'
 import { guideFacts, guidePositions } from '../src/lib/guideFactsBuild.ts'
@@ -396,7 +396,7 @@ async function validateGuides() {
       for (const l of g.lines)
         if (l.from && !stats.pos[l.san.split(' ').slice(0, l.from).join(' ')]) errors.push(`${l.id}: sin frecuencias (node scripts/guide-stats.ts write ${id})`)
       if (JSON.stringify(guideFacts(g, stats, facts[id]?.worst)) !== JSON.stringify(facts[id])) warnings.push('la ficha sincera está anticuada: node scripts/guide-facts.ts')
-      for (const t of g.traps ?? []) if (!stats.pos[trapSan(t)]) errors.push(`${t.id}: sin frecuencias (node scripts/guide-stats.ts traps ${id})`)
+      for (const t of g.traps ?? []) if (!stats.pos[trapBite(t).san]) errors.push(`${t.id}: sin frecuencias (node scripts/guide-stats.ts traps ${id})`)
       for (const u of uncovered(g, stats)) errors.push(`respuesta frecuente sin contestar: ${u}`)
     } else errors.push(`faltan las frecuencias: node scripts/guide-stats.ts write ${id}`)
     const dict: Record<string, string> = existsSync(join(ROOT, 'src', 'content', 'guides-en', `${id}.json`)) ? read('guides-en', `${id}.json`) : {}
@@ -411,7 +411,7 @@ async function validateGuides() {
     if (!errors.length && !flag('fast') && ENGINE) {
       await fill([
         ...moves.flatMap((m): [string, string | null][] => [[m.fen, null], ...[m.san, ...m.also].map((s): [string, string] => [m.fen, s])]),
-        ...traps.flatMap((t): [string, string | null][] => [t.bait, t.fall, t.punish, t.dodge, ...(t.best ? [t.best] : []), ...t.rest].flatMap((m): [string, string | null][] => [[m.fen, null], [m.fen, m.san]])),
+        ...traps.flatMap((t): [string, string | null][] => [t.bait, t.fall, t.punish, t.last, t.dodge, ...(t.best ? [t.best] : []), ...t.rest].flatMap((m): [string, string | null][] => [[m.fen, null], [m.fen, m.san]])),
         ...faults.flatMap((f): [string, string | null][] => [[f.fen, f.good ?? null], [f.fen, f.san]]),
       ])
       for (const m of moves) {

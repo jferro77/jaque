@@ -592,5 +592,9 @@
   "Primero {Nf3}: la Catalana y más": "{Nf3} first: the Catalan and more",
   "Otras terceras jugadas": "Other third moves",
   "El Londres: {Bf4}": "The London: {Bf4}",
-  "No juega {c4}": "Never plays {c4}"
+  "No juega {c4}": "Never plays {c4}",
+  "La trampa del elefante": "The Elephant Trap",
+  "Tu caballo de {f6} está clavado, así que {d5} parece un peón gratis.": "Your {f6} knight is pinned, so {d5} looks like a free pawn.",
+  "Entregas la dama y el jaque de {b4} te la devuelve: ganas una pieza.": "You give up the queen and the check on {b4} wins her back: you gain a piece.",
+  "Es una defensa normal y buena: tapas la clavada y enrocas.": "It is a normal, good defence: break the pin and castle."
 }

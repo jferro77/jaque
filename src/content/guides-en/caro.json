@@ -719,5 +719,17 @@
   "La Clásica: {Nc3} o {Nd2}": "The Classical: {Nc3} or {Nd2}",
   "Segunda jugada {Nc3}": "Second move {Nc3}",
   "Otras terceras jugadas": "Other third moves",
-  "Otras segundas jugadas": "Other second moves"
+  "Otras segundas jugadas": "Other second moves",
+  "El sacrificio que no funciona": "The sacrifice that does not work",
+  "Desarrollas y dejas {f7} «libre». Quien conoce el Gambito Alien pica solo.": "You develop and leave {f7} “free”. Anyone who knows the Alien Gambit walks right in.",
+  "Con tu alfil ya fuera, su ataque no llega: tienes una pieza de más.": "With your bishop already out, the attack never arrives: you are a piece up.",
+  "Cambias alfiles y echas al caballo, sin problemas.": "You trade bishops and kick the knight, no problems.",
+  "El regalo de {d3}": "The {d3} gift",
+  "Te regalan un peón y su caballo se queda en {g5}. ¿Lo echas con {h6}?": "They give you a pawn and leave a knight on {g5}. Kick it with {h6}?",
+  "El rey come, el alfil da jaque y pierdes la dama.": "The king takes, the bishop checks and you lose your queen.",
+  "Tapas la columna de la dama y te quedas el peón.": "You block the queen’s file and keep the pawn.",
+  "El alfil encerrado": "The bishop with no way out",
+  "Parece una jugada rara. Prepara {g4} y {h5} para cazar tu alfil.": "It looks like an odd move. It prepares {g4} and {h5} to hunt your bishop.",
+  "Entre los peones, tu alfil no tiene casillas.": "Between the pawns, your bishop has no squares.",
+  "Con {h5} frenas los peones y el alfil respira.": "With {h5} you stop the pawns and the bishop can breathe."
 }

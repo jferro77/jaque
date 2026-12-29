@@ -20,7 +20,7 @@ import { availableParallelism } from 'node:os'
 import { PassThrough } from 'node:stream'
 import { isMainThread, parentPort, Worker, workerData } from 'node:worker_threads'
 import { normSan, parseMovetext } from './lib/explorer.ts'
-import { fenAfterSans, guideTurn, prefix, sansOf, startsOf, trapSan, type Guide, type GuideStats } from '../src/lib/guide.ts'
+import { fenAfterSans, guideTurn, prefix, sansOf, startsOf, trapBite, type Guide, type GuideStats } from '../src/lib/guide.ts'
 import { guideReplies, mergeReplies, readGuideGames, type Replies } from './lib/guideStats.ts'
 
 const MONTH = '2026-11'
@@ -98,12 +98,12 @@ async function at() {
 async function trapPos(id: string, g: Guide): Promise<GuideStats['pos']> {
   const traps = g.traps ?? []
   if (!traps.length) return {}
-  const seen = await count(id, traps.map((t) => trapSan(t).split(' ')))
+  const seen = await count(id, traps.map((t) => trapBite(t).san.split(' ')))
   return Object.fromEntries(
     traps.map((t) => {
-      const r = seen.get(trapSan(t))!
-      const falls = new Set(traps.filter((x) => trapSan(x) === trapSan(t)).map((x) => normSan(sansOf(x.fall)[0])))
-      return [trapSan(t), { n: r.moved, moves: r.moves.filter((m) => falls.has(m.san) || (m.n >= 3 && m.n * 100 >= r.moved)).map((m) => [m.san, m.n, m.white]) }]
+      const r = seen.get(trapBite(t).san)!
+      const falls = new Set(traps.filter((x) => trapBite(x).san === trapBite(t).san).map((x) => normSan(trapBite(x).move)))
+      return [trapBite(t).san, { n: r.moved, moves: r.moves.filter((m) => falls.has(m.san) || (m.n >= 3 && m.n * 100 >= r.moved)).map((m) => [m.san, m.n, m.white]) }]
     }),
   )
 }
@@ -116,7 +116,7 @@ async function writeTraps() {
     // Las que ya cuentan las líneas se quedan como están.
     stats.pos = { ...(await trapPos(id, g)), ...stats.pos }
     writeFileSync(file, JSON.stringify({ ...stats, pos: Object.fromEntries(Object.entries(stats.pos)) }) + '\n')
-    console.log(`${id}: ${(g.traps ?? []).map((t) => { const p = stats.pos[trapSan(t)]; return `${t.id} ${p.moves.find((m) => m[0] === normSan(sansOf(t.fall)[0]))?.[1] ?? 0}/${p.n}` }).join(' · ')}`)
+    console.log(`${id}: ${(g.traps ?? []).map((t) => { const p = stats.pos[trapBite(t).san]; return `${t.id} ${p.moves.find((m) => m[0] === normSan(trapBite(t).move))?.[1] ?? 0}/${p.n}` }).join(' · ')}`)
   }
 }
 

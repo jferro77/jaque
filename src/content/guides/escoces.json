@@ -1773,5 +1773,35 @@
       ],
       "source": "https://explorer.lichess.ovh/masters/pgn/LYQp8NCH"
     }
+  ],
+  "traps": [
+    {
+      "id": "ab4-be7",
+      "title": "El alfil que vuelve a casa",
+      "after": "e4 e5 Nf3 Nc6 d4 exd4 Bc4 Bb4+ c3 dxc3",
+      "bait": "bxc3",
+      "best": "O-O",
+      "cost": 10,
+      "text": "Atacas al alfil. Lo prudente parece llevarlo a {e7}.",
+      "arrow": "d1d5",
+      "fall": "Be7 Qd5",
+      "win": "Mate en {f7} a la vista: para evitarlo tienen que perder una pieza.",
+      "dodge": "Ba5 O-O",
+      "safe": "Tienes un peón menos y mucho desarrollo a cambio."
+    },
+    {
+      "id": "cg5-ce5",
+      "title": "Defender {f7} a la ligera",
+      "after": "e4 e5 Nf3 Nc6 d4 exd4 Bc4 Bc5",
+      "bait": "Ng5",
+      "best": "c3",
+      "cost": 25,
+      "text": "Dos piezas contra {f7}. Atacar tu alfil con {Ne5} parece resolverlo.",
+      "arrow": "g5f7",
+      "fall": "Ne5 Nxf7 Nxf7 Bxf7+ Kxf7 Qh5+",
+      "win": "Recuperas la pieza con jaque doble… y ganas el alfil de {c5}.",
+      "dodge": "Nh6 O-O",
+      "safe": "Defendido {f7}, enrocas y buscas el centro."
+    }
   ]
 }

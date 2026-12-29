@@ -177,5 +177,9 @@
   "Saca el caballo: {Nf3}": "Develops with {Nf3}",
   "Dama a {f3}": "Queen to {f3}",
   "Cambia en {e4}": "Trades on {e4}",
-  "Otras jugadas": "Other moves"
+  "Otras jugadas": "Other moves",
+  "El peón que te quita el centro": "The pawn that takes your centre",
+  "Atacan {e5} y defenderlo con {Nc6} parece lógico.": "They hit {e5} and defending it with {Nc6} seems logical.",
+  "Te echan los dos caballos a empujones y se quedan el centro.": "They push both your knights around and own the centre.",
+  "Contestas en el centro y tu caballo se planta en {e4}.": "You hit back in the centre and your knight lands on {e4}."
 }

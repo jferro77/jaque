@@ -2114,5 +2114,49 @@
       ],
       "source": "https://explorer.lichess.ovh/masters/pgn/rF7gefFf"
     }
+  ],
+  "traps": [
+    {
+      "id": "dama-d4",
+      "title": "La dama que come gratis",
+      "after": "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nf6 Ng5 h6 Nxf7 Kxf7",
+      "bait": "Bd3",
+      "best": "Nf3",
+      "cost": 100,
+      "text": "El peón de {d4} parece suelto. Pero el alfil tapa a tu dama, y se va a apartar con jaque.",
+      "arrow": "d8d4",
+      "fall": "Qxd4 Bg6+ Kxg6 Qxd4",
+      "win": "Entregas el alfil y te llevas la dama.",
+      "dodge": "c5 dxc5 Nc6 Nf3",
+      "safe": "Sigues con el caballo entregado, como siempre en el Alien: desarrolla deprisa."
+    },
+    {
+      "id": "peon-d5",
+      "title": "El peón que avanza",
+      "after": "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nf6 Ng5 h6 Nxf7 Kxf7 Nf3 Ng4 Bd3 c5",
+      "bait": "d5",
+      "best": "d5",
+      "cost": 0,
+      "text": "Si el caballo se va de {f6}, avanza el peón. La dama puede comerlo… y ya no hay quien la vengue.",
+      "arrow": "d8d5",
+      "fall": "Qxd5 Bg6+ Kxg6 Qxd5",
+      "win": "Entregas el alfil con jaque y ganas la dama.",
+      "dodge": "Kg8 O-O Nf6 Ne5",
+      "safe": "No pierdes nada: el peón de {d5} estorba y sigues atacando."
+    },
+    {
+      "id": "dama-ne5",
+      "title": "El caballo que destapa {d4}",
+      "after": "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nf6 Ng5 e6 Bd3 Be7 N1f3 O-O",
+      "bait": "Ne5",
+      "best": "O-O",
+      "cost": 35,
+      "text": "Al irse el caballo, nadie defiende {d4}. La dama lo ve gratis.",
+      "arrow": "d8d4",
+      "fall": "Qxd4 Bxh7+ Nxh7 Qxd4",
+      "win": "Jaque del alfil y tu dama se come la suya.",
+      "dodge": "c5 dxc5",
+      "safe": "No pasa nada: tu caballo de {e5} es fuerte y sigues atacando."
+    }
   ]
 }

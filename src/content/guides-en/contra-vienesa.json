@@ -360,5 +360,9 @@
   "Alfil a {c4}: la horquilla": "Bishop to {c4}: the fork",
   "Se queda tranquilo con {d3}": "Stays quiet with {d3}",
   "Abre con {d4}": "Opens with {d4}",
-  "Otras jugadas": "Other moves"
+  "Otras jugadas": "Other moves",
+  "El peón que te quita el centro": "The pawn that takes your centre",
+  "Atacan {e5} y defenderlo con {Nc6} parece lógico.": "They hit {e5} and defending it with {Nc6} seems logical.",
+  "Te echan los dos caballos a empujones y se quedan el centro.": "They push both your knights around and own the centre.",
+  "Contestas en el centro y tu caballo se planta en {e4}.": "You hit back in the centre and your knight lands on {e4}."
 }

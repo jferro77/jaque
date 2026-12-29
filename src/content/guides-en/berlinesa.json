@@ -502,5 +502,13 @@
   "Cambia en {c6}": "Trades on {c6}",
   "El final berlinés: {d4}": "The Berlin endgame: {d4}",
   "Otras jugadas": "Other moves",
-  "No juega la Española": "Does not play the Ruy Lopez"
+  "No juega la Española": "Does not play the Ruy Lopez",
+  "El peón de {e5} suelto": "The loose {e5} pawn",
+  "Dejas {e5} sin defensa. Al comerlo olvidan que tu dama tiene {d4}.": "You leave {e5} undefended. When they take it they forget your queen has {d4}.",
+  "Amenazas mate en {f2} y el caballo a la vez: ganas pieza.": "You threaten mate on {f2} and the knight at once: you win a piece.",
+  "No has perdido nada: defiendes {e5} y sigues desarrollando.": "Nothing lost: you defend {e5} and keep developing.",
+  "Defender con {d5}": "Backing it up with {d5}",
+  "Apetece sostener el caballo con {d5}. Tu rey sigue en la columna abierta.": "Propping the knight up with {d5} is tempting. Your king is still on the open file.",
+  "El caballo está clavado delante de tu rey: lo ataca un peón y lo pierdes.": "The knight is stuck in front of your king: a pawn hits it and you lose it.",
+  "El caballo se retira atacando y tapas la columna.": "The knight drops back with a threat and you block the file."
 }

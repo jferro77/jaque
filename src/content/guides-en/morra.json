@@ -511,5 +511,9 @@
   "Es un gambito sano: para el motor quedas solo un poco peor. Pero si se defiende bien y no sacas nada, jugarás con un peón menos.": "It is a sound gambit: for the engine you end up only slightly worse. But if they defend well and you get nothing for it, you will be playing a pawn down.",
   "Se come el peón": "They take the pawn",
   "No acepta el regalo": "They decline the gift",
-  "Ni siquiera toma en {d4}": "They do not even take on {d4}"
+  "Ni siquiera toma en {d4}": "They do not even take on {d4}",
+  "La trampa siberiana": "The Siberian Trap",
+  "El caballo de {g4} parece pedir {h3}. Su dama mira a {h2}.": "The {g4} knight seems to beg for {h3}. Their queen is eyeing {h2}.",
+  "Atacan tu dama y amenazan mate en {h2}: la pierdes.": "They hit your queen and threaten mate on {h2}: you lose her.",
+  "La torre controla {d4} y el caballo ataca su dama.": "The rook covers {d4} and the knight hits their queen."
 }

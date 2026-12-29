@@ -391,5 +391,17 @@
   "Toma y defiende con {g5}": "Takes and defends with {g5}",
   "Toma y juega otra cosa": "Takes, then something else",
   "Saca el caballo: {Nc6}": "Develops with {Nc6}",
-  "No toma en {f4}": "Does not take on {f4}"
+  "No toma en {f4}": "Does not take on {f4}",
+  "El peón de {f6} no defiende": "The {f6} pawn does not defend",
+  "Cambias peones. Casi todos vuelven a comer sin mirar la diagonal de su rey.": "You trade pawns. Almost everyone takes back without checking the diagonal to their king.",
+  "Jaque, jaque… y la torre de {h8} es tuya.": "Check, check… and the {h8} rook is yours.",
+  "Sigues con buen centro y su enroque es difícil.": "You keep a good centre and they will struggle to castle.",
+  "Defender {f4} con {g5}": "Holding {f4} with {g5}",
+  "Desarrollas. Ellos quieren guardar su peón con {g5}.": "You develop. They want to hold their pawn with {g5}.",
+  "Entregas el caballo y el jaque lleva al mate.": "You give up the knight and the check leads to mate.",
+  "Recuperas espacio y mantienes el centro.": "You gain space and keep the centre.",
+  "El jaque de {h4}": "The {h4} check",
+  "Echar al caballo con {d3} parece ganar tiempo. Tu rey no tiene peón en {f2}.": "Kicking the knight with {d3} seems to gain time. Your king has no pawn on {f2}.",
+  "El jaque rompe tu flanco y te cuesta una torre.": "The check tears your kingside open and costs you a rook.",
+  "Con el caballo en {f3} se acabó el jaque.": "With the knight on {f3} there is no more check."
 }

@@ -428,5 +428,17 @@
   "Toma tu caballo en {f7}": "They take your knight on {f7}",
   "No lo toma": "They do not take it",
   "No ataca tu caballo con {h6}": "They do not attack your knight with {h6}",
-  "Se sale antes": "They deviate earlier"
+  "Se sale antes": "They deviate earlier",
+  "La dama que come gratis": "The queen grabs a free pawn",
+  "El peón de {d4} parece suelto. Pero el alfil tapa a tu dama, y se va a apartar con jaque.": "The pawn on {d4} looks loose. But your bishop hides your queen, and it will move away with check.",
+  "Entregas el alfil y te llevas la dama.": "You give up the bishop and win the queen.",
+  "Sigues con el caballo entregado, como siempre en el Alien: desarrolla deprisa.": "You are still a knight down, as always in the Alien Gambit: develop fast.",
+  "El peón que avanza": "The pawn that marches on",
+  "Si el caballo se va de {f6}, avanza el peón. La dama puede comerlo… y ya no hay quien la vengue.": "Once the knight leaves {f6}, push the pawn. The queen can take it… and nobody can avenge her.",
+  "Entregas el alfil con jaque y ganas la dama.": "You give up the bishop with check and win the queen.",
+  "No pierdes nada: el peón de {d5} estorba y sigues atacando.": "You lose nothing: the pawn on {d5} gets in their way and you keep attacking.",
+  "El caballo que destapa {d4}": "The knight uncovers {d4}",
+  "Al irse el caballo, nadie defiende {d4}. La dama lo ve gratis.": "With the knight gone, nobody defends {d4}. The queen sees it for free.",
+  "Jaque del alfil y tu dama se come la suya.": "A bishop check, and your queen takes theirs.",
+  "No pasa nada: tu caballo de {e5} es fuerte y sigues atacando.": "No harm done: your knight on {e5} is strong and you keep attacking."
 }

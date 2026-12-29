@@ -273,5 +273,9 @@
   "Toma en {f4}": "Takes on {f4}",
   "Contraataca con {d5}": "Hits back with {d5}",
   "Defiende con otra jugada": "Defends another way",
-  "No sale a {f6}": "Does not go to {f6}"
+  "No sale a {f6}": "Does not go to {f6}",
+  "El caballo que tapa a su rey": "The knight that smothers its king",
+  "Desarrollas mirando a {f7}. Ellos aún tienen los caballos en casa y sacan uno a {e7}.": "You develop with an eye on {f7}. Their knights are still at home, and one steps out to {e7}.",
+  "Dos piezas contra {f7} y el caballo de {e7} estorba: no hay buena defensa.": "Two pieces hit {f7} and the {e7} knight is in the way: there is no good defence.",
+  "Tienes más centro y tu rey ya está seguro.": "You have more of the centre and your king is already safe."
 }

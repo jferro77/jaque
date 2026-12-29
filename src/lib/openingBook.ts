@@ -278,7 +278,11 @@ export interface TrapHit {
   fell: boolean
 }
 
-export const trapHit = (trap: GuideTrap, moves: string[], ply: number): TrapHit => ({ trap, ply, fell: normSan(moves[ply + 1] ?? '') === normSan(sansOf(trap.fall)[0]) })
+export const trapHit = (trap: GuideTrap, moves: string[], ply: number): TrapHit => ({
+  trap,
+  ply,
+  fell: sansOf(trap.fall).slice(0, (trap.miss ?? 0) + 1).every((san, i) => normSan(moves[ply + 1 + i] ?? '') === normSan(san)),
+})
 
 /**
  * Cómo se siguió la apertura en una partida: null si no llegó a ella. `trap`: pusiste una de sus trampas. `slip`: tu primera jugada distinta de la que se

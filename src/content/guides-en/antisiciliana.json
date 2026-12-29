@@ -565,5 +565,13 @@
   "Abre ya: {d4}": "Opens at once: {d4}",
   "El Grand Prix: {f4}": "The Grand Prix: {f4}",
   "Tranquilas y raras": "Quiet and rare moves",
-  "Sale la dama": "The queen comes out"
+  "Sale la dama": "The queen comes out",
+  "La dama clavada": "The pinned queen",
+  "Parece que solo ocupas el centro. En realidad abres la diagonal del alfil hacia su dama.": "It looks like a simple centre grab. In fact you open your bishop’s diagonal towards their queen.",
+  "La dama está clavada delante del rey: cae por un alfil.": "The queen is pinned to the king: she falls for a bishop.",
+  "Si aparta la dama, desarrollas con más centro.": "If the queen steps away, you develop with more of the centre.",
+  "El peón que abre {h4}": "The pawn that opens {h4}",
+  "Ofreces un peón. Con {f4} jugado, a su rey le falta la puerta.": "You offer a pawn. With {f4} played, their king has lost its front door.",
+  "Jaque, el rey sale a pasear y tú recuperas el peón con otro jaque.": "Check, the king goes for a walk and you regain the pawn with another check.",
+  "Te quedas con el peón de {f4} y la partida sigue igualada.": "You take on {f4} and the game stays level."
 }

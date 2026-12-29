@@ -114,12 +114,15 @@ export default function OpeningGuide({ id, ...nav }: Nav & { id: string }) {
   return <Loaded {...data} progress={progress} {...nav} />
 }
 
+/** La pestaña abierta de cada guía: se queda al volver de una parte. */
+const lastTab = new Map<string, Tab>()
+
 function Loaded({ guide, stats, progress, part, level, onPart, onExit, onGuide, onPlay, onGame }: LoadedGuide & Nav & { progress: GuideProgress }) {
   const practice = usePractice(guide)
   const games = useYourGames(practice?.book)
   const depth = (progress.depth || 1) as Depth
-  /** La pestaña abierta: se queda al volver de una parte. */
-  const [tab, setTab] = useState<Tab>(part?.startsWith('t:') ? 'traps' : 'if')
+  const [tab, setTabState] = useState<Tab>(part?.startsWith('t:') ? 'traps' : (lastTab.get(guide.id) ?? 'if'))
+  const setTab = (next: Tab) => (lastTab.set(guide.id, next), setTabState(next))
   if (!practice) return <p className="text-gray-400">{t('Cargando…')}</p>
   const play = (fen: string) => onPlay(fen, guide.color, guide.name)
   const lines = practice.lines.filter((l) => l.line.depth <= depth)

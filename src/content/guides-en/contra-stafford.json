@@ -112,5 +112,13 @@
   "Si te sabes las tres jugadas, quedas claramente mejor. Si improvisas, te pueden dar mate en ocho.": "If you know the three moves, you are clearly better. If you improvise, you can get mated in eight.",
   "Prepara el ataque con {h5}": "Prepares the attack with {h5}",
   "Otras respuestas a {d3}": "Other replies to {d3}",
-  "Retoma de otra manera": "Recaptures another way"
+  "Retoma de otra manera": "Recaptures another way",
+  "El caballo que se queda solo": "The knight left on its own",
+  "Echas al caballo. Su salto preferido es a {g4}, para comer {e5}.": "You kick the knight. Its favourite jump is to {g4}, eyeing {e5}.",
+  "Todo queda defendido y {h3} viene después: el ataque se acabó.": "Everything is covered and {h3} comes next: the attack is over.",
+  "Pagas parte de tu ventaja, pero sigues mejor y con un peón de más.": "You give back part of your edge, but you are still better and a pawn up.",
+  "Clavar el caballo del Stafford": "Pinning the Stafford knight",
+  "Clavar el caballo con {Bg5} parece normal. Es la trampa más famosa del Stafford.": "Pinning the knight with {Bg5} looks normal. It is the most famous trap in the Stafford.",
+  "Entregan la dama y te dan mate.": "They give up the queen and checkmate you.",
+  "Con {Be2} controlas {g4} y conservas el peón de más.": "With {Be2} you cover {g4} and keep the extra pawn."
 }

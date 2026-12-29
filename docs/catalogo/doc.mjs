@@ -103,7 +103,7 @@ guía están en \`docs/plan-aperturas.md\`; aquí no se repiten.
 - **El corte va tras la oleada ${CUT}.** La primera parte sube la cobertura ${dec(cov[CUT][3] - cov[0][3])} puntos; la segunda, ${dec(max - cov[CUT][3])}. La segunda sirve para dominar algo concreto (una variante de la Francesa, un
   gambito raro), no para estar preparado ante más rivales.
 - **Cómo se mide la cobertura**: se mira cada partida desde los dos lados y se cuenta si en las 8 primeras jugadas aparece una apertura que tenga guía para ese color (para «contra
-  la Francesa», basta con que el rival juegue 1…e6). El ${dec(100 - max)} % que queda fuera son partidas sin apertura reconocible o abandonadas enseguida.
+  la Francesa», basta con que el rival juegue 1…e6). El ${dec(100 - max)} % que queda fuera son partidas que en las 8 primeras jugadas no pasan por ninguna de estas guías con ese color (no se ha medido por qué).
 
 | Oleada | ${waves.map((_, i) => i + 1).join(' | ')} |
 |---|${waves.map(() => '---').join('|')}|
@@ -165,6 +165,6 @@ en qué guía hay que nombrarlo, no que deba tener líneas.
 ${ap}
 ## Cómo se rehace
 Las fuentes están en \`docs/catalogo/\`: \`cat.txt\` (guías), \`folds.txt\` (agrupadas) y \`tandas.txt\` (reparto). Se copian a \`.cache/cat/\` y, desde la raíz: \`dump.ts\` (una pasada a la muestra), \`build-t.mjs go\`,
-\`count.ts .cache/cat/t.json .cache/cat/t-out.json\`, \`eval.ts\` (motor), \`cover.ts\` (cobertura) y \`doc.mjs doc\` (escribe este documento).
+\`count.ts .cache/cat/t.json .cache/cat/t-out.json\`, \`eval.ts\` (motor), \`cover.ts\` (cobertura), \`assign.mjs\` (nombres ECO, usa \`eco-o.json\`) y \`doc.mjs doc\` (escribe este documento).
 `)
 }

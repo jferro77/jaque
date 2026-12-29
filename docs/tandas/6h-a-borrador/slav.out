@@ -1,0 +1,45 @@
+DOS JUGADAS tras «d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5 Ne5»: Nbd7 / e6
+DOS JUGADAS tras «d4 d5 c4 c6 cxd5 cxd5 Nc3 Nf6 Bg5»: Ne4 / Nc6
+DOS JUGADAS tras «d4 d5 c4 c6 cxd5 cxd5 Bf4»: Nc6 / Nf6
+DOS JUGADAS tras «d4 d5 c4 c6 Nc3 Nf6 Bg5»: dxc4 / Ne4
+DOS JUGADAS tras «d4 d5 c4 c6 Nc3 Nf6 a3»: Bf5 / dxc4
+DOS JUGADAS tras «d4 d5 c4 c6 Nc3 Nf6 f3»: c5 / dxc4
+DOS JUGADAS tras «d4 d5 c4 c6 Bf4»: Nf6 / dxc4
+DOS JUGADAS tras «d4 d5 c4 c6 e4 dxe4 Nc3»: Nf6 / e5
+d4 d5
+    FALTA Nf3 6 % (1120)
+d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5 Bg5
+    FLOJA e6 (-61)  [23 Ne4 | 7 Nbd7 | -3 Na6]
+d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5 g3
+    FLOJA e6 (-19)  [22 Na6 | -8 g6 | -9 e6]
+d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 e4 b5 Bg5
+    FLOJA e6 (-70)  [36 h6 | 29 Nbd7 | 18 b4]
+d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 e3 b5 Be2
+    FLOJA Bf5 (-25)  [44 Bb7 | 34 a6 | 26 e6]
+d4 d5 c4 c6 Nf3 Nf6 e3 Bf5 Nc3 e6
+    FALTA c5 7 % (26)
+d4 d5 c4 c6 Nf3 Nf6 e3 Bf5 cxd5 cxd5 Nc3 e6 Qb3
+    FLOJA Qb6 (-50)  [-2 Qc7 | -16 Qc8 | -49 Qb6]
+d4 d5 c4 c6 Nf3 Nf6 e3 Bf5 Nh4
+    FLOJA e6 (-62)  [-14 Be6 | -25 Bxb1 | -31 Bc8]
+d4 d5 c4 c6 Nf3 Nf6 a3
+    FLOJA Bf5 (-36)  [26 dxc4 | -8 g6 | -17 e6]
+d4 d5 c4 c6 cxd5 cxd5 Nc3 Nf6 f3
+    FLOJA e5 (-171)  [7 Qb6 | -12 Nc6 | -17 Qa5]
+d4 d5 c4 c6 Nc3 Nf6 Bg5 dxc4
+    error ya puesto Bxf6 28 % (15): 99 para ti  
+d4 d5 c4 c6 Nc3 Nf6 c5
+    FLOJA Bf5 (2)  [51 e5 | 34 Nbd7 | 22 b6]
+d4 d5 c4 c6 Nc3 Nf6 e4 dxe4 f3
+    FLOJA e5 (8)  [60 Qc7 | 35 e6 | 35 Bf5]
+d4 d5 c4 c6 Nc3 Nf6 f3
+    FLOJA c5 (16)  [56 dxc4 | 10 c5 | 2 Nbd7]
+d4 d5 c4 c6 e3 Nf6 Bd3
+    FLOJA dxc4 (-20)  [42 e5 | -19 dxc4 | -22 e6]
+d4 d5 c4 c6 e3 Nf6 Bd3 dxc4 Bxc4
+    FLOJA Bf5 (-66)  [-22 a6 | -26 c5 | -29 e6]
+d4 d5 c4 c6 c5 e5 Nc3 exd4 Qxd4
+    FLOJA Nf6 (173)  [216 Nd7 | 160 Nf6 | 130 Qf6]
+d4 d5 c4 c6 Bf4
+    FLOJA Nf6 (-44)  [15 dxc4 | -28 e6 | -42 Nf6]
+done

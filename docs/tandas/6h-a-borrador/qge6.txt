@@ -1,0 +1,65 @@
+> Nc3   [28 Nc3 | 23 Nf3 | 19 cxd5]
+ · 8960 partidas, motor: 28 Nf6 | 29 Bb4 | 33 a6
+ Nf6 57 % (5072; blancas 50 %)
+  > cxd5   [26 Bg5 | 25 cxd5 | 16 Nf3]
+   · 673 partidas, motor: 26 exd5 | 28 Nxd5 | 115 c5
+   exd5 69 % (462; blancas 52 %)
+    > Bg5   [29 Bg5 | 18 Nf3 | 8 Bf4]
+     · 537 partidas, motor: 31 Bb4 | 31 c6 | 34 Be7
+     Be7 47 % (253; blancas 53 %)
+      > e3   [24 e3 | 7 Nf3 | 1 Rc1]
+       · 172 partidas, motor: 16 O-O | 19 c6 | 21 h6
+       O-O 41 % (70; blancas 53 %)
+        > Bd3   [21 Bd3 | 18 Nf3 | 0 Rc1]
+         · 60 partidas, motor: 22 c6 | 23 Re8 | 26 h6
+     c6 19 % (103; blancas 48 %)
+      > Qc2   [29 e3 | 10 Qc2 | 10 Qb3]
+       · 14 partidas, motor: 11 h6 | 12 Be7 | 24 Nbd7
+     Bb4 11 % (57; blancas 65 %)
+      > Qa4+   [31 Qa4+ | 25 e3 | 21 Rc1]
+       · 7 partidas, motor: 27 Nc6 | 621 Bd7 | 621 Qd7
+   Nxd5 29 % (195; blancas 44 %)
+    > e4   [38 e4 | 37 Nf3 | 27 Rb1]
+     · 139 partidas, motor: 35 Nxc3 | 97 Nf6 | 126 Nb6
+     Nxc3 88 % (123; blancas 43 %)
+      > bxc3   [32 bxc3 | -342 Qc2 | -500 Qd3]
+       · 123 partidas, motor: 20 c5 | 51 Nd7 | 53 a6
+       Be7 38 % (47; blancas 45 %)
+        > Qg4   [81 Qg4 | 64 Nf3 | 61 Bd3]
+         · 5 partidas, motor: 84 g6 | 106 Kf8 | 114 c5
+ Bb4 12 % (1096; blancas 54 %)
+  > Nf3   [26 Nf3 | 25 cxd5 | 18 e3]
+   · 395 partidas, motor: 20 dxc4 | 23 Nf6 | 36 c5
+   Nf6 38 % (152; blancas 54 %)
+    > Bg5   [28 Bg5 | 20 cxd5 | 19 Qa4+]
+     · 349 partidas, motor: 14 O-O | 26 h6 | 28 Nbd7
+     h6 29 % (100; blancas 52 %)
+      > Qa4+   [31 Qa4+ | 30 Bxf6 | 8 Bd2]
+       · 1 partidas, motor: 24 Nc6 | 55 Bd7 | 86 c6
+     O-O 25 % (88; blancas 58 %)
+      > cxd5   [27 cxd5 | 26 e3 | 24 Qb3]
+       · 5 partidas, motor: 26 exd5 | 35 Bxc3+ | 64 Qxd5
+     Bxc3 16 % (55; blancas 64 %)
+      > bxc3   [43 bxc3 | -640 Bd2 | -675 Nd2]
+       · 87 partidas, motor: 46 c5 | 48 O-O | 48 Nbd7
+   Bxc3 31 % (124; blancas 53 %)
+    > bxc3   [83 bxc3 | -601 Bd2 | -660 Nd2]
+     · 124 partidas, motor: 82 Nf6 | 82 Nd7 | 85 Ne7
+     Nf6 48 % (60; blancas 52 %)
+      > Ba3   [94 Ba3 | 89 cxd5 | 39 g3]
+       · 3 partidas, motor: 66 dxc4 | 81 b6 | 85 c5
+ c6 11 % (985; blancas 51 %)
+  > e4   [26 e4 | 25 e3 | 23 Nf3]
+   · 86 partidas, motor: 37 dxe4 | 50 Bb4 | 113 h6
+ dxc4 6 % (552; blancas 60 %)
+  > e3   [57 e4 | 12 Nf3 | 8 e3]
+   · 124 partidas, motor: 23 Nf6 | 25 a6 | 26 c5
+   Bb4 32 % (40; blancas 53 %)
+    > Bxc4   [56 Bxc4 | 53 a3 | 50 Qa4+]
+     · 33 partidas, motor: 55 c5 | 55 Nf6 | 74 Ne7
+ c5 5 % (453; blancas 50 %)
+  > cxd5   [36 cxd5 | 14 dxc5 | 11 e3]
+   · 148 partidas, motor: 46 exd5 | 75 cxd4 | 89 Nf6
+   exd5 82 % (121; blancas 47 %)
+    > Nf3   [40 Nf3 | 13 Bf4 | 5 e3]
+     · 79 partidas, motor: 41 Nc6 | 41 cxd4 | 46 Nf6

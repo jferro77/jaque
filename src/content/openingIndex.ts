@@ -51,7 +51,7 @@ export const OPENINGS: OpeningEntry[] = [
   { id: 'najdorf', name: 'Siciliana Najdorf', nameEn: 'Sicilian Najdorf', slot: 'vsE4', start: 'e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6', reps: ['n5-e4-najdorf'], guide: 'najdorf' },
   { id: 'qgd', name: 'Gambito de Dama Rehusado', nameEn: 'Queen’s Gambit Declined', slot: 'vsD4', start: 'd4 d5 c4 e6', guide: 'qgd', reps: ['n1-d4-qgd', 'n2-d4-qgd', 'n3-d4-qgd'] },
   { id: 'eslava', name: 'Eslava', nameEn: 'Slav Defense', slot: 'vsD4', start: 'd4 d5 c4 c6', reps: ['n3-d4-eslava'] },
-  { id: 'indiadama', name: 'India de Dama', nameEn: 'Queen’s Indian Defense', slot: 'vsD4', start: 'd4 Nf6 c4 e6 Nf3 b6', reps: ['n4-d4-indiadama'] },
+  { id: 'indiadama', name: 'India de Dama', nameEn: 'Queen’s Indian Defense', slot: 'vsD4', start: 'd4 Nf6 c4 e6 Nf3 b6', guide: 'indiadama', reps: ['n4-d4-indiadama'] },
   { id: 'nimzo', name: 'Nimzoindia', nameEn: 'Nimzo-Indian Defense', slot: 'vsD4', start: 'd4 Nf6 c4 e6 Nc3 Bb4', guide: 'nimzo', reps: ['n4-d4-nimzo'] },
   { id: 'indiarey', name: 'India de Rey', nameEn: 'King’s Indian Defense', slot: 'vsD4', start: 'd4 Nf6 c4 g6 Nc3 Bg7', reps: ['n5-d4-indiarey'] },
   { id: 'grunfeld', name: 'Grünfeld', nameEn: 'Grünfeld Defense', slot: 'vsD4', start: 'd4 Nf6 c4 g6 Nc3 d5', reps: ['n5-d4-grunfeld'] },

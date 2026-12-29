@@ -42,7 +42,7 @@ S('principal', 1, 'e3', 'La Nimzoindia, de principio a fin', 'The Nimzo-Indian, 
   'bxc3',
   ['dxc4', 'Ahora tomas: su alfil gasta otro turno.', 'Now you take: their bishop spends another move.'],
   'Bxc4',
-  ['Qc7', 'Miras a {c4} y preparas {e5}.', 'You eye {c4} and prepare {e5}.', 'e6e5'],
+  ['Qc7', 'Preparas {e5}, con tu alfil de {c8} detrás.', 'You prepare {e5}, with your {c8} bishop waiting.', 'e6e5'],
   ['Bd3', 'Vuelve, apuntando a {h7}.', 'It goes back, aiming at {h7}.', 'd3h7'],
   ['e5', 'Tu gran golpe: abres paso al alfil de {c8} y atacas {d4}.', 'Your big strike: you free the {c8} bishop and hit {d4}.', 'e5d4'],
 ], { also: { 'N e3': ['c5', 'b6', 'd5'] } })

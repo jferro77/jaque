@@ -1517,7 +1517,7 @@
       "text": "Ahora tomas: su alfil gasta otro turno."
     },
     "d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Bd3 d5 Nf3 c5 O-O Nc6 a3 Bxc3 bxc3 dxc4 Bxc4 Qc7": {
-      "text": "Miras a {c4} y preparas {e5}.",
+      "text": "Preparas {e5}, con tu alfil de {c8} detrás.",
       "arrow": "e6e5"
     },
     "d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Bd3 d5 Nf3 c5 O-O Nc6 a3 Bxc3 bxc3 dxc4 Bxc4 Qc7 Bd3": {

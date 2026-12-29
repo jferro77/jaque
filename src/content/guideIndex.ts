@@ -65,6 +65,8 @@ export const GUIDES: GuideEntry[] = [
   { id: 'contra-escoces', against: 'escoces', name: 'Contra el gambito escocés', nameEn: 'Against the Scotch Gambit', eco: 'C44', color: 'black', start: 'e4 e5 Nf3 Nc6 d4 exd4 Bc4', alias: ['defensa', 'defence', 'escocesa', 'scotch', 'dos caballos', 'two knights', 'c56'] },
   { id: 'contra-rey', against: 'rey', name: 'Contra el gambito de Rey', nameEn: 'Against the King’s Gambit', eco: 'C36', color: 'black', start: 'e4 e5 f4', alias: ['gambito del rey', 'kings gambit', 'king\'s gambit', 'defensa', 'defence', 'moderna', 'c33', 'c34'] },
   { id: 'contra-viena', name: 'Contra el gambito Viena', nameEn: 'Against the Vienna Gambit', eco: 'C29', color: 'black', start: 'e4 e5 Nc3 Nf6 f4', against: 'viena', see: ['contra-vienesa'], alias: ['apertura viena', 'vienesa', 'vienna game', 'defensa', 'defence', 'c25', 'c26', 'c27', 'c28'] },
+  // Tampoco esta: es lo que te juegan contra 1.d4 y 2.c4.
+  { id: 'contra-nimzo', met: true, see: ['nimzo'], name: 'Contra la Nimzoindia', nameEn: 'Against the Nimzo-Indian', eco: 'E40', color: 'white', start: 'd4 Nf6 c4 e6 Nc3 Bb4', alias: ['nimzo', 'rubinstein', 'contra la nimzo', 'against the nimzo', 'e41', 'e43', 'e46', 'e47', 'e48', 'e49', 'e53', 'e54', 'e59'] },
 ]
 
 /** Guía de defensa de un gambito, si la hay. */

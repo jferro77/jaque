@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { guidesInside, guidesMet } from '../../content/guideIndex'
-import { startOfRep } from '../../content/openingIndex'
+import { guideForRep, startOfRep } from '../../content/openingIndex'
 import type { Color } from '../../lib/chess'
 import { fenAfterSans, prefix, sansOf } from '../../lib/guide'
 import { fenKey } from '../../lib/repertoire'
@@ -78,7 +78,9 @@ export default function RepSheet({
   const recall = part ? parseRecall(part, guide.lines) : null
   if (recall) return <RecallRun key={part} practice={practice} {...recall} lines={practice.lines} onExit={() => onPart()} onLine={open} onPlay={play} />
 
-  const deeper = [...new Set([...guidesInside(guide.color, guide.lines), ...guidesMet(guide.color, guide.lines)])]
+  // La de su propia apertura, primero.
+  const own = guideForRep(id)
+  const deeper = [...new Set([...guidesInside(guide.color, guide.lines), ...guidesMet(guide.color, guide.lines)])].sort((a, b) => Number(b.id === own) - Number(a.id === own))
   const mine = practice.lines.some((l) => l.since !== undefined)
   return (
     <div className="space-y-5" data-testid="rep-sheet">

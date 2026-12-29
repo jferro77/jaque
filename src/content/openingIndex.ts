@@ -65,3 +65,6 @@ export function startsOfRep(repId: string): string[] {
   const g = GUIDES.find((x) => (o ? x.id === o.guide : `g:${x.id}` === repId))
   return o ? [o.start, ...(g?.starts ?? [])] : g ? startsOf(g) : []
 }
+
+/** La guía a fondo de la apertura de un repertorio, si la tiene. */
+export const guideForRep = (repId: string): string | undefined => OPENINGS.find((x) => x.reps?.includes(repId))?.guide

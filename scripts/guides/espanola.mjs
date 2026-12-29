@@ -221,7 +221,7 @@ S('m-d5-e4', 3, 'marshall', 'Marshall y empuja {e4}', 'Marshall, then pushes {e4
 ], bad)
 S('m-d5-na5', 3, 'marshall', 'Marshall con {Na5}', 'Marshall with {Na5}', 'M d5 exd5', [
   ['Na5', 'Salva el caballo y ataca tu alfil.', 'It saves the knight and hits your bishop.', 'a5b3'],
-  ['Nxe5', 'Dos peones de más.', 'Two pawns up.', 'e5f7'],
+  ['Nxe5', 'Dos peones: aunque recupere {d5}, te queda uno.', 'Two pawns: even if they win {d5} back, you keep one.', 'e5f7'],
 ])
 S('m-bb7', 3, 'cerrada', 'Enroca y {Bb7}', 'Castles and {Bb7}', 'M', [
   ['Bb7', 'Prepara {d5}.', 'They prepare {d5}.', 'd7d5'],

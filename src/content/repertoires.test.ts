@@ -34,6 +34,17 @@ describe('guías a fondo de una parte de un repertorio', () => {
   const pos = (fen: string) => fen.split(' ').slice(0, 4).join(' ')
   const ITALIAN = pos(fenAfterSans('e4 e5 Nf3 Nc6 Bc4'))
   const SPANISH = pos(fenAfterSans('e4 e5 Nf3 Nc6 Bb5'))
+  /** Lo que enseña cada guía en cada posición; se recorre una sola vez, que son miles de jugadas. */
+  const memo = new Map<string, Map<string, string[]>>()
+  const taughtBy = (id: string) => {
+    let taught = memo.get(id)
+    if (!taught) {
+      const guide = guides[`./guides/${id}.json`]
+      memo.set(id, (taught = new Map(guidePositions(guide).map((p) => [pos(p.fen), [p.san]]))))
+      for (const l of guide.lines) for (const [at, sans] of Object.entries(l.also ?? {})) taught.get(pos(fenAfterSans(at)))?.push(...sans)
+    }
+    return taught
+  }
 
   it('la Alapin sale en los cinco repertorios que la juegan, y en ninguno más', () => {
     expect(REPERTOIRES.filter((r) => guidesInside(SLOT_COLOR[r.slot], r.lines).some((g) => g.id === 'alapin')).map((r) => r.id).sort()).toEqual(
@@ -44,9 +55,7 @@ describe('guías a fondo de una parte de un repertorio', () => {
   it('la guía nunca manda jugar otra cosa que el repertorio', () => {
     for (const r of REPERTOIRES)
       for (const g of guidesInside(SLOT_COLOR[r.slot], r.lines)) {
-        const guide = guides[`./guides/${g.id}.json`]
-        const taught = new Map(guidePositions(guide).map((p) => [pos(p.fen), [p.san]]))
-        for (const l of guide.lines) for (const [at, sans] of Object.entries(l.also ?? {})) taught.get(pos(fenAfterSans(at)))?.push(...sans)
+        const taught = taughtBy(g.id)
         for (const l of r.lines.filter((x) => x.san.startsWith(`${g.start} `))) {
           const c = new Chess()
           for (const san of l.san.split(' ')) {
@@ -62,8 +71,7 @@ describe('guías a fondo de una parte de un repertorio', () => {
   it('el repertorio corto de una apertura juega lo mismo que su guía, por cualquier orden de jugadas', () => {
     for (const o of OPENINGS.filter((x) => x.guide && x.reps?.length)) {
       const guide = guides[`./guides/${o.guide}.json`]
-      const taught = new Map(guidePositions(guide).map((p) => [pos(p.fen), [p.san]]))
-      for (const l of guide.lines) for (const [at, sans] of Object.entries(l.also ?? {})) taught.get(pos(fenAfterSans(at)))?.push(...sans)
+      const taught = taughtBy(guide.id)
       let met = 0
       for (const r of REPERTOIRES.filter((x) => o.reps!.includes(x.id)))
         for (const l of r.lines) {

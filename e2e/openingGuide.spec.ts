@@ -307,7 +307,8 @@ for (const [id, rep, black] of [
     await expect(page.locator(`.cg-wrap.orientation-${black ? 'black' : 'white'}`)).toHaveCount(1)
     await learn(page, { ...l, from: -1 }, black)
     await page.goto(`/?v=openings&rep=${rep}`)
-    await expect(page.getByTestId('rep-sheet').getByTestId(`guide-${id}`)).toBeVisible()
+    // La guía de su propia apertura va la primera.
+    await expect(page.getByTestId('rep-sheet').getByTestId(/^guide-/).first()).toHaveAttribute('data-testid', `guide-${id}`)
     log.check()
   })
 

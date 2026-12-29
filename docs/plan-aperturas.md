@@ -73,7 +73,8 @@ pequeña: decirlo así. No prometer que un gambito «gana solo».
    - 6c. ✅ **Italiana y Dos Caballos**, con blancas y con negras. Ver «Lo que deja la fase 6c».
    - 6d. ✅ **Londres y Gambito de Dama Rehusado**, las primeras de 1.d4. Ver «Lo que deja la fase 6d».
    - 6e. ✅ **Caro-Kann, Escandinava y Escocesa**. Ver «Lo que deja la fase 6e».
-   - 6f, 6g y 6h: pendientes (tabla de tandas, más abajo).
+   - 6f. ✅ **Española y Berlinesa**. Ver «Lo que deja la fase 6f».
+   - 6g y 6h: pendientes (tabla de tandas, más abajo).
 
 > **Entre la 6h y la fase 7 va un bloque nuevo: «Que abrir la app dé ganas».** Tendrá su propio plan y se hará en otras sesiones. La revisión final, la
 > optimización y el tutorial (fases 7, 8 y 9) se hacen **después** de ese bloque y lo incluyen.
@@ -238,7 +239,7 @@ Wikipedia. El enlace va en `source` y se ve en la app. Los comentarios son nuest
 | 6c ✅ | Italiana y Dos Caballos (blancas y negras) | Las que más se recomiendan al empezar |
 | 6d ✅ | Gambito de Dama Rehusado y Londres | Lo básico contra 1.d4 y con 1.d4 |
 | 6e ✅ | Caro-Kann, Escandinava y Escocesa | Las defensas más jugadas contra 1.e4 tras …e5 y la Siciliana, y la otra gran apertura abierta |
-| 6f | Española y Berlinesa | La Española es la más larga: 94 líneas |
+| 6f ✅ | Española y Berlinesa | La Española es la más larga: 94 líneas |
 | 6g | Sicilianas con negras: Kan, Taimanov, Dragón, Najdorf. **Y la Siciliana abierta con blancas de `n5-w-espanola`** (20 líneas de nivel 5) | Son las mismas posiciones desde los dos lados: se analizan una vez |
 | 6h | Eslava, Nimzoindia, India de Dama, India de Rey, Grünfeld, Cambio y Catalana | Lo menos jugado a este nivel |
 
@@ -258,7 +259,7 @@ Wikipedia. El enlace va en `source` y se ve en la app. Los comentarios son nuest
   actualizar la lista de repertorios de la Alapin si se añade otro.
 - `gambit: true` en `guideIndex.ts` separa los gambitos de las demás aperturas en la lista. Las guías de la fase 6 van sin él.
 
-## Cómo se hace una guía (6f en adelante)
+## Cómo se hace una guía (6g en adelante)
 Todo desde la raíz del repositorio. Plantilla: `scripts/guides/alapin.mjs`; constructor: `scripts/guides/maker.mjs`.
 1. **Partidas**: `guide-stats.ts extract` con la raíz más temprana → `.cache/guides/<id>.txt`.
 2. **Qué responden**: `node scripts/guides/tree.ts <id> <color> "<jugadas>"`, una llamada por rama y varias a la vez (`--procs=3`).
@@ -338,13 +339,32 @@ Todo desde la raíz del repositorio. Plantilla: `scripts/guides/alapin.mjs`; con
   preguntar en una partida una jugada que no era la única buena.
 - Datos en `.cache/guides/`: `escocesa.txt` es 1.e4 e5 completo.
 
-**Para la 6f (Española y Berlinesa)**
-- **Española** (blancas): `n4-w-espanola` y `n5-w-espanola`. **Berlinesa** (negras): `n5-e4-berlinesa`. Ya están en `OPENINGS` con `reps`: basta añadir `guide`.
-- La Siciliana abierta de `n5-w-espanola` va en la 6g; lo de 1…c5 con 2.c3 ya es de la `alapin`.
-- Con blancas, si el rival no llega (2…d6, 2…Cf6): reutilizar `sin-cc6.mjs`. Con negras, si no llega a la Española: reutilizar `antes.mjs`.
-- La Berlinesa comparte la Italiana y 4.d3 …Ae7 con `doscaballos`: enlazarla con `see`. Ojo: contra la Española, las guías de 1…e5
-  (`antes.mjs`) contestan 3…a6 y la Berlinesa juega 3…Cf6: son dos elecciones buenas; decidir cómo se presentan y tenerlo en cuenta en la prueba de «misma posición».
-- Muestra: `escocesa.txt` o `negra.txt` (1.e4 e5 completo). Es la tanda más larga: escribir primero el borrador y pasarlo por `draft.ts`.
+## Lo que deja la fase 6f (Española y Berlinesa)
+- **Dos guías**: `espanola` (blancas, 3.Ab5: 164 líneas; 29, 68 y 67 por nivel) y `berlinesa` (negras, 3…Cf6: 115; 24, 48 y 43), con tres partidas
+  comentadas cada una.
+- **La Española va por lo que se encuentra un aficionado**: 3…d6, 3…Cf6, 3…a6 y 3…Ac5 primero. La Breyer, la Zaitsev, el Marshall, el Arcángel y la Møller, solo en
+  el nivel 3. La idea que se repite: si e4 está defendido, Axc6 y Cxe5 gana un peón.
+- **Los repertorios no se han tocado**: las dos guías juegan lo mismo que ellos, y la prueba lo exige. El progreso guardado no cambia.
+- **Tras 3.Ab5, con negras se elige**: …Cf6 en la Berlinesa, …a6 en lo corto de `doscaballos` y `piano` (`antes.mjs`), que dan …Cf6 por buena (`also`) y
+  enlazan la Berlinesa. La prueba de «misma posición, misma jugada» se salta esa posición, como la de 3.Ac4, y ahora vigila también la Berlinesa.
+- **No se repite**: 4.Cc3 contra la Berlinesa son los Cuatro Caballos y juega lo mismo que `contra-vienesa`; la Italiana sigue en `doscaballos` (4.d3 …Ae7, sin cambios).
+- **Detalles que se deciden una vez**: con negras, tras Axc6 se retoma con el peón d si …Dd4 gana e5; con c3 o De2 jugados, con el b.
+- El buscador también pone primero la que se llama así tras los dos puntos («berlinesa» → «Española: Berlinesa»).
+- Compartido: `beforeSpanish` en `antes.mjs` (todo menos la Española) y `againstStafford` en `sin-cc6.mjs`.
+- **`guide-stats.ts write` y `at` van unas 5 veces más rápido** y sin gastar 10 GB: dejan de seguir una partida cuando ya no puede llegar a ninguna posición pedida.
+  Mismo resultado, comprobado en tres guías.
+- **Ojo con las muestras**: en `escocesa.txt` y `negra.txt` las partidas con 3.Ab5 están recortadas a 8 medias jugadas. La buena para 1.e4 e5 completo es
+  `espanola.txt` (521.367 partidas, 30 medias jugadas).
+- Al releer, lo que falló aquí: «clavas» con un peón en medio (…Ab4 con el peón aún en d2), flechas que atraviesan una pieza y otra vez «error» en jugadas flojas (8).
+
+**Para la 6g (Sicilianas)**
+- Con negras, en `OPENINGS` con `reps`: Kan, Taimanov, Dragón y Najdorf. Basta añadir `guide`. **Con blancas, la Siciliana abierta de `n5-w-espanola`** (20 líneas).
+- Se analiza una vez y se escribe desde los dos lados: comprobar que blancas y negras no se contradicen en las notas.
+- Con negras, si el rival no juega la abierta (2.c3, 2.Ac4, el Smith-Morra…): hacer un fichero compartido como `antes.mjs` para las cuatro, y enlazar `contra-morra`.
+  La Alapin ya está hecha con blancas (`alapin`): sus datos sirven.
+- La posición tras 1.e4 c5 2.Cf3 (y tras 3.d4 cxd4 4.Cxd4) se contesta distinto en cada Siciliana: saltarla en la prueba de «misma posición», como `SPANISH`.
+- Muestra: `guide-stats.ts extract` con raíz `e4 c5`; mirar antes que ninguna rama esté recortada (contar las medias jugadas).
+- Orden que ha ido bien: borrador de líneas → `draft.ts` → escribir → `check.ts` → frecuencias → validador → ficha → releer.
 
 **Pendientes para la fase 7 (revisar todo)**
 - ~~Flecha «NaN» en la consola~~: arreglada en la 6e (`Board.tsx`). Se dibujaba al quitar el tablero de la pantalla, no al abrirlo.

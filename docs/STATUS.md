@@ -3021,4 +3021,21 @@ Pendiente: revisar a mano 10 partidas del usuario. Instalado en el móvil (ver a
 - Pruebas en verde: 1.283 de Vitest, validador completo con Stockfish (lecciones, partidas, repertorios y las 27 guías) y 137 de Playwright. Mirado a 375 px en
   los dos temas y modos; cada idioma, en dos de las cuatro combinaciones.
 - Límites: las partidas no se han contrastado con una segunda fuente. No probado en un móvil de verdad ni instalado (toca en la fase 9).
-- **Siguiente: 6f**, Española y Berlinesa: ver «Para la 6f» en `docs/plan-aperturas.md`. Después de la 6h, antes de la fase 7, va el bloque «Que abrir la app dé ganas».
+- Siguiente: 6f (hecha, abajo).
+
+### Aperturas a fondo, fase 6f: Española y Berlinesa (2026-12-29)
+- **Dos guías nuevas**, en español y en inglés: `espanola` (blancas, 164 líneas) y `berlinesa` (negras, 115). Tres niveles, planes, lo que no hay que hacer, ficha
+  sincera y seis partidas reales comentadas (Kasparov – Karpov, Shirov – Sulskis, Carlsen – Grischuk; Anand – Carlsen, Adams – Anand, Nakamura – Carlsen).
+- La Española empieza por lo que juega un aficionado (…d6, …Cf6, …a6, …Ac5). Lo de maestros (Breyer, Zaitsev, Marshall…) queda en «Dominarla».
+- Contestan todo lo que sale al menos en 4 de cada 100 partidas de esa posición (y en 1 de cada 200 de la apertura). Jugadas y errores, con Stockfish.
+- Los repertorios no cambian, ni el progreso guardado (la prueba de la 6a sigue en verde). Con negras, contra 3.Ab5 se puede elegir …a6 o la Berlinesa: las guías
+  Dos Caballos y Giuoco Piano dan las dos por buenas y enlazan la Berlinesa.
+- **Dónde salen**: buscador («española», «ruy lopez», «berlinesa», «marshall», «c67»…), la ficha de sus repertorios y «Encuentra tu apertura».
+- En la ficha de un repertorio, la guía de su propia apertura sale ahora la primera.
+- El script que cuenta partidas (`guide-stats.ts`) va unas 5 veces más rápido y sin gastar 10 GB de memoria, con el mismo resultado.
+- Tutorial: retocado «Aprende una a fondo».
+- Primera carga: 1.012 KB (+1 KB). Las guías se descargan al abrirlas.
+- Pruebas en verde: 1.289 de Vitest, validador completo con Stockfish (lecciones, partidas, repertorios y las 29 guías) y 139 de Playwright. Mirado a 375 px en
+  los dos temas y modos; cada idioma, en dos de las cuatro combinaciones.
+- Límites: las partidas no se han contrastado con una segunda fuente. No probado en un móvil de verdad ni instalado (toca en la fase 9).
+- **Siguiente: 6g**, las Sicilianas: ver «Para la 6g» en `docs/plan-aperturas.md`. Después de la 6h, antes de la fase 7, va el bloque «Que abrir la app dé ganas».

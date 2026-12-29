@@ -76,15 +76,23 @@ export function givenUp(g: Guide): string {
 /** Posiciones con tus jugadas de la guía, desde la que define la apertura: de ellas sale `worst`. */
 export function guidePositions(g: Guide): { fen: string; san: string }[] {
   const out = new Map<string, { fen: string; san: string }>()
+  // De una línea a la siguiente solo se deshace lo que cambia: casi todas empiezan igual.
+  const c = new Chess()
+  const fens = [c.fen()]
+  let last: string[] = []
   for (const l of g.lines) {
     if (!inOpening(g, l.san)) continue
     const start = sansOf(startsOf(g).find((s) => `${l.san} `.startsWith(`${s} `))!).length
-    const c = new Chess()
-    for (const [i, san] of sansOf(l.san).entries()) {
-      const fen = c.fen()
-      c.move(san)
-      if (i >= start - 1 && guideTurn(g.color, i)) out.set(c.fen().split(' ').slice(0, 4).join(' '), { fen, san })
+    const sans = sansOf(l.san)
+    let same = 0
+    while (same < last.length && same < sans.length && last[same] === sans[same]) same++
+    for (let i = last.length; i > same; i--) c.undo()
+    for (let i = same; i < sans.length; i++) {
+      c.move(sans[i])
+      fens[i + 1] = c.fen()
     }
+    for (let i = Math.max(0, start - 1); i < sans.length; i++) if (guideTurn(g.color, i)) out.set(fens[i + 1].split(' ').slice(0, 4).join(' '), { fen: fens[i], san: sans[i] })
+    last = sans
   }
   return [...out.values()]
 }

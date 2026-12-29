@@ -60,8 +60,10 @@ async function playSurprises(page: Page) {
       await expect(follow).toBeVisible()
     } else {
       await typeMove(page, 'a3')
-      // En jaque, a3 no vale: se aparta el rey.
-      if (await page.getByText('no es una jugada legal').isVisible()) await typeMove(page, 'Rf1')
+      // En jaque, a3 no vale: se aparta el rey a donde pueda (con el alfil en casa, f1 está ocupada).
+      const illegal = page.getByText('no es una jugada legal')
+      for (const king of ['Rf1', 'Re2', 'Rd2']) if (await illegal.isVisible()) await typeMove(page, king)
+      await expect(illegal).toHaveCount(0)
       const say = page.getByText(/(Aquí se juega|es buena\. Aquí seguimos con) .+/)
       await page.waitForTimeout(700)
       if (!(await say.isVisible())) continue

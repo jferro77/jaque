@@ -3055,4 +3055,24 @@ Pendiente: revisar a mano 10 partidas del usuario. Instalado en el móvil (ver a
 - Pruebas en verde: 1.298 de Vitest, validador completo con Stockfish (lecciones, partidas, repertorios y las 32 guías) y 141 de Playwright. Mirado a 375 px en
   los dos temas y modos; cada idioma, en dos de las cuatro combinaciones.
 - Límites: las partidas no se han contrastado con una segunda fuente. No probado en un móvil de verdad ni instalado (toca en la fase 9).
-- **Siguiente: 6g-2**: ver «Para la 6g-2» en `docs/plan-aperturas.md`. Después de la 6h, antes de la fase 7, va el bloque «Que abrir la app dé ganas».
+- Siguiente: 6g-2 (hecha, abajo). Después de la 6h, antes de la fase 7, va el bloque «Que abrir la app dé ganas».
+
+### Aperturas a fondo, fase 6g-2: Dragón, Najdorf y la Siciliana abierta con blancas (2026-12-29)
+- **La 6g entera está hecha.** Tres guías nuevas, en español y en inglés: `dragon` (206 líneas) y `najdorf` (200) con negras, y `abierta` (262) con blancas. Tres niveles,
+  planes, lo que no hay que hacer, ficha sincera y nueve partidas reales comentadas (Caruana – Moranda, Svidler – Carlsen, Durarbeyli – Mchedlishvili; Šarić – Nepomniachtchi,
+  Baron – Nepomniachtchi, Caruana – Vachier-Lagrave; Kasparov – Ricardi, Topalov – Carlsen, Shirov – Kramnik).
+- **La abierta contesta a las cuatro Sicilianas** y a lo que juega un aficionado (…d6 con …Cc6, …Cc6 y …e5, …g6, …a6, …Cf6, …d5, …b6, …e5). La Alapin sigue siendo la
+  alternativa sencilla: las fichas lo dicen y cada una enlaza la otra.
+- **Las dos caras no se contradicen**: prueba nueva en `repertoires.test.ts` (abierta frente a Kan, Taimanov, Dragón y Najdorf).
+- **Repertorios**: cambiadas dos líneas con `was` (Dragón contra 6.f4, …Cc6; Najdorf, 13…O-O). Quien las tenía conserva las jugadas y el progreso.
+- **«Jugar tranquilo» ya no ofrece carreras de ataques**: si en la línea principal los reyes enrocan en lados opuestos (`race` en `openingFacts.json`, calculado), no sale.
+  Son el Dragón, la Najdorf y la abierta. Al corregir el repertorio, la Najdorf había bajado de riesgo y se colaba ahí.
+- **Dónde salen**: buscador («siciliana abierta», «dragón», «najdorf», «sveshnikov», «scheveningen», «contra la siciliana»…), las fichas de sus repertorios y «Encuentra tu apertura».
+- Tutorial: retocado «Aprende una a fondo» (la Siciliana, por los dos lados) y más corto: en móviles pequeños la tarjeta tapaba lo que señalaba.
+- Optimizado: `guidePositions` recorre las guías en la mitad de tiempo (mismo resultado, comprobado en las 35).
+- Arreglada una prueba que a veces no acababa (`openingPractice.spec.ts`): en cinco posiciones del danés hay jaque y no sabía apartar el rey. La app estaba bien.
+- Primera carga: 1.014 KB (+1 KB). Las guías se descargan al abrirlas.
+- Pruebas en verde: 1.309 de Vitest, validador completo con Stockfish (lecciones, partidas, repertorios y las 35 guías) y 145 de Playwright.
+  Mirado a 375 px en los dos temas y modos; cada idioma, en dos de las cuatro combinaciones.
+- Límites: las partidas no se han contrastado con una segunda fuente. No probado en un móvil de verdad ni instalado (toca en la fase 9).
+- **Siguiente: 6h**: ver «Para la 6h» en `docs/plan-aperturas.md`. Después, antes de la fase 7, va el bloque «Que abrir la app dé ganas».

@@ -36,13 +36,18 @@ describe('guías a fondo de una parte de un repertorio', () => {
   const SPANISH = pos(fenAfterSans('e4 e5 Nf3 Nc6 Bb5'))
   /** Donde se separan las cuatro Sicilianas: …e6 (Kan …a6, Taimanov …Cc6) y …d6 (Dragón …g6, Najdorf …a6). */
   const SICILIANS = ['e4 c5 Nf3', 'e4 c5 Nc3', 'e4 c5 Nf3 e6 d4 cxd4 Nxd4', 'e4 c5 Nf3 e6 Nc3', 'e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3'].map((l) => pos(fenAfterSans(l)))
+  const seenIn = new Map<string, ReturnType<typeof guidePositions>>()
+  const positions = (id: string) => {
+    if (!seenIn.has(id)) seenIn.set(id, guidePositions(guides[`./guides/${id}.json`]))
+    return seenIn.get(id)!
+  }
   /** Lo que enseña cada guía en cada posición; se recorre una sola vez, que son miles de jugadas. */
   const memo = new Map<string, Map<string, string[]>>()
   const taughtBy = (id: string) => {
     let taught = memo.get(id)
     if (!taught) {
       const guide = guides[`./guides/${id}.json`]
-      memo.set(id, (taught = new Map(guidePositions(guide).map((p) => [pos(p.fen), [p.san]]))))
+      memo.set(id, (taught = new Map(positions(id).map((p) => [pos(p.fen), [p.san]]))))
       for (const l of guide.lines) for (const [at, sans] of Object.entries(l.also ?? {})) taught.get(pos(fenAfterSans(at)))?.push(...sans)
     }
     return taught
@@ -109,7 +114,7 @@ describe('guías a fondo de una parte de un repertorio', () => {
     const main = (g: (typeof GUIDES)[number]) => Number(!!g.met) * 2 + Number(own.includes(g.id))
     const all = GUIDES.filter((g) => g.color === 'black').sort((a, b) => main(b) - main(a))
     for (const g of all)
-      for (const p of guidePositions(guides[`./guides/${g.id}.json`])) {
+      for (const p of positions(g.id)) {
         const was = seen.get(pos(p.fen))
         // Tras 3.Ac4 se puede elegir: …Cf6 (Dos Caballos) o …Ac5 (Giuoco Piano, y el Evans que sale de ahí).
         // Tras 3.Ab5, también: …Cf6 (Berlinesa) o …a6 (lo corto que enseñan las otras dos).

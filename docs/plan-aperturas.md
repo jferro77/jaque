@@ -397,6 +397,7 @@ Todo desde la raíz del repositorio. Plantilla: `scripts/guides/alapin.mjs`; con
 - **Dos líneas de repertorio cambiadas, con `was`** (se conservan las jugadas de antes y su progreso): en el Dragón, contra 6.f4 ahora …Cc6; en la Najdorf, 13…O-O en vez de
   13…Cc5. Las dos, por el motor.
 - La abierta comparte repertorio con la Española (`n5-w-espanola`): en `OPENINGS` va solo con su guía, sin `reps`.
+- **`race` en `openingFacts.json`** (calculado: reyes enrocados en lados opuestos en la línea principal): esas aperturas no salen en «jugar tranquilo».
 - Al releer, lo que falló aquí: «nadie cuida b6» cuando la cuidaba la dama, «su rey tiene que moverse» cuando un alfil podía tomar, flechas que atraviesan una pieza,
   nombres de línea repetidos y avisos que el motor no confirmaba (quitados).
 

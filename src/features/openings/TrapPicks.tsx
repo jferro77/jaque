@@ -1,12 +1,12 @@
 import { useState } from 'react'
 import { GUIDES } from '../../content/guideIndex'
 import { FEW_GAMES } from '../../lib/guide'
+import { renderMoves } from '../../lib/lessonI18n'
 import { firstTraps, type TrapEntry } from '../../lib/trapIndex'
 import list from '../../content/trapIndex.json'
 import { getLang, t } from '../../i18n'
 import Icon from '../../ui/Icon'
 import KingChip from '../../ui/KingChip'
-import RichIcon from '../../ui/RichIcon'
 import MiniBoard from '../board/MiniBoard'
 import { plyLabel } from './explorerData'
 import { Bites } from './TrapParts'
@@ -22,13 +22,10 @@ const guideName = (id: string) => {
 /** Las trampas que puedes poner, de todas las guías: tocar una la abre en la suya. */
 export default function TrapPicks({ onTrap }: { onTrap: (guide: string, part: string) => void }) {
   return (
-    <section className="space-y-4" aria-labelledby="trap-picks" data-testid="trap-picks">
-      <h2 id="trap-picks" className="flex items-center gap-2 text-xl">
-        <RichIcon name="trap" size={28} /> {t('Trampas para poner')}
-      </h2>
+    <div className="space-y-4" data-testid="trap-picks">
       <Side color="white" title={t('Con blancas')} onTrap={onTrap} />
       <Side color="black" title={t('Con negras')} onTrap={onTrap} />
-    </section>
+    </div>
   )
 }
 
@@ -38,9 +35,9 @@ function Side({ color, title, onTrap }: { color: 'white' | 'black'; title: strin
   if (!mine.length) return null
   return (
     <div>
-      <h3 className="mb-2 flex items-center gap-2 text-base text-gray-300">
+      <h2 className="mb-2 flex items-center gap-2 text-lg">
         <KingChip color={color} /> {title}
-      </h3>
+      </h2>
       <ul className="grid gap-2 sm:grid-cols-2">
         {(all ? mine : firstTraps(mine, SHOWN)).map((x) => (
           <li key={`${x.guide}/${x.part}`}>
@@ -51,7 +48,7 @@ function Side({ color, title, onTrap }: { color: 'white' | 'black'; title: strin
             >
               <MiniBoard fen={x.fen} orientation={color} size={72} />
               <span className="min-w-0 flex-1">
-                <span className="block text-[15px] font-semibold leading-snug">{en ? x.titleEn : x.title}</span>
+                <span className="block text-[15px] font-semibold leading-snug">{renderMoves(en ? x.titleEn : x.title)}</span>
                 <span className="block text-sm text-gray-400">
                   {guideName(x.guide)} · <span className="figure text-gray-200">{plyLabel(x.ply, x.bait)}</span>
                 </span>

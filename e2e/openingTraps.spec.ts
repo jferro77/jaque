@@ -66,6 +66,7 @@ test('«Poner trampas» en el buscador lleva a la trampa de su guía, y se vuelv
   await page.goto('/?v=openings&buscar=trampas')
   const picks = page.getByTestId('trap-picks')
   await expect(picks.locator('li')).toHaveCount(6)
+  await expect(picks).not.toContainText('{')
   await picks.getByRole('button', { name: /^Ver las \d+$/ }).first().click()
   await picks.getByTestId('trap-alien-t:dama-d4').click()
   await expect(page).toHaveURL(/guia=alien.*parte=t(:|%3A)dama-d4/)

@@ -2,7 +2,10 @@
   "id": "cambio",
   "eco": "D35",
   "color": "white",
-  "start": "d4 d5 c4",
+  "start": "d4 d5 c4 e6 Nc3",
+  "starts": [
+    "d4 d5 c4 c6 cxd5"
+  ],
   "reachFrom": 1,
   "name": "Gambito de Dama: Cambio",
   "lead": "Peón a {c4}, cambio en {d5} y un plan que sirve casi siempre: tus peones de la izquierda van a romper los suyos.",

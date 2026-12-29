@@ -911,7 +911,7 @@ J('3enEsQEz', source('3enEsQEz'),
 
 save(
   {
-    id: 'cambio', eco: 'D35', color: 'white', start: 'd4 d5 c4', reachFrom: 1,
+    id: 'cambio', eco: 'D35', color: 'white', start: 'd4 d5 c4 e6 Nc3', starts: ['d4 d5 c4 c6 cxd5'], reachFrom: 1,
     name: ['Gambito de Dama: Cambio', 'Queen’s Gambit: Exchange'],
     lead: ['Peón a {c4}, cambio en {d5} y un plan que sirve casi siempre: tus peones de la izquierda van a romper los suyos.', 'Pawn to {c4}, a trade on {d5} and a plan that nearly always works: your queenside pawns go and break theirs.'],
     honest: ['Sólida y con planes claros, pero no gana sola. Y tras {c4} el rival puede elegir entre muchas defensas: hay más que estudiar que en el Londres.', 'Solid, with clear plans, but it does not win by itself. And after {c4} your rival can choose among many defences: there is more to study than in the London.'],

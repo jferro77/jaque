@@ -46,8 +46,12 @@ export const GUIDES: GuideEntry[] = [
     alias: ['gambito de dama', 'queens gambit', 'queen\'s gambit', 'qgd', 'contra d4', 'against d4', 'catalana', 'catalan', 'contra el londres', 'against the london', 'colle', 'd06', 'd31', 'd35', 'd37', 'd53', 'd55', 'e01'],
   },
   {
-    id: 'cambio', see: ['londres'], name: 'Gambito de Dama: Cambio', nameEn: 'Queen’s Gambit: Exchange', eco: 'D35', color: 'white', start: 'd4 d5 c4',
+    id: 'cambio', see: ['londres', 'catalana'], name: 'Gambito de Dama: Cambio', nameEn: 'Queen’s Gambit: Exchange', eco: 'D35', color: 'white', start: 'd4 d5 c4 e6 Nc3', starts: ['d4 d5 c4 c6 cxd5'],
     alias: ['variante del cambio', 'exchange variation', 'carlsbad', 'ataque de minorias', 'minority attack', 'd4 c4', 'con d4', 'd31', 'd36'],
+  },
+  {
+    id: 'catalana', see: ['cambio', 'londres'], name: 'Catalana', nameEn: 'Catalan', eco: 'E01', color: 'white', start: 'd4 Nf6 c4 e6 g3', starts: ['d4 d5 c4 e6 Nf3 Nf6 g3'],
+    alias: ['apertura catalana', 'catalan opening', 'con d4', 'd4 c4 g3', 'e00', 'e02', 'e03', 'e04', 'e05', 'e06', 'e07', 'e08', 'e09'],
   },
   {
     id: 'eslava', see: ['qgd'], name: 'Eslava', nameEn: 'Slav Defense', eco: 'D10', color: 'black', start: 'd4 d5 c4 c6', starts: ['d4 d5 Nf3 Nf6 c4 c6'],

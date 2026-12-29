@@ -13,8 +13,9 @@
   },
   {
    "name": "Cerrada",
-   "san": "d4 Nf6 c4 e6 g3 d5 Bg2 Be7 Nf3 O-O O-O Nbd7 Qc2 c6 Nbd2 b6 e4 Bb7 b3",
-   "note": "Si el negro mantiene d5, prepara e4 con Cbd2 y Dc2."
+   "san": "d4 Nf6 c4 e6 g3 d5 Bg2 Be7 Nf3 O-O O-O Nbd7 Qc2 c6 Nbd2 b6 e4 Bb7 e5",
+   "was": ["d4 Nf6 c4 e6 g3 d5 Bg2 Be7 Nf3 O-O O-O Nbd7 Qc2 c6 Nbd2 b6 e4 Bb7 b3"],
+   "note": "Si el negro mantiene d5, prepara e4 con Cbd2 y Dc2; con el alfil en b7, avanza e5."
   },
   {
    "name": "4…Ab4+",

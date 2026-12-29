@@ -469,7 +469,9 @@ export function indias(k, full) {
   ])
   S('i-d6-g6', 1, 'indias', '{Nf6}, {d6} y {g6}', '{Nf6}, {d6} and {g6}', 'I d6 Nc3', [
     ['g6', 'Una India de Rey por otro camino.', 'A King’s Indian by another road.', 'f8g7'],
-    ['e4', 'El centro entero.', 'The whole centre.', 'e4e5'],
+    full
+      ? ['e4', 'El centro entero.', 'The whole centre.', 'e4e5']
+      : ['g3', 'Alfil a {g2}, como contra toda India de Rey.', 'Bishop to {g2}, as against any King’s Indian.', 'f1g2'],
   ])
   F('i-d6-e5', 2, 'indias', '{Nf6}, {d6} y {e5} enseguida', '{Nf6}, {d6} and {e5} at once', 'I d6 Nc3', [
     ['e5', 'Golpea ya.', 'They strike already.', 'e5d4'],
@@ -635,7 +637,7 @@ export function primeras(k, full) {
     'fxe5',
     ['Nxe5', 'Peón de más, y su rey se ha quedado sin pared.', 'A pawn up, and their king has lost its wall.'],
   ])
-  F('eg-bc5', 2, 'primeras', '{e5} y alfil a {c5}: error', '{e5} and bishop to {c5}: a mistake', 'EG', [
+  S('eg-bc5', 2, 'primeras', '{e5} y alfil a {c5}: error', '{e5} and bishop to {c5}: a mistake', 'EG', [
     ['Bc5', 'Mira a {f2}.', 'It eyes {f2}.', 'c5f2'],
     ['Nf3', 'Sacas pieza y guardas el peón.', 'You develop and keep the pawn.', 'f3e5'],
   ], bad)
@@ -730,7 +732,9 @@ export function primeras(k, full) {
     'Bg7',
     ['Nc3', 'Sacas pieza y preparas {e4}.', 'You develop and prepare {e4}.', 'c3e4'],
     'd6',
-    ['e4', 'El centro entero.', 'The whole centre.', 'e4e5'],
+    full
+      ? ['e4', 'El centro entero.', 'The whole centre.', 'e4e5']
+      : ['g3', 'Alfil a {g2}, como contra toda India de Rey.', 'Bishop to {g2}, as against any King’s Indian.', 'f1g2'],
   ])
   F('p-g6-c5', 2, 'primeras', '{g6} y golpea con {c5}', '{g6} and strikes with {c5}', 'd4 g6 c4 Bg7 Nc3', [
     ['c5', 'Dos atacantes contra {d4}.', 'Two attackers against {d4}.', 'c5d4'],

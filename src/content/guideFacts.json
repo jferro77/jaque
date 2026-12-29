@@ -12,6 +12,7 @@
   "doscaballos": {"results":[15522,1255,17739],"band":[1000,1900],"reach":26,"gives":"","worst":-26,"traps":10,"parts":[31,68,92]},
   "piano": {"results":[13912,1153,14745],"band":[1000,1900],"reach":26,"gives":"","worst":-26,"traps":7,"parts":[38,73,104]},
   "londres": {"results":[13779,1268,11955],"band":[1000,1900],"reach":50,"gives":"","worst":-23,"traps":1,"parts":[69,166,228]},
+  "qgd": {"results":[10886,1067,12718],"band":[1000,1900],"reach":34,"gives":"","worst":-40,"traps":4,"parts":[51,128,175]},
   "contra-alfil": {"results":[26263,2204,29212],"band":[1000,1900],"reach":11,"gives":"","worst":-31,"traps":13,"parts":[25,62,107]},
   "contra-vienesa": {"results":[15571,1353,17792],"band":[1000,1900],"reach":7,"gives":"","worst":-22,"traps":3,"parts":[16,37,78]},
   "contra-danes": {"results":[3031,232,3891],"band":[1000,1900],"reach":33,"gives":"","worst":0,"traps":9,"parts":[5,21,24]},

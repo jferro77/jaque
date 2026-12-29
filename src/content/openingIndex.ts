@@ -48,7 +48,7 @@ export const OPENINGS: OpeningEntry[] = [
   { id: 'berlinesa', name: 'Española: Berlinesa', nameEn: 'Ruy Lopez: Berlin', slot: 'vsE4', start: 'e4 e5 Nf3 Nc6 Bb5 Nf6', reps: ['n5-e4-berlinesa'] },
   { id: 'dragon', name: 'Siciliana Dragón', nameEn: 'Sicilian Dragon', slot: 'vsE4', start: 'e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6', reps: ['n5-e4-dragon'] },
   { id: 'najdorf', name: 'Siciliana Najdorf', nameEn: 'Sicilian Najdorf', slot: 'vsE4', start: 'e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6', reps: ['n5-e4-najdorf'] },
-  { id: 'qgd', name: 'Gambito de Dama Rehusado', nameEn: 'Queen’s Gambit Declined', slot: 'vsD4', start: 'd4 d5 c4 e6', reps: ['n1-d4-qgd', 'n2-d4-qgd', 'n3-d4-qgd'] },
+  { id: 'qgd', name: 'Gambito de Dama Rehusado', nameEn: 'Queen’s Gambit Declined', slot: 'vsD4', start: 'd4 d5 c4 e6', guide: 'qgd', reps: ['n1-d4-qgd', 'n2-d4-qgd', 'n3-d4-qgd'] },
   { id: 'eslava', name: 'Eslava', nameEn: 'Slav Defense', slot: 'vsD4', start: 'd4 d5 c4 c6', reps: ['n3-d4-eslava'] },
   { id: 'indiadama', name: 'India de Dama', nameEn: 'Queen’s Indian Defense', slot: 'vsD4', start: 'd4 Nf6 c4 e6 Nf3 b6', reps: ['n4-d4-indiadama'] },
   { id: 'nimzo', name: 'Nimzoindia', nameEn: 'Nimzo-Indian Defense', slot: 'vsD4', start: 'd4 Nf6 c4 e6 Nc3 Bb4', reps: ['n4-d4-nimzo'] },

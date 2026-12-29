@@ -1,0 +1,3594 @@
+{
+  "id": "qgd",
+  "eco": "D30",
+  "color": "black",
+  "start": "d4 d5 c4 e6",
+  "reachFrom": 1,
+  "starts": [
+    "d4 d5 Nf3 Nf6 c4 e6"
+  ],
+  "name": "Gambito de Dama Rehusado",
+  "lead": "Contra {d4}: {d5}, {e6}, {Nf6}, {Be7} y enroque. Un muro en el centro, y luego golpeas.",
+  "honest": "Es de lo más sólido que hay. A cambio, tu alfil de {c8} tarda en salir y las partidas son lentas.",
+  "groups": [
+    {
+      "id": "bg5",
+      "name": "Clava con {Bg5}"
+    },
+    {
+      "id": "cambio",
+      "name": "El Cambio: {cxd5}"
+    },
+    {
+      "id": "bf4",
+      "name": "Caballo a {f3} o alfil a {f4}"
+    },
+    {
+      "id": "otras4",
+      "name": "Otras cuartas jugadas"
+    },
+    {
+      "id": "nf3",
+      "name": "Primero {Nf3}: la Catalana y más"
+    },
+    {
+      "id": "terceras",
+      "name": "Otras terceras jugadas"
+    },
+    {
+      "id": "londres",
+      "name": "El Londres: {Bf4}"
+    },
+    {
+      "id": "sinc4",
+      "name": "No juega {c4}"
+    }
+  ],
+  "lines": [
+    {
+      "id": "principal",
+      "depth": 1,
+      "group": "bg5",
+      "name": "El Rehusado, de principio a fin",
+      "san": "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 Rc1 c6 Bd3 dxc4 Bxc4 Nd5 Bxe7 Qxe7 O-O Nxc3 Rxc3 e5",
+      "from": 0
+    },
+    {
+      "id": "libera-e4",
+      "depth": 3,
+      "group": "bg5",
+      "name": "Los cambios, y él ocupa el centro",
+      "san": "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 Rc1 c6 Bd3 dxc4 Bxc4 Nd5 Bxe7 Qxe7 e4 Nxc3 Rxc3 e5",
+      "from": 20
+    },
+    {
+      "id": "libera-bf4",
+      "depth": 3,
+      "group": "bg5",
+      "name": "Evita el cambio con {Bf4}",
+      "san": "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 Rc1 c6 Bd3 dxc4 Bxc4 Nd5 Bf4 Nxf4",
+      "from": 18
+    },
+    {
+      "id": "an-bd3",
+      "depth": 1,
+      "group": "bg5",
+      "name": "Saca el alfil a {d3} enseguida",
+      "san": "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 Bd3 dxc4 Bxc4 c5",
+      "from": 12
+    },
+    {
+      "id": "an-cxd5",
+      "depth": 1,
+      "group": "bg5",
+      "name": "Cambia en {d5} más tarde",
+      "san": "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 cxd5 exd5 Bd3 Re8",
+      "from": 12
+    },
+    {
+      "id": "an-qc2",
+      "depth": 1,
+      "group": "bg5",
+      "name": "Pone la dama en {c2}",
+      "san": "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 Qc2 c5",
+      "from": 12
+    },
+    {
+      "id": "an-be2",
+      "depth": 2,
+      "group": "bg5",
+      "name": "Saca el alfil a {e2}",
+      "san": "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 Be2 dxc4 Bxc4 c5",
+      "from": 12
+    },
+    {
+      "id": "an-a3",
+      "depth": 2,
+      "group": "bg5",
+      "name": "Clava y luego espera con {a3}",
+      "san": "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 a3 dxc4",
+      "from": 12
+    },
+    {
+      "id": "an-c5",
+      "depth": 3,
+      "group": "bg5",
+      "name": "Avanza a {c5}",
+      "san": "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 c5 c6",
+      "from": 12
+    },
+    {
+      "id": "rc1-cxd5",
+      "depth": 2,
+      "group": "bg5",
+      "name": "Torre a {c1} y cambia en {d5}",
+      "san": "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 Rc1 c6 cxd5 exd5",
+      "from": 14
+    },
+    {
+      "id": "rc1-qc2",
+      "depth": 2,
+      "group": "bg5",
+      "name": "Torre a {c1} y dama a {c2}",
+      "san": "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 Rc1 c6 Qc2 a6",
+      "from": 14
+    },
+    {
+      "id": "a-e3-bd3",
+      "depth": 2,
+      "group": "bg5",
+      "name": "Alfil a {d3} antes que el caballo",
+      "san": "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Bd3 dxc4 Bxc4 c5",
+      "from": 10
+    },
+    {
+      "id": "a-e3-cxd5",
+      "depth": 2,
+      "group": "bg5",
+      "name": "Clava, juega {e3} y cambia en {d5}",
+      "san": "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O cxd5 exd5",
+      "from": 10
+    },
+    {
+      "id": "a-e3-qc2",
+      "depth": 2,
+      "group": "bg5",
+      "name": "Clava y pone la dama en {c2}",
+      "san": "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Qc2 c5",
+      "from": 10
+    },
+    {
+      "id": "a-e3-rc1",
+      "depth": 3,
+      "group": "bg5",
+      "name": "Clava y pone la torre en {c1}",
+      "san": "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Rc1 Nbd7",
+      "from": 10
+    },
+    {
+      "id": "a-e3-bxf6",
+      "depth": 2,
+      "group": "bg5",
+      "name": "Clava, juega {e3} y cambia en {f6}",
+      "san": "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Bxf6 Bxf6 Nf3 c5",
+      "from": 10
+    },
+    {
+      "id": "a-bxf6",
+      "depth": 1,
+      "group": "bg5",
+      "name": "Clava y cambia enseguida",
+      "san": "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 Bxf6 Bxf6 Nf3 O-O",
+      "from": 8
+    },
+    {
+      "id": "a-bxf6-e3",
+      "depth": 2,
+      "group": "bg5",
+      "name": "Clava, cambia y juega {e3}",
+      "san": "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 Bxf6 Bxf6 e3 O-O",
+      "from": 10
+    },
+    {
+      "id": "a-bxf6-cxd5",
+      "depth": 2,
+      "group": "bg5",
+      "name": "Clava y cambia todo en {d5}",
+      "san": "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 Bxf6 Bxf6 cxd5 exd5",
+      "from": 10
+    },
+    {
+      "id": "a-nxd5",
+      "depth": 1,
+      "group": "bg5",
+      "name": "Cree que {d5} cae: error",
+      "san": "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 Bxf6 Bxf6 Nxd5 Qxd5",
+      "from": 10,
+      "mistake": 12
+    },
+    {
+      "id": "a-nf3",
+      "depth": 1,
+      "group": "bg5",
+      "name": "Saca el caballo antes de {e3}",
+      "san": "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 Nf3 O-O e3 Nbd7",
+      "from": 8
+    },
+    {
+      "id": "a-nf3-e4",
+      "depth": 2,
+      "group": "bg5",
+      "name": "Avanza a {e4} demasiado pronto: error",
+      "san": "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 Nf3 O-O e4 dxe4",
+      "from": 10,
+      "mistake": 10
+    },
+    {
+      "id": "a-nf3-cxd5",
+      "depth": 2,
+      "group": "bg5",
+      "name": "Saca el caballo y cambia en {d5}",
+      "san": "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 Nf3 O-O cxd5 exd5",
+      "from": 10
+    },
+    {
+      "id": "a-nf3-bxf6",
+      "depth": 2,
+      "group": "bg5",
+      "name": "Saca el caballo y cambia en {f6}",
+      "san": "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 Nf3 O-O Bxf6 Bxf6",
+      "from": 10
+    },
+    {
+      "id": "a-nf3-qc2",
+      "depth": 3,
+      "group": "bg5",
+      "name": "Saca el caballo y la dama",
+      "san": "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 Nf3 O-O Qc2 c5",
+      "from": 10
+    },
+    {
+      "id": "a-e4",
+      "depth": 2,
+      "group": "bg5",
+      "name": "Clava y avanza {e4}: error",
+      "san": "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e4 dxe4",
+      "from": 8,
+      "mistake": 8
+    },
+    {
+      "id": "a-cxd5",
+      "depth": 1,
+      "group": "cambio",
+      "name": "Clava y cambia en {d5}",
+      "san": "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 cxd5 exd5",
+      "from": 8
+    },
+    {
+      "id": "a-c5",
+      "depth": 3,
+      "group": "bg5",
+      "name": "Clava y avanza a {c5}",
+      "san": "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 c5 O-O",
+      "from": 8
+    },
+    {
+      "id": "cambio",
+      "depth": 1,
+      "group": "cambio",
+      "name": "El Cambio: {cxd5}",
+      "san": "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O Bd3 Nbd7 Nf3 Re8 O-O c6",
+      "from": 6
+    },
+    {
+      "id": "cambio-qc2",
+      "depth": 1,
+      "group": "cambio",
+      "name": "El Cambio con la dama en {c2}",
+      "san": "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O Bd3 Nbd7 Qc2 Re8",
+      "from": 14
+    },
+    {
+      "id": "cambio-nge2",
+      "depth": 2,
+      "group": "cambio",
+      "name": "El Cambio con el caballo en {e2}",
+      "san": "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O Bd3 Nbd7 Nge2 Re8",
+      "from": 14
+    },
+    {
+      "id": "cambio-qc2-pronto",
+      "depth": 2,
+      "group": "cambio",
+      "name": "El Cambio y la dama enseguida",
+      "san": "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O Qc2 Nbd7 Nf3 Re8",
+      "from": 12
+    },
+    {
+      "id": "cambio-nf3",
+      "depth": 2,
+      "group": "cambio",
+      "name": "El Cambio con {Nf3}",
+      "san": "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 Nf3 O-O",
+      "from": 10
+    },
+    {
+      "id": "x-nf3",
+      "depth": 1,
+      "group": "cambio",
+      "name": "El Cambio sin clavar",
+      "san": "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Nf3 Be7 Bf4 O-O",
+      "from": 8
+    },
+    {
+      "id": "x-bf4",
+      "depth": 2,
+      "group": "cambio",
+      "name": "El Cambio con {Bf4}",
+      "san": "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bf4 Be7 e3 O-O",
+      "from": 8
+    },
+    {
+      "id": "x-e3",
+      "depth": 2,
+      "group": "cambio",
+      "name": "El Cambio con {e3}",
+      "san": "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 e3 Be7 Bd3 O-O",
+      "from": 8
+    },
+    {
+      "id": "x-g3",
+      "depth": 3,
+      "group": "cambio",
+      "name": "El Cambio con {g3}",
+      "san": "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 g3 Be7",
+      "from": 8
+    },
+    {
+      "id": "q-cxd5",
+      "depth": 1,
+      "group": "cambio",
+      "name": "Cambia en la tercera jugada",
+      "san": "d4 d5 c4 e6 cxd5 exd5 Nc3 Nf6",
+      "from": 4
+    },
+    {
+      "id": "q-cxd5-nf3",
+      "depth": 2,
+      "group": "cambio",
+      "name": "Cambia pronto y saca {Nf3}",
+      "san": "d4 d5 c4 e6 cxd5 exd5 Nf3 Nf6 Nc3 Be7",
+      "from": 6
+    },
+    {
+      "id": "q-cxd5-e3",
+      "depth": 2,
+      "group": "cambio",
+      "name": "Cambia pronto y juega {e3}",
+      "san": "d4 d5 c4 e6 cxd5 exd5 e3 Nf6",
+      "from": 6
+    },
+    {
+      "id": "q-cxd5-bf4",
+      "depth": 2,
+      "group": "cambio",
+      "name": "Cambia pronto y saca {Bf4}",
+      "san": "d4 d5 c4 e6 cxd5 exd5 Bf4 Nf6",
+      "from": 6
+    },
+    {
+      "id": "q-cxd5-e4",
+      "depth": 2,
+      "group": "cambio",
+      "name": "Cambia y regala {e4}: error",
+      "san": "d4 d5 c4 e6 cxd5 exd5 e4 dxe4",
+      "from": 6,
+      "mistake": 6
+    },
+    {
+      "id": "bf4",
+      "depth": 1,
+      "group": "bf4",
+      "name": "Caballo a {f3} y alfil a {f4}",
+      "san": "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 Bf4 O-O e3 c5 dxc5 Bxc5 cxd5 Nxd5",
+      "from": 6
+    },
+    {
+      "id": "f-dxc5-a3",
+      "depth": 3,
+      "group": "bf4",
+      "name": "{Bf4}, toma y juega {a3}",
+      "san": "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 Bf4 O-O e3 c5 dxc5 Bxc5 a3 Nc6",
+      "from": 14
+    },
+    {
+      "id": "f-cxd5",
+      "depth": 1,
+      "group": "bf4",
+      "name": "{Bf4} y cambia en {d5}",
+      "san": "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 Bf4 O-O e3 c5 cxd5 Nxd5",
+      "from": 12
+    },
+    {
+      "id": "f-bd3",
+      "depth": 2,
+      "group": "bf4",
+      "name": "{Bf4} y saca el alfil a {d3}",
+      "san": "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 Bf4 O-O e3 c5 Bd3 dxc4 Bxc4 cxd4",
+      "from": 12
+    },
+    {
+      "id": "f-nb5",
+      "depth": 2,
+      "group": "bf4",
+      "name": "{Bf4} y salta a {b5}",
+      "san": "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 Bf4 O-O e3 c5 Nb5 cxd4",
+      "from": 12
+    },
+    {
+      "id": "bf4-nb5",
+      "depth": 2,
+      "group": "bf4",
+      "name": "{Bf4} y salta a {b5} enseguida: error",
+      "san": "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 Bf4 O-O Nb5 dxc4",
+      "from": 10,
+      "mistake": 10
+    },
+    {
+      "id": "bf4-c5",
+      "depth": 2,
+      "group": "bf4",
+      "name": "{Bf4} y avanza a {c5}",
+      "san": "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 Bf4 O-O c5 b6",
+      "from": 10
+    },
+    {
+      "id": "on-e3",
+      "depth": 1,
+      "group": "bf4",
+      "name": "Caballo a {f3} y {e3}",
+      "san": "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 e3 O-O Bd3 dxc4 Bxc4 c5",
+      "from": 8
+    },
+    {
+      "id": "on-e3-be2",
+      "depth": 2,
+      "group": "bf4",
+      "name": "{Nf3}, {e3} y {Be2}",
+      "san": "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 e3 O-O Be2 dxc4 Bxc4 c5",
+      "from": 10
+    },
+    {
+      "id": "on-e3-cxd5",
+      "depth": 2,
+      "group": "bf4",
+      "name": "{Nf3}, {e3} y cambia en {d5}",
+      "san": "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 e3 O-O cxd5 exd5",
+      "from": 10
+    },
+    {
+      "id": "on-g3",
+      "depth": 2,
+      "group": "bf4",
+      "name": "{Nf3} y {g3}",
+      "san": "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 g3 O-O Bg2 dxc4",
+      "from": 8
+    },
+    {
+      "id": "on-cxd5",
+      "depth": 2,
+      "group": "cambio",
+      "name": "Caballo a {f3} y cambia en {d5}",
+      "san": "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 cxd5 exd5",
+      "from": 8
+    },
+    {
+      "id": "on-a3",
+      "depth": 2,
+      "group": "bf4",
+      "name": "{Nf3} y {a3}",
+      "san": "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 a3 O-O",
+      "from": 8
+    },
+    {
+      "id": "on-qc2",
+      "depth": 3,
+      "group": "bf4",
+      "name": "{Nf3} y dama a {c2}",
+      "san": "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 Qc2 O-O",
+      "from": 8
+    },
+    {
+      "id": "on-c5",
+      "depth": 2,
+      "group": "bf4",
+      "name": "{Nf3} y avanza a {c5}",
+      "san": "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 c5 b6",
+      "from": 8
+    },
+    {
+      "id": "o-bf4",
+      "depth": 1,
+      "group": "bf4",
+      "name": "Alfil a {f4} antes que el caballo",
+      "san": "d4 d5 c4 e6 Nc3 Nf6 Bf4 Be7 e3 O-O Nf3 c5",
+      "from": 6
+    },
+    {
+      "id": "o-bf4-nb5",
+      "depth": 2,
+      "group": "bf4",
+      "name": "{Bf4} y caballo a {b5} pronto: error",
+      "san": "d4 d5 c4 e6 Nc3 Nf6 Bf4 Be7 Nb5 Bb4+",
+      "from": 8,
+      "mistake": 8
+    },
+    {
+      "id": "o-bf4-cxd5",
+      "depth": 3,
+      "group": "cambio",
+      "name": "{Bf4} y cambia enseguida en {d5}",
+      "san": "d4 d5 c4 e6 Nc3 Nf6 Bf4 Be7 cxd5 exd5",
+      "from": 8
+    },
+    {
+      "id": "o-bf4-c5",
+      "depth": 3,
+      "group": "bf4",
+      "name": "{Bf4} y {c5} pronto",
+      "san": "d4 d5 c4 e6 Nc3 Nf6 Bf4 Be7 c5 O-O",
+      "from": 8
+    },
+    {
+      "id": "o-e3",
+      "depth": 1,
+      "group": "otras4",
+      "name": "La tranquila: {e3}",
+      "san": "d4 d5 c4 e6 Nc3 Nf6 e3 Be7 Nf3 O-O",
+      "from": 6
+    },
+    {
+      "id": "o-e3-bd3",
+      "depth": 2,
+      "group": "otras4",
+      "name": "{e3} y alfil a {d3}",
+      "san": "d4 d5 c4 e6 Nc3 Nf6 e3 Be7 Bd3 O-O",
+      "from": 8
+    },
+    {
+      "id": "o-e3-a3",
+      "depth": 3,
+      "group": "otras4",
+      "name": "{e3} y {a3}",
+      "san": "d4 d5 c4 e6 Nc3 Nf6 e3 Be7 a3 O-O",
+      "from": 8
+    },
+    {
+      "id": "o-a3",
+      "depth": 2,
+      "group": "otras4",
+      "name": "Un turno perdido: {a3}",
+      "san": "d4 d5 c4 e6 Nc3 Nf6 a3 Be7 Nf3 O-O",
+      "from": 6
+    },
+    {
+      "id": "o-a3-bg5",
+      "depth": 3,
+      "group": "otras4",
+      "name": "{a3} y luego clava",
+      "san": "d4 d5 c4 e6 Nc3 Nf6 a3 Be7 Bg5 O-O",
+      "from": 8
+    },
+    {
+      "id": "o-c5",
+      "depth": 2,
+      "group": "otras4",
+      "name": "Caballo a {c3} y avanza a {c5}",
+      "san": "d4 d5 c4 e6 Nc3 Nf6 c5 b6 cxb6 axb6",
+      "from": 6
+    },
+    {
+      "id": "o-c5-b4",
+      "depth": 2,
+      "group": "otras4",
+      "name": "{c5} y lo defiende con {b4}: error",
+      "san": "d4 d5 c4 e6 Nc3 Nf6 c5 b6 b4 a5",
+      "from": 8,
+      "mistake": 8
+    },
+    {
+      "id": "o-f3",
+      "depth": 3,
+      "group": "otras4",
+      "name": "Prepara {e4} con {f3}: error",
+      "san": "d4 d5 c4 e6 Nc3 Nf6 f3 c5",
+      "from": 6,
+      "mistake": 6
+    },
+    {
+      "id": "o-e4",
+      "depth": 2,
+      "group": "otras4",
+      "name": "Avanza {e4} sin prepararlo: error",
+      "san": "d4 d5 c4 e6 Nc3 Nf6 e4 dxe4 Bg5 Be7",
+      "from": 6,
+      "mistake": 6
+    },
+    {
+      "id": "o-e4-f3",
+      "depth": 3,
+      "group": "otras4",
+      "name": "{e4} y luego {f3}: error",
+      "san": "d4 d5 c4 e6 Nc3 Nf6 e4 dxe4 f3 Bb4",
+      "from": 8,
+      "mistake": 8
+    },
+    {
+      "id": "o-g3",
+      "depth": 3,
+      "group": "otras4",
+      "name": "Caballo a {c3} y {g3}",
+      "san": "d4 d5 c4 e6 Nc3 Nf6 g3 Be7",
+      "from": 6
+    },
+    {
+      "id": "catalana",
+      "depth": 1,
+      "group": "nf3",
+      "name": "La Catalana: {g3}",
+      "san": "d4 d5 c4 e6 Nf3 Nf6 g3 Be7 Bg2 O-O O-O dxc4 Qc2 a6 Qxc4 b5",
+      "from": 4
+    },
+    {
+      "id": "cat-a4",
+      "depth": 2,
+      "group": "nf3",
+      "name": "La Catalana y frena {b5}",
+      "san": "d4 d5 c4 e6 Nf3 Nf6 g3 Be7 Bg2 O-O O-O dxc4 Qc2 a6 a4 Bd7",
+      "from": 14
+    },
+    {
+      "id": "cat-qa4",
+      "depth": 2,
+      "group": "nf3",
+      "name": "La Catalana con la dama en {a4}",
+      "san": "d4 d5 c4 e6 Nf3 Nf6 g3 Be7 Bg2 O-O O-O dxc4 Qa4 a6",
+      "from": 12
+    },
+    {
+      "id": "cat-ne5",
+      "depth": 2,
+      "group": "nf3",
+      "name": "La Catalana y el salto a {e5}",
+      "san": "d4 d5 c4 e6 Nf3 Nf6 g3 Be7 Bg2 O-O O-O dxc4 Ne5 Nc6",
+      "from": 12
+    },
+    {
+      "id": "cat-nc3",
+      "depth": 2,
+      "group": "nf3",
+      "name": "La Catalana con {Nc3}",
+      "san": "d4 d5 c4 e6 Nf3 Nf6 g3 Be7 Bg2 O-O O-O dxc4 Nc3 Nc6",
+      "from": 12
+    },
+    {
+      "id": "cat-cxd5",
+      "depth": 3,
+      "group": "nf3",
+      "name": "La Catalana y cambia en {d5}",
+      "san": "d4 d5 c4 e6 Nf3 Nf6 g3 Be7 cxd5 exd5",
+      "from": 8
+    },
+    {
+      "id": "k-nc3",
+      "depth": 1,
+      "group": "nf3",
+      "name": "Primero {Nf3} y después {Nc3}",
+      "san": "d4 d5 c4 e6 Nf3 Nf6 Nc3 Be7",
+      "from": 6
+    },
+    {
+      "id": "k-bg5",
+      "depth": 1,
+      "group": "nf3",
+      "name": "{Nf3} y clava",
+      "san": "d4 d5 c4 e6 Nf3 Nf6 Bg5 Be7 e3 O-O",
+      "from": 6
+    },
+    {
+      "id": "k-bg5-bxf6",
+      "depth": 3,
+      "group": "nf3",
+      "name": "{Nf3}, clava y cambia",
+      "san": "d4 d5 c4 e6 Nf3 Nf6 Bg5 Be7 Bxf6 Bxf6",
+      "from": 8
+    },
+    {
+      "id": "k-e3",
+      "depth": 1,
+      "group": "nf3",
+      "name": "{Nf3} y {e3}",
+      "san": "d4 d5 c4 e6 Nf3 Nf6 e3 Be7 Bd3 O-O O-O dxc4 Bxc4 c5",
+      "from": 6
+    },
+    {
+      "id": "k-bf4",
+      "depth": 2,
+      "group": "nf3",
+      "name": "{Nf3} y {Bf4}",
+      "san": "d4 d5 c4 e6 Nf3 Nf6 Bf4 Be7 e3 O-O",
+      "from": 6
+    },
+    {
+      "id": "k-cxd5",
+      "depth": 2,
+      "group": "nf3",
+      "name": "{Nf3} y cambia en {d5}",
+      "san": "d4 d5 c4 e6 Nf3 Nf6 cxd5 exd5",
+      "from": 6
+    },
+    {
+      "id": "k-c5",
+      "depth": 3,
+      "group": "nf3",
+      "name": "{Nf3} y {c5}",
+      "san": "d4 d5 c4 e6 Nf3 Nf6 c5 b6",
+      "from": 6
+    },
+    {
+      "id": "k-a3",
+      "depth": 3,
+      "group": "nf3",
+      "name": "{Nf3} y espera con {a3}",
+      "san": "d4 d5 c4 e6 Nf3 Nf6 a3 Be7",
+      "from": 6
+    },
+    {
+      "id": "q-e3",
+      "depth": 1,
+      "group": "terceras",
+      "name": "Defiende {c4} con {e3}",
+      "san": "d4 d5 c4 e6 e3 Nf6 Nc3 Be7",
+      "from": 4
+    },
+    {
+      "id": "q-e3-cxd5",
+      "depth": 2,
+      "group": "terceras",
+      "name": "{e3} y cambia en {d5}",
+      "san": "d4 d5 c4 e6 e3 Nf6 cxd5 exd5",
+      "from": 6
+    },
+    {
+      "id": "q-e3-bd3",
+      "depth": 2,
+      "group": "terceras",
+      "name": "{e3} y alfil a {d3} pronto",
+      "san": "d4 d5 c4 e6 e3 Nf6 Bd3 dxc4",
+      "from": 6
+    },
+    {
+      "id": "q-e3-c5",
+      "depth": 3,
+      "group": "terceras",
+      "name": "{e3} y avanza a {c5}",
+      "san": "d4 d5 c4 e6 e3 Nf6 c5 b6",
+      "from": 6
+    },
+    {
+      "id": "q-e3-a3",
+      "depth": 3,
+      "group": "terceras",
+      "name": "{e3} y {a3} pronto",
+      "san": "d4 d5 c4 e6 e3 Nf6 a3 Be7",
+      "from": 6
+    },
+    {
+      "id": "q-a3",
+      "depth": 2,
+      "group": "terceras",
+      "name": "Espera con {a3}",
+      "san": "d4 d5 c4 e6 a3 Nf6 Nc3 Be7",
+      "from": 4
+    },
+    {
+      "id": "q-c5",
+      "depth": 1,
+      "group": "terceras",
+      "name": "Avanza a {c5} en la tercera",
+      "san": "d4 d5 c4 e6 c5 b6 cxb6 axb6",
+      "from": 4
+    },
+    {
+      "id": "q-c5-b4",
+      "depth": 1,
+      "group": "terceras",
+      "name": "{c5} y lo sostiene con {b4}: error",
+      "san": "d4 d5 c4 e6 c5 b6 b4 a5 b5 bxc5",
+      "from": 6,
+      "mistake": 6
+    },
+    {
+      "id": "q-c5-b4-a3",
+      "depth": 2,
+      "group": "terceras",
+      "name": "{c5}, {b4} y {a3}",
+      "san": "d4 d5 c4 e6 c5 b6 b4 a5 a3 axb4",
+      "from": 8
+    },
+    {
+      "id": "q-c5-b4-cxb6",
+      "depth": 3,
+      "group": "terceras",
+      "name": "{c5}, {b4} y toma",
+      "san": "d4 d5 c4 e6 c5 b6 b4 a5 cxb6 Bxb4+",
+      "from": 8
+    },
+    {
+      "id": "q-bf4",
+      "depth": 1,
+      "group": "terceras",
+      "name": "Un Londres con {c4}",
+      "san": "d4 d5 c4 e6 Bf4 Nf6 Nc3 Be7",
+      "from": 4
+    },
+    {
+      "id": "q-bf4-e3",
+      "depth": 2,
+      "group": "terceras",
+      "name": "{Bf4} y {e3} en la tercera",
+      "san": "d4 d5 c4 e6 Bf4 Nf6 e3 Be7",
+      "from": 6
+    },
+    {
+      "id": "q-g3",
+      "depth": 3,
+      "group": "terceras",
+      "name": "{g3} en la tercera",
+      "san": "d4 d5 c4 e6 g3 Nf6 Bg2 Be7",
+      "from": 4
+    },
+    {
+      "id": "q-e4",
+      "depth": 2,
+      "group": "terceras",
+      "name": "Avanza a {e4}: error",
+      "san": "d4 d5 c4 e6 e4 dxe4 Nc3 Nf6",
+      "from": 4,
+      "mistake": 4
+    },
+    {
+      "id": "q-b3",
+      "depth": 3,
+      "group": "terceras",
+      "name": "Defiende con {b3}",
+      "san": "d4 d5 c4 e6 b3 Nf6",
+      "from": 4
+    },
+    {
+      "id": "londres",
+      "depth": 1,
+      "group": "londres",
+      "name": "Contra el Londres",
+      "san": "d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Nbd2 Bd6 Bg3 O-O Bd3 Qe7",
+      "from": 0
+    },
+    {
+      "id": "lon-bxd6",
+      "depth": 1,
+      "group": "londres",
+      "name": "El Londres y cambia alfiles",
+      "san": "d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Nbd2 Bd6 Bxd6 Qxd6 Bd3 O-O",
+      "from": 12
+    },
+    {
+      "id": "lon-ne5",
+      "depth": 1,
+      "group": "londres",
+      "name": "El Londres y salta a {e5}",
+      "san": "d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Nbd2 Bd6 Ne5 O-O",
+      "from": 12
+    },
+    {
+      "id": "lon-dxc5",
+      "depth": 2,
+      "group": "londres",
+      "name": "El Londres y toma en {c5}",
+      "san": "d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Nbd2 Bd6 dxc5 Bxc5",
+      "from": 12
+    },
+    {
+      "id": "lon-bb5",
+      "depth": 2,
+      "group": "londres",
+      "name": "El Londres y clava en {b5}",
+      "san": "d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Nbd2 Bd6 Bb5 O-O",
+      "from": 12
+    },
+    {
+      "id": "lon-bd3",
+      "depth": 1,
+      "group": "londres",
+      "name": "El Londres con {Bd3} antes de {Nbd2}",
+      "san": "d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Bd3 Bd6",
+      "from": 10
+    },
+    {
+      "id": "lon-be2",
+      "depth": 2,
+      "group": "londres",
+      "name": "El Londres con {Be2}",
+      "san": "d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Be2 Bd6",
+      "from": 10
+    },
+    {
+      "id": "lon-h3",
+      "depth": 2,
+      "group": "londres",
+      "name": "El Londres con {h3}",
+      "san": "d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 h3 Bd6",
+      "from": 10
+    },
+    {
+      "id": "lon-c-bb5",
+      "depth": 2,
+      "group": "londres",
+      "name": "El Londres y clava pronto",
+      "san": "d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Bb5 Bd7",
+      "from": 10
+    },
+    {
+      "id": "lon-c-dxc5",
+      "depth": 1,
+      "group": "londres",
+      "name": "El Londres y toma pronto en {c5}",
+      "san": "d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 dxc5 Bxc5",
+      "from": 8
+    },
+    {
+      "id": "lon-c-bd3",
+      "depth": 2,
+      "group": "londres",
+      "name": "El Londres con {Bd3} pronto",
+      "san": "d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 Bd3 Nc6",
+      "from": 8
+    },
+    {
+      "id": "lon-c-nbd2",
+      "depth": 2,
+      "group": "londres",
+      "name": "El Londres con {Nbd2} pronto",
+      "san": "d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 Nbd2 Nc6",
+      "from": 8
+    },
+    {
+      "id": "lon-c-be2",
+      "depth": 3,
+      "group": "londres",
+      "name": "El Londres con {Be2} pronto",
+      "san": "d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 Be2 Nc6",
+      "from": 8
+    },
+    {
+      "id": "lon-c-c4",
+      "depth": 3,
+      "group": "londres",
+      "name": "El Londres con {c4} tarde",
+      "san": "d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c4 Nc6",
+      "from": 8
+    },
+    {
+      "id": "lon-c-nc3",
+      "depth": 2,
+      "group": "londres",
+      "name": "El Londres con {Nc3} tarde",
+      "san": "d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 Nc3 a6",
+      "from": 8
+    },
+    {
+      "id": "lon-bd3-antes",
+      "depth": 1,
+      "group": "londres",
+      "name": "El Londres con el alfil antes que el caballo",
+      "san": "d4 d5 Bf4 Nf6 e3 e6 Bd3 c5 c3 Nc6",
+      "from": 6
+    },
+    {
+      "id": "lon-e3-c3",
+      "depth": 2,
+      "group": "londres",
+      "name": "El Londres con {c3} enseguida",
+      "san": "d4 d5 Bf4 Nf6 e3 e6 c3 c5",
+      "from": 6
+    },
+    {
+      "id": "lon-e3-nd2",
+      "depth": 2,
+      "group": "londres",
+      "name": "El Londres con {Nd2} enseguida",
+      "san": "d4 d5 Bf4 Nf6 e3 e6 Nd2 c5",
+      "from": 6
+    },
+    {
+      "id": "lon-e3-h3",
+      "depth": 3,
+      "group": "londres",
+      "name": "El Londres con {h3} enseguida",
+      "san": "d4 d5 Bf4 Nf6 e3 e6 h3 c5",
+      "from": 6
+    },
+    {
+      "id": "lon-nf3",
+      "depth": 1,
+      "group": "londres",
+      "name": "El Londres con {Nf3} antes de {e3}",
+      "san": "d4 d5 Bf4 Nf6 Nf3 e6 e3 c5",
+      "from": 4
+    },
+    {
+      "id": "lon-nf3-nbd2",
+      "depth": 3,
+      "group": "londres",
+      "name": "El Londres con {Nf3} y {Nbd2}",
+      "san": "d4 d5 Bf4 Nf6 Nf3 e6 Nbd2 c5",
+      "from": 6
+    },
+    {
+      "id": "lon-nf3-h3",
+      "depth": 3,
+      "group": "londres",
+      "name": "El Londres con {Nf3} y {h3}",
+      "san": "d4 d5 Bf4 Nf6 Nf3 e6 h3 c5",
+      "from": 6
+    },
+    {
+      "id": "lon-nf3-c3",
+      "depth": 3,
+      "group": "londres",
+      "name": "El Londres con {Nf3} y {c3}",
+      "san": "d4 d5 Bf4 Nf6 Nf3 e6 c3 c5",
+      "from": 6
+    },
+    {
+      "id": "lon-nc3",
+      "depth": 1,
+      "group": "londres",
+      "name": "Alfil a {f4} y caballo a {c3}",
+      "san": "d4 d5 Bf4 Nf6 Nc3 a6 e3 e6 Nf3 c5",
+      "from": 4
+    },
+    {
+      "id": "lon-nc3-nf3",
+      "depth": 2,
+      "group": "londres",
+      "name": "{Bf4}, {Nc3} y {Nf3}",
+      "san": "d4 d5 Bf4 Nf6 Nc3 a6 Nf3 e6",
+      "from": 6
+    },
+    {
+      "id": "lon-nc3-bd3",
+      "depth": 3,
+      "group": "londres",
+      "name": "{Bf4}, {Nc3} y {Bd3}",
+      "san": "d4 d5 Bf4 Nf6 Nc3 a6 e3 e6 Bd3 c5",
+      "from": 8
+    },
+    {
+      "id": "lon-c4",
+      "depth": 2,
+      "group": "londres",
+      "name": "Alfil a {f4} y luego {c4}",
+      "san": "d4 d5 Bf4 Nf6 c4 e6",
+      "from": 4
+    },
+    {
+      "id": "lon-h3-pronto",
+      "depth": 3,
+      "group": "londres",
+      "name": "Alfil a {f4} y {h3}",
+      "san": "d4 d5 Bf4 Nf6 h3 e6",
+      "from": 4
+    },
+    {
+      "id": "lon-f3",
+      "depth": 3,
+      "group": "londres",
+      "name": "Alfil a {f4} y {f3}: error",
+      "san": "d4 d5 Bf4 Nf6 f3 e6",
+      "from": 4,
+      "mistake": 4
+    },
+    {
+      "id": "z-c4",
+      "depth": 1,
+      "group": "sinc4",
+      "name": "Primero {Nf3} y {c4} después",
+      "san": "d4 d5 Nf3 Nf6 c4 e6",
+      "from": 0
+    },
+    {
+      "id": "z-bf4",
+      "depth": 1,
+      "group": "sinc4",
+      "name": "Primero {Nf3} y luego {Bf4}",
+      "san": "d4 d5 Nf3 Nf6 Bf4 e6 e3 c5",
+      "from": 4
+    },
+    {
+      "id": "colle",
+      "depth": 1,
+      "group": "sinc4",
+      "name": "El sistema Colle",
+      "san": "d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 c3 Nc6 Nbd2 Bd6 O-O O-O e4 cxd4 cxd4 dxe4",
+      "from": 4
+    },
+    {
+      "id": "colle-dxc5",
+      "depth": 2,
+      "group": "sinc4",
+      "name": "El Colle toma en {c5}",
+      "san": "d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 c3 Nc6 Nbd2 Bd6 dxc5 Bxc5",
+      "from": 12
+    },
+    {
+      "id": "colle-oo",
+      "depth": 2,
+      "group": "sinc4",
+      "name": "El Colle enroca pronto",
+      "san": "d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 O-O Nc6",
+      "from": 8
+    },
+    {
+      "id": "colle-b3",
+      "depth": 2,
+      "group": "sinc4",
+      "name": "El Colle con {b3}",
+      "san": "d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 b3 Nc6",
+      "from": 8
+    },
+    {
+      "id": "colle-c4",
+      "depth": 2,
+      "group": "sinc4",
+      "name": "El Colle con {c4} tarde",
+      "san": "d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 c4 dxc4",
+      "from": 8
+    },
+    {
+      "id": "z-e3-c4",
+      "depth": 1,
+      "group": "sinc4",
+      "name": "{Nf3}, {e3} y {c4}",
+      "san": "d4 d5 Nf3 Nf6 e3 e6 c4 Be7",
+      "from": 6
+    },
+    {
+      "id": "z-e3-be2",
+      "depth": 3,
+      "group": "sinc4",
+      "name": "{Nf3}, {e3} y {Be2}, sin {c4}",
+      "san": "d4 d5 Nf3 Nf6 e3 e6 Be2 c5",
+      "from": 6
+    },
+    {
+      "id": "z-e3-nc3",
+      "depth": 3,
+      "group": "sinc4",
+      "name": "{Nf3}, {e3} y {Nc3}",
+      "san": "d4 d5 Nf3 Nf6 e3 e6 Nc3 c5",
+      "from": 6
+    },
+    {
+      "id": "z-nc3",
+      "depth": 1,
+      "group": "sinc4",
+      "name": "{Nf3} y {Nc3}",
+      "san": "d4 d5 Nf3 Nf6 Nc3 e6 Bg5 Be7",
+      "from": 4
+    },
+    {
+      "id": "z-nc3-bf4",
+      "depth": 2,
+      "group": "sinc4",
+      "name": "{Nf3}, {Nc3} y {Bf4}",
+      "san": "d4 d5 Nf3 Nf6 Nc3 e6 Bf4 a6",
+      "from": 6
+    },
+    {
+      "id": "z-bg5",
+      "depth": 1,
+      "group": "sinc4",
+      "name": "{Nf3} y clava, sin {c4}",
+      "san": "d4 d5 Nf3 Nf6 Bg5 e6 e3 c5",
+      "from": 4
+    },
+    {
+      "id": "z-bg5-bxf6",
+      "depth": 3,
+      "group": "sinc4",
+      "name": "{Nf3}, clava y cambia en {f6}",
+      "san": "d4 d5 Nf3 Nf6 Bg5 e6 Bxf6 Qxf6",
+      "from": 6
+    },
+    {
+      "id": "z-g3",
+      "depth": 2,
+      "group": "sinc4",
+      "name": "{Nf3} y {g3}, sin {c4}",
+      "san": "d4 d5 Nf3 Nf6 g3 e6 Bg2 Be7",
+      "from": 4
+    },
+    {
+      "id": "z-c3",
+      "depth": 3,
+      "group": "sinc4",
+      "name": "{Nf3} y {c3}",
+      "san": "d4 d5 Nf3 Nf6 c3 e6",
+      "from": 4
+    },
+    {
+      "id": "z-h3",
+      "depth": 3,
+      "group": "sinc4",
+      "name": "{Nf3} y {h3}",
+      "san": "d4 d5 Nf3 Nf6 h3 e6",
+      "from": 4
+    },
+    {
+      "id": "z-nbd2",
+      "depth": 3,
+      "group": "sinc4",
+      "name": "{Nf3} y {Nbd2}",
+      "san": "d4 d5 Nf3 Nf6 Nbd2 e6",
+      "from": 4
+    },
+    {
+      "id": "e3-nf3",
+      "depth": 1,
+      "group": "sinc4",
+      "name": "Empieza con {e3}",
+      "san": "d4 d5 e3 Nf6 Nf3 e6",
+      "from": 0
+    },
+    {
+      "id": "e3-bd3",
+      "depth": 1,
+      "group": "sinc4",
+      "name": "{e3} y {Bd3}",
+      "san": "d4 d5 e3 Nf6 Bd3 e6 Nf3 c5",
+      "from": 4
+    },
+    {
+      "id": "e3-c4",
+      "depth": 1,
+      "group": "sinc4",
+      "name": "{e3} y {c4}",
+      "san": "d4 d5 e3 Nf6 c4 e6",
+      "from": 4
+    },
+    {
+      "id": "e3-f4",
+      "depth": 2,
+      "group": "sinc4",
+      "name": "El Muro de Piedra: {e3} y {f4}",
+      "san": "d4 d5 e3 Nf6 f4 Bf5 Nf3 e6",
+      "from": 4
+    },
+    {
+      "id": "e3-nc3",
+      "depth": 3,
+      "group": "sinc4",
+      "name": "{e3} y {Nc3}",
+      "san": "d4 d5 e3 Nf6 Nc3 e6",
+      "from": 4
+    },
+    {
+      "id": "e3-c3",
+      "depth": 3,
+      "group": "sinc4",
+      "name": "{e3} y {c3}",
+      "san": "d4 d5 e3 Nf6 c3 e6",
+      "from": 4
+    },
+    {
+      "id": "nc3-nf3",
+      "depth": 2,
+      "group": "sinc4",
+      "name": "Caballo a {c3} en la segunda",
+      "san": "d4 d5 Nc3 Nf6 Nf3 e6",
+      "from": 0
+    },
+    {
+      "id": "nc3-bf4",
+      "depth": 1,
+      "group": "sinc4",
+      "name": "Caballo a {c3} y alfil a {f4}",
+      "san": "d4 d5 Nc3 Nf6 Bf4 a6",
+      "from": 4
+    },
+    {
+      "id": "nc3-bg5",
+      "depth": 2,
+      "group": "sinc4",
+      "name": "Caballo a {c3} y clava",
+      "san": "d4 d5 Nc3 Nf6 Bg5 e6 e4 dxe4 Nxe4 Be7",
+      "from": 4
+    },
+    {
+      "id": "nc3-e4",
+      "depth": 1,
+      "group": "sinc4",
+      "name": "Un gambito con {e4}",
+      "san": "d4 d5 Nc3 Nf6 e4 dxe4 f3 exf3 Nxf3 e6",
+      "from": 4
+    },
+    {
+      "id": "nc3-e4-qxf3",
+      "depth": 2,
+      "group": "sinc4",
+      "name": "El gambito con {e4} y la dama: error",
+      "san": "d4 d5 Nc3 Nf6 e4 dxe4 f3 exf3 Qxf3 Qxd4",
+      "from": 8,
+      "mistake": 8
+    },
+    {
+      "id": "nc3-e4-bg5",
+      "depth": 3,
+      "group": "sinc4",
+      "name": "El gambito con {e4} y clava",
+      "san": "d4 d5 Nc3 Nf6 e4 dxe4 Bg5 Bf5",
+      "from": 6
+    },
+    {
+      "id": "nc3-e3",
+      "depth": 3,
+      "group": "sinc4",
+      "name": "Caballo a {c3} y {e3}",
+      "san": "d4 d5 Nc3 Nf6 e3 e6",
+      "from": 4
+    },
+    {
+      "id": "nc3-f3",
+      "depth": 3,
+      "group": "sinc4",
+      "name": "Caballo a {c3} y {f3}",
+      "san": "d4 d5 Nc3 Nf6 f3 c5",
+      "from": 4
+    },
+    {
+      "id": "e4-nc3",
+      "depth": 1,
+      "group": "sinc4",
+      "name": "Regala {e4} en la segunda",
+      "san": "d4 d5 e4 dxe4 Nc3 Nf6",
+      "from": 0
+    },
+    {
+      "id": "e4-f3",
+      "depth": 2,
+      "group": "sinc4",
+      "name": "{e4} y {f3} enseguida",
+      "san": "d4 d5 e4 dxe4 f3 Nf6",
+      "from": 4
+    },
+    {
+      "id": "d-bg5",
+      "depth": 2,
+      "group": "sinc4",
+      "name": "Alfil a {g5} en la segunda",
+      "san": "d4 d5 Bg5 Nf6 Bxf6 exf6",
+      "from": 0
+    },
+    {
+      "id": "d-bg5-e3",
+      "depth": 3,
+      "group": "sinc4",
+      "name": "Alfil a {g5} y {e3}",
+      "san": "d4 d5 Bg5 Nf6 e3 e6",
+      "from": 4
+    },
+    {
+      "id": "d-c3",
+      "depth": 3,
+      "group": "sinc4",
+      "name": "{c3} en la segunda",
+      "san": "d4 d5 c3 Nf6",
+      "from": 0
+    }
+  ],
+  "notes": {
+    "d4": {
+      "text": "Ocupa el centro."
+    },
+    "d4 d5": {
+      "text": "Tú también: le frenas {e4}.",
+      "arrow": "d5e4"
+    },
+    "d4 d5 c4": {
+      "text": "El gambito de dama: ataca tu peón.",
+      "arrow": "c4d5"
+    },
+    "d4 d5 c4 e6": {
+      "text": "Lo sostienes. Si cambia, retomas con otro peón y sigues en el centro.",
+      "arrow": "e6d5"
+    },
+    "d4 d5 c4 e6 Nc3": {
+      "text": "Más presión sobre {d5}.",
+      "arrow": "c3d5"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6": {
+      "text": "Otro defensor, y vigilas {e4}.",
+      "arrow": "f6d5"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5": {
+      "text": "Clava al defensor de {d5}.",
+      "arrow": "g5f6"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7": {
+      "text": "Quitas la clavada y preparas el enroque.",
+      "arrow": "e7f6"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3": {
+      "text": "Abre paso a su otro alfil.",
+      "arrow": "f1d3"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O": {
+      "text": "Rey a salvo. Primero esto, luego el centro."
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3": {
+      "text": "El otro caballo.",
+      "arrow": "f3e5"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7": {
+      "text": "Apoya al de {f6} y prepara {c5} o {e5}. Va a {d7} para no tapar tu peón c.",
+      "arrow": "d7c5"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 Rc1": {
+      "text": "La torre mira por la columna c."
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 Rc1 c6": {
+      "text": "Refuerzas {d5} y tapas esa columna.",
+      "arrow": "c6d5"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 Rc1 c6 Bd3": {
+      "text": "Saca el alfil.",
+      "arrow": "d3h7"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 Rc1 c6 Bd3 dxc4": {
+      "text": "¡Ahora! Esperaste a que moviera el alfil: tendrá que moverlo otra vez."
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 Rc1 c6 Bd3 dxc4 Bxc4": {
+      "text": "Recupera el peón.",
+      "arrow": "c4e6"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 Rc1 c6 Bd3 dxc4 Bxc4 Nd5": {
+      "text": "Ofreces cambios: con menos piezas, tu posición respira.",
+      "arrow": "e7g5"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 Rc1 c6 Bd3 dxc4 Bxc4 Nd5 Bxe7": {
+      "text": "Cambia alfiles."
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 Rc1 c6 Bd3 dxc4 Bxc4 Nd5 Bxe7 Qxe7": {
+      "text": "Retomas con la dama: ya apoya {e5}."
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 Rc1 c6 Bd3 dxc4 Bxc4 Nd5 Bxe7 Qxe7 O-O": {
+      "text": "Enroca."
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 Rc1 c6 Bd3 dxc4 Bxc4 Nd5 Bxe7 Qxe7 O-O Nxc3": {
+      "text": "Otro cambio."
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 Rc1 c6 Bd3 dxc4 Bxc4 Nd5 Bxe7 Qxe7 O-O Nxc3 Rxc3": {
+      "text": "Retoma."
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 Rc1 c6 Bd3 dxc4 Bxc4 Nd5 Bxe7 Qxe7 O-O Nxc3 Rxc3 e5": {
+      "text": "El golpe que buscabas: abres paso a tu alfil de {c8}.",
+      "arrow": "e5d4"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 Rc1 c6 Bd3 dxc4 Bxc4 Nd5 Bxe7 Qxe7 e4": {
+      "text": "Echa a tu caballo.",
+      "arrow": "e4d5"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 Rc1 c6 Bd3 dxc4 Bxc4 Nd5 Bxe7 Qxe7 e4 Nxc3": {
+      "text": "Cambias."
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 Rc1 c6 Bd3 dxc4 Bxc4 Nd5 Bxe7 Qxe7 e4 Nxc3 Rxc3 e5": {
+      "text": "El mismo golpe contra su centro.",
+      "arrow": "e5d4"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 Rc1 c6 Bd3 dxc4 Bxc4 Nd5 Bf4": {
+      "text": "No quiere cambiar.",
+      "arrow": "f4c7"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 Rc1 c6 Bd3 dxc4 Bxc4 Nd5 Bf4 Nxf4": {
+      "text": "Te quedas con su alfil, y sus peones se doblan."
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 Bd3": {
+      "text": "Mueve el alfil: es tu señal.",
+      "arrow": "d3h7"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 Bd3 dxc4": {
+      "text": "Tomas: el alfil pierde un turno."
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 Bd3 dxc4 Bxc4": {
+      "text": "Retoma.",
+      "arrow": "c4e6"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 Bd3 dxc4 Bxc4 c5": {
+      "text": "Y golpeas {d4}.",
+      "arrow": "c5d4"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 cxd5": {
+      "text": "Cambia peones."
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 cxd5 exd5": {
+      "text": "Con el peón e: abres el camino a tu alfil de {c8}.",
+      "arrow": "d5e4"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 cxd5 exd5 Bd3": {
+      "text": "Mira a {h7}.",
+      "arrow": "d3h7"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 cxd5 exd5 Bd3 Re8": {
+      "text": "La torre, a la columna abierta. {Nf8} cuidará {h7}.",
+      "arrow": "d7f8"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 Qc2": {
+      "text": "Mira a {h7} y prepara {O-O-O}.",
+      "arrow": "c2h7"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 Qc2 c5": {
+      "text": "Golpeas ya: su dama quedará en una columna abierta.",
+      "arrow": "c5d4"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 Be2": {
+      "text": "Ha movido el alfil."
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 Be2 dxc4": {
+      "text": "La misma señal: tomas ahora."
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 Be2 dxc4 Bxc4": {
+      "text": "Retoma.",
+      "arrow": "c4e6"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 Be2 dxc4 Bxc4 c5": {
+      "text": "Y golpeas.",
+      "arrow": "c5d4"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 a3": {
+      "text": "Un turno tranquilo.",
+      "arrow": "a3b4"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 a3 dxc4": {
+      "text": "Aprovechas: tomas y luego {c5}."
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 c5": {
+      "text": "Gana sitio y suelta {d5}.",
+      "arrow": "c5b6"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 c5 c6": {
+      "text": "Tranquilo: luego atacas la punta con {b6}.",
+      "arrow": "b7b6"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 Rc1 c6 cxd5": {
+      "text": "Cambia."
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 Rc1 c6 cxd5 exd5": {
+      "text": "Con el peón e, como siempre.",
+      "arrow": "d5e4"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 Rc1 c6 Qc2": {
+      "text": "Espera antes de mover el alfil.",
+      "arrow": "c2h7"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 Rc1 c6 Qc2 a6": {
+      "text": "Tú también esperas. Si mueve el alfil: {dxc4} y {b5}.",
+      "arrow": "a6b5"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Bd3": {
+      "text": "Se adelanta.",
+      "arrow": "d3h7"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Bd3 dxc4": {
+      "text": "La señal de siempre."
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Bd3 dxc4 Bxc4 c5": {
+      "text": "Y el golpe de siempre.",
+      "arrow": "c5d4"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O cxd5": {
+      "text": "Cambia."
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O cxd5 exd5": {
+      "text": "Estás en la variante del Cambio.",
+      "arrow": "d5e4"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Qc2": {
+      "text": "Quiere enrocar en largo.",
+      "arrow": "c2h7"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Qc2 c5": {
+      "text": "Abres esa ala antes de que llegue su rey.",
+      "arrow": "c5d4"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Rc1": {
+      "text": "Otro orden."
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Rc1 Nbd7": {
+      "text": "Tus pasos no cambian.",
+      "arrow": "d7c5"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Bxf6": {
+      "text": "Te da su alfil."
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Bxf6 Bxf6": {
+      "text": "Retomas con el alfil: ahora mira a {d4}.",
+      "arrow": "f6d4"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Bxf6 Bxf6 Nf3 c5": {
+      "text": "Peón y alfil contra {d4}.",
+      "arrow": "c5d4"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 Bxf6": {
+      "text": "Cambia alfil por caballo."
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 Bxf6 Bxf6": {
+      "text": "Con el alfil: tus peones siguen sanos.",
+      "arrow": "f6d4"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 Bxf6 Bxf6 Nf3": {
+      "text": "Defiende {d4}.",
+      "arrow": "f3d4"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 Bxf6 Bxf6 Nf3 O-O": {
+      "text": "Rey a salvo. {c5} viene después.",
+      "arrow": "c7c5"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 Bxf6 Bxf6 e3": {
+      "text": "Sostiene {d4}.",
+      "arrow": "e3d4"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 Bxf6 Bxf6 e3 O-O": {
+      "text": "Lo mismo.",
+      "arrow": "c7c5"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 Bxf6 Bxf6 cxd5": {
+      "text": "Cambia otra vez."
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 Bxf6 Bxf6 cxd5 exd5": {
+      "text": "Tu alfil manda en la diagonal.",
+      "arrow": "f6d4"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 Bxf6": {
+      "text": "Quita al defensor de {d5}…"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 Bxf6 Bxf6": {
+      "text": "…y tú destapas a tu dama.",
+      "arrow": "f6d4"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 Bxf6 Bxf6 Nxd5": {
+      "text": "Come sin mirar."
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 Bxf6 Bxf6 Nxd5 Qxd5": {
+      "text": "Caballo gratis: tu dama defendía {d5} desde {d8}.",
+      "arrow": "d5d4"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 Nf3": {
+      "text": "El mismo plan, en otro orden.",
+      "arrow": "f3e5"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 Nf3 O-O": {
+      "text": "Los mismos pasos: enroque."
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 Nf3 O-O e3 Nbd7": {
+      "text": "Y {Nbd7}. Ya conoces esta posición.",
+      "arrow": "d7c5"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 Nf3 O-O e4": {
+      "text": "No tiene bastantes defensores.",
+      "arrow": "e4d5"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 Nf3 O-O e4 dxe4": {
+      "text": "Peón, y atacas el caballo.",
+      "arrow": "e4f3"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 Nf3 O-O cxd5": {
+      "text": "Cambia."
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 Nf3 O-O cxd5 exd5": {
+      "text": "Con el peón e.",
+      "arrow": "d5e4"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 Nf3 O-O Bxf6": {
+      "text": "Cambia."
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 Nf3 O-O Bxf6 Bxf6": {
+      "text": "Con el alfil.",
+      "arrow": "f6d4"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 Nf3 O-O Qc2": {
+      "text": "Mira a {h7}.",
+      "arrow": "c2h7"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 Nf3 O-O Qc2 c5": {
+      "text": "Golpeas {d4}: la dama ya no lo defiende.",
+      "arrow": "c5d4"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e4": {
+      "text": "Quiere todo el centro.",
+      "arrow": "e4d5"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e4 dxe4": {
+      "text": "Peón gratis.",
+      "arrow": "e4d3"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 cxd5": {
+      "text": "Cambia."
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 cxd5 exd5": {
+      "text": "La variante del Cambio.",
+      "arrow": "d5e4"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 c5": {
+      "text": "Suelta {d5}.",
+      "arrow": "c5b6"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 c5 O-O": {
+      "text": "Primero el rey. {b6} viene después.",
+      "arrow": "b7b6"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 cxd5": {
+      "text": "Resuelve el centro enseguida."
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5": {
+      "text": "Con el peón e: tu alfil de {c8} por fin tiene salida.",
+      "arrow": "d5e4"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5": {
+      "text": "Clava tu caballo.",
+      "arrow": "g5f6"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7": {
+      "text": "Los mismos pasos.",
+      "arrow": "e7f6"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O": {
+      "text": "Rey a salvo."
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O Bd3": {
+      "text": "Apunta a {h7}.",
+      "arrow": "d3h7"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O Bd3 Nbd7": {
+      "text": "Apoya a {f6}. Desde aquí irá a {f8}.",
+      "arrow": "d7f6"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O Bd3 Nbd7 Nf3": {
+      "text": "Natural.",
+      "arrow": "f3e5"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O Bd3 Nbd7 Nf3 Re8": {
+      "text": "La columna e es tuya.",
+      "arrow": "d7f8"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O Bd3 Nbd7 Nf3 Re8 O-O": {
+      "text": "Enroca."
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O Bd3 Nbd7 Nf3 Re8 O-O c6": {
+      "text": "Muro firme en {d5}. Ahora {Nf8} y {Ne4}.",
+      "arrow": "c6d5"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O Bd3 Nbd7 Qc2": {
+      "text": "Alfil y dama contra {h7}.",
+      "arrow": "d3h7"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O Bd3 Nbd7 Qc2 Re8": {
+      "text": "Dejas {f8} libre: el caballo cuidará {h7}.",
+      "arrow": "d7f8"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O Bd3 Nbd7 Nge2": {
+      "text": "Quiere avanzar {f3} y {e4}.",
+      "arrow": "f2f3"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O Bd3 Nbd7 Nge2 Re8": {
+      "text": "Tu torre vigila {e4} y {e3}.",
+      "arrow": "e7b4"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O Qc2": {
+      "text": "La dama primero.",
+      "arrow": "c2h7"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O Qc2 Nbd7": {
+      "text": "Tus pasos no cambian.",
+      "arrow": "d7f6"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O Qc2 Nbd7 Nf3 Re8": {
+      "text": "La torre, a la columna abierta.",
+      "arrow": "d7f8"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 Nf3": {
+      "text": "Natural.",
+      "arrow": "f3e5"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 Nf3 O-O": {
+      "text": "Enroque."
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Nf3": {
+      "text": "Todavía no saca el alfil.",
+      "arrow": "f3e5"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Nf3 Be7": {
+      "text": "Tus pasos: alfil y enroque."
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Nf3 Be7 Bf4": {
+      "text": "El alfil sale por aquí.",
+      "arrow": "f4c7"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Nf3 Be7 Bf4 O-O": {
+      "text": "Rey a salvo."
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bf4": {
+      "text": "Mira a {c7}.",
+      "arrow": "f4c7"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bf4 Be7": {
+      "text": "Los mismos pasos."
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bf4 Be7 e3 O-O": {
+      "text": "Rey a salvo."
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 e3": {
+      "text": "Encierra a su alfil de {c1}.",
+      "arrow": "e3d4"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 e3 Be7": {
+      "text": "Sin cambios en tu plan."
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 e3 Be7 Bd3": {
+      "text": "Saca el otro.",
+      "arrow": "d3h7"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 e3 Be7 Bd3 O-O": {
+      "text": "Rey a salvo."
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 g3": {
+      "text": "Alfil a {g2}, contra {d5}.",
+      "arrow": "f1g2"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 g3 Be7": {
+      "text": "Tus pasos. {c6} sujetará {d5}.",
+      "arrow": "c7c6"
+    },
+    "d4 d5 c4 e6 cxd5": {
+      "text": "Cambia muy pronto."
+    },
+    "d4 d5 c4 e6 cxd5 exd5": {
+      "text": "Con el peón. La dama se quedaría expuesta.",
+      "arrow": "d5e4"
+    },
+    "d4 d5 c4 e6 cxd5 exd5 Nc3": {
+      "text": "Ataca {d5}.",
+      "arrow": "c3d5"
+    },
+    "d4 d5 c4 e6 cxd5 exd5 Nc3 Nf6": {
+      "text": "Lo defiendes.",
+      "arrow": "f6d5"
+    },
+    "d4 d5 c4 e6 cxd5 exd5 Nf3": {
+      "text": "Natural.",
+      "arrow": "f3e5"
+    },
+    "d4 d5 c4 e6 cxd5 exd5 Nf3 Nf6": {
+      "text": "Lo mismo.",
+      "arrow": "f6e4"
+    },
+    "d4 d5 c4 e6 cxd5 exd5 Nf3 Nf6 Nc3 Be7": {
+      "text": "Y tus pasos de siempre."
+    },
+    "d4 d5 c4 e6 cxd5 exd5 e3": {
+      "text": "Tranquilo.",
+      "arrow": "e3d4"
+    },
+    "d4 d5 c4 e6 cxd5 exd5 e3 Nf6": {
+      "text": "Lo mismo.",
+      "arrow": "f6e4"
+    },
+    "d4 d5 c4 e6 cxd5 exd5 Bf4": {
+      "text": "El alfil, fuera.",
+      "arrow": "f4c7"
+    },
+    "d4 d5 c4 e6 cxd5 exd5 Bf4 Nf6": {
+      "text": "Lo mismo.",
+      "arrow": "f6e4"
+    },
+    "d4 d5 c4 e6 cxd5 exd5 e4": {
+      "text": "Avanza sin apoyo.",
+      "arrow": "e4d5"
+    },
+    "d4 d5 c4 e6 cxd5 exd5 e4 dxe4": {
+      "text": "Peón de más.",
+      "arrow": "e4f3"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Nf3": {
+      "text": "Natural.",
+      "arrow": "f3e5"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7": {
+      "text": "Tus pasos."
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 Bf4": {
+      "text": "No clava: mira a {c7}.",
+      "arrow": "f4c7"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 Bf4 O-O": {
+      "text": "Rey a salvo."
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 Bf4 O-O e3": {
+      "text": "Sostiene {d4}.",
+      "arrow": "e3d4"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 Bf4 O-O e3 c5": {
+      "text": "Sin clavada no hace falta esperar: golpea ya.",
+      "arrow": "c5d4"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 Bf4 O-O e3 c5 dxc5": {
+      "text": "Toma."
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 Bf4 O-O e3 c5 dxc5 Bxc5": {
+      "text": "Retomas sacando el alfil a mejor sitio.",
+      "arrow": "c5e3"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 Bf4 O-O e3 c5 dxc5 Bxc5 cxd5": {
+      "text": "Abre el centro."
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 Bf4 O-O e3 c5 dxc5 Bxc5 cxd5 Nxd5": {
+      "text": "Con el caballo: ataca {f4} y {c3}.",
+      "arrow": "d5f4"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 Bf4 O-O e3 c5 dxc5 Bxc5 a3": {
+      "text": "Prepara {b4}.",
+      "arrow": "a3b4"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 Bf4 O-O e3 c5 dxc5 Bxc5 a3 Nc6": {
+      "text": "Sacas pieza.",
+      "arrow": "c6b4"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 Bf4 O-O e3 c5 cxd5": {
+      "text": "Cambia."
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 Bf4 O-O e3 c5 cxd5 Nxd5": {
+      "text": "Aquí con el caballo: atacas el alfil de {f4}.",
+      "arrow": "d5f4"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 Bf4 O-O e3 c5 Bd3": {
+      "text": "Ha movido el alfil: la señal.",
+      "arrow": "d3h7"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 Bf4 O-O e3 c5 Bd3 dxc4": {
+      "text": "Tomas."
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 Bf4 O-O e3 c5 Bd3 dxc4 Bxc4 cxd4": {
+      "text": "Y abres el centro."
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 Bf4 O-O e3 c5 Nb5": {
+      "text": "Amenaza entrar en {c7}.",
+      "arrow": "b5c7"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 Bf4 O-O e3 c5 Nb5 cxd4": {
+      "text": "No pasa nada: tu dama guarda {c7}.",
+      "arrow": "d8c7"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 Bf4 O-O Nb5": {
+      "text": "Va a por {c7} con dos piezas.",
+      "arrow": "b5c7"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 Bf4 O-O Nb5 dxc4": {
+      "text": "Peón. Si {Nxc7}, das jaque en {b4} y luego {e5} le corta el apoyo al caballo.",
+      "arrow": "c4d3"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 Bf4 O-O c5": {
+      "text": "Suelta {d5}.",
+      "arrow": "c5b6"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 Bf4 O-O c5 b6": {
+      "text": "Atacas la punta de la cadena.",
+      "arrow": "b6c5"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 e3": {
+      "text": "Tranquilo: encierra a su alfil.",
+      "arrow": "e3d4"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 e3 O-O": {
+      "text": "Rey a salvo."
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 e3 O-O Bd3": {
+      "text": "La señal: ha movido el alfil.",
+      "arrow": "d3h7"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 e3 O-O Bd3 dxc4": {
+      "text": "Tomas."
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 e3 O-O Bd3 dxc4 Bxc4 c5": {
+      "text": "Y golpeas {d4}.",
+      "arrow": "c5d4"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 e3 O-O Be2": {
+      "text": "Ha movido el alfil."
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 e3 O-O Be2 dxc4": {
+      "text": "La señal de siempre."
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 e3 O-O Be2 dxc4 Bxc4 c5": {
+      "text": "Y el golpe.",
+      "arrow": "c5d4"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 e3 O-O cxd5": {
+      "text": "Cambia."
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 e3 O-O cxd5 exd5": {
+      "text": "Con el peón e: su alfil de {c1} sigue encerrado.",
+      "arrow": "d5e4"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 g3": {
+      "text": "Hacia la Catalana.",
+      "arrow": "f1g2"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 g3 O-O": {
+      "text": "Rey a salvo."
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 g3 O-O Bg2 dxc4": {
+      "text": "Su alfil ya no puede recuperar {c4}.",
+      "arrow": "c4d3"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 cxd5": {
+      "text": "Cambia."
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 cxd5 exd5": {
+      "text": "La variante del Cambio.",
+      "arrow": "d5e4"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 a3": {
+      "text": "Evita {Bb4}, que no ibas a jugar.",
+      "arrow": "a3b4"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 a3 O-O": {
+      "text": "Un turno de regalo."
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 Qc2": {
+      "text": "Prepara {e4}.",
+      "arrow": "c2e4"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 Qc2 O-O": {
+      "text": "Rey a salvo."
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 c5": {
+      "text": "Suelta {d5}.",
+      "arrow": "c5b6"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 c5 b6": {
+      "text": "Atacas la punta.",
+      "arrow": "b6c5"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bf4": {
+      "text": "Mira a {c7}.",
+      "arrow": "f4c7"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bf4 Be7": {
+      "text": "Tus pasos."
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bf4 Be7 e3 O-O": {
+      "text": "Rey a salvo."
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bf4 Be7 e3 O-O Nf3 c5": {
+      "text": "Y el golpe contra {d4}.",
+      "arrow": "c5d4"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bf4 Be7 Nb5": {
+      "text": "Amenaza {Nc7+}.",
+      "arrow": "b5c7"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bf4 Be7 Nb5 Bb4+": {
+      "text": "Un jaque, y tu rey tendrá tiempo.",
+      "arrow": "b4e1"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bf4 Be7 cxd5": {
+      "text": "Cambia."
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bf4 Be7 cxd5 exd5": {
+      "text": "Con el peón e.",
+      "arrow": "d5e4"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bf4 Be7 c5": {
+      "text": "Suelta {d5}.",
+      "arrow": "c5b6"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bf4 Be7 c5 O-O": {
+      "text": "El rey primero. Luego {b6}.",
+      "arrow": "b7b6"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 e3": {
+      "text": "Encierra a su propio alfil.",
+      "arrow": "e3d4"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 e3 Be7": {
+      "text": "Tus pasos."
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 e3 Be7 Nf3 O-O": {
+      "text": "Rey a salvo."
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 e3 Be7 Bd3": {
+      "text": "Saca el alfil.",
+      "arrow": "d3h7"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 e3 Be7 Bd3 O-O": {
+      "text": "Primero el rey. {dxc4} viene enseguida."
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 e3 Be7 a3": {
+      "text": "Espera.",
+      "arrow": "a3b4"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 e3 Be7 a3 O-O": {
+      "text": "Rey a salvo."
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 a3": {
+      "text": "Evita {Bb4}.",
+      "arrow": "a3b4"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 a3 Be7": {
+      "text": "Tu alfil iba aquí de todos modos."
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 a3 Be7 Nf3 O-O": {
+      "text": "Rey a salvo, y con un turno de más."
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 a3 Be7 Bg5": {
+      "text": "Clava.",
+      "arrow": "g5f6"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 a3 Be7 Bg5 O-O": {
+      "text": "Los mismos pasos."
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 c5": {
+      "text": "Gana sitio y suelta {d5}.",
+      "arrow": "c5b6"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 c5 b6": {
+      "text": "Atacas la punta de la cadena.",
+      "arrow": "b6c5"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 c5 b6 cxb6 axb6": {
+      "text": "Con el peón a: tu torre de {a8} despierta.",
+      "arrow": "a8a2"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 c5 b6 b4": {
+      "text": "Quiere mantener la cadena.",
+      "arrow": "b4c5"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 c5 b6 b4 a5": {
+      "text": "Otro golpe, y la cadena se rompe.",
+      "arrow": "a5b4"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 f3": {
+      "text": "Le quita la casa a su caballo.",
+      "arrow": "f3e4"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 f3 c5": {
+      "text": "Golpeas el centro antes de que avance.",
+      "arrow": "c5d4"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 e4": {
+      "text": "Quiere todo el centro.",
+      "arrow": "e4d5"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 e4 dxe4": {
+      "text": "Peón, y tu caballo lo defiende.",
+      "arrow": "e4f3"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 e4 dxe4 Bg5": {
+      "text": "Va a por ese defensor.",
+      "arrow": "g5f6"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 e4 dxe4 Bg5 Be7": {
+      "text": "Quitas la clavada y conservas el peón.",
+      "arrow": "e7f6"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 e4 dxe4 f3": {
+      "text": "Ofrece otro peón.",
+      "arrow": "f3e4"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 e4 dxe4 f3 Bb4": {
+      "text": "Clavas su caballo: su rey no está listo para esto.",
+      "arrow": "b4c3"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 g3": {
+      "text": "Alfil a {g2}.",
+      "arrow": "f1g2"
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 g3 Be7": {
+      "text": "Tus pasos."
+    },
+    "d4 d5 c4 e6 Nf3": {
+      "text": "El caballo primero.",
+      "arrow": "f3e5"
+    },
+    "d4 d5 c4 e6 Nf3 Nf6": {
+      "text": "Tú también.",
+      "arrow": "f6e4"
+    },
+    "d4 d5 c4 e6 Nf3 Nf6 g3": {
+      "text": "La Catalana: alfil a la diagonal larga.",
+      "arrow": "f1g2"
+    },
+    "d4 d5 c4 e6 Nf3 Nf6 g3 Be7": {
+      "text": "Tus pasos."
+    },
+    "d4 d5 c4 e6 Nf3 Nf6 g3 Be7 Bg2": {
+      "text": "Mira a {d5}."
+    },
+    "d4 d5 c4 e6 Nf3 Nf6 g3 Be7 Bg2 O-O": {
+      "text": "Rey a salvo."
+    },
+    "d4 d5 c4 e6 Nf3 Nf6 g3 Be7 Bg2 O-O O-O": {
+      "text": "Él también."
+    },
+    "d4 d5 c4 e6 Nf3 Nf6 g3 Be7 Bg2 O-O O-O dxc4": {
+      "text": "Ahora sí: su alfil está en {g2} y no puede recuperar el peón.",
+      "arrow": "c4d3"
+    },
+    "d4 d5 c4 e6 Nf3 Nf6 g3 Be7 Bg2 O-O O-O dxc4 Qc2": {
+      "text": "La dama va a por {c4}.",
+      "arrow": "c2c4"
+    },
+    "d4 d5 c4 e6 Nf3 Nf6 g3 Be7 Bg2 O-O O-O dxc4 Qc2 a6": {
+      "text": "Preparas {b5}. Si toma en {c4}, ganas un turno.",
+      "arrow": "b7b5"
+    },
+    "d4 d5 c4 e6 Nf3 Nf6 g3 Be7 Bg2 O-O O-O dxc4 Qc2 a6 Qxc4": {
+      "text": "Recupera el peón.",
+      "arrow": "c4c7"
+    },
+    "d4 d5 c4 e6 Nf3 Nf6 g3 Be7 Bg2 O-O O-O dxc4 Qc2 a6 Qxc4 b5": {
+      "text": "Atacas la dama. Tu alfil irá a {b7}, frente al suyo.",
+      "arrow": "b5c4"
+    },
+    "d4 d5 c4 e6 Nf3 Nf6 g3 Be7 Bg2 O-O O-O dxc4 Qc2 a6 a4": {
+      "text": "Evita {b5}.",
+      "arrow": "a4b5"
+    },
+    "d4 d5 c4 e6 Nf3 Nf6 g3 Be7 Bg2 O-O O-O dxc4 Qc2 a6 a4 Bd7": {
+      "text": "Otro camino: tu alfil irá a {c6}, contra el suyo.",
+      "arrow": "d7a4"
+    },
+    "d4 d5 c4 e6 Nf3 Nf6 g3 Be7 Bg2 O-O O-O dxc4 Qa4": {
+      "text": "Va a por {c4}.",
+      "arrow": "a4c4"
+    },
+    "d4 d5 c4 e6 Nf3 Nf6 g3 Be7 Bg2 O-O O-O dxc4 Qa4 a6": {
+      "text": "La misma idea: {b5}.",
+      "arrow": "b7b5"
+    },
+    "d4 d5 c4 e6 Nf3 Nf6 g3 Be7 Bg2 O-O O-O dxc4 Ne5": {
+      "text": "Va a por {c4} y destapa su alfil.",
+      "arrow": "e5c4"
+    },
+    "d4 d5 c4 e6 Nf3 Nf6 g3 Be7 Bg2 O-O O-O dxc4 Ne5 Nc6": {
+      "text": "Ofreces el cambio: si toma, te quedas la columna b.",
+      "arrow": "c6e5"
+    },
+    "d4 d5 c4 e6 Nf3 Nf6 g3 Be7 Bg2 O-O O-O dxc4 Nc3": {
+      "text": "Prefiere el centro al peón.",
+      "arrow": "c3e4"
+    },
+    "d4 d5 c4 e6 Nf3 Nf6 g3 Be7 Bg2 O-O O-O dxc4 Nc3 Nc6": {
+      "text": "Atacas {d4} y conservas {c4}.",
+      "arrow": "c6d4"
+    },
+    "d4 d5 c4 e6 Nf3 Nf6 g3 Be7 cxd5": {
+      "text": "Cambia."
+    },
+    "d4 d5 c4 e6 Nf3 Nf6 g3 Be7 cxd5 exd5": {
+      "text": "Con el peón e.",
+      "arrow": "d5e4"
+    },
+    "d4 d5 c4 e6 Nf3 Nf6 Nc3": {
+      "text": "Los dos caballos fuera.",
+      "arrow": "c3d5"
+    },
+    "d4 d5 c4 e6 Nf3 Nf6 Nc3 Be7": {
+      "text": "La misma posición, por otro camino."
+    },
+    "d4 d5 c4 e6 Nf3 Nf6 Bg5": {
+      "text": "Clava tu caballo.",
+      "arrow": "g5f6"
+    },
+    "d4 d5 c4 e6 Nf3 Nf6 Bg5 Be7": {
+      "text": "Quitas la clavada.",
+      "arrow": "e7f6"
+    },
+    "d4 d5 c4 e6 Nf3 Nf6 Bg5 Be7 e3 O-O": {
+      "text": "Rey a salvo."
+    },
+    "d4 d5 c4 e6 Nf3 Nf6 Bg5 Be7 Bxf6": {
+      "text": "Te da el alfil."
+    },
+    "d4 d5 c4 e6 Nf3 Nf6 Bg5 Be7 Bxf6 Bxf6": {
+      "text": "Retomas con el alfil.",
+      "arrow": "f6d4"
+    },
+    "d4 d5 c4 e6 Nf3 Nf6 e3": {
+      "text": "Tranquilo.",
+      "arrow": "e3d4"
+    },
+    "d4 d5 c4 e6 Nf3 Nf6 e3 Be7": {
+      "text": "Tus pasos."
+    },
+    "d4 d5 c4 e6 Nf3 Nf6 e3 Be7 Bd3": {
+      "text": "Saca el alfil.",
+      "arrow": "d3h7"
+    },
+    "d4 d5 c4 e6 Nf3 Nf6 e3 Be7 Bd3 O-O": {
+      "text": "Rey a salvo."
+    },
+    "d4 d5 c4 e6 Nf3 Nf6 e3 Be7 Bd3 O-O O-O dxc4": {
+      "text": "La señal ya estaba: tomas."
+    },
+    "d4 d5 c4 e6 Nf3 Nf6 e3 Be7 Bd3 O-O O-O dxc4 Bxc4 c5": {
+      "text": "Y golpeas.",
+      "arrow": "c5d4"
+    },
+    "d4 d5 c4 e6 Nf3 Nf6 Bf4": {
+      "text": "Mitad Londres, mitad gambito.",
+      "arrow": "f4c7"
+    },
+    "d4 d5 c4 e6 Nf3 Nf6 Bf4 Be7": {
+      "text": "Tus pasos."
+    },
+    "d4 d5 c4 e6 Nf3 Nf6 Bf4 Be7 e3 O-O": {
+      "text": "Rey a salvo."
+    },
+    "d4 d5 c4 e6 Nf3 Nf6 cxd5": {
+      "text": "Cambia."
+    },
+    "d4 d5 c4 e6 Nf3 Nf6 cxd5 exd5": {
+      "text": "Con el peón e.",
+      "arrow": "d5e4"
+    },
+    "d4 d5 c4 e6 Nf3 Nf6 c5": {
+      "text": "Suelta {d5}.",
+      "arrow": "c5b6"
+    },
+    "d4 d5 c4 e6 Nf3 Nf6 c5 b6": {
+      "text": "A por la punta.",
+      "arrow": "b6c5"
+    },
+    "d4 d5 c4 e6 Nf3 Nf6 a3": {
+      "text": "Espera.",
+      "arrow": "a3b4"
+    },
+    "d4 d5 c4 e6 Nf3 Nf6 a3 Be7": {
+      "text": "Tus pasos."
+    },
+    "d4 d5 c4 e6 e3": {
+      "text": "Defiende {c4} y encierra a su alfil.",
+      "arrow": "f1c4"
+    },
+    "d4 d5 c4 e6 e3 Nf6": {
+      "text": "Tus pasos.",
+      "arrow": "f6e4"
+    },
+    "d4 d5 c4 e6 e3 Nf6 Nc3": {
+      "text": "Saca pieza.",
+      "arrow": "c3d5"
+    },
+    "d4 d5 c4 e6 e3 Nf6 Nc3 Be7": {
+      "text": "Alfil, y enroque."
+    },
+    "d4 d5 c4 e6 e3 Nf6 cxd5": {
+      "text": "Cambia."
+    },
+    "d4 d5 c4 e6 e3 Nf6 cxd5 exd5": {
+      "text": "Con el peón e.",
+      "arrow": "d5e4"
+    },
+    "d4 d5 c4 e6 e3 Nf6 Bd3": {
+      "text": "Mueve el alfil muy pronto.",
+      "arrow": "d3h7"
+    },
+    "d4 d5 c4 e6 e3 Nf6 Bd3 dxc4": {
+      "text": "La señal: tomas y le haces moverlo otra vez."
+    },
+    "d4 d5 c4 e6 e3 Nf6 c5": {
+      "text": "Suelta {d5}.",
+      "arrow": "c5b6"
+    },
+    "d4 d5 c4 e6 e3 Nf6 c5 b6": {
+      "text": "A por la punta.",
+      "arrow": "b6c5"
+    },
+    "d4 d5 c4 e6 e3 Nf6 a3": {
+      "text": "Espera.",
+      "arrow": "a3b4"
+    },
+    "d4 d5 c4 e6 e3 Nf6 a3 Be7": {
+      "text": "Tus pasos."
+    },
+    "d4 d5 c4 e6 a3": {
+      "text": "Evita jaques en {b4}.",
+      "arrow": "a3b4"
+    },
+    "d4 d5 c4 e6 a3 Nf6": {
+      "text": "Tus pasos.",
+      "arrow": "f6e4"
+    },
+    "d4 d5 c4 e6 a3 Nf6 Nc3 Be7": {
+      "text": "Sin cambios."
+    },
+    "d4 d5 c4 e6 c5": {
+      "text": "Suelta {d5}: ya no te presiona.",
+      "arrow": "c5b6"
+    },
+    "d4 d5 c4 e6 c5 b6": {
+      "text": "Atacas la punta de la cadena.",
+      "arrow": "b6c5"
+    },
+    "d4 d5 c4 e6 c5 b6 cxb6": {
+      "text": "Cambia."
+    },
+    "d4 d5 c4 e6 c5 b6 cxb6 axb6": {
+      "text": "Con el peón a: abres tu torre.",
+      "arrow": "a8a2"
+    },
+    "d4 d5 c4 e6 c5 b6 b4": {
+      "text": "Sostiene la cadena.",
+      "arrow": "b4c5"
+    },
+    "d4 d5 c4 e6 c5 b6 b4 a5": {
+      "text": "Golpeas la base. Todo se cae.",
+      "arrow": "a5b4"
+    },
+    "d4 d5 c4 e6 c5 b6 b4 a5 b5": {
+      "text": "Se escapa."
+    },
+    "d4 d5 c4 e6 c5 b6 b4 a5 b5 bxc5": {
+      "text": "Peón de más.",
+      "arrow": "c5d4"
+    },
+    "d4 d5 c4 e6 c5 b6 b4 a5 a3": {
+      "text": "Parece defendido…",
+      "arrow": "a3b4"
+    },
+    "d4 d5 c4 e6 c5 b6 b4 a5 a3 axb4": {
+      "text": "…pero el peón a está clavado: detrás está su torre.",
+      "arrow": "a8a3"
+    },
+    "d4 d5 c4 e6 c5 b6 b4 a5 cxb6": {
+      "text": "Cambia."
+    },
+    "d4 d5 c4 e6 c5 b6 b4 a5 cxb6 Bxb4+": {
+      "text": "Peón con jaque.",
+      "arrow": "b4e1"
+    },
+    "d4 d5 c4 e6 Bf4": {
+      "text": "El alfil, fuera de la cadena.",
+      "arrow": "f4c7"
+    },
+    "d4 d5 c4 e6 Bf4 Nf6": {
+      "text": "Tus pasos.",
+      "arrow": "f6e4"
+    },
+    "d4 d5 c4 e6 Bf4 Nf6 Nc3 Be7": {
+      "text": "Y enroque a continuación."
+    },
+    "d4 d5 c4 e6 Bf4 Nf6 e3": {
+      "text": "Sostiene el centro.",
+      "arrow": "e3d4"
+    },
+    "d4 d5 c4 e6 Bf4 Nf6 e3 Be7": {
+      "text": "Tus pasos."
+    },
+    "d4 d5 c4 e6 g3": {
+      "text": "Alfil a {g2}.",
+      "arrow": "f1g2"
+    },
+    "d4 d5 c4 e6 g3 Nf6": {
+      "text": "Tus pasos.",
+      "arrow": "f6e4"
+    },
+    "d4 d5 c4 e6 g3 Nf6 Bg2 Be7": {
+      "text": "Y enroque."
+    },
+    "d4 d5 c4 e6 e4": {
+      "text": "Un peón a cambio de nada.",
+      "arrow": "e4d5"
+    },
+    "d4 d5 c4 e6 e4 dxe4": {
+      "text": "Tómalo.",
+      "arrow": "e4f3"
+    },
+    "d4 d5 c4 e6 e4 dxe4 Nc3 Nf6": {
+      "text": "Y lo defiendes sacando pieza.",
+      "arrow": "f6e4"
+    },
+    "d4 d5 c4 e6 b3": {
+      "text": "Sostiene {c4}.",
+      "arrow": "b3c4"
+    },
+    "d4 d5 c4 e6 b3 Nf6": {
+      "text": "Tus pasos.",
+      "arrow": "f6e4"
+    },
+    "d4 d5 Bf4": {
+      "text": "El Londres: no juega {c4}. Aquí golpeas tú con {c5}.",
+      "arrow": "f4c7"
+    },
+    "d4 d5 Bf4 Nf6": {
+      "text": "Tus pasos.",
+      "arrow": "f6e4"
+    },
+    "d4 d5 Bf4 Nf6 e3": {
+      "text": "Su pirámide.",
+      "arrow": "e3d4"
+    },
+    "d4 d5 Bf4 Nf6 e3 e6": {
+      "text": "Abres paso a tu alfil.",
+      "arrow": "f8d6"
+    },
+    "d4 d5 Bf4 Nf6 e3 e6 Nf3 c5": {
+      "text": "Golpeas {d4}.",
+      "arrow": "c5d4"
+    },
+    "d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3": {
+      "text": "Lo sostiene.",
+      "arrow": "c3d4"
+    },
+    "d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6": {
+      "text": "Otro atacante. Sin {c4}, el caballo va mejor aquí.",
+      "arrow": "c6d4"
+    },
+    "d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Nbd2": {
+      "text": "Apoya {e4} y {e5}.",
+      "arrow": "d2f3"
+    },
+    "d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Nbd2 Bd6": {
+      "text": "Enfrentas su mejor alfil.",
+      "arrow": "d6f4"
+    },
+    "d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Nbd2 Bd6 Bg3": {
+      "text": "Se aparta.",
+      "arrow": "g3d6"
+    },
+    "d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Nbd2 Bd6 Bg3 O-O": {
+      "text": "Rey a salvo."
+    },
+    "d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Nbd2 Bd6 Bg3 O-O Bd3": {
+      "text": "Mira a {h7}.",
+      "arrow": "d3h7"
+    },
+    "d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Nbd2 Bd6 Bg3 O-O Bd3 Qe7": {
+      "text": "Preparas {e5}: es tu golpe.",
+      "arrow": "e6e5"
+    },
+    "d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Nbd2 Bd6 Bxd6": {
+      "text": "Cambia su mejor pieza."
+    },
+    "d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Nbd2 Bd6 Bxd6 Qxd6": {
+      "text": "Tu dama ya apoya {e5}.",
+      "arrow": "e6e5"
+    },
+    "d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Nbd2 Bd6 Bxd6 Qxd6 Bd3 O-O": {
+      "text": "Y ahora, {e5}.",
+      "arrow": "e6e5"
+    },
+    "d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Nbd2 Bd6 Ne5": {
+      "text": "Ocupa su casilla soñada.",
+      "arrow": "e5c6"
+    },
+    "d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Nbd2 Bd6 Ne5 O-O": {
+      "text": "No lo tomes con el caballo: {dxe5} haría una horquilla."
+    },
+    "d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Nbd2 Bd6 dxc5": {
+      "text": "Suelta el centro.",
+      "arrow": "c5d6"
+    },
+    "d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Nbd2 Bd6 dxc5 Bxc5": {
+      "text": "Retomas. {e5} será tuya.",
+      "arrow": "c5e3"
+    },
+    "d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Nbd2 Bd6 Bb5": {
+      "text": "Clava tu caballo.",
+      "arrow": "b5c6"
+    },
+    "d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Nbd2 Bd6 Bb5 O-O": {
+      "text": "Enrocas y ya no hay clavada."
+    },
+    "d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Bd3": {
+      "text": "Otro orden.",
+      "arrow": "d3h7"
+    },
+    "d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Bd3 Bd6": {
+      "text": "La misma idea: enfrentas su alfil.",
+      "arrow": "d6f4"
+    },
+    "d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Be2": {
+      "text": "Más tímido."
+    },
+    "d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Be2 Bd6": {
+      "text": "La misma idea.",
+      "arrow": "d6f4"
+    },
+    "d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 h3": {
+      "text": "Casa para su alfil en {h2}.",
+      "arrow": "f4h2"
+    },
+    "d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 h3 Bd6": {
+      "text": "Pues se lo cambias aquí.",
+      "arrow": "d6f4"
+    },
+    "d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Bb5": {
+      "text": "Clava.",
+      "arrow": "b5c6"
+    },
+    "d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Bb5 Bd7": {
+      "text": "Deshaces la clavada sacando pieza."
+    },
+    "d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 dxc5": {
+      "text": "Regala el centro.",
+      "arrow": "c5b6"
+    },
+    "d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 dxc5 Bxc5": {
+      "text": "Retomas sacando pieza.",
+      "arrow": "c5e3"
+    },
+    "d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 Bd3": {
+      "text": "Deja {d4} para luego.",
+      "arrow": "d3h7"
+    },
+    "d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 Bd3 Nc6": {
+      "text": "Lo atacas.",
+      "arrow": "c6d4"
+    },
+    "d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 Nbd2": {
+      "text": "Otro orden.",
+      "arrow": "d2f3"
+    },
+    "d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 Nbd2 Nc6": {
+      "text": "Más presión en {d4}.",
+      "arrow": "c6d4"
+    },
+    "d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 Be2": {
+      "text": "Va a enrocar."
+    },
+    "d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 Be2 Nc6": {
+      "text": "Más presión en {d4}.",
+      "arrow": "c6d4"
+    },
+    "d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c4": {
+      "text": "Todo se toca en el centro.",
+      "arrow": "c4d5"
+    },
+    "d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c4 Nc6": {
+      "text": "Sacas pieza y mantienes la tensión.",
+      "arrow": "c6d4"
+    },
+    "d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 Nc3": {
+      "text": "Mira a {b5}.",
+      "arrow": "c3b5"
+    },
+    "d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 Nc3 a6": {
+      "text": "Le quitas {b5}: así {c7} está segura.",
+      "arrow": "a6b5"
+    },
+    "d4 d5 Bf4 Nf6 e3 e6 Bd3": {
+      "text": "Los dos alfiles fuera.",
+      "arrow": "d3h7"
+    },
+    "d4 d5 Bf4 Nf6 e3 e6 Bd3 c5": {
+      "text": "El golpe de siempre.",
+      "arrow": "c5d4"
+    },
+    "d4 d5 Bf4 Nf6 e3 e6 Bd3 c5 c3 Nc6": {
+      "text": "Más presión.",
+      "arrow": "c6d4"
+    },
+    "d4 d5 Bf4 Nf6 e3 e6 c3": {
+      "text": "Su pirámide completa.",
+      "arrow": "c3d4"
+    },
+    "d4 d5 Bf4 Nf6 e3 e6 c3 c5": {
+      "text": "Golpéala.",
+      "arrow": "c5d4"
+    },
+    "d4 d5 Bf4 Nf6 e3 e6 Nd2": {
+      "text": "Caballo antes que el otro.",
+      "arrow": "d2f3"
+    },
+    "d4 d5 Bf4 Nf6 e3 e6 Nd2 c5": {
+      "text": "El golpe.",
+      "arrow": "c5d4"
+    },
+    "d4 d5 Bf4 Nf6 e3 e6 h3": {
+      "text": "Casa para su alfil.",
+      "arrow": "f4h2"
+    },
+    "d4 d5 Bf4 Nf6 e3 e6 h3 c5": {
+      "text": "El golpe.",
+      "arrow": "c5d4"
+    },
+    "d4 d5 Bf4 Nf6 Nf3": {
+      "text": "Otro orden.",
+      "arrow": "f3e5"
+    },
+    "d4 d5 Bf4 Nf6 Nf3 e6": {
+      "text": "Tus pasos.",
+      "arrow": "f8d6"
+    },
+    "d4 d5 Bf4 Nf6 Nf3 e6 e3 c5": {
+      "text": "Golpeas {d4}.",
+      "arrow": "c5d4"
+    },
+    "d4 d5 Bf4 Nf6 Nf3 e6 Nbd2": {
+      "text": "Sin {e3} todavía.",
+      "arrow": "d2e4"
+    },
+    "d4 d5 Bf4 Nf6 Nf3 e6 Nbd2 c5": {
+      "text": "Golpeas {d4}.",
+      "arrow": "c5d4"
+    },
+    "d4 d5 Bf4 Nf6 Nf3 e6 h3": {
+      "text": "Guarda su alfil.",
+      "arrow": "f4h2"
+    },
+    "d4 d5 Bf4 Nf6 Nf3 e6 h3 c5": {
+      "text": "Golpeas {d4}.",
+      "arrow": "c5d4"
+    },
+    "d4 d5 Bf4 Nf6 Nf3 e6 c3": {
+      "text": "Sostiene {d4} antes de tiempo.",
+      "arrow": "c3d4"
+    },
+    "d4 d5 Bf4 Nf6 Nf3 e6 c3 c5": {
+      "text": "Golpeas igual.",
+      "arrow": "c5d4"
+    },
+    "d4 d5 Bf4 Nf6 Nc3": {
+      "text": "Alfil y caballo miran a {c7}: quiere {Nb5}.",
+      "arrow": "c3b5"
+    },
+    "d4 d5 Bf4 Nf6 Nc3 a6": {
+      "text": "Le quitas {b5}. Es toda la defensa que necesitas.",
+      "arrow": "a6b5"
+    },
+    "d4 d5 Bf4 Nf6 Nc3 a6 e3": {
+      "text": "Tranquilo.",
+      "arrow": "e3d4"
+    },
+    "d4 d5 Bf4 Nf6 Nc3 a6 e3 e6": {
+      "text": "Y tus pasos.",
+      "arrow": "f8d6"
+    },
+    "d4 d5 Bf4 Nf6 Nc3 a6 e3 e6 Nf3 c5": {
+      "text": "El golpe.",
+      "arrow": "c5d4"
+    },
+    "d4 d5 Bf4 Nf6 Nc3 a6 Nf3": {
+      "text": "Los dos caballos.",
+      "arrow": "f3e5"
+    },
+    "d4 d5 Bf4 Nf6 Nc3 a6 Nf3 e6": {
+      "text": "Tus pasos.",
+      "arrow": "f8d6"
+    },
+    "d4 d5 Bf4 Nf6 Nc3 a6 e3 e6 Bd3": {
+      "text": "Mira a {h7}.",
+      "arrow": "d3h7"
+    },
+    "d4 d5 Bf4 Nf6 Nc3 a6 e3 e6 Bd3 c5": {
+      "text": "El golpe.",
+      "arrow": "c5d4"
+    },
+    "d4 d5 Bf4 Nf6 c4": {
+      "text": "Vuelve al gambito de dama.",
+      "arrow": "c4d5"
+    },
+    "d4 d5 Bf4 Nf6 c4 e6": {
+      "text": "Y tú, al Rehusado.",
+      "arrow": "e6d5"
+    },
+    "d4 d5 Bf4 Nf6 h3": {
+      "text": "Guarda su alfil.",
+      "arrow": "f4h2"
+    },
+    "d4 d5 Bf4 Nf6 h3 e6": {
+      "text": "Tus pasos.",
+      "arrow": "f8d6"
+    },
+    "d4 d5 Bf4 Nf6 f3": {
+      "text": "Debilita a su rey.",
+      "arrow": "f3e4"
+    },
+    "d4 d5 Bf4 Nf6 f3 e6": {
+      "text": "Tus pasos. {c5} dolerá más que nunca.",
+      "arrow": "c7c5"
+    },
+    "d4 d5 Nf3": {
+      "text": "Todavía no enseña su plan.",
+      "arrow": "f3e5"
+    },
+    "d4 d5 Nf3 Nf6": {
+      "text": "Tú, igual.",
+      "arrow": "f6e4"
+    },
+    "d4 d5 Nf3 Nf6 c4": {
+      "text": "Ahora sí: gambito de dama.",
+      "arrow": "c4d5"
+    },
+    "d4 d5 Nf3 Nf6 c4 e6": {
+      "text": "Y el Rehusado, por otro camino.",
+      "arrow": "e6d5"
+    },
+    "d4 d5 Nf3 Nf6 Bf4": {
+      "text": "El Londres por el otro orden.",
+      "arrow": "f4c7"
+    },
+    "d4 d5 Nf3 Nf6 Bf4 e6": {
+      "text": "Los mismos pasos: {c5}, {Nc6} y {Bd6}.",
+      "arrow": "f8d6"
+    },
+    "d4 d5 Nf3 Nf6 Bf4 e6 e3 c5": {
+      "text": "El golpe.",
+      "arrow": "c5d4"
+    },
+    "d4 d5 Nf3 Nf6 e3": {
+      "text": "El Colle: deja su alfil dentro.",
+      "arrow": "e3d4"
+    },
+    "d4 d5 Nf3 Nf6 e3 e6": {
+      "text": "Tus pasos.",
+      "arrow": "f8d6"
+    },
+    "d4 d5 Nf3 Nf6 e3 e6 Bd3": {
+      "text": "Quiere avanzar {e4}.",
+      "arrow": "d3e4"
+    },
+    "d4 d5 Nf3 Nf6 e3 e6 Bd3 c5": {
+      "text": "Golpeas {d4}.",
+      "arrow": "c5d4"
+    },
+    "d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 c3 Nc6": {
+      "text": "Más presión.",
+      "arrow": "c6d4"
+    },
+    "d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 c3 Nc6 Nbd2 Bd6": {
+      "text": "Cuidas {e5}.",
+      "arrow": "d6h2"
+    },
+    "d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 c3 Nc6 Nbd2 Bd6 O-O O-O": {
+      "text": "Listo para {e4}."
+    },
+    "d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 c3 Nc6 Nbd2 Bd6 O-O O-O e4": {
+      "text": "Su golpe.",
+      "arrow": "e4d5"
+    },
+    "d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 c3 Nc6 Nbd2 Bd6 O-O O-O e4 cxd4": {
+      "text": "Primero abres aquí."
+    },
+    "d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 c3 Nc6 Nbd2 Bd6 O-O O-O e4 cxd4 cxd4 dxe4": {
+      "text": "Y ahora aquí: su peón de {d4} se queda solo.",
+      "arrow": "e4d3"
+    },
+    "d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 c3 Nc6 Nbd2 Bd6 dxc5": {
+      "text": "Prepara {e4} de otra manera.",
+      "arrow": "c5d6"
+    },
+    "d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 c3 Nc6 Nbd2 Bd6 dxc5 Bxc5": {
+      "text": "Retomas.",
+      "arrow": "c5e3"
+    },
+    "d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 O-O": {
+      "text": "Primero el rey."
+    },
+    "d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 O-O Nc6": {
+      "text": "Más presión en {d4}.",
+      "arrow": "c6d4"
+    },
+    "d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 b3": {
+      "text": "Alfil a {b2}, contra {e5}.",
+      "arrow": "c1b2"
+    },
+    "d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 b3 Nc6": {
+      "text": "Los mismos pasos.",
+      "arrow": "c6d4"
+    },
+    "d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 c4": {
+      "text": "Ha movido el alfil antes que el peón.",
+      "arrow": "c4d5"
+    },
+    "d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 c4 dxc4": {
+      "text": "La señal: tomas y mueve otra vez."
+    },
+    "d4 d5 Nf3 Nf6 e3 e6 c4": {
+      "text": "Gambito de dama tranquilo.",
+      "arrow": "c4d5"
+    },
+    "d4 d5 Nf3 Nf6 e3 e6 c4 Be7": {
+      "text": "Los pasos del Rehusado."
+    },
+    "d4 d5 Nf3 Nf6 e3 e6 Be2": {
+      "text": "Muy tranquilo."
+    },
+    "d4 d5 Nf3 Nf6 e3 e6 Be2 c5": {
+      "text": "Sin {c4}, golpeas tú.",
+      "arrow": "c5d4"
+    },
+    "d4 d5 Nf3 Nf6 e3 e6 Nc3": {
+      "text": "Tapa su peón c.",
+      "arrow": "c3d5"
+    },
+    "d4 d5 Nf3 Nf6 e3 e6 Nc3 c5": {
+      "text": "Golpeas tú con el tuyo.",
+      "arrow": "c5d4"
+    },
+    "d4 d5 Nf3 Nf6 Nc3": {
+      "text": "Los caballos antes que el peón c.",
+      "arrow": "c3e4"
+    },
+    "d4 d5 Nf3 Nf6 Nc3 e6": {
+      "text": "Tus pasos.",
+      "arrow": "e6d5"
+    },
+    "d4 d5 Nf3 Nf6 Nc3 e6 Bg5": {
+      "text": "Clava.",
+      "arrow": "g5f6"
+    },
+    "d4 d5 Nf3 Nf6 Nc3 e6 Bg5 Be7": {
+      "text": "Quitas la clavada.",
+      "arrow": "e7f6"
+    },
+    "d4 d5 Nf3 Nf6 Nc3 e6 Bf4": {
+      "text": "Mira a {c7}, con {Nb5} en la cabeza.",
+      "arrow": "f4c7"
+    },
+    "d4 d5 Nf3 Nf6 Nc3 e6 Bf4 a6": {
+      "text": "Le quitas {b5}.",
+      "arrow": "a6b5"
+    },
+    "d4 d5 Nf3 Nf6 Bg5": {
+      "text": "Clava muy pronto.",
+      "arrow": "g5f6"
+    },
+    "d4 d5 Nf3 Nf6 Bg5 e6": {
+      "text": "Tus pasos.",
+      "arrow": "f8e7"
+    },
+    "d4 d5 Nf3 Nf6 Bg5 e6 e3 c5": {
+      "text": "Sin {c4}, golpeas tú.",
+      "arrow": "c5d4"
+    },
+    "d4 d5 Nf3 Nf6 Bg5 e6 Bxf6": {
+      "text": "Te da el alfil."
+    },
+    "d4 d5 Nf3 Nf6 Bg5 e6 Bxf6 Qxf6": {
+      "text": "Retomas sacando la dama.",
+      "arrow": "f6d4"
+    },
+    "d4 d5 Nf3 Nf6 g3": {
+      "text": "Alfil a {g2}.",
+      "arrow": "f1g2"
+    },
+    "d4 d5 Nf3 Nf6 g3 e6": {
+      "text": "Tus pasos.",
+      "arrow": "e6d5"
+    },
+    "d4 d5 Nf3 Nf6 g3 e6 Bg2 Be7": {
+      "text": "Si juega {c4}, es la Catalana."
+    },
+    "d4 d5 Nf3 Nf6 c3": {
+      "text": "Muy sólido, sin prisa.",
+      "arrow": "c3d4"
+    },
+    "d4 d5 Nf3 Nf6 c3 e6": {
+      "text": "Tus pasos. {c5} viene después.",
+      "arrow": "c7c5"
+    },
+    "d4 d5 Nf3 Nf6 h3": {
+      "text": "Evita {Bg4}.",
+      "arrow": "h3g4"
+    },
+    "d4 d5 Nf3 Nf6 h3 e6": {
+      "text": "No pensabas ir allí: tus pasos.",
+      "arrow": "c7c5"
+    },
+    "d4 d5 Nf3 Nf6 Nbd2": {
+      "text": "Prepara {e4}.",
+      "arrow": "d2e4"
+    },
+    "d4 d5 Nf3 Nf6 Nbd2 e6": {
+      "text": "Tus pasos.",
+      "arrow": "c7c5"
+    },
+    "d4 d5 e3": {
+      "text": "Tranquilo: encierra a su alfil de {c1}.",
+      "arrow": "e3d4"
+    },
+    "d4 d5 e3 Nf6": {
+      "text": "Tus pasos.",
+      "arrow": "f6e4"
+    },
+    "d4 d5 e3 Nf6 Nf3": {
+      "text": "Hacia el Colle.",
+      "arrow": "f3e5"
+    },
+    "d4 d5 e3 Nf6 Nf3 e6": {
+      "text": "Y luego {c5}.",
+      "arrow": "c7c5"
+    },
+    "d4 d5 e3 Nf6 Bd3": {
+      "text": "Mira a {h7}.",
+      "arrow": "d3h7"
+    },
+    "d4 d5 e3 Nf6 Bd3 e6": {
+      "text": "Tus pasos.",
+      "arrow": "c7c5"
+    },
+    "d4 d5 e3 Nf6 Bd3 e6 Nf3 c5": {
+      "text": "El golpe contra {d4}.",
+      "arrow": "c5d4"
+    },
+    "d4 d5 e3 Nf6 c4": {
+      "text": "Gambito de dama tranquilo.",
+      "arrow": "c4d5"
+    },
+    "d4 d5 e3 Nf6 c4 e6": {
+      "text": "El Rehusado.",
+      "arrow": "e6d5"
+    },
+    "d4 d5 e3 Nf6 f4": {
+      "text": "El Muro de Piedra: agarra {e5}, pero regala {e4}.",
+      "arrow": "f4e5"
+    },
+    "d4 d5 e3 Nf6 f4 Bf5": {
+      "text": "Aquí tu alfil sale antes de {e6}. Mira a {e4}, que es tuya.",
+      "arrow": "f5e4"
+    },
+    "d4 d5 e3 Nf6 f4 Bf5 Nf3 e6": {
+      "text": "Y ahora sí, tus pasos.",
+      "arrow": "c7c5"
+    },
+    "d4 d5 e3 Nf6 Nc3": {
+      "text": "Tapa su peón c.",
+      "arrow": "c3d5"
+    },
+    "d4 d5 e3 Nf6 Nc3 e6": {
+      "text": "Tus pasos.",
+      "arrow": "c7c5"
+    },
+    "d4 d5 e3 Nf6 c3": {
+      "text": "Su pirámide, sin alfil fuera.",
+      "arrow": "c3d4"
+    },
+    "d4 d5 e3 Nf6 c3 e6": {
+      "text": "Tus pasos.",
+      "arrow": "c7c5"
+    },
+    "d4 d5 Nc3": {
+      "text": "Quiere avanzar {e4}.",
+      "arrow": "c3e4"
+    },
+    "d4 d5 Nc3 Nf6": {
+      "text": "Se lo impides.",
+      "arrow": "f6e4"
+    },
+    "d4 d5 Nc3 Nf6 Nf3": {
+      "text": "Los dos caballos.",
+      "arrow": "f3e5"
+    },
+    "d4 d5 Nc3 Nf6 Nf3 e6": {
+      "text": "Tus pasos.",
+      "arrow": "f8e7"
+    },
+    "d4 d5 Nc3 Nf6 Bf4": {
+      "text": "El Londres con el caballo en {c3}: apunta a {c7}.",
+      "arrow": "f4c7"
+    },
+    "d4 d5 Nc3 Nf6 Bf4 a6": {
+      "text": "La jugada clave: sin {b5}, no hay ataque.",
+      "arrow": "a6b5"
+    },
+    "d4 d5 Nc3 Nf6 Bg5": {
+      "text": "Clava al que frena {e4}.",
+      "arrow": "g5f6"
+    },
+    "d4 d5 Nc3 Nf6 Bg5 e6": {
+      "text": "Refuerzas {d5}.",
+      "arrow": "e6d5"
+    },
+    "d4 d5 Nc3 Nf6 Bg5 e6 e4": {
+      "text": "Avanza.",
+      "arrow": "e4d5"
+    },
+    "d4 d5 Nc3 Nf6 Bg5 e6 e4 dxe4": {
+      "text": "Tomas.",
+      "arrow": "e4d3"
+    },
+    "d4 d5 Nc3 Nf6 Bg5 e6 e4 dxe4 Nxe4 Be7": {
+      "text": "Quitas la clavada. Sólido y sin problemas.",
+      "arrow": "e7f6"
+    },
+    "d4 d5 Nc3 Nf6 e4": {
+      "text": "Ofrece un peón para atacar.",
+      "arrow": "e4d5"
+    },
+    "d4 d5 Nc3 Nf6 e4 dxe4": {
+      "text": "Tómalo.",
+      "arrow": "e4d3"
+    },
+    "d4 d5 Nc3 Nf6 e4 dxe4 f3": {
+      "text": "Ofrece otro cambio para abrir líneas.",
+      "arrow": "f3e4"
+    },
+    "d4 d5 Nc3 Nf6 e4 dxe4 f3 exf3": {
+      "text": "Acepta también."
+    },
+    "d4 d5 Nc3 Nf6 e4 dxe4 f3 exf3 Nxf3": {
+      "text": "Saca pieza a cambio.",
+      "arrow": "f3e5"
+    },
+    "d4 d5 Nc3 Nf6 e4 dxe4 f3 exf3 Nxf3 e6": {
+      "text": "Cierra puertas: alfil a {e7} y enroque. El peón de más es tuyo.",
+      "arrow": "f8e7"
+    },
+    "d4 d5 Nc3 Nf6 e4 dxe4 f3 exf3 Qxf3": {
+      "text": "Abandona {d4}.",
+      "arrow": "f3b7"
+    },
+    "d4 d5 Nc3 Nf6 e4 dxe4 f3 exf3 Qxf3 Qxd4": {
+      "text": "Dos peones de más.",
+      "arrow": "d4d1"
+    },
+    "d4 d5 Nc3 Nf6 e4 dxe4 Bg5": {
+      "text": "Quita al defensor de {e4}.",
+      "arrow": "g5f6"
+    },
+    "d4 d5 Nc3 Nf6 e4 dxe4 Bg5 Bf5": {
+      "text": "Otro defensor.",
+      "arrow": "f5e4"
+    },
+    "d4 d5 Nc3 Nf6 e3": {
+      "text": "Se encierra solo.",
+      "arrow": "e3d4"
+    },
+    "d4 d5 Nc3 Nf6 e3 e6": {
+      "text": "Tus pasos.",
+      "arrow": "c7c5"
+    },
+    "d4 d5 Nc3 Nf6 f3": {
+      "text": "Prepara {e4}.",
+      "arrow": "f3e4"
+    },
+    "d4 d5 Nc3 Nf6 f3 c5": {
+      "text": "Golpeas el centro primero.",
+      "arrow": "c5d4"
+    },
+    "d4 d5 e4": {
+      "text": "Un gambito: quiere ataque rápido.",
+      "arrow": "e4d5"
+    },
+    "d4 d5 e4 dxe4": {
+      "text": "Tómalo.",
+      "arrow": "e4d3"
+    },
+    "d4 d5 e4 dxe4 Nc3": {
+      "text": "Ataca {e4}.",
+      "arrow": "c3e4"
+    },
+    "d4 d5 e4 dxe4 Nc3 Nf6": {
+      "text": "Lo defiendes.",
+      "arrow": "f6e4"
+    },
+    "d4 d5 e4 dxe4 f3": {
+      "text": "Quiere abrir la columna f.",
+      "arrow": "f3e4"
+    },
+    "d4 d5 e4 dxe4 f3 Nf6": {
+      "text": "Sacas pieza y defiendes.",
+      "arrow": "f6e4"
+    },
+    "d4 d5 Bg5": {
+      "text": "Espera a tu caballo para cambiarlo.",
+      "arrow": "g5e7"
+    },
+    "d4 d5 Bg5 Nf6": {
+      "text": "Que lo haga: tendrás los dos alfiles.",
+      "arrow": "f6e4"
+    },
+    "d4 d5 Bg5 Nf6 Bxf6": {
+      "text": "Cambia."
+    },
+    "d4 d5 Bg5 Nf6 Bxf6 exf6": {
+      "text": "Abres el paso a tu alfil de {f8}. Tu rey sigue bien tapado.",
+      "arrow": "f8d6"
+    },
+    "d4 d5 Bg5 Nf6 e3": {
+      "text": "Tranquilo.",
+      "arrow": "e3d4"
+    },
+    "d4 d5 Bg5 Nf6 e3 e6": {
+      "text": "Tus pasos.",
+      "arrow": "f8e7"
+    },
+    "d4 d5 c3": {
+      "text": "Sin prisa.",
+      "arrow": "c3d4"
+    },
+    "d4 d5 c3 Nf6": {
+      "text": "Tus pasos.",
+      "arrow": "f6e4"
+    }
+  },
+  "plans": [
+    {
+      "id": "libera",
+      "depth": 1,
+      "title": "Libera tu alfil malo",
+      "after": "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 Rc1 c6 Bd3 dxc4 Bxc4 Nd5 Bxe7 Qxe7 O-O Nxc3 Rxc3 e5",
+      "steps": [
+        {
+          "move": "exd4",
+          "text": "Abres la diagonal de {c8}."
+        },
+        {
+          "move": "Nf6",
+          "text": "El caballo se aparta y deja salir al alfil."
+        },
+        {
+          "move": "Bg4",
+          "text": "El alfil que estaba encerrado ya juega."
+        },
+        {
+          "move": "Rad8",
+          "text": "La última torre, a la columna abierta."
+        }
+      ],
+      "end": "El problema del Rehusado es el alfil de {c8}. {e5} o {c5} lo resuelven."
+    },
+    {
+      "id": "minoria",
+      "depth": 1,
+      "title": "El Cambio: al ataque",
+      "after": "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O Bd3 Nbd7 Nf3 Re8 O-O c6",
+      "steps": [
+        {
+          "move": "Nf8",
+          "text": "Cuida {h7} y libera a tu alfil."
+        },
+        {
+          "move": "Ne4",
+          "text": "El caballo a su mejor casilla, apoyado por {d5}."
+        },
+        {
+          "move": "Bf5",
+          "text": "Y tu alfil de {c8} sale por fin."
+        },
+        {
+          "move": "Qd6",
+          "text": "La dama mira hacia su rey."
+        }
+      ],
+      "end": "Él avanzará sus peones por la izquierda con {b4} y {b5}. Tú, a por el rey."
+    },
+    {
+      "id": "londres-e5",
+      "depth": 1,
+      "title": "Contra el Londres: {e5}",
+      "after": "d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Nbd2 Bd6 Bxd6 Qxd6 Bd3 O-O",
+      "steps": [
+        {
+          "move": "e5",
+          "text": "Tu golpe: tres piezas lo apoyan."
+        },
+        {
+          "move": "Bg4",
+          "text": "Tu alfil sale y clava."
+        },
+        {
+          "move": "Rfe8",
+          "text": "La torre detrás del peón."
+        },
+        {
+          "move": "Rad8",
+          "text": "Y la otra, al centro."
+        }
+      ],
+      "end": "Cuando cambia alfiles en {d6}, {e5} llega solo."
+    },
+    {
+      "id": "golpe-c5",
+      "depth": 2,
+      "title": "Con {c5}, abre el centro",
+      "after": "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 e3 O-O Bd3 dxc4 Bxc4 c5",
+      "steps": [
+        {
+          "move": "a6",
+          "text": "Preparas {b5}."
+        },
+        {
+          "move": "b5",
+          "text": "Atacas el alfil y ganas sitio."
+        },
+        {
+          "move": "Bb7",
+          "text": "El alfil malo, a la mejor diagonal."
+        },
+        {
+          "move": "Nbd7",
+          "text": "La última pieza menor."
+        }
+      ],
+      "end": "{dxc4}, {c5}, {a6} y {b5}: cuatro pasos, y el alfil de {c8} sale por {b7}."
+    },
+    {
+      "id": "cadena",
+      "depth": 2,
+      "title": "Cuando avanza a {c5}",
+      "after": "d4 d5 c4 e6 c5 b6 cxb6 axb6",
+      "steps": [
+        {
+          "move": "Nf6",
+          "text": "Saca pieza y mira a {e4}."
+        },
+        {
+          "move": "Be7",
+          "text": "Prepara el enroque."
+        },
+        {
+          "move": "O-O",
+          "text": "Rey a salvo."
+        },
+        {
+          "move": "c5",
+          "text": "Y golpeas {d4}: el centro es tuyo."
+        }
+      ],
+      "end": "Sin presión en {d5}, tú mandas en el centro."
+    }
+  ],
+  "avoid": [
+    {
+      "id": "qxd5",
+      "depth": 1,
+      "title": "Retomar en {d5} con la dama",
+      "after": "d4 d5 c4 e6 cxd5",
+      "bad": "Qxd5",
+      "reply": "Nc3",
+      "text": "Ataca tu dama y ocupa el centro con {e4}.",
+      "good": "exd5",
+      "why": "Con el peón sigues en el centro y abres tu alfil."
+    },
+    {
+      "id": "gxf6",
+      "depth": 1,
+      "title": "Retomar en {f6} con el peón",
+      "after": "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 Bxf6",
+      "bad": "gxf6",
+      "reply": "cxd5 exd5 e3",
+      "text": "La pared de tu rey queda rota y {d5}, débil.",
+      "good": "Bxf6",
+      "why": "Con el alfil todo sigue sano."
+    },
+    {
+      "id": "nxe5",
+      "depth": 1,
+      "title": "Comer el caballo de {e5} con el tuyo",
+      "after": "d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Nbd2 Bd6 Ne5",
+      "bad": "Nxe5",
+      "reply": "dxe5",
+      "text": "Horquilla: su peón ataca alfil y caballo.",
+      "good": "O-O",
+      "why": "Primero el rey. El caballo no amenaza nada grave."
+    }
+  ],
+  "games": [
+    {
+      "id": "UiRT85Ai",
+      "white": "Iván Salgado",
+      "black": "Julio Granda",
+      "place": "Camariñas",
+      "year": 2013,
+      "result": "0-1",
+      "lead": "El Cambio. Granda pone todo en la columna e y un peón pasado gana la partida.",
+      "san": "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 Nbd7 Bd3 O-O Nf3 Re8 h3 a6 O-O b6 a3 c5 dxc5 bxc5 e4 d4 Na4 Bb7 Re1 Bd6 b3 h6 Bxf6 Qxf6 Nb2 Re6 Nc4 Bc7 Ra2 Rae8 Rae2 Nf8 e5 Qd8 Be4 Bxe4 Rxe4 Qd5 Nh4 Bxe5 Nxe5 Rxe5 Rxe5 Rxe5 Rxe5 Qxe5 Nf3 Qe4 b4 cxb4 axb4 d3 Qa4 Qc4",
+      "stops": [
+        {
+          "at": 8,
+          "text": "Retoma con el peón e, como en la guía.",
+          "arrow": "d5e4"
+        },
+        {
+          "at": 16,
+          "text": "Torre en {e8}: los mismos pasos.",
+          "arrow": "e7b4"
+        },
+        {
+          "at": 22,
+          "text": "El golpe {c5}, con todo en su sitio.",
+          "arrow": "c5d4"
+        },
+        {
+          "at": 25,
+          "text": "Avanza {e4}. ¿Cómo contestas?",
+          "ask": true
+        },
+        {
+          "at": 26,
+          "text": "Con {d4}: un peón pasado y protegido.",
+          "arrow": "d4c3"
+        },
+        {
+          "at": 40,
+          "text": "Las dos torres contra {e4}.",
+          "arrow": "e6e4"
+        },
+        {
+          "at": 49,
+          "text": "El caballo se va y {e5} se queda corto de defensas.",
+          "bad": true,
+          "ask": true
+        },
+        {
+          "at": 50,
+          "text": "Cuentas atacantes y tomas."
+        },
+        {
+          "at": 56,
+          "text": "Tras los cambios, peón de más.",
+          "arrow": "e5d4"
+        },
+        {
+          "at": 62,
+          "text": "Y el peón de {d4} corre.",
+          "arrow": "d3d2"
+        },
+        {
+          "at": 64,
+          "text": "Dama delante, peón detrás. Salgado se rindió.",
+          "arrow": "c4c1"
+        }
+      ],
+      "source": "https://explorer.lichess.ovh/masters/pgn/UiRT85Ai"
+    },
+    {
+      "id": "V3JMijQn",
+      "white": "Fabiano Caruana",
+      "black": "Hikaru Nakamura",
+      "place": "San Luis",
+      "year": 2018,
+      "result": "0-1",
+      "lead": "Partida relámpago con {Bf4}. El peón de {d4} acaba coronando.",
+      "san": "d4 Nf6 c4 e6 Nf3 d5 Nc3 Be7 Bf4 O-O e3 c5 dxc5 Bxc5 cxd5 Nxd5 Nxd5 exd5 Bd3 Bb4+ Nd2 d4 e4 Na6 O-O Nc5 Nb3 Be6 Nxc5 Bxc5 Qe2 Rc8 Bd2 Re8 Kh1 Qb6 b4 Bf8 f4 a6 e5 Bd5 a3 Qe6 Rac1 f5 Qf2 Rcd8 Rfe1 b5 h3 Bc4 Qf3 g6 Kh2 Be7 Rc2 Rc8 Rec1 Bd8 Qe2 Bxd3 Qxd3 Bb6 Be1 Rxc2 Rxc2 Rc8 Rxc8+ Qxc8 Bf2 Qc6 Qg3 Qd5 Qd3 Kf7 a4 Ke6 axb5 axb5 Qa3 Kd7 Qg3 d3 e6+ Kxe6 Bxb6 d2 Qe3+ Kd7 Bc5 d1=Q Qe7+ Kc8 Qe8+ Kc7 Qxb5 Qc6 Qa5+ Kd7 Qa7+ Qc7",
+      "stops": [
+        {
+          "at": 10,
+          "text": "Otro orden, la misma posición de la guía."
+        },
+        {
+          "at": 12,
+          "text": "El golpe {c5}.",
+          "arrow": "c5d4"
+        },
+        {
+          "at": 16,
+          "text": "Con el caballo, atacando el alfil.",
+          "arrow": "d5f4"
+        },
+        {
+          "at": 22,
+          "text": "Ya tiene un peón pasado en {d4}."
+        },
+        {
+          "at": 52,
+          "text": "Va a cambiar el alfil que frena a su peón.",
+          "arrow": "c4d3"
+        },
+        {
+          "at": 83,
+          "text": "La dama se aleja del peón. ¿Lo ves?",
+          "ask": true
+        },
+        {
+          "at": 84,
+          "text": "A correr.",
+          "arrow": "d3d2"
+        },
+        {
+          "at": 87,
+          "text": "Come el alfil, pero el peón está a dos pasos.",
+          "ask": true
+        },
+        {
+          "at": 88,
+          "text": "Un paso más: nada lo para.",
+          "arrow": "d2d1"
+        },
+        {
+          "at": 92,
+          "text": "Dama nueva.",
+          "arrow": "d1d4"
+        },
+        {
+          "at": 102,
+          "text": "Los jaques se acaban. Caruana se rindió.",
+          "arrow": "c7a7"
+        }
+      ],
+      "source": "https://explorer.lichess.ovh/masters/pgn/V3JMijQn"
+    },
+    {
+      "id": "sY0ykm9A",
+      "white": "Pentala Harikrishna",
+      "black": "Fabiano Caruana",
+      "place": "San Luis",
+      "year": 2019,
+      "result": "0-1",
+      "lead": "Contra el Londres, en partida relámpago. Caruana golpea con {c5} y ataca al rey.",
+      "san": "d4 Nf6 Nf3 d5 Bf4 c5 e3 Nc6 Nbd2 cxd4 exd4 Bg4 c3 e6 Qb3 Bd6 Ne5 Qc7 Nxg4 Bxf4 Nxf6+ gxf6 Nf3 O-O-O g3 Bd6 O-O-O Kb8 Kb1 Na5 Qc2 Rc8 Bd3 a6 Qe2 Ka7 Rc1 b5 Nd2 Nc4 Bxc4 bxc4 b3 Ba3 Rc2 Rb8 Ka1 Rhc8 bxc4 dxc4 Rb1 Rb5 Qf3 f5 Rxb5 axb5 Nb1 Bd6 a4 Qa5 d5 b4 cxb4 Qxb4 Qc3 Qc5 Nd2 exd5 Nf3 d4 Qb2 d3 Rc3 Rb8 Qa2 Rb4 Qd2 Rxa4+ Kb1 Qb5+",
+      "stops": [
+        {
+          "at": 6,
+          "text": "El golpe {c5}, incluso antes de {e6}.",
+          "arrow": "c5d4"
+        },
+        {
+          "at": 16,
+          "text": "Alfil a {d6}, contra el alfil del Londres.",
+          "arrow": "d6f4"
+        },
+        {
+          "at": 30,
+          "text": "Los dos reyes al mismo lado. El caballo echa a la dama y busca {c4}.",
+          "arrow": "a5b3"
+        },
+        {
+          "at": 40,
+          "text": "Ahí está: en {c4}.",
+          "arrow": "c4d2"
+        },
+        {
+          "at": 44,
+          "text": "El alfil entra junto al rey.",
+          "arrow": "a3b2"
+        },
+        {
+          "at": 67,
+          "text": "El caballo tapa {d5}… pero no lo bastante. ¿Qué haces?",
+          "bad": true,
+          "ask": true
+        },
+        {
+          "at": 68,
+          "text": "Peón de más.",
+          "arrow": "d5d4"
+        },
+        {
+          "at": 70,
+          "text": "Y los peones avanzan juntos.",
+          "arrow": "d4c3"
+        },
+        {
+          "at": 77,
+          "text": "La dama se aparta y suelta {a4}.",
+          "bad": true,
+          "ask": true
+        },
+        {
+          "at": 78,
+          "text": "La torre entra con jaque.",
+          "arrow": "a4a1"
+        },
+        {
+          "at": 80,
+          "text": "Dama y torre junto al rey: no hay defensa. Harikrishna se rindió.",
+          "arrow": "b5b1"
+        }
+      ],
+      "source": "https://explorer.lichess.ovh/masters/pgn/sY0ykm9A"
+    }
+  ]
+}

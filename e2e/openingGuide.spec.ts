@@ -269,6 +269,29 @@ test('la Italiana con blancas y con negras: se encuentra, se aprende y está uni
   log.check()
 })
 
+test('con 1.d4: el Londres y el Rehusado se encuentran, se aprenden y están unidos a su repertorio', async ({ page }) => {
+  const log = watchErrors(page)
+  await page.goto('/?v=openings')
+  await settled(page)
+  await page.getByLabel('Buscar apertura').fill('gambito de dama')
+  await page.getByTestId('guide-results').getByTestId('guide-qgd').click()
+  await expect(page.getByRole('heading', { name: 'Gambito de Dama Rehusado', exact: true })).toBeVisible()
+  for (const id of ['londres', 'qgd']) {
+    await page.goto(`/?v=openings&guia=${id}`)
+    await page.getByTestId('depth-1').click()
+    await expect(page.getByTestId('honest-card')).toBeVisible()
+    const l = load(id).lines[0]
+    await page.goto(`/?v=openings&guia=${id}&parte=l:${l.id}`)
+    await expect(page.locator(`.cg-wrap.orientation-${id === 'londres' ? 'white' : 'black'}`)).toHaveCount(1)
+    await learn(page, { ...l, from: -1 }, id !== 'londres')
+  }
+  for (const [rep, id] of [['n2-w-londres', 'londres'], ['n1-d4-qgd', 'qgd']]) {
+    await page.goto(`/?v=openings&rep=${rep}`)
+    await expect(page.getByTestId('rep-sheet').getByTestId(`guide-${id}`)).toBeVisible()
+  }
+  log.check()
+})
+
 test('defenderse: del gambito a su defensa y vuelta, y se aprende la respuesta', async ({ page }) => {
   const log = watchErrors(page)
   await page.goto('/?v=openings')

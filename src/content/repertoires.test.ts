@@ -1,3 +1,4 @@
+import { OPENINGS } from './openingIndex.ts'
 import { describe, expect, it } from 'vitest'
 import { sanLineToUci } from '../lib/chess'
 import { Chess } from '../lib/chessjs'
@@ -55,6 +56,28 @@ describe('guías a fondo de una parte de un repertorio', () => {
           }
         }
       }
+  })
+
+  it('el repertorio corto de una apertura juega lo mismo que su guía, por cualquier orden de jugadas', () => {
+    for (const o of OPENINGS.filter((x) => x.guide && x.reps?.length)) {
+      const guide = guides[`./guides/${o.guide}.json`]
+      const taught = new Map(guidePositions(guide).map((p) => [pos(p.fen), [p.san]]))
+      for (const l of guide.lines) for (const [at, sans] of Object.entries(l.also ?? {})) taught.get(pos(fenAfterSans(at)))?.push(...sans)
+      let met = 0
+      for (const r of REPERTOIRES.filter((x) => o.reps!.includes(x.id)))
+        for (const l of r.lines) {
+          const c = new Chess()
+          for (const san of l.san.split(' ')) {
+            const said = (c.turn() === 'w') === (guide.color === 'white') && taught.get(pos(c.fen()))
+            if (said) {
+              met++
+              expect(said, `${r.id} / ${guide.id}: ${l.san}`).toContain(san)
+            }
+            c.move(san)
+          }
+        }
+      expect(met, guide.id).toBeGreaterThan(0)
+    }
   })
 
   it('lo que te puedes encontrar con 1…e5 sale en los repertorios que lo juegan, también en el nivel 1', () => {

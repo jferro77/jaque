@@ -45,6 +45,7 @@ export const GUIDES: GuideEntry[] = [
     id: 'qgd', name: 'Gambito de Dama Rehusado', nameEn: 'Queen’s Gambit Declined', eco: 'D30', color: 'black', start: 'd4 d5 c4 e6', starts: ['d4 d5 Nf3 Nf6 c4 e6'],
     alias: ['gambito de dama', 'queens gambit', 'queen\'s gambit', 'qgd', 'contra d4', 'against d4', 'catalana', 'catalan', 'contra el londres', 'against the london', 'colle', 'd06', 'd31', 'd35', 'd37', 'd53', 'd55', 'e01'],
   },
+  { id: 'nimzo', see: ['indiadama', 'qgd'], name: 'Nimzoindia', nameEn: 'Nimzo-Indian Defense', eco: 'E20', color: 'black', start: 'd4 Nf6 c4 e6 Nc3 Bb4', alias: ['nimzo', 'nimzo india', 'nimzowitsch', 'india', 'indian', 'contra d4', 'against d4', 'bogoindia', 'bogo-indian', 'e11', 'e21', 'e30', 'e32', 'e40', 'e41', 'e46', 'e48'] },
   // No se eligen: te las juegan cuando contestas 1.e4 con 1…e5.
   { id: 'contra-alfil', met: true, see: ['contra-vienesa', 'doscaballos'], name: 'Contra la apertura del Alfil', nameEn: 'Against the Bishop’s Opening', eco: 'C24', color: 'black', start: 'e4 e5 Bc4', alias: ['ac4', 'bc4', 'bishops opening', 'bishop\'s opening', 'c23'] },
   { id: 'contra-vienesa', met: true, see: ['contra-viena', 'contra-alfil', 'doscaballos'], name: 'Contra la Vienesa', nameEn: 'Against the Vienna Game', eco: 'C26', color: 'black', start: 'e4 e5 Nc3', alias: ['cc3', 'nc3', 'apertura viena', 'cuatro caballos', 'four knights', 'c25', 'c27', 'c47', 'c48', 'c49'] },

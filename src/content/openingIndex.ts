@@ -53,7 +53,7 @@ export const OPENINGS: OpeningEntry[] = [
   { id: 'eslava', name: 'Eslava', nameEn: 'Slav Defense', slot: 'vsD4', start: 'd4 d5 c4 c6', reps: ['n3-d4-eslava'] },
   { id: 'indiadama', name: 'India de Dama', nameEn: 'Queen’s Indian Defense', slot: 'vsD4', start: 'd4 Nf6 c4 e6 Nf3 b6', reps: ['n4-d4-indiadama'] },
   { id: 'nimzo', name: 'Nimzoindia', nameEn: 'Nimzo-Indian Defense', slot: 'vsD4', start: 'd4 Nf6 c4 e6 Nc3 Bb4', reps: ['n4-d4-nimzo'] },
-  { id: 'indiarey', name: 'India de Rey', nameEn: 'King’s Indian Defense', slot: 'vsD4', start: 'd4 Nf6 c4 g6 Nc3 Bg7', reps: ['n5-d4-indiarey'] },
+  { id: 'indiarey', name: 'India de Rey', nameEn: 'King’s Indian Defense', slot: 'vsD4', start: 'd4 Nf6 c4 g6 Nc3 Bg7', reps: ['n5-d4-indiarey'], guide: 'indiarey' },
   { id: 'grunfeld', name: 'Grünfeld', nameEn: 'Grünfeld Defense', slot: 'vsD4', start: 'd4 Nf6 c4 g6 Nc3 d5', reps: ['n5-d4-grunfeld'] },
 ]
 

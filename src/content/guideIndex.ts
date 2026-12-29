@@ -26,6 +26,7 @@ export const GUIDES: GuideEntry[] = [
   { id: 'doscaballos', see: ['contra-alfil', 'contra-vienesa', 'contra-escoces'], name: 'Dos Caballos', nameEn: 'Two Knights Defense', eco: 'C55', color: 'black', start: 'e4 e5 Nf3 Nc6 Bc4 Nf6', alias: ['italiana', 'italian', 'contra la italiana', 'against the italian', 'fried liver', 'higado frito', 'prusiana', 'c56', 'c57', 'c58', 'c59'] },
   { id: 'piano', see: ['contra-evans', 'contra-alfil', 'contra-vienesa'], name: 'Giuoco Piano', nameEn: 'Giuoco Piano', eco: 'C53', color: 'black', start: 'e4 e5 Nf3 Nc6 Bc4 Bc5', alias: ['italiana', 'italian', 'contra la italiana', 'against the italian', 'pianissimo', 'c50', 'c54'] },
   { id: 'caro', see: ['contra-alien'], name: 'Caro-Kann', nameEn: 'Caro-Kann Defense', eco: 'B10', color: 'black', start: 'e4 c6', alias: ['caro kann', 'contra e4', 'against e4', 'avance', 'advance', 'panov', 'fantasia', 'b11', 'b12', 'b13', 'b14', 'b18', 'b19'] },
+  { id: 'escandinava', see: ['caro'], name: 'Escandinava', nameEn: 'Scandinavian Defense', eco: 'B01', color: 'black', start: 'e4 d5', alias: ['scandinavian', 'escandinavo', 'center counter', 'contragambito central', 'contra e4', 'against e4', 'tennison', 'blackmar'] },
   // Con 1.d4 se llega por varios caminos: `starts` son los otros.
   {
     id: 'londres', name: 'Sistema Londres', nameEn: 'London System', eco: 'D02', color: 'white', start: 'd4 d5 Nf3 Nf6 Bf4',

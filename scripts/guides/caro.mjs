@@ -1119,11 +1119,11 @@ const trap = { bad: true, ask: true }
 const source = (id) => `https://explorer.lichess.ovh/masters/pgn/${id}`
 J('KYLCr6XX', source('KYLCr6XX'),
   'e4 c6 d4 d5 e5 Bf5 Nc3 e6 g4 Bg6 Nge2 c5 Be3 Nc6 dxc5 Nxe5 Nf4 Ne7 Qe2 N7c6 O-O-O Be7 Nfxd5 exd5 f4 d4 h4 Nd3+ cxd3 h5 f5 Bh7 Bd2 dxc3 Bxc3 O-O d4 a5 a3 Re8 Qc4 Bxh4 Bd3 hxg4 Kb1 Qg5 Ka1 Rad8 Bb1 Ne7 Bxa5 Bxf5 Bxd8 Rxd8 Rhf1 g6 Qb3 Be6 Qxb7 Qd5 Qxd5 Nxd5 Rh1 Bf2 c6 Rc8 Rc1 g3 Be4 Nf6 Bg2 Bd5',
-  'Alexéi Shírov', 'Viswanathan Anand', ['Wijk aan Zee', 'Wijk aan Zee'], 2003, '0-1', ['El Avance más salvaje: Shírov ataca con todo y Anand contesta en el centro.', 'The wildest Advance: Shirov throws everything at him, and Anand answers in the centre.'], [
+  'Alexei Shirov', 'Viswanathan Anand', ['Wijk aan Zee', 'Wijk aan Zee'], 2003, '0-1', ['El Avance más salvaje: Shirov ataca con todo y Anand contesta en el centro.', 'The wildest Advance: Shirov throws everything at him, and Anand answers in the centre.'], [
     [10, 'El alfil se aparta, como en la guía.', 'The bishop steps back, as in the guide.', 'g6c2'],
     [12, 'El golpe {c5}, sin esperar.', 'The {c5} strike, with no delay.', 'c5d4'],
     [16, 'Recupera el peón y mira a {g4}.', 'He wins the pawn back and eyes {g4}.', 'e5g4'],
-    [23, 'Shírov da un caballo para abrir el centro. ¿Lo tomas?', 'Shirov gives up a knight to open the centre. Do you take it?', trap],
+    [23, 'Shirov da un caballo para abrir el centro. ¿Lo tomas?', 'Shirov gives up a knight to open the centre. Do you take it?', trap],
     [24, 'Claro. Ahora tiene que demostrar el ataque.', 'Of course. Now he has to prove his attack.', 'd5c4'],
     [25, 'Ataca tu caballo de {e5}. ¿Y ahora?', 'They hit your {e5} knight. Now what?', trap],
     [26, 'Un ataque se contesta con otro: el peón amenaza a dos piezas.', 'Answer an attack with an attack: the pawn threatens two pieces.', 'd4e3'],
@@ -1133,13 +1133,13 @@ J('KYLCr6XX', source('KYLCr6XX'),
     [36, 'Tras los cambios, un caballo por dos peones y el rey a salvo.', 'After the trades: a knight for two pawns, and the king is safe.'],
     [51, 'Come el peón y ataca la torre, pero se olvida de {f5}.', 'He takes the pawn and hits the rook, but forgets {f5}.', trap],
     [52, 'Alfil contra alfil: el ataque blanco se acaba.', 'Bishop against bishop: the white attack is over.', 'f5b1'],
-    [72, 'Alfil, caballo y un peón a dos pasos de coronar. Shírov se rindió.', 'Bishop, knight and a pawn two steps from queening. Shirov resigned.', 'd5g2'],
+    [72, 'Alfil, caballo y un peón a dos pasos de coronar. Shirov se rindió.', 'Bishop, knight and a pawn two steps from queening. Shirov resigned.', 'd5g2'],
   ])
 J('mgcxD2q6', source('mgcxD2q6'),
   'e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Nf3 Nd7 h5 Bh7 Bd3 Bxd3 Qxd3 e6 Bd2 Ngf6 O-O-O Qc7 Qe2 O-O-O Ne5 Nb6 Ba5 Rd5 Bxb6 axb6 Kb1 b5 c3 Rd8 f4 Nd5 Qf3 Bd6 Ne4 Rhe8 g3 Kb8 Rhe1 f6 Nd3 Bf8 Nec5 Bxc5 Nxc5 Qf7 Qg4 Nc7 Qf3 Rd5 g4 Red8 Nd3 Na6 a3 Qd7 Kc1 Qd6 Qe3 Re8 f5 Nc7 Nf4 exf5 Qf2 Rxe1 Rxe1 fxg4 Nxd5 Nxd5 Re4 g3 Qf3 f5 Qxf5 g2 Rg4 Ne3 Qf3 Nxg4 Qxg2 Qf4+ Kb1 Qf5+ Ka1 Qxh5 Qg3+ Kc8 Qd6 Qf7 Qg3 Nf6 Qh3+ Qd7 Qg3 h5 Qf4 Qd5 Qg3 g5 Qf2 Qe6 Qd2',
-  'Vugar Gashimov', 'Anatoli Kárpov', ['Moscú', 'Moscow'], 2009, '0-1', ['La Clásica jugada por uno de sus grandes maestros, en partida relámpago.', 'The Classical played by one of its great masters, in a blitz game.'], [
+  'Vugar Gashimov', 'Anatoly Karpov', ['Moscú', 'Moscow'], 2009, '0-1', ['La Clásica jugada por uno de sus grandes maestros, en partida relámpago.', 'The Classical played by one of its great masters, in a blitz game.'], [
     [12, 'La puerta de {h7}, como en la guía.', 'The {h7} door, as in the guide.', 'g6h7'],
-    [22, 'La posición de la guía. Kárpov cambia de plan: dama a {c7} y enroque largo.', 'The guide’s position. Karpov picks another plan: queen to {c7} and castling long.', 'd8c7'],
+    [22, 'La posición de la guía. Karpov cambia de plan: dama a {c7} y enroque largo.', 'The guide’s position. Karpov picks another plan: queen to {c7} and castling long.', 'd8c7'],
     [26, 'Su rey se va lejos de los peones blancos.', 'The king goes far from the white pawns.'],
     [30, 'La torre ataca el alfil.', 'The rook hits the bishop.', 'd5a5'],
     [69, 'El caballo ataca tu torre. ¿Qué haces?', 'The knight hits your rook. What do you do?', { ask: true }],
@@ -1150,7 +1150,7 @@ J('mgcxD2q6', source('mgcxD2q6'),
     [82, 'A una casilla de coronar.', 'One square from queening.', 'g2g1'],
     [83, 'La torre frena al peón, pero cae en una trampa.', 'The rook stops the pawn but walks into a trap.', trap],
     [84, 'El caballo ataca a la dama y a la torre a la vez.', 'The knight hits the queen and the rook at once.', 'e3g4'],
-    [109, 'Un caballo y un peón de más. Gana Kárpov.', 'A knight and a pawn up. Karpov wins.', 'f6e4'],
+    [109, 'Un caballo y un peón de más. Gana Karpov.', 'A knight and a pawn up. Karpov wins.', 'f6e4'],
   ])
 J('JVE47Iea', source('JVE47Iea'),
   'e4 c6 Nf3 d5 Nc3 Bg4 h3 Bxf3 Qxf3 e6 d3 Nd7 a3 Ngf6 g3 h5 Be2 Bd6 O-O h4 g4 d4 Nb1 Qc7 c3 c5 Nd2 Ne5 Qh1 Ng6 cxd4 cxd4 Nc4 Bf4 e5 Nh7 Bf3 O-O Bxb7 Rab8 Be4 Ng5 b4 Bxc1 Rfxc1 Nf4 Kf1 f6 Na5 Qf7 Nc6 Rbc8 Ke1 fxe5 Nxe5 Qf6 Rxc8 Rxc8 Nd7 Qd8 Nc5 Rxc5 bxc5 Qa5+ Kd1 Ngxh3 Qe1 Qxc5 Qd2 Qd6 Rb1 Qxa3 Qc2 Qc3 Qa2 Kf7 Rc1 Qb4 Rc4 Qb6 Rc6 Qb8 Rc4 Kf6 Rxd4 Qb6 Qa1 Nxf2+ Ke1 e5 g5+ Kxg5 Rd5 Qe3+',

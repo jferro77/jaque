@@ -14,6 +14,7 @@ import {
   prefix,
   replyShare,
   sansOf,
+  trapKey,
   type Depth,
   type Guide,
   type GuideLine,
@@ -49,6 +50,7 @@ import { parseRecall, recallPart, SURPRISE_PART, usePractice, useYourGames, type
 import { MasteryCard, YourGamesCard } from './PracticeCards'
 import RecallRun from './RecallRun'
 import SurpriseRun from './SurpriseRun'
+import { TrapList, TrapRun } from './TrapParts'
 
 /*
  * Guía a fondo de una apertura (docs/plan-aperturas.md): eliges cómo de en serio vas y juegas tú las jugadas mientras
@@ -112,10 +114,15 @@ export default function OpeningGuide({ id, ...nav }: Nav & { id: string }) {
   return <Loaded {...data} progress={progress} {...nav} />
 }
 
+/** La pestaña abierta de cada guía: se queda al volver de una parte. */
+const lastTab = new Map<string, Tab>()
+
 function Loaded({ guide, stats, progress, part, level, onPart, onExit, onGuide, onPlay, onGame }: LoadedGuide & Nav & { progress: GuideProgress }) {
   const practice = usePractice(guide)
   const games = useYourGames(practice?.book)
   const depth = (progress.depth || 1) as Depth
+  const [tab, setTabState] = useState<Tab>(part?.startsWith('t:') ? 'traps' : (lastTab.get(guide.id) ?? 'if'))
+  const setTab = (next: Tab) => (lastTab.set(guide.id, next), setTabState(next))
   if (!practice) return <p className="text-gray-400">{t('Cargando…')}</p>
   const play = (fen: string) => onPlay(fen, guide.color, guide.name)
   const lines = practice.lines.filter((l) => l.line.depth <= depth)
@@ -140,6 +147,20 @@ function Loaded({ guide, stats, progress, part, level, onPart, onExit, onGuide, 
       />
     )
   }
+  const trapAt = guide.traps?.findIndex((x) => trapKey(x) === part) ?? -1
+  if (trapAt >= 0)
+    return (
+      <TrapRun
+        key={part}
+        guide={guide}
+        stats={stats}
+        trap={guide.traps![trapAt]}
+        next={guide.traps!.find((x, i) => i !== trapAt && !progress.done[trapKey(x)])}
+        onExit={() => onPart()}
+        onPart={onPart}
+        onPlay={(san) => play(fenAfterSans(san))}
+      />
+    )
   const all = guideParts(guide, 3)
   const current = part ? all.find((p) => p.key === part) : undefined
   if (current) {
@@ -158,7 +179,7 @@ function Loaded({ guide, stats, progress, part, level, onPart, onExit, onGuide, 
     )
   }
   return (
-    <Home guide={guide} stats={stats} chosen={progress.depth} done={progress.done} stateOf={practice.stateOf} onPart={onPart} onExit={onExit} onGuide={onGuide}>
+    <Home guide={guide} stats={stats} chosen={progress.depth} done={progress.done} stateOf={practice.stateOf} tab={tab} onTab={setTab} onPart={onPart} onExit={onExit} onGuide={onGuide}>
       {progress.depth > 0 && <MasteryCard lines={lines} onLine={openLine} onSurprise={() => onPart(SURPRISE_PART)} />}
       <YourGamesCard games={games} practice={practice} onPractice={(line, from) => onPart(recallPart(line, from))} onGame={onGame} />
     </Home>
@@ -167,7 +188,7 @@ function Loaded({ guide, stats, progress, part, level, onPart, onExit, onGuide, 
 
 // ── Portada ────────────────────────────────────────────────────────────────────────────────────────────────────
 
-type Tab = 'if' | 'punish' | 'plan' | 'avoid' | 'model'
+type Tab = 'if' | 'punish' | 'traps' | 'plan' | 'avoid' | 'model'
 
 function Home({
   guide,
@@ -175,6 +196,8 @@ function Home({
   chosen,
   done,
   stateOf,
+  tab,
+  onTab,
   onPart,
   onExit,
   onGuide,
@@ -185,6 +208,8 @@ function Home({
   chosen: Depth | 0
   done: Record<string, number>
   stateOf: (line: GuideLine) => Mastery
+  tab: Tab
+  onTab: (tab: Tab) => void
   onPart: (part: string) => void
   onExit: () => void
   onGuide: (id: string) => void
@@ -195,7 +220,6 @@ function Home({
   const parts = guideParts(guide, depth)
   const next = nextPart(parts, done)
   const made = parts.filter((p) => done[p.key]).length
-  const [tab, setTab] = useState<Tab>('if')
   const fen = useMemo(() => fenAfterSans(guide.start), [guide.start])
   const mistakes = mistakeLines(guide, depth)
   const other = guide.against ?? defenceOf(guide.id)?.id
@@ -204,6 +228,7 @@ function Home({
   const tabs: TabItem<Tab>[] = [
     { id: 'if', label: t('¿Y si juega…?'), icon: 'branches' },
     ...(mistakes.length ? [{ id: 'punish' as const, label: t('Castiga'), icon: 'bolt' as const }] : []),
+    ...(guide.traps?.length ? [{ id: 'traps' as const, label: t('Trampas'), icon: 'puzzles' as const }] : []),
     { id: 'plan', label: t('¿Y ahora qué?'), icon: 'target' },
     { id: 'avoid', label: t('Evita esto'), icon: 'close' },
     ...(guide.games ? [{ id: 'model' as const, label: t('Partidas'), icon: 'trophy' as const }] : []),
@@ -285,7 +310,7 @@ function Home({
 
       {chosen > 0 && (
         <section className="space-y-4">
-          <IconTabs items={tabs} active={tab} onPick={setTab} color={OPENINGS} label={t('Partes de la guía')} />
+          <IconTabs items={tabs} active={tab} onPick={onTab} color={OPENINGS} label={t('Partes de la guía')} />
           {tab === 'if' && <Replies guide={guide} stats={stats} depth={depth} stateOf={stateOf} onPart={onPart} />}
           {tab === 'punish' && (
             <div className="space-y-3">
@@ -302,6 +327,7 @@ function Home({
               <PartList items={mistakes.map((l) => ({ key: `l:${l.id}`, title: l.name, fen: fenAfterSans(prefix(l.san, l.mistake! + 1)), mark: plyLabel(l.mistake!, sansOf(l.san)[l.mistake!]), state: stateOf(l) }))} guide={guide} done={done} onPart={onPart} />
             </div>
           )}
+          {tab === 'traps' && guide.traps && <TrapList guide={guide} stats={stats} done={done} onPart={onPart} />}
           {tab === 'plan' && <PartList items={guide.plans.filter((p) => p.depth <= depth).map((p) => ({ key: `p:${p.id}`, title: p.title, fen: fenAfterSans(p.after) }))} guide={guide} done={done} onPart={onPart} />}
           {tab === 'avoid' && (
             <PartList

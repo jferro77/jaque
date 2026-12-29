@@ -535,5 +535,13 @@
   "Saca el caballo a {c3}: la horquilla": "Brings the knight to {c3}: the fork",
   "Saca la dama a {f3}": "Brings the queen to {f3}",
   "Rompe con {d4}": "Opens with {d4}",
-  "Otras jugadas": "Other moves"
+  "Otras jugadas": "Other moves",
+  "Come tú también": "Take one yourself",
+  "Atacas al alfil y dejas que su caballo entre en {f7}. Parece que gana él.": "You hit the bishop and let their knight into {f7}. It looks good for them.",
+  "Tu dama descubre un ataque en la columna del rey: se queda sin tiempo para la torre.": "Your queen lines up with their king: there is no time to enjoy the rook.",
+  "Tienes el centro y piezas activas.": "You have the centre and active pieces.",
+  "Copiar el alfil": "Copying the bishop",
+  "No defienden {e4}… pero tú tampoco has defendido {e5}.": "They do not defend {e4}… but you have not defended {e5} either.",
+  "Pierdes el peón, y {f7} queda en el aire.": "You lose the pawn, and {f7} is left hanging.",
+  "Defiendes {e5} con el caballo y todo queda en orden.": "You defend {e5} with the knight and all is in order."
 }

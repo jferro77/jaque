@@ -1871,5 +1871,48 @@
       ],
       "source": "https://en.wikipedia.org/wiki/Immortal_Game"
     }
+  ],
+  "traps": [
+    {
+      "id": "f6-dh5",
+      "title": "El peón de {f6} no defiende",
+      "after": "e4 e5 f4 f6",
+      "bait": "fxe5",
+      "best": "Nf3",
+      "cost": 45,
+      "text": "Cambias peones. Casi todos vuelven a comer sin mirar la diagonal de su rey.",
+      "arrow": "d1h5",
+      "fall": "fxe5 Qh5+ g6 Qxe5+",
+      "win": "Jaque, jaque… y la torre de {h8} es tuya.",
+      "dodge": "Nc6 Bc4 fxe5 Nf3",
+      "safe": "Sigues con buen centro y su enroque es difícil."
+    },
+    {
+      "id": "g5-caballo",
+      "title": "Defender {f4} con {g5}",
+      "after": "e4 e5 f4 exf4 Nf3 f6",
+      "bait": "Bc4",
+      "best": "d4",
+      "cost": 60,
+      "text": "Desarrollas. Ellos quieren guardar su peón con {g5}.",
+      "arrow": "f3g5",
+      "fall": "g5 Nxg5 fxg5 Qh5+",
+      "win": "Entregas el caballo y el jaque lleva al mate.",
+      "dodge": "d5 Bxd5 Ne7 Bb3",
+      "safe": "Recuperas espacio y mantienes el centro."
+    },
+    {
+      "id": "dh4-jaque",
+      "title": "El jaque de {h4}",
+      "theirs": true,
+      "after": "e4 e5 f4 Nf6 fxe5",
+      "bait": "Nxe4",
+      "text": "Echar al caballo con {d3} parece ganar tiempo. Tu rey no tiene peón en {f2}.",
+      "arrow": "d8h4",
+      "fall": "d3 Qh4+ g3 Nxg3",
+      "win": "El jaque rompe tu flanco y te cuesta una torre.",
+      "dodge": "Nf3 Ng5 d4",
+      "safe": "Con el caballo en {f3} se acabó el jaque."
+    }
   ]
 }

@@ -39,8 +39,10 @@ import { gradablePlies } from './guideStore'
 import { FindEntry, GoalResults } from './FindEntry'
 import { GuideCards, GuideResults } from './GuideCards'
 import { findGoals, type Goal } from '../../lib/openingPick'
-import { findGuides, guideOfRep, guidesInside } from '../../content/guideIndex'
+import { findBait } from '../../content/baits'
+import { findGuides, guideOfRep, guidesInside, isTrapRep } from '../../content/guideIndex'
 import { loadGuide, type LoadedGuide } from '../../content/guides'
+import { sansOf, trapLines, trapSan } from '../../lib/guide'
 import { CoverageRing, GapAnswer, GapList } from './RepGaps'
 import { lineLevel, plyLabel, useExplorer } from './explorerData'
 import { moveStat } from '../../lib/explorer'
@@ -488,9 +490,13 @@ export function TrainSession({
   useEffect(() => {
     if (guideId) loadGuide(guideId).then(setGuide, () => {})
   }, [guideId])
+  /** Línea de una trampa: sus textos van aparte, y el cebo se pide a sabiendas. */
+  const lineSan = steps.map((s) => s.san).join(' ')
+  const trap = isTrapRep(line.repId) ? guide?.guide.traps?.find((x) => `${lineSan} `.startsWith(`${trapSan(x)} `)) : undefined
+  const notes = guide && (trap ? trapLines(guide.guide, trap).guide.notes : guide.guide.notes)
   const keyNote = (i: number) => {
     const sans = steps.slice(0, i + 1).map((x) => x.san)
-    return guide?.guide.notes[sans.join(' ')]?.text ?? moveNote(rep, sans)
+    return notes?.[sans.join(' ')]?.text ?? moveNote(rep, sans)
   }
   /** Idea de la última jugada tuya (M-07): se cuenta en el momento de jugarla. */
   const [idea, setIdea] = useState<string | null>(null)
@@ -556,8 +562,21 @@ export function TrainSession({
       const why = keyNote(ply) ?? moveIdea(s.fen, s.uci)
       setIdea(why ? `${localSan(s.san)}: ${why}` : null)
       setPly(ply + 1)
+    } else if (trap && s.ply === sansOf(trap.after).length) {
+      setShowAnswer(true)
+      setMessage(t('Aquí el cebo es {move}. Juégalo para seguir.', { move: localSan(s.san) }))
+    } else void offLine(s, uci)
+  }
+
+  /** Otra jugada: si es el cebo de una trampa de la guía, no es un fallo. */
+  async function offLine(s: LineStep, uci: string) {
+    const san = playUci(new Chess(s.fen), uci)?.san ?? uci
+    const bait = await findBait(line.color, steps.slice(0, s.ply).map((x) => x.san), san)
+    if (bait) {
+      setShowAnswer(true)
+      setMessage(t('¡Eso es una trampa de tu guía! Aquí seguimos con {best}.', { best: localSan(s.san) }))
     } else {
-      setErrors(new Set(errors).add(s.ply))
+      setErrors((e) => new Set(e).add(s.ply))
       setShowAnswer(true)
       const why = moveIdea(s.fen, s.uci)
       setMessage(t('En tu repertorio se juega {move}. Juégala para seguir.', { move: localSan(s.san) + (why ? `: ${why.charAt(0).toLowerCase()}${why.slice(1, -1)}` : '') }))

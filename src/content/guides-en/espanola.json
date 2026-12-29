@@ -714,5 +714,17 @@
   "Otras con {a6}": "Others with {a6}",
   "El ataque Marshall": "The Marshall Attack",
   "Otras jugadas": "Other moves",
-  "No juega {Nc6}": "Does not play {Nc6}"
+  "No juega {Nc6}": "Does not play {Nc6}",
+  "El alfil a {c5} sin mirar": "Bishop to {c5} without looking",
+  "Retiras el alfil como si nada. Mira a {f7}, y ellos quieren sacar el suyo.": "You drop the bishop back quietly. It eyes {f7}, and they want to bring theirs out.",
+  "Jaque, jaque y te llevas el alfil de {c5}: un peón limpio y su rey sin enroque.": "Check, check and the {c5} bishop is yours: a clean pawn, and their king cannot castle.",
+  "Enrocas y juegas con normalidad.": "Castle and play normally.",
+  "El contragolpe en {d5}": "The {d5} counterpunch",
+  "Comes en {e5} y les dejas {e4}. El caballo de {c6} está clavado.": "You take on {e5} and leave them {e4}. The {c6} knight is pinned.",
+  "Uno tras otro: caballo, peón con jaque y torre.": "One after another: knight, pawn with check and rook.",
+  "Sigues con un peón de más.": "You stay a pawn up.",
+  "La dama en {g5}": "The queen on {g5}",
+  "Atacas a su dama con {d3}… pero ella también mira tu alfil.": "You hit their queen with {d3}… but she is also eyeing your bishop.",
+  "Pierdes el alfil de {b5} sin nada a cambio.": "You lose the {b5} bishop for nothing.",
+  "Primero salvas el alfil, y además apuntas a {f7}.": "Save the bishop first, and aim at {f7} too."
 }

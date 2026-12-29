@@ -1,3 +1,5 @@
+import { findBait } from '../../content/baits'
+import { isTrapRep } from '../../content/guideIndex'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Chess } from '../../lib/chessjs'
 import Board from '../board/Board'
@@ -40,7 +42,8 @@ async function loadPool(): Promise<Pool> {
   const byLine = new Map<string, SrsCard[]>()
   for (const c of cards) byLine.set(c.ref, [...(byLine.get(c.ref) ?? []), c])
   // Solo líneas ya aprendidas (con tarjetas): lo nuevo se aprende primero en Aperturas.
-  const lines = all.filter((l) => byLine.has(l.id) && l.uci.length > 0)
+  // Las trampas, al final: la jugada que se dice cuando fallas es la buena, no el cebo.
+  const lines = all.filter((l) => byLine.has(l.id) && l.uci.length > 0).sort((a, b) => Number(isTrapRep(a.repId)) - Number(isTrapRep(b.repId)))
   const health = new Map(lines.map((l) => [l.id, Math.min(...byLine.get(l.id)!.map((c) => cardHealth(c, now)))]))
   const rescue = new Set(lines.filter((l) => byLine.get(l.id)!.some((c) => isRescue(c, now))).map((l) => l.id))
   return { lines, health, rescue }
@@ -54,6 +57,8 @@ export default function DefendRun({ onExit, onOpenings }: { onExit: () => void; 
   const [played, setPlayed] = useState<string[]>([])
   const [errors, setErrors] = useState<Set<number>>(new Set())
   const [hint, setHint] = useState<string | null>(null)
+  /** Lo último que jugaste es una trampa de una guía. */
+  const [bait, setBait] = useState(false)
   const [ended, setEnded] = useState<{ line: RepertoireLine; clean: boolean; rescue: boolean } | null>(null)
   const [stats, setStats] = useState({ firstTry: 0, combo: 0, best: 0, xp: 0, rescues: 0 })
   const [sessionId, setSessionId] = useState(() => newSessionId())
@@ -172,13 +177,19 @@ export default function DefendRun({ onExit, onOpenings }: { onExit: () => void; 
     )
 
   const expected = color && !ended && userTurn(color, played.length) ? expectedMoves(lines, played) : []
-  const onMove = (uci: string) => {
+  const onMove = async (uci: string) => {
     if (!expected.length) return
     if (expected.includes(uci)) {
       times.current[played.length] = Date.now() - moveStart.current
       setHint(null)
+      setBait(false)
       advance([...played, uci], errors)
+    } else if (await findBait(color!, uciLineToSan(new Chess().fen(), played), sanAt(fen, uci))) {
+      // El cebo de una trampa de tus guías no es un fallo, pero aquí se defiende la línea.
+      setBait(true)
+      setHint(expected[0])
     } else {
+      setBait(false)
       if (!errors.has(played.length)) juice('wrong')
       setErrors(new Set(errors).add(played.length))
       setHint(expected[0])
@@ -210,7 +221,7 @@ export default function DefendRun({ onExit, onOpenings }: { onExit: () => void; 
         movable={expected.length ? (color ?? 'none') : 'none'}
         lastMove={played.length ? played[played.length - 1] : undefined}
         redArrows={hint ? [hint] : undefined}
-        onMove={onMove}
+        onMove={(uci) => void onMove(uci)}
       />
       <div className="space-y-3">
         <div className="flex items-center gap-3">
@@ -239,7 +250,7 @@ export default function DefendRun({ onExit, onOpenings }: { onExit: () => void; 
         </p>
         {!ended && (
           <p className="font-semibold text-gray-200">
-            {rivalToMove ? t('El rival piensa…') : hint ? t('En tu repertorio se juega {move}. Juégala para seguir.', { move: localSan(sanAt(fen, hint)) }) : t('Tu turno: ¿qué juegas aquí?')}
+            {rivalToMove ? t('El rival piensa…') : hint && bait ? t('¡Eso es una trampa de tu guía! Aquí seguimos con {best}.', { best: localSan(sanAt(fen, hint)) }) : hint ? t('En tu repertorio se juega {move}. Juégala para seguir.', { move: localSan(sanAt(fen, hint)) }) : t('Tu turno: ¿qué juegas aquí?')}
           </p>
         )}
         {ended && (

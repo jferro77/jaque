@@ -36,6 +36,8 @@ export interface GuideLine {
   mistake?: number
   /** Otras jugadas del alumno que también valen, por posición (jugadas hechas hasta ahí). */
   also?: Record<string, string[]>
+  /** Sale de una trampa (`trapLines`): nunca se escribe en el JSON. */
+  trap?: true
 }
 
 /** «¿Y ahora qué?»: dónde van tus piezas al acabar la apertura. El rival no mueve mientras se colocan. */
@@ -62,6 +64,36 @@ export interface GuideAvoid {
   text: string
   good: string
   why: string
+}
+
+/**
+ * Trampa a propósito: un cebo (`bait`) algo peor que lo normal, pero tras el que la gente falla. Nunca es la mejor jugada: por eso va
+ * aparte de las líneas, con lo que cuesta. Con `theirs`, el cebo es del rival y quien no debe picar eres tú.
+ */
+export interface GuideTrap {
+  id: string
+  title: string
+  theirs?: true
+  /** Jugadas hasta el cebo, sin él. */
+  after: string
+  bait: string
+  /** Lo que haces si no pones la trampa (la jugada de la guía, si la guía pasa por aquí). Solo en las tuyas. */
+  best?: string
+  /** Lo que pierde el cebo según el motor, en centipeones. Solo en las tuyas. */
+  cost?: number
+  /** Por qué se pica. */
+  text: string
+  /** Lo que el cebo invita a mirar, en una flecha («d8d4»). */
+  arrow?: string
+  /** Si pica: el error y el castigo. Acaba en jugada de quien puso el cebo. */
+  fall: string
+  /** Cuál de las jugadas de `fall` es el error, si no es la primera (2: pica una jugada más tarde). Solo en las tuyas. */
+  miss?: number
+  /** Qué se gana (en las del rival, qué pierdes tú). */
+  win: string
+  /** Si no pica: la mejor respuesta y cómo se sigue. Acaba en jugada tuya. */
+  dodge: string
+  safe: string
 }
 
 /** Una parada de una partida comentada: qué se cuenta tras `at` medias jugadas. */
@@ -114,6 +146,8 @@ export interface Guide {
   avoid: GuideAvoid[]
   /** Partidas modelo comentadas. */
   games?: ModelGame[]
+  /** Trampas que puedes poner y las que te ponen (docs/tandas/trampas.md). */
+  traps?: GuideTrap[]
   /** Solo en las guías de defensa: la guía del gambito que se contesta. */
   against?: string
   /** No la eliges, te la encuentras (2.Ac4 o 2.Cc3 cuando juegas 1…e5): se contesta, pero no se recomienda. */
@@ -170,6 +204,51 @@ export function replyShare(stats: GuideStats, line: Pick<GuideLine, 'san' | 'fro
   return of ? { pct: Math.round((100 * n) / of), n, of } : null
 }
 
+// ── Trampas ────────────────────────────────────────────────────────────────────────────────────────────────────
+
+/** Clave de una trampa en la dirección y en lo hecho. Como las partidas, no cuenta para el nivel: es un extra. */
+export const trapKey = (trap: Pick<GuideTrap, 'id'>) => `t:${trap.id}`
+export const trapSan = (t: Pick<GuideTrap, 'after' | 'bait'>) => `${t.after} ${t.bait}`
+/** El momento de picar: las jugadas hasta ahí y el error. */
+export const trapBite = (t: Pick<GuideTrap, 'after' | 'bait' | 'fall' | 'miss'>) => {
+  const fall = sansOf(t.fall)
+  const miss = t.miss ?? 0
+  return { san: [trapSan(t), ...fall.slice(0, miss)].join(' '), move: fall[miss], ply: sansOf(trapSan(t)).length + miss }
+}
+
+/** Cuántos de cada 100 pican, y con cuántas partidas se sabe; null si no se ha visto ninguna. */
+export function trapShare(stats: GuideStats, t: GuideTrap): { pct: number; n: number; of: number } | null {
+  const bite = trapBite(t)
+  const at = stats.pos[bite.san]
+  if (!at?.n) return null
+  const n = at.moves.find((m) => m[0] === normSan(bite.move))?.[1] ?? 0
+  return { pct: Math.round((100 * n) / at.n), n, of: at.n }
+}
+
+/**
+ * Una trampa tuya como dos líneas que se juegan y se repasan: si pica y si no pica. La guía que devuelve lleva los textos de la
+ * trampa en sus notas, para que valgan las pantallas de siempre.
+ */
+export function trapLines(g: Guide, t: GuideTrap): { guide: Guide; fall: GuideLine; dodge: GuideLine } {
+  const base = trapSan(t)
+  const at = sansOf(base).length
+  const bite = trapBite(t).ply
+  const line = (id: string, san: string, from: number): GuideLine => ({ id, depth: 1, group: '', name: t.title, san: `${base} ${san}`, from, trap: true })
+  const notes: Guide['notes'] = {
+    ...g.notes,
+    [base]: { text: t.text, ...(t.arrow && { arrow: t.arrow }), ...(t.cost && { cost: t.cost }) },
+    [prefix(`${base} ${t.fall}`, bite + 2)]: { text: t.win },
+    [prefix(`${base} ${t.dodge}`, at + 2)]: { text: t.safe },
+  }
+  return { guide: { ...g, notes }, fall: { ...line(`t-${t.id}`, t.fall, at - 2), mistake: bite }, dodge: line(`t-${t.id}-no`, t.dodge, at) }
+}
+
+const epd = (fen: string) => fen.split(' ').slice(0, 4).join(' ')
+
+/** ¿Es esta jugada el cebo de una trampa tuya de la guía? Se mira la posición, venga por el orden que venga. */
+export const baitOf = (g: Pick<Guide, 'traps'>, fen: string, san: string): GuideTrap | undefined =>
+  g.traps?.find((t) => !t.theirs && normSan(t.bait) === normSan(san) && epd(fenAfterSans(t.after)) === epd(fen))
+
 // ── Partes y progreso ──────────────────────────────────────────────────────────────────────────────────────────
 
 export type GuidePart =
@@ -199,7 +278,7 @@ export const nextPart = (parts: GuidePart[], done: Record<string, number>) => pa
 
 // ── Idioma ─────────────────────────────────────────────────────────────────────────────────────────────────────
 
-const TEXT_KEYS = new Set(['name', 'lead', 'honest', 'text', 'title', 'end', 'why', 'place'])
+const TEXT_KEYS = new Set(['name', 'lead', 'honest', 'text', 'title', 'end', 'why', 'place', 'win', 'safe'])
 
 function mapTexts(v: unknown, f: (s: string) => string, key = ''): unknown {
   if (typeof v === 'string') return TEXT_KEYS.has(key) ? f(v) : v
@@ -236,6 +315,22 @@ export interface GuideMove {
   also: string[]
 }
 
+/** Trampa que hay que mirar con el motor: posición y jugada de cada momento (`assessTrap`). */
+export interface TrapCheck {
+  where: string
+  theirs: boolean
+  cost?: number
+  best?: { fen: string; san: string }
+  bait: { fen: string; san: string }
+  fall: { fen: string; san: string }
+  punish: { fen: string; san: string }
+  /** Cómo acaba lo de picar (su última jugada). */
+  last: { fen: string; san: string }
+  dodge: { fen: string; san: string }
+  /** El resto de jugadas de las dos ramas: tienen que ser sanas, sean de quien sean. */
+  rest: { fen: string; san: string }[]
+}
+
 /** Error del rival o del alumno: el motor tiene que estar de acuerdo en que lo es. */
 export interface GuideFault {
   where: string
@@ -264,7 +359,7 @@ export function arrowOk(fen: string, arrow: string): boolean {
  * Estructura, legalidad y coherencia de una guía. Devuelve los errores y lo que tiene que comprobar el motor
  * (jugadas del alumno por posición y errores del rival y del alumno).
  */
-export function checkGuide(g: Guide): { errors: string[]; moves: GuideMove[]; faults: GuideFault[] } {
+export function checkGuide(g: Guide): { errors: string[]; moves: GuideMove[]; faults: GuideFault[]; traps: TrapCheck[] } {
   const errors: string[] = []
   const moves = new Map<string, GuideMove>()
   const faults: GuideFault[] = []
@@ -408,7 +503,51 @@ export function checkGuide(g: Guide): { errors: string[]; moves: GuideMove[]; fa
     if (ats.at(-1) !== sans.length) errors.push(`${where}: la última parada tiene que ser el final (${sans.length})`)
     if (stops.get(sans.length)?.ask) errors.push(`${where}: no queda jugada que buscar`)
   }
-  return { errors, moves: [...moves.values(), ...asked], faults }
+  const traps: TrapCheck[] = []
+  const lists = { trampas: (g.traps ?? []).map((t) => t.id), 'nombres de trampa': (g.traps ?? []).map((t) => t.title) }
+  for (const [what, ids] of Object.entries(lists)) if (new Set(ids).size !== ids.length) errors.push(`${what}: hay repetidas`)
+  for (const t of g.traps ?? []) {
+    const where = `${g.id}/${trapKey(t)}`
+    const at = sansOf(t.after).length
+    /** Le toca a quien pone el cebo: tú o el rival. */
+    const setter = guideTurn(g.color, at) !== !!t.theirs
+    if (!setter) errors.push(`${where}: tras after no le toca a quien pone el cebo`)
+    if (at < 2 || !inOpening(g, trapSan(t))) errors.push(`${where}: el cebo no está dentro de la apertura`)
+    const walk = (san: string) => {
+      const seen: { fen: string; san: string }[] = []
+      const sans = replay(where, `${trapSan(t)} ${san}`, (i, fen, m) => {
+        seen.push({ fen, san: m.san })
+        // Hasta el cebo juegas lo que enseña la guía; en el cebo, otra cosa.
+        const known = guideTurn(g.color, i) ? moves.get(epd(fen)) : undefined
+        const taught = known && (known.san === m.san || known.also.includes(m.san))
+        if (i < at && known && !taught) errors.push(`${where}: ${m.san} no es lo que enseña ${known.where} (${known.san})`)
+        if (i === at && !t.theirs && taught) errors.push(`${where}: ${m.san} es lo que enseña ${known.where}: no es un cebo`)
+        if (i === at + 1 && t.theirs && san === t.fall && taught) errors.push(`${where}: ${m.san}, el error, lo enseña ${known.where}`)
+        if (i === at + 1 && t.theirs && san === t.dodge && known && !taught) errors.push(`${where}: la buena es ${known.san} (${known.where}), no ${m.san}`)
+      })
+      return sans && seen
+    }
+    const [fall, dodge] = [walk(t.fall), walk(t.dodge)]
+    if (!fall || !dodge) continue
+    const miss = t.miss ?? 0
+    if (miss % 2 || miss < 0 || (miss && t.theirs)) errors.push(`${where}: miss es el error, una jugada de quien pica, y solo va en las tuyas`)
+    if (fall.length < at + miss + 3 || guideTurn(g.color, fall.length - 1) === !!t.theirs) errors.push(`${where}: fall es el error y su castigo, y acaba en jugada de quien puso el cebo`)
+    if (dodge.length < at + 2 || !guideTurn(g.color, dodge.length - 1)) errors.push(`${where}: dodge empieza en quien no pica y acaba en jugada del alumno`)
+    if (prefix(t.fall, miss + 1) === prefix(t.dodge, miss + 1)) errors.push(`${where}: fall y dodge empiezan igual`)
+    if (t.arrow && !arrowOk(fenAfterSans(trapSan(t)), t.arrow)) errors.push(`${where}: la flecha ${t.arrow} no vale tras el cebo`)
+    if (t.theirs ? t.cost !== undefined || t.best !== undefined : t.cost === undefined || !t.best) errors.push(`${where}: cost y best van en las trampas tuyas, y solo en ellas`)
+    const start = { fen: fall[at].fen, san: t.best ?? '' }
+    if (t.best) {
+      const known = moves.get(epd(start.fen))
+      if (known && known.san !== t.best) errors.push(`${where}: best tiene que ser ${known.san}, lo que enseña ${known.where}`)
+      replay(where, `${t.after} ${t.best}`, () => {})
+    }
+    traps.push({
+      where, theirs: !!t.theirs, cost: t.cost, ...(t.best && { best: start }),
+      bait: fall[at], fall: fall[at + 1 + miss] ?? fall[at + 1], punish: fall[at + 2 + miss] ?? fall[at + 1], last: fall.at(-1)!, dodge: dodge[at + 1], rest: [...fall.slice(at + 2).filter((_, i) => i % 2 === 0), ...dodge.slice(at + 2)], // quien picó puede seguir fallando
+    })
+  }
+  return { errors, moves: [...moves.values(), ...asked], faults, traps }
 }
 
 /** Lo que puede perder una jugada del alumno sin avisar de su precio (centipeones; igual que las lecciones). */
@@ -445,6 +584,39 @@ export function assessGuideMove(
   for (const a of also) if (best - a.played > GUIDE_TOLERANCE && a.played < 200) errors.push(`also ${a.san} pierde ${best - a.played}`)
   if (m.punish && top[0] && top[0].uci !== m.uci && loss > 30 && !also.some((a) => a.played >= top[0].score - 30)) warnings.push(`${top[0].uci} (${top[0].score}) castiga más que ${m.san} (${played})`)
   return { errors, warnings }
+}
+
+/** Lo más que puede costar un cebo, y lo peor que puede quedarte si no pica (si ya ibas mal, no más de `TRAP_BEHIND`). */
+export const TRAP_MAX_COST = 150
+export const TRAP_FLOOR = -150
+export const TRAP_BEHIND = 110
+/** Lo mínimo que tiene que valer el castigo (en las del rival, al final de lo que se enseña), y lo mínimo que tiene que perder quien pica. */
+export const TRAP_WIN = 150
+export const TRAP_BITE = 100
+
+/**
+ * Qué dice el motor de una trampa. `best`: lo que vale la mejor jugada de una posición; `played`: lo que vale una jugada. Los dos,
+ * desde el lado de quien mueve.
+ */
+export function assessTrap(t: TrapCheck, best: (fen: string) => number, played: (fen: string, san: string) => number): string[] {
+  const errors: string[] = []
+  const loss = (m: { fen: string; san: string }) => Math.max(best(m.fen), played(m.fen, m.san)) - played(m.fen, m.san)
+  if (!t.theirs) {
+    const cost = loss(t.bait)
+    const left = played(t.bait.fen, t.bait.san)
+    if (Math.abs(cost - t.cost!) > 35) errors.push(`el cebo ${t.bait.san} cuesta ${cost}, no ${t.cost}`)
+    if (cost > TRAP_MAX_COST) errors.push(`el cebo ${t.bait.san} pierde ${cost}: demasiado (máximo ${TRAP_MAX_COST})`)
+    if (left < TRAP_FLOOR && cost > TRAP_BEHIND) errors.push(`si no pica te quedas en ${left}: demasiado para un cebo`)
+    if (loss(t.best!) > GUIDE_TOLERANCE) errors.push(`best ${t.best!.san} pierde ${loss(t.best!)}`)
+  }
+  if (loss(t.fall) < TRAP_BITE) errors.push(`${t.fall.san} no es picar: solo pierde ${loss(t.fall)}`)
+  const end = t.theirs ? t.last : t.punish
+  const win = played(end.fen, end.san)
+  if (win < TRAP_WIN) errors.push(`${end.san} no castiga: vale ${win}`)
+  // Tu respuesta es la de la guía, que ya pasó su revisión: aquí se mira a otra hondura y puede salir algo distinta.
+  if (loss(t.dodge) > GUIDE_TOLERANCE + (t.theirs ? 35 : 0)) errors.push(`${t.dodge.san} no es la buena para no picar: pierde ${loss(t.dodge)}`)
+  for (const m of t.rest) if (loss(m) > GUIDE_TOLERANCE && played(m.fen, m.san) < 300 && best(m.fen) > -500) errors.push(`${m.san} pierde ${loss(m)} (${m.fen})`)
+  return errors
 }
 
 /**

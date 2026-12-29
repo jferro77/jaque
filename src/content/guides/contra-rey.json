@@ -755,5 +755,21 @@
       ],
       "source": "https://explorer.lichess.ovh/masters/pgn/JyVycysL"
     }
+  ],
+  "traps": [
+    {
+      "id": "rey-paseo",
+      "title": "El rey sale de paseo",
+      "after": "e4 e5 f4 exf4 d4",
+      "bait": "d5",
+      "best": "Qh4+",
+      "cost": 15,
+      "text": "Invitas a cerrar el centro con {e5}. Justo entonces llega el jaque.",
+      "arrow": "d8h4",
+      "fall": "e5 Qh4+ Kd2 Nc6",
+      "win": "Su rey tapa a todas sus piezas y tú conservas el peón de {f4}.",
+      "dodge": "exd5 Qh4+ Kd2 Nf6",
+      "safe": "El jaque funciona igual: su rey se queda en medio y desarrollas deprisa."
+    }
   ]
 }

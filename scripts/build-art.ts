@@ -57,6 +57,7 @@ export const FLUENT: Record<string, string> = {
   robot: 'robot',
   dice: 'game-die',
   scales: 'balance-scale',
+  trap: 'mouse-trap',
 }
 
 /** Nombre en Jaque → icono de game-icons.net (silueta, se colorea con volumen). */

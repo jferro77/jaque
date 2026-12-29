@@ -1,6 +1,6 @@
 // Constructor de guías de apertura: se escribe una vez, en los dos idiomas, y salen src/content/guides/<id>.json y guides-en/<id>.json.
 // Plantilla: alapin.mjs. Los pasos y la lista de comprobación están en docs/plan-aperturas.md («Cómo se hace una guía»).
-import { writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 
 /** `abbr`: abreviaturas de posiciones ([letra, jugadas]) en orden de expansión: una puede apoyarse en las siguientes. */
 export function maker(abbr) {
@@ -14,7 +14,7 @@ export function maker(abbr) {
   }
   const X = (s) => abbr.reduce((a, [k, v]) => a.replace(new RegExp(`^${k}\\b`), v), s)
   const plies = (s) => X(s).split(' ').length
-  const [lines, notes, plans, avoid, games] = [[], {}, [], [], []]
+  const [lines, notes, plans, avoid, games, traps] = [[], {}, [], [], [], []]
   const api = {
     /** Nota de una posición. `x`: flecha («c4f7») o { arrow, cost }. */
     n(k, es, e, x = {}) {
@@ -52,11 +52,26 @@ export function maker(abbr) {
     J(id, source, san, white, black, place, year, result, lead, stops) {
       games.push({ id, white, black, place: T(...place), year, result, lead: T(...lead), san, stops: stops.map(([at, a, b, x = {}]) => ({ at, text: T(a, b), ...(typeof x === 'string' ? { arrow: x } : x) })), source })
     },
+    /**
+     * Trampa (docs/tandas/trampas.md). `t` = { after, bait, best, cost, text: [es, en], arrow, fall, win: [es, en], dodge, safe: [es, en] };
+     * con `theirs: true` el cebo es del rival y no lleva `best` ni `cost`.
+     */
+    trap(id, es, e, { after, text, win, safe, ...t }) {
+      traps.push({ id, title: T(es, e), ...t, after: X(after), text: T(...text), win: T(...win), safe: T(...safe) })
+    },
     save(head, groups) {
       const g = {
         ...head, start: X(head.start), ...(head.starts && { starts: head.starts.map(X) }), name: T(...head.name), lead: T(...head.lead), honest: T(...head.honest),
         groups: groups.map(([id, a, b]) => ({ id, name: T(a, b) })), lines, notes, plans, avoid, ...(games.length && { games }),
       }
+      // Las trampas que se escribieron aparte (scripts/guides/trampas.mjs) se conservan.
+      const file = (dir) => `src/content/${dir}/${g.id}.json`
+      const old = !traps.length && existsSync(file('guides')) ? (JSON.parse(readFileSync(file('guides'), 'utf8')).traps ?? []) : []
+      if (old.length) {
+        const dict = JSON.parse(readFileSync(file('guides-en'), 'utf8'))
+        for (const t of old) for (const s of [t.title, t.text, t.win, t.safe]) T(s, dict[s])
+      }
+      if (traps.length || old.length) g.traps = traps.length ? traps : old
       if (bad.length) throw new Error(bad.join('\n'))
       for (const [dir, data] of [['guides', g], ['guides-en', en]]) writeFileSync(`src/content/${dir}/${g.id}.json`, JSON.stringify(data, null, 2) + '\n')
       console.log(`${g.id}: ${lines.length} líneas (${[1, 2, 3].map((d) => lines.filter((l) => l.depth === d).length)}), ${lines.filter((l) => l.mistake).length} castigos, ${Object.keys(notes).length} notas`)

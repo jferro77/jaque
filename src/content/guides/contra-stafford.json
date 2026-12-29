@@ -535,5 +535,34 @@
       ],
       "source": "https://explorer.lichess.ovh/masters/pgn/uVaYl9aw"
     }
+  ],
+  "traps": [
+    {
+      "id": "cg4-e5",
+      "title": "El caballo que se queda solo",
+      "after": "e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6",
+      "bait": "e5",
+      "best": "d3",
+      "cost": 110,
+      "text": "Echas al caballo. Su salto preferido es a {g4}, para comer {e5}.",
+      "arrow": "d2d4",
+      "fall": "Ng4 d4",
+      "win": "Todo queda defendido y {h3} viene después: el ataque se acabó.",
+      "dodge": "Nd5 d4",
+      "safe": "Pagas parte de tu ventaja, pero sigues mejor y con un peón de más."
+    },
+    {
+      "id": "ag5-dama",
+      "title": "Clavar el caballo del Stafford",
+      "theirs": true,
+      "after": "e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 d3",
+      "bait": "Bc5",
+      "text": "Clavar el caballo con {Bg5} parece normal. Es la trampa más famosa del Stafford.",
+      "arrow": "c1g5",
+      "fall": "Bg5 Nxe4 Bxd8 Bxf2+ Ke2 Bg4#",
+      "win": "Entregan la dama y te dan mate.",
+      "dodge": "Be2 Ng4 Bxg4",
+      "safe": "Con {Be2} controlas {g4} y conservas el peón de más."
+    }
   ]
 }

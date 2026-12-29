@@ -159,5 +159,9 @@
   "Toma en {f4} y contesta a casi todo con {d5}.": "Take on {f4} and answer almost everything with {d5}.",
   "Quedas igual o un poco mejor sin aprenderte ataques: devuelves el peón y sacas las piezas antes.": "You are level or slightly better without memorising attacks: you give the pawn back and get your pieces out first.",
   "Saca el caballo: {Nf3}": "Develops with {Nf3}",
-  "Otras jugadas": "Other moves"
+  "Otras jugadas": "Other moves",
+  "El rey sale de paseo": "The king goes for a walk",
+  "Invitas a cerrar el centro con {e5}. Justo entonces llega el jaque.": "You invite them to close the centre with {e5}. That is when the check comes.",
+  "Su rey tapa a todas sus piezas y tú conservas el peón de {f4}.": "Their king blocks all their own pieces and you keep the {f4} pawn.",
+  "El jaque funciona igual: su rey se queda en medio y desarrollas deprisa.": "The check still works: their king is stuck in the middle and you develop fast."
 }

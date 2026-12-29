@@ -1,12 +1,13 @@
 import { liveQuery } from 'dexie'
 import { useEffect, useState } from 'react'
-import { GUIDE_REP } from '../../content/guideIndex'
+import { GUIDE_REP, TRAP_REP } from '../../content/guideIndex'
 import { sanLineToUci } from '../../lib/chess'
 import { Chess } from '../../lib/chessjs'
 import { db, getSetting, gradeCard, setSetting, type JaqueDB, type RepertoireLine } from '../../lib/db'
 import { GUIDE_KEY, guideTurn, NO_PROGRESS, reviveGuideProgress, sansOf, type Depth, type Guide, type GuideLine, type GuideProgress } from '../../lib/guide'
 import { lineId, openingCardId } from '../../lib/openings'
 import { Rating } from '../../lib/srs'
+import { t } from '../../i18n'
 
 const read = async (id: string, d: JaqueDB = db) => reviveGuideProgress(await getSetting<unknown>(GUIDE_KEY + id, null, d))
 
@@ -38,7 +39,7 @@ export const markGuidePart = (id: string, key: string, d: JaqueDB = db) => updat
 /** Línea del repertorio que sale de una línea de la guía. */
 export function repLine(g: Guide, l: GuideLine): Omit<RepertoireLine, 'addedAt'> {
   const uci = sanLineToUci(new Chess().fen(), sansOf(l.san))
-  return { id: lineId(g.color, uci), name: `${g.name} — ${l.name}`, eco: g.eco, color: g.color, uci, repId: g.repId ?? GUIDE_REP + g.id }
+  return { id: lineId(g.color, uci), name: `${g.name} — ${l.trap ? t('Trampa: {name}', { name: l.name }) : l.name}`, eco: g.eco, color: g.color, uci, repId: (g.repId ?? GUIDE_REP + g.id) + (l.trap ? TRAP_REP : '') }
 }
 
 /**

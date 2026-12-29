@@ -628,5 +628,33 @@
       ],
       "source": "https://explorer.lichess.ovh/masters/pgn/JPY9FFLR"
     }
+  ],
+  "traps": [
+    {
+      "id": "clavar-caballo",
+      "title": "¿Clavar el caballo?",
+      "theirs": true,
+      "after": "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nf6 Ng5 h6 Nxf7 Kxf7",
+      "bait": "Nf3",
+      "text": "Apetece clavar el caballo con {Bg4}. Es justo lo que esperan.",
+      "arrow": "c8g4",
+      "fall": "Bg4 Ne5+ Ke8 Nxg4",
+      "win": "El caballo salta con jaque y se come tu alfil.",
+      "dodge": "c5 Bc4+ e6",
+      "safe": "Rompes en el centro y sigues con una pieza de más."
+    },
+    {
+      "id": "peon-d4",
+      "title": "El peón de {d4} tiene truco",
+      "theirs": true,
+      "after": "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nf6 Ng5 h6 Nxf7 Kxf7",
+      "bait": "Bd3",
+      "text": "El peón de {d4} parece gratis. Mira qué hay detrás del alfil: su dama.",
+      "arrow": "d8d4",
+      "fall": "Qxd4 Bg6+ Kxg6 Qxd4",
+      "win": "Jaque con el alfil y pierdes la dama.",
+      "dodge": "c5 dxc5 Nc6",
+      "safe": "Atacas el centro en vez de comer: sigues con una pieza de más."
+    }
   ]
 }

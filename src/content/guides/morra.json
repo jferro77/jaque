@@ -2818,5 +2818,20 @@
       ],
       "source": "https://explorer.lichess.ovh/masters/pgn/1DHXOCxn"
     }
+  ],
+  "traps": [
+    {
+      "id": "siberiana",
+      "title": "La trampa siberiana",
+      "theirs": true,
+      "after": "e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 e6 Bc4 Qc7 O-O Nf6 Qe2",
+      "bait": "Ng4",
+      "text": "El caballo de {g4} parece pedir {h3}. Su dama mira a {h2}.",
+      "arrow": "c7h2",
+      "fall": "h3 Nd4",
+      "win": "Atacan tu dama y amenazan mate en {h2}: la pierdes.",
+      "dodge": "Rd1 Bc5 Nb5",
+      "safe": "La torre controla {d4} y el caballo ataca su dama."
+    }
   ]
 }

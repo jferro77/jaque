@@ -795,5 +795,13 @@
   "Alfil a {g7}": "Bishop to {g7}",
   "Caballo a {f6} sin {d5}": "Knight to {f6} without {d5}",
   "Otras primeras jugadas": "Other first moves",
-  "Te golpea enseguida: {e5} y {c5}": "Hits you at once: {e5} and {c5}"
+  "Te golpea enseguida: {e5} y {c5}": "Hits you at once: {e5} and {c5}",
+  "El peón de {b2} envenenado": "The poisoned {b2} pawn",
+  "Dejas {b2} sin defender. Tu caballo ya piensa en {b5} y {c7}.": "You leave {b2} undefended. Your knight is already thinking of {b5} and {c7}.",
+  "Amenazas {Nc7+} con tenedor, y su dama está lejos y en peligro.": "You threaten the {Nc7+} fork, and their queen is far away and in danger.",
+  "Tienes las piezas fuera y ninguna debilidad.": "Your pieces are out and you have no weaknesses.",
+  "El alfil que parece perdido": "The bishop that looks lost",
+  "Con {g5} creen que cazan tu alfil. Tu dama tiene la diagonal abierta.": "With {g5} they think they trap your bishop. Your queen has an open diagonal.",
+  "Jaque: su rey sale de casa y tu alfil salta a {e5}.": "Check: their king is dragged out and your bishop jumps to {e5}.",
+  "Nada ha cambiado: desarrollas y él ha debilitado su rey.": "Nothing has changed: you develop and they have weakened their king."
 }

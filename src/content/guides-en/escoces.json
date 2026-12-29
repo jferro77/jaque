@@ -365,5 +365,13 @@
   "Saca el caballo: {Nf6}": "Develops with {Nf6}",
   "Defiende con {Bc5}": "Defends with {Bc5}",
   "Otras jugadas": "Other moves",
-  "No toma en {d4}": "Does not take on {d4}"
+  "No toma en {d4}": "Does not take on {d4}",
+  "El alfil que vuelve a casa": "The bishop that goes home",
+  "Atacas al alfil. Lo prudente parece llevarlo a {e7}.": "You hit the bishop. Dropping it back to {e7} looks prudent.",
+  "Mate en {f7} a la vista: para evitarlo tienen que perder una pieza.": "Mate on {f7} is coming: to stop it they must lose a piece.",
+  "Tienes un peón menos y mucho desarrollo a cambio.": "You are a pawn down with lots of development in return.",
+  "Defender {f7} a la ligera": "A careless defence of {f7}",
+  "Dos piezas contra {f7}. Atacar tu alfil con {Ne5} parece resolverlo.": "Two pieces against {f7}. Hitting your bishop with {Ne5} seems to solve it.",
+  "Recuperas la pieza con jaque doble… y ganas el alfil de {c5}.": "You win the piece back with a check that also hits the {c5} bishop.",
+  "Defendido {f7}, enrocas y buscas el centro.": "With {f7} covered, castle and go for the centre."
 }

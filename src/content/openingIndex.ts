@@ -1,6 +1,6 @@
 import type { RepSlot } from '../lib/repertoire.ts'
 import { startsOf } from '../lib/guideProgress.ts'
-import { GUIDES } from './guideIndex.ts'
+import { guideOfRep, GUIDES } from './guideIndex.ts'
 
 /**
  * Las aperturas que se pueden aprender en Jaque, una vez cada una, para recomendarlas y buscarlas por lo que se quiere
@@ -63,7 +63,7 @@ export const startOfRep = (repId: string): string | undefined => startsOfRep(rep
 /** Lo mismo con todos los órdenes de jugadas que llevan a ella; vacío si no se sabe. */
 export function startsOfRep(repId: string): string[] {
   const o = OPENINGS.find((x) => x.reps?.includes(repId))
-  const g = GUIDES.find((x) => (o ? x.id === o.guide : `g:${x.id}` === repId))
+  const g = o ? GUIDES.find((x) => x.id === o.guide) : guideOfRep(repId)
   return o ? [o.start, ...(g?.starts ?? [])] : g ? startsOf(g) : []
 }
 

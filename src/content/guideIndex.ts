@@ -103,6 +103,9 @@ export const guidesMet = (color: GuideEntry['color'], lines: { san: string }[]):
 export const guidesAfter = (id: string): GuideEntry[] => GUIDES.find((g) => g.id === id)?.see?.flatMap((x) => GUIDES.find((g) => g.id === x) ?? []) ?? []
 
 export const GUIDE_REP = 'g:'
+/** Final del `repId` de una trampa: «g:alien/t». Es de la guía, pero no una de sus líneas: ahí no se juega lo mejor. */
+export const TRAP_REP = '/t'
+export const isTrapRep = (repId: string | undefined) => !!repId?.startsWith(GUIDE_REP) && repId.endsWith(TRAP_REP)
 /** Guía de la que viene una línea del repertorio, si viene de una (`repId`). */
 export const guideOfRep = (repId: string | undefined): GuideEntry | undefined =>
-  repId?.startsWith(GUIDE_REP) ? GUIDES.find((g) => g.id === repId.slice(GUIDE_REP.length)) : undefined
+  repId?.startsWith(GUIDE_REP) ? GUIDES.find((g) => g.id === (isTrapRep(repId) ? repId.slice(GUIDE_REP.length, -TRAP_REP.length) : repId.slice(GUIDE_REP.length))) : undefined

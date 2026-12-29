@@ -14,7 +14,7 @@
 //   --only filtra lecciones por prefijo y omite los repertorios; --level=N equivale a --only=NN.
 //   --no-engine omite Stockfish con las lecciones (solo estructura y reglas: segundos en vez de minutos).
 //   --guides valida solo las guías de apertura (src/content/guides/), con --guide-depth=16; --no-guides las omite.
-//   --guide=evans,viena (con --guides) mira solo esas: para ir rápido mientras se escriben.
+//   --guide=evans,viena (con --guides) mira solo esas: para ir rápido mientras se escriben. --procs=3: motores a la vez (8 si no se dice).
 //   --repertoires valida solo los repertorios; --fast no usa el motor con los repertorios.
 
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
@@ -32,7 +32,7 @@ import { parseInfo } from '../src/lib/uci.ts'
 import { practiceWarnings, quizLengthStats, quizLengthWarnings } from '../src/lib/lessonRules.ts'
 import { badMoveMarks, translationErrors } from '../src/lib/lessonI18n.ts'
 import type { Lesson } from '../src/content/schema.ts'
-import { assessGuideMove, checkGuide, guideTexts, uncovered, type Guide, type GuideStats } from '../src/lib/guide.ts'
+import { assessGuideMove, assessTrap, checkGuide, guideTexts, trapBite, uncovered, type Guide, type GuideStats } from '../src/lib/guide.ts'
 import { GUIDES } from '../src/content/guideIndex.ts'
 import type { GuideFacts } from '../src/lib/guideFacts.ts'
 import { guideFacts, guidePositions } from '../src/lib/guideFactsBuild.ts'
@@ -360,7 +360,7 @@ async function validateGuides() {
   /** Evalúa lo que falte repartiéndolo en varios procesos (cada uno con su motor). */
   const fill = async (wanted: [string, string | null][]) => {
     const todo = [...new Map(wanted.map((w) => [w[1] ? playKey(w[0], w[1]) : bestKey(w[0]), w])).entries()].filter(([k]) => !(k in cache)).map(([, w]) => w)
-    const n = Math.min(8, Math.max(1, availableParallelism() >> 1), todo.length)
+    const n = Math.min(Number(opt('procs') ?? 8), Math.max(1, availableParallelism() >> 1), todo.length)
     const tmp = mkdtempSync(join(tmpdir(), 'jaque-guias-'))
     await Promise.all(
       Array.from({ length: n }, async (_, i) => {
@@ -384,7 +384,7 @@ async function validateGuides() {
   for (const id of ids) {
     if (some && !some.includes(id)) continue
     const g = read('guides', `${id}.json`) as Guide
-    const { errors, moves, faults } = checkGuide(g)
+    const { errors, moves, faults, traps } = checkGuide(g)
     const warnings: string[] = []
     const entry = GUIDES.find((x) => x.id === id)
     if (g.id !== id) errors.push(`el fichero debe llamarse ${g.id}.json`)
@@ -396,6 +396,7 @@ async function validateGuides() {
       for (const l of g.lines)
         if (l.from && !stats.pos[l.san.split(' ').slice(0, l.from).join(' ')]) errors.push(`${l.id}: sin frecuencias (node scripts/guide-stats.ts write ${id})`)
       if (JSON.stringify(guideFacts(g, stats, facts[id]?.worst)) !== JSON.stringify(facts[id])) warnings.push('la ficha sincera está anticuada: node scripts/guide-facts.ts')
+      for (const t of g.traps ?? []) if (!stats.pos[trapBite(t).san]) errors.push(`${t.id}: sin frecuencias (node scripts/guide-stats.ts traps ${id})`)
       for (const u of uncovered(g, stats)) errors.push(`respuesta frecuente sin contestar: ${u}`)
     } else errors.push(`faltan las frecuencias: node scripts/guide-stats.ts write ${id}`)
     const dict: Record<string, string> = existsSync(join(ROOT, 'src', 'content', 'guides-en', `${id}.json`)) ? read('guides-en', `${id}.json`) : {}
@@ -410,6 +411,7 @@ async function validateGuides() {
     if (!errors.length && !flag('fast') && ENGINE) {
       await fill([
         ...moves.flatMap((m): [string, string | null][] => [[m.fen, null], ...[m.san, ...m.also].map((s): [string, string] => [m.fen, s])]),
+        ...traps.flatMap((t): [string, string | null][] => [t.bait, t.fall, t.punish, t.last, t.dodge, ...(t.best ? [t.best] : []), ...t.rest].flatMap((m): [string, string | null][] => [[m.fen, null], [m.fen, m.san]])),
         ...faults.flatMap((f): [string, string | null][] => [[f.fen, f.good ?? null], [f.fen, f.san]]),
       ])
       for (const m of moves) {
@@ -421,6 +423,7 @@ async function validateGuides() {
         const loss = (f.good ? play(f.fen, f.good) : (best(f.fen)[0]?.score ?? 0)) - play(f.fen, f.san)
         if (loss < 50) errors.push(`${f.where}: ${f.san} no es un error (solo pierde ${loss}) (${f.fen})`)
       }
+      for (const t of traps) errors.push(...assessTrap(t, (fen) => best(fen)[0]?.score ?? 0, play).map((e) => `${t.where}: ${e}`))
       // La ficha sincera se miró más a fondo, pero tiene que decir más o menos lo mismo que aquí.
       const low = Math.min(...guidePositions(g).map((p) => play(p.fen, p.san)))
       const said = facts[id]?.worst
@@ -431,7 +434,7 @@ async function validateGuides() {
     if (errors.length) {
       bad++
       console.error(`✗ guía ${id}\n  ${errors.join('\n  ')}`)
-    } else console.log(`✓ guía ${id}: ${g.lines.length} líneas, ${moves.length} jugadas del alumno, ${faults.length} errores comprobados`)
+    } else console.log(`✓ guía ${id}: ${g.lines.length} líneas, ${moves.length} jugadas del alumno, ${faults.length} errores comprobados${traps.length ? `, ${traps.length} trampas` : ''}`)
   }
   if (flag('strict') && warned) bad++
   return bad

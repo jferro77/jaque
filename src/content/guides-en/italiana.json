@@ -513,5 +513,17 @@
   "Defiende con {d6}": "Defends with {d6}",
   "La trampa {Nd4}": "The {Nd4} trap",
   "Otras respuestas": "Other replies",
-  "No llega a la Italiana": "Never reaches the Italian"
+  "No llega a la Italiana": "Never reaches the Italian",
+  "Cambios que cuestan un peón": "Trades that cost a pawn",
+  "Invitas a cambiar caballos en {e5}. Parece que todo se simplifica.": "You invite them to trade knights on {e5}. It looks like everything simplifies.",
+  "Tu dama ataca {f7} y {e5} a la vez: te llevas un peón y su rey queda flojo.": "Your queen hits {f7} and {e5} at once: you win a pawn and their king is weak.",
+  "Sin damas y con tus piezas mejor puestas.": "Queens are off and your pieces are better placed.",
+  "Otra vez {f7}": "{f7} again",
+  "Juegas tranquilo y esperas a que saquen el alfil a {c5}.": "You play quietly and wait for their bishop to come to {c5}.",
+  "Jaque, jaque y recuperas el alfil: un peón más y su rey en medio.": "Check, check and you win the bishop back: a pawn up, with their king in the middle.",
+  "No has perdido nada: enrocas y sigues mejor.": "You have lost nothing: castle and stay better.",
+  "El peón de {e5} sin defensa": "The undefended {e5} pawn",
+  "Dejan {e5} suelto. Esta trampa caza a miles de personas cada día.": "They leave {e5} hanging. This trap catches people every single day.",
+  "La dama entra por {g2} y te dan mate con el caballo.": "The queen breaks in on {g2} and the knight gives mate.",
+  "Cambias el caballo, enrocas y tienes ventaja.": "Trade the knight, castle and you are better."
 }

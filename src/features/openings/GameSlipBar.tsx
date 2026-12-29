@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { ImportedGame } from '../../lib/db'
+import { trapKey } from '../../lib/guide'
 import { localSan } from '../../lib/openings'
 import { t } from '../../i18n'
 import Icon from '../../ui/Icon'
@@ -18,7 +19,22 @@ export default function GameSlipBar({ game, onSee, onPractice }: { game: Importe
     }
   }, [game])
   if (!found) return null
-  const { slip, repId, name } = found
+  const { slip, trap, repId, name } = found
+  if (trap)
+    return (
+      <div className="flex items-center gap-2 rounded-[14px] bg-gray-800 px-3 py-1 md:w-fit" data-testid="game-trap">
+        <button className="flex min-h-11 min-w-0 flex-1 items-center gap-2.5 text-left" onClick={() => onSee(trap.ply)}>
+          <RichIcon name="target" color="var(--color-ok)" size={24} />
+          <span className="min-w-0 text-sm leading-tight">
+            <span className="block font-bold">{t('Trampa con {move}', { move: plyLabel(trap.ply, trap.trap.bait) })}</span>
+            <span className="block text-gray-400">{trap.fell ? t('¡El rival picó!') : t('Esta vez no picó')}</span>
+          </span>
+        </button>
+        <button className="inline-flex min-h-11 shrink-0 items-center gap-1 text-sm font-bold text-brand" onClick={() => onPractice(repId, trapKey(trap.trap))}>
+          {t('Verla')} <Icon name="arrow" size={16} />
+        </button>
+      </div>
+    )
   return (
     <div className="flex items-center gap-2 rounded-[14px] bg-gray-800 px-3 py-1 md:w-fit" data-testid="game-slip">
       <button className="flex min-h-11 min-w-0 flex-1 items-center gap-2.5 text-left" onClick={() => onSee(slip.ply)}>

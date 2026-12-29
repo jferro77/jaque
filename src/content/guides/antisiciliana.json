@@ -2970,5 +2970,35 @@
       ],
       "source": "https://explorer.lichess.ovh/masters/pgn/CXekI4rp"
     }
+  ],
+  "traps": [
+    {
+      "id": "clavar-dama",
+      "title": "La dama clavada",
+      "after": "e4 c5 d4 cxd4 Qxd4 Nc6 Qc3",
+      "bait": "e5",
+      "best": "Nf6",
+      "cost": 35,
+      "text": "Parece que solo ocupas el centro. En realidad abres la diagonal del alfil hacia su dama.",
+      "arrow": "f8b4",
+      "fall": "Nf3 Bb4",
+      "win": "La dama está clavada delante del rey: cae por un alfil.",
+      "dodge": "Qg3 Nf6",
+      "safe": "Si aparta la dama, desarrollas con más centro."
+    },
+    {
+      "id": "f4-e5",
+      "title": "El peón que abre {h4}",
+      "after": "e4 c5 f4",
+      "bait": "e5",
+      "best": "d5",
+      "cost": 35,
+      "text": "Ofreces un peón. Con {f4} jugado, a su rey le falta la puerta.",
+      "arrow": "d8h4",
+      "fall": "fxe5 Qh4+ Ke2 Qxe4+",
+      "win": "Jaque, el rey sale a pasear y tú recuperas el peón con otro jaque.",
+      "dodge": "Nf3 exf4",
+      "safe": "Te quedas con el peón de {f4} y la partida sigue igualada."
+    }
   ]
 }

@@ -303,6 +303,10 @@ for (const [id, mv, es, en, tes, ten, ar, m, w1, w2, a2] of [
   ['kq-ne4', 'Ne4', 'La cerrada: {Nbd7} y {Ne4}', 'The Closed: {Nbd7} and {Ne4}', 'Planta un caballo en el centro.', 'They plant a knight in the centre.', 'e4c3', 'Nc3', 'Lo desafías.', 'You challenge it.', 'c3e4'],
 ])
   S(id, 2, 'cerrada', es, en, 'KQ', [ar ? [mv, tes, ten, ar] : [mv, tes, ten], [m, w1, w2, a2]])
+S('kb-dxc4', 1, 'cerrada', 'Enroca y toma en {c4}', 'Castles and takes on {c4}', 'KB', [
+  ['dxc4', 'Es la abierta por otro camino.', 'It is the Open by another road.', 'c4b3'],
+  ['Qc2', 'Ahora sí: a por {c4}.', 'Now you go for {c4}.', 'c2c4'],
+])
 S('kb-c6', 1, 'cerrada', 'La cerrada: {c6} antes de {Nbd7}', 'The Closed: {c6} before {Nbd7}', 'KB', [
   ['c6', 'Un muro contra tu alfil.', 'A wall against your bishop.', 'c6d5'],
   ['Qc2', 'Defiendes {c4} y preparas {e4}.', 'You defend {c4} and prepare {e4}.', 'c2c4'],

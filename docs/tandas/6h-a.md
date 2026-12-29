@@ -1,28 +1,43 @@
-# Tanda 6h-a: Eslava, Cambio y Catalana (EN PAUSA, a medias)
+# Tanda 6h-a: Eslava, Cambio y Catalana (TERMINADA)
 
-## Hecho
-- `scripts/guides/sin-c4.mjs`: lo que se juega tras 1.d4 d5 sin c4 (Londres, 2.Cc3, 2.e4, 2.Ag5), sacado de `qgd.mjs`. La guía `qgd` sale idéntica. Es el único código común tocado.
-- Borrador de la Eslava, repasado una vez con partidas y motor. Todo en `docs/tandas/6h-a-borrador/` (**borrar esa carpeta al terminar**):
-  `slav.d` (líneas con abreviaturas), `x.mjs` (las expande), `slav.out` (lo que falla), y `slav.txt`, `qge6.txt` y `cat.txt` (qué responde la gente en las tres).
+Rama `claude/aperturas-6h-a-f550ff`. Tres guías nuevas, en español e inglés, con frecuencias, planes, «lo que no debes hacer» y tres partidas comentadas cada una (en la Eslava, las suyas):
 
-## Falta
-- Las tres guías enteras: textos en los dos idiomas, partidas comentadas, frecuencias, validador, índices, repertorios y comprobaciones. No hay ninguna guía escrita.
+| Guía | Color | Líneas | Repertorio que comprueba |
+|---|---|---|---|
+| `eslava` | negras | 186 | `n3-d4-eslava` (dos líneas cambiadas, con `was`) |
+| `cambio` | blancas | 283 | `n3-w-qgd-cambio` (sin cambios) |
+| `catalana` | blancas | 316 | `n5-w-catalana` (la «Cerrada» acaba en 11.e5 y no en 11.b3, con `was`) |
 
-## Decisiones tomadas
-- Ids: `eslava`, `cambio`, `catalana`. En `OPENINGS` se añade `guide` y se conservan los `reps`.
-- **Eslava**: `start` `d4 d5 c4 c6`, `starts` `d4 d5 Nf3 Nf6 c4 c6`. Sin c4: contra el Londres, lo mismo que `qgd` (`sin-c4.mjs`); contra lo demás, …Af5 y …e6.
-  El repertorio juega …c5 antes que …e6 contra el Londres: cambiar esas dos líneas con `was` (y la nota `d4 d5 Bf4 Nf6 e3 c5`).
-- **Eslava, lo que cambia el borrador** (según el motor, prof. 14): 3.Af4 dxc4; 3.Cc3 Cf6 y 4.Ag5, 4.Af4, 4.a3 o 4.f3, dxc4; 4.c5 e5; 4.Cf3 y 4.a3 dxc4; con 4.e3 Af5 5.Ch4 Ae6; 4.e3 Af5 5.cxd5 cxd5 6.Cc3 e6 7.Db3 Dc7;
-  4.Cc3 dxc4 5.e3 b5 6.Ae2 Ab7; 5.e4 b5 6.Ag5 h6; 5.a4 Af5 6.Ag5 Ce4 y 6.g3 Ca6; 3.e3 Cf6 4.Ad3 e5; 3.cxd5 cxd5 4.Cc3 Cf6 5.f3 Cc6. Falta contestar 4.e3 Af5 5.Cc3 e6 6.c5, y elegir donde salen «DOS JUGADAS».
-- **Cambio**: `start` `d4 d5 c4`, porque el alumno necesita respuesta a todo lo que venga tras 2.c4. Muestra: todo 1.d4.
-- **Catalana**: `start` `d4 Nf6 c4 e6 g3`, `starts` `d4 d5 c4 e6 Nf3 Nf6 g3`. Hay pocas partidas (unas 900 en la muestra): decirlo en la ficha.
-- Cambio y Catalana comparten las respuestas que no son su tema (Aceptado, 2…Cf6, Albin, Chigorin, 2…Af5, 1…e6, 1…e5, 1…g6, indias, Holandesa): un fichero común, completo en el Cambio y corto en la Catalana, enlazadas con `see`.
+## Decisiones
+- **Eslava**: contra el Londres y lo que se juega sin c4, lo mismo que `qgd`; por eso su repertorio juega …e6 antes que …c5.
+- **Cambio**: cubre todo lo que puede venir tras 1.d4 y 2.c4, también la Eslava, las indias y la Holandesa. Su `start` es `d4 d5 c4 e6 Nc3` (y `starts` `d4 d5 c4 c6 cxd5`), **no** `d4 d5 c4`: con ese comienzo tan amplio salía dentro del repertorio de la Catalana, que juega 3.Cf3.
+- **Cambio y `n4-w-nimzo`** (que ahora no se ofrece): juegan lo mismo, incluidos el 5.a3 de la Nimzoindia y el enroque a mano del Benko.
+- **Catalana**: solo sale contra …e6. Contra la Eslava juega 3.Cf3 y 4.Cc3; contra …g6, también g3. En 11.b3 el motor perdía 71 frente a 11.e5, que es lo que jugó Howell.
+- Cambio y Catalana difieren a propósito en 3.Cc3/3.Cf3, en la Eslava, en …g6, en la Benoni y en la Holandesa (cada una sigue a su repertorio).
+- Las guías `qgd`, `eslava`, `cambio` y `catalana` se han mirado desde los dos lados: ninguna enseña lo que otra llama error, y las blancas contestan todo lo que enseñan las negras.
 
-## Cómo seguir
-1. `.cache/` se conserva: `d4.txt` y `qgd.txt` son **el mismo fichero**, todo 1.d4 (441.710 partidas), no solo 1.d4 d5. Muestras por rama: `slavall`, `qge6`, `qga`, `qgnf6`, `qgotras`, `ind`, `e6`, `cat`.
-2. Corregir `slav.d`, `node x.mjs slav.d > slav.lines` y `node scripts/guides/draft.ts slavall black slav.lines --min=25 --pct=4 --err=12 --procs=3` (unos 3 min).
-3. Escribir `scripts/guides/eslava.mjs` y seguir los pasos 5–9 de «Cómo se hace una guía (6h en adelante)». Después, Cambio y Catalana.
+## Código común
+- `scripts/guides/sin-c4.mjs` (commit aparte): lo que se juega con negras contra 1.d4 d5 **sin c4**. Sirve para 6h-B y 6h-C si sus guías contestan …d5.
+  - Uso: `import { london, londonRare, knightC3, early } from './sin-c4.mjs'` y, después de `const k = maker([...])`, llamar `london(k)`, `londonRare(k)`, `knightC3(k)` y `early(k)`.
+  - La guía debe definir estas abreviaturas: `L` = `d4 d5 Bf4 Nf6`, `LC` = `L e3 e6 Nf3 c5`, `LD` = `LC c3 Nc6 Nbd2 Bd6`, `NC` = `d4 d5 Nc3 Nf6`. Y en `save`, los grupos `londres` y `sinc4`.
+  - Las líneas llevan sus ids y nombres: no repetirlos en la guía. El mismo texto en español debe llevar siempre el mismo inglés.
+- `scripts/guides/d4-blancas.mjs`: lo que comparten las guías de 1.d4 y 2.c4 con blancas (`aceptado`, `contragolpes`, `indias`, `primeras`). Con `(k, true)` salen todas las líneas; con `(k, false)`, las que de verdad se ven. Las abreviaturas que pide están en su cabecera.
 
-## Pruebas que habrá que tocar (quien junta)
-- `guide.test.ts`: «gambito» y «gambito de dama» darán también `cambio`; «catalana», también `catalana`.
-- `repertoires.test.ts`: ampliar «vista desde los dos lados» a `cambio` y `catalana` contra `qgd` y `eslava`.
+## Para quien junta
+1. Regenerar `guideFacts.json` (`node scripts/guide-facts.ts`) y `openingFacts.json` (`node scripts/opening-facts.ts`). No van en los commits. Hasta entonces fallan, y es normal, las fichas y el índice en `guide.test.ts`; con las fichas nuevas, fallan las cifras de `eslava`, `cambio` y `catalana` en `openingPick.test.ts` hasta regenerar las segundas.
+2. `src/lib/guide.test.ts`, buscador (probado así, pasa entero):
+   - «gambito»: `['qgd', 'cambio'].includes(g.id)` en vez de `g.id === 'qgd'`.
+   - «londres» y «london»: `['londres', 'qgd', 'eslava']`.
+   - «rehusado», «qgd» y «d37»: `['qgd']`. «gambito de dama» y «queens gambit»: `['qgd', 'cambio']`. «catalana» y «catalan»: `['catalana', 'qgd']`.
+   - Añadir «cambio» y «carlsbad»: `['cambio']`; «eslava»: `['eslava']`.
+3. `src/content/repertoires.test.ts`: conviene repetir la prueba «vista desde los dos lados» con `cambio` y `catalana` contra `qgd` y `eslava` (hecho a mano: pasa; comparten entre 8 y 10 respuestas).
+4. El build, Playwright y mirar las guías en pantalla no se han hecho en esta tanda.
+5. El validador y `opening-facts.ts` lanzan un motor por cada dos núcleos. Para usar solo 3: un fichero con `import os from 'node:os'; import { syncBuiltinESMExports } from 'node:module'; os.availableParallelism = () => 6; syncBuiltinESMExports()` y `node --import=./ese-fichero.mjs …`.
+
+## Tutorial (frase propuesta)
+«Nuevas guías del Gambito de Dama: la Eslava con negras, y el Cambio y la Catalana con blancas.»
+
+## Límites
+- Catalana: solo unas 1.000 partidas de aficionados en la muestra. Las frecuencias de sus líneas profundas dicen poco, y la ficha lo avisa.
+- 1.d4 Cc6 2.Cf3 e5: se enseña 3.dxe5 (igual que en el Englund), aunque el motor prefiere 3.d5. El validador lo avisa, no es un error.
+- Contra la Nimzoindia, la India de Rey y la Grünfeld, el Cambio enseña lo básico: no son guías a fondo de esas defensas.

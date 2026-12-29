@@ -47,7 +47,7 @@ export const GUIDES: GuideEntry[] = [
   },
   {
     id: 'cambio', see: ['londres', 'catalana'], name: 'Gambito de Dama: Cambio', nameEn: 'Queen’s Gambit: Exchange', eco: 'D35', color: 'white', start: 'd4 d5 c4 e6 Nc3', starts: ['d4 d5 c4 c6 cxd5'],
-    alias: ['variante del cambio', 'exchange variation', 'carlsbad', 'ataque de minorias', 'minority attack', 'd4 c4', 'con d4', 'd31', 'd36'],
+    alias: ['variante del cambio', 'queens gambit', 'exchange variation', 'carlsbad', 'ataque de minorias', 'minority attack', 'd4 c4', 'con d4', 'd31', 'd36'],
   },
   {
     id: 'catalana', see: ['cambio', 'londres'], name: 'Catalana', nameEn: 'Catalan', eco: 'E01', color: 'white', start: 'd4 Nf6 c4 e6 g3', starts: ['d4 d5 c4 e6 Nf3 Nf6 g3'],

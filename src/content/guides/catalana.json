@@ -460,6 +460,14 @@
       "from": 13
     },
     {
+      "id": "kb-dxc4",
+      "depth": 1,
+      "group": "cerrada",
+      "name": "Enroca y toma en {c4}",
+      "san": "d4 d5 c4 e6 Nf3 Nf6 g3 Be7 Bg2 O-O O-O dxc4 Qc2",
+      "from": 11
+    },
+    {
       "id": "kb-c6",
       "depth": 1,
       "group": "cerrada",
@@ -3156,6 +3164,14 @@
     "d4 d5 c4 e6 Nf3 Nf6 g3 Be7 Bg2 O-O O-O Nbd7 Qc2 Ne4 Nc3": {
       "text": "Lo desafías.",
       "arrow": "c3e4"
+    },
+    "d4 d5 c4 e6 Nf3 Nf6 g3 Be7 Bg2 O-O O-O dxc4": {
+      "text": "Es la abierta por otro camino.",
+      "arrow": "c4b3"
+    },
+    "d4 d5 c4 e6 Nf3 Nf6 g3 Be7 Bg2 O-O O-O dxc4 Qc2": {
+      "text": "Ahora sí: a por {c4}.",
+      "arrow": "c2c4"
     },
     "d4 d5 c4 e6 Nf3 Nf6 g3 Be7 Bg2 O-O O-O c6": {
       "text": "Un muro contra tu alfil.",

@@ -9,6 +9,7 @@
   "viena": {"results":[1887,100,1258],"band":[1000,1900],"reach":28,"gives":"p","worst":-22,"traps":36,"parts":[16,41,58]},
   "alapin": {"results":[4838,399,4685],"band":[1000,1900],"reach":100,"gives":"","worst":1,"traps":11,"parts":[20,81,140]},
   "italiana": {"results":[44890,3392,40493],"band":[1000,1900],"reach":65,"gives":"","worst":13,"traps":25,"parts":[36,83,113]},
+  "escocesa": {"results":[22896,1649,18246],"band":[1000,1900],"reach":65,"gives":"","worst":-3,"traps":34,"parts":[48,99,123]},
   "doscaballos": {"results":[15522,1255,17739],"band":[1000,1900],"reach":26,"gives":"","worst":-26,"traps":10,"parts":[31,68,92]},
   "piano": {"results":[13912,1153,14745],"band":[1000,1900],"reach":26,"gives":"","worst":-26,"traps":7,"parts":[38,73,104]},
   "caro": {"results":[44882,3740,44360],"band":[1000,1900],"reach":100,"gives":"","worst":-57,"traps":3,"parts":[63,135,189]},

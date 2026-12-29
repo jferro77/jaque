@@ -45,6 +45,18 @@ export const GUIDES: GuideEntry[] = [
     id: 'qgd', name: 'Gambito de Dama Rehusado', nameEn: 'Queen’s Gambit Declined', eco: 'D30', color: 'black', start: 'd4 d5 c4 e6', starts: ['d4 d5 Nf3 Nf6 c4 e6'],
     alias: ['gambito de dama', 'queens gambit', 'queen\'s gambit', 'qgd', 'contra d4', 'against d4', 'catalana', 'catalan', 'contra el londres', 'against the london', 'colle', 'd06', 'd31', 'd35', 'd37', 'd53', 'd55', 'e01'],
   },
+  {
+    id: 'cambio', see: ['londres', 'catalana'], name: 'Gambito de Dama: Cambio', nameEn: 'Queen’s Gambit: Exchange', eco: 'D35', color: 'white', start: 'd4 d5 c4 e6 Nc3', starts: ['d4 d5 c4 c6 cxd5'],
+    alias: ['variante del cambio', 'queens gambit', 'exchange variation', 'carlsbad', 'ataque de minorias', 'minority attack', 'd4 c4', 'con d4', 'd31', 'd36'],
+  },
+  {
+    id: 'catalana', see: ['cambio', 'londres'], name: 'Catalana', nameEn: 'Catalan', eco: 'E01', color: 'white', start: 'd4 Nf6 c4 e6 g3', starts: ['d4 d5 c4 e6 Nf3 Nf6 g3'],
+    alias: ['apertura catalana', 'catalan opening', 'con d4', 'd4 c4 g3', 'e00', 'e02', 'e03', 'e04', 'e05', 'e06', 'e07', 'e08', 'e09'],
+  },
+  {
+    id: 'eslava', see: ['qgd'], name: 'Eslava', nameEn: 'Slav Defense', eco: 'D10', color: 'black', start: 'd4 d5 c4 c6', starts: ['d4 d5 Nf3 Nf6 c4 c6'],
+    alias: ['slav', 'contra d4', 'against d4', 'contra el londres', 'against the london', 'colle', 'd11', 'd12', 'd13', 'd14', 'd15', 'd16', 'd17', 'd18', 'd19'],
+  },
   // No se eligen: te las juegan cuando contestas 1.e4 con 1…e5.
   { id: 'contra-alfil', met: true, see: ['contra-vienesa', 'doscaballos'], name: 'Contra la apertura del Alfil', nameEn: 'Against the Bishop’s Opening', eco: 'C24', color: 'black', start: 'e4 e5 Bc4', alias: ['ac4', 'bc4', 'bishops opening', 'bishop\'s opening', 'c23'] },
   { id: 'contra-vienesa', met: true, see: ['contra-viena', 'contra-alfil', 'doscaballos'], name: 'Contra la Vienesa', nameEn: 'Against the Vienna Game', eco: 'C26', color: 'black', start: 'e4 e5 Nc3', alias: ['cc3', 'nc3', 'apertura viena', 'cuatro caballos', 'four knights', 'c25', 'c27', 'c47', 'c48', 'c49'] },

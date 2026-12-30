@@ -1815,7 +1815,7 @@
       "depth": 3,
       "group": "indias",
       "name": "{e6} y {Nc6}",
-      "san": "d4 Nf6 c4 e6 Nc3 Nc6 Nf3",
+      "san": "d4 Nf6 c4 e6 Nc3 Nc6 e4",
       "from": 5
     },
     {
@@ -4744,9 +4744,9 @@
       "text": "Mira a {d4}.",
       "arrow": "c6d4"
     },
-    "d4 Nf6 c4 e6 Nc3 Nc6 Nf3": {
-      "text": "Lo defiendes.",
-      "arrow": "f3d4"
+    "d4 Nf6 c4 e6 Nc3 Nc6 e4": {
+      "text": "El centro entero.",
+      "arrow": "e4e5"
     },
     "d4 Nf6 c4 e6 Nc3 c5": {
       "text": "Golpea {d4} a destiempo.",

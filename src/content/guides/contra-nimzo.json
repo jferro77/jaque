@@ -621,7 +621,7 @@
       "depth": 2,
       "group": "noclava",
       "name": "No clava: …{b6} y clava tarde",
-      "san": "d4 Nf6 c4 e6 Nc3 b6 e4 Bb4 e5",
+      "san": "d4 Nf6 c4 e6 Nc3 b6 e4 Bb4 Bd3",
       "from": 7
     },
     {
@@ -1451,9 +1451,9 @@
       "text": "Clava tarde: ya has jugado {e4}.",
       "arrow": "b4c3"
     },
-    "d4 Nf6 c4 e6 Nc3 b6 e4 Bb4 e5": {
-      "text": "Avanzas y echas a su caballo.",
-      "arrow": "e5f6"
+    "d4 Nf6 c4 e6 Nc3 b6 e4 Bb4 Bd3": {
+      "text": "Otro defensor.",
+      "arrow": "d3e4"
     },
     "d4 Nf6 c4 e6 Nc3 c5": {
       "text": "Golpea {d4}.",

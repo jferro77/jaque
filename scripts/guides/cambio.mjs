@@ -732,7 +732,7 @@ S('i-e6-d6', 2, 'indias', '{Nf6}, {e6} y {d6}', '{Nf6}, {e6} and {d6}', 'I e6 Nc
 ])
 S('i-e6-nc6', 3, 'indias', '{e6} y {Nc6}', '{e6} and {Nc6}', 'I e6 Nc3', [
   ['Nc6', 'Mira a {d4}.', 'It eyes {d4}.', 'c6d4'],
-  ['Nf3', 'Lo defiendes.', 'You defend it.', 'f3d4'],
+  ['e4', 'El centro entero.', 'The whole centre.', 'e4e5'],
 ])
 S('i-e6-c5', 2, 'indias', '{e6} y {c5}: error', '{e6} and {c5}: a mistake', 'I e6 Nc3', [
   ['c5', 'Golpea {d4} a destiempo.', 'They hit {d4} at the wrong moment.', 'c5d4'],

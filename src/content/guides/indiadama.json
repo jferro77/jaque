@@ -1228,7 +1228,12 @@
       "group": "sinc4",
       "name": "Caballo a {c3}, clava y {Nf3}",
       "san": "d4 Nf6 Nc3 d5 Bg5 e6 Nf3 Be7 e3 h6 Bh4 O-O",
-      "from": 6
+      "from": 6,
+      "also": {
+        "d4 Nf6 Nc3 d5 Bg5 e6 Nf3 Be7 e3": [
+          "O-O"
+        ]
+      }
     },
     {
       "id": "k-bg5-e3",

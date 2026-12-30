@@ -412,7 +412,7 @@ S('f-b6', 1, 'noclava', 'No clava: …{b6}', 'No pin: …{b6}', 'F', [
 ])
 S('f-b6-bb4', 2, 'noclava', 'No clava: …{b6} y clava tarde', 'No pin: …{b6} and a late pin', 'F b6 e4', [
   ['Bb4', 'Clava tarde: ya has jugado {e4}.', 'Too late a pin: {e4} is already on the board.', 'b4c3'],
-  ['e5', 'Avanzas y echas a su caballo.', 'You push and kick the knight.', 'e5f6'],
+  ['Bd3', 'Otro defensor.', 'One more defender.', 'd3e4'],
 ])
 S('f-c5', 1, 'noclava', 'No clava: …{c5}', 'No pin: …{c5}', 'F', [
   ['c5', 'Golpea {d4}.', 'They hit {d4}.', 'c5d4'],

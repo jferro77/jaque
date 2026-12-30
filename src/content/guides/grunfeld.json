@@ -1672,7 +1672,12 @@
       "group": "cc3",
       "name": "Caballo a {c3} y {Bg5}",
       "san": "d4 Nf6 Nc3 d5 Bg5 e6 e3 Be7 Nf3 O-O",
-      "from": 4
+      "from": 4,
+      "also": {
+        "d4 Nf6 Nc3 d5 Bg5 e6 e3 Be7 Nf3": [
+          "h6"
+        ]
+      }
     },
     {
       "id": "nc3-bg5-e4",

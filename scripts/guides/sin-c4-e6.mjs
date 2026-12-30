@@ -305,7 +305,7 @@ export function notC4({ S }) {
     ['h6', 'Preguntas al alfil.', 'You question the bishop.', 'h6g5'],
     'Bh4',
     ['O-O', 'Rey a salvo. Luego, {c5}.', 'King safe. {c5} comes next.', 'c7c5'],
-  ])
+  ], { also: { 'D Nc3 d5 Bg5 e6 Nf3 Be7 e3': ['O-O'] } }) // enrocar ya también vale: es lo que enseñan las guías con …g6
   S('k-bg5-e3', 3, 'sinc4', 'Caballo a {c3}, clava y {e3}', 'Knight to {c3}, a pin and {e3}', 'D Nc3 d5 Bg5 e6', [
     ['e3', 'Tranquilo.', 'Quiet.', 'e3d4'],
     ['Be7', 'Quitas la clavada.', 'You break the pin.', 'e7f6'],

@@ -397,7 +397,7 @@ export function notC4({ S }, { grunfeld = false } = {}) {
     ['Be7', 'Quitas la clavada.', 'You break the pin.', 'e7f6'],
     'Nf3',
     ['O-O', 'Rey a salvo. Luego {c5}.', 'King safe. Then {c5}.', 'c7c5'],
-  ])
+  ], { also: { 'V Bg5 e6 e3 Be7 Nf3': ['h6'] } }) // como las guías con …e6
   S('nc3-bg5-e4', 2, 'cc3', '{Nc3}, {Bg5} y {e4}', '{Nc3}, {Bg5} and {e4}', 'V Bg5 e6', [
     ['e4', 'Avanza.', 'They push.', 'e4d5'],
     ['dxe4', 'Tomas.', 'You take.', 'e4d3'],

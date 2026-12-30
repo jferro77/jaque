@@ -179,32 +179,65 @@ describe('guías a fondo de una parte de un repertorio', () => {
       }
   })
 
-  it('las seis defensas contra 1.d4 juegan lo mismo en la misma posición, salvo donde se elige defensa', () => {
-    const ids = ['qgd', 'eslava', 'nimzo', 'indiadama', 'indiarey', 'grunfeld']
-    const all = ids.map((id) => ({ id, taught: taughtBy(id) }))
-    const seen: string[] = []
-    all.forEach((a, i) => {
-      for (const b of all.slice(i + 1))
-        for (const [p, sans] of a.taught) {
+  /** Lo que enseña una guía o un repertorio en todas sus líneas, también cuando el rival no llega a la apertura (`guidePositions` empieza en ella). */
+  const whole = (color: string, lines: { san: string; also?: Record<string, string[]> }[]) => {
+    const m = new Map<string, string[]>()
+    for (const l of lines) {
+      const c = new Chess()
+      for (const san of l.san.split(' ')) {
+        if ((c.turn() === 'w') === (color === 'white')) m.set(pos(c.fen()), [...(m.get(pos(c.fen())) ?? []), san])
+        c.move(san)
+      }
+    }
+    for (const l of lines) for (const [at, sans] of Object.entries(l.also ?? {})) m.get(pos(fenAfterSans(at)))?.push(...sans)
+    return m
+  }
+  const differ = (ids: string[], chosen: string[]) => {
+    const free = new Set(chosen.map((l) => pos(fenAfterSans(l))))
+    const all = ids.map((id) => ({ id, taught: whole(guides[`./guides/${id}.json`].color, guides[`./guides/${id}.json`].lines) }))
+    return all.flatMap((a, i) =>
+      all.slice(i + 1).flatMap((b) =>
+        [...a.taught].flatMap(([p, sans]) => {
           const other = b.taught.get(p)
-          if (other && ![...other].some((x) => sans.includes(x))) seen.push(`${a.id} ${sans} / ${b.id} ${other}: ${p}`)
-        }
-    })
-    expect(seen).toEqual([])
-  })
+          return !other || free.has(p) || other.some((x) => sans.includes(x)) ? [] : [`${a.id} ${sans[0]} / ${b.id} ${other[0]}: ${p}`]
+        }),
+      ),
+    )
+  }
 
-  it('con blancas y 1.d4, el Cambio, la Catalana, el Londres y contra la Nimzoindia solo se separan donde se elige', () => {
-    const ids = ['cambio', 'catalana', 'londres', 'contra-nimzo']
+  it('contra 1.d4, las guías de negras juegan lo mismo en la misma posición, salvo donde se elige defensa', () => {
+    // …e6 y …b6 o …Ab4: Nimzoindia e India de Dama.
+    expect(differ(['nimzo', 'indiadama'], ['d4 Nf6 c4 e6 Nf3', 'd4 Nf6 Nf3 e6 g3'])).toEqual([])
+    // La Grünfeld es golpear con …d5 (o saltar a e4 contra Ag5) donde la India de Rey espera.
+    expect(differ(['indiarey', 'grunfeld'], ['Nc3', 'Nc3 Bg7 Nf3', 'Nc3 Bg7 Nf3 O-O Bf4', 'Nc3 Bg7 Nf3 O-O e3', 'Nc3 Bg7 Bg5', 'Nc3 Bg7 Bf4', 'Nc3 Bg7 e3', 'Nf3 Bg7 g3', 'Nf3 Bg7 Bg5', 'g3 Bg7 Bg2', 'f3'].map((l) => `d4 Nf6 c4 g6 ${l}`).concat('d4 Nf6 Nf3 g6 g3 Bg7 Bg2 O-O O-O'))).toEqual([])
+    // …d5, …Cf6 con …e6 o …Cf6 con …g6; y la Eslava juega …c6 y saca el alfil a f5 donde las demás ponen …e6.
+    const chosen = ['', ' Nf6 c4', ' Nf6 Nf3', ' Nf6 Bf4', ' Nf6 e3', ' Nf6 c4 e6 Bg5', ' d5 c4', ' d5 Bf4 Nf6 c4', ' d5 e3 Nf6 c4', ' d5 e3 Nf6 Bd3', ' d5 e3 Nf6 Nc3', ' d5 e3 Nf6 c3', ...['c4', 'e3', 'Nc3', 'Bg5', 'g3', 'c3', 'h3', 'Nbd2'].map((m) => ` d5 Nf3 Nf6 ${m}`)]
+    for (const a of ['qgd', 'eslava']) for (const b of ['eslava', 'nimzo', 'indiadama', 'indiarey', 'grunfeld']) if (a !== b) expect(differ([a, b], chosen.map((l) => `d4${l}`))).toEqual([])
+    for (const a of ['nimzo', 'indiadama']) for (const b of ['indiarey', 'grunfeld']) expect(differ([a, b], chosen.map((l) => `d4${l}`))).toEqual([])
+  }, 20_000)
+
+  it('con blancas y 1.d4 2.c4, el Cambio, la Catalana y contra la Nimzoindia solo se separan donde se elige', () => {
+    // La que defiende de la Nimzoindia acompaña al Cambio: ahí no se elige nada.
+    expect(differ(['cambio', 'contra-nimzo'], [])).toEqual([])
+    expect(differ(['catalana', 'contra-nimzo'], ['d4 Nf6 c4 e6'])).toEqual([])
+    // La Catalana saca antes el caballo de rey y pone el alfil en g2.
+    const chosen = ['d5 c4 e6', 'd5 c4 c6', 'f5', 'g6 c4 Bg7 Nc3 d6', ...['g6', 'g6 Nc3 d6', 'e6', 'c5 d5 e6 Nc3 exd5 cxd5 d6', 'c5 d5 e6 Nc3 exd5 cxd5 Bd6', 'c5 d5 e6 Nc3 d6', 'c5 d5 b5 cxb5 a6 bxa6 Bxa6 Nc3 d6'].map((l) => `Nf6 c4 ${l}`)]
+    expect(differ(['cambio', 'catalana'], chosen.map((l) => `d4 ${l}`))).toEqual([])
+  }, 20_000)
+
+  it('un repertorio corto juega lo mismo que su guía también antes de llegar a la apertura', () => {
     const seen: string[] = []
-    ids.forEach((a, i) => {
-      for (const b of ids.slice(i + 1))
-        for (const [p, sans] of taughtBy(a)) {
-          const other = taughtBy(b).get(p)
-          if (other && !other.some((x) => sans.includes(x))) seen.push(`${a} ${sans} / ${b} ${other}: ${p}`)
+    for (const o of OPENINGS.filter((x) => x.guide && x.reps?.length)) {
+      const g = guides[`./guides/${o.guide}.json`]
+      const taught = whole(g.color, g.lines)
+      for (const r of REPERTOIRES.filter((x) => o.reps!.includes(x.id)))
+        for (const [p, sans] of whole(g.color, r.lines)) {
+          const said = taught.get(p)
+          if (said && !sans.every((san) => said.includes(san))) seen.push(`${r.id} ${sans} / ${g.id} ${said}: ${p}`)
         }
-    })
+    }
     expect(seen).toEqual([])
-  })
+  }, 20_000)
 
   it('las defensas no se ofrecen: contestan a un gambito, no a tu repertorio', () => {
     for (const g of GUIDES.filter((x) => x.against)) expect(guidesInside(g.color, [{ san: `${g.start} Nf6` }]).some((x) => x.id === g.id)).toBe(false)

@@ -23,6 +23,13 @@
   "escandinava": {"results":[56219,4752,58907],"band":[1000,1900],"reach":100,"gives":"","worst":-104,"traps":4,"parts":[65,124,168]},
   "londres": {"results":[13779,1268,11955],"band":[1000,1900],"reach":50,"gives":"","worst":-23,"traps":1,"parts":[69,166,228]},
   "qgd": {"results":[10886,1067,12718],"band":[1000,1900],"reach":34,"gives":"","worst":-40,"traps":4,"parts":[51,128,175]},
+  "cambio": {"results":[7037,587,5942],"band":[1000,1900],"reach":20,"gives":"","worst":-21,"traps":10,"parts":[99,248,291]},
+  "catalana": {"results":[562,44,421],"band":[1000,1900],"reach":10,"gives":"p","worst":3,"traps":0,"parts":[139,305,324]},
+  "eslava": {"results":[5794,599,6678],"band":[1000,1900],"reach":33,"gives":"","worst":-43,"traps":5,"parts":[57,135,196]},
+  "nimzo": {"results":[1256,113,1296],"band":[1000,1900],"reach":22,"gives":"","worst":-43,"traps":4,"parts":[62,136,180]},
+  "indiadama": {"results":[119,13,131],"band":[1000,1900],"reach":5,"gives":"","worst":-58,"traps":2,"parts":[56,117,171]},
+  "indiarey": {"results":[2433,194,2559],"band":[1000,1900],"reach":29,"gives":"","worst":-87,"traps":2,"parts":[71,170,268]},
+  "grunfeld": {"results":[596,65,530],"band":[1000,1900],"reach":27,"gives":"","worst":-84,"traps":3,"parts":[63,157,255]},
   "contra-alfil": {"results":[26263,2204,29212],"band":[1000,1900],"reach":11,"gives":"","worst":-31,"traps":13,"parts":[25,62,107]},
   "contra-vienesa": {"results":[15571,1353,17792],"band":[1000,1900],"reach":7,"gives":"","worst":-22,"traps":3,"parts":[16,37,78]},
   "antisiciliana": {"results":[28702,2128,26807],"band":[1000,1900],"reach":37,"gives":"","worst":-23,"traps":3,"parts":[36,96,135]},
@@ -33,5 +40,6 @@
   "contra-evans": {"results":[569,41,776],"band":[1000,1900],"reach":2,"gives":"","worst":-34,"traps":0,"parts":[9,22,29]},
   "contra-escoces": {"results":[2919,181,3728],"band":[1000,1900],"reach":4,"gives":"","worst":-35,"traps":9,"parts":[10,22,29]},
   "contra-rey": {"results":[12580,884,15160],"band":[1000,1900],"reach":5,"gives":"","worst":-22,"traps":32,"parts":[12,22,30]},
-  "contra-viena": {"results":[1258,100,1887],"band":[1000,1900],"reach":33,"gives":"","worst":-5,"traps":9,"parts":[14,32,35]}
+  "contra-viena": {"results":[1258,100,1887],"band":[1000,1900],"reach":33,"gives":"","worst":-5,"traps":9,"parts":[14,32,35]},
+  "contra-nimzo": {"results":[1296,113,1256],"band":[1000,1900],"reach":15,"gives":"","worst":-1,"traps":2,"parts":[37,73,84]}
 }

@@ -4016,21 +4016,5 @@
       ],
       "source": "https://explorer.lichess.ovh/masters/pgn/U6VTqEOu"
     }
-  ],
-  "traps": [
-    {
-      "id": "halosar",
-      "title": "La dama en {b4}",
-      "theirs": true,
-      "after": "d4 d5 Nc3 Nf6 e4 dxe4 f3 exf3 Qxf3 Qxd4",
-      "bait": "Be3",
-      "text": "Echa a tu dama, y {Qb4} parece activa: ataca {b2}. Pero su rey se enroca y su dama mira a {b7}.",
-      "arrow": "e3d4",
-      "fall": "Qb4 O-O-O Bg4 Nb5",
-      "miss": 2,
-      "win": "Ataca {c7} y a tu dama no le vale comerse el caballo: hay jaque de alfil y la pierdes.",
-      "dodge": "Qg4 Qf2 Qf5",
-      "safe": "Tu dama se aleja del lío y sigues con dos peones de más."
-    }
   ]
 }

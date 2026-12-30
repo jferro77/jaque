@@ -76,10 +76,15 @@ pequeña: decirlo así. No prometer que un gambito «gana solo».
    - 6f. ✅ **Española y Berlinesa**. Ver «Lo que deja la fase 6f».
    - 6g. ✅ **Sicilianas con negras, primera parte: contra las antisicilianas, Kan y Taimanov**. Ver «Lo que deja la fase 6g».
    - 6g-2. ✅ **Dragón, Najdorf y la Siciliana abierta con blancas**. La 6g entera está hecha. Ver «Lo que deja la fase 6g-2».
-   - 6h: pendiente (tabla de tandas, más abajo).
+   - 6h. ✅ **Eslava, Cambio, Catalana, Nimzoindia (con negras y contra ella), India de Dama, India de Rey y Grünfeld**, en tres sesiones a la vez.
+     Ver «Lo que deja la 6h».
+   - ✅ **Trampas a propósito** en las guías (pestaña «Trampas» y «Poner trampas»). Cómo se añade una: `docs/tandas/trampas.md`.
 
-> **Entre la 6h y la fase 7 va un bloque nuevo: «Que abrir la app dé ganas».** Tendrá su propio plan y se hará en otras sesiones. La revisión final, la
-> optimización y el tutorial (fases 7, 8 y 9) se hacen **después** de ese bloque y lo incluyen.
+> **Orden que sigue (decidido):**
+> 1. **Oleadas 1 a 7** de `docs/catalogo-aperturas.md`: 101 guías en 28 tandas, cuatro sesiones a la vez, y una que junta tras cada oleada.
+> 2. **Bloque «Que abrir la app dé ganas»**, con su propio plan.
+> 3. **Oleadas 8 a 12** del catálogo: el resto, 86 guías.
+> 4. **Revisión final** (fases 7, 8 y 9: revisar, optimizar, tutorial e instalación), que incluye todo lo anterior.
 
 7. **Revisar todo** (ver también «Pendientes para la fase 7»): que nada falla y que no se ha roto nada de lo anterior (repaso, repertorios guardados, sincronización, copia, análisis,
    torneos, sin conexión, inglés, 4 combinaciones de tema, 375 px). Leer las guías con ojos críticos y contrastar cada afirmación.
@@ -244,7 +249,7 @@ Wikipedia. El enlace va en `source` y se ve en la app. Los comentarios son nuest
 | 6f ✅ | Española y Berlinesa | La Española es la más larga: 94 líneas |
 | 6g ✅ | Lo común a las cuatro Sicilianas con negras (cuando el rival no entra en la abierta), Kan y Taimanov | Se partió para no bajar la calidad |
 | 6g-2 ✅ | Dragón y Najdorf con negras. **Y la Siciliana abierta con blancas de `n5-w-espanola`** (20 líneas de nivel 5) | Son las mismas posiciones desde los dos lados: se analizan una vez |
-| 6h | Eslava, Nimzoindia, India de Dama, India de Rey, Grünfeld, Cambio y Catalana | Lo menos jugado a este nivel |
+| 6h ✅ | Eslava, Nimzoindia, India de Dama, India de Rey, Grünfeld, Cambio y Catalana | Lo menos jugado a este nivel |
 
 - Muestra: `guide-stats.ts extract` con la raíz más temprana (`e4 c5` para la 6a; `e4 e5` para la 6b).
 - «Encuentra tu apertura» recomienda por ficha: al convertir un repertorio, comprobar que `openingFacts.json` y `study` siguen cuadrando.
@@ -401,7 +406,7 @@ Todo desde la raíz del repositorio. Plantilla: `scripts/guides/alapin.mjs`; con
 - Al releer, lo que falló aquí: «nadie cuida b6» cuando la cuidaba la dama, «su rey tiene que moverse» cuando un alfil podía tomar, flechas que atraviesan una pieza,
   nombres de línea repetidos y avisos que el motor no confirmaba (quitados).
 
-**Para la 6h (Eslava, Nimzoindia, India de Dama, India de Rey, Grünfeld, Cambio y Catalana)**
+**Para la 6h, hecha (Eslava, Nimzoindia, India de Dama, India de Rey, Grünfeld, Cambio y Catalana)**
 - Son siete: partirla si hace falta, como la 6g. Una agrupación natural: Eslava, Cambio y Catalana (…d5); Nimzoindia e India de Dama (…e6); India de Rey y Grünfeld (…g6).
 - **Lo que se comparte, una vez**: qué hacer si el rival no juega c4 (Londres, Cf3 y g3, Trompowsky). Mirar antes lo que ya enseñan `qgd` y `londres`, y seguir el modelo de
   `antisiciliana` (`met`) o de `sin-abierta-*.mjs`.
@@ -410,9 +415,39 @@ Todo desde la raíz del repositorio. Plantilla: `scripts/guides/alapin.mjs`; con
 - Las entradas ya están en `OPENINGS` con `reps`: decidir en cada una si pasa a `guide` o conviven.
 - Muestras: `qgd.txt` es solo 1.d4 d5 (vale para Eslava y Cambio); falta sacar 1.d4 Cf6 (`guide-stats.ts extract` con esa raíz).
 
+## Lo que deja la 6h y juntar las trampas
+- **Ocho guías**: `eslava` (186 líneas), `cambio` (283), `catalana` (316), `nimzo` (171), `indiadama` (163), `contra-nimzo` (78, `met`), `indiarey` (260) y `grunfeld`
+  (248). Son 43 en total. Decisiones de cada una: `docs/tandas/6h-a.md`, `6h-b.md` y `6h-c.md`.
+- **Si el rival no juega c4** hay tres versiones, a propósito: `sin-c4.mjs` (con …d5: Rehusado y Eslava), `sin-c4-e6.mjs` (Nimzoindia e India de Dama) y `sin-c4-g6.mjs` (India de
+  Rey y Grünfeld). Encajan: donde llegan a la misma posición se juega lo mismo, salvo donde se elige defensa. La lista de esos sitios está en `repertoires.test.ts`.
+- **Contradicciones encontradas al juntar, arregladas**: el Cambio y `contra-nimzo` contestaban distinto a …b6 con …Ab4 (ahora 5.Ad3 en las dos) y a …Cc6 (ahora 4.e4); y contra Cc3 con Ag5,
+  las de …e6 jugaban …h6 y las de …g6 enrocaban (las dos valen en las dos).
+- **Las pruebas no miraban lo de antes de la apertura**: `guidePositions` empieza en `start`, así que casi media guía de 1.d4 quedaba sin vigilar. `differ` y `whole`, en
+  `repertoires.test.ts`, recorren las líneas enteras. **Usarlas en las tandas nuevas.**
+- **Aperturas, por pestañas** (`GuideCards.tsx`): con blancas, contra 1.e4, contra 1.d4 y gambitos. Seis de un vistazo (las empezadas, delante; luego, por nivel) y «Ver las N». Se lee el
+  progreso de todas de una vez (`useGuidesDone`). Una guía nueva cae sola en su pestaña por su color y su `start`.
+- **Trampas de las guías nuevas**: ninguna. Buscadas en las ocho con las partidas y con el motor (en unos 100 s por guía, empezando por las posiciones que más se ven; las raras quedan sin mirar): lo que sale son capturas que pierden una pieza a la primera, sin nada que tiente, o cebos en los que casi nadie pica (el mejor, un 7 %). El gambito Halosar (la dama en b4 contra el Blackmar-Diemer) castiga de verdad, pero solo hay 14 partidas, no nace dentro de ninguna guía y el error llega una jugada tarde. Mejor sin trampas que con una floja.
+
+## Plantilla para sesiones en paralelo
+**Encargo de cada tanda** (copiar y rellenar): «Haz la tanda T__ del catálogo: guías __. Lee `CLAUDE.md`, «Cómo se hace una guía» y «Lo que deja la 6h» en `docs/plan-aperturas.md`, y la tanda en
+`docs/catalogo-aperturas.md` («Depende de» y «No contradecir a»). Trabaja en tu copia; no publiques. Deja `docs/tandas/T__.md`.»
+1. **Tocar solo lo suyo**: `<id>.mjs`, sus tres JSON y su fichero común, con el nombre de la tanda. Si hay que cambiar una guía ya hecha, se apunta en la nota; no se cambia.
+2. **Índices** (`guideIndex.ts`, `openingIndex.ts`): solo sus entradas, en un bloque seguido y **una entrada por línea**. Chocan siempre, pero así se juntan solas.
+3. **No subir** `guideFacts.json`, `openingFacts.json` ni `trapIndex.json`: se generan al juntar. `repertoireLines.json`, sí, y al juntar se regenera.
+4. **Pruebas**: añadir las guías a `differ` y a «vista desde los dos lados», con los sitios donde se elige y por qué. En `guide.test.ts`, solo líneas nuevas: la lista de «londres» la tocaron las tres tandas.
+5. **Trampas**: buscarlas al hacer la guía (`traps.ts`); si no salen, decirlo.
+6. **Nota final**: decisiones, repertorios cambiados (`was`), búsquedas que deben salir, frase del tutorial y lo que falta por comprobar.
+7. **Cuidar el equipo**: cada copia lanza muchos motores. Con cuatro sesiones, `--procs=3` y no compilar a la vez que las pruebas de pantalla.
+
+**Al juntar, en este orden**: ramas de una en una (primero la que toque código común) → conflictos de los índices → `repertoire-lines.ts` → enlazar las muestras de `.cache/guides` y sumar
+`guide-eval.json`, `guide-facts.json` y `repertoire-eval.json` de cada copia (ahorra casi todo el motor) → `repertoires.test.ts` → `guide-stats.ts write` de lo cambiado → trampas →
+`trap-index.ts` → validador → `guide-facts.ts` → `opening-facts.ts extract` y `opening-facts.ts` → revisar, optimizar y tutorial.
+**Lo que dio problemas**: git en Windows cambia los finales de línea (los scripts que buscan texto deben contar con `\r\n`, y un fichero puede salir «cambiado entero»: mirar con
+`--ignore-cr-at-eol`); y las dudas entre tandas solo se ven con todas juntas, así que la que junta debe comparar línea a línea, no fiarse de que las pruebas estén en verde.
+
 **Pendientes para la fase 7 (revisar todo)**
 - ~~Flecha «NaN» en la consola~~: arreglada en la 6e (`Board.tsx`). Se dibujaba al quitar el tablero de la pantalla, no al abrirlo.
-- El buscador de aperturas queda muy abajo en la pantalla (debajo de la Alapin, los 8 gambitos, las 8 defensas y el repertorio). Pensar si sube arriba.
+- ~~El buscador de aperturas queda muy abajo~~: sube arriba, y las guías van por pestañas (al juntar la 6h).
 - La web publicada bloquea tres letras incrustadas por su regla de seguridad (`font-src 'self'` en `public/_headers`): salen avisos en la consola.
 - En inglés, la ficha de los repertorios antiguos solo enseña el nombre y las jugadas: sus textos siguen en español.
 - No se han leído todas las explicaciones del rival que se sale del guion: se escriben solas y son muchas.

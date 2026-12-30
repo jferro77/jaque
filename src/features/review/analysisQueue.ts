@@ -7,7 +7,6 @@ import { db, getSetting, gradeCard } from '../../lib/db'
 import { refreshGameStats } from '../../lib/gameStatsCache'
 import { fetchJson } from '../../lib/fetchJson'
 import { findDeviation, isOpeningChoice } from '../../lib/deviations'
-import { findBait } from '../../content/baits'
 import { isTrapRep } from '../../content/guideIndex'
 import { startsOfRep } from '../../content/openingIndex'
 import { recordReplies } from '../openings/replyStore'
@@ -473,7 +472,9 @@ export async function saveReview(gameId: string, review: GameReview, evals: Posi
     const line = dev && lines.find((l) => l.id === dev.lineId)
     const chose = !!dev && !!line && startsOfRep(line.repId ?? '').some((start) => isOpeningChoice(uciLineToSan(new Chess().fen(), line.uci), dev.ply, start))
     // Poner una trampa de una guía tampoco es olvidarla; y no poner la que tienes aprendida, menos.
-    const trap = !!dev && !chose && ((await findBait(g.userColor, g.moves.slice(0, dev.ply), g.moves[dev.ply])) !== null || (isTrapRep(line?.repId) && !(await db.cards.get(openingCardId(dev.lineId, dev.ply - 2)))))
+    // Las guías pesan: se abren aquí, no al arrancar la app.
+    const bait = dev && !chose ? await import('../../content/baits').then((m) => m.findBait(g.userColor, g.moves.slice(0, dev.ply), g.moves[dev.ply])).catch(() => null) : null
+    const trap = !!dev && !chose && (bait !== null || (isTrapRep(line?.repId) && !(await db.cards.get(openingCardId(dev.lineId, dev.ply - 2)))))
     if (dev && !chose && !trap) await gradeCard('opening', openingCardId(dev.lineId, dev.ply), dev.lineId, Rating.Again)
   } catch {
     /* partida con jugadas raras: se ignora */

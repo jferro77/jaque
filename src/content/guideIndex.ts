@@ -59,6 +59,14 @@ export const GUIDES: GuideEntry[] = [
   },
   { id: 'nimzo', see: ['indiadama', 'qgd'], name: 'Nimzoindia', nameEn: 'Nimzo-Indian Defense', eco: 'E20', color: 'black', start: 'd4 Nf6 c4 e6 Nc3 Bb4', alias: ['nimzo', 'nimzo india', 'nimzowitsch', 'india', 'indian', 'contra d4', 'against d4', 'bogoindia', 'bogo-indian', 'e11', 'e21', 'e30', 'e32', 'e40', 'e41', 'e46', 'e48'] },
   { id: 'indiadama', see: ['nimzo', 'qgd'], name: 'India de Dama', nameEn: 'Queen’s Indian Defense', eco: 'E12', color: 'black', start: 'd4 Nf6 c4 e6 Nf3 b6', alias: ['india', 'indian', 'queens indian', 'queen\'s indian', 'contra d4', 'against d4', 'petrosian', 'a46', 'a47', 'e13', 'e14', 'e15', 'e16', 'e17', 'e18', 'e19'] },
+  {
+    id: 'indiarey', see: ['qgd'], name: 'India de Rey', nameEn: 'King’s Indian Defense', eco: 'E60', color: 'black', start: 'd4 Nf6 c4 g6 Nc3 Bg7', starts: ['d4 Nf6 c4 g6 Nf3 Bg7'],
+    alias: ['kings indian', 'king\'s indian', 'india del rey', 'kid', 'contra d4', 'against d4', 'contra el londres', 'against the london', 'mar del plata', 'samisch', 'saemisch', 'cuatro peones', 'four pawns', 'averbakh', 'petrosian', 'bayoneta', 'bayonet', 'fianchetto', 'torre', 'trompowsky', 'e61', 'e62', 'e67', 'e70', 'e73', 'e76', 'e80', 'e81', 'e90', 'e91', 'e92', 'e94', 'e97', 'e98', 'e99'],
+  },
+  {
+    id: 'grunfeld', see: ['indiarey'], name: 'Grünfeld', nameEn: 'Grünfeld Defense', eco: 'D80', color: 'black', start: 'd4 Nf6 c4 g6 Nc3 d5', starts: ['d4 Nf6 c4 g6 Nf3 Bg7 Nc3 d5'],
+    alias: ['gruenfeld', 'grunfeld defence', 'contra d4', 'against d4', 'contra el londres', 'against the london', 'variante del cambio', 'exchange', 'db3', 'qb3', 'd70', 'd76', 'd78', 'd79', 'd81', 'd82', 'd85', 'd86', 'd87', 'd90', 'd91', 'd92', 'd93', 'd94', 'd96', 'd97'],
+  },
   // No se eligen: te las juegan cuando contestas 1.e4 con 1…e5.
   { id: 'contra-alfil', met: true, see: ['contra-vienesa', 'doscaballos'], name: 'Contra la apertura del Alfil', nameEn: 'Against the Bishop’s Opening', eco: 'C24', color: 'black', start: 'e4 e5 Bc4', alias: ['ac4', 'bc4', 'bishops opening', 'bishop\'s opening', 'c23'] },
   { id: 'contra-vienesa', met: true, see: ['contra-viena', 'contra-alfil', 'doscaballos'], name: 'Contra la Vienesa', nameEn: 'Against the Vienna Game', eco: 'C26', color: 'black', start: 'e4 e5 Nc3', alias: ['cc3', 'nc3', 'apertura viena', 'cuatro caballos', 'four knights', 'c25', 'c27', 'c47', 'c48', 'c49'] },

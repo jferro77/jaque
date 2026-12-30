@@ -104,7 +104,8 @@
   },
   {
    "name": "2.Cc3",
-   "san": "d4 Nf6 Nc3 d5 Bg5 Nbd7 Nf3 h6 Bh4 e6 e3 Be7"
+   "san": "d4 Nf6 Nc3 d5 Bg5 e6 e3 Be7 Nf3 O-O",
+   "was": ["d4 Nf6 Nc3 d5 Bg5 Nbd7 Nf3 h6 Bh4 e6 e3 Be7"]
   }
  ],
  "lessons": [

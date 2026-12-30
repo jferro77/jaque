@@ -266,7 +266,9 @@ describe('buscador de guías', () => {
     // El Rehusado no es un gambito, pero se llama así.
     expect(findGuides('gambito').map((g) => g.id).sort()).toEqual(GUIDES.filter((g) => g.gambit || g.against || g.id === 'qgd').map((g) => g.id).sort())
     for (const q of ['sistema londres', 'london system', 'd02']) expect(findGuides(q).map((g) => g.id)).toEqual(['londres'])
-    for (const q of ['londres', 'london']) expect(findGuides(q).map((g) => g.id)).toEqual(['londres', 'qgd'])
+    for (const q of ['londres', 'london']) expect(findGuides(q).map((g) => g.id)).toEqual(['londres', 'qgd', 'indiarey', 'grunfeld'])
+    for (const q of ['india de rey', 'kings indian', 'mar del plata', 'averbakh', 'e97']) expect(findGuides(q).map((g) => g.id)).toEqual(['indiarey'])
+    for (const q of ['grünfeld', 'grunfeld', 'gruenfeld', 'd85']) expect(findGuides(q).map((g) => g.id)).toEqual(['grunfeld'])
     for (const q of ['rehusado', 'qgd', 'gambito de dama', 'queens gambit', 'catalana', 'd37']) expect(findGuides(q).map((g) => g.id)).toEqual(['qgd'])
     expect(findGuides('francesa')).toEqual([])
     expect(findGuides(' ')).toEqual([])

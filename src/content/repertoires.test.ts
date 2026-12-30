@@ -179,6 +179,33 @@ describe('guías a fondo de una parte de un repertorio', () => {
       }
   })
 
+  it('las seis defensas contra 1.d4 juegan lo mismo en la misma posición, salvo donde se elige defensa', () => {
+    const ids = ['qgd', 'eslava', 'nimzo', 'indiadama', 'indiarey', 'grunfeld']
+    const all = ids.map((id) => ({ id, taught: taughtBy(id) }))
+    const seen: string[] = []
+    all.forEach((a, i) => {
+      for (const b of all.slice(i + 1))
+        for (const [p, sans] of a.taught) {
+          const other = b.taught.get(p)
+          if (other && ![...other].some((x) => sans.includes(x))) seen.push(`${a.id} ${sans} / ${b.id} ${other}: ${p}`)
+        }
+    })
+    expect(seen).toEqual([])
+  })
+
+  it('con blancas y 1.d4, el Cambio, la Catalana, el Londres y contra la Nimzoindia solo se separan donde se elige', () => {
+    const ids = ['cambio', 'catalana', 'londres', 'contra-nimzo']
+    const seen: string[] = []
+    ids.forEach((a, i) => {
+      for (const b of ids.slice(i + 1))
+        for (const [p, sans] of taughtBy(a)) {
+          const other = taughtBy(b).get(p)
+          if (other && !other.some((x) => sans.includes(x))) seen.push(`${a} ${sans} / ${b} ${other}: ${p}`)
+        }
+    })
+    expect(seen).toEqual([])
+  })
+
   it('las defensas no se ofrecen: contestan a un gambito, no a tu repertorio', () => {
     for (const g of GUIDES.filter((x) => x.against)) expect(guidesInside(g.color, [{ san: `${g.start} Nf6` }]).some((x) => x.id === g.id)).toBe(false)
   })

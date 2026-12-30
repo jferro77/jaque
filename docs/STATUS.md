@@ -3076,3 +3076,19 @@ Pendiente: revisar a mano 10 partidas del usuario. Instalado en el móvil (ver a
   Mirado a 375 px en los dos temas y modos; cada idioma, en dos de las cuatro combinaciones.
 - Límites: las partidas no se han contrastado con una segunda fuente. No probado en un móvil de verdad ni instalado (toca en la fase 9).
 - **Siguiente: 6h**: ver «Para la 6h» en `docs/plan-aperturas.md`. Después, antes de la fase 7, va el bloque «Que abrir la app dé ganas».
+
+### Aperturas a fondo: 6h, trampas y catálogo, todo junto (2026-12-30)
+- **Ocho guías nuevas** (43 en total), en español y en inglés: con negras, **Eslava**, **Nimzoindia**, **India de Dama**, **India de Rey** y **Grünfeld**; con blancas, el **Cambio**, la **Catalana** y
+  **contra la Nimzoindia**. 1.705 líneas, con planes, lo que no hay que hacer, ficha sincera y partidas reales comentadas. **La fase 6 está terminada.**
+- **Trampas a propósito**: pestaña «Trampas» en las guías y lista en «Poner trampas». 33 para poner y 19 que te ponen. Cada una dice el cebo, qué ganas si pican, qué te cuesta si no y
+  cuántos pican de verdad. Si las pones en una partida, no cuentan como salirte de tu apertura.
+- **Trampas de las guías nuevas**: ninguna; buscadas en las ocho y no hay ninguna que merezca la pena (motivos en `docs/plan-aperturas.md`).
+- **Las guías no se contradicen**: comparadas línea a línea entre sí y con sus repertorios. Había tres contradicciones, arregladas (detalle en el plan). Hay pruebas nuevas que lo vigilan.
+- **Aperturas, más corta**: el buscador sube arriba y las guías van en cuatro pestañas (con blancas, contra 1.e4, contra 1.d4, gambitos), seis de un vistazo. Antes salían las 43 seguidas.
+- **Repertorios**: cambian unas pocas líneas en seis de ellos, todas con `was`: quien las tenía conserva las jugadas y el progreso. Supabase no cambia.
+- **Catálogo de lo que falta** (`docs/catalogo-aperturas.md`): 187 guías en 47 tandas y 12 oleadas.
+- Tutorial: paso nuevo «Pon trampas»; cambiados «Aprende una a fondo», «Gambitos» y «Busca una apertura».
+- **Peso**: la primera carga queda en 1.018 KB (+4). Al juntarlo todo había subido a 1.063: el análisis de partidas traía el índice de guías entero; ahora lo pide solo cuando hace falta.
+- **Comprobado**: tipos, lint, 1.354 tests, validador completo con Stockfish (43 guías, 30 repertorios, 10 partidas de maestros y los 5 niveles), 149 pruebas de Playwright y pantallas a 375 px
+  en los dos temas y modos, en español e inglés. **Sin comprobar**: en un móvil de verdad, y los datos de las partidas comentadas con una segunda fuente.
+- El móvil no se ha actualizado (fase 9). Lo siguiente: la oleada 1 del catálogo (`docs/plan-aperturas.md`).

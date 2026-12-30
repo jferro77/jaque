@@ -11,7 +11,7 @@ test('Aperturas: si falta un trozo, la app se pone al día y abre la pantalla', 
   let gone = 0
   await page.route(/assets\/repertoireData-.*\.js/, (r) => (gone++ ? r.continue() : r.fulfill({ status: 404, contentType: 'text/html', body: 'no' })))
   await page.goto('/?v=openings')
-  await expect(page.getByTestId('guide-danes').first()).toBeVisible()
+  await expect(page.getByTestId('guide-italiana').first()).toBeVisible()
   expect(gone).toBeGreaterThan(1)
   await expect(page.getByText('Algo ha fallado en esta pantalla')).toHaveCount(0)
 })

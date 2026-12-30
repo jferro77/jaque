@@ -228,9 +228,11 @@ export default function OpeningTrainer({ onChooseRepertoire, onLesson, onDefend,
         </CoachSays>
       )}
       {gaps.length > 0 && <GapList gaps={gaps} dataFor={(g) => explorer.get(gapLevel(g))} locked={lines.filter((l) => !guideOfRep(l.repId)).length >= limit.lines} limit={limit.lines} onAnswer={setAnswering} />}
-      {onFind && <FindEntry main={lines.length === 0} onFind={onFind} />}
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-2">
+        {onFind && <FindEntry main={lines.length === 0} onFind={onFind} />}
+        <AddLine onAdded={reload} onGuide={onGuide} onFind={onFind} />
+      </div>
       {onGuide && <GuideCards onOpen={onGuide} />}
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <section aria-labelledby="rep-title" data-tour="opening-mine">
           <h2 id="rep-title" className="mb-3 text-xl">
             {t('Mi repertorio')}
@@ -342,8 +344,6 @@ export default function OpeningTrainer({ onChooseRepertoire, onLesson, onDefend,
             })}
           </div>
         </section>
-        <AddLine onAdded={reload} onGuide={onGuide} onFind={onFind} />
-      </div>
     </div>
   )
 }
@@ -397,10 +397,10 @@ function AddLine({ onAdded, onGuide, onFind }: { onAdded: () => void; onGuide?: 
   }
   const results = q.length >= 2 ? searchOpenings(all, q, 20) : []
   return (
-    <section className="card h-fit lg:sticky lg:top-8" data-tour="opening-add">
+    <section className="card h-fit" data-tour="opening-add">
       <div className="mb-3 flex items-center gap-3">
         <GlyphTile icon="analysis" color={OPENINGS} size={40} />
-        <h2 className="text-xl">{t('Añadir una línea')}</h2>
+        <h2 className="text-xl">{t('Busca una apertura')}</h2>
       </div>
       <div className="mb-2 flex flex-wrap gap-2">
         <input

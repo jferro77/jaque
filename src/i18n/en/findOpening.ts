@@ -49,7 +49,7 @@ const en: Record<string, string> = {
   'Riesgo: lo que te falta si el rival acierta siempre.': 'Risk: what you are missing if your opponent always gets it right.',
   'Dicen cómo suele ir cada apertura, no que vayas a ganar.': 'It shows how each opening usually goes, not that you will win.',
   'Cuatro preguntas con dibujos y te decimos qué jugar con blancas y con negras. También puedes elegir por lo que quieres hacer.': 'Four picture questions and we tell you what to play as White and as Black. You can also choose by what you want to do.',
-  'Busca por su nombre o por lo que quieres hacer («trampas») y métela en tu repertorio.': 'Search by name or by what you want to do (“traps”) and add it to your repertoire.',
+  'Por su nombre o por lo que quieres hacer («trampas»): la guía sale la primera. También puedes meter una línea suelta en tu repertorio.': 'By name or by what you want to do (“traps”): the guide comes first. You can also add a single line to your repertoire.',
   'Todas las opciones sanas para tu nivel, con blancas y con negras, para elegirlas a mano.': 'All the sound options for your level, as White and as Black, to pick by hand.',
 }
 export default en

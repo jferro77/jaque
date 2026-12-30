@@ -27,6 +27,22 @@ export function useGuideProgress(id: string): GuideProgress | undefined {
   return p?.id === id ? p.value : undefined
 }
 
+/** Partes hechas de cada guía empezada, con una sola lectura para toda la lista; undefined mientras se lee. */
+export function useGuidesDone(): Record<string, number> | undefined {
+  const [done, setDone] = useState<Record<string, number>>()
+  useEffect(() => {
+    const sub = liveQuery(() => db.settings.where('key').startsWith(GUIDE_KEY).toArray()).subscribe({
+      next: (rows) => setDone(Object.fromEntries(rows.map((r) => [r.key.slice(GUIDE_KEY.length), Object.keys(reviveGuideProgress(r.value).done).length]))),
+      error: (e) => {
+        console.error('[jaque] Guías:', e)
+        setDone({})
+      },
+    })
+    return () => sub.unsubscribe()
+  }, [])
+  return done
+}
+
 async function update(id: string, f: (p: GuideProgress) => GuideProgress, d: JaqueDB) {
   await d.transaction('rw', d.settings, d.syncMeta, async () => setSetting(GUIDE_KEY + id, f(await read(id, d)), d))
 }

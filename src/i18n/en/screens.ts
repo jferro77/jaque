@@ -107,7 +107,7 @@ export default {
   "Aprender": "Learn",
   "Quitar": "Remove",
   "Otras líneas": "Other lines",
-  "Añadir una línea": "Add a line",
+  "Busca una apertura": "Find an opening",
   "Busca cualquier apertura por nombre o código ECO.": "Search any opening by name or ECO code.",
   "Buscar apertura": "Search opening",
   "Color": "Color",
